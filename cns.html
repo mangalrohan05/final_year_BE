@@ -825,10 +825,11 @@
             <strong style="color:var(--text);">CNS — Unit 1</strong>
           </div>
           <div class="unit-tabs">
-            <a class="btn btn-primary" id="u1Tab" href="cns.html">Unit 1: Symmetric &amp; Math</a>
-            <a class="btn" id="u2Tab" href="cns-unit2.html">Unit 2: AES &amp; Public-Key</a>
-            <a class="btn" id="u3Tab" href="cns-unit3.html">Unit 3: Auth, Hash &amp; DSS</a>
-            <a class="btn" id="u4Tab" href="cns-unit4.html">Unit 4: Security Attacks</a>
+            <a class="btn btn-primary" id="u1Tab" href="cns.html">U1: Math/DES</a>
+            <a class="btn" id="u2Tab" href="cns-unit2.html">U2: AES/PKC</a>
+            <a class="btn" id="u3Tab" href="cns-unit3.html">U3: Hash/DSS</a>
+            <a class="btn" id="u4Tab" href="cns-unit4.html">U4: Attacks</a>
+            <a class="btn" id="u5Tab" href="cns-unit5.html">U5: AppSec/SSL/PGP</a>
           </div>
         </div>
 
@@ -2935,10 +2936,12 @@
         const u2 = document.getElementById("u2Tab");
         const u3 = document.getElementById("u3Tab");
         const u4 = document.getElementById("u4Tab");
+        const u5 = document.getElementById("u5Tab");
         if (u1) u1.href = `cns.html?branch=${safeKey}`;
         if (u2) u2.href = `cns-unit2.html?branch=${safeKey}`;
         if (u3) u3.href = `cns-unit3.html?branch=${safeKey}`;
         if (u4) u4.href = `cns-unit4.html?branch=${safeKey}`;
+        if (u5) u5.href = `cns-unit5.html?branch=${safeKey}`;
       })();
 
       /* 1. Theme & Mobile Sidebar */

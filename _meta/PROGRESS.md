@@ -46,3 +46,26 @@
 | Part 9 | `#part-9` | 5 Practice Problems (`P1`–`P5`, Reveal) + 6 Interactive Defensive Labs | verified |
 | Part 10 | `#part-10` | 10-Mark Exam Question Bank (18 collapsible scaffolds) | verified |
 | Part 11 | `#part-11` | Unit 4 Interactive Quiz (25 MCQs + 8 fresh numericals behind `"Start Quiz"`) | verified |
+
+---
+
+# CNS Unit 5 — Build Progress & Syllabus Mapping
+
+**Subject:** Cryptography and Network Security (CNS)
+**Unit:** Unit 5 — Introduction to Application Security and Penetration Testing. Authorization Mechanisms: Single Sign-On, Biometrics, OTP, Open Authentication Standards. Overview of Secure Sockets Layer (SSL) and Pretty Good Privacy (PGP)
+**Target File:** `cns-unit5.html` + `unit5-interactive.js`
+
+| Part | Anchor | Syllabus Topics Covered | Status |
+|---|---|---|---|
+| Overview | `#unit-overview` | Syllabus mapping, study plan, notation reference | verified |
+| Part 0 | `#part-0` | Prerequisite refresher (links to Units 1–4, hybrid crypto & AuthN/AuthZ split, `E0`) | verified |
+| Part 1 | `#part-1` | Application Security (SSDLC, STRIDE, SAST/DAST) & Penetration Testing (RoE, phases, boxes, `E1`–`E2`) | verified |
+| Part 2 | `#part-2` | Authorization Mechanisms & Single Sign-On (DAC/MAC/RBAC/ABAC, SAML 2.0, Kerberos vs. Web SSO, `E3`) | verified |
+| Part 3 | `#part-3` | Biometrics (FAR, FRR, EER) & OTP (HOTP RFC 4226 Dynamic Truncation, TOTP RFC 6238, `E4`–`E6`) | verified |
+| Part 4 | `#part-4` | Open Authentication Standards (OAuth 2.0 Roles, Auth Code + PKCE, OIDC ID Token JWT, SAML vs. OIDC, `E7`–`E8`) | verified |
+| Part 5 | `#part-5` | Overview of Secure Sockets Layer (SSL/TLS Record, Handshake, TLS 1.2 vs. 1.3, Master Secret, `E9`–`E10`) | verified |
+| Part 6 | `#part-6` | Overview of Pretty Good Privacy (PGP 5 Services, Sign-Compress-Encrypt-Radix64, Key Rings, Web of Trust, `E11`–`E12`) | verified |
+| Part 7 | `#part-7` | Unit 5 Printable Cheat Sheet & verified HOTP/PKCE reference code | verified |
+| Part 8 | `#part-8` | 5 Practice Problems (`P1`–`P5`, Reveal) + 6 Interactive Protocol & Math Labs | verified |
+| Part 9 | `#part-9` | 10-Mark Exam Question Bank (18 collapsible scaffolds) | verified |
+| Part 10 | `#part-10` | Unit 5 Interactive Quiz (25 MCQs + 8 fresh numericals behind `"Start Quiz"`) | verified |

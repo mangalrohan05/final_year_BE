@@ -11,11 +11,11 @@ A clean, distraction-free **Final Year B.E. Study Hub** designed for 10-mark uni
 ```text
 Home (index.html) — Branches
   ├── IT (Information Technology)
-  │     └── CNS — Unit 1 (`cns.html`), Unit 2 (`cns-unit2.html`), Unit 3 (`cns-unit3.html`) & Unit 4 (`cns-unit4.html`)
+  │     └── CNS — Complete Units 1–5 (`cns.html`, `cns-unit2.html`, `cns-unit3.html`, `cns-unit4.html`, `cns-unit5.html`)
   ├── CSE (Computer Science & Engineering)
   │     └── (Subjects coming soon)
   ├── AIDS (Artificial Intelligence & Data Science)
-  │     └── CNS — Unit 1 (`cns.html`), Unit 2 (`cns-unit2.html`), Unit 3 (`cns-unit3.html`) & Unit 4 (`cns-unit4.html`)
+  │     └── CNS — Complete Units 1–5 (`cns.html`, `cns-unit2.html`, `cns-unit3.html`, `cns-unit4.html`, `cns-unit5.html`)
   └── More branches (ECE, EEE, MECH, CIVIL — coming soon)
 ```
 
@@ -23,8 +23,8 @@ Home (index.html) — Branches
 
 ## Tech Stack
 
-- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive labs & quizzes powered by `unit2-interactive.js`, `unit3-interactive.js`, and `unit4-interactive.js`).
-- Shared Dark/Light theme preference via `localStorage` (`cns_theme`), per-unit progress tracking (`cns_u2_progress_v1`, `cns_u3_progress_v1`, `cns_u4_progress_v1`), and Print/PDF-ready stylesheets.
+- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive labs & quizzes powered by `unit2-interactive.js`, `unit3-interactive.js`, `unit4-interactive.js`, and `unit5-interactive.js`).
+- Shared Dark/Light theme preference via `localStorage` (`cns_theme`), per-unit progress tracking (`cns_u2_progress_v1`, `cns_u3_progress_v1`, `cns_u4_progress_v1`, `cns_u5_progress_v1`), and Print/PDF-ready stylesheets.
 
 ---
 
@@ -89,3 +89,17 @@ Home (index.html) — Branches
 - **Part 9:** 5 Practice Problems (`P1`–`P5`, `Reveal`) & 6 Defensive Simulators (Layer-2 DAI/CAM, DDoS/SYN Backlog, DNS Risk/DNSSEC, SQL AST/CSRF Checker, Email Auth/Session Entropy, Side-Channel SPA & Bellcore Fault Lab)
 - **Part 10:** 10-Mark Exam Question Bank (18 collapsible model scaffolds)
 - **Part 11:** Unit 4 Interactive Quiz (25 MCQs + 8 fresh verified numericals behind `"Start Quiz"`, hints & retry-wrong mode)
+
+### Cryptography & Network Security — Unit 5 (`cns-unit5.html` + `unit5-interactive.js`)
+- **Unit Overview & Roadmap:** Full syllabus-to-part mapping across all 5 units
+- **Part 0:** Prerequisite Refresher (hybrid cryptography linking Units 1–4, `E0`)
+- **Part 1:** Application Security & Penetration Testing (SSDLC, STRIDE, SAST vs. DAST, 5-phase Pentest lifecycle, Rules of Engagement, Black/Gray/White Box, VA vs. Pentest, `E1`–`E2`)
+- **Part 2:** Authorization & Single Sign-On (AuthN vs. AuthZ, DAC/MAC/RBAC/ABAC, Kerberos vs. Web SSO, SAML 2.0 SP-Initiated assertions, `E3`)
+- **Part 3:** Biometrics & OTP (physiological/behavioral traits, FAR/FRR/EER trade-offs, HOTP RFC 4226 `0x7FFFFFFF` Dynamic Truncation, TOTP RFC 6238, `E4`–`E6`)
+- **Part 4:** Open Authentication Standards (OAuth 2.0 roles, Authorization Code + PKCE `S256`, OIDC signed JWT ID Tokens, SAML vs. OAuth vs. OIDC, `E7`–`E8`)
+- **Part 5:** Overview of SSL / TLS (Record & Handshake sub-layers, TLS 1.2 `2-RTT` CBC vs. TLS 1.3 `1-RTT` ECDHE PFS + AEAD, key derivation, `E9`–`E10`)
+- **Part 6:** Overview of Pretty Good Privacy — PGP (5 Services, Sign → Compress → Hybrid Encrypt → Radix-64/Base64 + CRC-24, Public/Private Key Rings, Web of Trust, `E11`–`E12`)
+- **Part 7:** Unit 5 Printable Revision Cheat Sheet + verified RFC 4226 / RFC 7636 runnable Node snippet
+- **Part 8:** 5 Practice Problems (`P1`–`P5`, `Reveal`) & 6 Interactive Protocol Labs (STRIDE Planner, Biometrics Explorer, Live RFC 4226/6238 HOTP/TOTP Generator, PKCE `S256`/JWT Inspector, SSL/TLS Record Calculator, PGP Radix-64 & Web of Trust)
+- **Part 9:** 10-Mark Exam Question Bank (18 collapsible model scaffolds)
+- **Part 10:** Unit 5 Interactive Quiz (25 MCQs + 8 fresh verified numericals behind `"Start Quiz"`, hints & retry-wrong mode)

@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CNS Unit 5 — AppSec, Penetration Testing, SSO, Biometrics, OTP, OAuth/OIDC, SSL/TLS &amp; PGP</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
+
+      --hero: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      --sidebar-w: 288px;
+      --topbar-h: 56px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+
+      --blue: #60a5fa;
+      --blue-bg: rgba(37, 99, 235, 0.14);
+      --blue-border: rgba(96, 165, 250, 0.35);
+
+      --teal: #2dd4bf;
+      --teal-bg: rgba(20, 184, 166, 0.13);
+      --teal-border: rgba(45, 212, 191, 0.3);
+
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(251, 191, 36, 0.3);
+
+      --green: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(52, 211, 153, 0.32);
+
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(248, 113, 113, 0.32);
+
+      --purple: #a78bfa;
+      --purple-bg: rgba(139, 92, 246, 0.14);
+      --purple-border: rgba(167, 139, 250, 0.35);
+
+      --hero: linear-gradient(135deg, #020617 0%, #172554 55%, #1e40af 100%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 20px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 0.55rem; line-height: 1.32; color: var(--text); }
+    p { margin: 0 0 0.85rem; color: var(--text-soft); }
+    ul, ol { margin: 0.35rem 0 1rem; padding-left: 1.45rem; color: var(--text-soft); }
+    li { margin-bottom: 0.4rem; }
+
+    code, .math {
+      font-family: var(--mono);
+      font-size: 0.89em;
+      background: var(--subtle);
+      color: var(--blue);
+      padding: 0.1rem 0.38rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .formula {
+      font-family: var(--mono);
+      font-size: 0.93rem;
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--blue-border);
+      border-left: 4px solid var(--blue);
+      padding: 0.85rem 1.05rem;
+      border-radius: 7px;
+      margin: 0.75rem 0 1rem;
+      overflow-x: auto;
+      line-height: 1.78;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8rem 0 1.25rem;
+      font-size: 0.91rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.56rem 0.76rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .table-scroll { overflow-x: auto; margin-bottom: 0.7rem; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      background: var(--hero);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.82rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: var(--blue); }
+    .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-primary:hover { background: var(--blue); filter: brightness(1.08); }
+    .menu-btn { display: none; }
+
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: var(--topbar-h);
+      bottom: 0;
+      left: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.9rem 2rem;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    .prog-box {
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.65rem 0.78rem;
+      margin: 0.15rem 0.2rem 0.85rem;
+      font-size: 0.8rem;
+    }
+
+    .prog-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .prog-track { height: 7px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: var(--green); transition: width 0.2s ease; }
+
+    .nav-group-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0.6rem 0.5rem 0.4rem;
+    }
+
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.4rem 0.62rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      margin-bottom: 0.12rem;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover { background: var(--subtle); color: var(--blue); }
+    .nav-link.active { background: var(--blue-bg); color: var(--blue); font-weight: 700; border-left-color: var(--blue); }
+    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.38rem; }
+
+    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.8rem 2rem 4.5rem; }
+    .container { max-width: 890px; margin: 0 auto; }
+
+    .crumb-bar {
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .unit-super-heading {
+      background: var(--hero);
+      color: #fff;
+      border-radius: 14px;
+      padding: 1.85rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .unit-label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .unit-super-heading h1 { color: #fff; font-size: clamp(1.48rem, 2.6vw, 2rem); margin-bottom: 0.45rem; }
+    .unit-super-heading p { color: rgba(248, 250, 252, 0.92); margin-bottom: 1rem; font-size: 0.95rem; }
+
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+    .jump-chip {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .jump-chip:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .topic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.7rem 1.85rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .topic-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.05rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .marks-note {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+    }
+
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      padding: 0.22rem 0.6rem;
+      border-radius: 7px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .done-toggle input { accent-color: var(--green); cursor: pointer; }
+    .done-toggle.is-done { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+
+    .topic h3 { font-size: 1.08rem; margin-top: 1.45rem; margin-bottom: 0.5rem; color: var(--text); }
+    .topic h4 { font-size: 0.98rem; margin-top: 1rem; margin-bottom: 0.35rem; color: var(--blue); }
+
+    .callout {
+      border-radius: 8px;
+      padding: 0.92rem 1.1rem;
+      margin: 0.95rem 0 1.15rem;
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+    }
+
+    .callout-head {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.3rem;
+    }
+
+    .simple-box { background: var(--teal-bg); border-color: var(--teal-border); border-left-color: var(--teal); }
+    .simple-box .callout-head { color: var(--teal); }
+    .def-box, .remember-box { background: var(--purple-bg); border-color: var(--purple-border); border-left-color: var(--purple); }
+    .def-box .callout-head, .remember-box .callout-head { color: var(--purple); }
+    .exam-box { background: var(--amber-bg); border-color: var(--amber-border); border-left-color: var(--amber); }
+    .exam-box .callout-head { color: var(--amber); }
+    .mistake-box { background: var(--red-bg); border-color: var(--red-border); border-left-color: var(--red); }
+    .mistake-box .callout-head { color: var(--red); }
+    .check-box { background: var(--green-bg); border-color: var(--green-border); border-left-color: var(--green); }
+    .check-box .callout-head { color: var(--green); }
+
+    .diagram {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem;
+      margin: 0.95rem 0 1.2rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram svg {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 0.35rem;
+    }
+
+    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.45rem; font-weight: 600; }
+
+    details.solved-box {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 1.15rem 0;
+    }
+
+    details.solved-box summary.solved-head {
+      font-weight: 800;
+      color: var(--blue);
+      font-size: 0.98rem;
+      cursor: pointer;
+      list-style-position: inside;
+      margin-bottom: 0.55rem;
+    }
+
+    .solved-problem {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.78rem 0.98rem;
+      margin: 0.55rem 0 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .step {
+      margin-bottom: 0.75rem;
+      padding-left: 0.88rem;
+      border-left: 2px solid var(--blue-border);
+      line-height: 1.82;
+    }
+
+    .step-line { display: block; margin: 0.2rem 0; }
+
+    .final-ans {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.95rem;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: 7px;
+      font-weight: 700;
+      color: var(--green);
+      line-height: 1.8;
+    }
+
+    .code-wrap {
+      position: relative;
+      margin: 0.8rem 0 1.1rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.38rem 0.8rem;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      color: #93c5fd;
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+    .cheat-card { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.9rem 1.05rem; font-size: 0.89rem; }
+    .cheat-card h4 { margin-top: 0; font-size: 0.95rem; color: var(--blue); }
+
+    .practice-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 1rem 1.15rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .practice-ans { display: none; margin-top: 0.7rem; padding: 0.75rem 0.9rem; background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 7px; font-size: 0.92rem; }
+    .practice-ans.is-revealed { display: block; }
+
+    .lab-card { border: 1px solid var(--border-strong); border-radius: 10px; padding: 1.15rem 1.25rem; margin-bottom: 1.1rem; background: var(--bg); }
+    .lab-row { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: flex-end; margin: 0.65rem 0; }
+    .lab-field { display: flex; flex-direction: column; gap: 0.2rem; }
+    .lab-field label { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+    .lab-field input, .lab-field select {
+      padding: 0.4rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.88rem;
+    }
+    .lab-out {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.8rem 0.95rem;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      color: var(--text);
+    }
+
+    details.scaffold-card { border: 1px solid var(--border-strong); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.85rem; background: var(--bg); }
+    details.scaffold-card summary { font-weight: 800; color: var(--text); cursor: pointer; font-size: 0.98rem; }
+    .scaffold-list { margin: 0.6rem 0 0; padding-left: 1.35rem; font-size: 0.92rem; }
+
+    .quiz-card { background: var(--surface); border: 2px solid var(--blue-border); border-radius: 12px; padding: 1.65rem 1.8rem; margin-top: 2rem; }
+    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.85rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
+    .score-badge { font-family: var(--mono); font-weight: 800; font-size: 0.88rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .quiz-start-panel { text-align: center; padding: 2rem 1.25rem; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 10px; }
+    .is-hidden { display: none !important; }
+    .q-block { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.1rem; margin-bottom: 1rem; background: var(--bg); }
+    .q-block.is-right { background: var(--green-bg); border-color: var(--green-border); }
+    .q-block.is-wrong { background: var(--red-bg); border-color: var(--red-border); }
+    .q-text { font-weight: 700; margin-bottom: 0.65rem; color: var(--text); }
+    .q-opts { display: flex; flex-direction: column; gap: 0.4rem; }
+    .q-opt { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.48rem 0.7rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+    .q-opt:hover { border-color: var(--blue); }
+    .q-opt input { margin-top: 0.25rem; accent-color: var(--blue); }
+    .q-input { width: 230px; max-width: 100%; padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 0.95rem; }
+    .q-hint { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; background: var(--amber-bg); border: 1px solid var(--amber-border); font-size: 0.87rem; display: none; }
+    .q-hint.show { display: block; }
+    .q-feedback { margin-top: 0.65rem; padding: 0.6rem 0.8rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 0.9rem; display: none; }
+    .q-feedback.show { display: block; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+
+    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+    @media (max-width: 920px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
+      .content { margin-left: 0; padding: 1.2rem 1rem 4rem; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump, .crumb-bar, .quiz-start-panel, .done-toggle, .lab-card { display: none !important; }
+      .content { margin-left: 0; padding: 0; }
+      .container { max-width: 100%; }
+      .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topic, details.solved-box, .quiz-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">☰ Parts</button>
+      <a href="index.html" class="btn">← Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">CNS</span>
+        <span>Cryptography &amp; Network Security</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="printBtn" type="button">🖨️ Print / PDF</button>
+      <button class="btn" id="themeBtn" type="button">☀️ Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 5 Table of Contents">
+      <div class="prog-box">
+        <div class="prog-head">
+          <span>Unit 5 Progress</span>
+          <span id="u5ProgressText">0 / 11 parts</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="u5ProgressFill"></div></div>
+      </div>
+
+      <div class="nav-group-title">Unit 5 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 5 Overview &amp; Roadmap</a></li>
+        <li><a class="nav-link" href="#part-0">Part 0: Prerequisite Refresher</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: AppSec &amp; Pentest Ethics</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: AuthZ, Access Control &amp; SSO</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: Biometrics &amp; OTP (HOTP/TOTP)</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: OAuth 2.0, PKCE &amp; OIDC</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: Secure Sockets Layer (SSL / TLS)</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: Pretty Good Privacy (PGP)</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Unit 5 Printable Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: Practice &amp; 6 Protocol Labs</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: 10-Mark Exam Bank (18 Qs)</a></li>
+        <li><a class="nav-link" href="#part-10">Part 10: Unit 5 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>›</span>
+            <a id="branchCrumb" href="index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>›</span>
+            <strong style="color:var(--text);">CNS — Unit 5</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" id="u1Tab" href="cns.html">U1: Math/DES</a>
+            <a class="btn" id="u2Tab" href="cns-unit2.html">U2: AES/PKC</a>
+            <a class="btn" id="u3Tab" href="cns-unit3.html">U3: Hash/DSS</a>
+            <a class="btn" id="u4Tab" href="cns-unit4.html">U4: Attacks</a>
+            <a class="btn btn-primary" id="u5Tab" href="cns-unit5.html">U5: AppSec/SSL/PGP</a>
+          </div>
+        </div>
+
+        <section id="unit-5">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 5 • APPLICATION SECURITY, IDENTITY STANDARDS, SSL/TLS &amp; PGP</span>
+            <h1>Application Security, Penetration Testing, Authorization, SSO, Biometrics, OTP, OAuth/OIDC, SSL &amp; PGP</h1>
+            <p>
+              <strong>Unit 5 Syllabus:</strong> Introduction to Application Security and Penetration Testing. Authorization Mechanisms: Single Sign-On, Biometrics, OTP, Open Authentication Standards. Overview of Secure Sockets Layer (SSL) and Pretty Good Privacy (PGP).
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-0">P0: Prereqs</a>
+              <a class="jump-chip" href="#part-1">P1: AppSec/Pentest</a>
+              <a class="jump-chip" href="#part-2">P2: AuthZ/SSO</a>
+              <a class="jump-chip" href="#part-3">P3: Biometrics/OTP</a>
+              <a class="jump-chip" href="#part-4">P4: OAuth/OIDC</a>
+              <a class="jump-chip" href="#part-5">P5: SSL/TLS</a>
+              <a class="jump-chip" href="#part-6">P6: PGP</a>
+              <a class="jump-chip" href="#part-7">P7: Cheat Sheet</a>
+              <a class="jump-chip" href="#part-8">P8: Labs</a>
+              <a class="jump-chip" href="#part-9">P9: Exam Bank</a>
+              <a class="jump-chip" href="#part-10">P10: Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit Overview, Syllabus Mapping &amp; Consistent Notation</span>
+              <div class="title-meta">
+                <span class="marks-note">Capstone Architecture</span>
+              </div>
+            </div>
+
+            <div class="callout simple-box">
+              <span class="callout-head">How Unit 5 Ties All Five Units Together</span>
+              Unit 5 shifts from raw math and attacks to <strong>deployable real-world security engineering</strong>: designing and auditing software securely (<strong>Application Security &amp; Authorized Penetration Testing</strong>), controlling identity and permissions at scale (<strong>Access Control, SSO/SAML, Biometrics, HOTP/TOTP, OAuth 2.0 &amp; OpenID Connect</strong>), and seeing how symmetric AES, asymmetric RSA/ECDHE, HMAC, X.509 certificates, and compression combine cleanly inside the two most famous deployed protocols in networking history: <strong>SSL/TLS</strong> for web transport and <strong>PGP</strong> for end-to-end encrypted email.
+            </div>
+
+            <h3>Syllabus-to-Part Mapping</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Syllabus Topics Covered</th><th>Examples / RFC Checks</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 0</strong></td><td>Prerequisite Refresher (Hybrid Crypto, Symmetric/Asymmetric, Hash/Sig links)</td><td><code>E0</code></td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>Introduction to Application Security &amp; Penetration Testing (SDLC, STRIDE, SAST/DAST, Pentest Phases, Boxes, RoE)</td><td><code>E1</code>, <code>E2</code></td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Authorization Mechanisms &amp; Single Sign-On (DAC/MAC/RBAC/ABAC, SAML 2.0, Kerberos vs. Web SSO)</td><td><code>E3</code></td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>Biometrics (FAR, FRR, EER) &amp; OTP (HOTP RFC 4226 Dynamic Truncation, TOTP RFC 6238)</td><td><code>E4</code>, <code>E5</code>, <code>E6</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Open Authentication Standards (OAuth 2.0 Roles, Auth Code + PKCE `S256`, OpenID Connect JWT ID Token)</td><td><code>E7</code>, <code>E8</code></td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Overview of Secure Sockets Layer (SSL/TLS Record, Handshake, TLS 1.2 vs. TLS 1.3 PFS, Master Secret)</td><td><code>E9</code>, <code>E10</code></td></tr>
+                  <tr><td><strong>Part 6</strong></td><td>Overview of Pretty Good Privacy (PGP 5 Services, Sign → Compress → Hybrid Encrypt → Radix-64, Key Rings, Web of Trust)</td><td><code>E11</code>, <code>E12</code></td></tr>
+                  <tr><td><strong>Parts 7–10</strong></td><td>Printable Cheat Sheet, 5 Practice Problems, 6 Live Protocol Labs, 18 Exam Scaffolds, 33-Q Quiz</td><td><code>P1–P5</code>, <code>Q1–Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 0: PREREQUISITE REFRESHER
+               ============================================================== -->
+          <article class="topic" id="part-0">
+            <div class="topic-title">
+              <span>Part 0: Prerequisite Refresher (Crypto Building Blocks in Deployed Protocols)</span>
+              <div class="title-meta">
+                <span class="marks-note">Capstone Bridge (E0)</span>
+                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-0" /> Mark as done</label>
+              </div>
+            </div>
+
+            <div class="callout simple-box">
+              <span class="callout-head">Plain-English Bridge</span>
+              Every Unit 5 system is a curated assembly of bricks built earlier in Units 1–4. OTP tokens call HMAC (Unit 3); OIDC ID Tokens and SSL/TLS certificates verify RSA/ECDSA signatures over SHA-256 hashes (Units 2 &amp; 3); and both SSL/TLS and PGP combine fast symmetric encryption (AES/CAST-128) with public-key transport or ECDHE key agreement so gigabytes stream swiftly while setup remains secure.
+            </div>
+
+            <div class="callout remember-box">
+              <span class="callout-head">Unit 1–4 Quick Links</span>
+              <span class="step-line">• <a href="cns-unit2.html#part-3" style="color:var(--purple); font-weight:700;">Unit 2 Parts 3 &amp; 9 (Diffie-Hellman &amp; ECDHE):</a> Power Perfect Forward Secrecy in TLS 1.3.</span>
+              <span class="step-line">• <a href="cns-unit3.html#part-1" style="color:var(--purple); font-weight:700;">Unit 3 Part 1 (HMAC):</a> Core engine inside HOTP, TOTP, and TLS Record integrity checks.</span>
+              <span class="step-line">• <a href="cns-unit3.html#part-7" style="color:var(--purple); font-weight:700;">Unit 3 Part 7 (X.509 Certificates &amp; CA Chains vs. Web of Trust):</a> Central CA trust model drives TLS, while decentralized peer signing drives PGP.</span>
+              <span class="step-line">• <a href="cns-unit4.html#part-5" style="color:var(--purple); font-weight:700;">Unit 4 Parts 4–6 (Session Security, CSRF, SQLi, FIDO2):</a> Directly explain why AppSec SDLC, OAuth PKCE, and phishing-resistant MFA matter.</span>
+            </div>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E0 — Why Deployed Protocols (SSL/TLS &amp; PGP) Always Use Hybrid Cryptography</summary>
+              <div class="solved-problem">
+                <strong>Scenario:</strong> Encrypting a 50-MB attachment using pure RSA-2048 requires ~204,800 modular exponentiations, whereas AES-128 takes milliseconds—yet AES requires an agreed secret key first. Show how SSL/TLS and PGP combine both primitives cleanly.
+              </div>
+              <div class="step">
+                <strong>Stepwise Reasoning:</strong>
+                <span class="step-line">1. Generate a one-time random symmetric <strong>Session Key</strong> $K_s$ (128 or 256 bits).</span>
+                <span class="step-line">2. Protect bulk application bytes with fast authenticated symmetric cipher (e.g., `AES-GCM` in TLS 1.3, `AES/CAST-128` in PGP).</span>
+                <span class="step-line">3. Exchange or transport tiny $K_s$ ONLY once at connection/message setup via asymmetric cryptography (ECDHE in TLS 1.3; recipient public key `E(PU_B, K_s)` in PGP).</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: Hybrid crypto achieves public-key scalability with symmetric wire speed</div>
+                <div>Check: Pattern identical across both Part 5 (SSL/TLS) and Part 6 (PGP) ✓</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: APPLICATION SECURITY & PENETRATION TESTING
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: Application Security &amp; Penetration Testing</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: AppSec &amp; Pentesting</span>
+                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-1" /> Mark as done</label>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              <strong>Application Security (AppSec)</strong> is building a house with reinforced fireproof walls, inspected locks, and blueprints reviewed <em>before</em> construction starts (<strong>Secure SDLC</strong>). <strong>Penetration Testing</strong> is then hiring a licensed locksmith under a signed legal contract (<strong>Rules of Engagement</strong>) to audit whether any window latches were left unlocked—so engineers fix real weaknesses before criminals discover them.
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Application Security (AppSec):</strong> The disciplined set of architectural practices, threat modeling, coding standards, automated static/dynamic analysis, and runtime defenses embedded across the Software Development Lifecycle (SDLC) to prevent software flaws.</span>
+              <span class="step-line">• <strong>STRIDE Threat Model:</strong> Microsoft's mnemonic categorizing software design threats cleanly into six families: <em>Spoofing</em>, <em>Tampering</em>, <em>Repudiation</em>, <em>Information Disclosure</em>, <em>Denial of Service</em>, and <em>Elevation of Privilege</em>.</span>
+              <span class="step-line">• <strong>Penetration Testing (Pentesting):</strong> A structured, strictly <strong>authorized</strong> simulated security evaluation conducted within written scope to identify, validate business impact of, and prioritize remediation for weaknesses across applications or networks.</span>
+              <span class="step-line">• <strong>Rules of Engagement (RoE):</strong> The formal legal authorization document specifying target IP/URL scope, allowed testing windows, prohibited disruptive techniques, emergency contact escalation, and data-handling obligations prior to any testing.</span>
+            </div>
+
+            <h3>3. STRIDE Threat Modeling &amp; SAST / DAST AppSec Tooling</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>STRIDE Letter</th><th>Threat Property Violated</th><th>Primary AppSec Control</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>S — Spoofing</strong></td><td>Authentication</td><td>Strong auth (FIDO2, OIDC), TLS client/server identity</td></tr>
+                  <tr><td><strong>T — Tampering</strong></td><td>Integrity</td><td>HMAC, Digital Signatures, Prepared SQL, strict input validation</td></tr>
+                  <tr><td><strong>R — Repudiation</strong></td><td>Non-Repudiation</td><td>Immutable audit logs, Digital Signatures (Unit 3)</td></tr>
+                  <tr><td><strong>I — Information Disclosure</strong></td><td>Confidentiality</td><td>TLS 1.3, encryption at rest, minimal error responses, RBAC</td></tr>
+                  <tr><td><strong>D — Denial of Service</strong></td><td>Availability</td><td>Rate limiting, bounded queues, input length caps, Anycast</td></tr>
+                  <tr><td><strong>E — Elevation of Privilege</strong></td><td>Authorization</td><td>Server-side RBAC/ABAC checks on every endpoint, Least Privilege</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul>
+              <li><strong>SAST (Static Application Security Testing):</strong> White-box code analyzer inspecting source code or binaries <em>without running the app</em> (catches unsafe queries, hardcoded secrets early inside CI/CD).</li>
+              <li><strong>DAST (Dynamic Application Security Testing):</strong> Black-box analyzer testing a running staging application over HTTP/APIs (catches missing headers, CORS misconfigs, broken session flags).</li>
+            </ul>
+
+            <h3>4. Diagram: Five-Phase Penetration Testing Lifecycle &amp; SDLC Shift-Left</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 190" width="760" height="190" role="img" aria-label="Five-Phase Penetration Testing Methodology" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arrPt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/></marker>
+                </defs>
+                <rect x="14" y="28" width="132" height="72" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+                <text x="80" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">1. Pre-Engagement</text>
+                <text x="80" y="69" text-anchor="middle" font-size="9.5" fill="#334155">Written Permission,</text>
+                <text x="80" y="83" text-anchor="middle" font-size="9.5" fill="#334155">Scope &amp; RoE Contract</text>
+
+                <line x1="146" y1="64" x2="162" y2="64" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrPt)"/>
+
+                <rect x="165" y="28" width="132" height="72" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="231" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">2. Recon &amp; Discovery</text>
+                <text x="231" y="69" text-anchor="middle" font-size="9.5" fill="#334155">Architecture mapping,</text>
+                <text x="231" y="83" text-anchor="middle" font-size="9.5" fill="#334155">exposed assets &amp; APIs</text>
+
+                <line x1="297" y1="64" x2="313" y2="64" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrPt)"/>
+
+                <rect x="316" y="28" width="132" height="72" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+                <text x="382" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">3. Threat Analysis</text>
+                <text x="382" y="69" text-anchor="middle" font-size="9.5" fill="#334155">Identify flaws &amp;</text>
+                <text x="382" y="83" text-anchor="middle" font-size="9.5" fill="#334155">trust-boundary gaps</text>
+
+                <line x1="448" y1="64" x2="464" y2="64" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrPt)"/>
+
+                <rect x="467" y="28" width="132" height="72" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
+                <text x="533" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">4. Validated Impact</text>
+                <text x="533" y="69" text-anchor="middle" font-size="9.5" fill="#334155">Safe controlled proof</text>
+                <text x="533" y="83" text-anchor="middle" font-size="9.5" fill="#334155">(within RoE limits)</text>
+
+                <line x1="599" y1="64" x2="615" y2="64" stroke="#047857" stroke-width="1.6" marker-end="url(#arrPt)"/>
+
+                <rect x="618" y="28" width="128" height="72" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+                <text x="682" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">5. Report &amp; Retest</text>
+                <text x="682" y="69" text-anchor="middle" font-size="9.5" fill="#065f46">Risk ranking, fixes &amp;</text>
+                <text x="682" y="83" text-anchor="middle" font-size="9.5" fill="#065f46">remediation verification</text>
+
+                <rect x="14" y="118" width="732" height="56" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+                <text x="380" y="139" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Pentest Visibility Modes:  Black Box (0 Prior Docs)  |  Gray Box (Partial Credentials/Arch Docs)  |  White Box (Full Source + Configs)</text>
+                <text x="380" y="159" text-anchor="middle" font-size="10.5" fill="#334155">Legal Boundary: Testing without explicit signed Authorization &amp; RoE violates computer crime statutes globally.</text>
+              </svg>
+              <div class="diagram-caption">Fig 1.1 — Standard 5-phase Penetration Testing lifecycle, visibility models (Black/Gray/White Box), and legal Rules of Engagement.</div>
+            </div>
+
+            <h3>5. Vulnerability Assessment (VA) vs. Penetration Testing + Boxes Comparison</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Criterion</th><th>Vulnerability Assessment (VA)</th><th>Penetration Testing</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Primary Objective</strong></td><td>Broad automated inventory identifying potential known flaws</td><td>Targeted authorized validation proving real-world risk &amp; business impact</td></tr>
+                  <tr><td><strong>Methodology</strong></td><td>Automated scanners + config checks (high breadth, shallow depth)</td><td>Manual analysis + chained logic review + controlled validation (deep)</td></tr>
+                  <tr><td><strong>False Positives</strong></td><td>Higher (scanner may misflag patched controls)</td><td>Very low (testers verify actual exploitability safely)</td></tr>
+                  <tr><td><strong>Best Cadence</strong></td><td>Continuous / Weekly in CI/CD</td><td>Pre-major release / Annual compliance + Retest</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>6. Solved Examples (E1 – E2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E1 — STRIDE Threat Analysis &amp; Quantitative Risk Prioritization</summary>
+              <div class="solved-problem">
+                <strong>Given:</strong> A student portal exposes an API endpoint transferring scholarship balances. Threat modeling flags two findings: (A) Missing server-side ownership check on user IDs (Elevation of Privilege: Likelihood $L = 4/5$, Impact $I = 5/5$); (B) Verbose version header disclosure (Information Disclosure: $L = 2/5$, $I = 2/5$). Prioritize remediation using $Risk = L \times I$.
+              </div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. Score Finding A (`Elevation of Privilege`): $Risk_A = 4 \times 5 = \mathbf{20}$ (Critical). Violates Authorization (`STRIDE — E`). Fix immediately by enforcing session-derived user ID check and RBAC guard on server!</span>
+                <span class="step-line">2. Score Finding B (`Information Disclosure`): $Risk_B = 2 \times 2 = \mathbf{4}$ (Low). Fix in routine sprint by stripping server version header.</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Prioritize Finding A (Risk = 20) over Finding B (Risk = 4)</div>
+                <div>Verification: Maps STRIDE category E directly to least-privilege server-side authorization ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E2 — Choosing White-Box SAST vs. Gray-Box Pentest + RoE Scoping Case</summary>
+              <div class="solved-problem">
+                <strong>Scenario:</strong> A fintech team must audit a mobile API backend three weeks before launch. Compare Black-Box vs. Gray-Box testing under tight deadlines and list three mandatory clauses inside the Rules of Engagement (RoE).
+              </div>
+              <div class="step">
+                <strong>Stepwise Reasoning:</strong>
+                <span class="step-line">1. <strong>Visibility Choice:</strong> Under a 3-week deadline, <em>Gray-Box</em> + <em>SAST</em> provides far deeper coverage than pure Black-Box because providing staging accounts, OpenAPI specs, and test roles eliminates guessing endpoints, focusing tester effort on business logic and authorization checks.</span>
+                <span class="step-line">2. <strong>Mandatory RoE Clauses:</strong> (a) Explicit staging target domains/IP ranges (excluding third-party payment gateways), (b) Prohibition of destructive DoS load testing against shared databases, and (c) Emergency point-of-contact and confidentiality handling for sensitive test findings.</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: Gray-Box Pentest + SAST maximizes pre-release defect discovery inside legal RoE limits</div>
+                <div>Check: Aligns directly with Fig 1.1 Phases 1 and 5 ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 1)</span>
+              In 10-mark questions on Application Security / Penetration Testing, draw <strong>Fig 1.1 (5 Phases)</strong>, contrast <strong>Black/Gray/White Box</strong> + <strong>VA vs. Pentest</strong>, include the <strong>STRIDE</strong> table, and always highlight legal authorization (<strong>Rules of Engagement</strong>).
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes (Part 1)</span>
+              <span class="step-line">1. Treating Vulnerability Assessment (automated scanning) as synonymous with Penetration Testing (human-guided business-logic &amp; chained validation).</span>
+              <span class="step-line">2. Omitting Rules of Engagement / Authorization when writing pentest steps—authorization is what separates ethical testing from illegal intrusion.</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: AUTHORIZATION MECHANISMS & SINGLE SIGN-ON (SSO)
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: Authorization, Access Control Models &amp; Single Sign-On (SSO)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Authorization &amp; SSO</span>
+                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-2" /> Mark as done</label>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              At an airport, showing a valid passport at security proves <strong>Authentication</strong> ("Who is this person?"). Showing a boarding pass for Gate 12 proves <strong>Authorization</strong> ("Which planes and lounges may this person enter?"). With <strong>Single Sign-On (SSO)</strong>, instead of carrying 20 different airline badges for 20 campus buildings, a visitor verifies their identity once with one central campus Identity Office (`IdP`), which hands out signed digital day-passes (`SAML Assertions` or tokens) accepted by every authorized portal (`SP`).
+            </div>
+
+            <h3>2. Formal Definitions &amp; Access Control Models (DAC, MAC, RBAC, ABAC)</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Authentication (`AuthN`) vs. Authorization (`AuthZ`):</strong> <em>Authentication</em> establishes identity ("Who claims access?"); <em>Authorization</em> evaluates security policies to determine permitted resources and actions ("What may that verified identity read, modify, or execute?").</span>
+              <span class="step-line">• <strong>Single Sign-On (SSO):</strong> An authentication and federated session architecture enabling a user to log in once at a central <em>Identity Provider (IdP)</em> and access multiple independent <em>Service Providers (SPs)</em> without re-entering credentials.</span>
+              <span class="step-line">• <strong>SAML 2.0 (Security Assertion Markup Language):</strong> XML-based enterprise SSO standard exchanging cryptographically signed identity and attribute <em>Assertions</em> between an IdP and SP across browser redirects.</span>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Access Control Model</th><th>Rule Basis</th><th>Real-World Example</th><th>Strength / Trade-off</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>DAC</strong> (Discretionary)</td><td>Resource owner sets Read/Write/Exec ACLs</td><td>POSIX file `chmod 640`, Google Drive share</td><td>Flexible, but owners can accidentally over-share</td></tr>
+                  <tr><td><strong>MAC</strong> (Mandatory)</td><td>Central admin sets security labels (`Top Secret`, `Confidential`)</td><td>Military Bell-LaPadula / SELinux policies</td><td>No user override possible; rigid admin overhead</td></tr>
+                  <tr><td><strong>RBAC</strong> (Role-Based)</td><td>Permissions mapped to Roles (`Admin`, `Student`), not individuals</td><td>University ERP, AWS IAM Roles</td><td>Scales cleanly; adheres to Least Privilege</td></tr>
+                  <tr><td><strong>ABAC</strong> (Attribute-Based)</td><td>Dynamic policy rules on user/resource/time attributes</td><td>"Allow `dept=HR` ONLY during 09:00–17:00 from VPN"</td><td>Fine-grained context control; complex rules</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>3. Diagram: SAML 2.0 SP-Initiated Single Sign-On Flow</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 205" width="760" height="205" role="img" aria-label="SAML 2.0 Single Sign-On Architecture" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arrSso" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/></marker>
+                </defs>
+                <rect x="24" y="14" width="140" height="34" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="94" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">User Browser</text>
+
+                <rect x="305" y="14" width="150" height="34" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+                <text x="380" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">Service Provider (SP)</text>
+
+                <rect x="590" y="14" width="150" height="34" rx="7" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+                <text x="665" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">Identity Provider (IdP)</text>
+
+                <line x1="94" y1="48" x2="94" y2="195" stroke="#94a3b8" stroke-dasharray="4 3"/>
+                <line x1="380" y1="48" x2="380" y2="195" stroke="#94a3b8" stroke-dasharray="4 3"/>
+                <line x1="665" y1="48" x2="665" y2="195" stroke="#94a3b8" stroke-dasharray="4 3"/>
+
+                <line x1="94" y1="68" x2="375" y2="68" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrSso)"/>
+                <text x="235" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">1. Access App Resource (Unauthenticated)</text>
+
+                <line x1="380" y1="94" x2="99" y2="94" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arrSso)"/>
+                <text x="238" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">2. HTTP Redirect w/ SAML AuthnRequest → IdP</text>
+
+                <line x1="94" y1="122" x2="660" y2="122" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#arrSso)"/>
+                <text x="380" y="116" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">3. Auth at IdP (Password + MFA/SSO Cookie) → IdP Signs XML SAML Assertion (PR_IdP)</text>
+
+                <line x1="665" y1="152" x2="99" y2="152" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#arrSso)"/>
+                <text x="380" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">4. HTML Auto-POST SAMLResponse (Signed XML Assertion) Back via Browser</text>
+
+                <line x1="94" y1="182" x2="375" y2="182" stroke="#047857" stroke-width="1.7" marker-end="url(#arrSso)"/>
+                <text x="235" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">5. SP Verifies IdP Sig (PU_IdP) → Grants Access!</text>
+              </svg>
+              <div class="diagram-caption">Fig 2.1 — SAML 2.0 SP-Initiated Single Sign-On flow using cryptographically signed XML assertions from a central IdP.</div>
+            </div>
+
+            <h3>4. Advantages, Limitations &amp; Solved Example (E3)</h3>
+            <ul>
+              <li><strong>SSO Advantages:</strong> Eliminates password fatigue across dozens of apps, enforces unified MFA/password policies at one IdP, and instantly revokes access across all SPs when an employee departs.</li>
+              <li><strong>SSO Risk (Single Point of Compromise / Availability):</strong> Compromise of one user's central IdP account unlocks all linked SPs (making phishing-resistant MFA mandatory at the IdP!), and an IdP outage stalls logins everywhere unless replicated.</li>
+            </ul>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E3 — Enterprise SSO: Comparing Kerberos (LAN) vs. SAML 2.0 (Cloud Web) &amp; RBAC Check</summary>
+              <div class="solved-problem">
+                <strong>Scenario:</strong> A university runs on-premise Windows Active Directory labs alongside cloud LMS portals (`lms.cloud.edu`). Explain why Kerberos handles local lab logins while SAML 2.0 federates cloud access, and verify how RBAC enforces authorization inside the LMS.
+              </div>
+              <div class="step">
+                <strong>Stepwise Reasoning:</strong>
+                <span class="step-line">1. <strong>Local Labs (Kerberos / Symmetric KDC):</strong> Desktop clients inside the campus LAN talk directly to the Authentication Server (`AS`) and Ticket-Granting Server (`TGS`) over UDP/TCP port 88 using symmetric AES service tickets (Unit 3 Part 6).</span>
+                <span class="step-line">2. <strong>Cloud Web Portal (SAML 2.0):</strong> External browsers cannot open Kerberos ports across internet NAT firewalls; instead, the cloud SP redirects the user over HTTPS to the campus IdP, receives an XML SAML Assertion signed by `PR_IdP` containing `role=Instructor`, and verifies `PU_IdP` offline.</span>
+                <span class="step-line">3. <strong>Authorization Check (`RBAC`):</strong> Authentication proves `user=prof_sharma`; Authorization evaluates the `role=Instructor` assertion against LMS RBAC rules (allowing grade edits in CS-401 while denying university-wide payroll changes).</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: SAML federates identity across HTTPS origins; RBAC enforces Least Privilege locally inside each SP</div>
+                <div>Check: Clean separation of Authentication (IdP assertion) and Authorization (SP RBAC policy) ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 2)</span>
+              Always define <strong>Authentication vs. Authorization</strong> cleanly first, draw <strong>Fig 2.1 (SAML IdP ↔ Browser ↔ SP)</strong>, compare <strong>DAC/MAC/RBAC/ABAC</strong>, and note both advantages and single-point-of-failure trade-offs of SSO.
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes (Part 2)</span>
+              <span class="step-line">1. Equating Authentication (identity login) with Authorization (permission enforcement)—logged-in low-privilege users must still be blocked from admin APIs!</span>
+              <span class="step-line">2. Confusing SAML (XML-based HTTP-POST/Redirect assertions) with OAuth 2.0 / OIDC (JSON/JWT REST authorization &amp; identity).</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: BIOMETRICS & ONE-TIME PASSWORDS (OTP)
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: Biometrics &amp; One-Time Passwords (HOTP &amp; TOTP)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Biometrics, OTP</span>
+                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-3" /> Mark as done</label>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Classic security relies on three factors: <em>something you know</em> (password), <em>something you have</em> (<strong>OTP token / smartphone</strong>), and <em>something you are</em> (<strong>Biometrics</strong>). Static passwords leak easily via credential stuffing and reuse; an <strong>OTP generator</strong> works like two synchronized wristwatches spinning matching 6-digit passcodes every 30 seconds using a secret seed and HMAC-SHA1, while <strong>Biometrics</strong> measures physical or behavioral body traits matched against a calibrated tolerance threshold so neither legitimate users are blocked nor imposters accepted.
+            </div>
+
+            <h3>2. Formal Definitions &amp; Traits</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Biometrics:</strong> Automated identity verification measuring unique physiological traits (fingerprint minutiae, iris patterns, facial geometry, retina) or behavioral patterns (typing keystroke rhythm, voice cadence, gait) against an enrolled mathematical feature template.</span>
+              <span class="step-line">• <strong>FAR, FRR &amp; EER:</strong> <em>False Acceptance Rate (FAR)</em> is the fraction of unauthorized imposters wrongly matched as genuine; <em>False Rejection Rate (FRR)</em> is the fraction of genuine users wrongly denied; <em>Equal Error Rate (EER / Crossover Error Rate)</em> is the operating point where $\text{FAR} = \text{FRR}$ (lower EER indicates superior accuracy).</span>
+              <span class="step-line">• <strong>HOTP (RFC 4226):</strong> Event/counter-based One-Time Password computing $\text{HMAC-SHA1}(K, C)$ over an 8-byte synchronized counter $C$, reduced to 6–8 decimal digits via 31-bit <em>Dynamic Truncation</em>.</span>
+              <span class="step-line">• <strong>TOTP (RFC 6238):</strong> Time-based OTP extending HOTP by replacing counter $C$ with current time step $T = \lfloor (t - t_0) / X \rfloor$ (default $X = 30\text{ s}$).</span>
+            </div>
+
+            <h3>3. Diagram: Biometrics Threshold Trade-Off (FAR vs. FRR) &amp; HOTP Truncation Pipeline</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 205" width="760" height="205" role="img" aria-label="Biometrics FAR FRR EER Curve and RFC 4226 HOTP Dynamic Truncation" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left: FAR/FRR curve -->
+                <rect x="14" y="12" width="356" height="182" rx="9" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+                <text x="192" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">A. Biometric Threshold Trade-Off (FAR vs. FRR)</text>
+                <line x1="50" y1="158" x2="340" y2="158" stroke="#334155" stroke-width="1.5"/>
+                <line x1="50" y1="52" x2="50" y2="158" stroke="#334155" stroke-width="1.5"/>
+                <!-- FRR rises as threshold increases -->
+                <path d="M 55 152 Q 190 142 330 62" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+                <!-- FAR falls as threshold increases -->
+                <path d="M 55 62 Q 190 142 330 152" fill="none" stroke="#b91c1c" stroke-width="2.4"/>
+                <circle cx="192" cy="126" r="5" fill="#047857"/>
+                <line x1="192" y1="54" x2="192" y2="158" stroke="#047857" stroke-dasharray="4 3"/>
+                <text x="95" y="70" font-size="10.5" font-weight="800" fill="#b91c1c">FAR ↓</text>
+                <text x="295" y="72" font-size="10.5" font-weight="800" fill="#1d4ed8">FRR ↑</text>
+                <text x="192" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">Strictness Threshold τ →  (EER at Intersection)</text>
+
+                <!-- Right: HOTP/TOTP -->
+                <rect x="388" y="12" width="358" height="182" rx="9" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+                <text x="567" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">B. RFC 4226 / 6238 HOTP &amp; TOTP Computation</text>
+                <rect x="406" y="48" width="322" height="32" rx="6" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="567" y="68" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f172a">1. Counter C (or TOTP T = ⌊t / 30⌋ as 8-Byte Big-Endian)</text>
+
+                <rect x="406" y="88" width="322" height="32" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+                <text x="567" y="108" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1e3a8a">2. 20-Byte Digest HS = HMAC-SHA1(SharedSecret K, C)</text>
+
+                <rect x="406" y="128" width="322" height="54" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.4"/>
+                <text x="567" y="147" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">3. Dynamic Truncation: offset = HS[19] &amp; 0x0F</text>
+                <text x="567" y="164" text-anchor="middle" font-size="10.2" fill="#065f46">Code31 = Bytes[offset..offset+3] &amp; 0x7FFFFFFF</text>
+                <text x="567" y="177" text-anchor="middle" font-size="10.2" font-weight="800" fill="#065f46">6-Digit OTP = Code31 mod 10⁶</text>
+              </svg>
+              <div class="diagram-caption">Fig 3.1 — Biometric threshold FAR/FRR trade-off intersecting at EER (left) and RFC 4226/6238 HOTP/TOTP truncation pipeline (right).</div>
+            </div>
+
+            <h3>4. Formula Block (Biometrics &amp; RFC 4226/6238 OTP)</h3>
+            <div class="formula">
+              Biometrics Error Metrics:
+              <br/>  FAR (%) = (Imposters Falsely Accepted / Total Imposter Trials) × 100
+              <br/>  FRR (%) = (Genuine Users Falsely Rejected / Total Genuine Trials) × 100
+              <br/>  EER     = Point on ROC/DET curve where FAR(τ) == FRR(τ)
+              <br/><br/>HOTP (RFC 4226) &amp; TOTP (RFC 6238):
+              <br/>  TOTP Window Counter:   T = floor((t_unix - t₀) / X)    [standard: t₀ = 0, X = 30 seconds]
+              <br/>  HMAC Digest (20 bytes): HS = HMAC-SHA1(K, C_8bytes)    [or HMAC-SHA256/512 in TOTP]
+              <br/>  Dynamic Offset:        offset = HS[19] &amp; 0x0F          [range 0..15 from low 4 bits of last byte]
+              <br/>  31-Bit Integer Mask:   P = (HS[offset..offset+3] as uint32) &amp; 0x7FFFFFFF  [clears MSB sign bit!]
+              <br/>  d-Digit OTP:           OTP = P mod 10^d                [zero-padded to d=6 or d=8 digits]
+            </div>
+
+            <h3>5. Solved Examples (E4 – E6)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E4 — Biometrics FAR, FRR &amp; Threshold Behavior Numerical</summary>
+              <div class="solved-problem">
+                <strong>Given:</strong> An enterprise fingerprint gate runs a benchmark across $1,000$ genuine employee attempts (rejecting $25$ valid employees) and $1,000$ unauthorized imposter attempts (accepting $12$ imposters) at threshold $\tau_1$. Compute `FRR`, `FAR`, and state how tightening threshold $\tau_2 &gt; \tau_1$ shifts both rates.
+              </div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. False Rejection Rate: $\text{FRR} = \frac{25}{1000} \times 100\% = \mathbf{2.50\%}$.</span>
+                <span class="step-line">2. False Acceptance Rate: $\text{FAR} = \frac{12}{1000} \times 100\% = \mathbf{1.20\%}$.</span>
+                <span class="step-line">3. <strong>Threshold Effect ($\tau_2 &gt; \tau_1$):</strong> Requiring closer feature similarity cuts imposter entry (FAR decreases below $1.20\%$), while simultaneously rejecting more genuine users with slightly dry/shifted fingers (FRR rises above $2.50\%$).</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: FRR = 2.50% | FAR = 1.20% | Increasing τ lowers FAR and raises FRR</div>
+                <div>Privacy Note: Never store raw fingerprint images—store salted/cancelable templates + check liveness! ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E5 — Official RFC 4226 HOTP Dynamic Truncation Numerical (Verified Appendix D Vector)</summary>
+              <div class="solved-problem">
+                <strong>Given:</strong> Shared ASCII secret `K = "12345678901234567890"` and Counter `C = 0` (`0x0000000000000000`) yield the exact 20-byte RFC 4226 HMAC-SHA1 digest: `cc 93 cf 18 50 8d 94 93 4c 64 b6 5d 8b a7 66 7f b7 cd e4 b0`. Compute the 6-digit HOTP code step by step.
+              </div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. Inspect the 20th byte `HS[19] = 0xB0` (`1011 0000₂`). Take its lower 4 bits (`& 0x0F`): `offset = 0x0 = 0`.</span>
+                <span class="step-line">2. Extract 4 consecutive bytes starting at index `0` (`HS[0..3]`): `0xCC 93 CF 18`.</span>
+                <span class="step-line">3. Clear the top sign bit (`& 0x7FFFFFFF`) so all implementations yield an identical unsigned 31-bit integer:</span>
+                <span class="step-line">&nbsp;&nbsp;Notice top byte `0xCC = 1100 1100₂`; clearing bit 31 turns `0xCC` into `0x4C` (`0100 1100₂`).</span>
+                <span class="step-line">&nbsp;&nbsp;Result: `0x4C93CF18`.</span>
+                <span class="step-line">4. Convert hex `0x4C93CF18` to decimal:</span>
+                <span class="step-line">&nbsp;&nbsp;$4 \times 16^7 + 12 \times 16^6 + 9 \times 16^5 + 3 \times 16^4 + 12 \times 16^3 + 15 \times 16^2 + 1 \times 16 + 8 = \mathbf{1,284,755,224}$.</span>
+                <span class="step-line">5. Reduce modulo $10^6$ (take last 6 decimal digits): $1,284,755,224 \bmod 1,000,000 = \mathbf{755224}$.</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: offset = 0 → Masked 31-bit = 1,284,755,224 → 6-Digit HOTP = 755224</div>
+                <div>Verification: Exact RFC 4226 Appendix D Counter-0 test vector confirmed via Node crypto ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E6 — RFC 6238 TOTP Counter Window &amp; Remaining Lifetime Numerical</summary>
+              <div class="solved-problem">
+                <strong>Given:</strong> A TOTP authenticator app runs with standard $t_0 = 0$ and time step $X = 30\text{ s}$ at Unix timestamp $t = 1,700,000,055\text{ s}$. Calculate the current time-step counter $T$ passed into HMAC and how many seconds remain before the code rotates.
+              </div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. Integer division by $30$: $1,700,000,055 = (56,666,668 \times 30) + 15$.</span>
+                <span class="step-line">2. Thus time-step counter $T = \lfloor 1,700,000,055 / 30 \rfloor = \mathbf{56,666,668}$ (packed as 8-byte big-endian `0x000000000360B3AC`).</span>
+                <span class="step-line">3. Elapsed seconds inside current 30s bucket = $15\text{ s}$, leaving $30 - 15 = \mathbf{15\text{ seconds}}$ remaining until next code generation! (Servers allow $\pm 1$ window drift tolerance for clock skew.)</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: TOTP Window Counter T = 56,666,668 | Remaining Validity = 15 seconds</div>
+                <div>Security Note: App-based TOTP avoids SS7/SIM-swap interception risks common in SMS OTP ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 3)</span>
+              In Biometrics questions, ALWAYS draw <strong>Fig 3.1A (FAR vs. FRR intersection at EER)</strong> and highlight that biometrics verify identity probabilistically (threshold $\tau$) rather than as revocable secrets. For OTP questions, draw <strong>Fig 3.1B (HOTP/TOTP Dynamic Truncation)</strong> and mention `0x7FFFFFFF` + `mod 10⁶`.
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes (Part 3)</span>
+              <span class="step-line">1. Confusing FAR (imposter wrongly accepted — security risk!) with FRR (valid user wrongly blocked — usability friction!).</span>
+              <span class="step-line">2. Forgetting the `& 0x7FFFFFFF` sign-bit mask in RFC 4226 Dynamic Truncation (`0xCC93CF18` becomes negative `-862728424` in signed 32-bit math unless masked!).</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: OPEN AUTHENTICATION STANDARDS (OAuth 2.0, PKCE & OIDC)
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: Open Authentication Standards (OAuth 2.0, PKCE &amp; OpenID Connect)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Open Authentication Standards</span>
+                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-4" /> Mark as done</label>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Before open authorization standards existed, giving a third-party printing app access to vacation photos meant handing over an actual cloud password—letting that app delete the entire drive! <strong>OAuth 2.0</strong> works like a hotel valet key: the car owner (`Resource Owner`) authenticates directly with the security desk (`Authorization Server`), which hands the valet app (`Client`) a restricted temporary <strong>Access Token</strong> scoped strictly to driving (`scope=read:photos`) without ever revealing the master key! Adding <strong>OpenID Connect (OIDC)</strong> atop OAuth 2.0 adds a signed identity card (a **JWT ID Token**) confirming exactly <em>who</em> signed in.
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>OAuth 2.0 (RFC 6749):</strong> An open <em>authorization</em> framework allowing a user (<em>Resource Owner</em>) to grant a third-party application (<em>Client</em>) limited, revocable, scoped access to resources hosted on a <em>Resource Server</em> via tokens issued by an <em>Authorization Server</em>—without sharing credentials.</span>
+              <span class="step-line">• <strong>Authorization Code Flow + PKCE (RFC 7636):</strong> Recommended OAuth 2.0 flow pairing a short-lived authorization code with <em>Proof Key for Code Exchange (PKCE)</em>: client generates secret `code_verifier`, hashes it into `code_challenge = Base64URL(SHA256(code_verifier))`, and proves ownership during token exchange.</span>
+              <span class="step-line">• <strong>OpenID Connect (OIDC):</strong> A thin interoperable <em>authentication</em> layer built strictly on top of OAuth 2.0, returning a cryptographically signed <strong>ID Token</strong> in <strong>JSON Web Token (JWT)</strong> format (`Header.Payload.Signature`) alongside the OAuth Access Token.</span>
+              <span class="step-line">• <strong>JSON Web Token (JWT — RFC 7519):</strong> A compact Base64URL-encoded token consisting of three dot-separated segments (`Header.Payload.Signature`) signed via HMAC (`HS256`) or asymmetric RSA/ECDSA (`RS256` / `ES256`).</span>
+            </div>
+
+            <h3>3. Diagram: OAuth 2.0 Authorization Code + PKCE &amp; OIDC ID Token Flow</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="OAuth 2.0 Authorization Code PKCE and OIDC Flow Diagram" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arrOAuth" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/></marker>
+                </defs>
+                <rect x="20" y="14" width="145" height="36" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="92" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">Client App + User</text>
+
+                <rect x="305" y="14" width="165" height="36" rx="7" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+                <text x="387" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">AuthZ Server (IdP)</text>
+
+                <rect x="595" y="14" width="145" height="36" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+                <text x="667" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">Resource Server (API)</text>
+
+                <line x1="92" y1="50" x2="92" y2="205" stroke="#94a3b8" stroke-dasharray="4 3"/>
+                <line x1="387" y1="50" x2="387" y2="205" stroke="#94a3b8" stroke-dasharray="4 3"/>
+                <line x1="667" y1="50" x2="667" y2="205" stroke="#94a3b8" stroke-dasharray="4 3"/>
+
+                <line x1="92" y1="70" x2="382" y2="70" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrOAuth)"/>
+                <text x="238" y="64" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1e3a8a">1. AuthZ Req + scope=openid profile + code_challenge=SHA256(V) + state</text>
+
+                <line x1="387" y1="98" x2="97" y2="98" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#arrOAuth)"/>
+                <text x="238" y="92" text-anchor="middle" font-size="10.2" font-weight="700" fill="#5b21b6">2. User Logs In &amp; Consents → Redirect w/ single-use code + state</text>
+
+                <line x1="92" y1="128" x2="382" y2="128" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrOAuth)"/>
+                <text x="238" y="122" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1e3a8a">3. Back-Channel Token POST: code + raw code_verifier V (Checks SHA256(V)==challenge!)</text>
+
+                <line x1="387" y1="158" x2="97" y2="158" stroke="#047857" stroke-width="1.6" marker-end="url(#arrOAuth)"/>
+                <text x="238" y="152" text-anchor="middle" font-size="10.2" font-weight="700" fill="#047857">4. Returns Access Token (+ Refresh Token) + OIDC Signed JWT ID Token</text>
+
+                <line x1="92" y1="188" x2="662" y2="188" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrOAuth)"/>
+                <text x="377" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">5. API Call: Authorization: Bearer &lt;Access Token&gt;  (Scoped Read/Write)</text>
+              </svg>
+              <div class="diagram-caption">Fig 4.1 — OAuth 2.0 Authorization Code Flow with PKCE (preventing code interception) plus OIDC signed JWT ID Token.</div>
+            </div>
+
+            <h3>4. SAML 2.0 vs. OAuth 2.0 vs. OpenID Connect (OIDC) Comparison</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Feature</th><th>SAML 2.0</th><th>OAuth 2.0 (Pure)</th><th>OpenID Connect (OIDC)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Primary Purpose</strong></td><td>Authentication + Enterprise SSO</td><td><strong>Delegated Authorization</strong> (APIs)</td><td><strong>Authentication</strong> + SSO atop OAuth 2.0</td></tr>
+                  <tr><td><strong>Token / Format</strong></td><td>Signed XML Assertions</td><td>Opaque or JWT Access/Refresh Tokens</td><td>Signed <strong>JWT ID Token</strong> (`Header.Payload.Sig`)</td></tr>
+                  <tr><td><strong>Transport Style</strong></td><td>Browser XML POST / Redirect</td><td>HTTPS REST + JSON</td><td>HTTPS REST + JSON (mobile &amp; SPA friendly!)</td></tr>
+                  <tr><td><strong>Deprecated / Risk Note</strong></td><td>Requires strict XML Signature wrapping guards</td><td>Legacy <em>Implicit Flow</em> deprecated; enforce <strong>PKCE</strong></td><td>Verify `iss`, `aud`, `exp`, `nonce`, and `RS256/ES256` sig</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>5. Formula Block (PKCE S256 &amp; JWT Validation)</h3>
+            <div class="formula">
+              PKCE S256 (RFC 7636):
+              <br/>  code_verifier  = 43–128 high-entropy random chars ([A-Z, a-z, 0-9, '-', '.', '_', '~'])
+              <br/>  code_challenge = Base64URL_NoPad( SHA-256(ASCII(code_verifier)) )
+              <br/><br/>JWT / OIDC ID Token Verification:
+              <br/>  JWT = Base64URL(Header) || "." || Base64URL(Payload) || "." || Base64URL(Sig)
+              <br/>  Verify Sig over "Header.Payload" using IdP JWKS public key + check iss, aud, exp, nonce
+            </div>
+
+            <h3>6. Solved Examples (E7 – E8)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E7 — RFC 7636 PKCE `S256` Challenge Vector &amp; Interception Defense</summary>
+              <div class="solved-problem">
+                <strong>Given:</strong> A mobile app generates PKCE verifier `V = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"` (`43` chars, RFC 7636 Appendix B standard vector). Explain how `code_challenge` is computed and what happens if a rogue app intercepts `code` on the redirect URI.
+              </div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. Hash raw ASCII bytes of `V` via SHA-256 (`E9` engine from Unit 3) → 32 binary bytes.</span>
+                <span class="step-line">2. Encode those 32 bytes in URL-safe Base64 without `=` padding (`+ → -`, `/ → _`):</span>
+                <span class="step-line">&nbsp;&nbsp;`code_challenge = E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM`.</span>
+                <span class="step-line">3. Step 1 sends ONLY `code_challenge` (`method=S256`). Even if a rogue app hijacks the redirect URI `code` in Step 2, the attacker lacks the original random secret `V` (`43` high-entropy chars)! When submitting `code` to `/token`, the Authorization Server computes `Base64URL(SHA256(submitted_V))`, fails to match `code_challenge`, and rejects token issuance!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: code_challenge = E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM | Rogue code rejected</div>
+                <div>Verification: Exact RFC 7636 Appendix B test vector verified via Node crypto ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E8 — Distinguishing OAuth Access Token Misuse vs. Verified OIDC ID Token Login</summary>
+              <div class="solved-problem">
+                <strong>Scenario:</strong> A developer tries logging users in purely by checking whether `GET /userinfo` succeeded with an OAuth Access Token instead of verifying an OIDC JWT ID Token (`aud`, `iss`, `nonce`, signature). Identify the security risk and show how OIDC closes it.
+              </div>
+              <div class="step">
+                <strong>Stepwise Reasoning:</strong>
+                <span class="step-line">1. Because OAuth Access Tokens lack an explicit intended-client audience (`aud`) claim for login authentication, an attacker can take an Access Token issued to <em>EvilApp</em> by the same IdP and inject it into <em>TargetApp</em> (`confused deputy` token substitution!).</span>
+                <span class="step-line">2. OIDC fixes this cleanly by issuing a signed JWT <strong>ID Token</strong> explicitly carrying `"iss": "https://idp.example"`, `"sub": "user_42"`, `"aud": "TargetApp_ClientID"`, `"exp": ...`, and `"nonce": ...`.</span>
+                <span class="step-line">3. <em>TargetApp</em> verifies the `RS256`/`ES256` signature via IdP's published JWKS public key AND asserts `"aud" == TargetApp_ClientID`, instantly blocking token replay from other apps!</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: Always validate signed OIDC ID Token claims (`iss`, `aud`, `exp`, `nonce`) for authentication; reserve Access Tokens strictly for API scopes</div>
+                <div>Check: Uses `state` CSRF binding + `nonce` replay binding ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 4)</span>
+              In any 10-mark Open Authentication Standards answer, draw <strong>Fig 4.1 (Auth Code + PKCE Flow)</strong>, name all 4 OAuth roles (`Resource Owner`, `Client`, `Authorization Server`, `Resource Server`), explain WHY OAuth is authorization whereas OIDC adds JWT authentication, and include the OAuth/OIDC/SAML comparison table!
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes (Part 4)</span>
+              <span class="step-line">1. Calling OAuth 2.0 an authentication protocol (Pure OAuth 2.0 only delegates authorization scopes; <strong>OIDC</strong> adds the authentication identity layer).</span>
+              <span class="step-line">2. Failing to require `state` (prevents Login CSRF) or `PKCE` (prevents Authorization Code interception) or forgetting to verify JWT signatures against `alg=none` spoofing.</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: OVERVIEW OF SECURE SOCKETS LAYER (SSL / TLS)
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: Overview of Secure Sockets Layer (SSL / TLS)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Overview of SSL</span>
+                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-5" /> Mark as done</label>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Plain TCP carries web traffic like clear glass pipes anyone on the wire can read or alter. <strong>Secure Sockets Layer (SSL)</strong>—and its modern IETF successor <strong>Transport Layer Security (TLS)</strong>—wraps an armored, tamper-proof tunnel directly between TCP and HTTP (creating `HTTPS`). Every session starts with a rapid introduction and certificate handshake (like checking a server's notarized passport and agreeing on a fresh shared cipher key), after which the <strong>Record Protocol</strong> chops, seals (HMAC/AEAD), and encrypts every web packet transparently.
+            </div>
+
+            <h3>2. Formal Definitions &amp; Protocol Stack</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>SSL / TLS:</strong> A transport-layer cryptographic protocol family sitting directly above TCP and below application protocols (HTTP, SMTP, IMAP) providing end-to-end <em>Confidentiality</em>, <em>Data Integrity</em>, and <em>Server (and optional Mutual Client) Authentication</em>.</span>
+              <span class="step-line">• <strong>SSL/TLS Record Protocol:</strong> Lower SSL sub-layer encapsulating all higher handshake and application data through fragmentation, optional compression (removed in TLS 1.3), MAC/AEAD authentication, symmetric encryption, and a 5-byte Record Header.</span>
+              <span class="step-line">• <strong>SSL/TLS Handshake Protocol:</strong> Upper sub-layer negotiating protocol version, cipher suite, X.509 certificate verification, and shared secret derivation (`Pre-Master` → `Master Secret` → `Session Keys`) before application bytes flow.</span>
+            </div>
+
+            <h3>3. Diagram: SSL/TLS Layered Architecture &amp; Handshake Comparison (TLS 1.2 vs. TLS 1.3)</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="SSL TLS Stack and TLS 1.2 vs 1.3 Handshake" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arrTls" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/></marker>
+                </defs>
+                <!-- Left: SSL/TLS Protocol Stack -->
+                <rect x="14" y="12" width="248" height="200" rx="9" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.6"/>
+                <text x="138" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">A. SSL / TLS Sub-Layers</text>
+
+                <rect x="26" y="46" width="72" height="44" rx="5" fill="#ffffff" stroke="#6d28d9"/><text x="62" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">Handshake</text>
+                <rect x="102" y="46" width="72" height="44" rx="5" fill="#ffffff" stroke="#6d28d9"/><text x="138" y="65" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6">Change</text><text x="138" y="79" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6">CipherSpec</text>
+                <rect x="178" y="46" width="72" height="44" rx="5" fill="#ffffff" stroke="#6d28d9"/><text x="214" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">Alert (fatal)</text>
+
+                <rect x="26" y="100" width="224" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="138" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">SSL / TLS Record Protocol (AES/GCM)</text>
+
+                <rect x="26" y="144" width="224" height="28" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+                <text x="138" y="162" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">TCP Reliable Transport Layer</text>
+                <rect x="26" y="177" width="224" height="25" rx="5" fill="#f1f5f9" stroke="#64748b"/>
+                <text x="138" y="194" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">IP Network Layer</text>
+
+                <!-- Right: TLS 1.2 2-RTT vs TLS 1.3 1-RTT -->
+                <rect x="276" y="12" width="470" height="200" rx="9" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.6"/>
+                <text x="511" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">B. SSL/TLS 1.2 Handshake (2-RTT) vs. Modern TLS 1.3 (1-RTT + PFS)</text>
+
+                <rect x="292" y="48" width="215" height="150" rx="6" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="399" y="67" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">Classic SSLv3 / TLS 1.2 (2-RTT)</text>
+                <text x="302" y="87" font-size="9.8" font-weight="700" fill="#0f172a">1. ClientHello (Version, CipherSuites, R_c)</text>
+                <text x="302" y="105" font-size="9.8" font-weight="700" fill="#0f766e">2. ServerHello, X.509 Cert, ServerHelloDone</text>
+                <text x="302" y="123" font-size="9.8" font-weight="700" fill="#1e3a8a">3. ClientKeyExchange (Pre-Master)</text>
+                <text x="302" y="140" font-size="9.8" font-weight="700" fill="#1e3a8a">   + ChangeCipherSpec + Finished (MAC)</text>
+                <text x="302" y="158" font-size="9.8" font-weight="700" fill="#0f766e">4. Server ChangeCipherSpec + Finished</text>
+                <text x="302" y="182" font-size="9.5" font-weight="700" fill="#b45309">Key Deriv: PreMaster → Master → 4/6 Keys</text>
+
+                <rect x="518" y="48" width="214" height="150" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+                <text x="625" y="67" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">Modern TLS 1.3 (1-RTT Mandatory PFS)</text>
+                <text x="528" y="88" font-size="9.8" font-weight="700" fill="#0f172a">1. ClientHello + ECDHE key_share (gᵃ)</text>
+                <text x="528" y="108" font-size="9.8" font-weight="700" fill="#047857">2. ServerHello + key_share (gᵇ) +</text>
+                <text x="528" y="123" font-size="9.8" font-weight="700" fill="#047857">   Encrypted Cert + CertVerify Sig + Finished</text>
+                <text x="528" y="143" font-size="9.8" font-weight="700" fill="#065f46">3. Client Finished + Immediate HTTPS Data!</text>
+                <text x="528" y="167" font-size="9.5" font-weight="700" fill="#b91c1c">Removed: SSLv2/v3, RC4, DES, MD5,</text>
+                <text x="528" y="183" font-size="9.5" font-weight="700" fill="#b91c1c">RSA Key Transport (No PFS), Compression</text>
+              </svg>
+              <div class="diagram-caption">Fig 5.1 — SSL/TLS architecture showing Record &amp; Handshake sub-layers (left) and classic 2-RTT TLS 1.2 vs. streamlined 1-RTT TLS 1.3 (right).</div>
+            </div>
+
+            <h3>4. Record Protocol Steps &amp; Key Derivation</h3>
+            <ol>
+              <li><strong>Fragmentation:</strong> Splits outgoing application messages into blocks $\le 2^{14}$ bytes (16,384 B).</li>
+              <li><strong>Compression (Optional in Legacy SSL / Removed in TLS 1.3):</strong> Compressing before encrypting leaked plaintext via size differences (`CRIME` attack), hence TLS 1.3 prohibits record compression.</li>
+              <li><strong>Authenticate &amp; Encrypt:</strong> Legacy TLS 1.2 computes HMAC + encrypts (`AES-CBC`) or uses AEAD (`AES-GCM`); TLS 1.3 mandates exclusively AEAD ciphers (`AES-GCM`, `ChaCha20-Poly1305`).</li>
+              <li><strong>Record Header (5 bytes):</strong> Prepends `ContentType (1B)` + `Version (2B)` + `PayloadLength (2B)`.</li>
+            </ol>
+
+            <h3>5. Formula Block (Record Padding &amp; Key Hierarchy)</h3>
+            <div class="formula">
+              SSL/TLS CBC Record Size:
+              <br/>  PrePadBytes = Plaintext_Bytes + MAC_Bytes     [e.g., 20B for HMAC-SHA1, 32B for HMAC-SHA256]
+              <br/>  PadBytes    = BlockSize - (PrePadBytes mod BlockSize)    [1 .. BlockSize bytes; always ≥ 1 byte!]
+              <br/>  WireBytes   = Header(5B) + [ExplicitIV(16B if TLS 1.2 CBC)] + PrePadBytes + PadBytes
+              <br/><br/>Key Derivation Flow (TLS 1.2):
+              <br/>  Pre-Master Secret (48B RSA / ECDHE shared) + ClientRandom + ServerRandom
+              <br/>    → PRF → 48-Byte Master Secret → Expanded Key Block (Client/Server Write Keys + MACs + IVs)
+            </div>
+
+            <h3>6. Solved Examples (E9 – E10)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E9 — Computing Exact SSL/TLS Record Padding &amp; Final Wire Length</summary>
+              <div class="solved-problem">
+                <strong>Given:</strong> A 200-byte HTTP application chunk is protected under AES-128-CBC (`BlockSize = 16 B`) with HMAC-SHA1 (`20 B`). Calculate the mandatory padding bytes and total wire size (both classic SSL/TLS 1.0 format without explicit IV and TLS 1.2 explicit-IV CBC format).
+              </div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. Sum application payload + MAC: $200 + 20 = \mathbf{220\text{ bytes}}$.</span>
+                <span class="step-line">2. Remainder modulo 16: $220 = 13 \times 16 + 12$ ($220 \bmod 16 = 12$).</span>
+                <span class="step-line">3. Remaining padding bytes needed to reach next multiple of 16 ($224$): $16 - 12 = \mathbf{4\text{ bytes}}$ (`03 03 03 03`).</span>
+                <span class="step-line">4. Encrypted ciphertext body = $220 + 4 = 224\text{ bytes}$.</span>
+                <span class="step-line">5. Add 5-byte TLS Record Header: $224 + 5 = \mathbf{229\text{ bytes}}$ (or $229 + 16 = \mathbf{245\text{ bytes}}$ in TLS 1.2 CBC which prepends a 16-byte explicit IV).</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: 4 Padding Bytes → 229 Bytes (SSL/TLS 1.0) or 245 Bytes (TLS 1.2 Explicit-IV CBC)</div>
+                <div>Verification: 224 / 16 = 14 exact AES blocks ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E10 — Conceptual Case: Why TLS 1.3 Deprecated SSLv3, RSA Key Transport &amp; Compression</summary>
+              <div class="solved-problem">
+                <strong>Scenario:</strong> Compare how SSLv3 / legacy TLS 1.2 behaved versus TLS 1.3 (RFC 8446) on handshake latency, Forward Secrecy, and side-channel resilience (`POODLE`, `CRIME`, `Heartbleed`/key leak).
+              </div>
+              <div class="step">
+                <strong>Stepwise Reasoning:</strong>
+                <span class="step-line">1. <strong>Forward Secrecy:</strong> Legacy RSA Key Transport (`E(PU_server, PreMaster)`) lacked PFS—leaking the server's private key decrypted years of recorded traffic. TLS 1.3 removes RSA key transport completely, mandating ephemeral `ECDHE` / `DHE`.</span>
+                <span class="step-line">2. <strong>AEAD over MAC-then-Encrypt-CBC:</strong> SSLv3/TLS CBC padding suffered padding-oracle timing/error attacks (`POODLE`, `Lucky13`). TLS 1.3 requires AEAD (`AES-GCM` / `ChaCha20-Poly1305`), tying integrity tag and encryption atomically.</span>
+                <span class="step-line">3. <strong>Latency Drop:</strong> Speculatively sending the client `ECDHE key_share` directly inside `ClientHello` reduces setup from `2-RTT` down to `1-RTT` (or `0-RTT` resumption).</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: TLS 1.3 simultaneously tightens cryptography (mandatory PFS + AEAD) AND halves handshake round trips</div>
+                <div>Check: Directly integrates Unit 2 ECDHE + Unit 3 X.509/HMAC ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 5)</span>
+              Exams always ask for the **SSL/TLS Protocol Stack + Handshake Sequence**! Draw <strong>Fig 5.1</strong> clearly labeling Record vs. Handshake vs. ChangeCipherSpec vs. Alert, explain Pre-Master → Master Secret → Session Key derivation, and contrast TLS 1.2 (`2-RTT`) vs. TLS 1.3 (`1-RTT`, PFS mandatory).
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes (Part 5)</span>
+              <span class="step-line">1. Claiming SSL/TLS encrypts with RSA for every web packet (RSA/ECDSA signs certificates for authentication only; fast AES-GCM / ChaCha20 encrypts bulk HTTP records).</span>
+              <span class="step-line">2. Leaving SSLv3 / TLS 1.0 enabled for "compatibility"—allowing downgrade attacks like POODLE.</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: OVERVIEW OF PRETTY GOOD PRIVACY (PGP)
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: Overview of Pretty Good Privacy (PGP)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Overview of PGP</span>
+                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-6" /> Mark as done</label>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Web TLS protects emails only while flying between mail servers—leaving messages readable inside third-party mail inboxes. Created by Phil Zimmermann in 1991, <strong>Pretty Good Privacy (PGP)</strong> provides <strong>end-to-end security directly from Alice's computer to Bob's computer</strong> without needing any corporate central Certificate Authority! PGP signs the email, shrinks it via ZIP compression, locks it with a one-time symmetric session key sealed inside Bob's public key, and translates binary ciphertext into printable text (`Radix-64`) so any text-only email server delivers it undamaged.
+            </div>
+
+            <h3>2. Formal Definitions &amp; Five Core PGP Services</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Pretty Good Privacy (PGP / OpenPGP RFC 4880):</strong> An open hybrid cryptographic system providing end-to-end confidentiality, digital signature authentication, ZIP compression, email Radix-64 compatibility, and segmentation for electronic mail and file storage using a decentralized <em>Web of Trust</em>.</span>
+              <span class="step-line">• <strong>PGP Key Rings:</strong> Two local files maintained by every PGP node: the <em>Public Key Ring</em> (storing peer public keys, User IDs, Owner Trust, and Key Legitimacy) and the <em>Private Key Ring</em> (storing the user's own encrypted private keys locked under a salted SHA passphrase hash).</span>
+              <span class="step-line">• <strong>Web of Trust:</strong> Decentralized public-key verification model where users directly sign each other's keys (computing Key Legitimacy from accumulated `Marginal` / `Complete` Owner Trust weights) rather than trusting a single root CA hierarchy.</span>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>PGP Service</th><th>Algorithms Typically Used</th><th>Why Placed at This Exact Pipeline Stage</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. Authentication (Sign)</strong></td><td>SHA-256 / SHA-1 + RSA / DSS (`PR_A`)</td><td>Runs <strong>FIRST</strong> on uncompressed plaintext so recipient checks signature directly without re-running ZIP.</td></tr>
+                  <tr><td><strong>2. Confidentiality</strong></td><td>AES / CAST-128 / IDEA + RSA/ElGamal (`PU_B`)</td><td>One-time 128/256-bit session key encrypts compressed stream (`K_s` sealed with `PU_B`).</td></tr>
+                  <tr><td><strong>3. Compression</strong></td><td>ZIP (RFC 1951 DEFLATE)</td><td>Runs <strong>AFTER Sign, BEFORE Encrypt</strong> (ciphertext is incompressible random noise, AND shrinking removes statistical redundancy before encryption!).</td></tr>
+                  <tr><td><strong>4. Email Compatibility</strong></td><td><strong>Radix-64 (Base64 + CRC-24)</strong></td><td>Maps arbitrary 8-bit binary bytes into printable 6-bit ASCII (`A-Z, a-z, 0-9, +, /`) across legacy 7-bit SMTP links (`33%` size growth).</td></tr>
+                  <tr><td><strong>5. Segmentation</strong></td><td>Split / Reassemble at block limit</td><td>Divides oversized Radix-64 outputs below RFC 822 / SMTP server line-size caps (typically ~50,000 bytes).</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>3. Diagram: Complete PGP Transmission &amp; Reception Pipeline</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="PGP Sender Sign Compress Encrypt Radix-64 and Receiver Pipeline" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arrPgp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/></marker>
+                </defs>
+                <!-- SENDER (Top Row) -->
+                <rect x="14" y="10" width="732" height="96" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+                <text x="30" y="30" font-size="11.5" font-weight="800" fill="#1e3a8a">SENDER (Alice — Strict Order: Sign → Compress → Hybrid Encrypt → Radix-64):</text>
+
+                <rect x="26" y="42" width="115" height="50" rx="6" fill="#ffffff" stroke="#1d4ed8"/><text x="83" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Msg M +</text><text x="83" y="79" text-anchor="middle" font-size="10" fill="#1d4ed8">H(M) Sign(PR_A)</text>
+                <line x1="141" y1="67" x2="165" y2="67" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrPgp)"/>
+
+                <rect x="169" y="42" width="115" height="50" rx="6" fill="#f0fdfa" stroke="#0f766e"/><text x="226" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">ZIP Compress</text><text x="226" y="79" text-anchor="middle" font-size="9.5" fill="#334155">(M || Sig) shrunk</text>
+                <line x1="284" y1="67" x2="308" y2="67" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrPgp)"/>
+
+                <rect x="312" y="42" width="175" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/><text x="399" y="62" text-anchor="middle" font-size="10.8" font-weight="800" fill="#1e3a8a">E(K_s, Z) || E(PU_B, K_s)</text><text x="399" y="79" text-anchor="middle" font-size="9.5" fill="#334155">AES/CAST + RSA/ElGamal</text>
+                <line x1="487" y1="67" x2="511" y2="67" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrPgp)"/>
+
+                <rect x="515" y="42" width="215" height="50" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/><text x="622" y="63" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Radix-64 (Base64 + CRC24)</text><text x="622" y="79" text-anchor="middle" font-size="9.5" fill="#334155">Safe ASCII Mail (+ Segmented)</text>
+
+                <!-- RECEIVER (Bottom Row) -->
+                <rect x="14" y="116" width="732" height="98" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+                <text x="30" y="136" font-size="11.5" font-weight="800" fill="#047857">RECEIVER (Bob — Exact Reverse: Decode Radix-64 → Unwrap K_s → Decrypt → Unzip → Verify PU_A):</text>
+
+                <rect x="26" y="148" width="150" height="50" rx="6" fill="#ffffff" stroke="#047857"/><text x="101" y="169" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">1. Reassemble &amp;</text><text x="101" y="184" text-anchor="middle" font-size="9.5" fill="#334155">Decode Radix-64 + CRC</text>
+                <line x1="176" y1="173" x2="200" y2="173" stroke="#047857" stroke-width="1.6" marker-end="url(#arrPgp)"/>
+
+                <rect x="204" y="148" width="165" height="50" rx="6" fill="#ffffff" stroke="#047857"/><text x="286" y="169" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">2. Decrypt K_s (PR_B)</text><text x="286" y="184" text-anchor="middle" font-size="9.5" fill="#334155">Then D(K_s, Ciphertext)</text>
+                <line x1="369" y1="173" x2="393" y2="173" stroke="#047857" stroke-width="1.6" marker-end="url(#arrPgp)"/>
+
+                <rect x="397" y="148" width="145" height="50" rx="6" fill="#ffffff" stroke="#047857"/><text x="469" y="169" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">3. Decompress ZIP</text><text x="469" y="184" text-anchor="middle" font-size="9.5" fill="#334155">Recover (M || Sig_A)</text>
+                <line x1="542" y1="173" x2="566" y2="173" stroke="#047857" stroke-width="1.6" marker-end="url(#arrPgp)"/>
+
+                <rect x="570" y="148" width="160" height="50" rx="6" fill="#047857"/><text x="650" y="169" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">4. Verify Sig w/ PU_A</text><text x="650" y="184" text-anchor="middle" font-size="9.5" fill="#d1fae5">Authentic + Confidential ✓</text>
+              </svg>
+              <div class="diagram-caption">Fig 6.1 — Complete PGP transmission pipeline (Sign → ZIP → Session Key Encrypt → Radix-64) and inverse reception verification pipeline.</div>
+            </div>
+
+            <h3>4. Formula Block (Radix-64 Bit Expansion &amp; PGP Size Ratio)</h3>
+            <div class="formula">
+              Radix-64 (Base64) Encoding:
+              <br/>  Every 3 Binary Bytes (24 bits)  →  4 Printable ASCII Characters (6 bits each)
+              <br/>  Size Expansion Ratio            =  4 / 3 ≈ 1.333  (+33.3% inflation)
+              <br/>  Net Output After ZIP (ratio c)  =  Original_Size × c × (4 / 3)
+            </div>
+
+            <h3>5. Solved Examples (E11 – E12)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E11 — PGP Radix-64 Manual Encoding ("PGP" → "UEdQ") &amp; Net Compressed Size</summary>
+              <div class="solved-problem">
+                <strong>Given:</strong> (a) Manually convert the 3-character ASCII block `"PGP"` (`'P'=0x50, 'G'=0x47, 'P'=0x50`) into PGP Radix-64 (Base64 alphabet: `0–25=A–Z, 26–51=a–z, 52–61=0–9, 62=+, 63=/`). (b) Calculate final Radix-64 email size for a $120\text{ KB}$ document achieving $50\%$ ZIP compression.
+              </div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. Part (a) — Convert `"PGP"` to 24 binary bits:</span>
+                <span class="step-line">&nbsp;&nbsp;`'P' (80) = 01010000`, `'G' (71) = 01000111`, `'P' (80) = 01010000`.</span>
+                <span class="step-line">2. Regroup the 24 bits into four 6-bit indices:</span>
+                <span class="step-line">&nbsp;&nbsp;Group 1: `010100₂ = 20` → Base64 char **`U`** (0=A .. 20=U)</span>
+                <span class="step-line">&nbsp;&nbsp;Group 2: `000100₂ = 4` → Base64 char **`E`**</span>
+                <span class="step-line">&nbsp;&nbsp;Group 3: `011101₂ = 29` → Base64 char **`d`** (26=a, 27=b, 28=c, 29=d)</span>
+                <span class="step-line">&nbsp;&nbsp;Group 4: `010000₂ = 16` → Base64 char **`Q`**</span>
+                <span class="step-line">3. Result: `"PGP"` encodes cleanly to **`UEdQ`**!</span>
+                <span class="step-line">4. Part (b) — Size calculation: $120\text{ KB} \times 0.50\text{ (ZIP)} = 60\text{ KB}$; then apply $4/3$ Radix-64 inflation: $60 \times \frac{4}{3} = \mathbf{80\text{ KB}}$ (net $33.3\%$ smaller than raw original!).</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: (a) "PGP" → Radix-64 "UEdQ" | (b) 120 KB → 80 KB Net Email Output</div>
+                <div>Verification: Base64("PGP") == "UEdQ" in Node Buffer ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E12 — Conceptual Trace: Web of Trust vs. X.509 CA &amp; Why Compression Runs AFTER Signing</summary>
+              <div class="solved-problem">
+                <strong>Scenario:</strong> Explain (a) why PGP runs ZIP compression <em>after</em> Digital Signing and <em>before</em> Symmetric Encryption, and (b) how PGP Web of Trust validates Dave's public key using Trust Threshold (`1 Complete` or `2 Marginal` introducers).
+              </div>
+              <div class="step">
+                <strong>Stepwise Reasoning:</strong>
+                <span class="step-line">1. <strong>Why Sign BEFORE Compress:</strong> Signing raw `M` lets Bob store `(M, Sig)` separately and re-verify `M` anytime later without needing identical non-deterministic ZIP compression settings.</span>
+                <span class="step-line">2. <strong>Why Compress BEFORE Encrypt:</strong> Encrypted ciphertext resembles uniform random noise (uncompressible!), whereas compressing plaintext beforehand reduces file size AND strips linguistic redundancy prior to encryption.</span>
+                <span class="step-line">3. <strong>Web of Trust Calculation:</strong> Suppose Alice (`Ultimate Trust` in her own ring) sets `Marginal Trust` for Bob and `Marginal Trust` for Carol. Both Bob and Carol inspect Dave's passport offline and sign Dave's public key on Alice's ring. Under standard PGP defaults (`2 Marginal` signatures = `1 Full Legitimacy`), Alice accepts Dave's key as <strong>Valid</strong> without any centralized CA!</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: Exact pipeline ordering preserves ZIP ratio, security, and signature portability; Web of Trust removes central CA single points of failure</div>
+                <div>Check: Contrasts cleanly with TLS hierarchical CAs (Unit 3 Part 7 &amp; Part 5 above) ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 6)</span>
+              A classic 10-mark PGP question expects: (1) 5 PGP Services table (2M), (2) <strong>Fig 6.1 Sender/Receiver Pipeline</strong> explicitly showing Sign → Compress → Encrypt → Radix-64 and explaining WHY ZIP sits in the middle (`E12`) (4M), (3) Radix-64 `3B → 4B` math (`E11`) (2M), and (4) Public/Private Key Rings + decentralized <strong>Web of Trust</strong> vs. X.509 CA (2M).
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes (Part 6)</span>
+              <span class="step-line">1. Placing ZIP compression AFTER encryption (ciphertext is high-entropy pseudorandom data and will NOT shrink!).</span>
+              <span class="step-line">2. Saying PGP relies on central CAs like Verisign/Let's Encrypt (X.509 / S/MIME uses hierarchical CAs; PGP uses decentralized <strong>Web of Trust</strong>).</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: UNIT 5 PRINTABLE CHEAT SHEET
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Unit 5 Printable Revision Cheat Sheet</span>
+              <div class="title-meta">
+                <span class="marks-note">1-Page Rapid Formula &amp; Protocol Sheet</span>
+                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-7" /> Mark as done</label>
+              </div>
+            </div>
+
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>1. AppSec &amp; Penetration Testing</h4>
+                <span class="step-line"><strong>STRIDE:</strong> Spoofing, Tampering, Repudiation, Info Disclosure, DoS, Elevation of Privilege.</span>
+                <span class="step-line"><strong>SAST</strong> (static white-box code) vs. <strong>DAST</strong> (live staging HTTP/API).</span>
+                <span class="step-line"><strong>5 Pentest Phases:</strong> RoE Auth → Recon → Analysis → Safe Validation → Report + Retest.</span>
+                <span class="step-line"><strong>VA vs. Pentest:</strong> Breadth scanner vs. deep authorized risk validation.</span>
+              </div>
+
+              <div class="cheat-card">
+                <h4>2. Authorization &amp; SSO</h4>
+                <span class="step-line">AuthN ("who") ≠ AuthZ ("what permitted").</span>
+                <span class="step-line">Models: <strong>DAC</strong> (owner), <strong>MAC</strong> (labels), <strong>RBAC</strong> (roles), <strong>ABAC</strong> (context attrs).</span>
+                <span class="step-line"><strong>SAML 2.0:</strong> Signed XML Assertion (`IdP` → `Browser` → `SP`).</span>
+              </div>
+
+              <div class="cheat-card">
+                <h4>3. Biometrics &amp; RFC 4226 / 6238 OTP</h4>
+                <span class="step-line"><code>FAR ↓</code> / <code>FRR ↑</code> as threshold $\tau$ rises; intersection = <strong>EER</strong>.</span>
+                <span class="step-line">TOTP Window: <code>T = floor((t - t₀) / 30)</code></span>
+                <span class="step-line">Dynamic Truncation: <code>off = HS[19] &amp; 0x0F</code>; <code>(HS[off..off+3] &amp; 0x7FFFFFFF) mod 10^d</code></span>
+              </div>
+
+              <div class="cheat-card">
+                <h4>4. OAuth 2.0, PKCE &amp; OIDC</h4>
+                <span class="step-line">Roles: Owner, Client, AuthZ Server, Resource Server.</span>
+                <span class="step-line"><strong>PKCE `S256`:</strong> <code>Base64URL(SHA256(verifier))</code> blocks code theft.</span>
+                <span class="step-line"><strong>OIDC:</strong> Adds signed <strong>JWT ID Token</strong> (`iss`, `aud`, `exp`, `nonce`).</span>
+              </div>
+
+              <div class="cheat-card">
+                <h4>5. SSL / TLS Architecture</h4>
+                <span class="step-line">Sublayers: Handshake + ChangeCipherSpec + Alert over Record Protocol.</span>
+                <span class="step-line"><strong>TLS 1.2 (2-RTT)</strong> → <strong>TLS 1.3 (1-RTT, AEAD + ECDHE PFS only)</strong>.</span>
+                <span class="step-line">Record: <code>5B Header + (IV) + Msg + MAC + CBC Pad (1..16B)</code></span>
+              </div>
+
+              <div class="cheat-card">
+                <h4>6. Pretty Good Privacy (PGP)</h4>
+                <span class="step-line">Order: <strong>Sign (PR_A) → ZIP Compress → Encrypt (K_s, PU_B) → Radix-64</strong>.</span>
+                <span class="step-line">Radix-64 maps <code>3B → 4 ASCII chars</code> (<code>+33.3%</code>, `+CRC-24`).</span>
+                <span class="step-line">Decentralized <strong>Web of Trust</strong> + Public/Private Key Rings.</span>
+              </div>
+            </div>
+
+            <h3>Verified Runnable RFC Reference Check (HOTP RFC 4226 &amp; PKCE RFC 7636)</h3>
+            <div class="code-wrap">
+              <div class="code-head">
+                <span>verify_rfc_standards.js (Node built-in crypto)</span>
+                <button class="btn copy-code-btn" type="button" style="padding:0.2rem 0.55rem; font-size:0.75rem;">Copy Code</button>
+              </div>
+              <pre><code>const crypto = require("crypto");
+const hs = crypto.createHmac("sha1", "12345678901234567890").update(Buffer.alloc(8)).digest();
+const off = hs[19] &amp; 0x0f;
+const code31 = ((hs[off]&amp;0x7f)&lt;&lt;24) | (hs[off+1]&lt;&lt;16) | (hs[off+2]&lt;&lt;8) | hs[off+3];
+console.log("RFC 4226 HOTP(c=0):", String(code31 % 1000000).padStart(6, "0")); // -> 755224
+const pkce = crypto.createHash("sha256").update("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk").digest("base64url");
+console.log("RFC 7636 PKCE S256:", pkce); // -> E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM</code></pre>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: PRACTICE PROBLEMS & 6 INTERACTIVE PROTOCOL LABS
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: Practice Problems &amp; Interactive Protocol Labs</span>
+              <div class="title-meta">
+                <span class="marks-note">5 Problems + 6 Live Widgets</span>
+                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-8" /> Mark as done</label>
+              </div>
+            </div>
+
+            <h3>A. Five Practice Problems (Answers Hidden Until Reveal)</h3>
+            <div class="practice-card">
+              <strong>P1 (STRIDE Risk Prioritization):</strong> A threat review assigns Likelihood $L = 4$ and Impact $I = 5$ to a missing authorization check. Compute its risk score ($L \times I$) and identify its STRIDE category.<br/>
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="pa1" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="pa1">
+                $Risk = 4 \times 5 = \mathbf{20}$ (Critical). Breaking authorization corresponds to <strong>E — Elevation of Privilege</strong> in STRIDE!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P2 (Biometrics Error Rates):</strong> A biometric door rejects $16$ out of $800$ genuine employees and falsely admits $5$ out of $1,000$ imposters. Compute FRR (%) and FAR (%).<br/>
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="pa2" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="pa2">
+                $\text{FRR} = \frac{16}{800} \times 100\% = \mathbf{2.0\%}$; $\text{FAR} = \frac{5}{1000} \times 100\% = \mathbf{0.5\%}$.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P3 (HOTP Dynamic Truncation):</strong> Suppose the 20th HMAC-SHA1 byte `HS[19] = 0x1F`, so offset is `15`, and the 4 bytes starting at index `15` are `0x92345678`. Compute the 6-digit HOTP integer.<br/>
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="pa3" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="pa3">
+                Mask MSB sign bit: `0x92345678 &amp; 0x7FFFFFFF = 0x12345678`. Convert to decimal: `305,419,896`. Reduce mod $10^6$: **<code>419896</code>**.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P4 (TLS Exact Block-Boundary Padding Trap):</strong> A 128-byte TLS payload + 32-byte HMAC-SHA256 equals $160$ bytes (an exact multiple of 16-byte AES-CBC!). How many padding bytes and total wire bytes (with 5B header, no explicit IV) are transmitted?<br/>
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="pa4" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="pa4">
+                CBC padding MUST append at least 1 byte storing pad length (`BlockSize - (160 mod 16) = 16` full padding bytes `[0x0F..0x0F]`). Total $= 160 + 16 + 5 = \mathbf{181\text{ bytes}}$!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P5 (PGP Radix-64 + Compression Size):</strong> A $90\text{ KB}$ email shrinks by $40\%$ during PGP ZIP compression (`54 KB`) before Radix-64 encoding. Calculate the final ASCII message size.<br/>
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="pa5" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="pa5">
+                Compressed $= 90 \times 0.60 = 54\text{ KB}$. Radix-64 applies $4/3$ inflation: $54 \times \frac{4}{3} = \mathbf{72\text{ KB}}$.
+              </div>
+            </div>
+
+            <h3>B. Six Interactive Unit 5 Security &amp; Protocol Widgets</h3>
+
+            <div class="lab-card">
+              <strong>1. STRIDE Threat Prioritizer &amp; Pentest Scope Classifier</strong>
+              <div class="lab-row">
+                <div class="lab-field"><label>STRIDE Threat</label>
+                  <select id="stCat">
+                    <option value="S">S — Spoofing Identity</option>
+                    <option value="T">T — Data Tampering</option>
+                    <option value="R">R — Repudiation</option>
+                    <option value="I">I — Information Disclosure</option>
+                    <option value="D">D — Denial of Service</option>
+                    <option value="E" selected>E — Elevation of Privilege</option>
+                  </select>
+                </div>
+                <div class="lab-field"><label>Likelihood (1–5)</label><input id="stL" type="number" value="4" min="1" max="5" style="width:75px;" /></div>
+                <div class="lab-field"><label>Impact (1–5)</label><input id="stI" type="number" value="5" min="1" max="5" style="width:75px;" /></div>
+                <div class="lab-field"><label>Box Mode</label>
+                  <select id="stBox"><option value="Black">Black Box</option><option value="Gray" selected>Gray Box</option><option value="White">White Box (+SAST)</option></select>
+                </div>
+                <button class="btn btn-primary" id="stRunBtn" type="button">Assess Risk</button>
+              </div>
+              <div class="lab-out" id="stOut"></div>
+            </div>
+
+            <div class="lab-card">
+              <strong>2. Biometrics FAR / FRR / EER Benchmark Explorer</strong>
+              <div class="lab-row">
+                <div class="lab-field"><label>Genuine Trials</label><input id="bioG" type="number" value="1000" style="width:88px;" /></div>
+                <div class="lab-field"><label>False Rejects</label><input id="bioFR" type="number" value="25" style="width:80px;" /></div>
+                <div class="lab-field"><label>Imposter Trials</label><input id="bioI" type="number" value="1000" style="width:88px;" /></div>
+                <div class="lab-field"><label>False Accepts</label><input id="bioFA" type="number" value="12" style="width:80px;" /></div>
+                <button class="btn btn-primary" id="bioRunBtn" type="button">Compute FAR &amp; FRR</button>
+              </div>
+              <div class="lab-out" id="bioOut"></div>
+            </div>
+
+            <div class="lab-card">
+              <strong>3. Live RFC 4226 HOTP &amp; RFC 6238 TOTP Generator (Real HMAC-SHA1 Dynamic Truncation)</strong>
+              <div class="lab-row">
+                <div class="lab-field" style="flex:1; min-width:190px;"><label>Shared Secret K (ASCII)</label><input id="otpKey" type="text" value="12345678901234567890" style="width:100%;" /></div>
+                <div class="lab-field"><label>Counter / Epoch Mode</label>
+                  <select id="otpMode"><option value="hotp" selected>HOTP Counter C</option><option value="totp">TOTP Unix Time t (X=30s)</option></select>
+                </div>
+                <div class="lab-field"><label>Value (C or t)</label><input id="otpVal" type="number" value="0" style="width:130px;" /></div>
+                <button class="btn btn-primary" id="otpRunBtn" type="button">Generate OTP</button>
+              </div>
+              <div class="lab-out" id="otpOut"></div>
+            </div>
+
+            <div class="lab-card">
+              <strong>4. OAuth 2.0 PKCE `S256` Challenge Generator &amp; OIDC JWT Inspector</strong>
+              <div class="lab-row">
+                <div class="lab-field" style="flex:1; min-width:240px;"><label>PKCE code_verifier (43–128 chars)</label><input id="pkceIn" type="text" value="dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk" style="width:100%;" /></div>
+                <button class="btn btn-primary" id="pkceRunBtn" type="button">Compute S256 &amp; Sample JWT</button>
+              </div>
+              <div class="lab-out" id="pkceOut"></div>
+            </div>
+
+            <div class="lab-card">
+              <strong>5. SSL/TLS Record Padding &amp; Handshake Suite Inspector</strong>
+              <div class="lab-row">
+                <div class="lab-field"><label>App Data (B)</label><input id="tlsMsg" type="number" value="200" style="width:85px;" /></div>
+                <div class="lab-field"><label>MAC Size (B)</label>
+                  <select id="tlsMac"><option value="20" selected>20 B (HMAC-SHA1)</option><option value="32">32 B (HMAC-SHA256)</option><option value="16">16 B Tag (TLS 1.3 AEAD GCM)</option></select>
+                </div>
+                <div class="lab-field"><label>Protocol Mode</label>
+                  <select id="tlsVer"><option value="1.0">SSL/TLS 1.0 CBC</option><option value="1.2" selected>TLS 1.2 CBC (+16B Explicit IV)</option><option value="1.3">TLS 1.3 AEAD (0 CBC Pad!)</option></select>
+                </div>
+                <button class="btn btn-primary" id="tlsRunBtn" type="button">Compute TLS Record</button>
+              </div>
+              <div class="lab-out" id="tlsOut"></div>
+            </div>
+
+            <div class="lab-card">
+              <strong>6. PGP Radix-64 Encoder, ZIP Budget &amp; Web-of-Trust Checker</strong>
+              <div class="lab-row">
+                <div class="lab-field"><label>Sample Text</label><input id="pgpTxt" type="text" value="PGP" style="width:120px;" /></div>
+                <div class="lab-field"><label>Raw Mail (KB)</label><input id="pgpKB" type="number" value="120" style="width:85px;" /></div>
+                <div class="lab-field"><label>ZIP Ratio (%)</label><input id="pgpZip" type="number" value="50" min="10" max="100" style="width:80px;" /></div>
+                <div class="lab-field"><label>Peer Sigs (Complete / Marginal)</label>
+                  <select id="pgpWot"><option value="1c">1 Complete Trusted Signer</option><option value="2m" selected>2 Marginal Trusted Signers</option><option value="1m">Only 1 Marginal Signer</option></select>
+                </div>
+                <button class="btn btn-primary" id="pgpRunBtn" type="button">Run PGP Tools</button>
+              </div>
+              <div class="lab-out" id="pgpOut"></div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: 10-MARK EXAM QUESTION BANK (18 COLLAPSIBLE SCAFFOLDS)
+               ============================================================== -->
+          <article class="topic" id="part-9">
+            <div class="topic-title">
+              <span>Part 9: Exam Question Bank (18 × 10-Mark Answer Scaffolds)</span>
+              <div class="title-meta">
+                <span class="marks-note">18 Model Scaffolds</span>
+                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-9" /> Mark as done</label>
+              </div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Define Application Security and Secure SDLC. Explain STRIDE Threat Modeling with examples and controls.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> AppSec &amp; Shift-Left SSDLC definition (2M), Full 6-letter STRIDE table mapping security properties + controls (6M), Risk scoring example `E1` (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M): Explain the Penetration Testing methodology (5 Phases), Rules of Engagement (RoE), and Black/Gray/White Box modes.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Definition + mandatory legal Authorization / RoE (2M), <strong>Fig 1.1 Five-Phase Lifecycle Diagram</strong> (4M), Black vs. Gray vs. White Box + VA vs. Pentest table (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Distinguish Authentication vs. Authorization and compare DAC, MAC, RBAC, and ABAC access control models.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> AuthN vs. AuthZ distinction (2M), 4-row Comparison Matrix (DAC/MAC/RBAC/ABAC) with real-world usage &amp; Least Privilege (6M), Case trace `E3` (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M): What is Single Sign-On (SSO)? Draw and explain SAML 2.0 SP-Initiated SSO flow plus benefits and risks.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> SSO motivation &amp; IdP/SP roles (2M), <strong>Fig 2.1 SAML 2.0 5-Step Sequence Diagram</strong> (4M), Kerberos vs. SAML web comparison + IdP single-point-of-compromise mitigation (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Explain Biometric authentication (physiological vs. behavioral traits), FAR, FRR, EER curve, and template privacy.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Physiological vs. Behavioral traits + enrollment vs. matching (3M), <strong>Fig 3.1A FAR vs. FRR EER Curve</strong> + formulas (4M), `E4` threshold numerical + liveness/privacy note (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Describe One-Time Passwords (HOTP RFC 4226 and TOTP RFC 6238), explaining Dynamic Truncation with an example.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Why static passwords fail vs. OTP factors (2M), <strong>Fig 3.1B HOTP/TOTP Diagram</strong> + `0x7FFFFFFF` mask equations (4M), Verified numerical trace `E5`/`E6` + SIM-swap defense note (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Explain OAuth 2.0 architecture, 4 protocol roles, scopes, and why PKCE secures Authorization Code Flow.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Delegated authorization (`valet key`) + 4 roles (3M), <strong>Fig 4.1 Auth Code + PKCE Diagram</strong> + `S256` formula (5M), Why Implicit Flow was deprecated + `E7` (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M): Contrast SAML 2.0, OAuth 2.0, and OpenID Connect (OIDC), and explain the structure and verification of a JWT ID Token.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> OIDC identity layer on OAuth 2.0 (2M), JWT 3-part `Header.Payload.Signature` structure + `iss`/`aud`/`exp`/`nonce` (`E8`) (4M), Master 3-standard comparison table (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): Compare SAST, DAST, and Manual Pentesting inside an enterprise CI/CD AppSec pipeline.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Shift-left automation goals (2M), SAST (white-box code) vs. DAST (running staging black-box) vs. Manual business-logic review (5M), `E2` pre-release audit scenario (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Describe the SSL/TLS architecture, naming all sub-protocols, and trace the Record Protocol step by step.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Position between TCP &amp; App + <strong>Fig 5.1A Sub-Layers</strong> (4M), Record Protocol 4 steps (Fragment → [Compress] → MAC/AEAD → Encrypt + 5B Header) (4M), Record sizing calculation `E9` (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Draw and trace the complete SSL/TLS Handshake Protocol and contrast TLS 1.2 (2-RTT) vs. TLS 1.3 (1-RTT + PFS).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> <strong>Fig 5.1B Handshake Sequence</strong> (`ClientHello`, `ServerHello`, X.509 Cert, Key Exchange, `Finished` MAC) (5M), Master Secret key derivation (2M), TLS 1.3 security upgrades (`E10`) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M): Explain the 5 core services of Pretty Good Privacy (PGP) with algorithms and justify the Sign → Compress → Encrypt order.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Overview &amp; 5 Services Table (Authentication, Confidentiality, Compression, Radix-64, Segmentation) (4M), <strong>Fig 6.1 Complete Sender/Receiver Pipeline</strong> (4M), Proof why ZIP runs after Sign and before Encrypt (`E12`) (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Explain PGP Key Rings (Public &amp; Private Key Rings) and compare the PGP Web of Trust against hierarchical X.509 CAs.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Public Key Ring (`Owner Trust`, `Key Legitimacy`, `64b Key ID`) vs. Private Key Ring (salted passphrase encryption) (4M), Web of Trust threshold rules (`1 Complete` vs. `2 Marginal`, `E12`) (4M), PGP vs. X.509/S/MIME comparison (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M — Numerical): Given HMAC-SHA1 bytes or a TOTP Unix timestamp, compute the 6-digit OTP via Dynamic Truncation.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Show `offset = HS[19] &amp; 0x0F`, 4-byte extraction, `&amp; 0x7FFFFFFF` bitmask justification, decimal conversion, and `mod 10⁶` (`E5`/`E6`).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M — Numerical): Compute Biometric FAR/FRR rates and PGP Radix-64 ASCII encoding + compressed email size.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Evaluate `FRR` / `FAR` percentages (`E4`), manually convert 3 ASCII bytes into 4 6-bit Radix-64 characters (`E11`), and multiply `Orig × (1 - zip) × 4/3`.</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M — Numerical): Compute SSL/TLS 1.2 CBC record padding and total wire bytes, then contrast with TLS 1.3 AEAD overhead.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Apply `PrePad = Data + MAC`, `Pad = 16 - (PrePad mod 16)` (remembering full 16B pad on exact multiples like `P4`!), add 5B header + optional 16B explicit IV (`E9`).</li></ul></details>
+            <details class="scaffold-card"><summary>Q17 (10M): Contrast S/MIME (X.509) vs. OpenPGP for end-to-end email confidentiality and non-repudiation.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> S/MIME hierarchical CAs vs. PGP Web of Trust (4M), Similar hybrid session-key pipelines (3M), Deployment pros/cons across corporate vs. grassroots users (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q18 (10M — Capstone Architecture): Design an end-to-end enterprise identity + transport + email security blueprint using Unit 5 standards.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Web SSO (`OIDC` + `PKCE` + `FIDO2` / `TOTP` MFA) + `RBAC`/`ABAC` APIs + `TLS 1.3` transport + `PGP` / `S/MIME` mail + `STRIDE` &amp; authorized gray-box CI/CD pentest lifecycle.</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 10: UNIT 5 COMPREHENSIVE QUIZ (HIDDEN BEHIND START BUTTON)
+               ============================================================== -->
+          <section class="quiz-card" id="part-10">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 10: Unit 5 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 conceptual MCQs + 8 fresh verified numericals = 33 questions (hidden until clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-10" /> Mark as done</label>
+                <span class="score-badge" id="score-unit-5">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:56ch; margin:0 auto 1rem;">
+                Test mastery across Application Security (STRIDE, SAST/DAST), Penetration Testing Phases &amp; RoE, Authorization (RBAC/ABAC/SSO/SAML), Biometrics (FAR/FRR/EER), OTP (HOTP/TOTP), OAuth 2.0 PKCE &amp; OIDC JWTs, SSL/TLS, and PGP.
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 5 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">↑ Top</a>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 0. Branch Breadcrumb & 5-Unit Switcher Tabs (?branch=it|aids|cse) */
+      (function initNavContext() {
+        const LABELS = {
+          it: "IT (Information Technology)",
+          aids: "AIDS (AI & Data Science)",
+          cse: "CSE (Computer Science)"
+        };
+        const params = new URLSearchParams(window.location.search);
+        const key = (params.get("branch") || "it").toLowerCase();
+        const safeKey = LABELS[key] ? key : "it";
+        const crumb = document.getElementById("branchCrumb");
+        if (crumb) {
+          crumb.textContent = LABELS[safeKey];
+          crumb.href = `index.html#branch/${safeKey}`;
+        }
+        const ids = [["u1Tab","cns.html"],["u2Tab","cns-unit2.html"],["u3Tab","cns-unit3.html"],["u4Tab","cns-unit4.html"],["u5Tab","cns-unit5.html"]];
+        ids.forEach(([id, file]) => {
+          const el = document.getElementById(id);
+          if (el) el.href = `${file}?branch=${safeKey}`;
+        });
+      })();
+
+      /* 1. Theme Sync (Dark default if unset; respects saved cns_theme) */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      const sidebar = document.getElementById("sidebar");
+      const menuBtn = document.getElementById("menuBtn");
+
+      function setTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        themeBtn.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
+        try { localStorage.setItem("cns_theme", mode); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem("cns_theme");
+        if (saved === "light" || saved === "dark") setTheme(saved);
+        else setTheme("dark");
+      } catch (_) {
+        setTheme("dark");
+      }
+
+      themeBtn.addEventListener("click", () => {
+        setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+      menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+      sidebar.addEventListener("click", (e) => {
+        if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
+          sidebar.classList.remove("open");
+        }
+      });
+
+      /* 2. Active Scroll-Spy */
+      const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+      const targets = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                const match = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
+                if (match) match.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script>
+  <script src="unit5-interactive.js"></script>
+</body>
+</html>

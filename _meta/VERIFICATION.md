@@ -52,3 +52,26 @@ All quantitative calculations, probability bounds, protocol traces, timing/fault
 | `E15` | RSA Cryptographic Blinding | `n=55, e=3, d=27, M=9, r=3` | `r⁻¹=37`, `M'=23`, `S'=12`, unblinded `S=4 == 9^27 mod 55` | `verify_u4.js` | PASS |
 | `P1–P5` | Unit 4 Practice Problems | CAM `4096/1600`, Amp `4000/20`, DNS `1024/65536`, `2^24/4096`, Bellcore `n=55` | `2.56 s`, `200× / 1000 Mbps`, `1.5625%`, `4096/2048 s`, `gcd=5` | `verify_u4.js` | PASS |
 | `QN1–QN8` | Unit 4 Fresh Quiz Numericals | `16384/2048`, `2048/256`, `2800/40`, `16+15`, `10^6/(2*500)`, `10101₂`, `2⁻¹ mod 33`, `n=143, Sf=15, e=7, M=5` | `8`, `8`, `70`, `31`, `1000`, `21`, `17`, `11` | `verify_u4.js` | PASS |
+
+---
+
+# CNS Unit 5 — Verification Log
+
+All RFC test vectors, bitmasks, FAR/FRR/EER rates, TLS record lengths, PGP Radix-64 conversions, practice problems, and quiz numericals were verified by running Node.js (`verify_u5.js` against Node `crypto`).
+
+| Example / ID | Topic | Inputs | Verified Result | Script / Method | Status |
+|---|---|---|---|---|---|
+| `E1` | STRIDE Threat Risk Score | Asset risk matrix `L=4, I=5` & authorization controls | Risk score `20` mapped to threat controls | `verify_u5.js` | PASS |
+| `E2` | Black vs. White vs. Gray Box Pentest | Scope, SAST/DAST & authorized RoE workflow | Distinct SAST static source + DAST runtime validation | Methodology trace | PASS |
+| `E3` | SAML 2.0 SSO & RBAC/ABAC | SP-initiated SSO `AuthnRequest` + signed XML `Assertion` | Signed IdP assertion trusted offline by SP | Protocol trace | PASS |
+| `E4` | Biometrics FAR / FRR | `1,000` genuine (`25` rejects), `1,000` imposter (`12` accepts) | `FRR = 2.50%`, `FAR = 1.20%` | `verify_u5.js` | PASS |
+| `E5` | RFC 4226 HOTP Truncation | Secret `"12345678901234567890"`, Counter `0` | HMAC-SHA1 `cc93cf18...`, `offset=0`, masked `1284755224`, OTP=`755224` | `verify_u5.js` vs `crypto` | PASS |
+| `E6` | RFC 6238 TOTP Window | Unix `t=1700000055`, `X=30`, `t0=0` | `T = 56,666,668`, remaining validity `15 s` | `verify_u5.js` | PASS |
+| `E7` | RFC 7636 PKCE `S256` | Verifier `"dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"` | `"E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"` | `verify_u5.js` vs `crypto` | PASS |
+| `E8` | OAuth 2.0 vs. OIDC JWT | Auth Code interception vs. PKCE + JWT `Header.Payload.Sig` | PKCE blocks stolen auth code token exchange | Protocol trace | PASS |
+| `E9` | SSL/TLS 1.2 Record Size | `200B` data + `20B` SHA-1 MAC + AES-128-CBC (16B) | `4B` pad → `224B` cipher + `5B` hdr = `229B` (`245B` w/ 16B explicit IV) | `verify_u5.js` | PASS |
+| `E10` | TLS 1.2 vs. TLS 1.3 | Deprecated ciphers/RSA transport vs. TLS 1.3 `1-RTT` ECDHE | TLS 1.3 enforces AEAD + PFS + `0-RTT`/`1-RTT` handshake | Spec check | PASS |
+| `E11` | PGP Radix-64 & ZIP Size | `"PGP"` ASCII + `120 KB` msg (`50%` ZIP + `4/3` Radix-64) | `"UEdQ"`; `120 KB → 60 KB → 80 KB` | `verify_u5.js` | PASS |
+| `E12` | PGP Pipeline & Web of Trust | Sign → Compress → Encrypt order + `Complete`/`Marginal` weights | Signing before ZIP preserves unpadded verify + compression; Trust threshold check | Protocol trace | PASS |
+| `P1–P5` | Unit 5 Practice Problems | STRIDE `4×5`, Biometrics `16/800`, HOTP `0x92345678`, TLS pad `160B`, PGP `90KB×0.6` | `20`, `2.0% / 0.5%`, `419896`, `181B` (`16B` pad), `72 KB` | `verify_u5.js` | PASS |
+| `QN1–QN8` | Unit 5 Fresh Quiz Numericals | `15/500`, `10/2000`, `0x47&0x0F`, `0x81234567`, `1800095/30`, `300B*4/3`, `45KB*4/3`, `"CNS"` | `3`, `0.5`, `7`, `088743`, `60003`, `400`, `60`, `Q05T` | `verify_u5.js` | PASS |
