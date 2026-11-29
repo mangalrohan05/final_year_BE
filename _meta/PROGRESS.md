@@ -22,3 +22,27 @@
 | Part 10 | `cns-unit3.html#part-10` | 10-Mark Exam Question Bank (18 collapsible model scaffolds) | verified |
 | Part 11 | `cns-unit3.html#part-11` | Unit 3 Quiz (25 MCQs + 8 fresh numericals behind "Start Quiz") | verified |
 | Nav/Docs | `index.html`, `cns.html`, `cns-unit2.html`, `README.md` | Multi-unit navigation tabs, branch links, documentation | verified |
+
+---
+
+# CNS Unit 4 — Build Progress & Syllabus Mapping
+
+**Subject:** Cryptography and Network Security (CNS)
+**Unit:** Unit 4 — Security Attacks on Internet: HTTP Attacks, DNS Attacks, CSRF Attacks, Sniffers, ARP poisoning and MAC Flooding, Denial of Service, Session Hijacking, Social Engineering. SQL Injection, Phishing, Spoofing. Side-channel attacks.
+**Target File:** `cns-unit4.html` + `unit4-interactive.js`
+
+| Part | Anchor | Syllabus Topics Covered | Status |
+|---|---|---|---|
+| Overview | `#unit-overview` | Unit overview, OSI/TCP-IP layer attack map, study plan, notation box | verified |
+| Part 0 | `#part-0` | Prerequisite refresher (links to Units 1–3, encapsulation & trust boundaries, `E0`) | verified |
+| Part 1 | `#part-1` | Sniffers, ARP Poisoning & MAC Flooding (Layer-2 mechanisms, CAM math, DAI/802.1X, `E1`–`E2`) | verified |
+| Part 2 | `#part-2` | Spoofing & Denial of Service (IP/Email spoofing, SYN flood/cookies, DDoS amplification, BCP 38, `E3`–`E4`) | verified |
+| Part 3 | `#part-3` | DNS Attacks (Resolution, Cache Poisoning, Kaminsky, DNSSEC chain linking Unit 3, `E5`–`E6`) | verified |
+| Part 4 | `#part-4` | Session Hijacking & HTTP Attacks (Fixation, Prediction, Request Smuggling, Clickjacking, XSS mitigation, `E7`–`E8`) | verified |
+| Part 5 | `#part-5` | CSRF Attacks & SQL Injection (Confused Deputy, Synchronizer Token/`SameSite`, Prepared Statements, `E9`–`E10`) | verified |
+| Part 6 | `#part-6` | Social Engineering & Phishing (Cialdini principles, Spear/Whaling/BEC, SPF/DKIM/DMARC, FIDO2, `E11`–`E12`) | verified |
+| Part 7 | `#part-7` | Side-Channel Attacks (Timing, SPA/DPA Power, Cache, EM, Bellcore RSA-CRT Fault, Blinding, `E13`–`E15`) | verified |
+| Part 8 | `#part-8` | Unit 4 Printable Cheat Sheet & defensive runnable reference snippet | verified |
+| Part 9 | `#part-9` | 5 Practice Problems (`P1`–`P5`, Reveal) + 6 Interactive Defensive Labs | verified |
+| Part 10 | `#part-10` | 10-Mark Exam Question Bank (18 collapsible scaffolds) | verified |
+| Part 11 | `#part-11` | Unit 4 Interactive Quiz (25 MCQs + 8 fresh numericals behind `"Start Quiz"`) | verified |

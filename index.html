@@ -439,14 +439,15 @@
         cns: {
           code: "CNS",
           name: "Cryptography & Network Security",
-          desc: "Units 1, 2 & 3 Ready: Classical/DES/Modes/Number Theory, AES/RSA/ECC/Rabin, and Message Auth/MAC/HMAC/Hash/SHA/Signatures/DSS/Key Management & PKI.",
-          status: "Units 1–3 Live",
+          desc: "Units 1–4 Ready: Math & Symmetric Ciphers (Unit 1), AES & Public-Key Crypto (Unit 2), MAC/Hash/SHA/Signatures/PKI (Unit 3), and Internet & Side-Channel Security Attacks (Unit 4).",
+          status: "Units 1–4 Live",
           isLive: true,
           file: "cns.html",
           units: [
             { label: "Unit 1: Symmetric & Math", file: "cns.html", primary: false },
             { label: "Unit 2: AES & Public-Key", file: "cns-unit2.html", primary: false, progKey: "cns_u2_progress_v1", totalParts: 13 },
-            { label: "Unit 3: Auth, Hash & DSS", file: "cns-unit3.html", primary: true, progKey: "cns_u3_progress_v1", totalParts: 12 }
+            { label: "Unit 3: Auth, Hash & DSS", file: "cns-unit3.html", primary: false, progKey: "cns_u3_progress_v1", totalParts: 12 },
+            { label: "Unit 4: Security Attacks", file: "cns-unit4.html", primary: true, progKey: "cns_u4_progress_v1", totalParts: 12 }
           ]
         }
       };

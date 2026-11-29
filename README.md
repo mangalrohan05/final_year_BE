@@ -11,11 +11,11 @@ A clean, distraction-free **Final Year B.E. Study Hub** designed for 10-mark uni
 ```text
 Home (index.html) — Branches
   ├── IT (Information Technology)
-  │     └── CNS — Unit 1 (cns.html?branch=it), Unit 2 (cns-unit2.html?branch=it) & Unit 3 (cns-unit3.html?branch=it)
+  │     └── CNS — Unit 1 (`cns.html`), Unit 2 (`cns-unit2.html`), Unit 3 (`cns-unit3.html`) & Unit 4 (`cns-unit4.html`)
   ├── CSE (Computer Science & Engineering)
   │     └── (Subjects coming soon)
   ├── AIDS (Artificial Intelligence & Data Science)
-  │     └── CNS — Unit 1 (cns.html?branch=aids), Unit 2 (cns-unit2.html?branch=aids) & Unit 3 (cns-unit3.html?branch=aids)
+  │     └── CNS — Unit 1 (`cns.html`), Unit 2 (`cns-unit2.html`), Unit 3 (`cns-unit3.html`) & Unit 4 (`cns-unit4.html`)
   └── More branches (ECE, EEE, MECH, CIVIL — coming soon)
 ```
 
@@ -23,8 +23,8 @@ Home (index.html) — Branches
 
 ## Tech Stack
 
-- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive labs & quizzes powered by `unit2-interactive.js` and `unit3-interactive.js`).
-- Shared Dark/Light theme preference via `localStorage` (`cns_theme`), per-unit progress tracking (`cns_u2_progress_v1`, `cns_u3_progress_v1`), and Print/PDF-ready stylesheets.
+- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive labs & quizzes powered by `unit2-interactive.js`, `unit3-interactive.js`, and `unit4-interactive.js`).
+- Shared Dark/Light theme preference via `localStorage` (`cns_theme`), per-unit progress tracking (`cns_u2_progress_v1`, `cns_u3_progress_v1`, `cns_u4_progress_v1`), and Print/PDF-ready stylesheets.
 
 ---
 
@@ -74,3 +74,18 @@ Home (index.html) — Branches
 - **Part 9:** 5 Practice Problems (`Reveal`) & 6 Interactive Widgets (Real SHA-256 + Avalanche, HMAC-SHA256, Birthday Strength Calculator, DSA Sign/Verify, `k`-Reuse Key Extractor, Key-Explosion & Protocol Animator)
 - **Part 10:** 10-Mark Exam Question Bank (18 collapsible model scaffolds)
 - **Part 11:** Unit 3 Interactive Quiz (25 MCQs + 8 fresh verified numericals behind `"Start Quiz"`, hints & retry-wrong mode)
+
+### Cryptography & Network Security — Unit 4 (`cns-unit4.html` + `unit4-interactive.js`)
+- **Unit Overview & Roadmap:** Syllabus-to-part mapping, OSI/TCP-IP layer attack matrix, study plan, live progress bar
+- **Part 0:** Prerequisite Refresher (links to Units 1–3, protocol encapsulation & trust boundaries, `E0`)
+- **Part 1:** Sniffers, ARP Poisoning & MAC Flooding (promiscuous NIC, CAM table exhaustion math, DAI + DHCP Snooping, Port Security, `E1`–`E2`)
+- **Part 2:** Spoofing & Denial of Service (IP/MAC/Email spoofing, TCP SYN Flood & SYN Cookies, UDP Reflection-Amplification, BCP 38, Slowloris, `E3`–`E4`)
+- **Part 3:** DNS Attacks (Cache Poisoning, Kaminsky Attack, DNSSEC `RRSIG`/`DS` trust chain, Port Randomization, DoH/DoT, Hijacking vs. Tunneling, `E5`–`E6`)
+- **Part 4:** Session Hijacking & HTTP Attacks (Prediction, Fixation, Sniffing, HTTP Request Smuggling `CL.TE`, CRLF Splitting, Clickjacking & XSS mitigations, `E7`–`E8`)
+- **Part 5:** CSRF & SQL Injection (Confused Deputy, Synchronizer Token + `SameSite`, AST boundary failure & Prepared Statements, `E9`–`E10`)
+- **Part 6:** Social Engineering & Phishing (Cialdini's 6 triggers, Pretexting/Baiting/Tailgating, Spear/Whaling/Vishing/Smishing/BEC, SPF + DKIM + DMARC, origin-bound FIDO2 WebAuthn, `E11`–`E12`)
+- **Part 7:** Side-Channel Attacks (Timing, SPA/DPA Power, Cache Timing/AES-NI, EM/Acoustic, Bellcore RSA-CRT Fault Factorization, Montgomery Ladder, RSA Blinding, `E13`–`E15`)
+- **Part 8:** Unit 4 Printable Revision Cheat Sheet + verified defensive reference snippet (`constantTimeEqual` & Prepared Query binder)
+- **Part 9:** 5 Practice Problems (`P1`–`P5`, `Reveal`) & 6 Defensive Simulators (Layer-2 DAI/CAM, DDoS/SYN Backlog, DNS Risk/DNSSEC, SQL AST/CSRF Checker, Email Auth/Session Entropy, Side-Channel SPA & Bellcore Fault Lab)
+- **Part 10:** 10-Mark Exam Question Bank (18 collapsible model scaffolds)
+- **Part 11:** Unit 4 Interactive Quiz (25 MCQs + 8 fresh verified numericals behind `"Start Quiz"`, hints & retry-wrong mode)

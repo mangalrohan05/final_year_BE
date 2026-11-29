@@ -26,3 +26,29 @@ All calculations, bit manipulations, hashes, MACs, signatures, and protocol valu
 | `E19` | Hybrid Key Transport (`Sign + Encrypt`) | `Ks=7, (nA=33,eA=3,dA=7), (nB=55,eB=7,dB=23)` | `S=28 (<55), C=52`, decrypt `52^23=28`, verify `28^3=7` | `verify_u3.js` | PASS |
 | `P1–P5` | Practice Problems | 5 independent numerical problems | `P1: 76`, `P2: 1023 zeros / 3 blks`, `P3: 0x7e/0x5f`, `P4: r=8,s=5,v=8`, `P5: k=5,x=9` | `verify_u3.js` | PASS |
 | `QN1–QN8` | Unit 3 Quiz Numericals | 8 fresh numericals (`N=200 -> 19900`, etc.) | `0x77`, `47`, `2`, `12`, `8`, `3`, `7`, `19900` | `verify_u3.js` | PASS |
+
+---
+
+# CNS Unit 4 — Verification Log
+
+All quantitative calculations, probability bounds, protocol traces, timing/fault math, and defensive checks for Unit 4 were verified via Node.js (`verify_u4.js` using exact `BigInt` modular arithmetic and integer GCD).
+
+| Example / ID | Topic | Inputs | Verified Result | Script / Method | Status |
+|---|---|---|---|---|---|
+| `E1` | CAM Table MAC Flooding Capacity | `8,192` CAM entries, `2,000` fps, `64`-byte Ethernet frame | Fills in `4.096` s (`1.024 Mbps`) | `verify_u4.js` | PASS |
+| `E2` | ARP Poisoning vs. DAI | Gratuitous ARP reply claiming gateway IP; DAI bound check | Unbound MAC-IP pair dropped against DHCP Snooping table | Protocol trace | PASS |
+| `E3` | SYN Flood Backlog Saturation | `1024`-slot backlog, `75` s timeout, `500` SYN/s | Min sustain `13.65 SYN/s` (`~6.55 kbps`); `500/s` fills in `2.048 s` | `verify_u4.js` | PASS |
+| `E4` | DNS Reflection Amplification | `64`-byte request, `3200`-byte response, `20 Mbps` uplink | Amplification factor `50×`; victim load `1,000 Mbps` (`1 Gbps`) | `verify_u4.js` | PASS |
+| `E5` | DNS Cache Poisoning Probability | `TXID=65,536`, `Ports=64,512`, `k=500` guesses | Fixed port `0.763%`; Port-rand space `4,227,858,432`, `P=1.183e-7` | `verify_u4.js` | PASS |
+| `E6` | Kaminsky Attack vs. DNSSEC | Random nonce subdomain query bypasses cached TTL | Stopped by DNSSEC `RRSIG` / `DS` signature validation | Protocol trace | PASS |
+| `E7` | Session Token Entropy Work | `32`-bit @ `100k/s` vs `128`-bit @ `1M/s` | `32`-bit avg `21,474.8 s` (`5.97 hr`); `128`-bit avg `5.39e24 yr` | `verify_u4.js` | PASS |
+| `E8` | `CL.TE` HTTP Request Smuggling & Session Fixation | Proxy uses `Content-Length`, Backend uses `Transfer-Encoding` | Header desync neutralized via strict HTTP/2 & ambiguous-header rejection | Conceptual trace | PASS |
+| `E9` | CSRF Ambient Cookie vs. Synchronizer Token | Cross-origin state-changing request vs. per-session random CSRF token | Missing/mismatched hidden form/header token rejected (`403 Forbidden`) | Defense trace | PASS |
+| `E10` | SQL Injection Boundary vs. Prepared Statements | Untrusted input parsed inside concatenated SQL string vs. bound parameter | Parameterized driver treats input strictly as scalar data literal | Defense trace | PASS |
+| `E11` | BEC & Spear-Phishing Header Inspection | Lookalike domain (`paypa1` / wrong SPF+DKIM domain) | DMARC policy fails both SPF alignment and DKIM signature match | Auth trace | PASS |
+| `E12` | AiTM OTP Proxy vs. FIDO2 WebAuthn | Legacy 6-digit OTP vs. Origin-bound FIDO2 challenge | FIDO2 signs TLS origin domain, rejecting phishing proxy mismatch | Protocol check | PASS |
+| `E13` | Side-Channel SPA / Timing Trace | Trace `[Init=1, SM, S, SM, SM]`, `M=2, n=55` | Recovers binary `11011₂ = d = 27`; `2^27 mod 55 = 18` | `verify_u4.js` | PASS |
+| `E14` | Bellcore RSA-CRT Fault Attack | `p=7, q=11, n=77, e=13, d=37, M=15, sq'=6` | `S_good=71`, `S_fault=50`, `S_fault^13 mod 77=29`, `gcd(14, 77)=7=p` | `verify_u4.js` | PASS |
+| `E15` | RSA Cryptographic Blinding | `n=55, e=3, d=27, M=9, r=3` | `r⁻¹=37`, `M'=23`, `S'=12`, unblinded `S=4 == 9^27 mod 55` | `verify_u4.js` | PASS |
+| `P1–P5` | Unit 4 Practice Problems | CAM `4096/1600`, Amp `4000/20`, DNS `1024/65536`, `2^24/4096`, Bellcore `n=55` | `2.56 s`, `200× / 1000 Mbps`, `1.5625%`, `4096/2048 s`, `gcd=5` | `verify_u4.js` | PASS |
+| `QN1–QN8` | Unit 4 Fresh Quiz Numericals | `16384/2048`, `2048/256`, `2800/40`, `16+15`, `10^6/(2*500)`, `10101₂`, `2⁻¹ mod 33`, `n=143, Sf=15, e=7, M=5` | `8`, `8`, `70`, `31`, `1000`, `21`, `17`, `11` | `verify_u4.js` | PASS |

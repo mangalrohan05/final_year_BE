@@ -762,6 +762,7 @@
             <a class="btn" id="u1Tab" href="cns.html">Unit 1: Symmetric &amp; Math</a>
             <a class="btn" id="u2Tab" href="cns-unit2.html">Unit 2: AES &amp; Public-Key</a>
             <a class="btn btn-primary" id="u3Tab" href="cns-unit3.html">Unit 3: Auth, Hash &amp; DSS</a>
+            <a class="btn" id="u4Tab" href="cns-unit4.html">Unit 4: Security Attacks</a>
           </div>
         </div>
 
@@ -2802,9 +2803,11 @@ console.log("HMAC('KEY','MSG'):", crypto.createHmac("sha256", "KEY").update("MSG
         const u1 = document.getElementById("u1Tab");
         const u2 = document.getElementById("u2Tab");
         const u3 = document.getElementById("u3Tab");
+        const u4 = document.getElementById("u4Tab");
         if (u1) u1.href = `cns.html?branch=${safeKey}`;
         if (u2) u2.href = `cns-unit2.html?branch=${safeKey}`;
         if (u3) u3.href = `cns-unit3.html?branch=${safeKey}`;
+        if (u4) u4.href = `cns-unit4.html?branch=${safeKey}`;
       })();
 
       /* 1. Theme Sync (Dark default if unset; respects saved cns_theme) */
