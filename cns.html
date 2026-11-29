@@ -827,6 +827,7 @@
           <div class="unit-tabs">
             <a class="btn btn-primary" id="u1Tab" href="cns.html">Unit 1: Symmetric &amp; Math</a>
             <a class="btn" id="u2Tab" href="cns-unit2.html">Unit 2: AES &amp; Public-Key</a>
+            <a class="btn" id="u3Tab" href="cns-unit3.html">Unit 3: Auth, Hash &amp; DSS</a>
           </div>
         </div>
 
@@ -2931,8 +2932,10 @@
         }
         const u1 = document.getElementById("u1Tab");
         const u2 = document.getElementById("u2Tab");
+        const u3 = document.getElementById("u3Tab");
         if (u1) u1.href = `cns.html?branch=${safeKey}`;
         if (u2) u2.href = `cns-unit2.html?branch=${safeKey}`;
+        if (u3) u3.href = `cns-unit3.html?branch=${safeKey}`;
       })();
 
       /* 1. Theme & Mobile Sidebar */

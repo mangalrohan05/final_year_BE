@@ -1,0 +1,28 @@
+# CNS Unit 3 — Verification Log
+
+All calculations, bit manipulations, hashes, MACs, signatures, and protocol values were verified by running Node.js (`verify_u3.js` using exact `BigInt` modular arithmetic and cross-checked against Node built-in `crypto`).
+
+| Example / ID | Topic | Inputs | Verified Result | Script / Method | Status |
+|---|---|---|---|---|---|
+| `E0a, E0b` | DSA Subgroup Generator | `(p=23,q=11,h=2)` and `(p=103,q=17,h=3)` | `g=4` (`4^11≡1 mod 23`); `g=8` (`8^17≡1 mod 103`) | `verify_u3.js` (`modPow`) | PASS |
+| `E1` | HMAC-SHA256 & Padding | Key=`"KEY"`, Msg=`"MSG"` | `K^+ ^ ipad = 7d 73 6f 36...`, `opad = 17 19 05 5c...`, inner=`fd4ed5e6...`, final=`3685b83e76c8315a6a8b9efda646072b6ba21e720b13f916c09e94fbcf593b18` | `verify_u3.js` vs `crypto.createHmac` | PASS |
+| `E2` | 8-bit CBC-MAC Forgery | `E(x)=(5x+17)&0xFF`, `X1=0x10` | `T1=0x61`, forged `X2=X1^T1=0x71`, `MAC(X1||X2)=0x61=T1` | `verify_u3.js` | PASS |
+| `E3` | HMAC Security & Replay Case | Naive `H(K||M)` vs `HMAC(K,M)` + Nonce | Length-extension blocked by outer pass; replay stopped by fresh nonce/seq | Protocol analysis | PASS |
+| `E4` | Birthday Paradox | 23-person room; `n=32,64,128,160,256`-bit digests | `P(23)=50.73%`; 50% collision `k ≈ 7.72e4, 5.06e9, 2.17e19, 1.42e24, 4.01e38` | `verify_u3.js` | PASS |
+| `E5` | SHA-256 / MD Padding | `L=1000` bits and boundary `L=448` bits | `L=1000 -> 471 zeros (3 blocks)`; `L=448 -> 511 zeros (2 blocks)` | `verify_u3.js` | PASS |
+| `E6` | Collision vs Preimage Hierarchy | Identity compression trick on 512-bit boundary | Collision-resistant implies 2nd-preimage; need not imply preimage | Formal proof & counterexample | PASS |
+| `E7` | SHA-512 Padding Boundaries | `L=900` bits and boundary `L=896` bits | `L=900 -> 1019 zeros (2 blocks)`; `L=896 -> 1023 zeros (2 blocks)` | `verify_u3.js` | PASS |
+| `E8` | SHA-256 Round `t=0` Trace | Input `"abc"` (`H0..H7`, `K[0]=0x428a2f98`) | `W[0]=0x61626380`, `S1=0x3587272b`, `Ch=0x1f85c98c`, `T1=0x54da50e8`, `S0=0xce20b47e`, `Maj=0x3a6fe667`, `T2=0x08909ae5`, `a'=0x5d6aebcd`, `e'=0xfa2a4622` | `verify_u3.js` (`sha256Bytes`) | PASS |
+| `E9` | Full SHA-256 Test Vector | Input `"abc"` (FIPS 180-4) | `ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad` | `verify_u3.js` vs `crypto.createHash` | PASS |
+| `E10` | ElGamal Signature | `p=19, g=2, x=5, h=7, k=5` | `y=13, r=13, k⁻¹=11 mod 18, s=10`; `y^r·r^s mod 19 = 14 = 2^7` | `verify_u3.js` | PASS |
+| `E11` | Schnorr Signature | `p=23, q=11, g=4, x=3, k=5, e=7` | `y=18, r=12, s=4`; `g^4 · 18^(-7) mod 23 = 12 = r` | `verify_u3.js` | PASS |
+| `E12` | Textbook RSA Existential Forgery & Arbitrated Sig | Arbitrary `S` yields `M=S^e mod n` + Arbiter flow | Hash-then-Sign prevents chosen-signature message forgery | Proof trace | PASS |
+| `E13` | DSA Complete Trace | `p=23, q=11, g=4, x=6, h=5, k=3` | `y=2, r=7, s=1, w=1, u1=5, u2=7, v=7=r` | `verify_u3.js` | PASS |
+| `E14` | DSA Larger Prime | `p=103, q=17, g=8, x=5, h=9, k=7` | `y=14, r=4, s=9, w=2, u1=1, u2=8, v=4=r` | `verify_u3.js` | PASS |
+| `E15` | DSA `k`-Reuse Key Recovery | `q=11, r=7, (h1=5,s1=1), (h2=9,s2=6)` | Recovers `k = 3`, Private Key `x = 6` | `verify_u3.js` | PASS |
+| `E16` | Key Explosion & Needham-Schroeder | `N=500` users + 5-step replay / timestamp fix | Pairwise `124,750` vs `500` KDC keys; `T` defeats Step 3 replay | Arithmetic & protocol trace | PASS |
+| `E17` | STS Authenticated Diffie-Hellman | `p=23, g=5, a=6, b=15, nA=55, eA=3, dA=27, mA=9` | `A=8, B=19, K=2`, `SA=4`, `4^3 mod 55 = 9` | `verify_u3.js` | PASS |
+| `E18` | X.509 CA Certificate Verification | `nCA=55, eCA=7, dCA=23, hCert=14` | `SigCA=49`, `49^7 mod 55 = 14 = hCert` | `verify_u3.js` | PASS |
+| `E19` | Hybrid Key Transport (`Sign + Encrypt`) | `Ks=7, (nA=33,eA=3,dA=7), (nB=55,eB=7,dB=23)` | `S=28 (<55), C=52`, decrypt `52^23=28`, verify `28^3=7` | `verify_u3.js` | PASS |
+| `P1–P5` | Practice Problems | 5 independent numerical problems | `P1: 76`, `P2: 1023 zeros / 3 blks`, `P3: 0x7e/0x5f`, `P4: r=8,s=5,v=8`, `P5: k=5,x=9` | `verify_u3.js` | PASS |
+| `QN1–QN8` | Unit 3 Quiz Numericals | 8 fresh numericals (`N=200 -> 19900`, etc.) | `0x77`, `47`, `2`, `12`, `8`, `3`, `7`, `19900` | `verify_u3.js` | PASS |

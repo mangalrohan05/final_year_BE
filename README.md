@@ -11,11 +11,11 @@ A clean, distraction-free **Final Year B.E. Study Hub** designed for 10-mark uni
 ```text
 Home (index.html) — Branches
   ├── IT (Information Technology)
-  │     └── CNS — Unit 1 (cns.html?branch=it) & Unit 2 (cns-unit2.html?branch=it)
+  │     └── CNS — Unit 1 (cns.html?branch=it), Unit 2 (cns-unit2.html?branch=it) & Unit 3 (cns-unit3.html?branch=it)
   ├── CSE (Computer Science & Engineering)
   │     └── (Subjects coming soon)
   ├── AIDS (Artificial Intelligence & Data Science)
-  │     └── CNS — Unit 1 (cns.html?branch=aids) & Unit 2 (cns-unit2.html?branch=aids)
+  │     └── CNS — Unit 1 (cns.html?branch=aids), Unit 2 (cns-unit2.html?branch=aids) & Unit 3 (cns-unit3.html?branch=aids)
   └── More branches (ECE, EEE, MECH, CIVIL — coming soon)
 ```
 
@@ -23,8 +23,8 @@ Home (index.html) — Branches
 
 ## Tech Stack
 
-- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; shared interactive labs & quiz powered by `unit2-interactive.js`).
-- Shared Dark/Light theme preference via `localStorage` (`cns_theme`), local progress tracking (`cns_u2_progress_v1`), and Print/PDF-ready stylesheets.
+- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive labs & quizzes powered by `unit2-interactive.js` and `unit3-interactive.js`).
+- Shared Dark/Light theme preference via `localStorage` (`cns_theme`), per-unit progress tracking (`cns_u2_progress_v1`, `cns_u3_progress_v1`), and Print/PDF-ready stylesheets.
 
 ---
 
@@ -59,3 +59,18 @@ Home (index.html) — Branches
 - **Practice Problems & 6 Interactive Widgets** (AES Round 1 Stepper, DH + MITM Simulator, RSA Calculator, Miller-Rabin Tester, Interactive Real-Curve + `GF(17)` EC Explorer, Rabin 4-Roots Demo)
 - **Part 12:** 10-Mark Exam Question Bank (18 collapsible scaffolds)
 - **Part 13:** Unit 2 Interactive Quiz (25 MCQs + 8 fresh numericals behind `"Start Quiz"` with hints & retry-wrong mode)
+
+### Cryptography & Network Security — Unit 3 (`cns-unit3.html` + `unit3-interactive.js`)
+- **Unit Overview & Roadmap:** Syllabus-to-part mapping, study order, live progress bar, consistent notation box
+- **Part 0:** Prerequisite Refresher (links to Units 1 & 2, subgroup order `g = h^((p-1)/q) mod p`, `E0`)
+- **Part 1:** Message Authentication, MACs, HMAC & CMAC (`ipad = 0x36`, `opad = 0x5C`, length-extension defense, CBC-MAC variable-length forgery, `E1`–`E3`)
+- **Part 2:** Hash Functions & Cryptographic Hash Functions (Preimage/2nd-Preimage/Collision properties & hierarchy, Birthday Paradox `1.177·2^(n/2)`, Merkle-Damgård padding boundary trap, `E4`–`E6`)
+- **Part 3:** Secure Hash Algorithm (MD5 → SHA-1 → SHA-224/256/384/512 → SHA-3/Keccak Sponge, `Ch`/`Maj`/`Σ₀`/`Σ₁` single-round compression trace, `E7`–`E9`)
+- **Part 4:** Digital Signatures (5 properties, Direct vs. Arbitrated signatures, MAC vs. Digital Signature, RSA, ElGamal, Schnorr, Hash-then-Sign & Sign-then-Encrypt, `E10`–`E12`)
+- **Part 5:** Digital Signature Standard — DSS / DSA & ECDSA (FIPS 186 parameters, signing/verification & algebraic correctness proof, ephemeral `k`-reuse key recovery, `E13`–`E15`)
+- **Part 6:** Symmetric Key Management & Key Exchange (`N(N-1)/2` vs. KDC `N`, Needham-Schroeder 5-step protocol & replay fix, Kerberos overview, Station-to-Station & Perfect Forward Secrecy, `E16`–`E17`)
+- **Part 7:** Public-Key Management, Certificates & X.509 PKI (4 public-key schemes, X.509 certificate structure & offline CA check, CRL/OCSP, hybrid Sign+Encrypt key transport, `E18`–`E19`)
+- **Part 8:** Unit 3 Printable Revision Cheat Sheet + verified runnable reference snippet
+- **Part 9:** 5 Practice Problems (`Reveal`) & 6 Interactive Widgets (Real SHA-256 + Avalanche, HMAC-SHA256, Birthday Strength Calculator, DSA Sign/Verify, `k`-Reuse Key Extractor, Key-Explosion & Protocol Animator)
+- **Part 10:** 10-Mark Exam Question Bank (18 collapsible model scaffolds)
+- **Part 11:** Unit 3 Interactive Quiz (25 MCQs + 8 fresh verified numericals behind `"Start Quiz"`, hints & retry-wrong mode)
