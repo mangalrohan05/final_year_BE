@@ -330,6 +330,23 @@
       margin: 0 auto;
     }
 
+    .crumb-bar {
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-tabs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
     .unit-super-heading {
       background: var(--hero);
       color: #fff;
@@ -799,12 +816,18 @@
     <!-- MAIN CONTENT -->
     <main class="content">
       <div class="container">
-        <div class="crumb-bar" id="crumbBar" style="margin-bottom:0.9rem; font-size:0.88rem; color:var(--muted); display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
-          <a href="index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
-          <span>›</span>
-          <a id="branchCrumb" href="index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
-          <span>›</span>
-          <strong style="color:var(--text);">CNS — Unit 1</strong>
+        <div class="crumb-bar" id="crumbBar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>›</span>
+            <a id="branchCrumb" href="index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>›</span>
+            <strong style="color:var(--text);">CNS — Unit 1</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn btn-primary" id="u1Tab" href="cns.html">Unit 1: Symmetric &amp; Math</a>
+            <a class="btn" id="u2Tab" href="cns-unit2.html">Unit 2: AES &amp; Public-Key</a>
+          </div>
         </div>
 
         <!-- UNIT 1 SUPER HEADING -->
@@ -2906,6 +2929,10 @@
           el.textContent = BRANCH_LABELS[safeKey];
           el.href = `index.html#branch/${safeKey}`;
         }
+        const u1 = document.getElementById("u1Tab");
+        const u2 = document.getElementById("u2Tab");
+        if (u1) u1.href = `cns.html?branch=${safeKey}`;
+        if (u2) u2.href = `cns-unit2.html?branch=${safeKey}`;
       })();
 
       /* 1. Theme & Mobile Sidebar */

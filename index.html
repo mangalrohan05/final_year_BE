@@ -439,10 +439,14 @@
         cns: {
           code: "CNS",
           name: "Cryptography & Network Security",
-          desc: "Unit 1 Ready: Symbols Guide, Classical Ciphers, Block Ciphers, Feistel, DES, 3DES, Modes, Stream/LFSR, Algebra, Extended Euclid, Fermat & Euler Theorems + 15-Q Quiz.",
-          status: "Unit 1 Live",
+          desc: "Unit 1 Ready (Classical, Block/Feistel, DES, 3DES, Modes, LFSR, Number Theory + 15-Q Quiz) & Unit 2 Ready (AES, DH, Knapsack, RSA, Primality, ElGamal, ECC, Rabin + Labs + 33-Q Quiz).",
+          status: "Units 1 & 2 Live",
           isLive: true,
-          file: "cns.html"
+          file: "cns.html",
+          units: [
+            { label: "Unit 1: Symmetric & Math", file: "cns.html", primary: false },
+            { label: "Unit 2: AES & Public-Key", file: "cns-unit2.html", primary: true }
+          ]
         }
       };
 
@@ -599,10 +603,12 @@
           const sub = SUBJECTS[subKey];
           if (!sub) return;
 
-          const card = document.createElement("a");
-          card.className = "card clickable";
-          card.style.textDecoration = "none";
-          card.href = `${sub.file}?branch=${branch.id}`;
+          const card = document.createElement("div");
+          card.className = "card";
+
+          const unitLinks = (sub.units && sub.units.length > 0)
+            ? sub.units.map((u) => `<a class="btn ${u.primary ? "btn-primary" : ""}" href="${u.file}?branch=${branch.id}">${u.label} →</a>`).join("")
+            : `<a class="btn btn-primary" href="${sub.file}?branch=${branch.id}">Open Unit-Wise Notes &amp; Quiz →</a>`;
 
           card.innerHTML = `
             <div>
@@ -613,9 +619,8 @@
               <h3>${sub.name}</h3>
               <p>${sub.desc}</p>
             </div>
-            <div class="card-footer">
-              <span>Open Unit-Wise Notes &amp; Quiz</span>
-              <span>→</span>
+            <div class="card-footer" style="flex-wrap:wrap; gap:0.5rem; justify-content:flex-start;">
+              ${unitLinks}
             </div>
           `;
 
