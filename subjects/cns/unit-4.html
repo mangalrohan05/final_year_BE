@@ -683,14 +683,14 @@
                   <tr><th>Part</th><th>Syllabus Topics Covered</th><th>Layer / Surface</th><th>Primary Defensive Mechanisms</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><strong>Part 0</strong></td><td>Prerequisite Refresher (OSI, TCP/IP, Cookies, Units 1–3 Links)</td><td>Cross-Layer</td><td>Protocol encapsulation &amp; trust boundaries (`E0`)</td></tr>
-                  <tr><td><strong>Part 1</strong></td><td>Sniffers, ARP Poisoning &amp; MAC Flooding</td><td>Layer 2 (Data Link LAN)</td><td>Dynamic ARP Inspection (DAI), Port Security, 802.1X, TLS (`E1`–`E2`)</td></tr>
-                  <tr><td><strong>Part 2</strong></td><td>Spoofing &amp; Denial of Service (DoS / DDoS)</td><td>Layer 3/4 (Network / Transport)</td><td>SYN Cookies, BCP 38 Ingress Filtering, Anycast, Rate Limits (`E3`–`E4`)</td></tr>
-                  <tr><td><strong>Part 3</strong></td><td>DNS Attacks</td><td>Naming Infrastructure (UDP/TCP 53)</td><td>DNSSEC Signatures (`RRSIG`/`DS`), Port Randomization, DoT/DoH (`E5`–`E6`)</td></tr>
-                  <tr><td><strong>Part 4</strong></td><td>Session Hijacking &amp; HTTP Attacks</td><td>Session &amp; Layer 7 (HTTP Parser)</td><td>CSPRNG Tokens, `HttpOnly`/`Secure`, Strict Parser, `CSP`, `HSTS` (`E7`–`E8`)</td></tr>
-                  <tr><td><strong>Part 5</strong></td><td>CSRF Attacks &amp; SQL Injection</td><td>Browser Origin &amp; DB Query Boundary</td><td>CSRF Synchronizer Tokens, `SameSite`, Prepared Statements (`E9`–`E10`)</td></tr>
-                  <tr><td><strong>Part 6</strong></td><td>Social Engineering &amp; Phishing</td><td>Human &amp; Email Layer</td><td>SPF, DKIM, DMARC, FIDO2/WebAuthn Phishing-Resistant MFA (`E11`–`E12`)</td></tr>
-                  <tr><td><strong>Part 7</strong></td><td>Side-Channel Attacks (Timing, SPA/DPA, Cache, Fault)</td><td>Cryptographic Implementation</td><td>Constant-Time Code, Montgomery Ladder, RSA Blinding, Fault Verify (`E13`–`E15`)</td></tr>
+                  <tr><td><strong>Part 0</strong></td><td>Prerequisite Refresher (OSI, TCP/IP, Cookies, Units 1–3 Links)</td><td>Cross-Layer</td><td>Protocol encapsulation &amp; trust boundaries (<code>E0</code>)</td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>Sniffers, ARP Poisoning &amp; MAC Flooding</td><td>Layer 2 (Data Link LAN)</td><td>Dynamic ARP Inspection (DAI), Port Security, 802.1X, TLS (<code>E1</code>–<code>E2</code>)</td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Spoofing &amp; Denial of Service (DoS / DDoS)</td><td>Layer 3/4 (Network / Transport)</td><td>SYN Cookies, BCP 38 Ingress Filtering, Anycast, Rate Limits (<code>E3</code>–<code>E4</code>)</td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>DNS Attacks</td><td>Naming Infrastructure (UDP/TCP 53)</td><td>DNSSEC Signatures (<code>RRSIG</code>/<code>DS</code>), Port Randomization, DoT/DoH (<code>E5</code>–<code>E6</code>)</td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Session Hijacking &amp; HTTP Attacks</td><td>Session &amp; Layer 7 (HTTP Parser)</td><td>CSPRNG Tokens, <code>HttpOnly</code>/<code>Secure</code>, Strict Parser, <code>CSP</code>, <code>HSTS</code> (<code>E7</code>–<code>E8</code>)</td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>CSRF Attacks &amp; SQL Injection</td><td>Browser Origin &amp; DB Query Boundary</td><td>CSRF Synchronizer Tokens, <code>SameSite</code>, Prepared Statements (<code>E9</code>–<code>E10</code>)</td></tr>
+                  <tr><td><strong>Part 6</strong></td><td>Social Engineering &amp; Phishing</td><td>Human &amp; Email Layer</td><td>SPF, DKIM, DMARC, FIDO2/WebAuthn Phishing-Resistant MFA (<code>E11</code>–<code>E12</code>)</td></tr>
+                  <tr><td><strong>Part 7</strong></td><td>Side-Channel Attacks (Timing, SPA/DPA, Cache, Fault)</td><td>Cryptographic Implementation</td><td>Constant-Time Code, Montgomery Ladder, RSA Blinding, Fault Verify (<code>E13</code>–<code>E15</code>)</td></tr>
                   <tr><td><strong>Parts 8–11</strong></td><td>Cheat Sheet, 5 Practice Problems, 6 Labs, 18 Exam Scaffolds, 33-Q Quiz</td><td>Full Revision</td><td>Quantitative verification + defensive simulations</td></tr>
                 </tbody>
               </table>
@@ -814,10 +814,10 @@
                 <thead><tr><th>Term</th><th>Role / Mechanism</th><th>Defense Counterpart</th></tr></thead>
                 <tbody>
                   <tr><td><strong>Promiscuous Mode</strong></td><td>NIC flag capturing every Ethernet frame reaching the wire/interface</td><td>Switch micro-segmentation + TLS encryption</td></tr>
-                  <tr><td><strong>CAM Table</strong></td><td>Fixed-size switch lookup memory mapping `(VLAN, MAC)` → `Switch Port`</td><td><strong>Port Security</strong> (max MACs per port)</td></tr>
+                  <tr><td><strong>CAM Table</strong></td><td>Fixed-size switch lookup memory mapping <code>(VLAN, MAC)</code> → <code>Switch Port</code></td><td><strong>Port Security</strong> (max MACs per port)</td></tr>
                   <tr><td><strong>Fail-Open Flooding</strong></td><td>Switch floods unknown unicast destinations out all VLAN ports when CAM fills</td><td>Static MAC binding + sticky limits</td></tr>
-                  <tr><td><strong>ARP Cache</strong></td><td>Host table caching `IP → MAC` pairs without verifying unsolicited replies</td><td><strong>Dynamic ARP Inspection (DAI)</strong> + static ARP</td></tr>
-                  <tr><td><strong>DHCP Snooping</strong></td><td>Switch trust database recording authentic `IP ↔ MAC ↔ Port` leases</td><td>Required trusted binding feed for DAI</td></tr>
+                  <tr><td><strong>ARP Cache</strong></td><td>Host table caching <code>IP → MAC</code> pairs without verifying unsolicited replies</td><td><strong>Dynamic ARP Inspection (DAI)</strong> + static ARP</td></tr>
+                  <tr><td><strong>DHCP Snooping</strong></td><td>Switch trust database recording authentic <code>IP ↔ MAC ↔ Port</code> leases</td><td>Required trusted binding feed for DAI</td></tr>
                 </tbody>
               </table>
             </div>
@@ -875,29 +875,28 @@
 
             <h3>5. Step-by-Step Mechanisms &amp; Mitigations</h3>
             <ol>
-              <li><strong>Switch Passive Isolation Bypass (MAC Flooding):</strong> Switch learns `(MAC_src, Port)` on every incoming frame up to fixed CAM capacity $C$. Flooding $> C$ unique synthetic source MACs evicts legitimate host entries, forcing unicast frames to flood all VLAN ports where a passive sniffer captures unencrypted traffic.</li>
-              <li><strong>ARP Poisoning Flow:</strong> ARP has zero cryptographic authentication or stateful request tracking—hosts overwrite their ARP cache upon receiving an unsolicited ("gratuitous") ARP Reply. Poisoning both victim (`IP_GW → MAC_Att`) and gateway (`IP_Victim → MAC_Att`) with IP forwarding enabled creates silent interception.</li>
+              <li><strong>Switch Passive Isolation Bypass (MAC Flooding):</strong> Switch learns <code>(MAC_src, Port)</code> on every incoming frame up to fixed CAM capacity C. Flooding &gt; C unique synthetic source MACs evicts legitimate host entries, forcing unicast frames to flood all VLAN ports where a passive sniffer captures unencrypted traffic.</li>
+              <li><strong>ARP Poisoning Flow:</strong> ARP has zero cryptographic authentication or stateful request tracking—hosts overwrite their ARP cache upon receiving an unsolicited ("gratuitous") ARP Reply. Poisoning both victim (<code>IP_GW → MAC_Att</code>) and gateway (<code>IP_Victim → MAC_Att</code>) with IP forwarding enabled creates silent interception.</li>
               <li><strong>Standard Defenses:</strong> Enable <strong>Switch Port Security</strong> (restrict max MACs per access port, e.g., 1–2), enable <strong>DHCP Snooping + Dynamic ARP Inspection (DAI)</strong> (switch drops any ARP packet whose IP-to-MAC tuple mismatches the verified DHCP binding table), deploy <strong>IEEE 802.1X</strong> port authentication, and encrypt all sessions end-to-end (<strong>TLS / SSH</strong>) so sniffed bytes yield only ciphertext.</li>
             </ol>
 
             <h3>6. Formula Block (CAM Exhaustion Timing)</h3>
             <div class="formula">
-              CAM Exhaustion Time (seconds):   t_fill = C_CAM / R_frames
-              <br/>Wire Bandwidth Consumed (Mbps):  BW = (R_frames × L_frame_bytes × 8) / 10⁶
-              <br/>  where C_CAM = switch MAC table entry capacity, R_frames = frames per second, L_frame_bytes ≥ 64 bytes
+              CAM Fill Time (s): &nbsp; t<sub>fill</sub> = C<sub>CAM</sub> / R<sub>frames</sub> &nbsp;&nbsp;|&nbsp;&nbsp; Wire Bandwidth (Mbps): &nbsp; BW = (R<sub>frames</sub> × L<sub>bytes</sub> × 8) / 10⁶<br /><br />
+              <strong>In Simple Words:</strong> Divide the switch's MAC address memory size (<code>C<sub>CAM</sub></code>) by how many fake source MAC frames arrive every second (<code>R<sub>frames</sub></code>) to calculate how fast the switch overflows and broadcasts traffic to everyone.
             </div>
 
             <h3>7. Solved Examples (E1 – E2)</h3>
             <details open class="solved-box">
               <summary class="solved-head">E1 — Switch CAM Table Capacity &amp; Exhaustion Time Numerical</summary>
               <div class="solved-problem">
-                <strong>Given:</strong> An enterprise access switch has a CAM table capacity of $C_{\text{CAM}} = 8,192$ MAC entries. A rogue device on an unprotected port injects minimum-size $64$-byte frames with distinct source MACs at $R = 2,000$ frames/second. Calculate how quickly the CAM table fills and the wire bandwidth consumed.
+                <strong>Given:</strong> An enterprise access switch has a CAM table capacity of C<sub>CAM</sub> = 8,192 MAC entries. A rogue device on an unprotected port injects minimum-size 64-byte frames with distinct source MACs at R = 2,000 frames/second. Calculate how quickly the CAM table fills and the wire bandwidth consumed.
               </div>
               <div class="step">
-                <strong>Formula:</strong> $t_{\text{fill}} = C_{\text{CAM}} / R_{\text{frames}}$; $\text{BW} = (R \times L \times 8) / 10^6$.<br/>
+                <strong>Formula:</strong> t<sub>fill</sub> = C<sub>CAM</sub> / R<sub>frames</sub>; BW = (R × L × 8) / 10<sup>6</sup>.<br/>
                 <strong>Step-by-step working:</strong>
-                <span class="step-line">1. Time to saturate 8,192 CAM entries: $t_{\text{fill}} = \frac{8192}{2000} = \mathbf{4.096\text{ seconds}}$.</span>
-                <span class="step-line">2. Bandwidth per second: $2,000 \text{ frames/s} \times 64 \text{ bytes} \times 8 \text{ bits/byte} = 1,024,000 \text{ bits/s} = \mathbf{1.024\text{ Mbps}}$ (just ~0.1% of a 1 Gbps link!).</span>
+                <span class="step-line">1. Time to saturate 8,192 CAM entries: t<sub>fill</sub> = 8192 / 2000 = <strong>4.096 seconds</strong>.</span>
+                <span class="step-line">2. Bandwidth per second: 2,000 frames/s × 64 bytes × 8 bits/byte = 1,024,000 bits/s = <strong>1.024 Mbps</strong> (just ~0.1% of a 1 Gbps link!).</span>
                 <span class="step-line">3. Impact: Despite consuming almost negligible link bandwidth, normal unauthenticated switches lose forwarding isolation within 4.1 seconds unless Port Security restricts max MAC count per port.</span>
               </div>
               <div class="final-ans">
@@ -909,14 +908,14 @@
             <details open class="solved-box">
               <summary class="solved-head">E2 — ARP Poisoning vs. Dynamic ARP Inspection (DAI) Protocol Trace</summary>
               <div class="solved-problem">
-                <strong>Scenario:</strong> Gateway `192.168.1.1` legitimately maps to `AA:AA:AA:01` on switch Port `Gi0/1`, while host on Port `Gi0/8` holds `192.168.1.50 → BB:BB:BB:50` in the DHCP Snooping table. Port `Gi0/8` emits an ARP Reply claiming `192.168.1.1 is at BB:BB:BB:50`. Trace how an unprotected switch vs. a DAI-enabled switch responds.
+                <strong>Scenario:</strong> Gateway <code>192.168.1.1</code> legitimately maps to <code>AA:AA:AA:01</code> on switch Port <code>Gi0/1</code>, while host on Port <code>Gi0/8</code> holds <code>192.168.1.50 → BB:BB:BB:50</code> in the DHCP Snooping table. Port <code>Gi0/8</code> emits an ARP Reply claiming <code>192.168.1.1 is at BB:BB:BB:50</code>. Trace how an unprotected switch vs. a DAI-enabled switch responds.
               </div>
               <div class="step">
                 <strong>Stepwise Reasoning:</strong>
-                <span class="step-line">1. <strong>Unprotected LAN Switch:</strong> Switch checks ONLY the Ethernet frame's Layer-2 source (`BB:BB:BB:50` matches Port `Gi0/8`) and forwards the ARP payload intact. Victims blindly overwrite their ARP cache entry for `192.168.1.1`.</span>
-                <span class="step-line">2. <strong>DAI-Enabled Switch (Untrusted Access Port `Gi0/8`):</strong> Switch intercepts all ARP packets arriving on untrusted ports before forwarding.</span>
-                <span class="step-line">3. Switch inspects ARP Sender IP (`192.168.1.1`) + Sender MAC (`BB:BB:BB:50`) against its trusted DHCP Snooping database (`Port Gi0/8` is authorized ONLY for `192.168.1.50`).</span>
-                <span class="step-line">4. Binding mismatch detected (`192.168.1.1 ≠ 192.168.1.50`) → DAI drops the forged ARP Reply immediately and logs a port-violation alert.</span>
+                <span class="step-line">1. <strong>Unprotected LAN Switch:</strong> Switch checks ONLY the Ethernet frame's Layer-2 source (<code>BB:BB:BB:50</code> matches Port <code>Gi0/8</code>) and forwards the ARP payload intact. Victims blindly overwrite their ARP cache entry for <code>192.168.1.1</code>.</span>
+                <span class="step-line">2. <strong>DAI-Enabled Switch (Untrusted Access Port <code>Gi0/8</code>):</strong> Switch intercepts all ARP packets arriving on untrusted ports before forwarding.</span>
+                <span class="step-line">3. Switch inspects ARP Sender IP (<code>192.168.1.1</code>) + Sender MAC (<code>BB:BB:BB:50</code>) against its trusted DHCP Snooping database (<code>Port Gi0/8</code> is authorized ONLY for <code>192.168.1.50</code>).</span>
+                <span class="step-line">4. Binding mismatch detected (<code>192.168.1.1 ≠ 192.168.1.50</code>) → DAI drops the forged ARP Reply immediately and logs a port-violation alert.</span>
               </div>
               <div class="final-ans">
                 <div>Result: DAI stops ARP spoofing at Layer 2 by binding ARP payload claims to verified DHCP Snooping entries</div>
@@ -957,9 +956,9 @@
             <h3>2. Formal Definitions &amp; Spoofing Taxonomy</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Spoofing:</strong> Falsifying identity attributes in network headers or application fields (such as Source IP address, MAC address, DNS record, or email `From` header) to evade filtering, impersonate a trusted peer, or redirect replies toward a victim.</span>
+              <span class="step-line">• <strong>Spoofing:</strong> Falsifying identity attributes in network headers or application fields (such as Source IP address, MAC address, DNS record, or email <code>From</code> header) to evade filtering, impersonate a trusted peer, or redirect replies toward a victim.</span>
               <span class="step-line">• <strong>Denial of Service (DoS) &amp; DDoS:</strong> An active availability attack attempting to exhaust target bandwidth, memory, CPU, or connection-state tables so legitimate users are denied access; <em>Distributed DoS (DDoS)</em> coordinates floods simultaneously from thousands of compromised hosts (a <em>botnet</em>).</span>
-              <span class="step-line">• <strong>SYN Cookie:</strong> A stateless TCP defense (RFC 4987) that avoids allocating Transmission Control Block (TCB) kernel memory on incoming `SYN` packets by cryptographically encoding connection parameters inside the Initial Sequence Number (`ISN`) of `SYN-ACK`.</span>
+              <span class="step-line">• <strong>SYN Cookie:</strong> A stateless TCP defense (RFC 4987) that avoids allocating Transmission Control Block (TCB) kernel memory on incoming <code>SYN</code> packets by cryptographically encoding connection parameters inside the Initial Sequence Number (<code>ISN</code>) of <code>SYN-ACK</code>.</span>
             </div>
 
             <h3>3. Taxonomy of DoS / DDoS &amp; Spoofing Attacks</h3>
@@ -967,9 +966,9 @@
               <table>
                 <thead><tr><th>Attack</th><th>Layer / Mechanism</th><th>Resource Exhausted</th><th>Primary Mitigation</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>IP Spoofing</strong></td><td>Network (`L3`): Forges source IP in stateless IP header</td><td>Trust / ACLs; enables reflection</td><td><strong>BCP 38 / uRPF Ingress Filtering</strong></td></tr>
-                  <tr><td><strong>TCP SYN Flood</strong></td><td>Transport (`L4`): Sends spoofed `SYN`s, never sends final `ACK`</td><td>Half-open `SYN_RCVD` backlog TCB queue</td><td><strong>SYN Cookies</strong> + increased backlog</td></tr>
-                  <tr><td><strong>Smurf / Fraggle</strong></td><td>ICMP / UDP directed broadcast with victim's spoofed source IP</td><td>Network bandwidth (broadcast multiplier)</td><td>Disable directed broadcasts (`no ip directed-broadcast`)</td></tr>
+                  <tr><td><strong>IP Spoofing</strong></td><td>Network (<code>L3</code>): Forges source IP in stateless IP header</td><td>Trust / ACLs; enables reflection</td><td><strong>BCP 38 / uRPF Ingress Filtering</strong></td></tr>
+                  <tr><td><strong>TCP SYN Flood</strong></td><td>Transport (<code>L4</code>): Sends spoofed <code>SYN</code>s, never sends final <code>ACK</code></td><td>Half-open <code>SYN_RCVD</code> backlog TCB queue</td><td><strong>SYN Cookies</strong> + increased backlog</td></tr>
+                  <tr><td><strong>Smurf / Fraggle</strong></td><td>ICMP / UDP directed broadcast with victim's spoofed source IP</td><td>Network bandwidth (broadcast multiplier)</td><td>Disable directed broadcasts (<code>no ip directed-broadcast</code>)</td></tr>
                   <tr><td><strong>UDP Reflection Amplification</strong></td><td>Spoofs victim IP to open DNS/NTP/Memcached reflectors</td><td>Target ingress link bandwidth</td><td><strong>BCP 38</strong> + disable open resolvers / Anycast scrubbing</td></tr>
                   <tr><td><strong>Ping of Death / Teardrop</strong></td><td>Malformed oversized (&gt;65,535B) or overlapping IP fragments</td><td>Legacy OS reassembly buffers</td><td>Patched OS bounds checks / firewall drop</td></tr>
                   <tr><td><strong>Slowloris (App DoS)</strong></td><td>Layer 7: Holds many HTTP sockets open sending incomplete headers slowly</td><td>Web server worker thread / socket pool</td><td>Reverse-proxy timeouts (Nginx) + event-driven I/O</td></tr>
@@ -1035,26 +1034,23 @@
 
             <h3>5. Formula Block</h3>
             <div class="formula">
-              SYN Flood Backlog Saturation:
-              <br/>  Minimum Sustained Rate to Keep Queue Full = Q_backlog / T_timeout    (SYNs/sec)
-              <br/>  Time to Exhaust Empty Backlog at Burst R  = Q_backlog / R_syn_rate   (seconds)
-              <br/><br/>UDP Amplification Attack Multiplier:
-              <br/>  Amplification Factor (A) = Response_Bytes / Spoofed_Request_Bytes
-              <br/>  Victim Traffic Load      = Attacker_Upload_Rate × A
+              SYN Sustained Saturation = Q<sub>backlog</sub> / T<sub>timeout</sub> &nbsp;(SYN/s) &nbsp;&nbsp;|&nbsp;&nbsp; Burst Fill Time = Q<sub>backlog</sub> / R<sub>syn</sub> &nbsp;(s)<br />
+              UDP Amplification Factor (A) = Response_Bytes / Request_Bytes &nbsp;&nbsp;|&nbsp;&nbsp; Victim Load = Upload_Rate × A<br /><br />
+              <strong>In Simple Words:</strong> A server's tiny half-open waiting queue (<code>Q<sub>backlog</sub></code>) stays clogged if new fake SYNs refill slots just as fast as old entries time out! Meanwhile, UDP amplification sends tiny fake requests whose huge replies bounce onto the victim (<code>A</code> times larger!).
             </div>
 
             <h3>6. Solved Examples (E3 – E4)</h3>
             <details open class="solved-box">
               <summary class="solved-head">E3 — TCP SYN Flood Queue Exhaustion vs. SYN Cookie Recovery</summary>
               <div class="solved-problem">
-                <strong>Given:</strong> A web server allocates a half-open `SYN_RCVD` backlog queue of $Q = 1,024$ entries with a $T = 75\text{-second}$ retry timeout. Calculate (a) the minimum sustained rate ($60$-byte TCP/IP packets) required to keep the queue permanently full, and (b) how fast a burst of $R = 500\text{ SYN/sec}$ fills the queue—and explain how SYN Cookies prevent exhaustion.
+                <strong>Given:</strong> A web server allocates a half-open <code>SYN_RCVD</code> backlog queue of Q = 1,024 entries with a T = 75-second retry timeout. Calculate (a) the minimum sustained rate (60-byte TCP/IP packets) required to keep the queue permanently full, and (b) how fast a burst of R = 500 SYN/sec fills the queue—and explain how SYN Cookies prevent exhaustion.
               </div>
               <div class="step">
                 <strong>Step-by-step working:</strong>
-                <span class="step-line">1. Sustained saturation rate: $R_{\text{min}} = \frac{1024}{75} = \mathbf{13.65\text{ SYNs/sec}}$.</span>
-                <span class="step-line">2. Bandwidth at 13.65 SYN/s (with 60-byte packets): $\frac{13.653 \times 60 \times 8}{1000} = \mathbf{6.55\text{ kbps}}$ — slower than a dial-up modem!</span>
-                <span class="step-line">3. Burst exhaustion time at $R = 500\text{ SYN/s}$: $t_{\text{fill}} = \frac{1024}{500} = \mathbf{2.048\text{ seconds}}$.</span>
-                <span class="step-line">4. <strong>Why SYN Cookies Neutralize This:</strong> Server deletes half-open `SYN` state allocation entirely (`0` queue slots consumed per `SYN`), encoding timestamp/MSS/`Hash(secret, IP, port)` inside the `SYN-ACK` sequence number and allocating state ONLY after a real client returns a matching `ACK`.</span>
+                <span class="step-line">1. Sustained saturation rate: R<sub>min</sub> = 1024 / 75 = <strong>13.65 SYNs/sec</strong>.</span>
+                <span class="step-line">2. Bandwidth at 13.65 SYN/s (with 60-byte packets): (13.653 × 60 × 8)/(1000) = <strong>6.55 kbps</strong> — slower than a dial-up modem!</span>
+                <span class="step-line">3. Burst exhaustion time at R = 500 SYN/s: t<sub>fill</sub> = 1024 / 500 = <strong>2.048 seconds</strong>.</span>
+                <span class="step-line">4. <strong>Why SYN Cookies Neutralize This:</strong> Server deletes half-open <code>SYN</code> state allocation entirely (<code>0</code> queue slots consumed per <code>SYN</code>), encoding timestamp/MSS/<code>Hash(secret, IP, port)</code> inside the <code>SYN-ACK</code> sequence number and allocating state ONLY after a real client returns a matching <code>ACK</code>.</span>
               </div>
               <div class="final-ans">
                 <div>Answer: Sustained = 13.65 SYN/s (~6.55 kbps) | 500/s Burst Fills Queue in 2.048 s</div>
@@ -1065,14 +1061,14 @@
             <details open class="solved-box">
               <summary class="solved-head">E4 — UDP DNS Reflection-Amplification Bandwidth Numerical</summary>
               <div class="solved-problem">
-                <strong>Given:</strong> An attacker controls bots with a combined upload rate of $20\text{ Mbps}$. They send $64$-byte spoofed `ANY` DNS queries (with Victim's IP as source) to misconfigured open DNS resolvers that return $3,200$-byte responses. Calculate the amplification factor and the flood traffic hitting the victim.
+                <strong>Given:</strong> An attacker controls bots with a combined upload rate of 20 Mbps. They send 64-byte spoofed <code>ANY</code> DNS queries (with Victim's IP as source) to misconfigured open DNS resolvers that return 3,200-byte responses. Calculate the amplification factor and the flood traffic hitting the victim.
               </div>
               <div class="step">
-                <strong>Formula:</strong> $A = \text{Response Bytes} / \text{Request Bytes}$; $\text{Victim Load} = \text{Upload} \times A$.<br/>
+                <strong>Formula:</strong> A = Response Bytes / Request Bytes; Victim Load = Upload × A.<br/>
                 <strong>Step-by-step working:</strong>
-                <span class="step-line">1. Amplification Factor: $A = \frac{3200}{64} = \mathbf{50\times}$.</span>
-                <span class="step-line">2. Traffic directed onto the victim: $20\text{ Mbps} \times 50 = \mathbf{1,000\text{ Mbps} = 1\text{ Gbps}}$!</span>
-                <span class="step-line">3. <strong>Root Fix (Two Layers):</strong> ISP ingress filtering (<strong>BCP 38 / uRPF</strong>) stops bots from spoofing Victim's source IP leaving their network; DNS administrators disable open recursion and rate-limit `ANY` responses.</span>
+                <span class="step-line">1. Amplification Factor: A = 3200 / 64 = <strong>50×</strong>.</span>
+                <span class="step-line">2. Traffic directed onto the victim: 20 Mbps × 50 = <strong>1,000 Mbps = 1 Gbps</strong>!</span>
+                <span class="step-line">3. <strong>Root Fix (Two Layers):</strong> ISP ingress filtering (<strong>BCP 38 / uRPF</strong>) stops bots from spoofing Victim's source IP leaving their network; DNS administrators disable open recursion and rate-limit <code>ANY</code> responses.</span>
               </div>
               <div class="final-ans">
                 <div>Answer: Amplification Factor = 50× | Victim Flooded With 1,000 Mbps (1 Gbps)</div>
@@ -1107,16 +1103,16 @@
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
               <span class="callout-head">Beginner Analogy</span>
-              The <strong>Domain Name System (DNS)</strong> acts like the internet's phonebook, converting human names (`bank.example`) into IP addresses. Traditional DNS lookups happened over unencrypted, unsigned UDP postcards numbered with a tiny 16-bit ticket ID. If an imposter floods the local receptionist with forged reply postcards guessing the ticket number BEFORE the genuine directory replies, the receptionist caches the bogus IP address for hours—quietly misrouting every employee in the building!
+              The <strong>Domain Name System (DNS)</strong> acts like the internet's phonebook, converting human names (<code>bank.example</code>) into IP addresses. Traditional DNS lookups happened over unencrypted, unsigned UDP postcards numbered with a tiny 16-bit ticket ID. If an imposter floods the local receptionist with forged reply postcards guessing the ticket number BEFORE the genuine directory replies, the receptionist caches the bogus IP address for hours—quietly misrouting every employee in the building!
             </div>
 
             <h3>2. Formal Definitions</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
               <span class="step-line">• <strong>DNS Cache Poisoning (DNS Spoofing):</strong> An active integrity attack injecting forged DNS resource records (typically via spoofed UDP replies guessing Transaction ID and UDP port) into a recursive resolver's cache so subsequent queries return attacker-chosen IP addresses.</span>
-              <span class="step-line">• <strong>Kaminsky Attack:</strong> An optimization (2008) where the attacker queries random nonexistent subdomains (`rnd123.example.com`), bypassing cached domain TTL restrictions and poisoning the parent zone's authoritative Nameserver (`NS`) glue record across repeated races.</span>
-              <span class="step-line">• <strong>DNSSEC (DNS Security Extensions):</strong> Cryptographic extension to DNS attaching digital signatures (`RRSIG`) to DNS record sets verified along a parent-to-child chain of trust (`DS` + `DNSKEY` keys up to the Root Zone).</span>
-              <span class="step-line">• <strong>DNS Tunneling &amp; DNS Hijacking:</strong> Hijacking steals registrar/router credentials to alter domain `NS` records directly; DNS Tunneling encodes hidden payloads inside DNS `TXT` or subdomain labels to bypass strict firewalls.</span>
+              <span class="step-line">• <strong>Kaminsky Attack:</strong> An optimization (2008) where the attacker queries random nonexistent subdomains (<code>rnd123.example.com</code>), bypassing cached domain TTL restrictions and poisoning the parent zone's authoritative Nameserver (<code>NS</code>) glue record across repeated races.</span>
+              <span class="step-line">• <strong>DNSSEC (DNS Security Extensions):</strong> Cryptographic extension to DNS attaching digital signatures (<code>RRSIG</code>) to DNS record sets verified along a parent-to-child chain of trust (<code>DS</code> + <code>DNSKEY</code> keys up to the Root Zone).</span>
+              <span class="step-line">• <strong>DNS Tunneling &amp; DNS Hijacking:</strong> Hijacking steals registrar/router credentials to alter domain <code>NS</code> records directly; DNS Tunneling encodes hidden payloads inside DNS <code>TXT</code> or subdomain labels to bypass strict firewalls.</span>
             </div>
 
             <h3>3. Diagram: DNS Cache Poisoning Race vs. DNSSEC Verification Chain</h3>
@@ -1172,30 +1168,29 @@
 
             <h3>4. Defenses Against DNS Attacks</h3>
             <ul>
-              <li><strong>DNSSEC (Integrity + Origin Auth):</strong> Links back to Unit 3 Digital Signatures—every `RRSIG` is signed by the domain's private Zone Signing Key (`ZSK`) while the parent TLD signs a `DS` hash of the child's Key Signing Key (`KSK`). Cache poisoning fails immediately because forged packets cannot forge valid signatures. Note: DNSSEC provides authenticity, NOT privacy.</li>
-              <li><strong>Source-Port Randomization (RFC 5452) + 0x20 Bit-Encoding:</strong> Varying UDP ephemeral port across ~64,512 ports expands single-query entropy from 16 bits ($2^{16}$) to ~32 bits (~$4.23 \times 10^9$ combinations).</li>
+              <li><strong>DNSSEC (Integrity + Origin Auth):</strong> Links back to Unit 3 Digital Signatures—every <code>RRSIG</code> is signed by the domain's private Zone Signing Key (<code>ZSK</code>) while the parent TLD signs a <code>DS</code> hash of the child's Key Signing Key (<code>KSK</code>). Cache poisoning fails immediately because forged packets cannot forge valid signatures. Note: DNSSEC provides authenticity, NOT privacy.</li>
+              <li><strong>Source-Port Randomization (RFC 5452) + 0x20 Bit-Encoding:</strong> Varying UDP ephemeral port across ~64,512 ports expands single-query entropy from 16 bits (2<sup>16</sup>) to ~32 bits (~4.23 × 10<sup>9</sup> combinations).</li>
               <li><strong>DoT (DNS over TLS, Port 853) &amp; DoH (DNS over HTTPS, Port 443):</strong> Encrypts client-to-resolver DNS traffic against local LAN sniffers and on-path tampering.</li>
             </ul>
 
             <h3>5. Formula Block (DNS Cache Poisoning Probability)</h3>
             <div class="formula">
-              Single-Query Guess Probability (Fixed Source Port 53):   P_fixed = k / 2¹⁶ = k / 65,536
-              <br/>Single-Query Guess Probability (RFC 5452 Random Port):   P_rand  = k / (2¹⁶ × 64,512) = k / 4,227,858,432
-              <br/>  where k = number of spoofed replies arriving during the RTT window before the real authoritative reply
+              Fixed Port Poison Odds: &nbsp; P<sub>fixed</sub> = k / 65,536 &nbsp;&nbsp;|&nbsp;&nbsp; Random Port Odds (RFC 5452): &nbsp; P<sub>rand</sub> = k / (65,536 × 64,512)<br /><br />
+              <strong>In Simple Words:</strong> Each DNS lookup picks one 16-bit ID (<code>65,536</code> choices). If <code>k</code> forged replies arrive before the real answer, the guess chance is <code>k / 65,536</code>. Randomizing the source UDP port multiplies the search space by <code>64,512</code>, making guessing 64,512× harder!
             </div>
 
             <h3>6. Solved Examples (E5 – E6)</h3>
             <details open class="solved-box">
               <summary class="solved-head">E5 — DNS Cache Poisoning Success Probability (Fixed Port vs. RFC 5452 Port Randomization)</summary>
               <div class="solved-problem">
-                <strong>Given:</strong> A recursive resolver issues one DNS lookup whose authentic reply arrives in $40\text{ ms}$, giving an attacker enough time to land $k = 500$ spoofed DNS replies. Compare single-query poisoning probability when (a) source port is fixed vs. (b) source port is randomized across $64,512$ ports ($1024..65535$).
+                <strong>Given:</strong> A recursive resolver issues one DNS lookup whose authentic reply arrives in 40 ms, giving an attacker enough time to land k = 500 spoofed DNS replies. Compare single-query poisoning probability when (a) source port is fixed vs. (b) source port is randomized across 64,512 ports (1024..65535).
               </div>
               <div class="step">
                 <strong>Step-by-step working:</strong>
-                <span class="step-line">1. Fixed source port search space = $2^{16} = \mathbf{65,536}$ TXID values.</span>
-                <span class="step-line">2. Fixed-port success chance: $P_{\text{fixed}} = \frac{500}{65536} = 0.007629 = \mathbf{0.763\%}$ (~1 in 131 queries; trivial with Kaminsky subdomain loops!).</span>
-                <span class="step-line">3. RFC 5452 randomized port space = $65,536 \times 64,512 = \mathbf{4,227,858,432}$ combinations (~$4.23 \times 10^9$).</span>
-                <span class="step-line">4. Randomized-port success chance: $P_{\text{rand}} = \frac{500}{4,227,858,432} \approx \mathbf{1.183 \times 10^{-7}}$ (roughly $64,512\times$ harder — ~1 in 8.46 million queries!).</span>
+                <span class="step-line">1. Fixed source port search space = 2<sup>16</sup> = <strong>65,536</strong> TXID values.</span>
+                <span class="step-line">2. Fixed-port success chance: P<sub>fixed</sub> = 500 / 65536 = 0.007629 = <strong>0.763%</strong> (~1 in 131 queries; trivial with Kaminsky subdomain loops!).</span>
+                <span class="step-line">3. RFC 5452 randomized port space = 65,536 × 64,512 = <strong>4,227,858,432</strong> combinations (~4.23 × 10<sup>9</sup>).</span>
+                <span class="step-line">4. Randomized-port success chance: P<sub>rand</sub> = 500 / 4,227,858,432 ≈ <strong>1.183 × 10<sup>-7</sup></strong> (roughly 64,512× harder — ~1 in 8.46 million queries!).</span>
               </div>
               <div class="final-ans">
                 <div>Answer: Fixed Port = 0.763% per query | Port Randomization = 1.183 × 10⁻⁷ per query (64,512× reduction)</div>
@@ -1206,13 +1201,13 @@
             <details open class="solved-box">
               <summary class="solved-head">E6 — Kaminsky Subdomain Bypass vs. DNSSEC Validation Scenario</summary>
               <div class="solved-problem">
-                <strong>Scenario:</strong> A recursive resolver already cached `www.example.com` for 24 hours, so direct queries for `www.example.com` no longer leave the resolver to the authoritative server. Explain how Kaminsky forces fresh lookups AND why DNSSEC stops the attack.
+                <strong>Scenario:</strong> A recursive resolver already cached <code>www.example.com</code> for 24 hours, so direct queries for <code>www.example.com</code> no longer leave the resolver to the authoritative server. Explain how Kaminsky forces fresh lookups AND why DNSSEC stops the attack.
               </div>
               <div class="step">
                 <strong>Stepwise Reasoning:</strong>
-                <span class="step-line">1. <strong>TTL Bypass:</strong> Instead of querying `www.example.com`, an attacker queries randomized uncached labels (`x9182.example.com`, `x9183.example.com`, ...), forcing a fresh UDP query to `.example.com`'s nameserver every single time.</span>
-                <span class="step-line">2. <strong>Authority Overwrite:</strong> Inside forged responses, the attacker puts a fake Authority `NS` record (`example.com NS rogue.attacker`) + Additional `A` glue IP instead of merely an answer for `x9182`, aiming to hijack the ENTIRE domain!</span>
-                <span class="step-line">3. <strong>DNSSEC Failure Point:</strong> Even if the attacker wins the TXID/port race on `x9182.example.com`, a validating resolver demands matching `RRSIG` signatures signed with the real `example.com` key registered via `DS` hash in `.com`. Lacking the private key, forged `NS`/`A` records fail verification (`SERVFAIL`) and never enter the cache.</span>
+                <span class="step-line">1. <strong>TTL Bypass:</strong> Instead of querying <code>www.example.com</code>, an attacker queries randomized uncached labels (<code>x9182.example.com</code>, <code>x9183.example.com</code>, ...), forcing a fresh UDP query to <code>.example.com</code>'s nameserver every single time.</span>
+                <span class="step-line">2. <strong>Authority Overwrite:</strong> Inside forged responses, the attacker puts a fake Authority <code>NS</code> record (<code>example.com NS rogue.attacker</code>) + Additional <code>A</code> glue IP instead of merely an answer for <code>x9182</code>, aiming to hijack the ENTIRE domain!</span>
+                <span class="step-line">3. <strong>DNSSEC Failure Point:</strong> Even if the attacker wins the TXID/port race on <code>x9182.example.com</code>, a validating resolver demands matching <code>RRSIG</code> signatures signed with the real <code>example.com</code> key registered via <code>DS</code> hash in <code>.com</code>. Lacking the private key, forged <code>NS</code>/<code>A</code> records fail verification (<code>SERVFAIL</code>) and never enter the cache.</span>
               </div>
               <div class="final-ans">
                 <div>Result: Port Randomization delays the race; DNSSEC + DoH/DoT eliminate unsigned spoofed records</div>
@@ -1222,7 +1217,7 @@
 
             <div class="callout exam-box">
               <span class="callout-head">Exam Tip (Part 3)</span>
-              In any 10-mark DNS attack answer, distinguish 4 variants (Cache Poisoning/Kaminsky, DNS Amplification, DNS Hijacking, DNS Tunneling), draw <strong>Fig 3.1 (Poisoning Race + DNSSEC `DS`/`RRSIG` Chain)</strong>, show why 16-bit TXID fails via probability (`E5`), and emphasize BOTH DNSSEC (authenticity) and DoT/DoH (encryption).
+              In any 10-mark DNS attack answer, distinguish 4 variants (Cache Poisoning/Kaminsky, DNS Amplification, DNS Hijacking, DNS Tunneling), draw <strong>Fig 3.1 (Poisoning Race + DNSSEC <code>DS</code>/<code>RRSIG</code> Chain)</strong>, show why 16-bit TXID fails via probability (<code>E5</code>), and emphasize BOTH DNSSEC (authenticity) and DoT/DoH (encryption).
             </div>
 
             <div class="callout mistake-box">
@@ -1255,8 +1250,8 @@
               <span class="callout-head">Exam-Ready Definitions</span>
               <span class="step-line">• <strong>Session Hijacking:</strong> Exploitation of a valid web or transport session mechanism (by sniffing, predicting, fixing, or stealing a Session Token or TCP sequence number) to gain unauthorized authenticated access without supplying credentials.</span>
               <span class="step-line">• <strong>Session Fixation:</strong> Variant in which an attacker supplies a known Session ID to a victim before login, and the vulnerable server preserves that same pre-login Session ID after authentication instead of rotating it.</span>
-              <span class="step-line">• <strong>HTTP Request Smuggling:</strong> Protocol-parsing desynchronization attack where a front-end reverse proxy and a back-end origin server disagree on HTTP/1.1 message boundaries (`Content-Length` vs. `Transfer-Encoding`), causing one request's trailing bytes to prefix the next user's request.</span>
-              <span class="step-line">• <strong>Cross-Site Scripting (XSS) &amp; Clickjacking (HTTP Application Attacks):</strong> <em>XSS</em> occurs when an application renders unencoded user input inside HTML/DOM scripts capable of reading non-`HttpOnly` session cookies; <em>Clickjacking</em> overlays invisible iframes to hijack button clicks.</span>
+              <span class="step-line">• <strong>HTTP Request Smuggling:</strong> Protocol-parsing desynchronization attack where a front-end reverse proxy and a back-end origin server disagree on HTTP/1.1 message boundaries (<code>Content-Length</code> vs. <code>Transfer-Encoding</code>), causing one request's trailing bytes to prefix the next user's request.</span>
+              <span class="step-line">• <strong>Cross-Site Scripting (XSS) &amp; Clickjacking (HTTP Application Attacks):</strong> <em>XSS</em> occurs when an application renders unencoded user input inside HTML/DOM scripts capable of reading non-<code>HttpOnly</code> session cookies; <em>Clickjacking</em> overlays invisible iframes to hijack button clicks.</span>
             </div>
 
             <h3>3. HTTP Attack &amp; Session Hijacking Mechanisms + Countermeasures</h3>
@@ -1264,13 +1259,13 @@
               <table>
                 <thead><tr><th>Attack Variant</th><th>Root Vulnerability</th><th>Mandatory Defense / Countermeasure</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Session Sniffing</strong></td><td>Session cookie transmitted over cleartext HTTP or without `Secure` flag</td><td>Enforce HTTPS + HSTS + set cookie flags <code>Secure; HttpOnly; SameSite</code></td></tr>
-                  <tr><td><strong>Session Prediction</strong></td><td>Sequential or weak PRNG tokens (e.g., timestamp/counter-based 32-bit IDs)</td><td>Use ≥ 128-bit cryptographically secure RNG (`CSPRNG`)</td></tr>
+                  <tr><td><strong>Session Sniffing</strong></td><td>Session cookie transmitted over cleartext HTTP or without <code>Secure</code> flag</td><td>Enforce HTTPS + HSTS + set cookie flags <code>Secure; HttpOnly; SameSite</code></td></tr>
+                  <tr><td><strong>Session Prediction</strong></td><td>Sequential or weak PRNG tokens (e.g., timestamp/counter-based 32-bit IDs)</td><td>Use ≥ 128-bit cryptographically secure RNG (<code>CSPRNG</code>)</td></tr>
                   <tr><td><strong>Session Fixation</strong></td><td>Server reuses pre-authentication session identifier after login</td><td><strong>Regenerate new Session ID</strong> unconditionally on login / privilege change</td></tr>
                   <tr><td><strong>TCP Session Hijack</strong></td><td>Legacy predictable TCP Initial Sequence Numbers (ISN) + unencrypted TCP</td><td>Randomized per-connection ISN (RFC 6528) + TLS / SSH</td></tr>
-                  <tr><td><strong>HTTP Request Smuggling (`CL.TE`)</strong></td><td>Front proxy reads `Content-Length`, back server reads `Transfer-Encoding`</td><td>Use end-to-end <strong>HTTP/2</strong>, reject ambiguous `CL + TE` headers, normalize parsers</td></tr>
-                  <tr><td><strong>HTTP Response Splitting</strong></td><td>Unsanitized line breaks (`\r\n` / CRLF) reflected directly into HTTP response headers</td><td>Strip/reject `\r` and `\n` in all header values (modern frameworks block CRLF)</td></tr>
-                  <tr><td><strong>Clickjacking &amp; XSS</strong></td><td>Framing allowed + unescaped untrusted input echoed in DOM (`&lt;user_data&gt;`)</td><td>`CSP` (`frame-ancestors 'none'`, `script-src`), context-aware encoding, `HttpOnly`</td></tr>
+                  <tr><td><strong>HTTP Request Smuggling (<code>CL.TE</code>)</strong></td><td>Front proxy reads <code>Content-Length</code>, back server reads <code>Transfer-Encoding</code></td><td>Use end-to-end <strong>HTTP/2</strong>, reject ambiguous <code>CL + TE</code> headers, normalize parsers</td></tr>
+                  <tr><td><strong>HTTP Response Splitting</strong></td><td>Unsanitized line breaks (<code>\r\n</code> / CRLF) reflected directly into HTTP response headers</td><td>Strip/reject <code>\r</code> and <code>\n</code> in all header values (modern frameworks block CRLF)</td></tr>
+                  <tr><td><strong>Clickjacking &amp; XSS</strong></td><td>Framing allowed + unescaped untrusted input echoed in DOM (<code>&lt;user_data&gt;</code>)</td><td><code>CSP</code> (<code>frame-ancestors 'none'</code>, <code>script-src</code>), context-aware encoding, <code>HttpOnly</code></td></tr>
                 </tbody>
               </table>
             </div>
@@ -1322,25 +1317,24 @@
 
             <h3>5. Formula Block (Session Token Entropy &amp; Brute-Force Complexity)</h3>
             <div class="formula">
-              Effective Token Space (S)  = 2^(H_entropy_bits)
-              <br/>Average Brute-Force Time   = S / (2 × R_guesses_per_sec)
-              <br/>NIST / OWASP Guideline     ≥ 128 bits of unpredictable CSPRNG entropy (≥ 64 bits raw minimum entropy)
+              Token Space S = 2<sup>entropy_bits</sup> &nbsp;&nbsp;|&nbsp;&nbsp; Average Brute-Force Time = S / (2 × Guesses_Per_Second)<br /><br />
+              <strong>In Simple Words:</strong> Adding 1 random bit doubles total combinations; an attacker typically finds a valid token halfway through (<code>S / 2</code>). Using ≥ 128 unpredictable bits makes online guessing take trillions of years.
             </div>
 
             <h3>6. Solved Examples (E7 – E8)</h3>
             <details open class="solved-box">
               <summary class="solved-head">E7 — Session Token Entropy &amp; Online Brute-Force Feasibility (32-bit vs. 128-bit)</summary>
               <div class="solved-problem">
-                <strong>Given:</strong> Application A builds session cookies from a weak 32-bit integer PRNG ($2^{32}$ tokens) tested online at $100,000$ requests/sec. Application B uses a 128-bit CSPRNG cookie ($2^{128}$ tokens) even at $10^6$ requests/sec. Compare average brute-force time (50% search space).
+                <strong>Given:</strong> Application A builds session cookies from a weak 32-bit integer PRNG (2<sup>32</sup> tokens) tested online at 100,000 requests/sec. Application B uses a 128-bit CSPRNG cookie (2<sup>128</sup> tokens) even at 10<sup>6</sup> requests/sec. Compare average brute-force time (50% search space).
               </div>
               <div class="step">
-                <strong>Formula:</strong> $t_{\text{avg}} = \frac{2^b}{2 \times R}$.<br/>
+                <strong>Formula:</strong> t<sub>avg</sub> = (2<sup>b</sup>)/(2 × R).<br/>
                 <strong>Step-by-step working:</strong>
-                <span class="step-line">1. App A (32-bit): $S = 2^{32} = 4,294,967,296$.</span>
-                <span class="step-line">&nbsp;&nbsp;$t_{\text{avg}} = \frac{4,294,967,296}{2 \times 100,000} = \mathbf{21,474.8\text{ seconds}} \approx \mathbf{5.97\text{ hours}}$ — easily hijacked inside one workday!</span>
-                <span class="step-line">2. App B (128-bit): $S = 2^{128} \approx 3.403 \times 10^{38}$.</span>
-                <span class="step-line">&nbsp;&nbsp;$t_{\text{avg}} = \frac{3.403 \times 10^{38}}{2 \times 10^6} = 1.701 \times 10^{32}\text{ seconds}$.</span>
-                <span class="step-line">&nbsp;&nbsp;Convert to years ($3.15576 \times 10^7\text{ s/yr}$): $\frac{1.701 \times 10^{32}}{3.15576 \times 10^7} \approx \mathbf{5.39 \times 10^{24}\text{ years}}$ (completely infeasible).</span>
+                <span class="step-line">1. App A (32-bit): S = 2<sup>32</sup> = 4,294,967,296.</span>
+                <span class="step-line">&nbsp;&nbsp;t<sub>avg</sub> = (4,294,967,296)/(2 × 100,000) = <strong>21,474.8 seconds</strong> ≈ <strong>5.97 hours</strong> — easily hijacked inside one workday!</span>
+                <span class="step-line">2. App B (128-bit): S = 2<sup>128</sup> ≈ 3.403 × 10<sup>38</sup>.</span>
+                <span class="step-line">&nbsp;&nbsp;t<sub>avg</sub> = (3.403 × 10<sup>38</sup>) / (2 × 10<sup>6</sup>) = 1.701 × 10<sup>32</sup> seconds.</span>
+                <span class="step-line">&nbsp;&nbsp;Convert to years (3.15576 × 10<sup>7</sup> s/yr): (1.701 × 10<sup>32</sup>) / (3.15576 × 10<sup>7</sup>) ≈ <strong>5.39 × 10<sup>24</sup> years</strong> (completely infeasible).</span>
               </div>
               <div class="final-ans">
                 <div>Answer: 32-bit avg ≈ 5.97 hours (Broken) | 128-bit CSPRNG avg ≈ 5.39 × 10²⁴ years (Secure)</div>
@@ -1351,13 +1345,13 @@
             <details open class="solved-box">
               <summary class="solved-head">E8 — Conceptual Security Case: HTTP Request Smuggling Desync &amp; Defense Checklist</summary>
               <div class="solved-problem">
-                <strong>Scenario:</strong> A legacy HTTP/1.1 reverse proxy inspects `Content-Length` while the backend server honors `Transfer-Encoding: chunked` when BOTH headers appear in the same request. Trace the desync risk and list 4 HTTP hardening defenses.
+                <strong>Scenario:</strong> A legacy HTTP/1.1 reverse proxy inspects <code>Content-Length</code> while the backend server honors <code>Transfer-Encoding: chunked</code> when BOTH headers appear in the same request. Trace the desync risk and list 4 HTTP hardening defenses.
               </div>
               <div class="step">
                 <strong>Stepwise Reasoning:</strong>
-                <span class="step-line">1. Proxy reads the declared `Content-Length` byte span as one single HTTP request and forwards all those bytes over a persistent keep-alive TCP connection to the backend.</span>
-                <span class="step-line">2. Backend ignores `Content-Length`, stops early upon encountering chunk terminator `0`, and treats remaining bytes inside the same TCP buffer as the <em>start prefix of the next victim's HTTP request</em> on that shared upstream socket!</span>
-                <span class="step-line">3. <strong>Four Hardening Defenses:</strong> (a) Reject any request containing both `Content-Length` and `Transfer-Encoding` (`RFC 9112`), (b) upgrade proxy-to-backend links to <strong>HTTP/2</strong> (binary frames eliminate text-delimiter guessing), (c) set `HttpOnly`, `Secure`, `SameSite` on session cookies, and (d) enforce `CSP` (`default-src 'self'; frame-ancestors 'none'`) + HSTS.</span>
+                <span class="step-line">1. Proxy reads the declared <code>Content-Length</code> byte span as one single HTTP request and forwards all those bytes over a persistent keep-alive TCP connection to the backend.</span>
+                <span class="step-line">2. Backend ignores <code>Content-Length</code>, stops early upon encountering chunk terminator <code>0</code>, and treats remaining bytes inside the same TCP buffer as the <em>start prefix of the next victim's HTTP request</em> on that shared upstream socket!</span>
+                <span class="step-line">3. <strong>Four Hardening Defenses:</strong> (a) Reject any request containing both <code>Content-Length</code> and <code>Transfer-Encoding</code> (<code>RFC 9112</code>), (b) upgrade proxy-to-backend links to <strong>HTTP/2</strong> (binary frames eliminate text-delimiter guessing), (c) set <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code> on session cookies, and (d) enforce <code>CSP</code> (<code>default-src 'self'; frame-ancestors 'none'</code>) + HSTS.</span>
               </div>
               <div class="final-ans">
                 <div>Result: Strict RFC 9112 parsing + HTTP/2 end-to-end eliminate CL/TE framing ambiguity</div>
@@ -1367,12 +1361,12 @@
 
             <div class="callout exam-box">
               <span class="callout-head">Exam Tip (Part 4)</span>
-              When writing a 10-mark Session Hijacking + HTTP Attacks answer, cover the 3 cookie security flags (`HttpOnly`, `Secure`, `SameSite`), explain Session Fixation + CSPRNG token entropy (`E7`), draw <strong>Fig 4.1</strong>, and distinguish `HTTP Request Smuggling`, `CRLF Splitting`, `Clickjacking`, and `XSS` defenses cleanly.
+              When writing a 10-mark Session Hijacking + HTTP Attacks answer, cover the 3 cookie security flags (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>), explain Session Fixation + CSPRNG token entropy (<code>E7</code>), draw <strong>Fig 4.1</strong>, and distinguish <code>HTTP Request Smuggling</code>, <code>CRLF Splitting</code>, <code>Clickjacking</code>, and <code>XSS</code> defenses cleanly.
             </div>
 
             <div class="callout mistake-box">
               <span class="callout-head">Common Mistakes (Part 4)</span>
-              <span class="step-line">1. Writing that `HttpOnly` prevents CSRF attacks (False: `HttpOnly` hides cookies from browser JavaScript like XSS, whereas the browser STILL sends `HttpOnly` cookies automatically on CSRF requests!).</span>
+              <span class="step-line">1. Writing that <code>HttpOnly</code> prevents CSRF attacks (False: <code>HttpOnly</code> hides cookies from browser JavaScript like XSS, whereas the browser STILL sends <code>HttpOnly</code> cookies automatically on CSRF requests!).</span>
               <span class="step-line">2. Forgetting session ID regeneration at login (even a 256-bit token is vulnerable to Session Fixation if the pre-login ID stays valid after login).</span>
             </div>
           </article>
@@ -1398,10 +1392,10 @@
             <h3>2. Formal Definitions</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Cross-Site Request Forgery (CSRF / XSRF):</strong> An application-layer confused-deputy attack forcing a victim's authenticated browser to emit unwanted state-changing HTTP requests to a trusted site (`Origin B`) where the browser automatically includes ambient credentials (cookies, HTTP Basic auth, or Kerberos tickets).</span>
+              <span class="step-line">• <strong>Cross-Site Request Forgery (CSRF / XSRF):</strong> An application-layer confused-deputy attack forcing a victim's authenticated browser to emit unwanted state-changing HTTP requests to a trusted site (<code>Origin B</code>) where the browser automatically includes ambient credentials (cookies, HTTP Basic auth, or Kerberos tickets).</span>
               <span class="step-line">• <strong>Synchronizer Token Pattern (Anti-CSRF Token):</strong> Primary CSRF mitigation binding an unpredictable secret token to the user's session; any state-changing request must echo the token inside a custom header or hidden field inaccessible to third-party origins via the Same-Origin Policy (SOP).</span>
               <span class="step-line">• <strong>SQL Injection (SQLi):</strong> A code-vs.-data boundary failure occurring when untrusted input is concatenated directly into a raw SQL command string, altering the parsed Abstract Syntax Tree (AST) grammar (in-band/error-based, union-based, or blind boolean/time-inference variants).</span>
-              <span class="step-line">• <strong>Parameterized Query (Prepared Statement):</strong> Primary SQLi prevention compiling the fixed SQL template structure first with parameter placeholders (`?` or `$1`), then binding typed user data strictly as scalar literals incapable of modifying query syntax.</span>
+              <span class="step-line">• <strong>Parameterized Query (Prepared Statement):</strong> Primary SQLi prevention compiling the fixed SQL template structure first with parameter placeholders (<code>?</code> or <code>$1</code>), then binding typed user data strictly as scalar literals incapable of modifying query syntax.</span>
             </div>
 
             <h3>3. Diagrams: CSRF Ambient-Cookie Abuse vs. Prepared Statement AST Boundary</h3>
@@ -1457,27 +1451,27 @@
                 <tbody>
                   <tr><td><strong>Trust Exploited</strong></td><td>Server trusts victim's automatic ambient cookie</td><td>Victim browser trusts unsanitized markup from server</td><td>Database engine trusts concatenated SQL string</td></tr>
                   <tr><td><strong>Needs Same-Origin Script?</strong></td><td>No (standard cross-site form/request suffices)</td><td>Yes (runs script inside vulnerable site origin)</td><td>No (direct HTTP parameter reaching DB query)</td></tr>
-                  <tr><td><strong>Can Steal Secret Data Directly?</strong></td><td>No (write-only blind state change unless CORS broken)</td><td>Yes (reads DOM, anti-CSRF tokens, non-`HttpOnly` cookies)</td><td>Yes (in-band/blind reads database tables)</td></tr>
-                  <tr><td><strong>Primary Defense</strong></td><td><strong>Synchronizer Token + `SameSite` Cookie</strong></td><td><strong>Context-Aware Output Encoding + `CSP`</strong></td><td><strong>Parameterized Queries (Prepared Statements)</strong></td></tr>
+                  <tr><td><strong>Can Steal Secret Data Directly?</strong></td><td>No (write-only blind state change unless CORS broken)</td><td>Yes (reads DOM, anti-CSRF tokens, non-<code>HttpOnly</code> cookies)</td><td>Yes (in-band/blind reads database tables)</td></tr>
+                  <tr><td><strong>Primary Defense</strong></td><td><strong>Synchronizer Token + <code>SameSite</code> Cookie</strong></td><td><strong>Context-Aware Output Encoding + <code>CSP</code></strong></td><td><strong>Parameterized Queries (Prepared Statements)</strong></td></tr>
                 </tbody>
               </table>
             </div>
             <ul>
-              <li><strong>Note on SQL Injection Categories (Conceptual):</strong> (1) <em>In-Band Classic</em> (direct query errors or `UNION` column output returned on screen), (2) <em>Blind / Inferential</em> (boolean true/false response differences or time delays when output is hidden), and (3) <em>Out-of-Band</em> (triggering secondary DNS/HTTP DB lookups).</li>
-              <li><strong>Defense-in-Depth for Databases:</strong> Beyond mandatory <strong>Prepared Statements</strong>, enforce allowlist type/range validation, grant web apps minimum-privilege DB accounts (`SELECT/INSERT` on required tables only — no `DROP` or DBA/filesystem roles), disable verbose SQL error stack traces in production, and avoid dynamic table/column concatenation (map allowed column names strictly via fixed dictionary lookup).</li>
+              <li><strong>Note on SQL Injection Categories (Conceptual):</strong> (1) <em>In-Band Classic</em> (direct query errors or <code>UNION</code> column output returned on screen), (2) <em>Blind / Inferential</em> (boolean true/false response differences or time delays when output is hidden), and (3) <em>Out-of-Band</em> (triggering secondary DNS/HTTP DB lookups).</li>
+              <li><strong>Defense-in-Depth for Databases:</strong> Beyond mandatory <strong>Prepared Statements</strong>, enforce allowlist type/range validation, grant web apps minimum-privilege DB accounts (<code>SELECT/INSERT</code> on required tables only — no <code>DROP</code> or DBA/filesystem roles), disable verbose SQL error stack traces in production, and avoid dynamic table/column concatenation (map allowed column names strictly via fixed dictionary lookup).</li>
             </ul>
 
             <h3>5. Solved Examples (E9 – E10)</h3>
             <details open class="solved-box">
               <summary class="solved-head">E9 — Conceptual Case: CSRF Blocked by Synchronizer Token + SameSite Cookie</summary>
               <div class="solved-problem">
-                <strong>Scenario:</strong> Alice holds an active `session_id` cookie for `bank.example`. A malicious page on `evil.example` embeds an auto-submitting POST action toward `bank.example/transfer` without any script access to `bank.example`. Trace what happens without protection vs. with `SameSite=Lax` + Synchronizer Token verification.
+                <strong>Scenario:</strong> Alice holds an active <code>session_id</code> cookie for <code>bank.example</code>. A malicious page on <code>evil.example</code> embeds an auto-submitting POST action toward <code>bank.example/transfer</code> without any script access to <code>bank.example</code>. Trace what happens without protection vs. with <code>SameSite=Lax</code> + Synchronizer Token verification.
               </div>
               <div class="step">
                 <strong>Stepwise Reasoning:</strong>
-                <span class="step-line">1. <strong>Unprotected Server (`SameSite=None`, no CSRF token):</strong> Browser automatically attaches `Cookie: session_id=...` to the cross-origin POST. Because the request carries valid session state, `bank.example` executes the transfer!</span>
-                <span class="step-line">2. <strong>Defense Layer 1 (`SameSite=Lax` or `Strict`):</strong> Modern browsers withhold `SameSite` session cookies on cross-origin POST form submissions originating from `evil.example`.</span>
-                <span class="step-line">3. <strong>Defense Layer 2 (Synchronizer Token):</strong> When Alice opened the real form on `bank.example`, the server generated a 128-bit secret `csrf_token` tied to her session and embedded it in the page. Because the Same-Origin Policy (SOP) prevents `evil.example` from reading `bank.example`'s DOM, any cross-origin request lacks the valid secret token and fails immediately with `403 Forbidden`.</span>
+                <span class="step-line">1. <strong>Unprotected Server (<code>SameSite=None</code>, no CSRF token):</strong> Browser automatically attaches <code>Cookie: session_id=...</code> to the cross-origin POST. Because the request carries valid session state, <code>bank.example</code> executes the transfer!</span>
+                <span class="step-line">2. <strong>Defense Layer 1 (<code>SameSite=Lax</code> or <code>Strict</code>):</strong> Modern browsers withhold <code>SameSite</code> session cookies on cross-origin POST form submissions originating from <code>evil.example</code>.</span>
+                <span class="step-line">3. <strong>Defense Layer 2 (Synchronizer Token):</strong> When Alice opened the real form on <code>bank.example</code>, the server generated a 128-bit secret <code>csrf_token</code> tied to her session and embedded it in the page. Because the Same-Origin Policy (SOP) prevents <code>evil.example</code> from reading <code>bank.example</code>'s DOM, any cross-origin request lacks the valid secret token and fails immediately with <code>403 Forbidden</code>.</span>
               </div>
               <div class="final-ans">
                 <div>Result: Synchronizer Token + SameSite + Origin verification neutralize CSRF cleanly</div>
@@ -1488,14 +1482,14 @@
             <details open class="solved-box">
               <summary class="solved-head">E10 — Defensive Trace: Parameterized Query Plan vs. String Concatenation</summary>
               <div class="solved-problem">
-                <strong>Scenario:</strong> Trace how a SQL driver parses untrusted user input `<untrusted_input>` containing SQL syntax delimiters under (a) string concatenation vs. (b) a Prepared Statement `SELECT role FROM users WHERE email = ?`.
+                <strong>Scenario:</strong> Trace how a SQL driver parses untrusted user input <code><untrusted_input></code> containing SQL syntax delimiters under (a) string concatenation vs. (b) a Prepared Statement <code>SELECT role FROM users WHERE email = ?</code>.
               </div>
               <div class="step">
                 <strong>Stepwise Reasoning:</strong>
-                <span class="step-line">1. <strong>Unsafe Concatenation:</strong> The application merges syntax and data into one single text buffer before calling the DB engine. The SQL parser tokenizes delimiters (`'`, `--`, operators) inside `&lt;untrusted_input&gt;` as top-level language keywords, altering the `WHERE` predicate logic.</span>
+                <span class="step-line">1. <strong>Unsafe Concatenation:</strong> The application merges syntax and data into one single text buffer before calling the DB engine. The SQL parser tokenizes delimiters (<code>'</code>, <code>--</code>, operators) inside <code>&lt;untrusted_input&gt;</code> as top-level language keywords, altering the <code>WHERE</code> predicate logic.</span>
                 <span class="step-line">2. <strong>Prepared Statement Protocol (Two-Phase Wire Protocol):</strong></span>
-                <span class="step-line">&nbsp;&nbsp;<em>Phase A (PREPARE):</em> Application sends fixed template `SELECT role FROM users WHERE email = ?` to the database engine. The engine compiles the immutable AST and locks the query execution plan with one scalar string slot (`$1`).</span>
-                <span class="step-line">&nbsp;&nbsp;<em>Phase B (EXECUTE):</em> Application transmits `&lt;untrusted_input&gt;` in a typed binary parameter packet. The engine compares column `email` against that exact literal byte string—quote marks or SQL keywords inside the value NEVER enter the SQL lexer/parser!</span>
+                <span class="step-line">&nbsp;&nbsp;<em>Phase A (PREPARE):</em> Application sends fixed template <code>SELECT role FROM users WHERE email = ?</code> to the database engine. The engine compiles the immutable AST and locks the query execution plan with one scalar string slot (<code>$1</code>).</span>
+                <span class="step-line">&nbsp;&nbsp;<em>Phase B (EXECUTE):</em> Application transmits <code>&lt;untrusted_input&gt;</code> in a typed binary parameter packet. The engine compares column <code>email</code> against that exact literal byte string—quote marks or SQL keywords inside the value NEVER enter the SQL lexer/parser!</span>
               </div>
               <div class="final-ans">
                 <div>Result: Data cannot become SQL code because AST compilation finishes BEFORE parameter binding</div>
@@ -1505,13 +1499,13 @@
 
             <div class="callout exam-box">
               <span class="callout-head">Exam Tip (Part 5)</span>
-              Exams frequently ask **"Compare CSRF vs. XSS"** or **"Explain SQL Injection and countermeasures"** for 10 marks. Draw <strong>Fig 5.1</strong>, explain WHY Synchronizer Tokens + `SameSite` protect CSRF while **Prepared Statements** compile syntax separately from bound parameters to defeat SQLi, and never confuse CSRF tokens with XSS escaping!
+              Exams frequently ask **"Compare CSRF vs. XSS"** or **"Explain SQL Injection and countermeasures"** for 10 marks. Draw <strong>Fig 5.1</strong>, explain WHY Synchronizer Tokens + <code>SameSite</code> protect CSRF while **Prepared Statements** compile syntax separately from bound parameters to defeat SQLi, and never confuse CSRF tokens with XSS escaping!
             </div>
 
             <div class="callout mistake-box">
               <span class="callout-head">Common Mistakes (Part 5)</span>
               <span class="step-line">1. Relying on naive character blacklists (e.g., stripping spaces or keywords) instead of Prepared Statements — attackers bypass blacklists with alternative encodings or whitespace comments.</span>
-              <span class="step-line">2. Using `SameSite=Lax` while performing state-changing deletes/transfers on `HTTP GET` routes (`Lax` allows cookies on top-level `GET` navigations!).</span>
+              <span class="step-line">2. Using <code>SameSite=Lax</code> while performing state-changing deletes/transfers on <code>HTTP GET</code> routes (<code>Lax</code> allows cookies on top-level <code>GET</code> navigations!).</span>
             </div>
           </article>
 
@@ -1550,7 +1544,7 @@
                   <tr><td><strong>Pretexting</strong></td><td>Fabricated authoritative persona (e.g., IT helpdesk, auditor) over phone/chat</td><td>Out-of-band identity callback via official directory</td></tr>
                   <tr><td><strong>Baiting / Quid Pro Quo</strong></td><td>Luring curiosity/freebie (dropped USB drive, fake software/IT support exchange)</td><td>Disable USB autorun, endpoint DLP, user awareness</td></tr>
                   <tr><td><strong>Tailgating / Piggybacking</strong></td><td>Following authorized badge holder through physical access doors</td><td>Mantraps, badge-each-person culture, reception security</td></tr>
-                  <tr><td><strong>Spear Phishing &amp; Whaling</strong></td><td>Custom researched lures targeting a named role or C-level executive (`Whaling`)</td><td>DMARC `p=reject`, executive BEC verification workflows</td></tr>
+                  <tr><td><strong>Spear Phishing &amp; Whaling</strong></td><td>Custom researched lures targeting a named role or C-level executive (<code>Whaling</code>)</td><td>DMARC <code>p=reject</code>, executive BEC verification workflows</td></tr>
                   <tr><td><strong>Vishing &amp; Smishing</strong></td><td>Voice calls (Caller-ID spoofing / AI voice clones) &amp; SMS delivery/bank lures</td><td>Call back official published bank number; FIDO2 MFA</td></tr>
                   <tr><td><strong>BEC (Business Email Compromise)</strong></td><td>Lookalike domains / executive invoice change urgency</td><td>Dual-person financial approval + DMARC strict policy</td></tr>
                 </tbody>
@@ -1611,13 +1605,13 @@
             <details open class="solved-box">
               <summary class="solved-head">E11 — BEC Spear-Phishing &amp; Email Header Authentication Failure Trace</summary>
               <div class="solved-problem">
-                <strong>Scenario:</strong> A finance clerk receives an email displaying `From: CFO &lt;cfo@company-corp.com&gt;` requesting an urgent wire transfer within 30 minutes. Inspecting raw headers reveals `Return-Path: bounce@mail-external.invalid`, `SPF: fail`, `DKIM: fail (body hash mismatch)`, and `DMARC: fail (p=reject)`. Analyze both psychological triggers and technical indicators.
+                <strong>Scenario:</strong> A finance clerk receives an email displaying <code>From: CFO &lt;cfo@company-corp.com&gt;</code> requesting an urgent wire transfer within 30 minutes. Inspecting raw headers reveals <code>Return-Path: bounce@mail-external.invalid</code>, <code>SPF: fail</code>, <code>DKIM: fail (body hash mismatch)</code>, and <code>DMARC: fail (p=reject)</code>. Analyze both psychological triggers and technical indicators.
               </div>
               <div class="step">
                 <strong>Stepwise Reasoning:</strong>
                 <span class="step-line">1. <strong>Psychological Triggers:</strong> Combines <em>Authority</em> (CFO title) + <em>Urgency</em> (30-minute wire deadline) to pressure the victim past normal verification steps.</span>
-                <span class="step-line">2. <strong>Technical Signals:</strong> Lookalike domain spoofing, mismatched `Return-Path`, failed `SPF` (unlisted sending IP), and missing valid `DKIM` RSA signature under `company-corp.com`'s public TXT key.</span>
-                <span class="step-line">3. <strong>Organizational + Technical Defense:</strong> Enforce DMARC `p=reject` (quarantining/blocking failures before delivery) AND institute out-of-band voice verification on any banking-detail change.</span>
+                <span class="step-line">2. <strong>Technical Signals:</strong> Lookalike domain spoofing, mismatched <code>Return-Path</code>, failed <code>SPF</code> (unlisted sending IP), and missing valid <code>DKIM</code> RSA signature under <code>company-corp.com</code>'s public TXT key.</span>
+                <span class="step-line">3. <strong>Organizational + Technical Defense:</strong> Enforce DMARC <code>p=reject</code> (quarantining/blocking failures before delivery) AND institute out-of-band voice verification on any banking-detail change.</span>
               </div>
               <div class="final-ans">
                 <div>Result: SPF/DKIM/DMARC enforcement blocks spoofed executive headers automatically before reaching users</div>
@@ -1628,12 +1622,12 @@
             <details open class="solved-box">
               <summary class="solved-head">E12 — Why Legacy OTPs Fail Against Reverse-Proxy Phishing Whereas FIDO2 WebAuthn Holds</summary>
               <div class="solved-problem">
-                <strong>Scenario:</strong> An organization uses SMS/TOTP 6-digit codes for MFA. A phishing email leads a user to `login-company.lookalike.tld`, which silently proxies every HTTP request live to real `login.company.tld`. Explain why SMS/TOTP still fails and how FIDO2 defeats the proxy.
+                <strong>Scenario:</strong> An organization uses SMS/TOTP 6-digit codes for MFA. A phishing email leads a user to <code>login-company.lookalike.tld</code>, which silently proxies every HTTP request live to real <code>login.company.tld</code>. Explain why SMS/TOTP still fails and how FIDO2 defeats the proxy.
               </div>
               <div class="step">
                 <strong>Stepwise Reasoning:</strong>
                 <span class="step-line">1. <strong>Why OTP Fails:</strong> The user checks the visual page, enters password + current 6-digit OTP into the proxy, and the proxy forwards that exact valid 6-digit OTP to the real site in real time, harvesting the authenticated session cookie!</span>
-                <span class="step-line">2. <strong>Why FIDO2 Holds:</strong> During registration on real `company.tld`, the FIDO2 authenticator stores keypair `(PR_key, RP_ID = "company.tld")`. On login, the user's genuine browser checks the TLS origin (`login-company.lookalike.tld`), cannot match `RP_ID = "company.tld"`, and refuses to produce a signature with `PR_key`!</span>
+                <span class="step-line">2. <strong>Why FIDO2 Holds:</strong> During registration on real <code>company.tld</code>, the FIDO2 authenticator stores keypair <code>(PR<sub>key</sub>, RP_ID = "company.tld")</code>. On login, the user's genuine browser checks the TLS origin (<code>login-company.lookalike.tld</code>), cannot match <code>RP_ID = "company.tld"</code>, and refuses to produce a signature with <code>PR<sub>key</sub></code>!</span>
               </div>
               <div class="final-ans">
                 <div>Result: FIDO2 WebAuthn cryptographically binds authentication assertions to exact TLS domain origin</div>
@@ -1677,7 +1671,7 @@
               <span class="step-line">• <strong>Side-Channel Attack (SCA):</strong> A cryptanalytic attack extracting secret keys or internal state from information unintentionally leaked by the physical or microarchitectural implementation (execution timing, power draw, electromagnetic emissions, CPU cache state, acoustic noise, or induced computation faults).</span>
               <span class="step-line">• <strong>Timing Attack (Kocher):</strong> Passive side channel measuring secret-dependent execution duration variations (such as non-constant-time conditional branching in Square-and-Multiply or early-exit string equality checks).</span>
               <span class="step-line">• <strong>Simple Power Analysis (SPA) vs. Differential Power Analysis (DPA):</strong> <em>SPA</em> visually reads one power trace to distinguish operations (e.g., RSA Square vs. Multiply); <em>DPA</em> correlates statistical power averages across hundreds or thousands of traces against guessed subkey bits to extract AES/DES keys even beneath heavy noise.</span>
-              <span class="step-line">• <strong>Bellcore Fault Attack (Differential Fault Analysis):</strong> Active physical side channel introducing a transient bit/computation error into one branch of an RSA-CRT signature so comparing good vs. faulty output factors modulus $n$ via $\gcd(S_{\text{fault}}^e - M, n)$.</span>
+              <span class="step-line">• <strong>Bellcore Fault Attack (Differential Fault Analysis):</strong> Active physical side channel introducing a transient bit/computation error into one branch of an RSA-CRT signature so comparing good vs. faulty output factors modulus n via gcd(S<sub>fault</sub>^e - M, n).</span>
             </div>
 
             <h3>3. Major Side-Channel Vectors &amp; Countermeasures Table</h3>
@@ -1685,12 +1679,12 @@
               <table>
                 <thead><tr><th>Side-Channel Vector</th><th>Physical Observable</th><th>Target Algorithm Example</th><th>Engineering Countermeasure</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Timing Attack</strong></td><td>Nanosecond/millisecond runtime variance</td><td>Non-constant-time HMAC verify / RSA `S+M`</td><td><strong>Constant-Time Code</strong> (XOR-OR loop, Montgomery ladder)</td></tr>
-                  <tr><td><strong>Simple Power (SPA)</strong></td><td>Instantaneous supply current spikes</td><td>Smartcard RSA / ECC scalar multiplication</td><td>Uniform instructions + Montgomery ladder (`always S &amp; M`)</td></tr>
-                  <tr><td><strong>Differential Power (DPA)</strong></td><td>Statistical correlation across $10^3+$ traces</td><td>AES S-Box / DES round keys</td><td><strong>Boolean Masking</strong>, noise injection, dual-rail logic</td></tr>
-                  <tr><td><strong>Cache Timing</strong></td><td>L1/L3 cache hit vs. miss latency (`Flush+Reload`)</td><td>AES T-table memory lookups / shared cloud VM</td><td>Bitsliced / hardware <strong>AES-NI</strong> (zero key-dependent tables!)</td></tr>
+                  <tr><td><strong>Timing Attack</strong></td><td>Nanosecond/millisecond runtime variance</td><td>Non-constant-time HMAC verify / RSA <code>S+M</code></td><td><strong>Constant-Time Code</strong> (XOR-OR loop, Montgomery ladder)</td></tr>
+                  <tr><td><strong>Simple Power (SPA)</strong></td><td>Instantaneous supply current spikes</td><td>Smartcard RSA / ECC scalar multiplication</td><td>Uniform instructions + Montgomery ladder (<code>always S &amp; M</code>)</td></tr>
+                  <tr><td><strong>Differential Power (DPA)</strong></td><td>Statistical correlation across 10<sup>3</sup>+ traces</td><td>AES S-Box / DES round keys</td><td><strong>Boolean Masking</strong>, noise injection, dual-rail logic</td></tr>
+                  <tr><td><strong>Cache Timing</strong></td><td>L1/L3 cache hit vs. miss latency (<code>Flush+Reload</code>)</td><td>AES T-table memory lookups / shared cloud VM</td><td>Bitsliced / hardware <strong>AES-NI</strong> (zero key-dependent tables!)</td></tr>
                   <tr><td><strong>EM &amp; Acoustic (TEMPEST)</strong></td><td>Radio frequency / coil vibration leakage</td><td>Embedded MCUs, smartcards, laptops</td><td>EM Faraday shielding, low-emission filters, masking</td></tr>
-                  <tr><td><strong>Fault Injection</strong></td><td>Clock glitch / voltage drop / laser flip</td><td><strong>RSA-CRT signatures (Bellcore)</strong> / AES rounds</td><td><strong>Verify signature before output</strong> ($S^e \bmod n \stackrel{?}{=} M$) + redundant compute</td></tr>
+                  <tr><td><strong>Fault Injection</strong></td><td>Clock glitch / voltage drop / laser flip</td><td><strong>RSA-CRT signatures (Bellcore)</strong> / AES rounds</td><td><strong>Verify signature before output</strong> (S<sup>e</sup> mod n ≟ M) + redundant compute</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1725,33 +1719,30 @@
 
             <h3>5. Formula Block (Blinding, Bellcore Fault Factorization &amp; Constant-Time Comparison)</h3>
             <div class="formula">
-              1. RSA Cryptographic Blinding (Random fresh r with gcd(r, n) = 1):
-              <br/>   Blind:    M' = (M · r^e) mod n
-              <br/>   Sign/Dec: S' = (M')^d mod n
-              <br/>   Unblind:  S  = (S' · r⁻¹) mod n   [Note: (M·r^e)^d · r⁻¹ ≡ M^d · r^(ed-1) ≡ M^d (mod n)]
-              <br/><br/>2. Bellcore RSA-CRT Fault Factorization (Fault in q-branch ONLY while p-branch exact):
-              <br/>   S_fault ≡ M^d (mod p)  ⇒  p | (S_fault^e - M),  while q ∤ (S_fault^e - M)
-              <br/>   Secret Prime Factor:   p = gcd( |S_fault^e - M| , n )
-              <br/><br/>3. Constant-Time Equality Check (Zero Secret-Dependent Branches):
-              <br/>   diff = 0;  for i = 0..len-1:  diff |= (A[i] ⊕ B[i]);   return (diff === 0)
+              1. RSA Blinding: &nbsp; Blind M' = (M·r<sup>e</sup>) mod n &nbsp;→&nbsp; Sign S' = (M')<sup>d</sup> mod n &nbsp;→&nbsp; Unblind S = (S'·r⁻¹) mod n<br />
+              2. Bellcore CRT Fault Break: &nbsp; p = gcd(|S<sub>fault</sub><sup>e</sup> - M|, n)<br />
+              3. Constant-Time Check: &nbsp; diff = 0; loop all i: diff |= (A[i] ⊕ B[i]); return diff === 0<br /><br />
+              <strong>In Simple Words:</strong><br/>
+              • <strong>RSA Blinding:</strong> Multiply message <code>M</code> by random disguise <code>r<sup>e</sup></code> before touching private exponent <code>d</code>, then divide out <code>r</code> afterwards (<code>r<sup>ed</sup></code> becomes plain <code>r</code>!). Power/timing probes only see pure noise.<br/>
+              • <strong>Bellcore Fault Break:</strong> If a chip glitch corrupts ONLY the <code>q</code>-side math inside fast RSA-CRT, subtracting <code>M</code> from <code>S<sub>fault</sub><sup>e</sup></code> leaves a multiple of prime <code>p</code> (zero remainder mod <code>p</code>) while failing mod <code>q</code>—so taking <code>gcd(..., n)</code> recovers secret prime <code>p</code> immediately!
             </div>
 
             <h3>6. Solved Examples (E13 – E15)</h3>
             <details open class="solved-box">
               <summary class="solved-head">E13 — Reconstructing RSA Secret Exponent Bits from a Side-Channel SPA/Timing Trace</summary>
               <div class="solved-problem">
-                <strong>Given:</strong> A smartcard processes left-to-right binary Square-and-Multiply starting from the leading MSB `1` bit. After the MSB initialization, an oscilloscope records four successive timing/power windows: `[12 ms (S+M), 7 ms (S), 12 ms (S+M), 12 ms (S+M)]`. Reconstruct secret exponent $d$ and verify $2^d \bmod 55 = 18$.
+                <strong>Given:</strong> A smartcard processes left-to-right binary Square-and-Multiply starting from the leading MSB <code>1</code> bit. After the MSB initialization, an oscilloscope records four successive timing/power windows: <code>[12 ms (S+M), 7 ms (S), 12 ms (S+M), 12 ms (S+M)]</code>. Reconstruct secret exponent d and verify 2<sup>d</sup> mod 55 = 18.
               </div>
               <div class="step">
                 <strong>Step-by-step working:</strong>
                 <span class="step-line">1. Map each window pattern cleanly:</span>
-                <span class="step-line">&nbsp;&nbsp;Leading initial step → MSB bit = `1`.</span>
-                <span class="step-line">&nbsp;&nbsp;Window 1: `12 ms (S+M)` → bit = `1`.</span>
-                <span class="step-line">&nbsp;&nbsp;Window 2: `7 ms (S only)` → bit = `0`.</span>
-                <span class="step-line">&nbsp;&nbsp;Window 3: `12 ms (S+M)` → bit = `1`.</span>
-                <span class="step-line">&nbsp;&nbsp;Window 4: `12 ms (S+M)` → bit = `1`.</span>
-                <span class="step-line">2. Concatenate binary bits MSB→LSB: $(11011)_2 = 16 + 8 + 0 + 2 + 1 = \mathbf{27}$.</span>
-                <span class="step-line">3. Verify on $M = 2, n = 55$: $2^1=2, 2^2=4, 2^4=16, 2^8=256\equiv 36, 2^{16}\equiv 36^2=1296\equiv 31$; multiply $2^{16}\cdot 2^8\cdot 2^2\cdot 2^1 \equiv 31 \times 36 \times 4 \times 2 \equiv 16 \times 8 = 128 \bmod 55 = \mathbf{18}$ ✓.</span>
+                <span class="step-line">&nbsp;&nbsp;Leading initial step → MSB bit = <code>1</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Window 1: <code>12 ms (S+M)</code> → bit = <code>1</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Window 2: <code>7 ms (S only)</code> → bit = <code>0</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Window 3: <code>12 ms (S+M)</code> → bit = <code>1</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Window 4: <code>12 ms (S+M)</code> → bit = <code>1</code>.</span>
+                <span class="step-line">2. Concatenate binary bits MSB→LSB: (11011)<sub>2</sub> = 16 + 8 + 0 + 2 + 1 = <strong>27</strong>.</span>
+                <span class="step-line">3. Verify on M = 2, n = 55: 2<sup>1</sup>=2, 2<sup>2</sup>=4, 2<sup>4</sup>=16, 2<sup>8</sup>=256≡ 36, 2<sup>16</sup>≡ 36<sup>2</sup>=1296≡ 31; multiply 2<sup>16</sup>· 2<sup>8</sup>· 2<sup>2</sup>· 2<sup>1</sup> ≡ 31 × 36 × 4 × 2 ≡ 16 × 8 = 128 mod 55 = <strong>18</strong> ✓.</span>
               </div>
               <div class="final-ans">
                 <div>Answer: Binary Exponent = 11011₂ → Reconstructed Secret Key d = 27</div>
@@ -1762,35 +1753,35 @@
             <details open class="solved-box">
               <summary class="solved-head">E14 — Bellcore RSA-CRT Fault Attack Numerical (Factoring Modulus n = 77)</summary>
               <div class="solved-problem">
-                <strong>Given:</strong> Embedded chip signs $M = 15$ with RSA-CRT ($n = 77 = 7 \times 11, e = 13, d = 37$). Normally $S_p = 15^{37 \bmod 6} \bmod 7 = 1$ and $S_q = 15^{37 \bmod 10} \bmod 11 = 5$, yielding valid $S = 71$. A voltage glitch flips ONLY $S_q$ to wrong value $S_q' = 6$ while $S_p = 1$ stays intact, making CRT emit faulty signature $S_{\text{fault}} = 50$. Show how an observer factors $n = 77$ from that single corrupted signature!
+                <strong>Given:</strong> Embedded chip signs M = 15 with RSA-CRT (n = 77 = 7 × 11, e = 13, d = 37). Normally S<sub>p</sub> = 15<sup>37 mod 6</sup> mod 7 = 1 and S<sub>q</sub> = 15<sup>37 mod 10</sup> mod 11 = 5, yielding valid S = 71. A voltage glitch flips ONLY S<sub>q</sub> to wrong value S<sub>q</sub>' = 6 while S<sub>p</sub> = 1 stays intact, making CRT emit faulty signature S<sub>fault</sub> = 50. Show how an observer factors n = 77 from that single corrupted signature!
               </div>
               <div class="step">
-                <strong>Formula:</strong> $p = \gcd(|S_{\text{fault}}^e \bmod n - M|, n)$.<br/>
+                <strong>Formula:</strong> p = gcd(|S<sub>fault</sub>^e mod n - M|, n).<br/>
                 <strong>Step-by-step working:</strong>
-                <span class="step-line">1. Attacker holds public key $(e = 13, n = 77)$, original message $M = 15$, and observed faulty signature $S_{\text{fault}} = 50$.</span>
-                <span class="step-line">2. Attacker computes $V = S_{\text{fault}}^e \bmod n = 50^{13} \bmod 77$ using public exponent $e = 13$:</span>
-                <span class="step-line">&nbsp;&nbsp;$50^1 = 50$; $50^2 = 2500 \bmod 77 = 36$ ($77 \times 32 = 2464$); $50^4 \equiv 36^2 = 1296 \bmod 77 = 64$; $50^8 \equiv 64^2 \equiv (-13)^2 = 169 \bmod 77 = 15$.</span>
-                <span class="step-line">&nbsp;&nbsp;$50^{13} = 50^8 \cdot 50^4 \cdot 50^1 \equiv 15 \times 64 \times 50 = 48000 \bmod 77$. Since $77 \times 623 = 47971$, $V = 48000 - 47971 = \mathbf{29}$.</span>
-                <span class="step-line">3. Notice $V = 29 \neq 15$, yet check modulo 7: $29 \equiv 15 \equiv 1 \pmod 7$! Compute $\gcd(|29 - 15|, 77) = \gcd(14, 77)$.</span>
-                <span class="step-line">4. Euclid step: $77 = 5 \times 14 + 7$; $14 = 2 \times 7 + 0 \implies \gcd = \mathbf{7}$! Secret factor $p = 7$ (and $q = 77/7 = 11$) immediately extracted!</span>
+                <span class="step-line">1. Attacker holds public key (e = 13, n = 77), original message M = 15, and observed faulty signature S<sub>fault</sub> = 50.</span>
+                <span class="step-line">2. Attacker computes V = S<sub>fault</sub>^e mod n = 50<sup>13</sup> mod 77 using public exponent e = 13:</span>
+                <span class="step-line">&nbsp;&nbsp;50<sup>1</sup> = 50; 50<sup>2</sup> = 2500 mod 77 = 36 (77 × 32 = 2464); 50<sup>4</sup> ≡ 36<sup>2</sup> = 1296 mod 77 = 64; 50<sup>8</sup> ≡ 64<sup>2</sup> ≡ (-13)<sup>2</sup> = 169 mod 77 = 15.</span>
+                <span class="step-line">&nbsp;&nbsp;50<sup>13</sup> = 50<sup>8</sup> · 50<sup>4</sup> · 50<sup>1</sup> ≡ 15 × 64 × 50 = 48000 mod 77. Since 77 × 623 = 47971, V = 48000 - 47971 = <strong>29</strong>.</span>
+                <span class="step-line">3. Notice V = 29 ≠ 15, yet check modulo 7: 29 ≡ 15 ≡ 1 (mod 7)! Compute gcd(|29 - 15|, 77) = gcd(14, 77).</span>
+                <span class="step-line">4. Euclid step: 77 = 5 × 14 + 7; 14 = 2 × 7 + 0 ⇒ gcd = <strong>7</strong>! Secret factor p = 7 (and q = 77/7 = 11) immediately extracted!</span>
               </div>
               <div class="final-ans">
                 <div>Answer: 50¹³ mod 77 = 29 → gcd(|29 − 15|, 77) = gcd(14, 77) = 7 (= secret prime p!)</div>
-                <div>Fix: Always verify (S_crt^e mod n) == M inside hardware BEFORE outputting CRT signatures ✓</div>
+                <div>Fix: Always verify (S<sub>crt</sub>^e mod n) == M inside hardware BEFORE outputting CRT signatures ✓</div>
               </div>
             </details>
 
             <details open class="solved-box">
               <summary class="solved-head">E15 — RSA Cryptographic Blinding Numerical Check (n = 55, e = 3, d = 27, r = 3)</summary>
               <div class="solved-problem">
-                <strong>Given:</strong> Message $M = 9$, RSA keys $(n = 55, e = 3, d = 27)$, and fresh random blinding secret $r = 3$. Trace blinding, signing, and unblinding, proving result matches $9^{27} \bmod 55 = 4$.
+                <strong>Given:</strong> Message M = 9, RSA keys (n = 55, e = 3, d = 27), and fresh random blinding secret r = 3. Trace blinding, signing, and unblinding, proving result matches 9<sup>27</sup> mod 55 = 4.
               </div>
               <div class="step">
                 <strong>Step-by-step working:</strong>
-                <span class="step-line">1. Precompute $r^{-1} \bmod 55 = 3^{-1} \bmod 55$: $3 \times 37 = 111 = 2 \times 55 + 1 \implies r^{-1} = \mathbf{37}$.</span>
-                <span class="step-line">2. Compute blinded input: $M' = (9 \times 3^3) \bmod 55 = (9 \times 27) \bmod 55 = 243 \bmod 55 = \mathbf{23}$ ($55 \times 4 = 220$).</span>
-                <span class="step-line">3. Hardware signs blinded randomized integer $M' = 23$: $S' = 23^{27} \bmod 55 = \mathbf{12}$ (verified in Node; attacker cannot know $M'$ because $r$ is fresh every signature!).</span>
-                <span class="step-line">4. Unblind output: $S = (12 \times 37) \bmod 55 = 444 \bmod 55$. Since $55 \times 8 = 440$, $S = 444 - 440 = \mathbf{4} = 9^{27} \bmod 55$ ✓.</span>
+                <span class="step-line">1. Precompute r<sup>-1</sup> mod 55 = 3<sup>-1</sup> mod 55: 3 × 37 = 111 = 2 × 55 + 1 ⇒ r<sup>-1</sup> = <strong>37</strong>.</span>
+                <span class="step-line">2. Compute blinded input: M' = (9 × 3<sup>3</sup>) mod 55 = (9 × 27) mod 55 = 243 mod 55 = <strong>23</strong> (55 × 4 = 220).</span>
+                <span class="step-line">3. Hardware signs blinded randomized integer M' = 23: S' = 23<sup>27</sup> mod 55 = <strong>12</strong> (verified in Node; attacker cannot know M' because r is fresh every signature!).</span>
+                <span class="step-line">4. Unblind output: S = (12 × 37) mod 55 = 444 mod 55. Since 55 × 8 = 440, S = 444 - 440 = <strong>4</strong> = 9<sup>27</sup> mod 55 ✓.</span>
               </div>
               <div class="final-ans">
                 <div>Answer: Blinded M' = 23 → S' = 12 → Unblinded S = 4 (Identical to Direct Sign, Zero Input Correlation!)</div>
@@ -1800,7 +1791,7 @@
 
             <div class="callout exam-box">
               <span class="callout-head">Exam Tip (Part 7)</span>
-              For a 10-mark Side-Channel Attacks question, classify <strong>Passive Physical</strong> (Timing, SPA/DPA Power, EM, Acoustic), <strong>Microarchitectural Cache</strong> (Flush+Reload / AES T-tables), and <strong>Active Fault Injection</strong> (Bellcore RSA-CRT), draw <strong>Fig 7.1 (SPA trace)</strong>, explain `E13` or `E14`, and pair each attack with its engineering fix (Constant-Time, Montgomery Ladder, Masking, Blinding, Pre-output Check).
+              For a 10-mark Side-Channel Attacks question, classify <strong>Passive Physical</strong> (Timing, SPA/DPA Power, EM, Acoustic), <strong>Microarchitectural Cache</strong> (Flush+Reload / AES T-tables), and <strong>Active Fault Injection</strong> (Bellcore RSA-CRT), draw <strong>Fig 7.1 (SPA trace)</strong>, explain <code>E13</code> or <code>E14</code>, and pair each attack with its engineering fix (Constant-Time, Montgomery Ladder, Masking, Blinding, Pre-output Check).
             </div>
 
             <div class="callout mistake-box">
@@ -1825,15 +1816,15 @@
             <div class="cheat-grid">
               <div class="cheat-card">
                 <h4>1. Layer 2: Sniffers, ARP &amp; MAC Flood</h4>
-                <span class="step-line"><code>t_fill = C_CAM / R_frames</code> | <code>BW = (R·L·8)/10⁶ Mbps</code></span>
+                <span class="step-line"><code>t_fill = C<sub>CAM</sub> / R_frames</code> | <code>BW = (R·L·8)/10⁶ Mbps</code></span>
                 <span class="step-line">MAC Flood fills CAM → fail-open switch broadcasts frames.</span>
-                <span class="step-line">ARP Spoof overwrites stateless ARP cache (`IP → MAC_Att`).</span>
+                <span class="step-line">ARP Spoof overwrites stateless ARP cache (<code>IP → MAC_Att</code>).</span>
                 <span class="step-line"><strong>Defenses:</strong> Port Security, DHCP Snooping + DAI, 802.1X, TLS.</span>
               </div>
 
               <div class="cheat-card">
                 <h4>2. Spoofing, DoS &amp; DDoS</h4>
-                <span class="step-line">SYN Flood rate: <code>R_min = Q_backlog / T_timeout</code></span>
+                <span class="step-line">SYN Flood rate: <code>R_min = Q_backlog / T<sub>timeout</sub></code></span>
                 <span class="step-line">UDP Amp Factor: <code>A = Resp_Bytes / Req_Bytes</code></span>
                 <span class="step-line"><strong>Defenses:</strong> Stateless <strong>SYN Cookies</strong> (0 backlog RAM), BCP 38 / uRPF ingress filtering, Anycast scrubbing, proxy timeouts.</span>
               </div>
@@ -1842,8 +1833,8 @@
                 <h4>3. DNS Attacks &amp; DNSSEC</h4>
                 <span class="step-line">Fixed port guess: <code>k / 65,536</code></span>
                 <span class="step-line">RFC 5452 Port-Rand: <code>k / (65,536 × 64,512)</code></span>
-                <span class="step-line">Kaminsky queries random non-cached labels to hijack `NS`.</span>
-                <span class="step-line"><strong>Defenses:</strong> <strong>DNSSEC</strong> (`RRSIG`/`DS` sigs) + DoH/DoT privacy.</span>
+                <span class="step-line">Kaminsky queries random non-cached labels to hijack <code>NS</code>.</span>
+                <span class="step-line"><strong>Defenses:</strong> <strong>DNSSEC</strong> (<code>RRSIG</code>/<code>DS</code> sigs) + DoH/DoT privacy.</span>
               </div>
 
               <div class="cheat-card">
@@ -1851,23 +1842,23 @@
                 <span class="step-line">Avg brute force: <code>2^b / (2 · R)</code> → use ≥ 128-bit CSPRNG.</span>
                 <span class="step-line">Rotate SID unconditionally on login (stops Fixation).</span>
                 <span class="step-line">Cookies: <code>Secure; HttpOnly; SameSite=Lax/Strict</code></span>
-                <span class="step-line">Smuggling fix: HTTP/2 end-to-end; reject `CL + TE`.</span>
+                <span class="step-line">Smuggling fix: HTTP/2 end-to-end; reject <code>CL + TE</code>.</span>
               </div>
 
               <div class="cheat-card">
                 <h4>5. CSRF, SQLi &amp; Social/Phishing</h4>
                 <span class="step-line"><strong>CSRF:</strong> Ambient cookie abuse → <strong>Synchronizer Token + SameSite</strong>.</span>
-                <span class="step-line"><strong>SQLi:</strong> AST modification → <strong>Prepared Statements (`?`)</strong>.</span>
+                <span class="step-line"><strong>SQLi:</strong> AST modification → <strong>Prepared Statements (<code>?</code>)</strong>.</span>
                 <span class="step-line"><strong>XSS:</strong> Context-aware output encoding + strict CSP.</span>
                 <span class="step-line"><strong>Phishing/BEC:</strong> <strong>SPF + DKIM + DMARC</strong> + origin-bound <strong>FIDO2</strong>.</span>
               </div>
 
               <div class="cheat-card">
                 <h4>6. Side-Channel Attacks</h4>
-                <span class="step-line"><strong>Timing/SPA:</strong> Square-only (`0`) vs. S+M (`1`) leak bits.</span>
-                <span class="step-line"><strong>RSA Blinding:</strong> `M' = M·r^e mod n`, unblind `S = S'·r⁻¹`.</span>
-                <span class="step-line"><strong>Bellcore CRT:</strong> `p = gcd(|S_fault^e - M|, n)`.</span>
-                <span class="step-line"><strong>Defenses:</strong> Constant-time XOR, Montgomery ladder, Masking, pre-output `S^e == M` check.</span>
+                <span class="step-line"><strong>Timing/SPA:</strong> Square-only (<code>0</code>) vs. S+M (<code>1</code>) leak bits.</span>
+                <span class="step-line"><strong>RSA Blinding:</strong> <code>M' = M·r^e mod n</code>, unblind <code>S = S'·r⁻¹</code>.</span>
+                <span class="step-line"><strong>Bellcore CRT:</strong> <code>p = gcd(|S<sub>fault</sub>^e - M|, n)</code>.</span>
+                <span class="step-line"><strong>Defenses:</strong> Constant-time XOR, Montgomery ladder, Masking, pre-output <code>S^e == M</code> check.</span>
               </div>
             </div>
 
@@ -1909,42 +1900,42 @@ console.log("Prepared:", JSON.stringify(buildSafeQuery("alice@example.edu")));</
 
             <h3>A. Five Practice Problems (Answers Hidden Until Reveal)</h3>
             <div class="practice-card">
-              <strong>P1 (CAM Flooding Time):</strong> A LAN switch stores $C_{\text{CAM}} = 4,096$ MAC entries. At a spoofed-source frame rate of $1,600$ frames/second, how many seconds elapse before the CAM table fills completely?<br/>
+              <strong>P1 (CAM Flooding Time):</strong> A LAN switch stores C<sub>CAM</sub> = 4,096 MAC entries. At a spoofed-source frame rate of 1,600 frames/second, how many seconds elapse before the CAM table fills completely?<br/>
               <button class="btn" style="margin-top:0.5rem;" data-reveal-target="pa1" type="button">Reveal Answer</button>
               <div class="practice-ans" id="pa1">
-                $t_{\text{fill}} = \frac{4096}{1600} = \mathbf{2.56\text{ seconds}}$. Switch Port Security with strict per-port MAC limits stops frame #3 immediately!
+                t<sub>fill</sub> = 4096 / 1600 = <strong>2.56 seconds</strong>. Switch Port Security with strict per-port MAC limits stops frame #3 immediately!
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P2 (UDP Reflection Amplification):</strong> A UDP service responds with a $4,000$-byte answer to every $20$-byte request. Compute the amplification factor and the flood hitting the victim if bots upload at $5\text{ Mbps}$.<br/>
+              <strong>P2 (UDP Reflection Amplification):</strong> A UDP service responds with a 4,000-byte answer to every 20-byte request. Compute the amplification factor and the flood hitting the victim if bots upload at 5 Mbps.<br/>
               <button class="btn" style="margin-top:0.5rem;" data-reveal-target="pa2" type="button">Reveal Answer</button>
               <div class="practice-ans" id="pa2">
-                Amplification Factor $= \frac{4000}{20} = \mathbf{200\times}$. Victim flood traffic $= 5\text{ Mbps} \times 200 = \mathbf{1,000\text{ Mbps (1 Gbps)}}$.
+                Amplification Factor = 4000 / 20 = <strong>200×</strong>. Victim flood traffic = 5 Mbps × 200 = <strong>1,000 Mbps (1 Gbps)</strong>.
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P3 (DNS Cache Poisoning Probability):</strong> Under a fixed UDP source port ($2^{16} = 65,536$ TXIDs), $1,024$ guessed DNS responses land inside the RTT race window. What is the single-query poisoning probability?<br/>
+              <strong>P3 (DNS Cache Poisoning Probability):</strong> Under a fixed UDP source port (2<sup>16</sup> = 65,536 TXIDs), 1,024 guessed DNS responses land inside the RTT race window. What is the single-query poisoning probability?<br/>
               <button class="btn" style="margin-top:0.5rem;" data-reveal-target="pa3" type="button">Reveal Answer</button>
               <div class="practice-ans" id="pa3">
-                $P = \frac{1024}{65536} = \frac{1}{64} = 0.015625 = \mathbf{1.5625\%}$ per query (dropping dramatically once RFC 5452 Port Randomization or DNSSEC is enabled).
+                P = 1024 / 65536 = 1 / 64 = 0.015625 = <strong>1.5625%</strong> per query (dropping dramatically once RFC 5452 Port Randomization or DNSSEC is enabled).
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P4 (Session Token Brute-Force Work):</strong> A site uses a weak 24-bit session token ($2^{24}$ values) tested at $4,096$ requests/sec. Calculate worst-case and average-case brute-force time.<br/>
+              <strong>P4 (Session Token Brute-Force Work):</strong> A site uses a weak 24-bit session token (2<sup>24</sup> values) tested at 4,096 requests/sec. Calculate worst-case and average-case brute-force time.<br/>
               <button class="btn" style="margin-top:0.5rem;" data-reveal-target="pa4" type="button">Reveal Answer</button>
               <div class="practice-ans" id="pa4">
-                $2^{24} = 16,777,216$. Worst-case $= \frac{2^{24}}{4096} = 2^{12} = \mathbf{4,096\text{ s}}$ ($\approx 68.3\text{ min}$); Average (50%) $= \mathbf{2,048\text{ s}}$ ($\approx 34.1\text{ min}$). Use $\ge 128$-bit CSPRNG tokens!
+                2<sup>24</sup> = 16,777,216. Worst-case = (2<sup>24</sup>) / (4096) = 2<sup>12</sup> = <strong>4,096 s</strong> (≈ 68.3 min); Average (50%) = <strong>2,048 s</strong> (≈ 34.1 min). Use ≥ 128-bit CSPRNG tokens!
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P5 (Bellcore RSA-CRT Fault Factoring):</strong> An RSA device holds public key $(e = 3, n = 55)$ and signs message $M = 4$. A transient fault produces corrupted signature $S_{\text{fault}} = 24$. Extract a prime factor of $n$.<br/>
+              <strong>P5 (Bellcore RSA-CRT Fault Factoring):</strong> An RSA device holds public key (e = 3, n = 55) and signs message M = 4. A transient fault produces corrupted signature S<sub>fault</sub> = 24. Extract a prime factor of n.<br/>
               <button class="btn" style="margin-top:0.5rem;" data-reveal-target="pa5" type="button">Reveal Answer</button>
               <div class="practice-ans" id="pa5">
-                Compute $S_{\text{fault}}^e \bmod n = 24^3 \bmod 55 = 13824 \bmod 55 = 19$. Then $\gcd(|19 - 4|, 55) = \gcd(15, 55) = \mathbf{5}$ (recovering secret prime $p = 5$ and $q = 11$!).
+                Compute S<sub>fault</sub>^e mod n = 24<sup>3</sup> mod 55 = 13824 mod 55 = 19. Then gcd(|19 - 4|, 55) = gcd(15, 55) = <strong>5</strong> (recovering secret prime p = 5 and q = 11!).
               </div>
             </div>
 
@@ -2055,24 +2046,24 @@ console.log("Prepared:", JSON.stringify(buildSafeQuery("alice@example.edu")));</
               </div>
             </div>
 
-            <details class="scaffold-card"><summary>Q1 (10M): Explain Packet Sniffers (Hub vs. Switch), Promiscuous Mode, and how MAC Flooding enables sniffing on switched LANs.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Passive vs. active sniffing &amp; promiscuous NIC mode (3M), Switch CAM table architecture + MAC Flooding overflow + <strong>Fig 1.1A</strong> (4M), Calculation `E1` + Port Security &amp; TLS defenses (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q2 (10M): Explain ARP Poisoning (ARP Spoofing) in detail and describe Dynamic ARP Inspection (DAI) with DHCP Snooping.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Why ARP is stateless &amp; vulnerable (2M), Dual-poisoning MITM diagram <strong>Fig 1.1B</strong> (3M), Protocol trace `E2` contrasting unprotected switch vs. DAI binding validation (3M), Static ARP &amp; end-to-end TLS (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q1 (10M): Explain Packet Sniffers (Hub vs. Switch), Promiscuous Mode, and how MAC Flooding enables sniffing on switched LANs.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Passive vs. active sniffing &amp; promiscuous NIC mode (3M), Switch CAM table architecture + MAC Flooding overflow + <strong>Fig 1.1A</strong> (4M), Calculation <code>E1</code> + Port Security &amp; TLS defenses (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M): Explain ARP Poisoning (ARP Spoofing) in detail and describe Dynamic ARP Inspection (DAI) with DHCP Snooping.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Why ARP is stateless &amp; vulnerable (2M), Dual-poisoning MITM diagram <strong>Fig 1.1B</strong> (3M), Protocol trace <code>E2</code> contrasting unprotected switch vs. DAI binding validation (3M), Static ARP &amp; end-to-end TLS (2M).</li></ul></details>
             <details class="scaffold-card"><summary>Q3 (10M): Define Spoofing. Explain IP Spoofing, MAC Spoofing, Email Header Spoofing, and technical anti-spoofing filters.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Definition + multi-layer taxonomy (3M), Why stateless IP headers enable DoS reflection (3M), Countermeasures: BCP 38/uRPF, DAI, SPF/DKIM/DMARC, DNSSEC (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q4 (10M): Explain Denial of Service (DoS) vs. DDoS. Describe TCP SYN Flood and derive how SYN Cookies stop backlog exhaustion.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> DoS vs. Botnet DDoS (2M), 3-way handshake `SYN_RCVD` TCB memory exhaustion (3M), <strong>Fig 2.1A SYN Cookie cryptographic ISN design</strong> (3M), Backlog math `E3` (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q5 (10M): Explain Reflection &amp; Amplification DDoS, Smurf, Ping of Death, and Slowloris attacks with mitigations (plus numerical).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Volumetric (Smurf, DNS/NTP Amplification) vs. Protocol (Ping of Death) vs. L7 (Slowloris) (5M), <strong>Fig 2.1B Diagram</strong> + `E4` `50×` bandwidth math (3M), BCP 38, Anycast scrubbing, proxy timeouts (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q6 (10M): Describe DNS Cache Poisoning and the Kaminsky Attack. Show how RFC 5452 Port Randomization and DNSSEC mitigate them.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Recursive DNS lookup &amp; 16-bit TXID race (3M), Kaminsky random-subdomain TTL bypass (`E6`) (3M), <strong>Fig 3.1 DNSSEC `RRSIG`/`DS` trust chain</strong> + `E5` probability math (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q7 (10M): Compare DNSSEC vs. DoH/DoT, and explain DNS Hijacking vs. DNS Tunneling.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Origin authenticity (`DNSSEC`) vs. transport encryption (`DoT/DoH`) distinction (4M), Registrar hijacking &amp; covert TXT/label tunneling (4M), Filtering, MFA registrar lock, monitoring defenses (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q8 (10M): What is Session Hijacking? Explain Session Sniffing, Prediction, Fixation, TCP Hijacking, and session hardening flags.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Definition &amp; 4 session-hijack techniques (4M), <strong>Fig 4.1A Token Rotation on Login</strong> + `E7` entropy comparison (4M), Cookie flags `Secure`, `HttpOnly`, `SameSite` + TLS (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q9 (10M): Explain HTTP Attacks: Request Smuggling (CL.TE), Response Splitting (CRLF), Clickjacking, and XSS mitigation architecture.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Proxy vs. origin parser desync (<strong>Fig 4.1B</strong> + `E8`) (4M), CRLF Response Splitting &amp; Clickjacking framing defenses (3M), XSS code/markup separation via context-aware encoding, `CSP`, and `HttpOnly` (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q10 (10M): Explain Cross-Site Request Forgery (CSRF) and contrast CSRF vs. XSS with complete defenses.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Confused-deputy ambient cookie mechanism + <strong>Fig 5.1A</strong> (3M), CSRF vs. XSS comparison table (3M), Defenses: Synchronizer Tokens, `SameSite=Lax/Strict`, Origin/Fetch Metadata, non-mutating `GET` (`E9`) (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q11 (10M): Explain SQL Injection (types &amp; AST boundary failure) and show how Prepared Statements prevent SQLi permanently.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Root concatenation flaw (code vs. data boundary) + categories (In-band, Blind, Out-of-Band) (4M), <strong>Fig 5.1B Prepared Statement Two-Phase Compile/Bind</strong> + `E10` (4M), Least-privilege DB role &amp; allowlisting (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M): Explain Denial of Service (DoS) vs. DDoS. Describe TCP SYN Flood and derive how SYN Cookies stop backlog exhaustion.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> DoS vs. Botnet DDoS (2M), 3-way handshake <code>SYN_RCVD</code> TCB memory exhaustion (3M), <strong>Fig 2.1A SYN Cookie cryptographic ISN design</strong> (3M), Backlog math <code>E3</code> (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Explain Reflection &amp; Amplification DDoS, Smurf, Ping of Death, and Slowloris attacks with mitigations (plus numerical).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Volumetric (Smurf, DNS/NTP Amplification) vs. Protocol (Ping of Death) vs. L7 (Slowloris) (5M), <strong>Fig 2.1B Diagram</strong> + <code>E4</code> <code>50×</code> bandwidth math (3M), BCP 38, Anycast scrubbing, proxy timeouts (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Describe DNS Cache Poisoning and the Kaminsky Attack. Show how RFC 5452 Port Randomization and DNSSEC mitigate them.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Recursive DNS lookup &amp; 16-bit TXID race (3M), Kaminsky random-subdomain TTL bypass (<code>E6</code>) (3M), <strong>Fig 3.1 DNSSEC <code>RRSIG</code>/<code>DS</code> trust chain</strong> + <code>E5</code> probability math (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Compare DNSSEC vs. DoH/DoT, and explain DNS Hijacking vs. DNS Tunneling.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Origin authenticity (<code>DNSSEC</code>) vs. transport encryption (<code>DoT/DoH</code>) distinction (4M), Registrar hijacking &amp; covert TXT/label tunneling (4M), Filtering, MFA registrar lock, monitoring defenses (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M): What is Session Hijacking? Explain Session Sniffing, Prediction, Fixation, TCP Hijacking, and session hardening flags.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Definition &amp; 4 session-hijack techniques (4M), <strong>Fig 4.1A Token Rotation on Login</strong> + <code>E7</code> entropy comparison (4M), Cookie flags <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code> + TLS (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): Explain HTTP Attacks: Request Smuggling (CL.TE), Response Splitting (CRLF), Clickjacking, and XSS mitigation architecture.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Proxy vs. origin parser desync (<strong>Fig 4.1B</strong> + <code>E8</code>) (4M), CRLF Response Splitting &amp; Clickjacking framing defenses (3M), XSS code/markup separation via context-aware encoding, <code>CSP</code>, and <code>HttpOnly</code> (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Explain Cross-Site Request Forgery (CSRF) and contrast CSRF vs. XSS with complete defenses.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Confused-deputy ambient cookie mechanism + <strong>Fig 5.1A</strong> (3M), CSRF vs. XSS comparison table (3M), Defenses: Synchronizer Tokens, <code>SameSite=Lax/Strict</code>, Origin/Fetch Metadata, non-mutating <code>GET</code> (<code>E9</code>) (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Explain SQL Injection (types &amp; AST boundary failure) and show how Prepared Statements prevent SQLi permanently.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Root concatenation flaw (code vs. data boundary) + categories (In-band, Blind, Out-of-Band) (4M), <strong>Fig 5.1B Prepared Statement Two-Phase Compile/Bind</strong> + <code>E10</code> (4M), Least-privilege DB role &amp; allowlisting (2M).</li></ul></details>
             <details class="scaffold-card"><summary>Q12 (10M): Define Social Engineering. Detail Cialdini's psychological principles and Pretexting, Baiting, Quid Pro Quo, and Tailgating.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Definition &amp; human attack surface (2M), 6 psychological triggers (Authority, Urgency, Scarcity, Proof, Reciprocity, Consistency) (4M), Attack techniques &amp; organizational verification/training controls (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q13 (10M): Compare Phishing variants (Bulk, Spear, Whaling, Vishing, Smishing, BEC) and explain SPF, DKIM, DMARC &amp; FIDO2 WebAuthn.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Phishing variants &amp; BEC (`E11`) (3M), <strong>Fig 6.1 SPF + DKIM + DMARC Alignment Pipeline</strong> (4M), Origin-bound FIDO2 WebAuthn defeating AiTM phishing proxies (`E12`) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Compare Phishing variants (Bulk, Spear, Whaling, Vishing, Smishing, BEC) and explain SPF, DKIM, DMARC &amp; FIDO2 WebAuthn.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Phishing variants &amp; BEC (<code>E11</code>) (3M), <strong>Fig 6.1 SPF + DKIM + DMARC Alignment Pipeline</strong> (4M), Origin-bound FIDO2 WebAuthn defeating AiTM phishing proxies (<code>E12</code>) (3M).</li></ul></details>
             <details class="scaffold-card"><summary>Q14 (10M): What are Side-Channel Attacks? Classify Passive, Microarchitectural Cache, and Active Fault-Injection vectors.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Implementation vs. math distinction (2M), Taxonomy table (Timing, SPA, DPA, Cache, EM/Acoustic, Fault Injection) (5M), Constant-time coding, masking, blinding, physical shielding (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q15 (10M): Explain Timing Attacks and Simple/Differential Power Analysis (SPA vs. DPA) on RSA/AES with hardware/software fixes.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Kocher timing variance + SPA Square vs. Square-and-Multiply <strong>Fig 7.1</strong> (4M), DPA multi-trace statistical correlation vs. AES S-boxes (3M), Montgomery Ladder + RSA Blinding (`E15`) + Boolean masking (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q16 (10M — Numerical): Compute CAM overflow timing, SYN backlog saturation, UDP amplification bandwidth, and DNS poisoning probability.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Present exact formulas (`t = C/R`, `Q/T`, `Resp/Req`, `k / (65536 × Ports)`), show intermediate units (`Mbps`, `kbps`, percentages) matching `E1, E3, E4, E5`, and pair each result with its primary defense.</li></ul></details>
-            <details class="scaffold-card"><summary>Q17 (10M — Numerical): Given an RSA Square-and-Multiply SPA/timing trace and faulty RSA-CRT output, recover secret exponent bits and factor n.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Reconstruct binary `d` from `S`/`SM` steps (`E13`), then apply Bellcore formula `p = gcd(|S_fault^e - M|, n)` (`E14`) + explain why verifying `S^e == M` before output blocks it.</li></ul></details>
-            <details class="scaffold-card"><summary>Q18 (10M — Architecture Design): Design a comprehensive defense-in-depth security architecture protecting an internet-facing e-commerce banking app across Layers 2–7 and hardware.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Map every layer from <strong>Fig 0.1</strong>: Switch PortSec + DAI (`L2`), BCP 38 + SYN Cookies + Anycast (`L3/4`), DNSSEC + DoH (`DNS`), TLS 1.3 + HTTP/2 + Prepared Stmts + CSRF Tokens + `CSP` (`L7`), SPF/DKIM/DMARC + FIDO2 (`Human`), Constant-time + AES-NI (`Hardware`).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M): Explain Timing Attacks and Simple/Differential Power Analysis (SPA vs. DPA) on RSA/AES with hardware/software fixes.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Kocher timing variance + SPA Square vs. Square-and-Multiply <strong>Fig 7.1</strong> (4M), DPA multi-trace statistical correlation vs. AES S-boxes (3M), Montgomery Ladder + RSA Blinding (<code>E15</code>) + Boolean masking (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M — Numerical): Compute CAM overflow timing, SYN backlog saturation, UDP amplification bandwidth, and DNS poisoning probability.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Present exact formulas (<code>t = C/R</code>, <code>Q/T</code>, <code>Resp/Req</code>, <code>k / (65536 × Ports)</code>), show intermediate units (<code>Mbps</code>, <code>kbps</code>, percentages) matching <code>E1, E3, E4, E5</code>, and pair each result with its primary defense.</li></ul></details>
+            <details class="scaffold-card"><summary>Q17 (10M — Numerical): Given an RSA Square-and-Multiply SPA/timing trace and faulty RSA-CRT output, recover secret exponent bits and factor n.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Reconstruct binary <code>d</code> from <code>S</code>/<code>SM</code> steps (<code>E13</code>), then apply Bellcore formula <code>p = gcd(|S<sub>fault</sub>^e - M|, n)</code> (<code>E14</code>) + explain why verifying <code>S^e == M</code> before output blocks it.</li></ul></details>
+            <details class="scaffold-card"><summary>Q18 (10M — Architecture Design): Design a comprehensive defense-in-depth security architecture protecting an internet-facing e-commerce banking app across Layers 2–7 and hardware.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Map every layer from <strong>Fig 0.1</strong>: Switch PortSec + DAI (<code>L2</code>), BCP 38 + SYN Cookies + Anycast (<code>L3/4</code>), DNSSEC + DoH (<code>DNS</code>), TLS 1.3 + HTTP/2 + Prepared Stmts + CSRF Tokens + <code>CSP</code> (<code>L7</code>), SPF/DKIM/DMARC + FIDO2 (<code>Human</code>), Constant-time + AES-NI (<code>Hardware</code>).</li></ul></details>
           </article>
 
           <!-- ==============================================================

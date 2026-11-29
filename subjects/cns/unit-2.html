@@ -822,9 +822,12 @@
             <h3>6. Formula Block (with Symbols Explained)</h3>
             <div class="formula">
               Chinese Remainder Theorem: &nbsp; x = ( ∑ᵢ₌₁ᵏ aᵢ · Mᵢ · Mᵢ⁻¹ ) mod M, &nbsp; where M = ∏ mᵢ and Mᵢ = M / mᵢ<br />
-              Quadratic Square Root (for prime p ≡ 3 mod 4): &nbsp; √c ≡ ± c^((p + 1) / 4) (mod p)<br />
+              Quadratic Square Root (for prime p ≡ 3 mod 4): &nbsp; √c ≡ ± c<sup>(p + 1) / 4</sup> (mod p)<br />
               <br />
-              Symbols: aᵢ = remainder mod mᵢ; M = product of pairwise coprime moduli mᵢ; Mᵢ⁻¹ = inverse of Mᵢ mod mᵢ; c = quadratic residue mod p.
+              <strong>Symbols:</strong> aᵢ = target remainder mod mᵢ; M = all divisors multiplied together; Mᵢ = product of every divisor EXCEPT mᵢ; c = square number mod p.<br />
+              <strong>In Simple Words:</strong><br />
+              • <strong>CRT (Puzzle Piece Rebuild):</strong> Suppose you want one mystery number <code>x</code> knowing its remainders when divided by 3, 5, and 7 separately. Multiply all divisors (<code>M = 105</code>). Each <code>Mᵢ · Mᵢ⁻¹</code> acts like a helper switch equal to <code>1</code> mod its own divisor and <code>0</code> mod all others—so adding them blends all remainders without interfering!<br />
+              • <strong>Instant Square Root:</strong> For special primes like <code>7</code> or <code>11</code> (remainder 3 mod 4), raising encrypted <code>c</code> to power <code>(p + 1)/4</code> extracts the square root in one step. Always keep both <code>+</code> and <code>−</code> signs (e.g. <code>+3</code> and <code>p − 3</code>).
             </div>
 
             <h3>7. Solved Example</h3>
@@ -934,21 +937,21 @@
                 <text x="343" y="55" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">Nr - 1 Full Rounds (1..9)</text>
                 <text x="343" y="73" text-anchor="middle" font-size="10" fill="#0f172a">1. SubBytes  2. ShiftRows</text>
                 <text x="343" y="90" text-anchor="middle" font-size="10" fill="#0f172a">3. MixColumns  4. AddRoundKey</text>
-                <text x="343" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">(Uses Round Keys K₁..K_{Nr-1})</text>
+                <text x="343" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">(Uses Round Keys K₁..K_(Nr-1))</text>
                 <line x1="436" y1="79" x2="462" y2="79" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#aAes1)"/>
 
                 <rect x="466" y="34" width="142" height="90" rx="9" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
                 <text x="537" y="55" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">Final Round (Nr)</text>
                 <text x="537" y="73" text-anchor="middle" font-size="10" fill="#0f172a">1. SubBytes</text>
                 <text x="537" y="89" text-anchor="middle" font-size="10" fill="#0f172a">2. ShiftRows</text>
-                <text x="537" y="105" text-anchor="middle" font-size="10" fill="#b91c1c" font-weight="700">(NO MixColumns!) + K_{Nr}</text>
+                <text x="537" y="105" text-anchor="middle" font-size="10" fill="#b91c1c" font-weight="700">(NO MixColumns!) + K_(Nr)</text>
                 <line x1="608" y1="79" x2="632" y2="79" stroke="#047857" stroke-width="1.8" marker-end="url(#aAes1)"/>
 
                 <rect x="636" y="54" width="74" height="50" rx="7" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
                 <text x="673" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Cipher</text>
                 <text x="673" y="93" text-anchor="middle" font-size="10" fill="#047857">128 bits</text>
 
-                <text x="360" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Decryption runs inverse steps in reverse key order (K_{Nr}..K₀): InvShiftRows → InvSubBytes → AddRoundKey → InvMixColumns!</text>
+                <text x="360" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Decryption runs inverse steps in reverse key order (K_(Nr)..K₀): InvShiftRows → InvSubBytes → AddRoundKey → InvMixColumns!</text>
               </svg>
               <div class="diagram-caption">Fig 1.1 — Overall AES Encryption Flow (Initial AddRoundKey + Nr-1 Full Rounds + Final Round without MixColumns)</div>
             </div>
@@ -1052,9 +1055,9 @@
               </li>
               <li><strong>ShiftRows (Horizontal Diffusion):</strong> Row <code>r</code> (0, 1, 2, 3) shifts cyclically left by <code>r</code> bytes (Row 0 unchanged; Row 1 left 1; Row 2 left 2; Row 3 left 3).</li>
               <li><strong>MixColumns (Vertical Column Diffusion):</strong> Multiplies each 4-byte column by the circulant matrix <code>[02 03 01 01 / 01 02 03 01 / 01 01 02 03 / 03 01 01 02]</code> in <code>GF(2⁸)</code>. Omitted in the final round <code>Nr</code>!</li>
-              <li><strong>AddRoundKey:</strong> Bitwise XOR of the 16-byte State with the 16-byte round key <code>K_r</code>.</li>
+              <li><strong>AddRoundKey:</strong> Bitwise XOR of the 16-byte State with the 16-byte round key <code>K<sub>r</sub></code>.</li>
               <li><strong>Key Expansion (<code>Rcon</code> constants):</strong> First 4 words <code>w[0..3]</code> are the 128-bit cipher key. For <code>i = 4..43</code>: if <code>i mod 4 == 0</code>, apply <code>RotWord</code> → <code>SubWord</code> → XOR first byte with <code>Rcon[i/4]</code> where round constants are <code>[01, 02, 04, 08, 10, 20, 40, 80, 1B, 36]</code> (<code>Rcon[j] = 0x02^(j-1)</code> in <code>GF(2⁸)</code>!). Then <code>w[i] = w[i-4] ⊕ temp</code>.</li>
-              <li><strong>AES Decryption:</strong> Uses inverse round transformations in reverse key order (<code>K_{Nr}..K₀</code>): <strong><code>InvShiftRows</code></strong> (right shifts), <strong><code>InvSubBytes</code></strong> (Inverse S-box), <strong><code>AddRoundKey</code></strong> (self-inverse), and <strong><code>InvMixColumns</code></strong> with matrix <code>[0E 0B 0D 09 / 09 0E 0B 0D / 0D 09 0E 0B / 0B 0D 09 0E]</code>!</li>
+              <li><strong>AES Decryption:</strong> Uses inverse round transformations in reverse key order (<code>K<sub>Nr</sub>..K₀</code>): <strong><code>InvShiftRows</code></strong> (right shifts), <strong><code>InvSubBytes</code></strong> (Inverse S-box), <strong><code>AddRoundKey</code></strong> (self-inverse), and <strong><code>InvMixColumns</code></strong> with matrix <code>[0E 0B 0D 09 / 09 0E 0B 0D / 0D 09 0E 0B / 0B 0D 09 0E]</code>!</li>
             </ol>
 
             <h3>6. Copyable FIPS-197 S-Box &amp; Inverse S-Box Tables</h3>
@@ -1074,9 +1077,13 @@
               S-Box Affine Transform: &nbsp; S(a) = b ⊕ (b≪1) ⊕ (b≪2) ⊕ (b≪3) ⊕ (b≪4) ⊕ 0x63, &nbsp; where b = a⁻¹ in GF(2⁸)<br />
               MixColumns Matrix: &nbsp; [02 03 01 01; 01 02 03 01; 01 01 02 03; 03 01 01 02] × [s₀, s₁, s₂, s₃]ᵀ<br />
               InvMixColumns Matrix: &nbsp; [0E 0B 0D 09; 09 0E 0B 0D; 0D 09 0E 0B; 0B 0D 09 0E] × [s₀, s₁, s₂, s₃]ᵀ<br />
-              Key Expansion (when i mod Nk = 0): &nbsp; w[i] = w[i - Nk] ⊕ SubWord(RotWord(w[i - 1])) ⊕ Rcon[i/Nk]<br />
+              Key Expansion (every Nk-th word): &nbsp; w[i] = w[i - Nk] ⊕ SubWord(RotWord(w[i - 1])) ⊕ Rcon[i/Nk]<br />
               <br />
-              Symbols: ≪ = 8-bit circular left rotate; ⊕ = byte/bit XOR; Nk = key length in 32-bit words (4, 6, or 8); Rcon = [01,02,04,08,10,20,40,80,1B,36].
+              <strong>Symbols:</strong> &lt;&lt; = shift left by 1 bit; ≪ = circular rotate inside 8 bits; ⊕ = XOR (addition in byte math); Nk = key words (4 for AES-128); Rcon = round constant stripping symmetry.<br />
+              <strong>In Simple Words:</strong><br />
+              • <strong><code>xtime(a)</code> (Multiply a Byte by 2):</strong> Shift the byte's 8 bits left by 1 spot (×2). If the leftmost bit fell past the 8-bit boundary (was <code>1</code>), XOR with <code>0x1B</code> so the answer fits cleanly inside 1 byte!<br />
+              • <strong><code>S(a)</code> (S-Box):</strong> Find the byte's math inverse <code>b</code> mod <code>0x11B</code>, spin &amp; XOR it 5 ways, and XOR <code>0x63</code> (so byte <code>0x00</code> does not map back to <code>0x00</code>!).<br />
+              • <strong>MixColumns &amp; Key Expansion:</strong> Multiply each 4-byte column by <code>1, 2, 3</code> in byte math so changing 1 byte spreads across all 4 bytes; Key Expansion spins the last word (<code>RotWord</code>), passes it through the S-box (<code>SubWord</code>), XORs a round constant (<code>Rcon</code>), and mixes with 4 words back.
             </div>
 
             <h3>8. Solved Examples (E1 – E5, Full Arithmetic Shown)</h3>
@@ -1386,11 +1393,11 @@
             <h3>5. Requirements, Hard Problems, Misconceptions &amp; Key Distribution (PKI)</h3>
             <ol>
               <li><strong>Six Requirements for a Public-Key Cryptosystem (Diffie &amp; Hellman):</strong>
-                (1) Easy for Bob to generate key pair <code>(PU_B, PR_B)</code>;
-                (2) Easy for Alice to encrypt <code>C = E(PU_B, M)</code>;
-                (3) Easy for Bob to decrypt <code>M = D(PR_B, C)</code> using <code>PR_B</code>;
-                (4) Computationally infeasible for adversary knowing <code>PU_B</code> to recover <code>PR_B</code>;
-                (5) Infeasible knowing <code>PU_B</code> and <code>C</code> to recover <code>M</code>;
+                (1) Easy for Bob to generate key pair <code>(PU<sub>B</sub>, PR<sub>B</sub>)</code>;
+                (2) Easy for Alice to encrypt <code>C = E(PU<sub>B</sub>, M)</code>;
+                (3) Easy for Bob to decrypt <code>M = D(PR<sub>B</sub>, C)</code> using <code>PR<sub>B</sub></code>;
+                (4) Computationally infeasible for adversary knowing <code>PU<sub>B</sub></code> to recover <code>PR<sub>B</sub></code>;
+                (5) Infeasible knowing <code>PU<sub>B</sub></code> and <code>C</code> to recover <code>M</code>;
                 (6) Useful if <code>D(PU, E(PR, M)) = M</code> and <code>E(PR, D(PU, M)) = M</code> (order-interchangeable for signatures).</li>
               <li><strong>Four Hard Mathematical Problems Used:</strong>
                 <strong>Integer Factorization</strong> (RSA, Rabin), <strong>Discrete Logarithm Problem / DLP</strong> (Diffie-Hellman, ElGamal), <strong>Elliptic Curve DLP / ECDLP</strong> (ECC), and <strong>Subset Sum</strong> (broken Merkle-Hellman Knapsack).</li>
@@ -1403,20 +1410,24 @@
 
             <h3>6. Formula Block (with Symbols Explained)</h3>
             <div class="formula">
-              Confidentiality: &nbsp; C = E(PU_B, M) &nbsp; and &nbsp; M = D(PR_B, C)<br />
-              Authentication (Signature): &nbsp; S = E(PR_A, M) &nbsp; and &nbsp; M = D(PU_A, S)<br />
-              Both Confidentiality + Authentication: &nbsp; C = E(PU_B, E(PR_A, M)) &nbsp; and &nbsp; M = D(PU_A, D(PR_B, C))<br />
+              Confidentiality: &nbsp; C = E(PU<sub>B</sub>, M) &nbsp; and &nbsp; M = D(PR<sub>B</sub>, C)<br />
+              Authentication (Signature): &nbsp; S = E(PR<sub>A</sub>, M) &nbsp; and &nbsp; M = D(PU<sub>A</sub>, S)<br />
+              Both Secrecy + Signature: &nbsp; C = E(PU<sub>B</sub>, E(PR<sub>A</sub>, M)) &nbsp; and &nbsp; M = D(PU<sub>A</sub>, D(PR<sub>B</sub>, C))<br />
               <br />
-              Symbols: PU_A, PU_B = Public Keys of Alice/Bob; PR_A, PR_B = Private Keys of Alice/Bob; M = message; C = ciphertext; S = signature.
+              <strong>Symbols:</strong> PU = Public key (open padlock anyone can use); PR = Private key (kept strictly secret by its owner); M = message.<br />
+              <strong>In Simple Words (Notice Which Key Goes Where!):</strong><br />
+              • <strong>For Secrecy:</strong> Alice snaps <strong>Bob's Public padlock (PU<sub>B</sub>)</strong> onto the message so <em>only</em> Bob's Private key (PR<sub>B</sub>) can unlock it.<br />
+              • <strong>For Signature:</strong> Alice stamps the message with her <strong>own Private key (PR<sub>A</sub>)</strong>. Anyone can verify it with Alice's Public key (PU<sub>A</sub>), proving Alice created it.<br />
+              • <strong>For Both:</strong> Stamp your own Private signature <em>first</em> inside, then snap Bob's Public padlock outside—when receiving, Bob removes his outer lock first, then verifies Alice's inner signature!
             </div>
 
             <div class="callout exam-box">
               <span class="callout-head">Exam Tip (Part 2)</span>
-              Draw all 3 flows in Fig 2.1! Examiners award 4 marks alone just for showing which key (<code>PU_B</code> vs <code>PR_A</code>) goes into each box for Confidentiality vs Authentication vs Both.
+              Draw all 3 flows in Fig 2.1! Examiners award 4 marks alone just for showing which key (<code>PU<sub>B</sub></code> vs <code>PR<sub>A</sub></code>) goes into each box for Confidentiality vs Authentication vs Both.
             </div>
             <div class="callout mistake-box">
               <span class="callout-head">Common Mistake</span>
-              Swapping the order when combining confidentiality &amp; authentication: Alice MUST sign with <code>PR_A</code> <em>first</em> and encrypt with <code>PU_B</code> <em>second</em> (so only Bob can strip the outer layer and inspect Alice's signature).
+              Swapping the order when combining confidentiality &amp; authentication: Alice MUST sign with <code>PR<sub>A</sub></code> <em>first</em> and encrypt with <code>PU<sub>B</sub></code> <em>second</em> (so only Bob can strip the outer layer and inspect Alice's signature).
             </div>
           </article>
 
@@ -1489,22 +1500,22 @@
                 <rect x="14" y="34" width="154" height="128" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
                 <text x="91" y="55" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Alice</text>
                 <text x="91" y="75" text-anchor="middle" font-size="10" fill="#334155">Secret a → A = gᵃ</text>
-                <text x="91" y="102" text-anchor="middle" font-size="10" fill="#334155">Receives E_A = g^{e_A}</text>
-                <text x="91" y="136" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">Gets K_AE = g^{a·e_A}</text>
+                <text x="91" y="102" text-anchor="middle" font-size="10" fill="#334155">Receives E_A = g^(e_A)</text>
+                <text x="91" y="136" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">Gets K_AE = g^(a·e_A)</text>
 
                 <rect x="260" y="20" width="190" height="148" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
                 <text x="355" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c">Attacker Eve (MITM)</text>
                 <text x="355" y="62" text-anchor="middle" font-size="10" fill="#0f172a">Picks two secrets: e_A, e_B</text>
                 <text x="355" y="84" text-anchor="middle" font-size="10" fill="#334155">Intercepts A &amp; B</text>
-                <text x="355" y="106" text-anchor="middle" font-size="10" fill="#047857">Shares K_AE = A^{e_A} w/ Alice</text>
-                <text x="355" y="126" text-anchor="middle" font-size="10" fill="#047857">Shares K_BE = B^{e_B} w/ Bob</text>
+                <text x="355" y="106" text-anchor="middle" font-size="10" fill="#047857">Shares K_AE = A^(e_A) w/ Alice</text>
+                <text x="355" y="126" text-anchor="middle" font-size="10" fill="#047857">Shares K_BE = B^(e_B) w/ Bob</text>
                 <text x="355" y="150" text-anchor="middle" font-size="10" font-weight="800" fill="#b91c1c">Decrypts K_AE ↔ Re-enc K_BE!</text>
 
                 <rect x="542" y="34" width="154" height="128" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
                 <text x="619" y="55" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Bob</text>
                 <text x="619" y="75" text-anchor="middle" font-size="10" fill="#334155">Secret b → B = gᵇ</text>
-                <text x="619" y="102" text-anchor="middle" font-size="10" fill="#334155">Receives E_B = g^{e_B}</text>
-                <text x="619" y="136" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">Gets K_BE = g^{b·e_B}</text>
+                <text x="619" y="102" text-anchor="middle" font-size="10" fill="#334155">Receives E_B = g^(e_B)</text>
+                <text x="619" y="136" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">Gets K_BE = g^(b·e_B)</text>
 
                 <line x1="168" y1="68" x2="256" y2="68" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#aMitm)"/><text x="212" y="61" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">A</text>
                 <line x1="256" y1="98" x2="172" y2="98" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#aMitm)"/><text x="212" y="91" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">E_A</text>
@@ -1525,9 +1536,10 @@
 
             <div class="formula">
               Public Key Shares: &nbsp; A = gᵃ mod p, &nbsp;&nbsp; B = gᵇ mod p<br />
-              Shared Key: &nbsp; K = Bᵃ mod p = Aᵇ mod p = g^(ab) mod p<br />
+              Shared Key: &nbsp; K = Bᵃ mod p = Aᵇ mod p = g<sup>ab</sup> mod p<br />
               <br />
-              Symbols: p = prime modulus; g = primitive root mod p; a, b = Alice's &amp; Bob's private exponents; K = shared key.
+              <strong>Symbols:</strong> p = large shared prime; g = agreed base; a, b = Alice's &amp; Bob's secret exponents; K = shared key.<br />
+              <strong>In Simple Words:</strong> Alice raises public <code>g</code> to her secret <code>a</code> and sends <code>A</code> openly; Bob raises <code>g</code> to his secret <code>b</code> and sends <code>B</code>. Alice then computes <code>Bᵃ = (gᵇ)ᵃ = gᵃᵇ</code> and Bob computes <code>Aᵇ = (gᵃ)ᵇ = gᵃᵇ</code>—both reach the exact same secret number <code>K</code>, while eavesdroppers cannot reverse <code>a</code> or <code>b</code> from <code>A</code> or <code>B</code>!
             </div>
 
             <h3>7. Solved Examples (E6, E7, E8)</h3>
@@ -1568,14 +1580,14 @@
               <div class="solved-problem">Using E6 (<code>p = 23, g = 5, a = 6, b = 15</code>), Eve intercepts the exchange and picks secrets <code>e_A = 7</code> (facing Alice) and <code>e_B = 9</code> (facing Bob). Trace the two separate keys established and how Eve reads and relays messages.</div>
               <div class="step">
                 <strong>Step-by-step working:</strong><br />
-                <span class="step-line">1. Alice sends <code>A = 5⁶ mod 23 = 8</code> toward Bob; Eve intercepts <code>8</code> and sends <code>E_B = 5⁹ mod 23 = 11</code> to Bob instead.</span>
-                <span class="step-line">2. Bob sends <code>B = 5¹⁵ mod 23 = 19</code> toward Alice; Eve intercepts <code>19</code> and sends <code>E_A = 5⁷ mod 23 = 17</code> to Alice instead.</span>
-                <span class="step-line">3. Alice &amp; Eve share key <code>K_AE = E_A⁶ mod 23 = 17⁶ mod 23 = 12</code> (Eve computes <code>A^{e_A} = 8⁷ mod 23 = 12</code> ✓).</span>
-                <span class="step-line">4. Bob &amp; Eve share key <code>K_BE = E_B¹⁵ mod 23 = 11¹⁵ mod 23 = 10</code> (Eve computes <code>B^{e_B} = 19⁹ mod 23 = 10</code> ✓).</span>
-                <span class="step-line">5. When Alice sends a message encrypted with <code>K_AE = 12</code>, Eve decrypts it using <code>12</code>, reads/modifies it, re-encrypts with <code>K_BE = 10</code>, and forwards it to Bob—neither notices!</span>
+                <span class="step-line">1. Alice sends <code>A = 5⁶ mod 23 = 8</code> toward Bob; Eve intercepts <code>8</code> and sends <code>E<sub>B</sub> = 5⁹ mod 23 = 11</code> to Bob instead.</span>
+                <span class="step-line">2. Bob sends <code>B = 5¹⁵ mod 23 = 19</code> toward Alice; Eve intercepts <code>19</code> and sends <code>E<sub>A</sub> = 5⁷ mod 23 = 17</code> to Alice instead.</span>
+                <span class="step-line">3. Alice &amp; Eve share key <code>K<sub>AE</sub> = E<sub>A</sub>⁶ mod 23 = 17⁶ mod 23 = 12</code> (Eve computes <code>A<sup>e_A</sup> = 8⁷ mod 23 = 12</code> ✓).</span>
+                <span class="step-line">4. Bob &amp; Eve share key <code>K<sub>BE</sub> = E<sub>B</sub>¹⁵ mod 23 = 11¹⁵ mod 23 = 10</code> (Eve computes <code>B<sup>e_B</sup> = 19⁹ mod 23 = 10</code> ✓).</span>
+                <span class="step-line">5. When Alice sends a message encrypted with <code>K<sub>AE</sub> = 12</code>, Eve decrypts it using <code>12</code>, reads/modifies it, re-encrypts with <code>K<sub>BE</sub> = 10</code>, and forwards it to Bob—neither notices!</span>
               </div>
               <div class="final-ans">
-                <div>Answer: Alice–Eve key K_AE = 12; Bob–Eve key K_BE = 10 (Alice &amp; Bob never share a common key!)</div>
+                <div>Answer: Alice–Eve key K<sub>AE</sub> = 12; Bob–Eve key K<sub>BE</sub> = 10 (Alice &amp; Bob never share a common key!)</div>
                 <div>Verification: 8⁷ mod 23 = 17⁶ mod 23 = 12 ✓; 19⁹ mod 23 = 11¹⁵ mod 23 = 10 ✓</div>
               </div>
             </details>
@@ -1639,12 +1651,13 @@
 
             <h3>5 &amp; 6. Working &amp; Formula Block</h3>
             <div class="formula">
-              Superincreasing Condition: &nbsp; wᵢ &gt; ∑_{j=1}^{i-1} wⱼ<br />
+              Superincreasing Rule: &nbsp; wᵢ &gt; w₁ + w₂ + … + w<sub>i-1</sub><br />
               KeyGen: &nbsp; Pick m &gt; ∑ wᵢ, &nbsp; gcd(n, m) = 1, &nbsp; Public βᵢ = (n · wᵢ) mod m<br />
               Encrypt (bits x₁..xₖ): &nbsp; S = ∑ xᵢ · βᵢ<br />
-              Decrypt: &nbsp; S' = (S · n⁻¹) mod m, &nbsp; then solve S' = ∑ xᵢ · wᵢ greedily right-to-left<br />
+              Decrypt: &nbsp; S' = (S · n⁻¹) mod m, &nbsp; then subtract largest matching wᵢ right-to-left<br />
               <br />
-              Symbols: w = private superincreasing weights; m = modulus; n = multiplier; β = public weights; xᵢ ∈ {0,1} = plaintext bits.
+              <strong>Symbols:</strong> w = secret easy backpack weights; (m, n) = secret disguise multiplier/clock; β = scrambled public weights.<br />
+              <strong>In Simple Words:</strong> Each secret weight <code>wᵢ</code> is bigger than ALL earlier weights combined (like <code>2, 3, 6, 13, 27</code>), making it effortless to tell which weights fit into a total from biggest down to smallest. Multiplying by secret <code>n mod m</code> turns those easy weights into chaotic public weights <code>β</code>; only someone knowing <code>n⁻¹ mod m</code> can unwrap the disguise back to easy <code>w</code>!
             </div>
 
             <h3>7. Solved Example (E9)</h3>
@@ -1759,9 +1772,11 @@
             <h3>6. Formula Block &amp; Recommended Sizes</h3>
             <div class="formula">
               n = p · q &nbsp;&nbsp;|&nbsp;&nbsp; φ(n) = (p - 1)(q - 1) &nbsp;&nbsp;|&nbsp;&nbsp; d = e⁻¹ mod φ(n)<br />
-              Encrypt: C = M^e mod n &nbsp;&nbsp;|&nbsp;&nbsp; Decrypt: M = C^d mod n &nbsp;&nbsp;(for 0 ≤ M &lt; n)<br />
-              Sign: S = M^d mod n &nbsp;&nbsp;|&nbsp;&nbsp; Verify: M = S^e mod n<br />
-              Recommended Key Sizes: At least 2048-bit n today (3072-bit n for long-term 128-bit security).
+              Encrypt: C = M<sup>e</sup> mod n &nbsp;&nbsp;|&nbsp;&nbsp; Decrypt: M = C<sup>d</sup> mod n &nbsp;&nbsp;(for 0 ≤ M &lt; n)<br />
+              Sign: S = M<sup>d</sup> mod n &nbsp;&nbsp;|&nbsp;&nbsp; Verify: M = S<sup>e</sup> mod n<br />
+              Recommended Key Sizes: At least 2048-bit n today (3072-bit n for long-term 128-bit security).<br />
+              <br />
+              <strong>In Simple Words:</strong> Multiplying two giant primes <code>p · q = n</code> is trivial, yet nobody can factor <code>n</code> backward to discover <code>φ(n) = (p-1)(q-1)</code>. Public exponent <code>e</code> locks message <code>M</code> by computing <code>M<sup>e</sup> mod n</code>; only secret undo-exponent <code>d</code> (computed using <code>φ(n)</code>) brings back <code>M<sup>ed</sup> ≡ M (mod n)</code>!
             </div>
 
             <h3>7. Solved Examples (E10 – E13)</h3>
@@ -1826,9 +1841,9 @@
             <h3>8. RSA Attacks, OAEP Padding &amp; Security</h3>
             <ul>
               <li><strong>Factoring <code>n</code>:</strong> Direct Number Field Sieve attack — defeated by keeping <code>n ≥ 2048</code> bits.</li>
-              <li><strong>Brute-Forcing <code>d</code> / Small <code>d</code> (Wiener's Attack):</strong> Never choose tiny <code>d</code> (if <code>d &lt; n^{1/4}/3</code>, continued fractions leak <code>d</code>!).</li>
+              <li><strong>Brute-Forcing <code>d</code> / Small <code>d</code> (Wiener's Attack):</strong> Never choose tiny <code>d</code> (if <code>d &lt; n<sup>1/4</sup>/3</code>, continued fractions leak <code>d</code>!).</li>
               <li><strong>Small <code>e</code> &amp; Broadcast Attack (Håstad):</strong> If <code>e = 3</code> and <code>M³ &lt; n</code>, attacker simply takes cube root! Or sending same <code>M</code> with <code>e = 3</code> to 3 recipients allows CRT recovery of <code>M³</code> without knowing any private keys!</li>
-              <li><strong>Common Modulus Attack:</strong> Never share the same <code>n</code> among different users with different <code>(e₁, e₂)</code> — anyone seeing <code>C₁ = M^{e_1}</code> and <code>C₂ = M^{e_2}</code> with <code>gcd(e₁, e₂) = 1</code> recovers <code>M</code> via Extended Euclid!</li>
+              <li><strong>Common Modulus Attack:</strong> Never share the same <code>n</code> among different users with different <code>(e₁, e₂)</code> — anyone seeing <code>C₁ = M<sup>e_1</sup></code> and <code>C₂ = M<sup>e_2</sup></code> with <code>gcd(e₁, e₂) = 1</code> recovers <code>M</code> via Extended Euclid!</li>
               <li><strong>Timing Side-Channel Attack:</strong> Measuring decryption runtime differences reveals bits of <code>d</code> (prevented via constant-time implementation / random blinding).</li>
               <li><strong>Chosen-Ciphertext / Malleability &amp; Why OAEP Is Mandatory:</strong> Textbook RSA is deterministic and multiplicatively malleable (<code>C₁·C₂ = (M₁·M₂)^e</code>). <strong>OAEP (Optimal Asymmetric Encryption Padding)</strong> adds random padding and hashing before modular exponentiation to achieve IND-CCA2 security!</li>
             </ul>
@@ -1914,11 +1929,13 @@
 
             <h3>5 &amp; 6. Working &amp; Formula Block</h3>
             <div class="formula">
-              1. Factor n - 1 = 2ˢ · d &nbsp;(where d is odd, s ≥ 1)<br />
-              2. Pick base a ∈ [2, n - 2]; compute initial x = aᵈ mod n<br />
-              3. Pass Condition: x ≡ 1 (mod n) &nbsp;OR&nbsp; x^(2ʳ) = a^(2ʳ·d) ≡ -1 (mod n) for some 0 ≤ r &lt; s<br />
-              4. Error Bound: ≤ 1/4 per round &nbsp;⇒&nbsp; ≤ (1/4)ᵏ after k independent bases<br />
-              5. Prime Number Theorem: Density of primes near n ≈ 1 / ln(n)
+              1. Factor n - 1 = 2ˢ · d &nbsp;(pull out every factor of 2 until d is odd)<br />
+              2. Pick base a ∈ [2, n - 2]; compute initial x = a<sup>d</sup> mod n<br />
+              3. Pass Condition: x ≡ 1 (mod n) &nbsp;OR&nbsp; squaring x hits n - 1 (≡ -1 mod n) before hitting 1<br />
+              4. Error Bound: ≤ 1/4 per round &nbsp;⇒&nbsp; ≤ (1/4)<sup>k</sup> after k random bases<br />
+              5. Prime Density near n ≈ 1 / ln(n)<br />
+              <br />
+              <strong>In Simple Words:</strong> For any true odd prime <code>p</code>, the only numbers whose square equals <code>1 mod p</code> are <code>+1</code> and <code>−1 (= p−1)</code>. So Miller-Rabin repeatedly squares <code>a<sup>d</sup></code>: if it suddenly lands on <code>1</code> <em>without</em> passing through <code>−1</code> first, you caught an impossible square root of 1, proving <code>n</code> is definitely composite!
             </div>
 
             <h3>7. Solved Examples (E14 – E17)</h3>
@@ -1991,7 +2008,7 @@
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
               <span class="callout-head">Fresh Disguise Every Single Time</span>
-              Unlike textbook RSA—where encrypting `"YES"` twice gives the exact same ciphertext—<strong>ElGamal</strong> mixes a brand-new random secret number <code>k</code> into every encryption! Think of it as doing a one-time Diffie-Hellman handshake inside the message envelope: Alice hides her message behind <code>yᵏ</code> and ships the clue <code>gᵏ</code> alongside it so only Bob (holding <code>x</code>) can reconstruct <code>yᵏ = (gᵏ)ˣ</code> and peel off the mask!
+              Unlike textbook RSA—where encrypting <code>"YES"</code> twice gives the exact same ciphertext—<strong>ElGamal</strong> mixes a brand-new random secret number <code>k</code> into every encryption! Think of it as doing a one-time Diffie-Hellman handshake inside the message envelope: Alice hides her message behind <code>yᵏ</code> and ships the clue <code>gᵏ</code> alongside it so only Bob (holding <code>x</code>) can reconstruct <code>yᵏ = (gᵏ)ˣ</code> and peel off the mask!
             </div>
 
             <h3>2. Formal Definition &amp; Diagram</h3>
@@ -2032,12 +2049,12 @@
             <h3>5 &amp; 6. Formula Block &amp; Reusing Random <code>k</code> Attack</h3>
             <div class="formula">
               KeyGen: &nbsp; y = gˣ mod p &nbsp;&nbsp;(Public: (p, g, y), Private: x)<br />
-              Encryption (fresh k): &nbsp; c₁ = gᵏ mod p &nbsp;&nbsp;and&nbsp;&nbsp; c₂ = (m · yᵏ) mod p<br />
-              Decryption: &nbsp; s = c₁ˣ mod p, &nbsp;&nbsp; m = (c₂ · s⁻¹) mod p &nbsp;[Notice: c₁ˣ = (gᵏ)ˣ = (gˣ)ᵏ = yᵏ]<br />
+              Encryption (fresh random k): &nbsp; c₁ = gᵏ mod p &nbsp;&nbsp;and&nbsp;&nbsp; c₂ = (m · yᵏ) mod p<br />
+              Decryption: &nbsp; s = c₁ˣ mod p, &nbsp;&nbsp; m = (c₂ · s⁻¹) mod p<br />
               Digital Signature (gcd(k, p-1)=1): &nbsp; r = gᵏ mod p, &nbsp;&nbsp; s = (m - x·r) · k⁻¹ mod (p - 1)<br />
               Signature Verification: &nbsp; (yʳ · rˢ) mod p ≡ gᵐ mod p<br />
               <br />
-              Message Expansion = 2× (one message m produces two numbers c₁, c₂ mod p).
+              <strong>In Simple Words:</strong> Think of ElGamal encryption as "Diffie-Hellman on the fly + mask". Alice picks a one-time secret <code>k</code> to make a fresh mask <code>yᵏ</code>, multiplies message <code>m</code> by that mask (<code>c₂</code>), and sends hint <code>c₁ = gᵏ</code> alongside so Bob (knowing <code>x</code>) can rebuild <code>c₁ˣ = yᵏ = s</code> and divide it back off! Because ciphertext holds two pieces <code>(c₁, c₂)</code>, message size doubles (2×).
             </div>
 
             <div class="callout mistake-box">
@@ -2148,13 +2165,12 @@
 
             <h3>5 &amp; 6. Algebraic Group Laws, Special Cases &amp; Formula Block</h3>
             <div class="formula">
-              Weierstrass Form: &nbsp; y² = x³ + a·x + b &nbsp;&nbsp;(Non-singular iff 4a³ + 27b² ≠ 0)<br />
-              Negation: &nbsp; -P = (x₁, -y₁) &nbsp;&nbsp;|&nbsp;&nbsp; Identity: P + O = P &nbsp;&nbsp;|&nbsp;&nbsp; Inverse: P + (-P) = O<br />
-              Point Addition (P ≠ ±Q): &nbsp; λ = (y₂ - y₁) / (x₂ - x₁)<br />
-              Point Doubling (P = Q, y₁ ≠ 0): &nbsp; λ = (3·x₁² + a) / (2·y₁)<br />
-              Result Coordinates (R = P + Q): &nbsp; x₃ = λ² - x₁ - x₂ &nbsp;&nbsp;and&nbsp;&nbsp; y₃ = λ(x₁ - x₃) - y₁<br />
+              Curve Equation: &nbsp; y² = x³ + a·x + b &nbsp;&nbsp;(Smooth curve iff 4a³ + 27b² ≠ 0)<br />
+              Flip / Identity: &nbsp; -P = (x₁, -y₁) &nbsp;&nbsp;|&nbsp;&nbsp; P + O = P &nbsp;&nbsp;|&nbsp;&nbsp; P + (-P) = O<br />
+              Slope λ (Adding P ≠ Q): &nbsp; λ = (y₂ - y₁) / (x₂ - x₁) &nbsp;&nbsp;|&nbsp;&nbsp; (Doubling P = Q): &nbsp; λ = (3·x₁² + a) / (2·y₁)<br />
+              New Point R = (x₃, y₃): &nbsp; x₃ = λ² - x₁ - x₂ &nbsp;&nbsp;and&nbsp;&nbsp; y₃ = λ(x₁ - x₃) - y₁<br />
               <br />
-              Special Case: If y₁ = 0 in doubling, tangent is vertical → 2P = O. Group satisfies Closure, Associativity, Identity O, Inverse -P, and Commutativity!
+              <strong>In Simple Words:</strong> Adding two points <code>P</code> and <code>Q</code> on this curve works geometrically: find the slope <code>λ</code> of the straight line through <code>P</code> and <code>Q</code> (or the tangent line if adding <code>P</code> to itself), find the 3rd point where that line crosses the curve (<code>x₃</code>), and flip it vertically across the x-axis (<code>y₃</code>)! Point <code>O</code> acts like zero for curve points.
             </div>
 
             <h3>7. Solved Example (E20)</h3>
@@ -2223,10 +2239,11 @@
             </ol>
 
             <div class="formula">
-              Addition mod p: &nbsp; λ = (y₂ - y₁) · (x₂ - x₁)⁻¹ mod p<br />
-              Doubling mod p: &nbsp; λ = (3·x₁² + a) · (2·y₁)⁻¹ mod p<br />
+              Addition mod p: &nbsp; λ = (y₂ - y₁) · (x₂ - x₁)⁻¹ mod p &nbsp;&nbsp;|&nbsp;&nbsp; Doubling mod p: &nbsp; λ = (3·x₁² + a) · (2·y₁)⁻¹ mod p<br />
               x₃ = (λ² - x₁ - x₂) mod p &nbsp;&nbsp;|&nbsp;&nbsp; y₃ = (λ(x₁ - x₃) - y₁) mod p &nbsp;&nbsp;|&nbsp;&nbsp; -P = (x, p - y)<br />
-              Hasse Bound: &nbsp; p + 1 - 2√p ≤ N ≤ p + 1 + 2√p &nbsp;&nbsp;|&nbsp;&nbsp; ECDH Secret: K = a·B = b·A = (a·b)G
+              Hasse Bound: &nbsp; p + 1 - 2√p ≤ N ≤ p + 1 + 2√p &nbsp;&nbsp;|&nbsp;&nbsp; ECDH Secret: K = a·B = b·A = (a·b)G<br />
+              <br />
+              <strong>In Simple Words:</strong> Exact same slope and reflection formulas—except there are NO decimals! Instead of dividing by <code>(x₂ - x₁)</code>, multiply by its whole-number modular inverse <code>(x₂ - x₁)⁻¹ mod p</code>. Hasse's formula estimates how many valid curve points exist near <code>p + 1</code>, and jumping <code>G</code> forward <code>a·b</code> times yields a compact 256-bit Diffie-Hellman key!
             </div>
 
             <h3>7. Solved Examples (E21 – E22)</h3>
@@ -2348,7 +2365,8 @@
               Generic Cyclic Group (G, •): &nbsp; y = gˣ, &nbsp; c₁ = gᵏ, &nbsp; c₂ = m • yᵏ, &nbsp; Decrypt: m = c₂ • (c₁ˣ)⁻¹<br />
               Elliptic Curve Version: &nbsp; Q = d·G, &nbsp; C₁ = k·G, &nbsp; C₂ = M + k·Q, &nbsp; Decrypt: M = C₂ - d·C₁<br />
               <br />
-              Symbols: d = private scalar; Q = public curve point; G = generator of order n; M = encoded message point; k = random nonce.
+              <strong>Symbols:</strong> d = private repeat count; Q = Bob's public point; G = base point; M = message mapped onto a curve point; k = random one-time count.<br />
+              <strong>In Simple Words:</strong> Regular ElGamal uses <em>powers</em> (<code>gᵏ</code>) and <em>multiplication</em> (<code>m · yᵏ</code>); Elliptic Curve ElGamal swaps powers for <em>repeated point jumping</em> (<code>k·G</code>) and multiplication for <em>point addition</em> (<code>M + k·Q</code>)!
             </div>
 
             <h3>7. Solved Example (E23)</h3>
@@ -2453,10 +2471,12 @@
               KeyGen: Pick primes p, q with p ≡ q ≡ 3 (mod 4); Public n = p·q; Private (p, q)<br />
               Encrypt: &nbsp; c = m² mod n<br />
               Decrypt (4 Square Roots):<br />
-              &nbsp;&nbsp;m_p = c^((p+1)/4) mod p, &nbsp;&nbsp; m_q = c^((q+1)/4) mod q<br />
-              &nbsp;&nbsp;Find (y_p, y_q) via Extended Euclid so y_p·p + y_q·q = 1<br />
-              &nbsp;&nbsp;r = (y_p·p·m_q + y_q·q·m_p) mod n &nbsp;&nbsp;and&nbsp;&nbsp; -r = (n - r) mod n<br />
-              &nbsp;&nbsp;s = (y_p·p·m_q - y_q·q·m_p) mod n &nbsp;&nbsp;and&nbsp;&nbsp; -s = (n - s) mod n
+              &nbsp;&nbsp;m<sub>p</sub> = c<sup>(p+1)/4</sup> mod p, &nbsp;&nbsp; m<sub>q</sub> = c<sup>(q+1)/4</sup> mod q<br />
+              &nbsp;&nbsp;Find (y<sub>p</sub>, y<sub>q</sub>) via Extended Euclid so y<sub>p</sub>·p + y<sub>q</sub>·q = 1<br />
+              &nbsp;&nbsp;r = (y<sub>p</sub>·p·m<sub>q</sub> + y<sub>q</sub>·q·m<sub>p</sub>) mod n &nbsp;&nbsp;and&nbsp;&nbsp; -r = (n - r) mod n<br />
+              &nbsp;&nbsp;s = (y<sub>p</sub>·p·m<sub>q</sub> - y<sub>q</sub>·q·m<sub>p</sub>) mod n &nbsp;&nbsp;and&nbsp;&nbsp; -s = (n - s) mod n<br />
+              <br />
+              <strong>In Simple Words:</strong> Encryption is just squaring (<code>m² mod n</code>)—super fast! Why do 4 answers appear when decrypting? Because modulo <code>p</code> has <code>±m<sub>p</sub></code> (2 signs) and modulo <code>q</code> has <code>±m<sub>q</sub></code> (2 signs), and combining all <code>2 × 2 = 4</code> sign pairs via CRT produces 4 candidate messages <code>{r, -r, s, -s}</code>. Attaching recognizable padding bits to <code>m</code> lets Bob spot the true message cleanly!
             </div>
             <ul>
               <li><strong>Ambiguity &amp; Fix:</strong> Since 4 roots satisfy <code>x² ≡ c (mod n)</code>, Alice adds redundancy to <code>m</code> (e.g., repeats the last 64 bits or appends a known pattern) so only the true plaintext matches!</li>
@@ -2470,14 +2490,14 @@
               <div class="step">
                 <strong>Step 1 — Encrypt:</strong> <code>c = 20² mod 77 = 400 mod 77 = 15</code> (since <code>5 × 77 = 385</code>).<br />
                 <strong>Step 2 — Roots mod p and q:</strong><br />
-                <span class="step-line">• <code>m_p = c^((7+1)/4) mod 7 = 15² mod 7 = 1² = 1</code>.</span>
-                <span class="step-line">• <code>m_q = c^((11+1)/4) mod 11 = 15³ mod 11 = 4³ = 64 mod 11 = 9</code>.</span>
-                <span class="step-line"><strong>Step 3 — Extended Euclid for y_p·7 + y_q·11 = 1:</strong></span>
-                <span class="step-line">• <code>11 = 1×7 + 4</code>; <code>7 = 1×4 + 3</code>; <code>4 = 1×3 + 1</code> ⇒ <code>(-3)×7 + 2×11 = -21 + 22 = 1</code> ⇒ <code>y_p = -3, y_q = 2</code>.</span>
+                <span class="step-line">• <code>m<sub>p</sub> = c^((7+1)/4) mod 7 = 15² mod 7 = 1² = 1</code>.</span>
+                <span class="step-line">• <code>m<sub>q</sub> = c^((11+1)/4) mod 11 = 15³ mod 11 = 4³ = 64 mod 11 = 9</code>.</span>
+                <span class="step-line"><strong>Step 3 — Extended Euclid for y<sub>p</sub>·7 + y<sub>q</sub>·11 = 1:</strong></span>
+                <span class="step-line">• <code>11 = 1×7 + 4</code>; <code>7 = 1×4 + 3</code>; <code>4 = 1×3 + 1</code> ⇒ <code>(-3)×7 + 2×11 = -21 + 22 = 1</code> ⇒ <code>y<sub>p</sub> = -3, y<sub>q</sub> = 2</code>.</span>
                 <span class="step-line"><strong>Step 4 — CRT Four Roots mod 77:</strong></span>
-                <span class="step-line">• <code>r = (y_p·p·m_q + y_q·q·m_p) mod 77 = (-3×7×9 + 2×11×1) mod 77 = (-189 + 22) mod 77 = -167 mod 77 = 64</code> (<code>-167 + 3×77 = 64</code>).</span>
+                <span class="step-line">• <code>r = (y<sub>p</sub>·p·m<sub>q</sub> + y<sub>q</sub>·q·m<sub>p</sub>) mod 77 = (-3×7×9 + 2×11×1) mod 77 = (-189 + 22) mod 77 = -167 mod 77 = 64</code> (<code>-167 + 3×77 = 64</code>).</span>
                 <span class="step-line">• Second root: <code>-r = 77 - 64 = 13</code>.</span>
-                <span class="step-line">• <code>s = (y_p·p·m_q - y_q·q·m_p) mod 77 = (-189 - 22) mod 77 = -211 mod 77 = 20</code> (<code>-211 + 3×77 = 20</code>).</span>
+                <span class="step-line">• <code>s = (y<sub>p</sub>·p·m<sub>q</sub> - y<sub>q</sub>·q·m<sub>p</sub>) mod 77 = (-189 - 22) mod 77 = -211 mod 77 = 20</code> (<code>-211 + 3×77 = 20</code>).</span>
                 <span class="step-line">• Fourth root: <code>-s = 77 - 20 = 57</code>.</span>
               </div>
               <div class="final-ans">
@@ -2644,8 +2664,8 @@
             <details class="scaffold-card"><summary>1. Explain the complete AES architecture and draw overall flow &amp; single round diagrams. (10 Marks)</summary><ol class="scaffold-list"><li>[2m] Rijndael/FIPS-197 SPN (NOT Feistel); 128b block; table of 128/192/256-bit keys vs 10/12/14 rounds vs 44/52/60 words.</li><li>[3m] Draw Fig 1.1 (Initial AddRoundKey → Nr-1 rounds → Final round omitting MixColumns) + 4×4 column-major State.</li><li>[3m] Draw Fig 1.2 &amp; briefly describe SubBytes, ShiftRows, MixColumns, AddRoundKey.</li><li>[2m] Decryption summary (inverse steps + reverse keys) &amp; DES vs AES table.</li></ol></details>
             <details class="scaffold-card"><summary>2. Explain AES SubBytes (S-box construction), ShiftRows, and MixColumns over GF(2⁸). (10 Marks)</summary><ol class="scaffold-list"><li>[3m] GF(2⁸) addition (XOR) &amp; multiplication mod 0x11B (xtime rule).</li><li>[3m] SubBytes S-box: multiplicative inverse in GF(2⁸) (0→0) + affine transform XOR 0x63.</li><li>[2m] ShiftRows (row r left by r) &amp; MixColumns matrix [02 03 01 01; ...] with worked byte example.</li><li>[2m] Inverse operations (InvShiftRows, InvSubBytes, InvMixColumns matrix 0E 0B 0D 09).</li></ol></details>
             <details class="scaffold-card"><summary>3. Describe AES-128 Key Expansion with RotWord, SubWord, Rcon and work out w₄..w₇. (10 Marks)</summary><ol class="scaffold-list"><li>[2m] Key size → 44 words (11 round keys of 4 words each).</li><li>[2m] Draw Fig 1.3 (w[i-1] → RotWord → SubWord → XOR Rcon → XOR w[i-4]).</li><li>[3m] List Rcon[1..10] = [01,02,04,08,10,20,40,80,1B,36] and condition i mod 4 == 0.</li><li>[3m] Trace E4 step-by-step on 2b7e1516... to get w₄ = a0fafe17 and w₅..w₇.</li></ol></details>
-            <details class="scaffold-card"><summary>4. Explain the Public-Key Cryptosystem model, its 3 applications, and symmetric vs asymmetric comparison. (10 Marks)</summary><ol class="scaffold-list"><li>[2m] Key distribution problem (n(n-1)/2 keys) &amp; trapdoor one-way definition.</li><li>[4m] Draw Fig 2.1: Confidentiality (PU_B), Authentication/Signature (PR_A), and Both (E(PU_B, E(PR_A, M))).</li><li>[2m] Six Diffie-Hellman requirements &amp; misconceptions (speed → hybrid encryption).</li><li>[2m] Symmetric vs Asymmetric comparison table + PKI/X.509 certificate mention.</li></ol></details>
-            <details class="scaffold-card"><summary>5. Explain Diffie-Hellman Key Exchange with a numerical and demonstrate the Man-in-the-Middle (MITM) attack. (10 Marks)</summary><ol class="scaffold-list"><li>[2m] Purpose (key agreement only), public (p, g), private (a, b), shares A=gᵃ, B=gᵇ.</li><li>[2m] Draw Fig 3.1 + prove Bᵃ = (gᵇ)ᵃ = gᵃᵇ = (gᵃ)ᵇ = Aᵇ mod p.</li><li>[3m] Solve E6 (p=23, g=5, a=6, b=15 → A=8, B=19, K=2).</li><li>[3m] Draw Fig 3.2 (MITM), show K_AE ≠ K_BE, and state fix (digital signatures / STS protocol).</li></ol></details>
+            <details class="scaffold-card"><summary>4. Explain the Public-Key Cryptosystem model, its 3 applications, and symmetric vs asymmetric comparison. (10 Marks)</summary><ol class="scaffold-list"><li>[2m] Key distribution problem (n(n-1)/2 keys) &amp; trapdoor one-way definition.</li><li>[4m] Draw Fig 2.1: Confidentiality (PU<sub>B</sub>), Authentication/Signature (PR<sub>A</sub>), and Both (E(PU<sub>B</sub>, E(PR<sub>A</sub>, M))).</li><li>[2m] Six Diffie-Hellman requirements &amp; misconceptions (speed → hybrid encryption).</li><li>[2m] Symmetric vs Asymmetric comparison table + PKI/X.509 certificate mention.</li></ol></details>
+            <details class="scaffold-card"><summary>5. Explain Diffie-Hellman Key Exchange with a numerical and demonstrate the Man-in-the-Middle (MITM) attack. (10 Marks)</summary><ol class="scaffold-list"><li>[2m] Purpose (key agreement only), public (p, g), private (a, b), shares A=gᵃ, B=gᵇ.</li><li>[2m] Draw Fig 3.1 + prove Bᵃ = (gᵇ)ᵃ = gᵃᵇ = (gᵃ)ᵇ = Aᵇ mod p.</li><li>[3m] Solve E6 (p=23, g=5, a=6, b=15 → A=8, B=19, K=2).</li><li>[3m] Draw Fig 3.2 (MITM), show K<sub>AE</sub> ≠ K<sub>BE</sub>, and state fix (digital signatures / STS protocol).</li></ol></details>
             <details class="scaffold-card"><summary>6. Explain Merkle-Hellman Knapsack Cryptosystem with superincreasing sequences, numerical, and its break. (10 Marks)</summary><ol class="scaffold-list"><li>[2m] Subset-sum problem vs superincreasing condition wᵢ &gt; Σ wⱼ + greedy O(k) algorithm.</li><li>[2m] KeyGen (m &gt; Σw, gcd(n,m)=1, βᵢ = n·wᵢ mod m) + Fig 4.1.</li><li>[4m] Full E9 numerical (w={2,3,6,13,27,52}, m=105, n=31 → encrypt &amp; decrypt).</li><li>[2m] Shamir (1982) &amp; LLL lattice attack breaking the modular trapdoor.</li></ol></details>
             <details class="scaffold-card"><summary>7. Derive RSA Key Generation, Encryption/Decryption, prove correctness via Euler's Theorem, and solve a numerical. (10 Marks)</summary><ol class="scaffold-list"><li>[2m] 5 KeyGen steps + Fig 5.1.</li><li>[3m] Euler's theorem proof of (Mᵉ)ᵈ ≡ M (mod n) for gcd(M,n)=1 + CRT remark for gcd≠1.</li><li>[3m] Solve E11 or E12 (show Extended Euclid for d + modular exponentiation).</li><li>[2m] RSA-CRT speed-up (~4×) &amp; recommended 2048/3072-bit modulus sizes.</li></ol></details>
             <details class="scaffold-card"><summary>8. Discuss attacks on RSA and why padding schemes like OAEP are essential. (10 Marks)</summary><ol class="scaffold-list"><li>[2m] Mathematical basis (factoring n) vs small-d Wiener attack.</li><li>[3m] Small-e / Håstad broadcast attack &amp; Common Modulus attack.</li><li>[3m] Chosen-ciphertext malleability (C₁·C₂ = (M₁M₂)ᵉ) &amp; Timing side-channel attacks.</li><li>[2m] Explain OAEP (randomized padding + hashing for IND-CCA2) &amp; blinding defense.</li></ol></details>
@@ -2655,7 +2675,7 @@
             <details class="scaffold-card"><summary>12. Explain Elliptic Curve Geometry over Reals (Chord &amp; Tangent) with equations and a numerical. (10 Marks)</summary><ol class="scaffold-list"><li>[2m] Weierstrass equation y² = x³ + ax + b, discriminant 4a³ + 27b² ≠ 0, point at infinity O.</li><li>[3m] Draw Fig 8.1 (Chord addition P+Q and Tangent doubling 2P + x-axis reflection).</li><li>[2m] Write λ formulas (P≠Q and P=Q), x₃, y₃, negation -P=(x,-y), and 5 group axioms.</li><li>[3m] Solve E20 on y² = x³ + 17 (P+Q = (4,-9) and 2P = (8,-23)).</li></ol></details>
             <details class="scaffold-card"><summary>13. Explain Elliptic Curves over GF(p), Hasse's Theorem, ECDLP, ECDH, and solve a mod-p point calculation. (10 Marks)</summary><ol class="scaffold-list"><li>[2m] Modular curve equations (divisions replaced by mod-p inverses) + Hasse bound |N-(p+1)| ≤ 2√p.</li><li>[3m] Scalar multiplication Double-and-Add vs ECDLP hardness (256-bit ECC ≈ 3072-bit RSA).</li><li>[3m] Solve E21 (2G=(6,3) or 4G+3G=(0,6) on y²=x³+2x+2 mod 17).</li><li>[2m] Show ECDH exchange (E22) + mention NIST P-256, secp256k1, Curve25519.</li></ol></details>
             <details class="scaffold-card"><summary>14. Explain Generalized ElGamal and its Elliptic Curve variant (including Koblitz mapping) with numerical. (10 Marks)</summary><ol class="scaffold-list"><li>[2m] Generic cyclic group scheme (G, g, x, y=gˣ) + Fig 10.1.</li><li>[3m] EC-ElGamal formulas: Q=dG, C₁=kG, C₂=M+kQ, M=C₂-dC₁ + Koblitz encoding brief.</li><li>[3m] Work out E23 on GF(17) recovering M=(3,1).</li><li>[2m] Zₚ* vs EC ElGamal comparison table.</li></ol></details>
-            <details class="scaffold-card"><summary>15. Explain the Rabin Cryptosystem, derive the 4 square roots via CRT, and solve a numerical. (10 Marks)</summary><ol class="scaffold-list"><li>[2m] KeyGen (p ≡ q ≡ 3 mod 4), encrypt c = m² mod n, draw Fig 11.1.</li><li>[3m] Formulas for m_p, m_q, Extended Euclid (y_p·p + y_q·q = 1), and 4 CRT roots (±r, ±s).</li><li>[3m] Solve E24 (p=7, q=11, m=20 → c=15 → roots {64, 13, 20, 57}).</li><li>[2m] Ambiguity fix (redundancy) + provable equivalence to factoring + CCA attack.</li></ol></details>
+            <details class="scaffold-card"><summary>15. Explain the Rabin Cryptosystem, derive the 4 square roots via CRT, and solve a numerical. (10 Marks)</summary><ol class="scaffold-list"><li>[2m] KeyGen (p ≡ q ≡ 3 mod 4), encrypt c = m² mod n, draw Fig 11.1.</li><li>[3m] Formulas for m<sub>p</sub>, m<sub>q</sub>, Extended Euclid (y<sub>p</sub>·p + y<sub>q</sub>·q = 1), and 4 CRT roots (±r, ±s).</li><li>[3m] Solve E24 (p=7, q=11, m=20 → c=15 → roots {64, 13, 20, 57}).</li><li>[2m] Ambiguity fix (redundancy) + provable equivalence to factoring + CCA attack.</li></ol></details>
             <details class="scaffold-card"><summary>16. Compare RSA, ElGamal, and Rabin Cryptosystems across security, speed, size &amp; properties. (10 Marks)</summary><ol class="scaffold-list"><li>[2m] Base hard problem for each (Factoring vs DLP vs Provable Factoring).</li><li>[4m] Comparison table: Ciphertext expansion (1× vs 2× vs 1×), randomness (deterministic vs probabilistic), speed (enc/dec), ambiguity.</li><li>[2m] Signature capability &amp; CCA vulnerabilities (OAEP / unique k / redundancy).</li><li>[2m] Practical verdict (RSA-OAEP standard, ElGamal/ECDSA in SSH/TLS/crypto, Rabin theoretical importance).</li></ol></details>
             <details class="scaffold-card"><summary>17. Compare Symmetric (AES) vs Asymmetric (RSA / ECC) Cryptography and explain Hybrid Encryption. (10 Marks)</summary><ol class="scaffold-list"><li>[3m] Full comparison matrix: Keys, n(n-1)/2 vs 2n scaling, throughput, key sizes (128b AES vs 3072b RSA vs 256b ECC), signatures.</li><li>[3m] Misconceptions &amp; why asymmetric cannot replace AES for bulk files/video.</li><li>[4m] Diagram &amp; steps of Hybrid Encryption (TLS: ECDHE/RSA negotiates session key → AES-GCM encrypts payload).</li></ol></details>
             <details class="scaffold-card"><summary>18. Explain Discrete Logarithm Problem (DLP), Primitive Roots, and Quadratic Residues in Public-Key Crypto. (10 Marks)</summary><ol class="scaffold-list"><li>[3m] Definitions of order, primitive root/generator g, DLP forward vs inverse complexity.</li><li>[3m] Quadratic residues &amp; proof of √c ≡ ±c^((p+1)/4) mod p when p ≡ 3 (mod 4).</li><li>[4m] Contrast how DH, ElGamal, ECC, and Rabin build trapdoors from DLP / ECDLP / QR.</li></ol></details>

@@ -1046,8 +1046,11 @@
               &nbsp;&nbsp;&nbsp;Symmetric pairwise keys needed = n(n - 1) / 2<br />
               &nbsp;&nbsp;&nbsp;Asymmetric keys needed = 2n (one public + one private per user)<br />
               <br />
-              Symbols: P = plaintext space, C = ciphertext space, K = key space, Eₖ = encryption with key k,<br />
-              Dₖ = decryption with key k, Pr(A | B) = probability of A given B occurred, ∈ = belongs to.
+              <strong>Symbols:</strong> P = original messages, C = scrambled messages, K = possible keys, Eₖ = lock with key k, Dₖ = unlock with key k, Pr(A | B) = chance of A knowing B, ∈ = "is in".<br />
+              <strong>In Simple Words:</strong><br />
+              • <strong>Equation 1:</strong> Locking a message <code>m</code> with key <code>k</code> (<code>Eₖ(m)</code>) and then unlocking it with that matching key (<code>Dₖ(...)</code>) must always bring back the exact original message <code>m</code>.<br />
+              • <strong>Equation 2:</strong> Even if an eavesdropper sees the locked ciphertext <code>c</code>, their chance of guessing what you wrote (<code>Pr(P = m | C = c)</code>) is unchanged from random guessing without seeing <code>c</code> at all.<br />
+              • <strong>Equation 3:</strong> If <code>n</code> friends each need a private shared padlock with every other person, pairs grow like <code>n(n - 1)/2</code>; with public locks (asymmetric), each person only owns <code>2</code> keys (1 public padlock, 1 private opener), so total keys = <code>2n</code>.
             </div>
 
             <h3>7. Solved Example (Security Scaling &amp; Avalanche Check)</h3>
@@ -1246,17 +1249,17 @@
                   <li>Rule 3 (Prime Power): <code>φ(pᵏ) = pᵏ - pᵏ⁻¹ = pᵏ(1 - 1/p)</code></li>
                   <li>Rule 4 (Multiplicative for coprime <code>gcd(m, n) = 1</code>): <code>φ(m · n) = φ(m) · φ(n)</code></li>
                   <li>Rule 5 (Distinct primes <code>p, q</code> — RSA formula): <code>φ(p · q) = (p - 1)(q - 1)</code></li>
-                  <li>Rule 6 (General prime factorization <code>n = ∏ pᵢᵉⁱ</code>): <code>φ(n) = n · ∏_{p | n} (1 - 1/p)</code></li>
+                  <li>Rule 6 (General prime factorization <code>n = ∏ pᵢᵉⁱ</code>): <code>φ(n) = n · ∏<sub>p | n</sub> (1 - 1/p)</code></li>
                 </ul>
               </li>
               <li>
                 <strong>Euler's Theorem &amp; Short Proof (via Permuting Coprime Residues):</strong><br />
                 <em>Statement:</em> For any positive integer <code>n</code> and integer <code>a</code> with <code>gcd(a, n) = 1</code>: <strong><code>a^φ(n) ≡ 1 (mod n)</code></strong>.<br />
-                <em>Proof:</em> Let <code>R = {r₁, r₂, ..., r_{φ(n)}}</code> be the set of all <code>φ(n)</code> integers in <code>Zₙ*</code> (coprime to <code>n</code>). Multiply every element by <code>a</code> mod <code>n</code> to form <code>S = {a·r₁ mod n, ..., a·r_{φ(n)} mod n}</code>.
+                <em>Proof:</em> Let <code>R = {r₁, r₂, ..., r<sub>φ(n)</sub>}</code> be the set of all <code>φ(n)</code> integers in <code>Zₙ*</code> (coprime to <code>n</code>). Multiply every element by <code>a</code> mod <code>n</code> to form <code>S = {a·r₁ mod n, ..., a·r<sub>φ(n)</sub> mod n}</code>.
                 (i) Since <code>gcd(a, n) = 1</code> and <code>gcd(rᵢ, n) = 1</code>, every <code>a·rᵢ</code> is also coprime to <code>n</code> (in <code>R</code>).
                 (ii) All elements of <code>S</code> are distinct, because if <code>a·rᵢ ≡ a·rⱼ (mod n)</code>, canceling <code>a</code> (allowed since <code>gcd(a, n) = 1</code>) yields <code>rᵢ ≡ rⱼ</code>.
                 Therefore <code>S</code> is simply a permutation of <code>R</code>! Multiplying all elements in <code>S</code> equals multiplying all elements in <code>R</code> mod <code>n</code>:
-                <br /><code>(a·r₁)(a·r₂)...(a·r_{φ(n)}) ≡ r₁·r₂...r_{φ(n)} (mod n)</code>
+                <br /><code>(a·r₁)(a·r₂)...(a·r<sub>φ(n)</sub>) ≡ r₁·r₂...r<sub>φ(n)</sub> (mod n)</code>
                 <br /><code>a^φ(n) · (∏ rᵢ) ≡ (∏ rᵢ) (mod n)</code>.
                 Since <code>gcd(∏ rᵢ, n) = 1</code>, cancel <code>∏ rᵢ</code> from both sides to obtain <strong><code>a^φ(n) ≡ 1 (mod n)</code></strong>! ∎<br />
                 • <em>Inverse:</em> <code>a · a^(φ(n)-1) ≡ 1 (mod n)</code> ⇒ <strong><code>a⁻¹ ≡ a^(φ(n)-1) (mod n)</code></strong>.<br />
@@ -1270,11 +1273,13 @@
               2. Bézout's Identity: &nbsp; s·a + t·b = gcd(a, b)<br />
               3. Fermat's Little Theorem (p prime, gcd(a,p)=1): &nbsp; aᵖ⁻¹ ≡ 1 (mod p), &nbsp; a⁻¹ ≡ aᵖ⁻² (mod p)<br />
               4. Euler's Phi-Function: &nbsp; φ(n) = n · ∏(1 - 1/pᵢ) &nbsp;[for RSA n = p·q: φ(n) = (p - 1)(q - 1)]<br />
-              5. Euler's Theorem (gcd(a,n)=1): &nbsp; a^φ(n) ≡ 1 (mod n), &nbsp; a⁻¹ ≡ a^(φ(n)-1) (mod n)<br />
-              6. Exponent Reduction (when gcd(a,n)=1): &nbsp; aᵏ ≡ a^(k mod φ(n)) (mod n)<br />
+              5. Euler's Theorem (gcd(a,n)=1): &nbsp; a<sup>φ(n)</sup> ≡ 1 (mod n), &nbsp; a⁻¹ ≡ a<sup>φ(n)-1</sup> (mod n)<br />
+              6. Exponent Reduction (when gcd(a,n)=1): &nbsp; aᵏ ≡ a<sup>k mod φ(n)</sup> (mod n)<br />
               <br />
-              Symbols: a, b, n, k = integers; p = prime number; pᵢ = distinct prime factors of n; φ(n) = Euler's totient;<br />
-              s, t = Bézout integer multipliers; a⁻¹ = modular multiplicative inverse mod n (or mod p).
+              <strong>Symbols:</strong> a, b, n, k = whole numbers; p = prime number; pᵢ = distinct prime factors of n; φ(n) = count of numbers from 1 to n sharing no factor with n; a⁻¹ = whole-number "undo multiplier" mod n.<br />
+              <strong>In Simple Words:</strong><br />
+              • <strong>Equations 1 &amp; 2 (Euclid):</strong> To find the biggest common divisor, keep swapping <code>(big, small)</code> with <code>(small, remainder)</code> until remainder hits 0. Working backward finds whole numbers <code>s</code> and <code>t</code> so <code>s·a + t·n = 1</code>, meaning multiplying by <code>s</code> undoes multiplying by <code>a</code> mod <code>n</code>.<br />
+              • <strong>Equations 3–6 (Prime Clock Wrap-Around):</strong> Just as spinning a 12-hour clock by 12 hours lands right back where it started, multiplying <code>a</code> by itself <code>p - 1</code> times (mod prime <code>p</code>) or <code>φ(n)</code> times (mod <code>n</code>) lands back on <code>1</code>! So giant powers like <code>7¹⁰⁰¹ mod 100</code> collapse instantly because every <code>φ(100) = 40</code> steps cancels to <code>1</code>.
             </div>
 
             <h3>7. Solved Numericals (Given → Formula → Working → Answer → Verification)</h3>
@@ -1465,7 +1470,8 @@
             <div class="formula">
               Standard Alphabet Mapping (Z₂₆):<br />
               A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10, L=11, M=12,<br />
-              N=13, O=14, P=15, Q=16, R=17, S=18, T=19, U=20, V=21, W=22, X=23, Y=24, Z=25
+              N=13, O=14, P=15, Q=16, R=17, S=18, T=19, U=20, V=21, W=22, X=23, Y=24, Z=25<br />
+              <strong>In Simple Words:</strong> Replace each letter A–Z with its clock number 0–25 before adding shifts (Caesar) or multiplying matrices (Hill), then convert back!
             </div>
 
             <h3>3. Key Terms Table</h3>
@@ -1535,24 +1541,23 @@
                 <br />• <em>Rule 3 (Rectangle):</em> Keep each letter's own row, take the other letter's column (same rule for both encryption and decryption!).
               </li>
               <li><strong>Hill Cipher:</strong> Groups <code>m</code> letters as column vector <code>P</code> and multiplies by invertible <code>m × m</code> matrix <code>K</code> mod 26. Requires <code>gcd(det(K), 26) = 1</code>. Decryption computes <code>K⁻¹ ≡ det(K)⁻¹ · adj(K) (mod 26)</code>.</li>
-              <li><strong>Vigenère Cipher &amp; Kasiski Examination:</strong> Encrypts letter <code>i</code> with key letter <code>K_{i mod m}</code>. Flattens single-letter counts! To break it: <strong>Kasiski Examination</strong> looks for identical 3+ letter sequences in ciphertext—their spacing is usually a multiple of key length <code>m</code>, so taking <code>gcd(distances)</code> reveals <code>m</code>! Once <code>m</code> is known, slice ciphertext into <code>m</code> Caesar columns and solve each by frequency analysis.</li>
+              <li><strong>Vigenère Cipher &amp; Kasiski Examination:</strong> Encrypts letter <code>i</code> with key letter <code>K<sub>i mod m</sub></code>. Flattens single-letter counts! To break it: <strong>Kasiski Examination</strong> looks for identical 3+ letter sequences in ciphertext—their spacing is usually a multiple of key length <code>m</code>, so taking <code>gcd(distances)</code> reveals <code>m</code>! Once <code>m</code> is known, slice ciphertext into <code>m</code> Caesar columns and solve each by frequency analysis.</li>
               <li><strong>One-Time Pad (Vernam Cipher):</strong> <code>Cᵢ = Pᵢ ⊕ Kᵢ</code> where key <code>K</code> is truly random, at least as long as <code>P</code>, and <strong>never reused</strong>. Achieves Shannon's <strong>Perfect Secrecy</strong> because every plaintext of length <code>n</code> is equally likely to map to the observed ciphertext under some equally likely key.</li>
               <li><strong>Rail Fence &amp; Columnar Transposition &amp; Product Ciphers:</strong> Rail Fence writes diagonally across <code>d</code> rails and reads rows. Columnar writes plaintext into rows of width <code>w</code> and reads columns in key rank order. Alternating substitution + transposition forms a <strong>Product Cipher</strong> (the foundation of DES and AES!).</li>
             </ol>
 
             <h3>6. Formula Block (with Symbols Explained)</h3>
             <div class="formula">
-              Caesar Encrypt: &nbsp; C = (P + k) mod 26<br />
-              Caesar Decrypt: &nbsp; P = (C - k) mod 26<br />
-              Hill Encrypt: &nbsp; C ≡ K · P (mod 26)<br />
-              Hill Decrypt: &nbsp; P ≡ K⁻¹ · C (mod 26), &nbsp; where K⁻¹ ≡ det(K)⁻¹ · adj(K) (mod 26)<br />
-              Vigenère Encrypt: &nbsp; Cᵢ = (Pᵢ + K_{i mod m}) mod 26<br />
-              Vigenère Decrypt: &nbsp; Pᵢ = (Cᵢ - K_{i mod m}) mod 26<br />
-              One-Time Pad Encrypt: &nbsp; Cᵢ = Pᵢ ⊕ Kᵢ<br />
-              One-Time Pad Decrypt: &nbsp; Pᵢ = Cᵢ ⊕ Kᵢ<br />
+              Caesar Encrypt: &nbsp; C = (P + k) mod 26 &nbsp;&nbsp;|&nbsp;&nbsp; Decrypt: &nbsp; P = (C - k) mod 26<br />
+              Hill Encrypt: &nbsp; C ≡ K · P (mod 26) &nbsp;&nbsp;|&nbsp;&nbsp; Decrypt: &nbsp; P ≡ K⁻¹ · C (mod 26), &nbsp; K⁻¹ ≡ det(K)⁻¹ · adj(K) (mod 26)<br />
+              Vigenère Encrypt: &nbsp; Cᵢ = (Pᵢ + K<sub>i mod m</sub>) mod 26 &nbsp;&nbsp;|&nbsp;&nbsp; Decrypt: &nbsp; Pᵢ = (Cᵢ - K<sub>i mod m</sub>) mod 26<br />
+              One-Time Pad: &nbsp; Encrypt Cᵢ = Pᵢ ⊕ Kᵢ &nbsp;&nbsp;|&nbsp;&nbsp; Decrypt Pᵢ = Cᵢ ⊕ Kᵢ<br />
               <br />
-              Symbols: P = plaintext letter index (0..25), C = ciphertext index (0..25), k = integer shift,<br />
-              K = m × m key matrix (or keyword of length m), det(K) = determinant, adj(K) = adjugate matrix, ⊕ = XOR.
+              <strong>Symbols:</strong> P = letter number (A=0..Z=25), C = scrambled letter number, k = fixed shift, K = key matrix or keyword of length m, ⊕ = XOR.<br />
+              <strong>In Simple Words:</strong><br />
+              • <strong>Caesar / Vigenère:</strong> Turn letters into <code>0..25</code>, add a secret shift (wrapping past 25 back to 0 using <code>mod 26</code>). Vigenère just rotates through a keyword of shifts instead of using the same shift every letter.<br />
+              • <strong>Hill Cipher:</strong> Instead of locking 1 letter at a time, group 2 letters into a vertical column and multiply by matrix <code>K</code> so each plaintext letter affects both output letters.<br />
+              • <strong>One-Time Pad:</strong> Mix each message bit/letter with a brand-new random key bit via XOR (<code>⊕</code>). Subtracting or XORing the exact same key bit again undoes the mix cleanly.
             </div>
 
             <h3>7. Solved Numericals</h3>
@@ -1792,9 +1797,13 @@
             <h3>6. Formula Block (with Symbols Explained)</h3>
             <div class="formula">
               Encryption Round i: &nbsp; Lᵢ = Rᵢ₋₁ &nbsp; and &nbsp; Rᵢ = Lᵢ₋₁ ⊕ F(Rᵢ₋₁, Kᵢ)<br />
-              Decryption Round j (using K_{n+1-j}): &nbsp; LEⱼ = REⱼ₋₁ &nbsp; and &nbsp; REⱼ = LEⱼ₋₁ ⊕ F(REⱼ₋₁, K_{n+1-j})<br />
+              Decryption Round j (using K<sub>n+1-j</sub>): &nbsp; LEⱼ = REⱼ₋₁ &nbsp; and &nbsp; REⱼ = LEⱼ₋₁ ⊕ F(REⱼ₋₁, K<sub>n+1-j</sub>)<br />
               <br />
-              Symbols: Lᵢ, Rᵢ = left &amp; right w-bit halves after round i; Kᵢ = round-i subkey; F = round function; ⊕ = XOR.
+              <strong>Symbols:</strong> Lᵢ, Rᵢ = left &amp; right halves after round i; Kᵢ = round-i subkey; F = one-way scrambler box; ⊕ = XOR (toggle switch).<br />
+              <strong>In Simple Words (Why This Genius Trick Unlocks Without Running F Backward):</strong><br />
+              • <strong>Step 1 (<code>Lᵢ = Rᵢ₋₁</code>):</strong> Take the previous Right half and copy it straight over as the new Left half completely unchanged.<br />
+              • <strong>Step 2 (<code>Rᵢ = Lᵢ₋₁ ⊕ F(Rᵢ₋₁, Kᵢ)</code>):</strong> Pass that same Right half <code>Rᵢ₋₁</code> and round key <code>Kᵢ</code> into the scrambler <code>F</code> to build a "pad", then XOR it onto the Left half <code>Lᵢ₋₁</code>.<br />
+              • <strong>Why Decryption Works:</strong> Since the unchanged half (<code>Lᵢ = Rᵢ₋₁</code>) travels straight to the receiver untouched, the receiver feeds it into the <em>exact same</em> forward box <code>F(..., Kᵢ)</code> to regenerate the exact same pad! XORing twice cancels out (<code>A ⊕ pad ⊕ pad = A</code>), recovering <code>Lᵢ₋₁</code> cleanly—even though nobody can reverse <code>F</code>!
             </div>
 
             <h3>7. Solved Example</h3>
@@ -2038,10 +2047,17 @@
             <h3>6. Formula Block (Every Symbol Explained)</h3>
             <div class="formula">
               DES Round: &nbsp; Lᵢ = Rᵢ₋₁ &nbsp; and &nbsp; Rᵢ = Lᵢ₋₁ ⊕ P( S( E(Rᵢ₋₁) ⊕ Kᵢ ) )<br />
-              S-Box Index Rule for 6-bit block b₁b₂b₃b₄b₅b₆: &nbsp; Row = (b₁b₆)₂ ∈ [0..3], &nbsp; Col = (b₂b₃b₄b₅)₂ ∈ [0..15]<br />
+              S-Box Index Rule for 6-bit chunk b₁b₂b₃b₄b₅b₆: &nbsp; Row = (b₁b₆)₂ ∈ [0..3], &nbsp; Col = (b₂b₃b₄b₅)₂ ∈ [0..15]<br />
               Total Key Schedule Shifts = 4 × (1 bit) + 12 × (2 bits) = 28 bits<br />
               <br />
-              Symbols: IP = Initial Permutation, E = 32→48 Expansion, S = eight 6→4 S-Boxes, P = 32-bit Permutation, Kᵢ = 48-bit subkey.
+              <strong>Symbols:</strong> IP = Initial Permutation, E = 32→48 expansion, S = eight 6→4 lookup tables (S-Boxes), P = 32-bit wire shuffle, Kᵢ = 48-bit round key.<br />
+              <strong>In Simple Words (How to Read the DES Equation From Inside Out):</strong><br />
+              That nested formula looks scary only because 4 mini steps are stacked inside parentheses. Read it from the inside <code>Rᵢ₋₁</code> outward:<br />
+              1. <strong><code>E(Rᵢ₋₁)</code> (Stretch):</strong> Take the 32-bit Right half and stretch it to 48 bits by duplicating edge bits so it matches the 48-bit key width.<br />
+              2. <strong><code>... ⊕ Kᵢ</code> (Mix with Key):</strong> XOR those 48 bits with this round's 48-bit subkey <code>Kᵢ</code>.<br />
+              3. <strong><code>S(...)</code> (Shrink &amp; Scramble):</strong> Split the 48 bits into eight 6-bit pieces and replace each via a lookup table (<code>S1..S8</code>). For any 6-bit group (e.g., <code>101101</code>), the outer two bits (<code>11</code> = row 3) pick the row and the inner four bits (<code>0110</code> = col 6) pick the column, outputting 4 scrambled bits (48 → 32 bits).<br />
+              4. <strong><code>P(...)</code> (Shuffle Wires):</strong> Rearrange those 32 bits across different bit slots so every next round mixes all regions together.<br />
+              5. <strong><code>Lᵢ₋₁ ⊕ ...</code> (Lock Left Half):</strong> XOR that finished 32-bit scrambler output onto the old Left half to form the new Right half <code>Rᵢ</code> (while <code>Rᵢ₋₁</code> slides over as the new Left half <code>Lᵢ</code>). After 16 rounds, two 28-bit key halves have shifted <code>28</code> times total—rotating cleanly back to starting position!
             </div>
 
             <h3>7. Solved Example</h3>
@@ -2086,22 +2102,22 @@
               <li><strong>Strengths:</strong> Strong <strong>Avalanche Effect</strong> (1-bit input change flips ~34 bits within 5 rounds); S-boxes resisted differential cryptanalysis decades before it was publicly discovered.</li>
               <li><strong>Weaknesses &amp; Attacks:</strong>
                 <br />• <strong>56-bit Brute Force:</strong> Only <code>2⁵⁶</code> keys — broken by the <strong>EFF Deep Crack machine in 1998 in ~56 hours</strong> (and today in hours on cloud GPUs/FPGAs).
-                <br />• <strong>Complementation Property:</strong> <code>E_{K̄}(P̄) = C̄</code> cuts Chosen-Plaintext brute force in half (<code>2⁵⁵</code> trials).
-                <br />• <strong>Weak Keys (4) &amp; Semi-Weak Keys (6 pairs):</strong> Make all subkeys equal (<code>E_K(E_K(P)) = P</code>) or inverse pairs (<code>E_{K1}(E_{K2}(P)) = P</code>).
+                <br />• <strong>Complementation Property:</strong> <code>E<sub>K̄</sub>(P̄) = C̄</code> cuts Chosen-Plaintext brute force in half (<code>2⁵⁵</code> trials).
+                <br />• <strong>Weak Keys (4) &amp; Semi-Weak Keys (6 pairs):</strong> Make all subkeys equal (<code>E<sub>K</sub>(E<sub>K</sub>(P)) = P</code>) or inverse pairs (<code>E<sub>K1</sub>(E<sub>K2</sub>(P)) = P</code>).
                 <br />• <strong>Differential Cryptanalysis:</strong> Needs <code>~2⁴⁷</code> chosen plaintexts; <strong>Linear Cryptanalysis:</strong> Needs <code>~2⁴³</code> known plaintexts.</li>
               <li><strong>Replacement:</strong> Officially replaced by <strong>AES (Rijndael)</strong> in 2001 (128-bit block, 128/192/256-bit keys).</li>
             </ul>
 
             <div class="callout exam-box">
               <span class="callout-head">Exam Tip (Part 5)</span>
-              DES is almost guaranteed for 10 marks! Always include: (1) Overview table (64b block, 56b key, 16 rounds, 48b subkeys), (2) Fig 5.1 overall structure, (3) Fig 5.2 round function `f(R, K)`, (4) explicit S-box <code>(b₁b₆)</code> / <code>(b₂b₃b₄b₅)</code> lookup rule, and (5) weaknesses (56-bit EFF 1998, differential <code>2⁴⁷</code>, linear <code>2⁴³</code>).
+              DES is almost guaranteed for 10 marks! Always include: (1) Overview table (64b block, 56b key, 16 rounds, 48b subkeys), (2) Fig 5.1 overall structure, (3) Fig 5.2 round function <code>f(R, K)</code>, (4) explicit S-box <code>(b₁b₆)</code> / <code>(b₂b₃b₄b₅)</code> lookup rule, and (5) weaknesses (56-bit EFF 1998, differential <code>2⁴⁷</code>, linear <code>2⁴³</code>).
             </div>
 
             <div class="callout mistake-box">
               <span class="callout-head">Common Mistakes to Avoid</span>
               • Writing "DES uses a 64-bit effective key" (64 bits include 8 parity bits; effective key strength is <strong>56 bits</strong>!).<br />
-              • Using `b₁b₂` for the S-box row instead of outer bits `b₁b₆`.<br />
-              • Forgetting that DES performs a 32-bit half swap *before* `IP⁻¹`.
+              • Using <code>b₁b₂</code> for the S-box row instead of outer bits <code>b₁b₆</code>.<br />
+              • Forgetting that DES performs a 32-bit half swap *before* <code>IP⁻¹</code>.
             </div>
           </article>
 
@@ -2123,7 +2139,7 @@
             <h3>2. Formal Definition</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definition</span>
-              <strong>Triple DES (3DES / TDEA)</strong> applies the single DES cipher three times sequentially to each 64-bit block in an <strong>Encrypt–Decrypt–Encrypt (EDE)</strong> chain: <code>C = E_{K3}(D_{K2}(E_{K1}(P)))</code>, strengthening DES against 56-bit brute-force attacks while retaining backward compatibility with single DES.
+              <strong>Triple DES (3DES / TDEA)</strong> applies the single DES cipher three times sequentially to each 64-bit block in an <strong>Encrypt–Decrypt–Encrypt (EDE)</strong> chain: <code>C = E<sub>K3</sub>(D<sub>K2</sub>(E<sub>K1</sub>(P)))</code>, strengthening DES against 56-bit brute-force attacks while retaining backward compatibility with single DES.
             </div>
 
             <h3>3. Keying Options Table</h3>
@@ -2203,17 +2219,24 @@
 
             <h3>5. Working: Double DES Failure &amp; Why Middle Step Is Decrypt</h3>
             <ol>
-              <li><strong>Why Double DES Fails (Meet-in-the-Middle):</strong> Given known <code>(P₁, C₁)</code> where <code>C₁ = E_{K2}(E_{K1}(P₁))</code>, define middle value <code>X = E_{K1}(P₁) = D_{K2}(C₁)</code>. Compute and store <code>E_{K1}(P₁)</code> for all <code>2⁵⁶</code> keys <code>K₁</code> in a lookup table, then compute <code>D_{K2}(C₁)</code> for all <code>2⁵⁶</code> keys <code>K₂</code> to find matches. A second pair <code>(P₂, C₂)</code> eliminates the <code>2¹¹² / 2⁶⁴ = 2⁴⁸</code> random false positives down to <code>2⁻¹⁶</code>. Total effort is <strong><code>2⁵⁶ + 2⁵⁶ = 2⁵⁷</code></strong>!</li>
-              <li><strong>Why Middle Step in 3DES Is Decrypt (EDE, not EEE):</strong> By setting <code>K₁ = K₂ = K₃ = K</code>, the middle decryption cancels the first encryption: <code>D_K(E_K(P)) = P</code>, leaving <code>E_K(P)</code> — giving 100% <strong>backward compatibility</strong> with single-DES systems!</li>
+              <li><strong>Why Double DES Fails (Meet-in-the-Middle):</strong> Given known <code>(P₁, C₁)</code> where <code>C₁ = E<sub>K2</sub>(E<sub>K1</sub>(P₁))</code>, define middle value <code>X = E<sub>K1</sub>(P₁) = D<sub>K2</sub>(C₁)</code>. Compute and store <code>E<sub>K1</sub>(P₁)</code> for all <code>2⁵⁶</code> keys <code>K₁</code> in a lookup table, then compute <code>D<sub>K2</sub>(C₁)</code> for all <code>2⁵⁶</code> keys <code>K₂</code> to find matches. A second pair <code>(P₂, C₂)</code> eliminates the <code>2¹¹² / 2⁶⁴ = 2⁴⁸</code> random false positives down to <code>2⁻¹⁶</code>. Total effort is <strong><code>2⁵⁶ + 2⁵⁶ = 2⁵⁷</code></strong>!</li>
+              <li><strong>Why Middle Step in 3DES Is Decrypt (EDE, not EEE):</strong> By setting <code>K₁ = K₂ = K₃ = K</code>, the middle decryption cancels the first encryption: <code>D<sub>K</sub>(E<sub>K</sub>(P)) = P</code>, leaving <code>E<sub>K</sub>(P)</code> — giving 100% <strong>backward compatibility</strong> with single-DES systems!</li>
             </ol>
 
             <h3>6. Formula Block (with Symbols Explained)</h3>
             <div class="formula">
-              Double DES: &nbsp; C = E_{K2}( E_{K1}(P) ), &nbsp; MITM equation: E_{K1}(P) = D_{K2}(C)<br />
-              3DES Encryption (EDE): &nbsp; C = E_{K3}( D_{K2}( E_{K1}(P) ) )<br />
-              3DES Decryption (DED): &nbsp; P = D_{K1}( E_{K2}( D_{K3}(C) ) )<br />
+              Double DES: &nbsp; C = E<sub>K2</sub>( E<sub>K1</sub>(P) ), &nbsp; MITM equation: E<sub>K1</sub>(P) = D<sub>K2</sub>(C)<br />
+              Triple DES Encryption (EDE): &nbsp; C = E<sub>K3</sub>( D<sub>K2</sub>( E<sub>K1</sub>(P) ) )<br />
+              Triple DES Decryption (DED): &nbsp; P = D<sub>K1</sub>( E<sub>K2</sub>( D<sub>K3</sub>(C) ) )<br />
               <br />
-              Symbols: P = 64-bit plaintext, C = 64-bit ciphertext, K₁, K₂, K₃ = three 56-bit DES keys, E/D = DES encrypt/decrypt.
+              <strong>Symbols:</strong> P = 64-bit readable data, C = 64-bit locked output, K₁, K₂, K₃ = three 56-bit DES keys, E = DES Encrypt (Lock), D = DES Decrypt (Unlock).<br />
+              <strong>In Simple Words (How Double DES &amp; 3DES Equations Work):</strong><br />
+              • <strong>Double DES:</strong> Lock plaintext <code>P</code> with <code>K₁</code>, then lock the result again with <code>K₂</code>. Why did it fail? An attacker intercepts <code>(P, C)</code>, locks <code>P</code> forward with every possible <code>K₁</code>, unlocks <code>C</code> backward with every possible <code>K₂</code>, and looks for a match in the middle (MITM) — cutting cracking cost from <code>2¹¹²</code> down to just ~<code>2⁵⁷</code>!<br />
+              • <strong>Triple DES Encryption (Lock → Unlock → Lock):</strong> Read <code>E<sub>K3</sub>( D<sub>K2</sub>( E<sub>K1</sub>(P) ) )</code> from inside <code>P</code> outward:<br />
+              &nbsp;&nbsp;1. First, <strong>Lock</strong> <code>P</code> with Key 1 (<code>E<sub>K1</sub>(P)</code>).<br />
+              &nbsp;&nbsp;2. Next, run <strong>Unlock</strong> with a <em>different</em> Key 2 (<code>D<sub>K2</sub>(...)</code>). Running unlock with the wrong key does NOT undo Key 1—instead it mixes the bits with a second independent scrambler!<br />
+              &nbsp;&nbsp;3. Finally, <strong>Lock</strong> it once more with Key 3 (<code>E<sub>K3</sub>(...)</code>).<br />
+              • <strong>Why Use Unlock in the Middle Instead of Lock–Lock–Lock?</strong> If a legacy system only knows 1 key (<code>K₁ = K₂ = K₃ = K</code>), Step 2 cleanly unlocks Step 1 (<code>D<sub>K</sub>(E<sub>K</sub>(P)) = P</code>), and Step 3 locks it once (<code>E<sub>K</sub>(P)</code>)—giving <strong>automatic backward compatibility</strong> with Single DES! To decrypt 3DES, simply reverse the pipeline: <code>Unlock(K₃) → Lock(K₂) → Unlock(K₁)</code>.
             </div>
 
             <h3>7. Solved Example</h3>
@@ -2231,12 +2254,12 @@
                 <strong>Step-by-step working:</strong><br />
                 <span class="step-line">• <strong>Part (a):</strong> With 1 block check, <code>2¹¹² / 2⁶⁴ = 2¹¹²⁻⁶⁴ = 2⁴⁸</code> false key pairs collide!</span>
                 <span class="step-line">&nbsp;&nbsp;Checking those <code>2⁴⁸</code> pairs against a 2nd independent 64-bit block: <code>2⁴⁸ / 2⁶⁴ = 2⁻¹⁶ ≈ 0.000015</code> (virtually zero false keys left!).</span>
-                <span class="step-line">• <strong>Part (b):</strong> Plug <code>K₁ = K₂ = K₃ = K</code> into <code>C = E_{K3}(D_{K2}(E_{K1}(P)))</code>:</span>
-                <span class="step-line">&nbsp;&nbsp;Since <code>D_K(E_K(P)) = P</code>, the inner two operations cancel: <code>C = E_K( D_K(E_K(P)) ) = E_K(P)</code>!</span>
-                <span class="step-line">&nbsp;&nbsp;Decryption: <code>D_K(E_K(D_K(C))) = D_K(C) = D_K(E_K(P)) = P</code>.</span>
+                <span class="step-line">• <strong>Part (b):</strong> Plug <code>K₁ = K₂ = K₃ = K</code> into <code>C = E<sub>K3</sub>(D<sub>K2</sub>(E<sub>K1</sub>(P)))</code>:</span>
+                <span class="step-line">&nbsp;&nbsp;Since <code>D<sub>K</sub>(E<sub>K</sub>(P)) = P</code>, the inner two operations cancel: <code>C = E<sub>K</sub>( D<sub>K</sub>(E<sub>K</sub>(P)) ) = E<sub>K</sub>(P)</code>!</span>
+                <span class="step-line">&nbsp;&nbsp;Decryption: <code>D<sub>K</sub>(E<sub>K</sub>(D<sub>K</sub>(C))) = D<sub>K</sub>(C) = D<sub>K</sub>(E<sub>K</sub>(P)) = P</code>.</span>
               </div>
               <div class="final-ans">
-                <div>Answer: (a) 2⁴⁸ false pairs after 1 check → 2⁻¹⁶ after 2 checks; (b) Reduces cleanly to E_K(P)</div>
+                <div>Answer: (a) 2⁴⁸ false pairs after 1 check → 2⁻¹⁶ after 2 checks; (b) Reduces cleanly to E<sub>K</sub>(P)</div>
                 <div>Verification: 112 - 64 = 48, and 48 - 64 = -16 ✓</div>
               </div>
             </div>
@@ -2252,7 +2275,7 @@
             <div class="callout mistake-box">
               <span class="callout-head">Common Mistakes to Avoid</span>
               • Claiming 3-Key 3DES has 168-bit effective security (its effective security against MITM is <strong>112 bits</strong>!).<br />
-              • Writing <code>E_K3(E_K2(E_K1(P)))</code> (EEE) instead of <strong>EDE</strong>!
+              • Writing <code>E<sub>K3</sub>(E<sub>K2</sub>(E<sub>K1</sub>(P)))</code> (EEE) instead of <strong>EDE</strong>!
             </div>
           </article>
 
@@ -2274,7 +2297,7 @@
             <h3>2. Formal Definition</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definition</span>
-              <strong>Block Cipher Modes of Operation</strong> (standardized in NIST SP 800-38A) define standardized algorithms for repeatedly applying a single-block cipher <code>E_K</code> / <code>D_K</code> across arbitrary-length multi-block messages—using padding (like PKCS#7 for ECB/CBC) and Initialization Vectors (IVs) or Nonces to achieve semantic security, streaming capability, or parallel execution.
+              <strong>Block Cipher Modes of Operation</strong> (standardized in NIST SP 800-38A) define standardized algorithms for repeatedly applying a single-block cipher <code>E<sub>K</sub></code> / <code>D<sub>K</sub></code> across arbitrary-length multi-block messages—using padding (like PKCS#7 for ECB/CBC) and Initialization Vectors (IVs) or Nonces to achieve semantic security, streaming capability, or parallel execution.
             </div>
 
             <h3>3. Key Terms Table</h3>
@@ -2318,7 +2341,7 @@
               <div class="diagram-caption">Fig 7.1 — ECB Mode (Independent Block Encryption — No Chaining!)</div>
             </div>
             <ul>
-              <li><strong>Formulas:</strong> Encryption <code>Cᵢ = E_K(Pᵢ)</code>; Decryption <code>Pᵢ = D_K(Cᵢ)</code>.</li>
+              <li><strong>Formulas:</strong> Encryption <code>Cᵢ = E<sub>K</sub>(Pᵢ)</code>; Decryption <code>Pᵢ = D<sub>K</sub>(Cᵢ)</code>.</li>
               <li><strong>IV/Nonce:</strong> None needed. <strong>Parallelism:</strong> Full parallel encryption &amp; decryption.</li>
               <li><strong>Error Propagation:</strong> Bit error in <code>Cᵢ</code> corrupts only <code>Pᵢ</code>.</li>
               <li><strong>Pros/Cons:</strong> Simple &amp; fast, <strong>FATAL flaw: identical plaintext blocks produce identical ciphertext blocks</strong> (leaks patterns — e.g. ECB penguin image; vulnerable to block-shuffling/replay). Use only for single random keys, never bulk data!</li>
@@ -2369,7 +2392,7 @@
               <div class="diagram-caption">Fig 7.2 — CBC Mode (Chaining Cᵢ₋₁ into Pᵢ Hides Repeated Plaintext Patterns)</div>
             </div>
             <ul>
-              <li><strong>Formulas:</strong> Encryption <code>Cᵢ = E_K(Pᵢ ⊕ Cᵢ₋₁)</code> (<code>C₀ = IV</code>); Decryption <code>Pᵢ = D_K(Cᵢ) ⊕ Cᵢ₋₁</code>.</li>
+              <li><strong>Formulas:</strong> Encryption <code>Cᵢ = E<sub>K</sub>(Pᵢ ⊕ Cᵢ₋₁)</code> (<code>C₀ = IV</code>); Decryption <code>Pᵢ = D<sub>K</sub>(Cᵢ) ⊕ Cᵢ₋₁</code>.</li>
               <li><strong>IV Rules:</strong> Must be <strong>unpredictable &amp; random</strong> for every message (chosen-plaintext attack fails if predictable!).</li>
               <li><strong>Parallelism:</strong> Encryption is <strong>sequential</strong> (needs <code>Cᵢ₋₁</code>); Decryption is <strong>parallelizable</strong> (all <code>Cᵢ</code> already known).</li>
               <li><strong>Error Propagation:</strong> 1-bit flip in <code>Cᵢ</code> scrambles entire <code>Pᵢ</code> AND flips that same single bit in <code>Pᵢ₊₁</code> (self-recovers at <code>Pᵢ₊₂</code>).</li>
@@ -2407,12 +2430,12 @@
                 <line x1="482" y1="97" x2="482" y2="128" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#aCfb)"/>
                 <text x="482" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">C₂ (s bits)</text>
               </svg>
-              <div class="diagram-caption">Fig 7.3 — CFB Mode (Self-Synchronizing Stream Mode Using Only Forward Cipher E_K)</div>
+              <div class="diagram-caption">Fig 7.3 — CFB Mode (Self-Synchronizing Stream Mode Using Only Forward Cipher E<sub>K</sub>)</div>
             </div>
             <ul>
               <li><strong>Formulas:</strong>
-                <code>I₁ = IV</code>; <code>Iᵢ = LSB_{b-s}(Iᵢ₋₁) || Cᵢ₋₁</code>;<br />
-                Encryption: <code>Cᵢ = Pᵢ ⊕ MSBₛ(E_K(Iᵢ))</code>; Decryption: <code>Pᵢ = Cᵢ ⊕ MSBₛ(E_K(Iᵢ))</code> (both use <code>E_K</code>!).</li>
+                <code>I₁ = IV</code>; <code>Iᵢ = LSB<sub>b-s</sub>(Iᵢ₋₁) || Cᵢ₋₁</code>;<br />
+                Encryption: <code>Cᵢ = Pᵢ ⊕ MSBₛ(E<sub>K</sub>(Iᵢ))</code>; Decryption: <code>Pᵢ = Cᵢ ⊕ MSBₛ(E<sub>K</sub>(Iᵢ))</code> (both use <code>E<sub>K</sub></code>!).</li>
               <li><strong>IV &amp; Parallelism:</strong> Unique IV; Encryption sequential, Decryption parallelizable (once <code>Cᵢ</code> arrive).</li>
               <li><strong>Error Propagation &amp; Pros/Cons:</strong> No padding needed; 1-bit error in <code>Cᵢ</code> flips 1 bit in <code>Pᵢ</code> and scrambles next <code>⌈b/s⌉</code> blocks until <code>Cᵢ</code> shifts out of the register (self-synchronizing!).</li>
             </ul>
@@ -2449,7 +2472,7 @@
               <div class="diagram-caption">Fig 7.4 — OFB Mode (Keystream Oᵢ Independent of Plaintext &amp; Ciphertext — Zero Error Propagation)</div>
             </div>
             <ul>
-              <li><strong>Formulas:</strong> Keystream: <code>O₀ = IV</code>, <code>Oᵢ = E_K(Oᵢ₋₁)</code>; Encrypt: <code>Cᵢ = Pᵢ ⊕ Oᵢ</code>; Decrypt: <code>Pᵢ = Cᵢ ⊕ Oᵢ</code>.</li>
+              <li><strong>Formulas:</strong> Keystream: <code>O₀ = IV</code>, <code>Oᵢ = E<sub>K</sub>(Oᵢ₋₁)</code>; Encrypt: <code>Cᵢ = Pᵢ ⊕ Oᵢ</code>; Decrypt: <code>Pᵢ = Cᵢ ⊕ Oᵢ</code>.</li>
               <li><strong>IV &amp; Parallelism:</strong> Strictly unique IV per key (never reuse!); neither encryption nor decryption can run in parallel (sequential keystream, though keystream can be precomputed offline!).</li>
               <li><strong>Error Propagation &amp; Pros/Cons:</strong> <strong>Zero error propagation</strong> (1 bit flip in <code>Cᵢ</code> flips only that 1 bit in <code>Pᵢ</code> — ideal for noisy satellite links!), but losing synchronization breaks remaining text and requires MAC against bit-flipping malleability.</li>
             </ul>
@@ -2500,27 +2523,32 @@
               <div class="diagram-caption">Fig 7.5 — CTR Mode (Fully Parallel Encryption &amp; Decryption + Random Seek!)</div>
             </div>
             <ul>
-              <li><strong>Formulas:</strong> <code>Tᵢ = Nonce || Counterᵢ</code>; Encryption <code>Cᵢ = Pᵢ ⊕ E_K(Tᵢ)</code>; Decryption <code>Pᵢ = Cᵢ ⊕ E_K(Tᵢ)</code>.</li>
+              <li><strong>Formulas:</strong> <code>Tᵢ = Nonce || Counterᵢ</code>; Encryption <code>Cᵢ = Pᵢ ⊕ E<sub>K</sub>(Tᵢ)</code>; Decryption <code>Pᵢ = Cᵢ ⊕ E<sub>K</sub>(Tᵢ)</code>.</li>
               <li><strong>Nonce Rule:</strong> <code>(Key, Nonce || Counter)</code> must <strong>NEVER repeat</strong>! Reusing a counter exposes <code>C₁ ⊕ C₂ = P₁ ⊕ P₂</code>.</li>
-              <li><strong>Parallelism, Error &amp; Pros/Cons:</strong> <strong>100% parallel</strong> for both encryption &amp; decryption; supports random-access decryption of any block <code>i</code>; uses only <code>E_K</code>; zero error propagation; no padding required. Foundation of modern authenticated AES-GCM!</li>
+              <li><strong>Parallelism, Error &amp; Pros/Cons:</strong> <strong>100% parallel</strong> for both encryption &amp; decryption; supports random-access decryption of any block <code>i</code>; uses only <code>E<sub>K</sub></code>; zero error propagation; no padding required. Foundation of modern authenticated AES-GCM!</li>
             </ul>
 
             <h3>6. Highlighted Formula Summary</h3>
             <div class="formula">
-              ECB: &nbsp; Cᵢ = E_K(Pᵢ) &nbsp;&nbsp;and&nbsp;&nbsp; Pᵢ = D_K(Cᵢ)<br />
-              CBC: &nbsp; Cᵢ = E_K(Pᵢ ⊕ Cᵢ₋₁) &nbsp;&nbsp;and&nbsp;&nbsp; Pᵢ = D_K(Cᵢ) ⊕ Cᵢ₋₁ &nbsp;(C₀ = IV)<br />
-              CFB: &nbsp; Cᵢ = Pᵢ ⊕ MSBₛ(E_K(Iᵢ)) &nbsp;&nbsp;and&nbsp;&nbsp; Pᵢ = Cᵢ ⊕ MSBₛ(E_K(Iᵢ))<br />
-              OFB: &nbsp; Oᵢ = E_K(Oᵢ₋₁), &nbsp; Cᵢ = Pᵢ ⊕ Oᵢ &nbsp;&nbsp;and&nbsp;&nbsp; Pᵢ = Cᵢ ⊕ Oᵢ &nbsp;(O₀ = IV)<br />
-              CTR: &nbsp; Cᵢ = Pᵢ ⊕ E_K(Nonce || Counterᵢ) &nbsp;&nbsp;and&nbsp;&nbsp; Pᵢ = Cᵢ ⊕ E_K(Nonce || Counterᵢ)<br />
+              ECB: &nbsp; Cᵢ = E<sub>K</sub>(Pᵢ) &nbsp;&nbsp;and&nbsp;&nbsp; Pᵢ = D<sub>K</sub>(Cᵢ)<br />
+              CBC: &nbsp; Cᵢ = E<sub>K</sub>(Pᵢ ⊕ Cᵢ₋₁) &nbsp;&nbsp;and&nbsp;&nbsp; Pᵢ = D<sub>K</sub>(Cᵢ) ⊕ Cᵢ₋₁ &nbsp;(C₀ = IV)<br />
+              CFB: &nbsp; Cᵢ = Pᵢ ⊕ MSBₛ(E<sub>K</sub>(Iᵢ)) &nbsp;&nbsp;and&nbsp;&nbsp; Pᵢ = Cᵢ ⊕ MSBₛ(E<sub>K</sub>(Iᵢ))<br />
+              OFB: &nbsp; Oᵢ = E<sub>K</sub>(Oᵢ₋₁), &nbsp; Cᵢ = Pᵢ ⊕ Oᵢ &nbsp;&nbsp;and&nbsp;&nbsp; Pᵢ = Cᵢ ⊕ Oᵢ &nbsp;(O₀ = IV)<br />
+              CTR: &nbsp; Cᵢ = Pᵢ ⊕ E<sub>K</sub>(Nonce || Counterᵢ) &nbsp;&nbsp;and&nbsp;&nbsp; Pᵢ = Cᵢ ⊕ E<sub>K</sub>(Nonce || Counterᵢ)<br />
               <br />
-              Symbols: Pᵢ, Cᵢ = i-th plaintext/ciphertext block; IV = Initialization Vector; || = concatenation; MSBₛ = leftmost s bits.
+              <strong>Symbols:</strong> Pᵢ, Cᵢ = i-th message/ciphertext chunk; IV = random starting block (Initialization Vector); || = glue bits side by side; MSBₛ = leftmost s bits.<br />
+              <strong>In Simple Words (What Each Mode Equation Means):</strong><br />
+              • <strong>ECB (Every Chunk Locked Alone):</strong> Passes each block straight into <code>E<sub>K</sub></code> separately—simple, but two identical message blocks produce identical ciphertext.<br />
+              • <strong>CBC (Chain Previous Lock Into Next Input):</strong> Mix (XOR) each block <code>Pᵢ</code> with the <em>previous locked block</em> <code>Cᵢ₋₁</code> (starting with random <code>IV</code>) before running <code>E<sub>K</sub></code>. Even identical paragraphs look totally random!<br />
+              • <strong>CFB &amp; OFB (Turn a Block Cipher Into a Stream Generator):</strong> Instead of encrypting <code>Pᵢ</code> inside <code>E<sub>K</sub></code>, encrypt a shifting register (CFB) or feedback loop (OFB) forward using <code>E<sub>K</sub></code> to build a secret pad, then XOR onto <code>Pᵢ</code>. Because XOR undoes itself, the receiver calls <code>E<sub>K</sub></code> too—never <code>D<sub>K</sub></code>!<br />
+              • <strong>CTR (Lock Ticket Numbers in Parallel):</strong> Glue a unique starting number (<code>Nonce</code>) to block counter <code>1, 2, 3…</code>, run <code>E<sub>K</sub></code> on each counter ticket simultaneously across all CPU cores, and XOR with <code>Pᵢ</code>.
             </div>
 
             <h3>7. Solved Numericals</h3>
             <div class="solved-box">
               <div class="solved-head">Solved Example 7.1 — CBC Error Propagation, OFB &amp; CTR Traces</div>
               <div class="solved-problem">
-                Let toy 4-bit block cipher <code>E_K(X) = ROL₁(X)</code> (rotate left 1 bit) and <code>D_K(Y) = ROR₁(Y)</code> (rotate right 1 bit).
+                Let toy 4-bit block cipher <code>E<sub>K</sub>(X) = ROL₁(X)</code> (rotate left 1 bit) and <code>D<sub>K</sub>(Y) = ROR₁(Y)</code> (rotate right 1 bit).
                 Encrypt <code>P₁ = 1011, P₂ = 0110</code> with <code>IV = 1100</code> in (a) CBC mode (plus trace what happens if LSB of <code>C₁</code> flips in transit!), (b) OFB mode (<code>O₀ = 1010</code>, <code>P₁ = 1101, P₂ = 0110</code>), and (c) CTR mode (<code>T₁ = 0100, T₂ = 0101</code>, <code>P₁ = 1011, P₂ = 0110</code>).
               </div>
               <div class="step">
@@ -2563,7 +2591,7 @@
 
             <div class="callout mistake-box">
               <span class="callout-head">Common Mistakes to Avoid</span>
-              • Writing <code>D_K</code> in CFB, OFB, or CTR decryption — all three stream-based modes use ONLY the forward encryption function <code>E_K</code> for both encryption and decryption!<br />
+              • Writing <code>D<sub>K</sub></code> in CFB, OFB, or CTR decryption — all three stream-based modes use ONLY the forward encryption function <code>E<sub>K</sub></code> for both encryption and decryption!<br />
               • Confusing OFB (feeds cipher output <code>Oᵢ</code> back) with CFB (feeds ciphertext <code>Cᵢ</code> back).
             </div>
 
@@ -2697,7 +2725,11 @@
               Maximum LFSR Period = 2ⁿ - 1<br />
               Berlekamp-Massey Break Requirement = 2n consecutive keystream bits<br />
               <br />
-              Symbols: pᵢ, cᵢ, zᵢ = plaintext, ciphertext, keystream bit at step i; n = LFSR register stages; cⱼ ∈ {0,1} = tap coefficients.
+              <strong>Symbols:</strong> pᵢ, cᵢ, zᵢ = single message bit, locked bit, and keystream bit at clock tick i; n = number of 1-bit flip-flop memory boxes; cⱼ ∈ {0, 1} = whether tap switch j is connected.<br />
+              <strong>In Simple Words:</strong><br />
+              • A stream cipher generates a secret endless ribbon of random bits (<code>z₁, z₂, z₃…</code>) and mixes each bit with the message using XOR (<code>⊕</code>).<br />
+              • <strong>Never Reuse a Stream Key:</strong> If two messages <code>P₁</code> and <code>P₂</code> use the same keystream <code>Z</code>, XORing their ciphertexts cancels <code>Z</code> out completely (<code>C₁ ⊕ C₂ = P₁ ⊕ P₂</code>), exposing both secrets!<br />
+              • <strong>LFSR Hardware Recurrence:</strong> Each clock tick, take only the connected "tapped" boxes (where <code>cⱼ = 1</code>), XOR them together (same as adding and taking remainder <code>mod 2</code>), push every bit one box right, and feed that new answer into the front box. With a well-chosen "primitive" tap wiring, an <code>n</code>-box LFSR cycles through all <code>2ⁿ - 1</code> non-zero bit patterns before repeating—yet because XOR is linear, just <code>2n</code> known bits let an attacker solve for the hidden tap switches!
             </div>
 
             <h3>7. Solved Numericals</h3>
@@ -2852,8 +2884,8 @@
             <div class="scaffold-card">
               <div class="scaffold-q">Q7. Why does Double DES fail? Explain Meet-in-the-Middle attack and Triple DES (EDE) keying options &amp; drawbacks. (10 Marks)</div>
               <ol class="scaffold-list">
-                <li><strong>[3m] MITM Attack + Fig 6.1:</strong> Table of <code>E_{K1}(P₁)</code> vs probe <code>D_{K2}(C₁)</code>; complexity <code>2⁵⁷</code>; false-positive reduction (<code>2⁴⁸ → 2⁻¹⁶</code>).</li>
-                <li><strong>[3m] 3DES EDE + Fig 6.2:</strong> Equation <code>E_{K3}(D_{K2}(E_{K1}(P)))</code>; prove middle Decrypt gives backward compatibility when <code>K₁=K₂=K₃</code>.</li>
+                <li><strong>[3m] MITM Attack + Fig 6.1:</strong> Table of <code>E<sub>K1</sub>(P₁)</code> vs probe <code>D<sub>K2</sub>(C₁)</code>; complexity <code>2⁵⁷</code>; false-positive reduction (<code>2⁴⁸ → 2⁻¹⁶</code>).</li>
+                <li><strong>[3m] 3DES EDE + Fig 6.2:</strong> Equation <code>E<sub>K3</sub>(D<sub>K2</sub>(E<sub>K1</sub>(P)))</code>; prove middle Decrypt gives backward compatibility when <code>K₁=K₂=K₃</code>.</li>
                 <li><strong>[2m] Keying Options Table:</strong> 3-key (~112b), 2-key (~80b), 1-key (= DES).</li>
                 <li><strong>[2m] Drawbacks:</strong> 3× slower, 64-bit Sweet32 birthday collision (~32 GB), deprecated by NIST.</li>
               </ol>

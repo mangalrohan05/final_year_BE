@@ -251,7 +251,7 @@
           <div class="hero">
             <span class="hero-kicker">FINAL REVISION CHAPTER • UNITS 1 TO 5 IN ONE SITTING</span>
             <h1>CNS Complete Revision Summary</h1>
-            <p>Bullet-first exam notes distilled from Units 1–5 (~45–60 minute rapid read; ~12% target length per unit). Every formula, constant, parameter, attack, verified example, and exam scaffold aligns strictly with the source unit pages.</p>
+            <p>Beginner-clear, bullet-first exam notes distilled from Units 1–5 (~45–60 minute rapid read). Every concept starts in simple everyday English before giving the exact formulas, constants, examples, and diagrams needed for 10-mark answers.</p>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
               <button class="btn btn-primary" id="heroPrintBtn" type="button">🖨️ Print Full Revision Summary</button>
               <a class="btn" href="#master-checklist" style="color:#fff; border-color:rgba(255,255,255,0.35); background:rgba(15,23,42,0.35);">Go to Last-Minute Checklist →</a>
@@ -259,11 +259,26 @@
           </div>
 
           <div class="sec">
-            <h2>How to Use Before the Exam</h2>
+            <h2>30-Second Symbol Key (Read First If Unfamiliar With Math Symbols)</h2>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Symbol</th><th>Plain-English Meaning</th><th>Quick Example</th></tr></thead>
+                <tbody>
+                  <tr><td><code>a mod n</code> / <code>≡</code></td><td>Remainder after dividing <code>a</code> by <code>n</code> (wrap-around clock); <code>≡</code> means "leaves the same remainder".</td><td><code>15 mod 12 = 3</code>; <code>15 ≡ 3 (mod 12)</code></td></tr>
+                  <tr><td><code>⊕</code> (XOR)</td><td>Flip bit if bits differ (<code>1⊕0 = 1</code>, same = <code>0</code>). Doing XOR twice with the same number cancels out completely!</td><td><code>A ⊕ B ⊕ B = A</code></td></tr>
+                  <tr><td><code>||</code></td><td>Glue two bit blocks side by side into one longer strip.</td><td><code>10 || 01 = 1001</code></td></tr>
+                  <tr><td><code>a⁻¹ mod n</code></td><td>Whole-number "undo multiplier" (multiply by this instead of dividing!). Exists only if <code>gcd(a, n) = 1</code> (no shared factor).</td><td><code>3 × 9 = 27 ≡ 1 (mod 26) ⇒ 3⁻¹ = 9</code></td></tr>
+                  <tr><td><code>E<sub>K</sub>(P)</code> / <code>D<sub>K</sub>(C)</code></td><td>Lock message <code>P</code> using key <code>K</code> (Encrypt) / Unlock ciphertext <code>C</code> using key <code>K</code> (Decrypt).</td><td><code>D<sub>K</sub>(E<sub>K</sub>(P)) = P</code></td></tr>
+                  <tr><td><code>φ(n)</code></td><td>Count of whole numbers from <code>1</code> to <code>n</code> that share no common factor with <code>n</code>.</td><td><code>φ(7) = 6</code>; <code>φ(35) = 4×6 = 24</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>How to Use Before the Exam</h3>
             <ul>
-              <li><strong>Pass 1 (30 min):</strong> Read the Unit 1–5 Topic Cards, trace the bold <strong>Key points</strong>, and lock the <code>Formula</code> + <code>Remember</code> hooks.</li>
-              <li><strong>Pass 2 (15 min):</strong> Work through the 5 verified representative numericals per unit and skim the Master Formula &amp; Comparison tables.</li>
-              <li><strong>Pass 3 (10 min):</strong> Test active recall via Rapid-Fire Cards and verify every <em>Can state / derive / draw / compute</em> box in the Last-Minute Checklist.</li>
+              <li><strong>Pass 1 (30 min):</strong> Read Units 1–5 Topic Cards, lock the bold keywords and plain-English formula translations, then check off each unit.</li>
+              <li><strong>Pass 2 (15 min):</strong> Review the 5 worked numericals per unit and skim the Master Formula &amp; Comparison tables.</li>
+              <li><strong>Pass 3 (10 min):</strong> Test instant recall with the 18 Rapid-Fire Cards and sign off the Last-Minute Checklist.</li>
             </ul>
             <div class="tile-grid">
               <a class="tile" href="#sum-u1"><strong>UNIT 1 (~10 min)</strong>Intro, Math, Classical, Feistel, DES, 3DES, Modes, LFSR</a>
@@ -286,97 +301,95 @@
           </div>
 
           <div class="snapshot">
-            <strong>Unit 1 Snapshot:</strong> Establishes X.800 security goals and modular number theory (<code>ExtEuclid</code>, Fermat, Euler <code>φ(n)</code>), then traces symmetric cipher evolution from classical substitution/transposition through Feistel structure, <strong>DES / Triple DES</strong>, five block modes (<code>ECB–CTR</code>), and <strong>LFSR</strong> stream ciphers.
+            <strong>Unit 1 Snapshot:</strong> Builds core security goals and clock arithmetic (Euclid, Fermat, Euler), then moves from letter ciphers (Caesar, Playfair, Hill, Vigenère) into block ciphers (<strong>Feistel, DES, 3DES</strong>), 5 modes (<code>ECB–CTR</code>), and streams (<strong>LFSR</strong>).
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>1.1 Introduction to Cryptography &amp; Security Architecture</h3><a href="unit-1.html#part-1">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Cryptosystem 5-tuple <code>(P, C, K, E, D)</code> transforming plaintext <code>P</code> into ciphertext <code>C</code> via key <code>K</code> satisfying <code>D<sub>k</sub>(E<sub>k</sub>(m)) = m</code>.</p>
+            <p class="def-line"><strong>Definition:</strong> Turns readable Plaintext <code>P</code> into locked Ciphertext <code>C</code> using secret key <code>K</code> via 5-tuple <code>(P, C, K, E, D)</code> with <code>D<sub>k</sub>(E<sub>k</sub>(m)) = m</code>.</p>
             <ul>
-              <li><strong>Security Goals (X.800):</strong> Confidentiality, Integrity, Availability, Authentication, and Non-Repudiation.</li>
-              <li><strong>Passive vs. Active Attacks:</strong> Passive (release of contents, traffic analysis — undetectable); Active (masquerade, replay, modification, DoS).</li>
-              <li><strong>Attack Models (increasing attacker power):</strong> Ciphertext-Only (COA) → Known-Plaintext (KPA) → Chosen-Plaintext (CPA) → Chosen-Ciphertext (CCA).</li>
-              <li><strong>Kerckhoffs's Principle:</strong> Security rests strictly on key secrecy even when the entire cipher algorithm is public.</li>
-              <li><strong>Confusion &amp; Diffusion (Shannon):</strong> Confusion obscures key-to-ciphertext dependency (S-boxes); Diffusion spreads single plaintext/key flips across ~50% output bits (<em>Avalanche Effect</em>).</li>
-              <li><strong>Unconditional vs. Computational Security:</strong> Unconditional resists infinite compute (One-Time Pad only); Computational requires <code>O(2<sup>128</sup>+)</code> infeasible work.</li>
+              <li><strong>Security Goals (X.800):</strong> Confidentiality (privacy), Integrity (untampered), Availability (uptime), Authentication (verified ID), Non-Repudiation (un-deniable origin).</li>
+              <li><strong>Passive vs. Active Attacks:</strong> Passive just spies (eavesdrop/patterns — hard to spot); Active alters/forges/replays/crashes traffic (DoS).</li>
+              <li><strong>Attacker Models:</strong> Ciphertext-only (<strong>COA</strong>) → Known pairs (<strong>KPA</strong>) → Chosen plaintexts (<strong>CPA</strong>) → Chosen ciphertexts (<strong>CCA</strong>).</li>
+              <li><strong>Kerckhoffs, Confusion &amp; Diffusion:</strong> Only key <code>K</code> stays secret; <strong>Confusion</strong> hides key relation (S-boxes); <strong>Diffusion</strong> flips ~50% output bits (<em>Avalanche</em>).</li>
+              <li><strong>Security Types:</strong> Unconditional beats infinite compute (OTP only); Computational blocks cracking (<code>2<sup>128</sup>+</code> work).</li>
             </ul>
-            <div class="formula-mini">Correctness: D<sub>k</sub>(E<sub>k</sub>(m)) = m   |   Perfect Secrecy: Pr(P = x | C = y) = Pr(P = x)</div>
-            <div class="rem-line"><strong>Remember:</strong> Contrast Confusion vs. Diffusion explicitly, cite Kerckhoffs's Principle, and draw U1 Fig 1.1 channel interception.</div>
+            <div class="formula-mini">D<sub>k</sub>(E<sub>k</sub>(m)) = m &nbsp;|&nbsp; Perfect Secrecy: Pr(P = x | C = y) = Pr(P = x)<br /><strong>In Simple Words:</strong> Locking then unlocking restores the message; ciphertext leaks zero clues alone.</div>
+            <div class="rem-line"><strong>Remember:</strong> Contrast Confusion vs. Diffusion, name Kerckhoffs's Principle, and sketch U1 Fig 1.1.</div>
           </div>
 
           <div class="tcard">
-            <div class="tcard-top"><h3>1.2 Mathematical Background (Algebra, GCD, Extended Euclid, Fermat &amp; Euler)</h3><a href="unit-1.html#part-2">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Modular arithmetic on integer rings <code>ℤ<sub>n</sub></code> and multiplicative coprime groups <code>ℤ<sub>n</sub>*</code> enabling exact inverses and fast exponentiation.</p>
+            <div class="tcard-top"><h3>1.2 Mathematical Background (Clock Math, Euclid, Fermat &amp; Euler)</h3><a href="unit-1.html#part-2">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Wrap-around whole-number clock math modulo <code>n</code> (ring <code>ℤ<sub>n</sub></code>, coprime group <code>ℤ<sub>n</sub>*</code>) giving fraction-free modular "division".</p>
             <ul>
-              <li><strong>Algebraic Hierarchy:</strong> Group (Closure, Associativity, Identity, Inverse; +Commutative = Abelian) → Ring → Integral Domain → <strong>Field</strong> (<code>ℤ<sub>n</sub></code> is a field iff <code>n</code> is prime; e.g., <code>ℤ<sub>7</sub></code> yes, <code>ℤ<sub>6</sub></code> fails via zero divisors <code>2 × 3 ≡ 0</code>).</li>
-              <li><strong>Cyclic Group &amp; Generator:</strong> Generator <code>g</code> has order <code>ord(g) = |ℤ<sub>n</sub>*| = φ(n)</code>; finite fields <code>GF(p)</code> and <code>GF(2<sup>8</sup>)</code> form byte algebra.</li>
-              <li><strong>Modular Inverse Existence:</strong> <code>a<sup>-1</sup> mod n</code> exists iff <code>gcd(a, n) = 1</code>, solved via Extended Euclid (<code>s·a + t·n = 1</code>).</li>
-              <li><strong>Euler's Totient φ(n):</strong> Counts integers in <code>[1, n−1]</code> coprime to <code>n</code>: <code>φ(p) = p−1</code>, <code>φ(pq) = (p−1)(q−1)</code>, <code>φ(p<sup>k</sup>) = p<sup>k</sup>−p<sup>k−1</sup></code>, general <code>n·∏(1 − 1/p<sub>i</sub>)</code>.</li>
-              <li><strong>Fermat &amp; Euler Reduction:</strong> Prime <code>p</code> gives <code>a<sup>p−1</sup> ≡ 1 (mod p)</code> and inverse <code>a<sup>p−2</sup></code>; general <code>gcd(a, n) = 1</code> gives <code>a<sup>φ(n)</sup> ≡ 1 (mod n)</code>.</li>
+              <li><strong>Algebra Ladder:</strong> Group (closed, assoc, identity, inverse; commutative = Abelian) → Ring (+mult) → Domain → <strong>Field</strong> (<code>ℤ<sub>p</sub></code> works iff <code>p</code> prime; <code>ℤ<sub>6</sub></code> fails).</li>
+              <li><strong>Modular Inverse Rule:</strong> Undo factor <code>a<sup>−1</sup> mod n</code> exists iff <code>gcd(a, n) = 1</code>, solved via Extended Euclid (<code>s·a + t·n = 1</code>).</li>
+              <li><strong>Euler's Totient φ(n):</strong> Counts integers in <code>[1, n−1]</code> coprime to <code>n</code>: <code>φ(p)=p−1</code>, <code>φ(pq)=(p−1)(q−1)</code>, <code>φ(p<sup>k</sup>)=p<sup>k</sup>−p<sup>k−1</sup></code>, <code>n·∏(1−1/p<sub>i</sub>)</code>.</li>
+              <li><strong>Fermat &amp; Euler Shortcuts:</strong> Prime <code>p</code> wraps via <code>a<sup>p−1</sup> ≡ 1 (mod p)</code> (<code>a<sup>−1</sup>=a<sup>p−2</sup></code>); general modulus wraps at <code>a<sup>φ(n)</sup> ≡ 1 (mod n)</code>.</li>
             </ul>
-            <div class="formula-mini">Euclid: gcd(a, b) = gcd(b, a mod b)   |   FLT: a<sup>p−1</sup> ≡ 1 (mod p)   |   Euler: a<sup>φ(n)</sup> ≡ 1 (mod n),  a<sup>−1</sup> ≡ a<sup>φ(n)−1</sup> (mod n)</div>
-            <div class="rem-line"><strong>Remember:</strong> Show Extended Euclid via the 7-column table or back-substitution; never write <code>a<sup>−1</sup></code> as a fraction!</div>
+            <div class="formula-mini">Euclid: gcd(a, b) = gcd(b, a mod b) &nbsp;|&nbsp; FLT: a<sup>p−1</sup> ≡ 1 (mod p) &nbsp;|&nbsp; Euler: a<sup>φ(n)</sup> ≡ 1 (mod n), a<sup>−1</sup> ≡ a<sup>φ(n)−1</sup><br /><strong>In Simple Words:</strong> Euclid shrinks numbers to zero remainder; powers wrap cleanly back to 1 every <code>p−1</code> or <code>φ(n)</code> steps!</div>
+            <div class="rem-line"><strong>Remember:</strong> Use Extended Euclid table/back-substitution; never write <code>a<sup>−1</sup></code> as decimals/fractions!</div>
           </div>
 
           <div class="tcard">
-            <div class="tcard-top"><h3>1.3 Classical Cryptosystems (Substitution, Transposition &amp; OTP)</h3><a href="unit-1.html#part-3">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Pre-digital character ciphers manipulating <code>ℤ<sub>26</sub></code> letter indices via substitution, linear matrix algebra, digraph grids, or permutation.</p>
+            <div class="tcard-top"><h3>1.3 Classical Cryptosystems (Letter Puzzles, Matrices &amp; OTP)</h3><a href="unit-1.html#part-3">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Classic ciphers mapping letters <code>A..Z → 0..25</code> (<code>ℤ<sub>26</sub></code>) to shift letters, swap digraphs, multiply matrices, or reorder text.</p>
             <ul>
-              <li><strong>Monoalphabetic:</strong> Caesar <code>C = (P + k) mod 26</code> (keyspace 25); general permutation (<code>26! ≈ 4×10<sup>26</sup></code> keys, broken by letter frequency).</li>
-              <li><strong>Playfair &amp; Vigenère:</strong> Playfair <code>5×5</code> digraph grid (<code>I/J</code> merged, hides single-letter frequencies); Vigenère polyalphabetic shifts broken via <strong>Kasiski test</strong> + Index of Coincidence (<code>IC</code>).</li>
-              <li><strong>Hill Cipher:</strong> Matrix multiply <code>C = K·P mod 26</code>; invertible iff <code>gcd(det(K), 26) = 1</code> (<code>det ≠ 0 mod 2, 13</code>); vulnerable to <code>2×2</code> Known-Plaintext Attack.</li>
-              <li><strong>Transposition &amp; One-Time Pad:</strong> Rail Fence &amp; Columnar permute positions (preserve character counts); OTP <code>C<sub>i</sub> = P<sub>i</sub> ⊕ K<sub>i</sub></code> achieves perfect secrecy iff <code>|K| ≥ |P|</code>, truly random, never reused.</li>
+              <li><strong>Caesar &amp; Monoalphabetic:</strong> Caesar shifts by <code>k</code> (25 tries); random <code>26!</code> letter swaps still crack under frequency counts (<code>E, T, A</code>).</li>
+              <li><strong>Playfair &amp; Vigenère:</strong> Playfair swaps pairs on a <code>5×5</code> grid (<code>I/J</code> merged); Vigenère repeats keyword shifts (cracked by <strong>Kasiski + IC</strong>).</li>
+              <li><strong>Hill Cipher:</strong> Multiplies letter vectors by matrix <code>K mod 26</code>; valid iff <code>gcd(det(K), 26) = 1</code>; vulnerable to KPA linear algebra.</li>
+              <li><strong>Transposition &amp; OTP:</strong> Rail/Columnar reorder columns; OTP XORs with a random single-use pad (<code>|K|≥|P|</code>) — unbreakable!</li>
             </ul>
-            <div class="formula-mini">Caesar: C = (P + k) mod 26   |   Hill Decrypt: P = (det K)<sup>−1</sup> · adj(K) · C mod 26   |   Product Cipher = Substitution + Permutation</div>
-            <div class="rem-line"><strong>Remember:</strong> Check <code>gcd(det(K), 26) = 1</code> first in Hill problems and insert filler <code>X</code> between repeated Playfair letters!</div>
+            <div class="formula-mini">Caesar: C = (P + k) mod 26 &nbsp;|&nbsp; Hill Decrypt: P = (det K)<sup>−1</sup>·adj(K)·C mod 26<br /><strong>In Simple Words:</strong> Convert letters to 0–25; add shifts (Caesar), multiply invertible matrices (Hill), or shuffle positions (Rail).</div>
+            <div class="rem-line"><strong>Remember:</strong> Verify <code>gcd(det(K), 26) = 1</code> in Hill and insert filler <code>X</code> between duplicate Playfair letters!</div>
           </div>
 
           <div class="tcard">
-            <div class="tcard-top"><h3>1.4 Block Ciphers &amp; Feistel Structure</h3><a href="unit-1.html#part-4">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Symmetric iterative structure splitting an <code>n</code>-bit block into <code>(L<sub>i</sub>, R<sub>i</sub>)</code> halves so identical encryption circuitry decrypts cleanly even when round function <code>F</code> is non-invertible.</p>
+            <div class="tcard-top"><h3>1.4 Block Ciphers &amp; The Feistel Halving Trick</h3><a href="unit-1.html#part-4">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Splits blocks into halves (<code>L<sub>i</sub>, R<sub>i</sub></code>) so identical hardware decrypts backward—even when internal scrambler <code>F</code> is one-way!</p>
             <ul>
-              <li><strong>Symmetry Proof Idea:</strong> <code>L<sub>i</sub> = R<sub>i−1</sub></code> and <code>R<sub>i</sub> = L<sub>i−1</sub> ⊕ F(R<sub>i−1</sub>, K<sub>i</sub>)</code>; applying the exact same round structure with subkeys in reverse order (<code>K<sub>n</sub> .. K<sub>1</sub></code>) cancels <code>F</code> via <code>A ⊕ B ⊕ B = A</code>.</li>
-              <li><strong>Design Parameters:</strong> Block size, key size, number of rounds, subkey schedule, round function <code>F</code> non-linearity, fast software/hardware speed.</li>
+              <li><strong>Self-Canceling Decryption:</strong> Copies <code>R<sub>i−1</sub></code> straight into <code>L<sub>i</sub></code>, scrambles via <code>F(R<sub>i−1</sub>, K<sub>i</sub>)</code>, and XORs onto <code>L<sub>i−1</sub></code>. Running reversed keys (<code>K<sub>n</sub>..K<sub>1</sub></code>) builds the exact same mask to cancel via <code>A ⊕ B ⊕ B = A</code>!</li>
+              <li><strong>Design Tradeoffs:</strong> Bigger blocks/keys/rounds + non-linear <code>F</code> boost strength against cryptanalysis.</li>
             </ul>
-            <div class="formula-mini">Encrypt Round i: L<sub>i</sub> = R<sub>i−1</sub>,  R<sub>i</sub> = L<sub>i−1</sub> ⊕ F(R<sub>i−1</sub>, K<sub>i</sub>)   |   Decrypt: reverse key order K<sub>r</sub> .. K<sub>1</sub></div>
-            <div class="rem-line"><strong>Remember:</strong> Draw U1 Fig 4.1 explicitly showing final half-swap so decryption matches encryption structure!</div>
+            <div class="formula-mini">Round i: L<sub>i</sub> = R<sub>i−1</sub>, &nbsp; R<sub>i</sub> = L<sub>i−1</sub> ⊕ F(R<sub>i−1</sub>, K<sub>i</sub>) &nbsp;|&nbsp; Decrypt: swap halves, run K<sub>r</sub>..K<sub>1</sub><br /><strong>In Simple Words:</strong> Copy Right half untouched into Left; XOR scrambled mask onto Left. Running backward regenerates and erases that mask!</div>
+            <div class="rem-line"><strong>Remember:</strong> Draw U1 Fig 4.1 explicitly showing the final half-swap so decrypt mirrors encrypt!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>1.5 DES, Double DES (MITM) &amp; Triple DES (3DES)</h3><a href="unit-1.html#part-5">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> FIPS 46 Feistel cipher encrypting <strong>64-bit blocks</strong> across <strong>16 rounds</strong> using a <strong>56-bit effective key</strong> (64 bits with 8 parity bits).</p>
+            <p class="def-line"><strong>Definition:</strong> Classic 16-round Feistel cipher (FIPS 46) locking <strong>64-bit chunks</strong> with a <strong>56-bit key</strong> (64b w/ parity) and boosted via 3DES.</p>
             <ul>
-              <li><strong>Round Function f(R<sub>i−1</sub>, K<sub>i</sub>):</strong> Expansion <code>E</code> (<code>32 → 48</code> bits) → <code>⊕ K<sub>i</sub></code> → 8 S-boxes (<code>b<sub>1</sub>b<sub>6</sub></code> row <code>0..3</code>, <code>b<sub>2</sub>..b<sub>5</sub></code> col <code>0..15</code>, <code>48 → 32</code>) → <code>P</code>-box permutation.</li>
-              <li><strong>Key Schedule:</strong> <code>PC-1</code> (<code>64 → 56</code>) → <code>(C<sub>i</sub>, D<sub>i</sub>)</code> left shifts (1 bit in rounds <code>1, 2, 9, 16</code>; 2 bits in others = <strong>28 total shifts</strong>, giving <code>C<sub>16</sub> = C<sub>0</sub></code>) → <code>PC-2</code> (<code>56 → 48</code>).</li>
-              <li><strong>Weaknesses &amp; Double DES Break:</strong> 56-bit key cracked (<code>2<sup>56</sup></code>, EFF 1998), 4 weak keys, complementation property; <strong>Double DES</strong> collapses to <code>2<sup>57</sup></code> via <strong>Meet-in-the-Middle (MITM)</strong> checking <code>E<sub>K1</sub>(P) = D<sub>K2</sub>(C)</code>.</li>
-              <li><strong>Triple DES (EDE):</strong> <code>C = E<sub>K3</sub>(D<sub>K2</sub>(E<sub>K1</sub>(P)))</code>: 3-key (<code>168b</code> nominal / <code>112b</code> effective due to MITM), 2-key (<code>112b</code> / ~<code>80b</code>), 1-key (<code>K<sub>1</sub> = K<sub>2</sub> = K<sub>3</sub></code> = single DES compatibility); 64-bit block leaks via <strong>Sweet32</strong> at <code>2<sup>32</sup></code> blocks.</li>
+              <li><strong>Inside f(R<sub>i−1</sub>, K<sub>i</sub>):</strong> Expand 32b→48b (<code>E</code>) → <code>⊕ K<sub>i</sub></code> → shrink via 8 S-boxes (outer <code>b<sub>1</sub>b<sub>6</sub></code>=row <code>0..3</code>, inner <code>b<sub>2</sub>..b<sub>5</sub></code>=col <code>0..15</code>) → shuffle (<code>P</code>).</li>
+              <li><strong>Key Schedule:</strong> <code>PC-1</code> (64→56b) → split 28b halves, rotate left 1 bit (rds <code>1,2,9,16</code>) or 2 bits = <strong>28 total shifts</strong> → <code>PC-2</code>→48b.</li>
+              <li><strong>Double DES MITM Break:</strong> Single 56b DES fell (EFF 1998); Double DES drops to ~<code>2<sup>57</sup></code> via <strong>Meet-in-the-Middle</strong> (<code>E<sub>K1</sub>(P)=D<sub>K2</sub>(C)</code> table match).</li>
+              <li><strong>Triple DES (EDE):</strong> <code>C=E<sub>K3</sub>(D<sub>K2</sub>(E<sub>K1</sub>(P)))</code> unlocks with different <code>K<sub>2</sub></code> (scrambling!), gives 112b security, and matches Single DES when <code>K<sub>1</sub>=K<sub>2</sub>=K<sub>3</sub></code> (Sweet32 hits 64b blocks at <code>2<sup>32</sup></code>).</li>
             </ul>
-            <div class="formula-mini">DES: L<sub>i</sub> = R<sub>i−1</sub>, R<sub>i</sub> = L<sub>i−1</sub> ⊕ P(S(E(R<sub>i−1</sub>) ⊕ K<sub>i</sub>))   |   MITM: E<sub>K1</sub>(P) = D<sub>K2</sub>(C)   |   3DES: E<sub>K3</sub>(D<sub>K2</sub>(E<sub>K1</sub>(P)))</div>
-            <div class="rem-line"><strong>Remember:</strong> Draw DES 16-round (U1 Fig 5.1) + <code>f(R, K)</code> S-box <code>b<sub>1</sub>b<sub>6</sub> / b<sub>2</sub>..b<sub>5</sub></code> rule (U1 Fig 5.2), plus EDE backward compatibility!</div>
+            <div class="formula-mini">DES: R<sub>i</sub> = L<sub>i−1</sub> ⊕ P(S(E(R<sub>i−1</sub>) ⊕ K<sub>i</sub>)) &nbsp;|&nbsp; 3DES: C = E<sub>K3</sub>(D<sub>K2</sub>(E<sub>K1</sub>(P)))<br /><strong>In Simple Words:</strong> DES inside-out: stretch R → XOR key → S-box lookup → shuffle wires → XOR Left. 3DES runs Lock(K1)→Unlock(K2)→Lock(K3).</div>
+            <div class="rem-line"><strong>Remember:</strong> Draw DES 16-round (Fig 5.1) + S-box <code>b<sub>1</sub>b<sub>6</sub>/b<sub>2</sub>..b<sub>5</sub></code> rule (Fig 5.2), and show equal-key EDE collapse!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>1.6 Block Cipher Modes of Operation &amp; LFSR Stream Ciphers</h3><a href="unit-1.html#part-7">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Modes extend fixed-block ciphers securely to arbitrary messages (<code>ECB, CBC, CFB, OFB, CTR</code>), while Stream Ciphers XOR plaintext continuously with a pseudo-random keystream <code>z<sub>i</sub></code> (e.g., LFSR).</p>
+            <p class="def-line"><strong>Definition:</strong> Five standard modes (<code>ECB, CBC, CFB, OFB, CTR</code>) locking long files, plus bit-by-bit XOR stream ciphers built with shift registers (<strong>LFSR</strong>).</p>
             <ul>
-              <li><strong>ECB vs. CBC vs. CFB vs. OFB vs. CTR:</strong> ECB exposes repeated blocks (<em>penguin</em> leak); CBC hides patterns via <code>C<sub>i−1</sub> ⊕ P<sub>i</sub></code>; CFB creates self-sync stream (<code>b</code>-bit shifts); OFB/CTR precompute keystream via <code>E<sub>K</sub></code> only (CTR allows full parallel random seek; never reuse IV/nonce).</li>
-              <li><strong>Synchronous vs. Self-Synchronizing Stream:</strong> Sync (<code>z<sub>i</sub></code> independent of <code>P/C</code>, e.g., LFSR/OFB — 1-bit flip stays 1 bit, slip breaks sync); Reusing same keystream leaks <code>C<sub>1</sub> ⊕ C<sub>2</sub> = P<sub>1</sub> ⊕ P<sub>2</sub></code>.</li>
-              <li><strong>LFSR Properties:</strong> Degree-<code>n</code> feedback taps form characteristic polynomial; <strong>primitive polynomial</strong> yields maximal <strong>m-sequence</strong> period <code>2<sup>n</sup> − 1</code>. Broken by <strong>Berlekamp-Massey</strong> from just <strong><code>2n</code> known bits</strong> — hardened via non-linear combiners/irregular clocking.</li>
+              <li><strong>Modes Intuition:</strong> <strong>ECB</strong> locks chunks alone (leaks patterns); <strong>CBC</strong> chains prior ciphertext <code>C<sub>i−1</sub></code>; <strong>CFB/OFB/CTR</strong> call forward <code>E<sub>K</sub></code> only (CTR runs counter tickets in parallel—never reuse Nonce!).</li>
+              <li><strong>Streams &amp; One-Time Pad Rule:</strong> XORs running keystream <code>z<sub>i</sub></code> with plaintext; reusing keys leaks <code>C<sub>1</sub> ⊕ C<sub>2</sub> = P<sub>1</sub> ⊕ P<sub>2</sub></code>.</li>
+              <li><strong>LFSR Hardware:</strong> Tapped flip-flops shift bits and XOR into input; primitive wiring hits period <code>2<sup>n</sup> − 1</code>, broken by <strong>Berlekamp-Massey</strong> in <code>2n</code> bits!</li>
             </ul>
-            <div class="formula-mini">CBC: C<sub>i</sub> = E<sub>K</sub>(P<sub>i</sub> ⊕ C<sub>i−1</sub>)   |   CTR: C<sub>i</sub> = P<sub>i</sub> ⊕ E<sub>K</sub>(Nonce || i)   |   LFSR Max Period = 2<sup>n</sup> − 1 (Broken in 2n KPA bits)</div>
+            <div class="formula-mini">CBC: C<sub>i</sub> = E<sub>K</sub>(P<sub>i</sub> ⊕ C<sub>i−1</sub>) &nbsp;|&nbsp; CTR: C<sub>i</sub> = P<sub>i</sub> ⊕ E<sub>K</sub>(Nonce || i) &nbsp;|&nbsp; LFSR Period = 2<sup>n</sup> − 1<br /><strong>In Simple Words:</strong> CBC hides patterns via chaining; CTR XORs parallel counter pads; LFSR shifts tapped bits modulo 2.</div>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Mode</th><th>Uses D<sub>K</sub>?</th><th>Parallel Enc / Dec</th><th>Error Propagation (1-bit in C<sub>i</sub>)</th><th>Nonce / IV Rule</th></tr></thead>
+                <thead><tr><th>Mode</th><th>Uses D<sub>K</sub>?</th><th>Parallel Enc / Dec</th><th>Error Effect (1 flipped bit in C<sub>i</sub>)</th><th>IV / Nonce Rule</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>ECB</strong></td><td>Yes</td><td>Yes / Yes</td><td>Scrambles <code>P<sub>i</sub></code> only (1 block)</td><td>None (unsafe for &gt;1 block)</td></tr>
-                  <tr><td><strong>CBC</strong></td><td>Yes</td><td>No / <strong>Yes</strong></td><td>Scrambles <code>P<sub>i</sub></code> + flips 1 bit in <code>P<sub>i+1</sub></code></td><td>Unpredictable random IV</td></tr>
-                  <tr><td><strong>CFB</strong></td><td><strong>No (E<sub>K</sub>)</strong></td><td>No / Yes</td><td>Flips 1 bit <code>P<sub>i</sub></code> + corrupts next <code>⌈n/s⌉</code></td><td>Unique IV per key</td></tr>
-                  <tr><td><strong>OFB</strong></td><td><strong>No (E<sub>K</sub>)</strong></td><td>No / No</td><td><strong>1-bit only in P<sub>i</sub></strong> (zero propagation)</td><td>Unique IV; never repeat</td></tr>
-                  <tr><td><strong>CTR</strong></td><td><strong>No (E<sub>K</sub>)</strong></td><td><strong>Yes / Yes</strong></td><td><strong>1-bit only in P<sub>i</sub></strong> (random seek)</td><td>Unique Nonce; never reuse</td></tr>
+                  <tr><td><strong>ECB</strong></td><td>Yes</td><td>Yes / Yes</td><td>Scrambles <code>P<sub>i</sub></code> only (1 block)</td><td>None (unsafe &gt;1 block)</td></tr>
+                  <tr><td><strong>CBC</strong></td><td>Yes</td><td>No / <strong>Yes</strong></td><td>Scrambles <code>P<sub>i</sub></code> + 1 bit flip in <code>P<sub>i+1</sub></code></td><td>Unpredictable random IV</td></tr>
+                  <tr><td><strong>CFB</strong></td><td><strong>No (E<sub>K</sub>)</strong></td><td>No / Yes</td><td>1 bit flip in <code>P<sub>i</sub></code> + next <code>⌈n/s⌉</code></td><td>Unique IV per key</td></tr>
+                  <tr><td><strong>OFB</strong></td><td><strong>No (E<sub>K</sub>)</strong></td><td>No / No</td><td><strong>1-bit only in P<sub>i</sub></strong> (zero spread)</td><td>Unique IV; never repeat</td></tr>
+                  <tr><td><strong>CTR</strong></td><td><strong>No (E<sub>K</sub>)</strong></td><td><strong>Yes / Yes</strong></td><td><strong>1-bit only in P<sub>i</sub></strong> (random jump)</td><td>Unique Nonce; never reuse</td></tr>
                 </tbody>
               </table>
             </div>
-            <div class="rem-line"><strong>Remember:</strong> Highlight that CFB, OFB, and CTR never call <code>D<sub>K</sub></code>, and CTR enables parallel encryption plus random access!</div>
+            <div class="rem-line"><strong>Remember:</strong> Highlight that CFB, OFB, and CTR NEVER call decrypt <code>D<sub>K</sub></code>, and CTR gives both parallel speed and random seek!</div>
           </div>
 
           <h4 id="sum-u1-formulas">Unit 1 Formula &amp; Constants Sheet</h4>
@@ -460,70 +473,69 @@
           </div>
 
           <div class="snapshot">
-            <strong>Unit 2 Snapshot:</strong> Covers modern symmetric standard <strong>AES (Rijndael over GF(2<sup>8</sup>))</strong> alongside the asymmetric revolution: trapdoor math (CRT, DLP, QR), key exchange (<strong>Diffie-Hellman &amp; MITM</strong>), broken <strong>Merkle-Hellman Knapsack</strong>, <strong>RSA + Miller-Rabin</strong>, <strong>ElGamal</strong>, <strong>Elliptic Curves (ℝ &amp; GF(p))</strong>, and provably factoring-equivalent <strong>Rabin</strong>.
+            <strong>Unit 2 Snapshot:</strong> Moves from symmetric <strong>AES (128-bit SPN)</strong> to public-key crypto (public padlock + private key): CRT rebuilds, DLP clock math, <strong>Diffie-Hellman</strong>, broken <strong>Knapsack</strong>, <strong>RSA + Miller-Rabin</strong>, <strong>ElGamal</strong>, <strong>Elliptic Curves (ℝ &amp; GF(p))</strong>, and <strong>Rabin</strong>.
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>2.0 Prerequisite Math (CRT, Primitive Roots, DLP &amp; Quadratic Residues)</h3><a href="unit-2.html#part-0">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Trapdoor math toolkit converting modular congruences into unique reconstructions (CRT) and defining discrete-log / modular square-root hardness.</p>
+            <p class="def-line"><strong>Definition:</strong> Core math tricks rebuilding numbers from remainders (CRT), creating one-way exponents (DLP), and finding clock square roots.</p>
             <ul>
-              <li><strong>Chinese Remainder Theorem (CRT):</strong> Pairwise coprime <code>m<sub>i</sub></code> guarantee a unique solution <code>x mod M</code> where <code>M = ∏ m<sub>i</sub></code> and <code>M<sub>i</sub> = M / m<sub>i</sub></code>.</li>
-              <li><strong>Primitive Root &amp; DLP:</strong> <code>g mod p</code> generates all <code>{1..p−1}</code> iff order equals <code>p−1</code> (count = <code>φ(p−1)</code>); finding <code>x</code> from <code>g<sup>x</sup> mod p</code> is the Discrete Logarithm Problem.</li>
-              <li><strong>Quadratic Residues (QR):</strong> <code>a</code> is a QR mod <code>p</code> iff <code>a<sup>(p−1)/2</sup> ≡ 1 (mod p)</code> (Euler's Criterion).</li>
-              <li><strong>Square Root Shortcut (p ≡ 3 mod 4):</strong> Any QR <code>c</code> yields instant square roots <code>±c<sup>(p+1)/4</sup> mod p</code> (used directly inside Rabin decryption).</li>
+              <li><strong>Chinese Remainder Theorem (CRT):</strong> Coprime divisors <code>m<sub>i</sub></code> rebuild one unique <code>x mod M</code> (<code>M=∏m<sub>i</sub>, M<sub>i</sub>=M/m<sub>i</sub></code>) faster from small remainders.</li>
+              <li><strong>Primitive Root &amp; DLP:</strong> Generator <code>g</code> visits all <code>{1..p−1}</code> (count = <code>φ(p−1)</code>); forward <code>g<sup>x</sup> mod p</code> is fast, reversing <code>x</code> is the hard Discrete Log Problem.</li>
+              <li><strong>Quadratic Residues &amp; Square Root:</strong> <code>a</code> has a square root mod <code>p</code> iff <code>a<sup>(p−1)/2</sup> ≡ 1</code>; for <code>p ≡ 3 mod 4</code>, roots equal <code>±c<sup>(p+1)/4</sup> mod p</code> (used in Rabin).</li>
             </ul>
-            <div class="formula-mini">CRT: x = (Σ a<sub>i</sub>·M<sub>i</sub>·M<sub>i</sub><sup>−1</sup>) mod M   |   QR Root (p ≡ 3 mod 4): x = ±c<sup>(p+1)/4</sup> mod p</div>
-            <div class="rem-line"><strong>Remember:</strong> Always verify pairwise coprime moduli before CRT and retain BOTH <code>±</code> signs for modular square roots!</div>
+            <div class="formula-mini">CRT: x = (Σ a<sub>i</sub>·M<sub>i</sub>·M<sub>i</sub><sup>−1</sup>) mod M   |   QR Root (p ≡ 3 mod 4): x = ±c<sup>(p+1)/4</sup> mod p<br /><strong>In Simple Words:</strong> Stitch remainders via helper switches <code>M<sub>i</sub>·M<sub>i</sub><sup>−1</sup></code>; Rabin gets both <code>±</code> roots from one exponent.</div>
+            <div class="rem-line"><strong>Remember:</strong> Check that clock sizes share no factors before CRT, and always keep BOTH <code>+</code> and <code>−</code> modular square roots!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>2.1 Advanced Encryption Standard (AES / Rijndael, FIPS 197)</h3><a href="unit-2.html#part-1">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Non-Feistel <strong>Substitution-Permutation Network (SPN)</strong> operating on a <strong>128-bit (4×4 byte column-major) State Matrix</strong> with keys of <strong>128 / 192 / 256 bits</strong>.</p>
+            <p class="def-line"><strong>Definition:</strong> Modern secret-key cipher (an <strong>SPN</strong>, not Feistel) that scrambles a <strong>128-bit (4×4 byte grid)</strong> State using <strong>128 / 192 / 256-bit</strong> keys.</p>
             <ul>
               <li><strong>Rounds &amp; Expanded Words:</strong> AES-128 → <strong>10 rounds</strong> (44 words, <code>N<sub>k</sub>=4</code>); AES-192 → <strong>12 rounds</strong> (52 words, <code>N<sub>k</sub>=6</code>); AES-256 → <strong>14 rounds</strong> (60 words, <code>N<sub>k</sub>=8</code>).</li>
-              <li><strong>Round Structure:</strong> Initial <code>AddRoundKey</code> + <code>(N<sub>r</sub> − 1)</code> full rounds (<code>SubBytes → ShiftRows → MixColumns → AddRoundKey</code>) + Final Round <em>omitting</em> <code>MixColumns</code>.</li>
-              <li><strong>Finite Field GF(2<sup>8</sup>):</strong> Polynomials mod irreducible <code>m(x) = x<sup>8</sup> + x<sup>4</sup> + x<sup>3</sup> + x + 1</code> (<code>0x11B</code>); addition = <code>⊕</code>; <code>xtime(b)</code> shifts left 1 bit then XORs <code>0x1B</code> iff old MSB = 1.</li>
-              <li><strong>Transformations:</strong> <code>SubBytes</code> (GF inverse <code>0→0</code> + affine map, <code>0x00→0x63</code>); <code>ShiftRows</code> (row <code>r</code> cyclic left <code>r</code> bytes); <code>MixColumns</code> (<code>[2 3 1 1; 1 2 3 1; 1 1 2 3; 3 1 1 2]</code>); Key Expansion uses <code>RotWord</code>, <code>SubWord</code>, <code>Rcon[j]</code>; Decrypt uses <code>InvMixColumns [0E 0B 0D 09]</code>.</li>
+              <li><strong>Round Structure:</strong> Starting <code>AddRoundKey</code> + <code>(N<sub>r</sub> − 1)</code> full rounds (<code>SubBytes → ShiftRows → MixColumns → AddRoundKey</code>) + Final Round <em>skipping</em> <code>MixColumns</code>.</li>
+              <li><strong>Finite Field GF(2<sup>8</sup>):</strong> Byte math mod polynomial <code>0x11B</code> (<code>x<sup>8</sup>+x<sup>4</sup>+x<sup>3</sup>+x+1</code>); add is just <code>⊕</code>; <code>xtime(b)</code> shifts left 1 bit then XORs <code>0x1B</code> if leftmost bit <code>b<sub>7</sub> = 1</code>.</li>
+              <li><strong>Four Steps &amp; Key Growth:</strong> <code>SubBytes</code> (GF inverse + flip map, <code>0x00→0x63</code>); <code>ShiftRows</code> (slide row <code>r</code> left <code>r</code> bytes); <code>MixColumns</code> (<code>[2 3 1 1; 1 2 3 1; 1 1 2 3; 3 1 1 2]</code>); Key Expansion uses <code>RotWord</code>, <code>SubWord</code>, <code>Rcon[j]</code>; Decrypt uses <code>InvMixColumns [0E 0B 0D 09]</code>.</li>
             </ul>
-            <div class="formula-mini">GF(2⁸) Mod: 0x11B   |   xtime(b): (b &lt;&lt; 1) ⊕ (0x1B if b<sub>7</sub>=1)   |   g(w) = SubWord(RotWord(w)) ⊕ Rcon[i/N<sub>k</sub>]</div>
-            <div class="rem-line"><strong>Remember:</strong> State explicitly that AES is an SPN (NOT Feistel), the final round omits <code>MixColumns</code>, and State bytes fill column-major!</div>
+            <div class="formula-mini">GF(2⁸) Mod: 0x11B   |   xtime(b): (b &lt;&lt; 1) ⊕ (0x1B if b<sub>7</sub>=1)   |   g(w) = SubWord(RotWord(w)) ⊕ Rcon[i/N<sub>k</sub>]<br /><strong>In Simple Words:</strong> Multiply bytes inside a 256-value finite field (<code>0x11B</code>): doubling shifts bits left 1 step and XORs <code>0x1B</code> only when bit <code>b<sub>7</sub>=1</code> overflows 8 bits.</div>
+            <div class="rem-line"><strong>Remember:</strong> Write clearly that AES is an SPN (NOT Feistel), the final round skips <code>MixColumns</code>, and State bytes fill column by column!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>2.2 Public-Key Principles, Diffie-Hellman &amp; Knapsack</h3><a href="unit-2.html#part-2">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Asymmetric cryptography separates public key <code>PU<sub>A</sub></code> from private key <code>PR<sub>A</sub></code>, supporting confidentiality, signatures, and open-channel key agreement.</p>
+            <p class="def-line"><strong>Definition:</strong> Two-key padlock cryptography separating a shared <strong>Public Key (<code>PU<sub>A</sub></code>)</strong> from a secret <strong>Private Key (<code>PR<sub>A</sub></code>)</strong> for secrecy, signatures, and open-channel key sharing.</p>
             <ul>
-              <li><strong>Six PKC Requirements &amp; 3 Models:</strong> Easy keygen, easy <code>E/D</code>, hard <code>PR</code> or <code>M</code> recovery without <code>PR</code>; Confidentiality (encrypt w/ receiver <code>PU<sub>B</sub></code>), Authentication/Signature (<code>PR<sub>A</sub></code>; also denoted <code>KU<sub>A</sub> / KR<sub>A</sub></code> in Unit 3), or Both (Sign-then-Encrypt).</li>
-              <li><strong>Diffie-Hellman (DLP):</strong> Public <code>(p, g)</code>; Alice sends <code>A = g<sup>a</sup> mod p</code>, Bob sends <code>B = g<sup>b</sup> mod p</code>, shared secret <code>K = B<sup>a</sup> = A<sup>b</sup> = g<sup>ab</sup> mod p</code>; <strong>MITM Attack</strong> establishes separate <code>(K<sub>AE</sub>, K<sub>BE</sub>)</code> keys unless authenticated (STS / Unit 3).</li>
-              <li><strong>Merkle-Hellman Knapsack (Broken):</strong> Hides greedy <em>superincreasing</em> sequence (<code>w<sub>i</sub> &gt; Σ<sub>j&lt;i</sub> w<sub>j</sub></code>) via public weights <code>β<sub>i</sub> = (n · w<sub>i</sub>) mod m</code>; broken in polynomial time by <strong>Shamir / LLL lattice reduction</strong>.</li>
+              <li><strong>Six Rules &amp; Three Uses:</strong> Easy keygen and lock/unlock, hard to guess <code>PR</code> or <code>M</code>; provides Secrecy (lock w/ receiver <code>PU<sub>B</sub></code>), Signatures (sign w/ sender <code>PR<sub>A</sub></code>; written <code>KU<sub>A</sub>/KR<sub>A</sub></code> in U3), or Both (Sign-then-Encrypt).</li>
+              <li><strong>Diffie-Hellman (DLP):</strong> Over public <code>(p, g)</code>, Alice sends <code>A = g<sup>a</sup> mod p</code>, Bob sends <code>B = g<sup>b</sup> mod p</code>, both build shared <code>K = B<sup>a</sup> = A<sup>b</sup> = g<sup>ab</sup> mod p</code>; vulnerable to <strong>MITM split</strong> (<code>K<sub>AE</sub>, K<sub>BE</sub></code>) unless authenticated (STS).</li>
+              <li><strong>Merkle-Hellman Knapsack (Broken):</strong> Disguises an easy greedy <em>superincreasing</em> list (<code>w<sub>i</sub> &gt; Σ<sub>j&lt;i</sub> w<sub>j</sub></code>) via public weights <code>β<sub>i</sub> = (n · w<sub>i</sub>) mod m</code>; cracked in polynomial time by <strong>Shamir / LLL lattice reduction</strong>.</li>
             </ul>
-            <div class="formula-mini">DH Shared Secret: K = g<sup>ab</sup> mod p   |   Knapsack Enc: S = Σ m<sub>i</sub>·β<sub>i</sub>   |   Dec Sum: S' = (S · n<sup>−1</sup>) mod m</div>
-            <div class="rem-line"><strong>Remember:</strong> Draw Diffie-Hellman + MITM two-party split (U2 Fig 3.1/3.2) and explain WHY LLL broke Merkle-Hellman Knapsack!</div>
+            <div class="formula-mini">DH Shared Secret: K = g<sup>ab</sup> mod p   |   Knapsack Enc: S = Σ m<sub>i</sub>·β<sub>i</sub>   |   Dec Sum: S' = (S · n<sup>−1</sup>) mod m<br /><strong>In Simple Words:</strong> Alice and Bob mix public base <code>g</code> with private secrets (<code>a, b</code>) to reach <code>g<sup>ab</sup></code> without sending secrets; Knapsack unscrambles weights using <code>n<sup>−1</sup> mod m</code>.</div>
+            <div class="rem-line"><strong>Remember:</strong> Sketch Diffie-Hellman + the MITM split diagram (U2 Fig 3.1/3.2) and explain WHY LLL broke Knapsack!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>2.3 RSA Cryptosystem &amp; Primality Testing (Fermat, Miller-Rabin, AKS)</h3><a href="unit-2.html#part-5">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Integer-factorization PKC encrypting/decrypting via <code>C = M<sup>e</sup> mod n</code> and <code>M = C<sup>d</sup> mod n</code>, built using large probable primes vetted by Miller-Rabin.</p>
+            <p class="def-line"><strong>Definition:</strong> Famous factoring-based cipher locking messages via <code>C = M<sup>e</sup> mod n</code> and unlocking via <code>M = C<sup>d</sup> mod n</code>, built from large primes vetted by Miller-Rabin.</p>
             <ul>
-              <li><strong>RSA Proof Idea:</strong> <code>e·d ≡ 1 (mod φ(n))</code> gives <code>ed = 1 + k·φ(n)</code>, so <code>M<sup>ed</sup> ≡ M (mod n)</code> by Euler's Theorem (and for <code>gcd(M, n) &gt; 1</code> via CRT mod <code>p</code> and <code>q</code>).</li>
-              <li><strong>RSA-CRT &amp; Attacks:</strong> Garner CRT cuts decryption cost ~<code>4×</code>; defeat small-<code>d</code> (Wiener: <code>d &lt; n<sup>0.25</sup>/3</code>), broadcast small-<code>e</code> (Håstad), common-modulus, and malleability via <code>≥ 2048</code>-bit keys, <code>e = 65537</code>, and <strong>OAEP padding</strong>.</li>
-              <li><strong>Primality Tests:</strong> Fermat fooled on all coprime bases by <strong>Carmichael numbers</strong> (smallest: <code>561 = 3 × 11 × 17</code>); <strong>Miller-Rabin</strong> writes <code>n−1 = 2<sup>s</sup>d</code>, checks <code>a<sup>d</sup> ≡ 1</code> or any <code>a<sup>2<sup>r</sup>d</sup> ≡ −1 (mod n)</code> with composite error <code>≤ (1/4)<sup>k</sup></code>; <strong>AKS</strong> is deterministic polynomial; prime density <code>≈ 1 / ln n</code>.</li>
+              <li><strong>Why RSA Works:</strong> Choosing <code>e·d ≡ 1 (mod φ(n))</code> means <code>ed = 1 + k·φ(n)</code>, so Euler's Theorem snaps <code>M<sup>ed</sup></code> right back to <code>M mod n</code> (for all <code>M</code> via CRT mod <code>p, q</code>).</li>
+              <li><strong>Speedups &amp; Real Attacks:</strong> RSA-CRT speeds decryption ~<code>4×</code>; block tiny-<code>d</code> (Wiener: <code>d &lt; n<sup>0.25</sup>/3</code>), broadcast small-<code>e</code> (Håstad), common-modulus, and malleability using <code>≥ 2048</code>-bit keys, <code>e = 65537</code>, and <strong>OAEP padding</strong>.</li>
+              <li><strong>Primality Tests:</strong> Fermat test gets fooled by <strong>Carmichael numbers</strong> (smallest: <code>561 = 3 × 11 × 17</code>); <strong>Miller-Rabin</strong> factors <code>n−1 = 2<sup>s</sup>d</code> and tests squarings (composite error <code>≤ (1/4)<sup>k</sup></code>); <strong>AKS</strong> is deterministic; prime density <code>≈ 1 / ln n</code>.</li>
             </ul>
-            <div class="formula-mini">RSA: n = p·q, φ(n) = (p−1)(q−1), e·d ≡ 1 (mod φ), C = M<sup>e</sup> mod n, M = C<sup>d</sup> mod n   |   MR Error ≤ (1/4)<sup>k</sup></div>
-            <div class="rem-line"><strong>Remember:</strong> Contrast Carmichael 561 fooling Fermat vs. witness <code>a = 2</code> exposing 561 in Miller-Rabin via non-trivial <code>√1 mod n</code>!</div>
+            <div class="formula-mini">RSA: n = p·q, φ(n) = (p−1)(q−1), e·d ≡ 1 (mod φ), C = M<sup>e</sup> mod n, M = C<sup>d</sup> mod n   |   MR Error ≤ (1/4)<sup>k</sup><br /><strong>In Simple Words:</strong> Lock with public exponent <code>e</code> (<code>M<sup>e</sup></code>), unlock with inverse <code>d</code> (<code>C<sup>d</sup></code>) because <code>e·d</code> loops cleanly back to <code>1</code> every <code>φ(n)</code> clock turns.</div>
+            <div class="rem-line"><strong>Remember:</strong> Contrast Carmichael 561 fooling Fermat vs. base <code>a = 2</code> catching 561 in Miller-Rabin via non-trivial <code>√1 mod n</code>!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>2.4 ElGamal, Elliptic Curves (ℝ &amp; GF(p)), Generalized ElGamal &amp; Rabin</h3><a href="unit-2.html#part-7">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Discrete-log probabilistic encryption (ElGamal), point-addition Abelian curves (ECC), and modular-squaring scheme (Rabin) provably as hard as factoring <code>n = p·q</code>.</p>
+            <p class="def-line"><strong>Definition:</strong> Random-masking encryption (ElGamal), compact curve-point math (ECC), and modular squaring (Rabin) provably as hard as factoring <code>n = p·q</code>.</p>
             <ul>
-              <li><strong>ElGamal Encryption:</strong> Public key <code>y = g<sup>x</sup> mod p</code>; fresh random <code>k</code> produces ciphertext pair <code>(c<sub>1</sub> = g<sup>k</sup>, c<sub>2</sub> = m·y<sup>k</sup>) mod p</code> (<code>2×</code> expansion; <strong>reusing k leaks m<sub>1</sub>/m<sub>2</sub></strong>).</li>
-              <li><strong>EC Over ℝ &amp; GF(p):</strong> Short Weierstrass <code>y<sup>2</sup> = x<sup>3</sup> + ax + b</code> is non-singular iff <code>4a<sup>3</sup> + 27b<sup>2</sup> ≠ 0</code>; chord (<code>P ≠ Q</code>) &amp; tangent (<code>P = Q</code>) + <code>y</code>-reflection form an Abelian group with point at infinity <code>O</code>; <strong>Hasse's Theorem</strong> bounds <code>|N − (p+1)| ≤ 2√p</code>; 256-bit ECC matches ~3072-bit RSA.</li>
-              <li><strong>EC-ElGamal &amp; Koblitz:</strong> Encode <code>m → P<sub>m</sub></code> via <code>x = m·k + j</code>; encrypt <code>(kG, P<sub>m</sub> + kQ<sub>B</sub>)</code>; decrypt <code>P<sub>m</sub> = C<sub>2</sub> − d<sub>B</sub>C<sub>1</sub></code> using scalar double-and-add.</li>
-              <li><strong>Rabin Cryptosystem:</strong> Choose Blum primes <code>p ≡ q ≡ 3 (mod 4)</code>; encrypt <code>c = m<sup>2</sup> mod n</code>; decrypt extracts <strong>4 square roots</strong> <code>{r, n−r, s, n−s}</code> via CRT (redundancy selects true plaintext; unpadded decryption oracle breaks under CCA).</li>
+              <li><strong>ElGamal Encryption:</strong> Public key <code>y = g<sup>x</sup> mod p</code>; fresh random mask <code>k</code> sends pair <code>(c<sub>1</sub> = g<sup>k</sup>, c<sub>2</sub> = m·y<sup>k</sup>) mod p</code> (<code>2×</code> size; <strong>reusing k exposes m<sub>1</sub>/m<sub>2</sub></strong>).</li>
+              <li><strong>EC Over ℝ &amp; GF(p):</strong> Curve <code>y<sup>2</sup> = x<sup>3</sup> + ax + b</code> is smooth iff <code>4a<sup>3</sup> + 27b<sup>2</sup> ≠ 0</code>; connect two points (or tangent) to hit the curve + flip vertically for <code>P + Q</code> with identity <code>O</code>; <strong>Hasse bound</strong> <code>|N − (p+1)| ≤ 2√p</code>; 256-bit ECC matches ~3072-bit RSA.</li>
+              <li><strong>EC-ElGamal &amp; Koblitz:</strong> Map <code>m → P<sub>m</sub></code> via <code>x = m·k + j</code>; send <code>(kG, P<sub>m</sub> + kQ<sub>B</sub>)</code>; unlock <code>P<sub>m</sub> = C<sub>2</sub> − d<sub>B</sub>C<sub>1</sub></code> using fast double-and-add steps.</li>
+              <li><strong>Rabin Cryptosystem:</strong> Pick Blum primes <code>p ≡ q ≡ 3 (mod 4)</code>; lock by squaring <code>c = m<sup>2</sup> mod n</code>; unlock gives <strong>4 candidate roots</strong> <code>{r, n−r, s, n−s}</code> via CRT (added redundancy picks real <code>m</code>; unpadded decryption oracle breaks under CCA).</li>
             </ul>
-            <div class="formula-mini">EC Slope: λ = (y<sub>2</sub>−y<sub>1</sub>)/(x<sub>2</sub>−x<sub>1</sub>) [or (3x<sub>1</sub><sup>2</sup>+a)/(2y<sub>1</sub>)],  x<sub>3</sub> = λ<sup>2</sup>−x<sub>1</sub>−x<sub>2</sub>,  y<sub>3</sub> = λ(x<sub>1</sub>−x<sub>3</sub>)−y<sub>1</sub>   |   Rabin: c = m<sup>2</sup> mod n</div>
-            <div class="rem-line"><strong>Remember:</strong> Verify discriminant <code>4a<sup>3</sup> + 27b<sup>2</sup> ≠ 0</code>, mention Double-and-Add for ECC, and note Rabin's 4-root redundancy + CCA oracle risk!</div>
+            <div class="formula-mini">EC Slope: λ = (y<sub>2</sub>−y<sub>1</sub>)/(x<sub>2</sub>−x<sub>1</sub>) [or (3x<sub>1</sub><sup>2</sup>+a)/(2y<sub>1</sub>)],  x<sub>3</sub> = λ<sup>2</sup>−x<sub>1</sub>−x<sub>2</sub>,  y<sub>3</sub> = λ(x<sub>1</sub>−x<sub>3</sub>)−y<sub>1</sub>   |   Rabin: c = m<sup>2</sup> mod n<br /><strong>In Simple Words:</strong> EC point addition draws a line through <code>P, Q</code> to find a third intersection and flips across the x-axis; Rabin squares <code>m</code> mod <code>n</code>, producing 4 valid square roots separated only by message redundancy.</div>
+            <div class="rem-line"><strong>Remember:</strong> Check curve smoothness <code>4a<sup>3</sup> + 27b<sup>2</sup> ≠ 0</code>, mention Double-and-Add for ECC, and explain Rabin's 4-root redundancy + CCA oracle risk!</div>
           </div>
 
           <h4 id="sum-u2-formulas">Unit 2 Formula &amp; Constants Sheet</h4>
@@ -531,12 +543,12 @@
             <table>
               <thead><tr><th>Scheme / Topic</th><th>Key Formula / Size Parameters</th><th>Hard Problem &amp; Critical Guard</th></tr></thead>
               <tbody>
-                <tr><td><strong>AES (FIPS 197)</strong></td><td>128b State (4×4); keys 128/192/256b → <strong>10 / 12 / 14</strong> rounds</td><td>Irreducible poly <code>0x11B</code>; final round omits <code>MixColumns</code></td></tr>
-                <tr><td><strong>Diffie-Hellman</strong></td><td><code>A = g<sup>a</sup>, B = g<sup>b</sup>, K = g<sup>ab</sup> mod p</code></td><td>DLP; vulnerable to MITM unless authenticated (STS)</td></tr>
-                <tr><td><strong>Knapsack (MH)</strong></td><td>Superincreasing <code>w<sub>i</sub></code> → <code>β<sub>i</sub> = n·w<sub>i</sub> mod m</code></td><td>Subset Sum; broken in poly-time by LLL lattice attack</td></tr>
-                <tr><td><strong>RSA &amp; Miller-Rabin</strong></td><td><code>ed ≡ 1 (mod φ)</code>; <code>n−1 = 2<sup>s</sup>d</code>, error <code>≤ (1/4)<sup>k</sup></code></td><td>IFP; smallest Carmichael <code>561</code>; always use OAEP padding</td></tr>
+                <tr><td><strong>AES (FIPS 197)</strong></td><td>128b grid (4×4 bytes); keys 128/192/256b → <strong>10 / 12 / 14</strong> rounds</td><td>Irreducible poly <code>0x11B</code>; final round omits <code>MixColumns</code></td></tr>
+                <tr><td><strong>Diffie-Hellman</strong></td><td><code>A = g<sup>a</sup>, B = g<sup>b</sup>, K = g<sup>ab</sup> mod p</code></td><td>Discrete Log (DLP); stopped from MITM by STS signatures</td></tr>
+                <tr><td><strong>Knapsack (MH)</strong></td><td>Greedy <code>w<sub>i</sub></code> → public <code>β<sub>i</sub> = n·w<sub>i</sub> mod m</code></td><td>Subset Sum; broken in polynomial time by LLL attack</td></tr>
+                <tr><td><strong>RSA &amp; Miller-Rabin</strong></td><td><code>ed ≡ 1 (mod φ)</code>; <code>n−1 = 2<sup>s</sup>d</code>, error <code>≤ (1/4)<sup>k</sup></code></td><td>Factoring (IFP); smallest Carmichael <code>561</code>; use OAEP</td></tr>
                 <tr><td><strong>ElGamal &amp; ECC</strong></td><td><code>(g<sup>k</sup>, m·y<sup>k</sup>)</code>; Hasse <code>|N−(p+1)| ≤ 2√p</code></td><td>DLP / ECDLP; never reuse <code>k</code>; 256b ECC ≈ 3072b RSA</td></tr>
-                <tr><td><strong>Rabin</strong></td><td><code>p ≡ q ≡ 3 (mod 4)</code>; <code>c = m<sup>2</sup> mod n</code>; 4 roots via CRT</td><td>Equiv to Factoring; needs structured redundancy vs. CCA</td></tr>
+                <tr><td><strong>Rabin</strong></td><td><code>p ≡ q ≡ 3 (mod 4)</code>; <code>c = m<sup>2</sup> mod n</code>; 4 roots via CRT</td><td>As hard as factoring; requires redundancy vs. CCA oracle</td></tr>
               </tbody>
             </table>
           </div>
@@ -548,7 +560,7 @@
               <div class="diagram-cap">U2 Fig 1.1/1.2: AES Flow &amp; Round Transformations</div>
             </div>
             <div class="diagram-mini">
-              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#fef2f2" stroke="#b91c1c"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">Diffie-Hellman MITM Split</text><text x="170" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Alice (gᵃ) ↔ Eve (g^{e₁}, g^{e₂}) ↔ Bob (gᵇ)</text><text x="170" y="74" text-anchor="middle" font-size="9.8" fill="#b91c1c">Alice shares K_AE = g^{a·e₁} | Bob shares K_BE = g^{b·e₂}</text><text x="170" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">Defeated by Authenticated DH (STS / Signatures)</text></svg>
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#fef2f2" stroke="#b91c1c"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">Diffie-Hellman MITM Split</text><text x="170" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Alice (gᵃ) ↔ Eve (g^(e₁), g^(e₂)) ↔ Bob (gᵇ)</text><text x="170" y="74" text-anchor="middle" font-size="9.8" fill="#b91c1c">Alice shares K_AE = g^(a·e₁) | Bob shares K_BE = g^(b·e₂)</text><text x="170" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">Defeated by Authenticated DH (STS / Signatures)</text></svg>
               <div class="diagram-cap">U2 Fig 3.2: DH Man-in-the-Middle Attack Flow</div>
             </div>
             <div class="diagram-mini">
@@ -617,55 +629,55 @@
           </div>
 
           <div class="snapshot">
-            <strong>Unit 3 Snapshot:</strong> Transitions from confidentiality to integrity and authenticity: symmetric authenticators (<strong>MAC, HMAC, CMAC</strong>), collision-resistant hashing (<strong>Birthday Bound, Merkle-Damgård, SHA-256/512/SHA-3</strong>), verifiable signatures (<strong>RSA, ElGamal, Schnorr, NIST DSS/DSA &amp; k-reuse break</strong>), and key distribution/trust infrastructure (<strong>KDC, Needham-Schroeder, STS, X.509 PKI</strong>).
+            <strong>Unit 3 Snapshot:</strong> Shifts from hiding secrets to proving identity and detecting tampering: shared-key integrity tags (<strong>MAC, HMAC, CMAC</strong>), one-way digital fingerprints (<strong>Birthday Bound, Merkle-Damgård, SHA-256/512/SHA-3</strong>), unforgeable <strong>Digital Signatures</strong> (<strong>RSA, ElGamal, Schnorr, DSA &amp; nonce reuse</strong>), and key distribution/identity certificates (<strong>KDC, Needham-Schroeder, STS, X.509</strong>).
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>3.0 Prerequisite Refresher &amp; Order-q Subgroup Setup</h3><a href="unit-3.html#part-0">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Modular exponentiation, Euler/Fermat reductions, and cyclic subgroups of prime order <code>q</code> dividing <code>p − 1</code> form the algebraic backbone for DSA, Schnorr, STS, and X.509 verification.</p>
+            <p class="def-line"><strong>Definition:</strong> Clock math shortcuts (Fermat/Euler) and a smaller prime cycle <code>q</code> inside <code>p − 1</code> keep digital signatures tiny without shrinking clock size <code>p</code>.</p>
             <ul>
-              <li><strong>Encryption vs. Authentication Separation:</strong> Encryption hides content without necessarily detecting chosen bit tampering; dedicated authenticators verify integrity and source identity explicitly.</li>
-              <li><strong>Subgroup Generator Construction:</strong> Given prime <code>p</code> and large prime factor <code>q | (p − 1)</code>, pick <code>1 &lt; h &lt; p − 1</code> and compute <code>g = h<sup>(p−1)/q</sup> mod p</code> until <code>g &gt; 1</code> (guaranteeing prime order <code>q</code>).</li>
+              <li><strong>Encryption vs. Authentication:</strong> Hiding a message does not automatically prove who sent it or catch altered bits; dedicated MACs and signatures prove integrity and sender identity directly.</li>
+              <li><strong>Subgroup Generator Setup:</strong> Given large prime <code>p</code> and prime factor <code>q | (p − 1)</code>, pick <code>1 &lt; h &lt; p − 1</code> and compute <code>g = h<sup>(p−1)/q</sup> mod p</code> until <code>g &gt; 1</code> (locking cycle size to <code>q</code>).</li>
             </ul>
-            <div class="formula-mini">Subgroup Generator: g = h<sup>(p−1)/q</sup> mod p  (&gt; 1),  satisfying g<sup>q</sup> ≡ 1 (mod p)</div>
-            <div class="rem-line"><strong>Remember:</strong> State how small subgroup <code>q</code> (e.g., 160–256 bits) shrinks DSA signature size while keeping mod-<code>p</code> DLP hard!</div>
+            <div class="formula-mini">Subgroup Generator: g = h<sup>(p−1)/q</sup> mod p  (&gt; 1),  satisfying g<sup>q</sup> ≡ 1 (mod p)<br /><strong>In Simple Words:</strong> Raising <code>h</code> to <code>(p−1)/q</code> shrinks its repeat cycle down to small prime <code>q</code>, giving short DSA signatures inside a giant secure modulus <code>p</code>.</div>
+            <div class="rem-line"><strong>Remember:</strong> Explain how subgroup <code>q</code> (160–256 bits) keeps DSA signatures short while modulus <code>p</code> stays hard!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>3.1 Message Authentication, MACs, HMAC &amp; CMAC</h3><a href="unit-3.html#part-1">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> A Message Authentication Code <code>T = MAC(K, M)</code> uses a shared symmetric secret key <code>K</code> to prove message integrity and source authenticity between sender and receiver.</p>
+            <p class="def-line"><strong>Definition:</strong> A shared-secret tamper tag <code>T = MAC(K, M)</code> proving the message was untouched and came from someone holding key <code>K</code>.</p>
             <ul>
-              <li><strong>Three Authenticators:</strong> Message Encryption (ciphertext as tag — weak alone), Keyed <code>MAC(K, M)</code>, and Hash-with-Key/Encryption.</li>
-              <li><strong>Why Naive H(K || M) Fails:</strong> Merkle-Damgård hashes permit <strong>Length Extension Attacks</strong> — appending extra blocks without knowing <code>K</code>!</li>
-              <li><strong>HMAC Structure (RFC 2104):</strong> Nested double-hash with fixed pads <code>ipad = 0x36</code> (repeated <code>b/8</code> bytes) and <code>opad = 0x5C</code> stops length extension and treats the underlying hash as a black box.</li>
-              <li><strong>CBC-MAC vs. CMAC:</strong> Plain CBC-MAC is secure only on fixed-length messages (variable-length forgery: <code>X<sub>1</sub> || (X<sub>1</sub> ⊕ T<sub>1</sub>)</code> has identical tag <code>T<sub>1</sub></code>); <strong>CMAC</strong> fixes this by XORing subkey <code>K<sub>1</sub></code> (aligned) or <code>K<sub>2</sub></code> (padded) into the last block.</li>
-              <li><strong>No Non-Repudiation:</strong> Because both sender and receiver share <code>K</code>, neither can prove origin to a third-party judge using a MAC.</li>
+              <li><strong>Three Authenticators:</strong> Encrypted data alone (weak), dedicated keyed <code>MAC(K, M)</code>, or Hash combined with Key/Encryption.</li>
+              <li><strong>Why Simple H(K || M) Breaks:</strong> Merkle-Damgård hashes let attackers perform <strong>Length Extension</strong>—appending extra text onto the end without knowing key <code>K</code>!</li>
+              <li><strong>HMAC Structure (RFC 2104):</strong> Hashing twice with fixed pads <code>ipad = 0x36</code> (repeated <code>b/8</code> bytes) and <code>opad = 0x5C</code> blocks length extension and works with any hash black-box.</li>
+              <li><strong>CBC-MAC vs. CMAC:</strong> Plain CBC-MAC breaks on changing message lengths (forged <code>X<sub>1</sub> || (X<sub>1</sub> ⊕ T<sub>1</sub>)</code> keeps tag <code>T<sub>1</sub></code>); <strong>CMAC</strong> XORs derived subkey <code>K<sub>1</sub></code> (exact fit) or <code>K<sub>2</sub></code> (padded) at the end.</li>
+              <li><strong>No Non-Repudiation:</strong> Since both sender and receiver hold key <code>K</code>, neither can prove to an outside judge who actually created a MAC tag.</li>
             </ul>
-            <div class="formula-mini">HMAC(K, M) = H((K<sup>+</sup> ⊕ opad) || H((K<sup>+</sup> ⊕ ipad) || M))   |   ipad = 0x36..36,  opad = 0x5C..5C</div>
-            <div class="rem-line"><strong>Remember:</strong> Explain both why <code>H(K || M)</code> leaks via length extension AND why MACs cannot offer non-repudiation!</div>
+            <div class="formula-mini">HMAC(K, M) = H((K<sup>+</sup> ⊕ opad) || H((K<sup>+</sup> ⊕ ipad) || M))   |   ipad = 0x36..36,  opad = 0x5C..5C<br /><strong>In Simple Words:</strong> First blend secret key + message with inner padding (<code>0x36</code>), then blend that result once more with outer padding (<code>0x5C</code>) so attackers cannot tack data onto the end.</div>
+            <div class="rem-line"><strong>Remember:</strong> State both why <code>H(K || M)</code> leaks via length extension AND why shared-key MACs fail non-repudiation!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>3.2 Cryptographic Hash Functions &amp; Birthday Paradox</h3><a href="unit-3.html#part-2">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Deterministic compression function <code>h = H(M)</code> mapping arbitrary inputs to a fixed <code>n</code>-bit digest with one-way and collision resistance.</p>
+            <p class="def-line"><strong>Definition:</strong> Deterministic one-way digital fingerprint <code>h = H(M)</code> compressing any message into a fixed <code>n</code>-bit ID that resists forgery.</p>
             <ul>
-              <li><strong>Three Security Properties:</strong> <strong>Preimage</strong> (given <code>h</code>, hard to find any <code>M</code>: work <code>~2<sup>n</sup></code>); <strong>Second Preimage</strong> (given <code>M<sub>1</sub></code>, find <code>M<sub>2</sub> ≠ M<sub>1</sub></code> matching <code>H(M<sub>1</sub>)</code>: <code>~2<sup>n</sup></code>); <strong>Collision Resistance</strong> (find any pair <code>H(M<sub>1</sub>) = H(M<sub>2</sub>)</code>: <code>~2<sup>n/2</sup></code>).</li>
-              <li><strong>Implication Hierarchy:</strong> Collision Resistance strictly implies Second Preimage Resistance, yet does <strong>NOT</strong> strictly imply Preimage Resistance.</li>
-              <li><strong>Birthday Paradox Bound:</strong> Probability exceeds 50% around <code>k ≈ 1.1774 · 2<sup>n/2</sup></code> hashes (<code>k = 23</code> gives <code>50.73%</code> for <code>N = 365</code>), reducing effective hash security by half (<code>n → n/2</code> bits).</li>
-              <li><strong>Merkle-Damgård Construction:</strong> Pads <code>M</code> with <code>'1'</code> + <code>k</code> zeros + <code>w</code>-bit binary length so total length is a multiple of block <code>b</code>; boundary length (e.g., <code>L = 448</code> mod 512) forces an extra block!</li>
+              <li><strong>Three Hash Rules:</strong> <strong>Preimage</strong> (given <code>h</code>, find any matching input: <code>~2<sup>n</sup></code>); <strong>Second Preimage</strong> (given <code>M<sub>1</sub></code>, find different <code>M<sub>2</sub></code> matching its hash: <code>~2<sup>n</sup></code>); <strong>Collision</strong> (find ANY two matching files: only <code>~2<sup>n/2</sup></code>!).</li>
+              <li><strong>Implication Rule:</strong> Blocking Collisions automatically blocks Second Preimage attacks, yet does <strong>NOT</strong> mathematically guarantee Preimage resistance.</li>
+              <li><strong>Birthday Paradox Bound:</strong> Matching hashes pass 50% around <code>k ≈ 1.1774 · 2<sup>n/2</sup></code> tries (23 people → <code>50.73%</code> for 365 days), cutting collision security from <code>n</code> bits down to <code>n/2</code> bits.</li>
+              <li><strong>Merkle-Damgård Padding:</strong> Appends a mandatory <code>'1'</code> bit + <code>k</code> zeros + <code>w</code>-bit message length so everything fills whole blocks; hitting <code>L = 448</code> (mod 512) pushes an extra block!</li>
             </ul>
-            <div class="formula-mini">Birthday 50%: k ≈ √(2N·ln 2) ≈ 1.1774 · 2<sup>n/2</sup>   |   MD Padding Zeros: k = (b − w − (L + 1)) mod b</div>
-            <div class="rem-line"><strong>Remember:</strong> Highlight the mandatory <code>'1'</code> bit boundary trap at <code>L = 448</code> (512b blk) and <code>L = 896</code> (1024b blk)!</div>
+            <div class="formula-mini">Birthday 50%: k ≈ √(2N·ln 2) ≈ 1.1774 · 2<sup>n/2</sup>   |   MD Padding Zeros: k = (b − w − (L + 1)) mod b<br /><strong>In Simple Words:</strong> Finding any two matching hashes takes only the square root of total hashes; padding always adds bit <code>1</code> then fills zeros up to the final length slot.</div>
+            <div class="rem-line"><strong>Remember:</strong> Call out the mandatory <code>'1'</code> bit trap causing an extra block at <code>L = 448</code> (512b) and <code>L = 896</code> (1024b)!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>3.3 Secure Hash Algorithm Family (MD5, SHA-1, SHA-256, SHA-512, SHA-3)</h3><a href="unit-3.html#part-3">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Standardized cryptographic digests progressing from broken Merkle-Damgård hashes (MD5, SHA-1) to SHA-2 bit-mixing compression and Keccak Sponge SHA-3.</p>
+            <p class="def-line"><strong>Definition:</strong> Standard hash algorithms evolving from cracked Merkle-Damgård hashes (MD5, SHA-1) to bit-mixing SHA-2 and sponge-based SHA-3.</p>
             <ul>
-              <li><strong>SHA-256 / SHA-512 Pipeline:</strong> Initializes 8 working variables <code>a..h</code> from fractional square roots of primes; expands message schedule <code>W<sub>t</sub></code>; runs 64 (SHA-256) or 80 (SHA-512) modular-add rounds using nonlinear <code>Ch</code>, <code>Maj</code>, and rotate-XOR <code>Σ<sub>0</sub>, Σ<sub>1</sub></code> functions.</li>
-              <li><strong>SHA-3 (Keccak Sponge):</strong> Splits 1600-bit permutation state <code>Keccak-f[1600]</code> into exposed <strong>rate <code>r</code></strong> + secret <strong>capacity <code>c = 1600 − r</code></strong> (security <code>c/2</code>); immune to length-extension attacks!</li>
+              <li><strong>SHA-256 / SHA-512 Pipeline:</strong> Loads 8 state variables <code>a..h</code> from prime square roots, expands <code>W<sub>t</sub></code>, and runs 64 (SHA-256) or 80 (SHA-512) bit-mixing rounds via <code>Ch</code>, <code>Maj</code>, and rotate-XOR <code>Σ<sub>0</sub>, Σ<sub>1</sub></code>.</li>
+              <li><strong>SHA-3 (Keccak Sponge):</strong> Splits a 1600-bit sponge state into visible <strong>rate <code>r</code></strong> + hidden <strong>capacity <code>c = 1600 − r</code></strong> (security <code>c/2</code>); immune to length-extension attacks!</li>
             </ul>
-            <div class="formula-mini">Ch(e,f,g) = (e ∧ f) ⊕ (¬e ∧ g)   |   Maj(a,b,c) = (a ∧ b) ⊕ (a ∧ c) ⊕ (b ∧ c)   |   T<sub>1</sub> = h + Σ<sub>1</sub>(e) + Ch + K<sub>t</sub> + W<sub>t</sub>,  T<sub>2</sub> = Σ<sub>0</sub>(a) + Maj</div>
+            <div class="formula-mini">Ch(e,f,g) = (e ∧ f) ⊕ (¬e ∧ g)   |   Maj(a,b,c) = (a ∧ b) ⊕ (a ∧ c) ⊕ (b ∧ c)   |   T<sub>1</sub> = h + Σ<sub>1</sub>(e) + Ch + K<sub>t</sub> + W<sub>t</sub>,  T<sub>2</sub> = Σ<sub>0</sub>(a) + Maj<br /><strong>In Simple Words:</strong> <code>Ch</code> uses bits of <code>e</code> to choose between <code>f</code> and <code>g</code>; <code>Maj</code> outputs the 2-of-3 majority bit; <code>T<sub>1</sub>, T<sub>2</sub></code> scramble variables <code>a..h</code> across 64–80 rounds.</div>
             <div class="table-scroll">
               <table>
                 <thead><tr><th>Algorithm</th><th>Digest</th><th>Block Size</th><th>Word Size</th><th>Rounds</th><th>Length Field</th><th>Status</th></tr></thead>
@@ -683,28 +695,28 @@
 
           <div class="tcard">
             <div class="tcard-top"><h3>3.4 Digital Signatures &amp; NIST DSS / DSA (Plus ECDSA &amp; k-Reuse Break)</h3><a href="unit-3.html#part-5">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Asymmetric mechanism signing message hash <code>h = H(M)</code> with private key <code>PR<sub>A</sub></code> so any verifier with <code>PU<sub>A</sub></code> confirms authenticity, integrity, and <strong>Non-Repudiation</strong>.</p>
+            <p class="def-line"><strong>Definition:</strong> Digital wax seal made by hashing message <code>M</code> and signing with sender's private <code>PR<sub>A</sub></code> so anyone using public <code>PU<sub>A</sub></code> proves integrity, origin, and <strong>Non-Repudiation</strong>.</p>
             <ul>
-              <li><strong>Direct vs. Arbitrated Signatures:</strong> Direct uses public keys alone (vulnerable if signer claims key theft earlier without timestamps); Arbitrated routes messages through a trusted arbiter <code>A</code>.</li>
-              <li><strong>RSA, ElGamal &amp; Schnorr Sigs:</strong> RSA computes <code>S = H(M)<sup>d</sup> mod n</code> (signing unhashed raw integers enables multiplicative forgery!); ElGamal outputs <code>(r = g<sup>k</sup> mod p, s = k<sup>−1</sup>(h−xr) mod p−1)</code>; Schnorr uses short subgroup <code>q</code> with challenge <code>e = H(M || r)</code>.</li>
-              <li><strong>NIST DSS / DSA (FIPS 186):</strong> Domain <code>(p, q, g)</code>, private <code>x &lt; q</code>, public <code>y = g<sup>x</sup> mod p</code>; random per-message nonce <code>k &lt; q</code> generates <code>r = (g<sup>k</sup> mod p) mod q</code> and <code>s = k<sup>−1</sup>(h + x·r) mod q</code>; verification computes <code>w = s<sup>−1</sup> mod q</code>, <code>v = (g<sup>hw</sup> y<sup>rw</sup> mod p) mod q == r</code>.</li>
-              <li><strong>ECDSA &amp; Catastrophic k-Reuse:</strong> ECDSA replaces mod-<code>p</code> group with EC point <code>kG = (x<sub>1</sub>, y<sub>1</sub>)</code>, setting <code>r = x<sub>1</sub> mod n</code>; reusing nonce <code>k</code> across <code>h<sub>1</sub> ≠ h<sub>2</sub></code> exposes both <code>k</code> and private key <code>x</code> algebraically!</li>
+              <li><strong>Direct vs. Arbitrated Signatures:</strong> Direct relies only on user keys (needs timestamps against key-theft excuses); Arbitrated passes every signed message through a trusted arbiter <code>A</code>.</li>
+              <li><strong>RSA, ElGamal &amp; Schnorr Sigs:</strong> RSA computes <code>S = H(M)<sup>d</sup> mod n</code> (signing unhashed raw integers invites forgery); ElGamal outputs <code>(r = g<sup>k</sup> mod p, s = k<sup>−1</sup>(h−xr) mod p−1)</code>; Schnorr uses short subgroup <code>q</code> with challenge <code>e = H(M || r)</code>.</li>
+              <li><strong>NIST DSS / DSA (FIPS 186):</strong> Setup <code>(p, q, g)</code>, secret <code>x &lt; q</code>, public <code>y = g<sup>x</sup> mod p</code>; fresh random nonce <code>k &lt; q</code> creates <code>r = (g<sup>k</sup> mod p) mod q</code> and <code>s = k<sup>−1</sup>(h + x·r) mod q</code>; verifier checks <code>w = s<sup>−1</sup> mod q</code> and <code>v = (g<sup>hw</sup> y<sup>rw</sup> mod p) mod q == r</code>.</li>
+              <li><strong>ECDSA &amp; Deadly k-Reuse:</strong> ECDSA replaces mod-<code>p</code> math with curve point <code>kG = (x<sub>1</sub>, y<sub>1</sub>)</code>, taking <code>r = x<sub>1</sub> mod n</code>; reusing nonce <code>k</code> on two hashes <code>h<sub>1</sub> ≠ h<sub>2</sub></code> lets anyone algebraically solve for <code>k</code> and secret key <code>x</code>!</li>
             </ul>
-            <div class="formula-mini">DSA Sign: r = (g<sup>k</sup> mod p) mod q, s = k<sup>−1</sup>(h + xr) mod q   |   k-Reuse Break: k = (h<sub>1</sub>−h<sub>2</sub>)(s<sub>1</sub>−s<sub>2</sub>)<sup>−1</sup> mod q, x = (s<sub>1</sub>k − h<sub>1</sub>)r<sup>−1</sup> mod q</div>
-            <div class="rem-line"><strong>Remember:</strong> Always hash <code>M</code> before signing, show the algebraic proof that <code>v = r</code> in DSA, and never reuse nonce <code>k</code> (RFC 6979)!</div>
+            <div class="formula-mini">DSA Sign: r = (g<sup>k</sup> mod p) mod q, s = k<sup>−1</sup>(h + xr) mod q   |   k-Reuse Break: k = (h<sub>1</sub>−h<sub>2</sub>)(s<sub>1</sub>−s<sub>2</sub>)<sup>−1</sup> mod q, x = (s<sub>1</sub>k − h<sub>1</sub>)r<sup>−1</sup> mod q<br /><strong>In Simple Words:</strong> Hide private key <code>x</code> inside signature <code>s</code> using a single-use random mask <code>k</code>; reusing that same <code>k</code> on two messages gives attackers two simple equations to extract <code>x</code>.</div>
+            <div class="rem-line"><strong>Remember:</strong> Always hash <code>M</code> first before signing, prove why <code>v = r</code> holds in DSA, and never reuse nonce <code>k</code> (RFC 6979)!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>3.5 Key Management, KDC, Key Exchange (STS) &amp; X.509 PKI</h3><a href="unit-3.html#part-6">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Protocols scaling key distribution from <code>O(N<sup>2</sup>)</code> meshes to <code>O(N)</code> Key Distribution Centers (KDCs), authenticated ephemeral key exchange (STS), and offline Certificate Authorities (X.509).</p>
+            <p class="def-line"><strong>Definition:</strong> Protocols scaling key sharing from quadratic <code>O(N<sup>2</sup>)</code> user pairs down to linear <code>O(N)</code> KDC servers, signed Diffie-Hellman (STS), and offline X.509 ID cards.</p>
             <ul>
-              <li><strong>Mesh vs. KDC Scaling:</strong> Pairwise mesh requires <code>N(N − 1)/2</code> keys (<code>124,750</code> for <code>N = 500</code>); KDC needs only <code>N</code> master keys.</li>
-              <li><strong>Needham-Schroeder &amp; Denning-Sacco Fix:</strong> 5-step KDC protocol distributes session key <code>K<sub>s</sub></code> + encrypted ticket <code>E(K<sub>B</sub>, [K<sub>s</sub> || ID<sub>A</sub>])</code>; stale Step (3) replay of a compromised old <code>K<sub>s</sub></code> is defeated by embedding timestamp <code>T</code> (Denning-Sacco / Kerberos).</li>
-              <li><strong>Station-to-Station (STS) &amp; PFS:</strong> Adds signed + session-key-encrypted exchanges over Diffie-Hellman (<code>E<sub>K</sub>(Sig<sub>A</sub>(g<sup>b</sup> || g<sup>a</sup>))</code>), stopping MITM while delivering <strong>Perfect Forward Secrecy (PFS)</strong>.</li>
-              <li><strong>Four Public-Key Schemes &amp; X.509 v3:</strong> Announcement (spoofable) → Directory → Online Authority (bottleneck) → <strong>X.509 Certificates</strong> (CA signs <code>Subject, PU, Validity, Serial, Ext</code>; relying party verifies CA signature offline, checks dates, and polls <strong>CRL / OCSP</strong>); hybrid key transport wraps session key via <code>E(PU<sub>B</sub>, E(PR<sub>A</sub>, K<sub>s</sub>))</code>.</li>
+              <li><strong>Mesh vs. KDC Scaling:</strong> Connecting every pair directly needs <code>N(N − 1)/2</code> keys (<code>124,750</code> for <code>N = 500</code>); a central KDC only stores <code>N</code> master keys.</li>
+              <li><strong>Needham-Schroeder &amp; Replay Fix:</strong> 5-step KDC protocol hands out session key <code>K<sub>s</sub></code> + sealed ticket <code>E(K<sub>B</sub>, [K<sub>s</sub> || ID<sub>A</sub>])</code>; replaying an old Step (3) ticket is stopped by embedding timestamp <code>T</code> (Denning-Sacco / Kerberos).</li>
+              <li><strong>Station-to-Station (STS) &amp; PFS:</strong> Wraps signed Diffie-Hellman values inside the session key (<code>E<sub>K</sub>(Sig<sub>A</sub>(g<sup>b</sup> || g<sup>a</sup>))</code>), blocking MITM and ensuring <strong>Perfect Forward Secrecy (PFS)</strong>.</li>
+              <li><strong>X.509 v3 Certificates:</strong> Moves from spoofable announcements to signed CA ID cards (<code>Subject, PU, Validity, Serial, Ext</code>; receiver checks CA signature offline, checks dates, and checks revocation via <strong>CRL / OCSP</strong>); hybrid transport wraps keys as <code>E(PU<sub>B</sub>, E(PR<sub>A</sub>, K<sub>s</sub>))</code>.</li>
             </ul>
-            <div class="formula-mini">Mesh Keys = N(N − 1)/2 vs. KDC Keys = N   |   Hybrid Sign+Encrypt Transport: C = E(PU<sub>B</sub>, E(PR<sub>A</sub>, K<sub>s</sub>))</div>
-            <div class="rem-line"><strong>Remember:</strong> Draw Needham-Schroeder Step 3 replay + timestamp <code>T</code> fix, and list all X.509 v3 fields + offline verification steps!</div>
+            <div class="formula-mini">Mesh Keys = N(N − 1)/2 vs. KDC Keys = N   |   Hybrid Sign+Encrypt Transport: C = E(PU<sub>B</sub>, E(PR<sub>A</sub>, K<sub>s</sub>))<br /><strong>In Simple Words:</strong> Pairwise keys explode rapidly (124,750 vs. 500 at a KDC); hybrid key transport signs session key <code>K<sub>s</sub></code> with sender's private key first, then locks it with receiver's public key.</div>
+            <div class="rem-line"><strong>Remember:</strong> Draw Needham-Schroeder Step 3 replay + timestamp <code>T</code> fix, and list all X.509 v3 fields + offline verification checks!</div>
           </div>
 
           <h4 id="sum-u3-formulas">Unit 3 Formula &amp; Constants Sheet</h4>
@@ -795,94 +807,94 @@
           </div>
 
           <div class="snapshot">
-            <strong>Unit 4 Snapshot:</strong> Maps attacks bypassing TLS across every trust boundary: LAN frames (<strong>Sniffers, MAC Flooding, ARP Poisoning</strong>), floods (<strong>Spoofing, SYN Flood, UDP Amplification</strong>), naming races (<strong>DNS Poisoning &amp; Kaminsky</strong>), web/session bugs (<strong>Session Hijacking, HTTP Smuggling, CSRF, SQLi</strong>), humans (<strong>Social Engineering &amp; Phishing</strong>), and hardware leakage (<strong>SPA/DPA, Timing &amp; Bellcore CRT Faults</strong>).
+            <strong>Unit 4 Snapshot:</strong> Maps attacks sneaking past HTTPS: LAN (<strong>Sniffers, MAC Flood, ARP Poisoning</strong>), floods (<strong>Spoofing, SYN Flood, UDP Amp</strong>), naming (<strong>DNS Poisoning &amp; Kaminsky</strong>), web (<strong>Session Hijack, HTTP Smuggling, CSRF, SQLi</strong>), humans (<strong>Social Eng &amp; Phishing</strong>), and hardware (<strong>SPA/DPA, Timing &amp; Bellcore</strong>).
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>4.0 Trust Boundaries &amp; Cross-Layer Defense</h3><a href="unit-4.html#part-0">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> TLS protects in-flight L4 TCP transport only; lower LAN links (L2), higher app parsers (L7 SQL/HTTP), humans, and physical hardware bypass TLS.</p>
+            <p class="def-line"><strong>Definition:</strong> HTTPS only locks TCP transit—LAN cables (L2), SQL/HTML apps (L7), humans, and hardware leaks sit outside HTTPS.</p>
             <ul>
-              <li><strong>Defense-in-Depth:</strong> Pair L2 DAI, L3/L4 BCP 38 &amp; SYN Cookies, DNSSEC, L7 Prepared SQL &amp; CSP, FIDO2 WebAuthn, and Constant-Time Hardware.</li>
+              <li><strong>Layered Defense:</strong> Combine DAI (L2), BCP 38 + SYN Cookies (L3/4), DNSSEC, Prepared SQL + CSP (L7), FIDO2, and Constant-Time Hardware.</li>
             </ul>
-            <div class="formula-mini">Layers: L2 (DAI) + L3/4 (BCP 38 / SYN Cookie) + DNSSEC + L7 (Prepared SQL / CSRF) + FIDO2 + Hardware Blinding</div>
-            <div class="rem-line"><strong>Remember:</strong> State why HTTPS never prevents ARP spoofing, SQL injection, BEC phishing, or cache timing leaks!</div>
+            <div class="formula-mini">Layers: L2 (DAI) + L3/4 (BCP 38 / SYN Cookie) + DNSSEC + L7 (Prepared SQL / CSRF) + FIDO2 + Blinding<br /><strong>In Simple Words:</strong> Encrypting transit isn't enough—switches, SQL code, humans, and CPUs all need separate guards.</div>
+            <div class="rem-line"><strong>Remember:</strong> Explain why HTTPS never stops ARP spoofing, SQLi, phishing, or cache timing!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>4.1 Packet Sniffers, MAC Flooding &amp; ARP Poisoning</h3><a href="unit-4.html#part-1">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Layer-2 LAN eavesdropping exploiting promiscuous NICs, switch CAM exhaustion, or unauthenticated ARP replies.</p>
+            <p class="def-line"><strong>Definition:</strong> LAN spying via promiscuous NICs, overflowing switch MAC memory, or forging ARP replies.</p>
             <ul>
-              <li><strong>Sniffers &amp; MAC Flood:</strong> Hubs broadcast every frame; switches isolate ports via <code>CAM table</code> until forged MAC bursts fill <code>C<sub>CAM</sub></code>, forcing hub-like fail-open broadcasting.</li>
-              <li><strong>ARP Poisoning &amp; Defenses:</strong> Gratuitous ARP overwrites <code>IP → MAC</code> caches for L2 MitM; stopped by Port Security, <strong>DHCP Snooping + Dynamic ARP Inspection (DAI)</strong>, <code>802.1X</code>, and TLS.</li>
+              <li><strong>Sniffers &amp; MAC Flood:</strong> Hubs broadcast everything; switches filter via <code>CAM table</code> until floods fill <code>C<sub>CAM</sub></code>, forcing open broadcasts.</li>
+              <li><strong>ARP Poisoning:</strong> Spoofed ARP overwrites <code>IP→MAC</code> tables for L2 MitM; stopped by Port Security, <strong>DHCP Snooping + DAI</strong>, <code>802.1X</code>, TLS.</li>
             </ul>
-            <div class="formula-mini">t<sub>fill</sub> = C<sub>CAM</sub> / R<sub>frames</sub>   |   BW (Mbps) = (R × L<sub>bytes</sub> × 8) / 10<sup>6</sup></div>
-            <div class="rem-line"><strong>Remember:</strong> Explain how DHCP Snooping feeds trusted <code>IP-MAC-Port</code> bindings to DAI to block rogue ARP replies!</div>
+            <div class="formula-mini">t<sub>fill</sub> = C<sub>CAM</sub> / R<sub>frames</sub>   |   BW (Mbps) = (R × L<sub>bytes</sub> × 8) / 10<sup>6</sup><br /><strong>In Simple Words:</strong> Overflow time = switch slots ÷ flood speed; bandwidth converts frames/sec into Megabits/sec.</div>
+            <div class="rem-line"><strong>Remember:</strong> Show how DHCP Snooping feeds trusted bindings to DAI to block rogue ARP!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>4.2 Spoofing &amp; Denial of Service (DoS / DDoS)</h3><a href="unit-4.html#part-2">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Source falsification (IP/MAC/Email spoofing) hiding floods or bouncing amplified traffic at victims.</p>
+            <p class="def-line"><strong>Definition:</strong> Faking source IDs (IP/MAC/Email) to hide attacks or bounce small queries into floods.</p>
             <ul>
-              <li><strong>SYN Flood &amp; SYN Cookies:</strong> Half-open SYNs fill <code>SYN_RCVD</code> backlogs; stateless <strong>SYN Cookies</strong> encode <code>Hash(secret, IP, port, TS)</code> in ISN with 0 backlog RAM.</li>
-              <li><strong>UDP Reflection/Amp &amp; Classic DoS:</strong> Spoofed DNS <code>ANY</code>/NTP replies saturate victims (fixed by <strong>BCP 38 / uRPF</strong> + closing open resolvers); Smurf, Ping of Death, Slowloris.</li>
+              <li><strong>SYN Flood &amp; Cookies:</strong> Half-open SYNs fill <code>SYN_RCVD</code>; stateless <strong>SYN Cookies</strong> put <code>Hash(secret, IP, port, TS)</code> in ISN with 0 RAM.</li>
+              <li><strong>UDP Amp &amp; DoS:</strong> Spoofed DNS <code>ANY</code>/NTP replies flood targets (stopped via <strong>BCP 38 / uRPF</strong>); Smurf, Ping of Death, Slowloris.</li>
             </ul>
-            <div class="formula-mini">R<sub>min</sub> = Q<sub>backlog</sub> / T<sub>timeout</sub>   |   Amplification Factor: A = Resp<sub>Bytes</sub> / Req<sub>Bytes</sub></div>
-            <div class="rem-line"><strong>Remember:</strong> Contrast SYN Cookies (0-RAM server queue) vs. BCP 38 / uRPF (blocking spoofed IPs at ISP ingress)!</div>
+            <div class="formula-mini">R<sub>min</sub> = Q<sub>backlog</sub> / T<sub>timeout</sub>   |   Amplification Factor: A = Resp<sub>Bytes</sub> / Req<sub>Bytes</sub><br /><strong>In Simple Words:</strong> Flood rate = queue ÷ timeout; amplification measures reply-to-request bloat.</div>
+            <div class="rem-line"><strong>Remember:</strong> Contrast SYN Cookies (0 RAM) vs. BCP 38 / uRPF (ISP ingress filter)!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>4.3 DNS Attacks (Cache Poisoning, Kaminsky &amp; DNSSEC)</h3><a href="unit-4.html#part-3">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Unauthenticated UDP/16-bit TXID naming lookups let attackers race forged replies into resolver caches.</p>
+            <p class="def-line"><strong>Definition:</strong> Unauthenticated UDP/16-bit ID lookups letting attackers race fake IPs into caches.</p>
             <ul>
-              <li><strong>Poisoning, RFC 5452 &amp; Kaminsky:</strong> Fixed port gives <code>65,536</code> TXIDs; <strong>RFC 5452 Port Randomization</strong> adds <code>64,512</code> ports (<code>4.23×10<sup>9</sup></code> space); Kaminsky queries random subdomains to hijack <code>NS</code> glue records.</li>
-              <li><strong>DNSSEC vs. DoH/DoT:</strong> <strong>DNSSEC</strong> signs zones (<code>RRSIG</code>, <code>DNSKEY</code>, <code>DS</code> — integrity, no privacy); <strong>DoH (443) / DoT (853)</strong> encrypt links; Hijacking vs. Tunneling.</li>
+              <li><strong>RFC 5452 &amp; Kaminsky:</strong> Fixed port = <code>65,536</code> IDs; random <code>64,512</code> ports hit <code>4.23×10<sup>9</sup></code> combinations; Kaminsky poisons <code>NS</code> glue via random names.</li>
+              <li><strong>DNSSEC vs. DoH/DoT:</strong> <strong>DNSSEC</strong> signs zones (<code>RRSIG, DNSKEY, DS</code> — integrity only); <strong>DoH (443)/DoT (853)</strong> encrypt lookups; Hijack vs. Tunnel.</li>
             </ul>
-            <div class="formula-mini">Fixed Hit = k / 65,536   |   RFC 5452 Randomized Hit = k / (65,536 × 64,512)</div>
-            <div class="rem-line"><strong>Remember:</strong> State that DNSSEC proves origin integrity (not secrecy), whereas DoH/DoT encrypt lookup traffic!</div>
+            <div class="formula-mini">Fixed Hit = k / 65,536   |   RFC 5452 Randomized Hit = k / (65,536 × 64,512)<br /><strong>In Simple Words:</strong> Fixed ports give 1-in-65,536 odds; random ports stretch odds to 1-in-4.23 billion.</div>
+            <div class="rem-line"><strong>Remember:</strong> DNSSEC proves record authenticity (not secrecy); DoH/DoT encrypt lookup privacy!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>4.4 Session Hijacking &amp; HTTP Attacks</h3><a href="unit-4.html#part-4">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Capturing valid sessions via sniffing, weak PRNG prediction, pre-login fixation, or HTTP header desync.</p>
+            <p class="def-line"><strong>Definition:</strong> Stealing logins via sniffing, weak ID guessing, pre-login fixation, or HTTP header desync.</p>
             <ul>
-              <li><strong>Session Hardening:</strong> Stop sniffing (<code>Secure</code>), XSS theft (<code>HttpOnly</code> + CSP), CSRF (<code>SameSite=Lax/Strict</code>), Prediction (<code>≥128b</code> CSPRNG), Fixation (rotate Session ID on login).</li>
-              <li><strong>HTTP Smuggling, CRLF &amp; Clickjacking:</strong> Proxy/backend <code>CL.TE</code>/<code>TE.CL</code> boundary mismatch fixed by RFC 9112 / <strong>HTTP/2</strong>; sanitize CR/LF; block iframes via <code>CSP frame-ancestors</code>.</li>
+              <li><strong>Cookie Flags:</strong> Stop sniffing (<code>Secure</code>), JS theft (<code>HttpOnly</code>+CSP), CSRF (<code>SameSite</code>), Guessing (<code>≥128b</code> PRNG), Fixation (rotate SID).</li>
+              <li><strong>HTTP Smuggling, CRLF &amp; Clickjacking:</strong> <code>CL.TE</code>/<code>TE.CL</code> framing mismatches fixed by RFC 9112 / <strong>HTTP/2</strong>; strip CR/LF; <code>CSP frame-ancestors</code>.</li>
             </ul>
-            <div class="formula-mini">Avg Token Search: 2<sup>b</sup> / (2·R)   |   Set-Cookie: sid=...; Secure; HttpOnly; SameSite=Lax</div>
-            <div class="rem-line"><strong>Remember:</strong> State all three cookie flags explicitly plus mandatory post-login session ID regeneration!</div>
+            <div class="formula-mini">Avg Token Search: 2<sup>b</sup> / (2·R)   |   Set-Cookie: sid=...; Secure; HttpOnly; SameSite=Lax<br /><strong>In Simple Words:</strong> Expect half the keyspace (<code>2<sup>b</sup>/2</code>) to guess IDs; 3 flags block sniffing, XSS theft, CSRF.</div>
+            <div class="rem-line"><strong>Remember:</strong> List all 3 cookie flags plus mandatory post-login Session ID rotation!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>4.5 Cross-Site Request Forgery (CSRF) &amp; SQL Injection</h3><a href="unit-4.html#part-5">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Web logic flaws abusing ambient browser cookies across origins (CSRF) or mutating executable SQL grammar (SQLi).</p>
+            <p class="def-line"><strong>Definition:</strong> Web flaws abusing auto-sent cookies across sites (CSRF) or rewriting SQL grammar via raw inputs (SQLi).</p>
             <ul>
-              <li><strong>CSRF vs. XSS:</strong> CSRF abuses auto-sent cookies (fixed via <strong>Synchronizer Token + SameSite + Origin</strong>); XSS executes scripts inside the trusted origin.</li>
-              <li><strong>SQLi &amp; Prepared Statements:</strong> String concatenation alters SQL AST; <strong>Parameterized Queries (<code>?</code>)</strong> compile the SQL AST BEFORE binding scalar values.</li>
+              <li><strong>CSRF vs. XSS:</strong> CSRF exploits auto cookies (stopped by <strong>Sync Token + SameSite + Origin</strong>); XSS runs scripts inside victim origin.</li>
+              <li><strong>SQLi Defense:</strong> String gluing alters SQL structure; <strong>Prepared Statements (<code>?</code>)</strong> compile AST BEFORE binding values.</li>
             </ul>
-            <div class="formula-mini">SQLi Fix: Pre-compile SQL AST BEFORE binding scalar parameters (strict code/data split)</div>
-            <div class="rem-line"><strong>Remember:</strong> Explain WHY Prepared Statements defeat all SQLi classes structurally while blacklists fail!</div>
+            <div class="formula-mini">SQLi Fix: Pre-compile SQL AST BEFORE binding scalar parameters<br /><strong>In Simple Words:</strong> Build query skeleton first so user input stays plain data and never becomes SQL syntax.</div>
+            <div class="rem-line"><strong>Remember:</strong> Explain WHY Prepared Statements beat keyword blacklists structurally!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>4.6 Social Engineering &amp; Phishing</h3><a href="unit-4.html#part-6">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Exploiting Cialdini's human triggers (Authority, Urgency, Reciprocity, Scarcity) via Pretexting, Baiting, Tailgating, and Phishing.</p>
+            <p class="def-line"><strong>Definition:</strong> Exploiting human triggers (Authority, Urgency, Reciprocity, Scarcity) via Pretexting, Baiting, Tailgating, Phishing.</p>
             <ul>
-              <li><strong>Email Auth Stack:</strong> <strong>SPF</strong> (authorized IPs) + <strong>DKIM</strong> (body signature) + <strong>DMARC</strong> (domain alignment + <code>p=reject</code>).</li>
-              <li><strong>Proxy-Proof MFA:</strong> AitM reverse proxies relay SMS/TOTP live, whereas <strong>FIDO2 WebAuthn</strong> binds assertions to exact TLS origin.</li>
+              <li><strong>Email Auth:</strong> <strong>SPF</strong> (allowed IP) + <strong>DKIM</strong> (body sig) + <strong>DMARC</strong> (domain alignment + <code>p=reject</code>).</li>
+              <li><strong>Proxy-Proof MFA:</strong> Reverse proxies relay SMS/TOTP live; <strong>FIDO2 WebAuthn</strong> locks logins to exact HTTPS origins.</li>
             </ul>
-            <div class="formula-mini">Email Defense: SPF + DKIM + DMARC   |   Proxy-Proof MFA: FIDO2 WebAuthn (TLS Origin-Bound)</div>
-            <div class="rem-line"><strong>Remember:</strong> Contrast SMS/TOTP proxy bypass against origin-bound FIDO2 WebAuthn signatures!</div>
+            <div class="formula-mini">Email: SPF + DKIM + DMARC   |   Proxy-Proof MFA: FIDO2 WebAuthn<br /><strong>In Simple Words:</strong> SPF/DKIM/DMARC verify sender email; FIDO2 keys reject fake phishing domains.</div>
+            <div class="rem-line"><strong>Remember:</strong> Contrast SMS/TOTP proxy relay bypass vs. domain-locked FIDO2 WebAuthn!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>4.7 Side-Channel Attacks &amp; Bellcore Fault Injection</h3><a href="unit-4.html#part-7">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Recovering secret keys from execution telemetry (timing, power, EM, cache) or induced hardware faults.</p>
+            <p class="def-line"><strong>Definition:</strong> Stealing keys from hardware leaks (timing, power, EM, cache) or induced glitches.</p>
             <ul>
-              <li><strong>Passive (SPA/DPA/Cache):</strong> Square-Only (<code>0</code>) vs. Square+Multiply (<code>1</code>) traces leak bits; Flush+Reload probes cache latency.</li>
-              <li><strong>Bellcore CRT Fault &amp; Defenses:</strong> Corrupting <code>S<sub>q</sub>'</code> exposes <code>p = gcd(|S<sub>fault</sub><sup>e</sup> − M|, n)</code>; defeated via Montgomery Ladder, <strong>RSA Blinding</strong> (<code>M'=M·r<sup>e</sup></code>), and checking <code>S<sup>e</sup>==M</code>.</li>
+              <li><strong>SPA/DPA/Cache:</strong> Square-Only (<code>0</code>) vs. Square+Multiply (<code>1</code>) traces leak bits; Flush+Reload spots cache timing.</li>
+              <li><strong>Bellcore CRT Fault:</strong> Glitching <code>S<sub>q</sub>'</code> reveals <code>p = gcd(|S<sub>fault</sub><sup>e</sup>−M|, n)</code>; stopped by Montgomery Ladder, <strong>Blinding</strong> (<code>M'=M·r<sup>e</sup></code>), check <code>S<sup>e</sup>==M</code>.</li>
             </ul>
-            <div class="formula-mini">Bellcore: p = gcd(|S<sub>fault</sub><sup>e</sup> mod n − M|, n)   |   Blinding: M' = M·r<sup>e</sup> mod n,  S = S'·r<sup>−1</sup></div>
-            <div class="rem-line"><strong>Remember:</strong> Pair RSA Blinding with mandatory output check <code>S<sup>e</sup> ≡ M (mod n)</code>!</div>
+            <div class="formula-mini">Bellcore: p = gcd(|S<sub>fault</sub><sup>e</sup> − M|, n)   |   Blinding: M' = M·r<sup>e</sup>, S = S'·r<sup>−1</sup><br /><strong>In Simple Words:</strong> One glitched CRT sig exposes prime <code>p</code> via GCD; Blinding masks input with random <code>r<sup>e</sup></code>.</div>
+            <div class="rem-line"><strong>Remember:</strong> Pair RSA Blinding with the check <code>S<sup>e</sup> ≡ M (mod n)</code>!</div>
           </div>
 
           <h4 id="sum-u4-formulas">Unit 4 Formula &amp; Defense Constants Sheet</h4>
@@ -973,74 +985,73 @@
           </div>
 
           <div class="snapshot">
-            <strong>Unit 5 Snapshot:</strong> Unifies Units 1–4 into deployed systems: Secure SDLC &amp; 5-phase Pentesting (<strong>STRIDE, SAST/DAST</strong>), Access Control &amp; <strong>SAML SSO</strong>, MFA (<strong>Biometrics FAR/FRR/EER &amp; HOTP/TOTP</strong>), delegated APIs (<strong>OAuth 2.0+PKCE &amp; OIDC JWT</strong>), transport (<strong>SSL/TLS 1.2–1.3</strong>), and email privacy (<strong>PGP &amp; Web of Trust</strong>).
+            <strong>Unit 5 Snapshot:</strong> Combines Units 1–4 in real apps: testing (<strong>STRIDE, SAST/DAST, Pentest</strong>), access &amp; <strong>SAML SSO</strong>, MFA (<strong>Biometrics FAR/FRR/EER &amp; HOTP/TOTP</strong>), APIs (<strong>OAuth 2.0+PKCE &amp; OIDC JWT</strong>), links (<strong>SSL/TLS 1.2–1.3</strong>), email (<strong>PGP</strong>).
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>5.1 Application Security &amp; Penetration Testing</h3><a href="unit-5.html#part-1">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Proactive SDLC security combining STRIDE threat modeling, SAST/DAST scanners, and authorized Penetration Testing.</p>
+            <p class="def-line"><strong>Definition:</strong> App security combining STRIDE threats, code/app scanners (SAST/DAST), and legal Penetration Testing.</p>
             <ul>
-              <li><strong>STRIDE &amp; Risk:</strong> Spoofing, Tampering, Repudiation, Info Disclosure, DoS, Elevation of Privilege (<code>Risk = L × I</code>).</li>
-              <li><strong>SAST/DAST &amp; Pentest Scope:</strong> SAST (static code) vs. DAST (live staging); VA scans breadth vs. deep Pentest validation.</li>
-              <li><strong>5 Phases &amp; Visibility:</strong> Written <strong>Rules of Engagement (RoE)</strong> → Recon → Analysis → Validation → Report+Retest (Black/Gray/White Box).</li>
+              <li><strong>STRIDE &amp; Scanners:</strong> Spoofing, Tampering, Repudiation, Disclosure, DoS, Elevation (<code>Risk=L×I</code>); SAST (source) vs. DAST (live); VA (scan) vs. Pentest (exploit).</li>
+              <li><strong>5 Phases &amp; Scope:</strong> Signed <strong>RoE</strong> → Recon → Analysis → Validation → Report+Retest (Black/Gray/White Box).</li>
             </ul>
-            <div class="formula-mini">Risk = Likelihood × Impact   |   SDLC = STRIDE + SAST + DAST + Authorized Pentest</div>
-            <div class="rem-line"><strong>Remember:</strong> Mandate signed Rules of Engagement (RoE) before starting any reconnaissance or exploitation!</div>
+            <div class="formula-mini">Risk = Likelihood × Impact   |   SDLC = STRIDE + SAST + DAST + Pentest<br /><strong>In Simple Words:</strong> Score flaws by likelihood × impact; always get signed Rules of Engagement first.</div>
+            <div class="rem-line"><strong>Remember:</strong> Require signed RoE before any recon or exploit!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>5.2 Authorization Models &amp; Single Sign-On (SSO)</h3><a href="unit-5.html#part-2">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Authentication (identity) precedes Authorization (permissions), while SSO federates logins across services.</p>
+            <p class="def-line"><strong>Definition:</strong> Proving identity (AuthN) precedes checking permissions (AuthZ); SSO lets one login open many apps.</p>
             <ul>
-              <li><strong>Models:</strong> <strong>DAC</strong> (owner ACL), <strong>MAC</strong> (OS security labels), <strong>RBAC</strong> (role permissions), <strong>ABAC</strong> (context attributes).</li>
-              <li><strong>SAML 2.0 vs. Kerberos:</strong> Kerberos handles LAN tickets; SAML 2.0 federates cloud web SSO via signed XML assertions (<code>IdP → Browser → SP</code>).</li>
+              <li><strong>Models:</strong> <strong>DAC</strong> (owner ACL), <strong>MAC</strong> (OS labels), <strong>RBAC</strong> (roles), <strong>ABAC</strong> (context attrs).</li>
+              <li><strong>SAML 2.0 vs. Kerberos:</strong> Kerberos handles LAN tickets; SAML handles web SSO via signed XML passes (<code>IdP→Browser→SP</code>).</li>
             </ul>
-            <div class="formula-mini">Flow: AuthN (IdP) → Signed XML Assertion / Kerberos Ticket (SSO) → AuthZ (RBAC / ABAC)</div>
-            <div class="rem-line"><strong>Remember:</strong> Trace SAML SP-Initiated redirect flow and note the IdP single-point-of-failure trade-off!</div>
+            <div class="formula-mini">Flow: AuthN (IdP) → Signed XML Assertion / Kerberos Ticket → AuthZ (RBAC/ABAC)<br /><strong>In Simple Words:</strong> One login yields a signed IdP pass so each app enforces user RBAC/ABAC permissions.</div>
+            <div class="rem-line"><strong>Remember:</strong> Trace SAML SP-Initiated login + single-IdP risk!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>5.3 Biometrics &amp; One-Time Passwords (HOTP / TOTP)</h3><a href="unit-5.html#part-3">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Replay-resistant MFA using physiological/behavioral traits or HMAC-truncated single-use codes.</p>
+            <p class="def-line"><strong>Definition:</strong> Replay-safe logins using physical traits or 6-digit codes trimmed from HMAC-SHA1.</p>
             <ul>
-              <li><strong>FAR / FRR / EER:</strong> Tightening threshold <code>τ</code> drops <strong>FAR</strong> and raises <strong>FRR</strong>; intersection = <strong>EER</strong>. Store salted feature hashes, never raw scans!</li>
-              <li><strong>HOTP (RFC 4226) &amp; TOTP (RFC 6238):</strong> Counter <code>C</code> or 30s time step <code>T = ⌊(t − t<sub>0</sub>)/X⌋</code> drives <code>HMAC-SHA1</code> + <strong>Dynamic Truncation</strong>.</li>
+              <li><strong>FAR / FRR / EER:</strong> Tighter <code>τ</code> drops <strong>FAR</strong>, raises <strong>FRR</strong>; crossing = <strong>EER</strong>. Store salted hashes only!</li>
+              <li><strong>HOTP / TOTP:</strong> Counter <code>C</code> or 30s step <code>T = ⌊(t−t<sub>0</sub>)/X⌋</code> feeds <code>HMAC-SHA1</code> + <strong>Dynamic Truncation</strong>.</li>
             </ul>
-            <div class="formula-mini">T = ⌊(t − t<sub>0</sub>)/30⌋   |   off = HS[19] &amp; 0x0F;  code = (HS[off..off+3] &amp; 0x7FFFFFFF) mod 10<sup>6</sup></div>
-            <div class="rem-line"><strong>Remember:</strong> Draw FAR/FRR crossing at EER and explain bit-31 sign masking (<code>&amp; 0x7FFFFFFF</code>)!</div>
+            <div class="formula-mini">T = ⌊(t−t<sub>0</sub>)/30⌋   |   off = HS[19] &amp; 0x0F;  code = (HS[off..off+3] &amp; 0x7FFFFFFF) mod 10<sup>6</sup><br /><strong>In Simple Words:</strong> Step 30s; read byte-19 low nibble as offset, clear sign bit, take last 6 digits.</div>
+            <div class="rem-line"><strong>Remember:</strong> Sketch FAR/FRR crossing at EER + bit-31 mask (<code>&amp; 0x7FFFFFFF</code>)!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>5.4 OAuth 2.0, PKCE &amp; OpenID Connect (OIDC)</h3><a href="unit-5.html#part-4">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> OAuth 2.0 delegates scoped API access (AuthZ); OIDC adds verified login via signed JWT ID Tokens (AuthN).</p>
+            <p class="def-line"><strong>Definition:</strong> OAuth 2.0 delegates API scopes (AuthZ); OIDC confirms identity via signed JWT ID Tokens (AuthN).</p>
             <ul>
-              <li><strong>4 Roles &amp; PKCE (RFC 7636):</strong> Owner, Client, AuthZ Server, Resource Server; <code>S256 = Base64URL(SHA256(verifier))</code> stops code interception.</li>
-              <li><strong>OIDC JWT ID Token:</strong> <code>Header.Payload.Signature</code> validating <code>iss</code>, <code>aud</code>, <code>exp</code>, and <code>nonce</code> (never use raw Access Token alone as login!).</li>
+              <li><strong>Roles &amp; PKCE:</strong> Owner, Client, AuthZ/Resource Servers; <code>S256=Base64URL(SHA256(verifier))</code> blocks code theft.</li>
+              <li><strong>JWT ID Token:</strong> <code>Header.Payload.Signature</code> checks <code>iss, aud, exp, nonce</code> (never treat Access Token alone as login).</li>
             </ul>
-            <div class="formula-mini">PKCE: code_challenge = Base64URL(SHA256(verifier))   |   SAML (XML AuthN) vs OAuth (AuthZ) vs OIDC (JWT AuthN)</div>
-            <div class="rem-line"><strong>Remember:</strong> Distinguish OAuth Access Tokens (API scopes) from verified OIDC JWT ID Tokens!</div>
+            <div class="formula-mini">PKCE: S256 = Base64URL(SHA256(verifier))   |   SAML (XML) vs OAuth (AuthZ) vs OIDC (JWT AuthN)<br /><strong>In Simple Words:</strong> Hash secret <code>verifier</code> first so stolen codes fail; OAuth grants scope, OIDC proves login.</div>
+            <div class="rem-line"><strong>Remember:</strong> Contrast OAuth Access Tokens (scope) vs. signed OIDC JWT ID Tokens!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>5.5 Secure Sockets Layer &amp; Transport Layer Security (SSL / TLS)</h3><a href="unit-5.html#part-5">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Transport protocol securing TCP links via Handshake, ChangeCipherSpec, Alert, and the Record Protocol.</p>
+            <p class="def-line"><strong>Definition:</strong> TCP transport wrapper using Handshake, ChangeCipherSpec, Alert, and encrypted Record packets.</p>
             <ul>
-              <li><strong>Record Protocol:</strong> Fragments data, attaches MAC, applies CBC pad (1–16B), encrypts, and prepends a 5B Record Header.</li>
-              <li><strong>TLS 1.2 (2-RTT) vs. TLS 1.3 (1-RTT, RFC 8446):</strong> TLS 1.3 halves handshake latency and bans SSLv3/POODLE, TLS compression/CRIME, static RSA (mandating <strong>ECDHE PFS</strong>), and CBC (mandating <strong>AEAD</strong>).</li>
+              <li><strong>Record Layer:</strong> Fragments data, appends MAC, pads CBC (1–16B), encrypts, prepends 5B Header.</li>
+              <li><strong>TLS 1.2 (2-RTT) vs. 1.3 (1-RTT):</strong> TLS 1.3 halves latency and bans SSLv3/POODLE, ZIP/CRIME, static RSA (uses <strong>ECDHE PFS</strong>), CBC (uses <strong>AEAD</strong>).</li>
             </ul>
-            <div class="formula-mini">TLS 1.2 CBC = 5B Header + 16B Explicit IV + Payload + MAC + Pad (1..16B)</div>
-            <div class="rem-line"><strong>Remember:</strong> List TLS 1.3 removals (static RSA, CBC, compression, RC4/SHA-1) and 1-RTT ECDHE PFS!</div>
+            <div class="formula-mini">TLS 1.2 CBC = 5B Header + 16B IV + Payload + MAC + Pad (1..16B)<br /><strong>In Simple Words:</strong> TLS 1.3 halves handshake trips (1-RTT) and bans weak static RSA/CBC, keeping ECDHE PFS + AEAD.</div>
+            <div class="rem-line"><strong>Remember:</strong> List TLS 1.3 removals (static RSA, CBC, ZIP, RC4/SHA-1) + 1-RTT PFS!</div>
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>5.6 Pretty Good Privacy (PGP) &amp; Web of Trust</h3><a href="unit-5.html#part-6">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Decentralized email security chaining Auth, ZIP Compression, Hybrid Encryption (<code>K<sub>s</sub></code>), Radix-64, and Segmentation.</p>
+            <p class="def-line"><strong>Definition:</strong> Peer-to-peer email security chaining Signature, ZIP, fast session-key encryption (<code>K<sub>s</sub></code>), Radix-64.</p>
             <ul>
-              <li><strong>Mandatory Order:</strong> <strong>Sign (PR_A) → ZIP → Encrypt (K_s, PU_B) → Radix-64</strong> (<code>+33.3%</code> size + <code>CRC-24</code>).</li>
-              <li><strong>Key Rings &amp; Trust:</strong> Public/Private Key Rings validate keys via <code>1 Complete</code> or <code>2 Marginal</code> introducers (vs. S/MIME X.509 CAs).</li>
+              <li><strong>Order:</strong> <strong>Sign (PR_A) → ZIP → Encrypt (K_s, PU_B) → Radix-64</strong> (<code>+33.3%</code> size + <code>CRC-24</code>).</li>
+              <li><strong>Web of Trust:</strong> Public/Private Key Rings validate keys via <code>1 Complete</code> or <code>2 Marginal</code> peers (vs. X.509 CAs).</li>
             </ul>
-            <div class="formula-mini">PGP Send = Sign → ZIP → Encrypt(K_s, PU_B) → Radix-64 (3B → 4 ASCII chars = +33.3%)</div>
-            <div class="rem-line"><strong>Remember:</strong> Justify compressing AFTER signing and BEFORE encrypting, and contrast Web of Trust vs. X.509 CAs!</div>
+            <div class="formula-mini">PGP Send = Sign → ZIP → Encrypt(K_s, PU_B) → Radix-64 (3B→4 chars = +33.3%)<br /><strong>In Simple Words:</strong> Sign first, ZIP to shrink patterns, lock via <code>K<sub>s</sub></code>, convert 3 bytes into 4 ASCII chars.</div>
+            <div class="rem-line"><strong>Remember:</strong> Justify Sign → ZIP → Encrypt order + Web of Trust vs. CAs!</div>
           </div>
 
           <h4 id="sum-u5-formulas">Unit 5 Formula &amp; Protocol Sheet</h4>
@@ -1129,19 +1140,19 @@
             <h2>Master Formula &amp; Constants Sheet (Units 1 to 5)</h2>
             <span class="badge badge-blue">One-Page Exam Reference</span>
           </div>
-          <p>All quantitative equations, field polynomials, key/block dimensions, and attack thresholds verified across Units 1–5. Every symbol is defined inline.</p>
+          <p>All numbers, field polynomials, key/block sizes, and attack limits across Units 1–5, with simple-word meanings right next to every formula.</p>
 
           <h3>A. Number Theory, Algebra &amp; Classical Ciphers (Unit 1 &amp; Unit 2 Part 0)</h3>
           <div class="table-scroll">
             <table>
-              <thead><tr><th>Rule / Theorem</th><th>Formula / Expression</th><th>Symbols &amp; Conditions</th></tr></thead>
+              <thead><tr><th>Rule / Theorem</th><th>Formula / Expression</th><th>Symbols &amp; Plain-English Meaning</th></tr></thead>
               <tbody>
-                <tr><td><strong>Extended Euclid</strong></td><td><code>a·s + n·t = gcd(a, n) = 1</code></td><td><code>a<sup>−1</sup> ≡ s (mod n)</code> exists iff <code>gcd(a, n) = 1</code></td></tr>
-                <tr><td><strong>Fermat's Little Theorem</strong></td><td><code>a<sup>p−1</sup> ≡ 1 (mod p)</code>; <code>a<sup>−1</sup> ≡ a<sup>p−2</sup></code></td><td>Prime <code>p</code>, <code>p ∤ a</code> (<code>gcd(a, p) = 1</code>)</td></tr>
-                <tr><td><strong>Euler's Totient &amp; Theorem</strong></td><td><code>φ(p<sup>k</sup>) = p<sup>k</sup> − p<sup>k−1</sup></code>; <code>φ(pq) = (p−1)(q−1)</code>; <code>a<sup>φ(n)</sup> ≡ 1 (mod n)</code></td><td><code>φ(n) = n·∏(1 − 1/p<sub>i</sub>)</code>; requires <code>gcd(a, n) = 1</code></td></tr>
-                <tr><td><strong>Chinese Remainder Theorem</strong></td><td><code>x = (Σ a<sub>i</sub>·M<sub>i</sub>·M<sub>i</sub><sup>−1</sup>) mod M</code></td><td><code>M = ∏ m<sub>i</sub></code>, <code>M<sub>i</sub> = M / m<sub>i</sub></code>; pairwise coprime <code>m<sub>i</sub></code></td></tr>
-                <tr><td><strong>Modular Sqrt (Blum Prime)</strong></td><td><code>x ≡ ±c<sup>(p+1)/4</sup> (mod p)</code></td><td>Requires prime <code>p ≡ 3 (mod 4)</code> and <code>c</code> a Quadratic Residue</td></tr>
-                <tr><td><strong>Caesar / Affine / Hill</strong></td><td>Caesar: <code>C = (P+k) mod 26</code>; Hill: <code>P = (det K)<sup>−1</sup>·adj(K)·C mod 26</code></td><td>Hill valid iff <code>gcd(det K, 26) = 1</code> (<code>det ∉ {even, 13}</code>)</td></tr>
+                <tr><td><strong>Extended Euclid</strong></td><td><code>a·s + n·t = gcd(a, n) = 1</code></td><td><code>a<sup>−1</sup> ≡ s (mod n)</code> exists iff <code>gcd(a, n) = 1</code> — finds the undo multiplier <code>s</code> that makes <code>a·s ≡ 1</code>.</td></tr>
+                <tr><td><strong>Fermat's Little Theorem</strong></td><td><code>a<sup>p−1</sup> ≡ 1 (mod p)</code>; <code>a<sup>−1</sup> ≡ a<sup>p−2</sup></code></td><td>Prime <code>p</code>, <code>p ∤ a</code> (<code>gcd = 1</code>) — every cycle of <code>p−1</code> multiplications lands back on <code>1</code>.</td></tr>
+                <tr><td><strong>Euler's Totient &amp; Theorem</strong></td><td><code>φ(p<sup>k</sup>) = p<sup>k</sup> − p<sup>k−1</sup></code>; <code>φ(pq) = (p−1)(q−1)</code>; <code>a<sup>φ(n)</sup> ≡ 1 (mod n)</code></td><td><code>φ(n) = n·∏(1 − 1/p<sub>i</sub>)</code>; requires <code>gcd(a, n) = 1</code> — counts numbers sharing no factor with <code>n</code>.</td></tr>
+                <tr><td><strong>Chinese Remainder Theorem</strong></td><td><code>x = (Σ a<sub>i</sub>·M<sub>i</sub>·M<sub>i</sub><sup>−1</sup>) mod M</code></td><td><code>M = ∏ m<sub>i</sub></code>, <code>M<sub>i</sub> = M / m<sub>i</sub></code>; coprime <code>m<sub>i</sub></code> — stitches small remainders back into one answer.</td></tr>
+                <tr><td><strong>Modular Sqrt (Blum Prime)</strong></td><td><code>x ≡ ±c<sup>(p+1)/4</sup> (mod p)</code></td><td>Prime <code>p ≡ 3 (mod 4)</code>, <code>c</code> a QR — one exponent shortcut yields both <code>±x</code> square roots.</td></tr>
+                <tr><td><strong>Caesar / Affine / Hill</strong></td><td>Caesar: <code>C = (P+k) mod 26</code>; Hill: <code>P = (det K)<sup>−1</sup>·adj(K)·C mod 26</code></td><td>Hill works iff <code>gcd(det K, 26) = 1</code> (<code>det ∉ {even, 13}</code>) — shifts letters or multiplies letter matrices.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1149,13 +1160,13 @@
           <h3>B. Symmetric Ciphers, Finite Fields &amp; Stream Modes (Unit 1 &amp; AES)</h3>
           <div class="table-scroll">
             <table>
-              <thead><tr><th>Standard / Mode</th><th>Formula / Key &amp; Block Size</th><th>Critical Constant / Fact</th></tr></thead>
+              <thead><tr><th>Standard / Mode</th><th>Formula / Key &amp; Block Size</th><th>Plain-English Meaning &amp; Key Fact</th></tr></thead>
               <tbody>
-                <tr><td><strong>Feistel &amp; DES</strong></td><td><code>L<sub>i</sub> = R<sub>i−1</sub></code>; <code>R<sub>i</sub> = L<sub>i−1</sub> ⊕ F(R<sub>i−1</sub>, K<sub>i</sub>)</code></td><td>DES: 64b blk, 56b key (64b w/ parity), 16 rounds, 28 key shifts, 8 S-boxes (4×16)</td></tr>
-                <tr><td><strong>Triple DES (EDE)</strong></td><td><code>C = E<sub>K3</sub>(D<sub>K2</sub>(E<sub>K1</sub>(P)))</code></td><td>3-key: 168b/112b; Double DES MITM: ~<code>2<sup>57</sup></code>; Sweet32 collision @ <code>2<sup>32</sup></code> blks</td></tr>
-                <tr><td><strong>CBC / CFB / OFB / CTR</strong></td><td>CBC: <code>C<sub>i</sub> = E<sub>K</sub>(P<sub>i</sub> ⊕ C<sub>i−1</sub>)</code>; CTR: <code>C<sub>i</sub> = P<sub>i</sub> ⊕ E<sub>K</sub>(Nonce||i)</code></td><td>CFB/OFB/CTR never invoke <code>D<sub>K</sub></code>; CTR is full-parallel + random seek</td></tr>
-                <tr><td><strong>LFSR Stream Cipher</strong></td><td><code>z<sub>t+n</sub> = Σ<sub>i=0..n−1</sub> c<sub>i</sub>·z<sub>t+i</sub> mod 2</code></td><td>Primitive polynomial → max period <code>2<sup>n</sup> − 1</code>; broken from <code>2n</code> bits</td></tr>
-                <tr><td><strong>AES (FIPS 197)</strong></td><td>State 128b (4×4 bytes); Keys <code>128/192/256b</code> → <code>10/12/14</code> rds</td><td><code>GF(2<sup>8</sup>)</code> mod <code>0x11B</code>; <code>xtime</code> XORs <code>0x1B</code>; Final round omits <code>MixColumns</code></td></tr>
+                <tr><td><strong>Feistel &amp; DES</strong></td><td><code>L<sub>i</sub> = R<sub>i−1</sub></code>; <code>R<sub>i</sub> = L<sub>i−1</sub> ⊕ F(R<sub>i−1</sub>, K<sub>i</sub>)</code></td><td>DES: 64b blk, 56b key (64b w/ parity), 16 rounds, 8 S-boxes — swaps &amp; XORs halves so one circuit encrypts and decrypts.</td></tr>
+                <tr><td><strong>Triple DES (EDE)</strong></td><td><code>C = E<sub>K3</sub>(D<sub>K2</sub>(E<sub>K1</sub>(P)))</code></td><td>3-key: 168b/112b; Double DES MITM ~<code>2<sup>57</sup></code>; Sweet32 @ <code>2<sup>32</sup></code> — Lock–Unlock–Lock shrinks to single DES if <code>K<sub>1</sub>=K<sub>2</sub>=K<sub>3</sub></code>.</td></tr>
+                <tr><td><strong>CBC / CFB / OFB / CTR</strong></td><td>CBC: <code>C<sub>i</sub> = E<sub>K</sub>(P<sub>i</sub> ⊕ C<sub>i−1</sub>)</code>; CTR: <code>C<sub>i</sub> = P<sub>i</sub> ⊕ E<sub>K</sub>(Nonce||i)</code></td><td>CFB/OFB/CTR never invoke <code>D<sub>K</sub></code> — CBC chains blocks together, while CTR XORs independent encrypted counters in parallel.</td></tr>
+                <tr><td><strong>LFSR Stream Cipher</strong></td><td><code>z<sub>t+n</sub> = Σ<sub>i=0..n−1</sub> c<sub>i</sub>·z<sub>t+i</sub> mod 2</code></td><td>Primitive polynomial → max period <code>2<sup>n</sup> − 1</code> — shifts tapped bits to generate a stream; cracked from <code>2n</code> bits.</td></tr>
+                <tr><td><strong>AES (FIPS 197)</strong></td><td>State 128b (4×4 bytes); Keys <code>128/192/256b</code> → <code>10/12/14</code> rds</td><td><code>GF(2<sup>8</sup>)</code> mod <code>0x11B</code>; <code>xtime</code> XORs <code>0x1B</code>; Final round skips <code>MixColumns</code> — scrambles a 4×4 byte grid as an SPN.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1163,15 +1174,15 @@
           <h3>C. Asymmetric Crypto, Hashing, Signatures &amp; Protocols (Units 2–5)</h3>
           <div class="table-scroll">
             <table>
-              <thead><tr><th>System / Standard</th><th>Exact Mathematical Relation / Formula</th><th>Key Parameter / Security Threshold</th></tr></thead>
+              <thead><tr><th>System / Standard</th><th>Exact Mathematical Relation / Formula</th><th>Plain-English Meaning &amp; Security Limit</th></tr></thead>
               <tbody>
-                <tr><td><strong>Diffie-Hellman / Knapsack</strong></td><td><code>K = g<sup>ab</sup> mod p</code>; MH: <code>β<sub>i</sub> = n·w<sub>i</sub> mod m</code></td><td>DH vulnerable to MITM unless signed (STS); MH broken by LLL lattice attack</td></tr>
-                <tr><td><strong>RSA &amp; Miller-Rabin</strong></td><td><code>n = pq</code>, <code>ed ≡ 1 mod φ(n)</code>; <code>C = M<sup>e</sup> mod n</code>; <code>n−1 = 2<sup>s</sup>d</code></td><td>RSA-OAEP + <code>≥2048b</code>; MR composite error <code>≤ (1/4)<sup>k</sup></code>; Carmichael <code>561</code></td></tr>
-                <tr><td><strong>ElGamal &amp; ECC</strong></td><td><code>(g<sup>k</sup>, m·y<sup>k</sup>) mod p</code>; EC: <code>4a<sup>3</sup> + 27b<sup>2</sup> ≠ 0</code>; <code>|N−(p+1)| ≤ 2√p</code></td><td>Hasse bound; 256b ECC ≈ 3072b RSA; never reuse <code>k</code></td></tr>
-                <tr><td><strong>HMAC &amp; Merkle-Damgård</strong></td><td><code>H((K<sup>+</sup>⊕opad) || H((K<sup>+</sup>⊕ipad) || M))</code>; <code>zeros = (b−w−(L+1)) mod b</code></td><td><code>ipad = 0x36</code>, <code>opad = 0x5C</code>; Birthday 50% work <code>k ≈ 1.1774·2<sup>n/2</sup></code></td></tr>
-                <tr><td><strong>DSS / DSA &amp; k-Reuse</strong></td><td><code>r = (g<sup>k</sup> mod p) mod q</code>, <code>s = k<sup>−1</sup>(h+xr) mod q</code></td><td><code>k = (h<sub>1</sub>−h<sub>2</sub>)(s<sub>1</sub>−s<sub>2</sub>)<sup>−1</sup> mod q</code>, <code>x = (s<sub>1</sub>k − h<sub>1</sub>)r<sup>−1</sup> mod q</code></td></tr>
-                <tr><td><strong>KDC Scaling &amp; Attacks</strong></td><td>Mesh <code>N(N−1)/2</code> vs. KDC <code>N</code>; CAM <code>t<sub>fill</sub>=C<sub>CAM</sub>/R</code></td><td>SYN sat <code>R<sub>min</sub> = Q/T</code>; UDP Amp <code>Resp/Req</code>; RFC 5452 space <code>4.23×10<sup>9</sup></code></td></tr>
-                <tr><td><strong>Side-Channel / OTP / TLS / PGP</strong></td><td>Bellcore: <code>p = gcd(|S<sub>fault</sub><sup>e</sup>−M|, n)</code>; TOTP: <code>T = ⌊(t−t<sub>0</sub>)/30⌋</code></td><td>HOTP: <code>HS[19]&amp;0x0F</code>, <code>&amp;0x7FFFFFFF</code>; TLS 1.3: 1-RTT; PGP Radix-64: <code>+33.3%</code></td></tr>
+                <tr><td><strong>Diffie-Hellman / Knapsack</strong></td><td><code>K = g<sup>ab</sup> mod p</code>; MH: <code>β<sub>i</sub> = n·w<sub>i</sub> mod m</code></td><td>DH vulnerable to MITM unless signed (STS); MH broken by LLL — Alice &amp; Bob build a shared secret in plain view.</td></tr>
+                <tr><td><strong>RSA &amp; Miller-Rabin</strong></td><td><code>n = pq</code>, <code>ed ≡ 1 mod φ(n)</code>; <code>C = M<sup>e</sup> mod n</code>; <code>n−1 = 2<sup>s</sup>d</code></td><td>RSA-OAEP + <code>≥2048b</code>; MR error <code>≤ (1/4)<sup>k</sup></code>; Carmichael <code>561</code> — locks with public <code>e</code>, unlocks with inverse <code>d</code>.</td></tr>
+                <tr><td><strong>ElGamal &amp; ECC</strong></td><td><code>(g<sup>k</sup>, m·y<sup>k</sup>) mod p</code>; EC: <code>4a<sup>3</sup> + 27b<sup>2</sup> ≠ 0</code>; <code>|N−(p+1)| ≤ 2√p</code></td><td>Hasse bound; 256b ECC ≈ 3072b RSA; never reuse <code>k</code> — uses random mask <code>k</code> or compact elliptic-curve jumps.</td></tr>
+                <tr><td><strong>HMAC &amp; Merkle-Damgård</strong></td><td><code>H((K<sup>+</sup>⊕opad) || H((K<sup>+</sup>⊕ipad) || M))</code>; <code>zeros = (b−w−(L+1)) mod b</code></td><td><code>ipad = 0x36</code>, <code>opad = 0x5C</code>; Birthday <code>1.1774·2<sup>n/2</sup></code> — hashing twice stops length-extension tampering.</td></tr>
+                <tr><td><strong>DSS / DSA &amp; k-Reuse</strong></td><td><code>r = (g<sup>k</sup> mod p) mod q</code>, <code>s = k<sup>−1</sup>(h+xr) mod q</code></td><td><code>k = (h<sub>1</sub>−h<sub>2</sub>)(s<sub>1</sub>−s<sub>2</sub>)<sup>−1</sup> mod q</code>, <code>x = (s<sub>1</sub>k − h<sub>1</sub>)r<sup>−1</sup> mod q</code> — reusing random <code>k</code> exposes signing key <code>x</code>.</td></tr>
+                <tr><td><strong>KDC Scaling &amp; Attacks</strong></td><td>Mesh <code>N(N−1)/2</code> vs. KDC <code>N</code>; CAM <code>t<sub>fill</sub>=C<sub>CAM</sub>/R</code></td><td>SYN sat <code>R<sub>min</sub> = Q/T</code>; UDP Amp <code>Resp/Req</code>; RFC 5452 <code>4.23×10<sup>9</sup></code> — central KDC prevents <code>O(N<sup>2</sup>)</code> key explosion.</td></tr>
+                <tr><td><strong>Side-Channel / OTP / TLS / PGP</strong></td><td>Bellcore: <code>p = gcd(|S<sub>fault</sub><sup>e</sup>−M|, n)</code>; TOTP: <code>T = ⌊(t−t<sub>0</sub>)/30⌋</code></td><td>HOTP: <code>HS[19]&amp;0x0F</code>, <code>&amp;0x7FFFFFFF</code>; TLS 1.3: 1-RTT; PGP Radix-64: <code>+33.3%</code> — glitched CRT output leaks prime factor <code>p</code>.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1239,15 +1250,15 @@
             <span class="badge badge-teal">Step-by-Step Scaffolds</span>
           </div>
           <ol>
-            <li><strong>Extended Euclid (<code>a<sup>−1</sup> mod n</code>):</strong> Init <code>(r<sub>1</sub>,r<sub>2</sub>)=(n,a), (t<sub>1</sub>,t<sub>2</sub>)=(0,1)</code> → while <code>r<sub>2</sub>&gt;0</code>: <code>q=⌊r<sub>1</sub>/r<sub>2</sub>⌋</code>, shift <code>(r<sub>1</sub>,r<sub>2</sub>)←(r<sub>2</sub>, r<sub>1</sub>−q·r<sub>2</sub>)</code> and <code>(t<sub>1</sub>,t<sub>2</sub>)←(t<sub>2</sub>, t<sub>1</sub>−q·t<sub>2</sub>)</code> → when <code>r<sub>1</sub>=1</code>, return <code>t<sub>1</sub> mod n</code>.</li>
-            <li><strong>Square-and-Multiply (<code>a<sup>e</sup> mod n</code>):</strong> Scan exponent bits MSB→LSB: init <code>res = 1</code> → for each bit <code>b<sub>i</sub></code>: <code>res = res<sup>2</sup> mod n</code>; if <code>b<sub>i</sub> == 1</code> then <code>res = (res · a) mod n</code>.</li>
-            <li><strong>DES Encryption (16 Rounds):</strong> Apply <code>IP(64b)</code> → expand 56b key via <code>PC-1</code> → for <code>i=1..16</code>: rotate <code>(C,D)</code> left by <code>1</code> (rds 1,2,9,16) or <code>2</code>, extract 48b <code>K<sub>i</sub></code> via <code>PC-2</code>, compute <code>R<sub>i</sub> = L<sub>i−1</sub> ⊕ P(S(E(R<sub>i−1</sub>) ⊕ K<sub>i</sub>))</code> → swap halves → apply <code>IP<sup>−1</sup></code>.</li>
-            <li><strong>AES-128 Key Expansion &amp; Encryption:</strong> First 4 words = 128b key → for <code>i=4..43</code>: if <code>4|i</code> use <code>SubWord(RotWord(w<sub>i−1</sub>)) ⊕ Rcon[i/4]</code>; XOR with <code>w<sub>i−4</sub></code> → encrypt via Initial <code>AddRoundKey</code> + 9×(<code>SubBytes→ShiftRows→MixColumns→AddRoundKey</code>) + Final Round (no <code>MixColumns</code>).</li>
-            <li><strong>RSA KeyGen / Enc / Dec:</strong> Pick primes <code>p, q</code> → <code>n = pq</code>, <code>φ = (p−1)(q−1)</code> → pick coprime <code>e</code>, solve <code>d = e<sup>−1</sup> mod φ</code> → Encrypt <code>C = M<sup>e</sup> mod n</code> → Decrypt <code>M = C<sup>d</sup> mod n</code> (or <code>4×</code> faster via CRT mod <code>p, q</code>).</li>
-            <li><strong>Miller-Rabin Primality Test:</strong> Factor <code>n−1 = 2<sup>s</sup>·d</code> (odd <code>d</code>) → pick random <code>a ∈ [2, n−2]</code> → compute <code>x = a<sup>d</sup> mod n</code>; if <code>x ∈ {1, n−1}</code> pass round → else square up to <code>s−1</code> times; if <code>n−1</code> appears pass round → otherwise output <strong>COMPOSITE</strong>.</li>
-            <li><strong>DSA Sign &amp; Verify:</strong> Sign with nonce <code>k &lt; q</code>: <code>r = (g<sup>k</sup> mod p) mod q</code>, <code>s = k<sup>−1</sup>(H(M) + xr) mod q</code> → Verify: <code>w = s<sup>−1</sup> mod q</code>, <code>u<sub>1</sub>=hw, u<sub>2</sub>=rw mod q</code>, accept iff <code>(g<sup>u1</sup>y<sup>u2</sup> mod p) mod q == r</code>.</li>
-            <li><strong>Bellcore CRT Fault Recovery:</strong> Given <code>S<sub>fault</sub></code> (corrupted mod <code>q</code> only, clean mod <code>p</code>) and public <code>(e, n, M)</code> → compute <code>gcd(|S<sub>fault</sub><sup>e</sup> mod n − M|, n)</code> → directly outputs secret factor <code>p</code>!</li>
-            <li><strong>RFC 4226 HOTP Dynamic Truncation:</strong> Compute 20-byte <code>HS = HMAC-SHA1(K, C)</code> → <code>off = HS[19] &amp; 0x0F</code> → extract <code>bin = (HS[off..off+3] &amp; 0x7FFFFFFF)</code> → return <code>bin mod 10<sup>d</sup></code> zero-padded to <code>d</code> digits.</li>
+            <li><strong>Extended Euclid (<code>a<sup>−1</sup> mod n</code>)</strong> <em>(Find undo multiplier)</em>: Init <code>(r<sub>1</sub>,r<sub>2</sub>)=(n,a), (t<sub>1</sub>,t<sub>2</sub>)=(0,1)</code> → while <code>r<sub>2</sub>&gt;0</code>: <code>q=⌊r<sub>1</sub>/r<sub>2</sub>⌋</code>, shift <code>(r<sub>1</sub>,r<sub>2</sub>)←(r<sub>2</sub>, r<sub>1</sub>−q·r<sub>2</sub>)</code> and <code>(t<sub>1</sub>,t<sub>2</sub>)←(t<sub>2</sub>, t<sub>1</sub>−q·t<sub>2</sub>)</code> → when <code>r<sub>1</sub>=1</code>, return <code>t<sub>1</sub> mod n</code>.</li>
+            <li><strong>Square-and-Multiply (<code>a<sup>e</sup> mod n</code>)</strong> <em>(Fast huge powers)</em>: Scan exponent bits left-to-right: start <code>res = 1</code> → for each bit <code>b<sub>i</sub></code>: square <code>res = res<sup>2</sup> mod n</code>; if <code>b<sub>i</sub> == 1</code>, multiply <code>res = (res · a) mod n</code>.</li>
+            <li><strong>DES Encryption (16 Rounds)</strong> <em>(Scramble 64-bit block)</em>: Shuffle <code>IP(64b)</code> → take 56b key via <code>PC-1</code> → for <code>i=1..16</code>: rotate halves <code>(C,D)</code> left <code>1</code> (rds 1,2,9,16) or <code>2</code>, pick 48b <code>K<sub>i</sub></code> via <code>PC-2</code>, compute <code>R<sub>i</sub> = L<sub>i−1</sub> ⊕ P(S(E(R<sub>i−1</sub>) ⊕ K<sub>i</sub>))</code> → swap halves → unshuffle <code>IP<sup>−1</sup></code>.</li>
+            <li><strong>AES-128 Key Expansion &amp; Encryption</strong> <em>(4×4 byte grid)</em>: First 4 words = 128b key → for <code>i=4..43</code>: if <code>4|i</code> apply <code>SubWord(RotWord(w<sub>i−1</sub>)) ⊕ Rcon[i/4]</code>; XOR with <code>w<sub>i−4</sub></code> → run Initial <code>AddRoundKey</code> + 9×(<code>SubBytes→ShiftRows→MixColumns→AddRoundKey</code>) + Final Round (no <code>MixColumns</code>).</li>
+            <li><strong>RSA KeyGen / Enc / Dec</strong> <em>(Trapdoor lock &amp; key)</em>: Pick primes <code>p, q</code> → <code>n = pq</code>, <code>φ = (p−1)(q−1)</code> → pick coprime <code>e</code>, solve <code>d = e<sup>−1</sup> mod φ</code> → Encrypt <code>C = M<sup>e</sup> mod n</code> → Decrypt <code>M = C<sup>d</sup> mod n</code> (or <code>4×</code> faster via CRT mod <code>p, q</code>).</li>
+            <li><strong>Miller-Rabin Primality Test</strong> <em>(Catch fake primes fast)</em>: Split <code>n−1 = 2<sup>s</sup>·d</code> (odd <code>d</code>) → pick test base <code>a ∈ [2, n−2]</code> → compute <code>x = a<sup>d</sup> mod n</code>; if <code>x ∈ {1, n−1}</code> pass → else square up to <code>s−1</code> times; if <code>n−1</code> appears pass → otherwise <strong>COMPOSITE</strong>.</li>
+            <li><strong>DSA Sign &amp; Verify</strong> <em>(Stamp hash with random nonce)</em>: Sign using fresh <code>k &lt; q</code>: <code>r = (g<sup>k</sup> mod p) mod q</code>, <code>s = k<sup>−1</sup>(H(M) + xr) mod q</code> → Verify: <code>w = s<sup>−1</sup> mod q</code>, <code>u<sub>1</sub>=hw, u<sub>2</sub>=rw mod q</code>, accept iff <code>(g<sup>u1</sup>y<sup>u2</sup> mod p) mod q == r</code>.</li>
+            <li><strong>Bellcore CRT Fault Recovery</strong> <em>(Factor RSA from 1 glitch)</em>: Given glitched <code>S<sub>fault</sub></code> (wrong mod <code>q</code>, clean mod <code>p</code>) and public <code>(e, n, M)</code> → compute <code>gcd(|S<sub>fault</sub><sup>e</sup> mod n − M|, n)</code> → prints secret factor <code>p</code> immediately!</li>
+            <li><strong>RFC 4226 HOTP Dynamic Truncation</strong> <em>(Extract 6-digit OTP)</em>: Build 20-byte <code>HS = HMAC-SHA1(K, C)</code> → offset <code>off = HS[19] &amp; 0x0F</code> → mask sign bit <code>bin = (HS[off..off+3] &amp; 0x7FFFFFFF)</code> → return last <code>d</code> digits <code>bin mod 10<sup>d</sup></code>.</li>
           </ol>
         </section>
 
@@ -1505,71 +1516,71 @@
           </div>
           <div class="recall-card">
             <div><strong>R2 (U1):</strong> Why can a Feistel cipher decrypt with a NON-invertible round function <code>F</code>? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans">During decryption with reversed subkeys, identical inputs enter <code>F</code> and XOR cancellation <code>F ⊕ F = 0</code> removes <code>F</code> cleanly without inverting it.</div>
+            <div class="recall-ans">During decryption with reversed subkeys, the exact same pair of inputs goes into <code>F</code> on both ends, so XORing <code>F ⊕ F = 0</code> cancels out the one-way <code>F</code> function automatically.</div>
           </div>
           <div class="recall-card">
             <div><strong>R3 (U1):</strong> Name DES block size, effective key size, round count, and which block modes NEVER call <code>D<sub>K</sub></code>. <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans">DES: <code>64-bit</code> block, <code>56-bit</code> key, <code>16</code> rounds; <strong>CFB, OFB, and CTR</strong> call forward cipher <code>E<sub>K</sub></code> only for both encrypt and decrypt.</div>
+            <div class="recall-ans">DES: <code>64-bit</code> block, <code>56-bit</code> key, <code>16</code> rounds; <strong>CFB, OFB, and CTR</strong> act as XOR stream makers, so both sides only ever call forward cipher <code>E<sub>K</sub></code>.</div>
           </div>
           <div class="recall-card">
             <div><strong>R4 (U1):</strong> What is the maximal period of an <code>n</code>-bit LFSR, and how many known bits break it? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans">Maximal m-sequence period (from a primitive polynomial) = <code>2<sup>n</sup> − 1</code>; broken by Berlekamp-Massey from just <code>2n</code> known keystream bits.</div>
+            <div class="recall-ans">Maximal sequence before repeating = <code>2<sup>n</sup> − 1</code> (never visits all-zeros); Berlekamp-Massey breaks its taps from just <code>2n</code> known output bits.</div>
           </div>
           <div class="recall-card">
             <div><strong>R5 (U2):</strong> What irreducible polynomial defines AES <code>GF(2⁸)</code>, and which step is omitted in the final AES round? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans">Polynomial <code>x⁸ + x⁴ + x³ + x + 1</code> (<code>0x11B</code>; xtime XORs <code>0x1B</code> when MSB=1); final round omits <strong>MixColumns</strong> (rounds = <code>10 / 12 / 14</code>).</div>
+            <div class="recall-ans">Polynomial <code>x⁸ + x⁴ + x³ + x + 1</code> (<code>0x11B</code>; doubling shifts left and XORs <code>0x1B</code> if bit <code>b₇=1</code>); final round skips <strong>MixColumns</strong> (rounds = <code>10 / 12 / 14</code>).</div>
           </div>
           <div class="recall-card">
             <div><strong>R6 (U2):</strong> Smallest Carmichael number fooling Fermat's test, and Miller-Rabin per-round composite error bound? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans">Smallest Carmichael: <code>561 = 3 × 11 × 17</code>; Miller-Rabin misses a composite with probability <code>≤ (1/4)<sup>k</sup></code> after <code>k</code> independent bases.</div>
+            <div class="recall-ans">Smallest Carmichael fake prime: <code>561 = 3 × 11 × 17</code>; Miller-Rabin misses a composite with probability <code>≤ (1/4)<sup>k</sup></code> after <code>k</code> test bases.</div>
           </div>
           <div class="recall-card">
             <div><strong>R7 (U2):</strong> Non-singularity condition for Elliptic Curve <code>y² = x³ + ax + b</code>, Hasse's Bound, and Rabin prime requirement? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans">Discriminant <code>4a³ + 27b² ≠ 0</code>; Hasse: <code>|N − (p+1)| ≤ 2√p</code>; Rabin requires Blum primes <code>p ≡ q ≡ 3 (mod 4)</code> (4 square roots via CRT).</div>
+            <div class="recall-ans">Smooth curve check: <code>4a³ + 27b² ≠ 0</code>; Hasse: <code>|N − (p+1)| ≤ 2√p</code>; Rabin needs primes <code>p ≡ q ≡ 3 (mod 4)</code> (yielding 4 roots via CRT).</div>
           </div>
           <div class="recall-card">
             <div><strong>R8 (U3):</strong> What are HMAC's fixed hex constants <code>ipad</code> and <code>opad</code>, and why does naive <code>H(K || M)</code> fail? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans"><code>ipad = 0x36</code>, <code>opad = 0x5C</code> repeated across block; naive <code>H(K || M)</code> on Merkle-Damgård hashes leaks via <strong>Length-Extension Attacks</strong>.</div>
+            <div class="recall-ans"><code>ipad = 0x36</code> (inner), <code>opad = 0x5C</code> (outer); plain <code>H(K || M)</code> leaks because attackers append extra text onto the end (<strong>Length-Extension Attack</strong>).</div>
           </div>
           <div class="recall-card">
             <div><strong>R9 (U3):</strong> Birthday attack work factor for <code>n</code>-bit hash, and SHA padding zero count when <code>L = 448</code> bits? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans">Birthday 50% collision work ≈ <code>1.1774 · 2<sup>n/2</sup></code>; at <code>L = 448</code>, mandatory <code>'1'</code> makes <code>449 &gt; 448</code> so <code>511</code> zeros are padded across <code>2</code> blocks!</div>
+            <div class="recall-ans">Birthday 50% match tries ≈ <code>1.1774 · 2<sup>n/2</sup></code>; at <code>L = 448</code>, mandatory <code>'1'</code> bit gives <code>449 &gt; 448</code>, forcing <code>511</code> zeros across <code>2</code> blocks!</div>
           </div>
           <div class="recall-card">
             <div><strong>R10 (U3):</strong> What happens in DSA/ElGamal/ECDSA when two signatures reuse the same ephemeral nonce <code>k</code>? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans">Attacker solves <code>k = (h₁ − h₂)(s₁ − s₂)⁻¹ mod q</code> directly, then recovers private signing key <code>x = (s₁·k − h₁)r⁻¹ mod q</code>!</div>
+            <div class="recall-ans">Reusing <code>k</code> creates two linear equations: attacker solves <code>k = (h₁ − h₂)(s₁ − s₂)⁻¹ mod q</code> first, then steals private key <code>x = (s₁·k − h₁)r⁻¹ mod q</code>!</div>
           </div>
           <div class="recall-card">
             <div><strong>R11 (U3):</strong> Pairwise key count vs. KDC key count for <code>N = 500</code> users, and how Denning-Sacco fixes Needham-Schroeder? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans"><code>N(N−1)/2 = 124,750</code> pairwise keys vs. <code>500</code> KDC keys; Denning-Sacco embeds timestamp <code>T</code> inside the ticket to block stale Step (3) replay.</div>
+            <div class="recall-ans"><code>N(N−1)/2 = 124,750</code> pairwise keys vs. <code>500</code> KDC keys; Denning-Sacco puts timestamp <code>T</code> inside the ticket so stolen old Step (3) tickets cannot be replayed.</div>
           </div>
           <div class="recall-card">
             <div><strong>R12 (U4):</strong> Switch defense stopping ARP Poisoning, ISP ingress defense stopping IP spoofing, and stateless SYN Flood defense? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans"><strong>DHCP Snooping + Dynamic ARP Inspection (DAI)</strong> stops ARP spoofing; <strong>BCP 38 / uRPF</strong> blocks spoofed source IPs; <strong>SYN Cookies</strong> use 0 backlog RAM.</div>
+            <div class="recall-ans"><strong>DHCP Snooping + Dynamic ARP Inspection (DAI)</strong> stops fake ARP packets; <strong>BCP 38 / uRPF</strong> filters forged IPs at ISP entry; <strong>SYN Cookies</strong> use zero queue RAM.</div>
           </div>
           <div class="recall-card">
             <div><strong>R13 (U4):</strong> Contrast DNSSEC vs. DoH/DoT, and list all 3 HTTP cookie hardening flags preventing hijack/XSS/CSRF. <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans"><strong>DNSSEC</strong> guarantees cryptographic origin/integrity (no secrecy), whereas <strong>DoH (443)/DoT (853)</strong> encrypt DNS lookups; cookie flags: <code>Secure; HttpOnly; SameSite=Lax/Strict</code> (+ rotate SID on login).</div>
+            <div class="recall-ans"><strong>DNSSEC</strong> proves IP records weren't tampered (still readable), whereas <strong>DoH (443)/DoT (853)</strong> encrypt lookups; cookie flags: <code>Secure; HttpOnly; SameSite=Lax/Strict</code> (+ rotate SID on login).</div>
           </div>
           <div class="recall-card">
             <div><strong>R14 (U4):</strong> Why do Prepared Statements stop SQLi completely, and why does FIDO2 beat SMS/TOTP under AitM phishing proxies? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans">Prepared Statements compile the SQL AST before binding scalar input parameters; <strong>FIDO2 WebAuthn</strong> signs origin-bound challenges tied directly to exact TLS domain.</div>
+            <div class="recall-ans">Prepared Statements build the SQL command tree before inserting data values; <strong>FIDO2 WebAuthn</strong> refuses to sign logins for fake lookalike phishing domains.</div>
           </div>
           <div class="recall-card">
             <div><strong>R15 (U4):</strong> Formula to factor RSA modulus <code>n</code> from one Bellcore CRT faulty signature <code>S<sub>fault</sub></code>, and its defense? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans"><code>p = gcd(|S<sub>fault</sub><sup>e</sup> mod n − M|, n)</code>; defeated via RSA Blinding (<code>M'=M·r<sup>e</sup></code>) plus verifying <code>S<sup>e</sup> ≡ M (mod n)</code> before output.</div>
+            <div class="recall-ans"><code>p = gcd(|S<sub>fault</sub><sup>e</sup> mod n − M|, n)</code>; blocked by RSA Blinding (<code>M'=M·r<sup>e</sup></code>) plus checking <code>S<sup>e</sup> ≡ M (mod n)</code> before sending output.</div>
           </div>
           <div class="recall-card">
             <div><strong>R16 (U5):</strong> Five phases of Penetration Testing (what precedes Recon?) and effect of raising biometric threshold <code>τ</code>? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans"><strong>Signed Rules of Engagement (RoE) Authorization</strong> → Recon → Analysis → Safe Validation → Report+Retest; raising <code>τ</code> lowers <strong>FAR</strong> and raises <strong>FRR</strong>.</div>
+            <div class="recall-ans"><strong>Signed Rules of Engagement (RoE) Authorization</strong> → Recon → Analysis → Safe Validation → Report+Retest; stricter <code>τ</code> lowers impostor matches (<strong>FAR</strong>) and raises genuine rejections (<strong>FRR</strong>).</div>
           </div>
           <div class="recall-card">
             <div><strong>R17 (U5):</strong> Distinct role of OAuth 2.0 + PKCE vs. OIDC ID Token vs. SAML 2.0, plus TLS 1.3 speedup &amp; removals? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans">OAuth delegates API scopes (PKCE <code>S256</code> stops code theft); OIDC proves AuthN via signed JWT (<code>iss, aud, nonce</code>); TLS 1.3 runs <strong>1-RTT</strong> with mandatory ECDHE PFS + AEAD (removing static RSA, CBC, ZIP).</div>
+            <div class="recall-ans">OAuth delegates permissions (PKCE <code>S256</code> stops stolen codes); OIDC proves login via signed JWT (<code>iss, aud, nonce</code>); TLS 1.3 cuts handshake to <strong>1-RTT</strong> with ECDHE PFS + AEAD (banning static RSA, CBC, ZIP).</div>
           </div>
           <div class="recall-card">
             <div><strong>R18 (U5):</strong> Mandatory PGP transmission order, Radix-64 size expansion, and Web of Trust threshold? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans"><strong>Sign (PR<sub>A</sub>) → ZIP Compress → Hybrid Encrypt (K<sub>s</sub>, PU<sub>B</sub>) → Radix-64</strong> (<code>+33.3%</code> overhead + CRC-24); key trusted via <code>1 Complete</code> or <code>2 Marginal</code> introducers.</div>
+            <div class="recall-ans"><strong>Sign (PR<sub>A</sub>) → ZIP Compress → Hybrid Encrypt (K<sub>s</sub>, PU<sub>B</sub>) → Radix-64</strong> (turns 3B into 4 ASCII chars = <code>+33.3%</code>); key trusted via <code>1 Complete</code> or <code>2 Marginal</code> peers.</div>
           </div>
         </section>
 

@@ -683,7 +683,7 @@
                   <tr><td><strong>Part 1</strong></td><td>Introduction to Application Security &amp; Penetration Testing (SDLC, STRIDE, SAST/DAST, Pentest Phases, Boxes, RoE)</td><td><code>E1</code>, <code>E2</code></td></tr>
                   <tr><td><strong>Part 2</strong></td><td>Authorization Mechanisms &amp; Single Sign-On (DAC/MAC/RBAC/ABAC, SAML 2.0, Kerberos vs. Web SSO)</td><td><code>E3</code></td></tr>
                   <tr><td><strong>Part 3</strong></td><td>Biometrics (FAR, FRR, EER) &amp; OTP (HOTP RFC 4226 Dynamic Truncation, TOTP RFC 6238)</td><td><code>E4</code>, <code>E5</code>, <code>E6</code></td></tr>
-                  <tr><td><strong>Part 4</strong></td><td>Open Authentication Standards (OAuth 2.0 Roles, Auth Code + PKCE `S256`, OpenID Connect JWT ID Token)</td><td><code>E7</code>, <code>E8</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Open Authentication Standards (OAuth 2.0 Roles, Auth Code + PKCE <code>S256</code>, OpenID Connect JWT ID Token)</td><td><code>E7</code>, <code>E8</code></td></tr>
                   <tr><td><strong>Part 5</strong></td><td>Overview of Secure Sockets Layer (SSL/TLS Record, Handshake, TLS 1.2 vs. TLS 1.3 PFS, Master Secret)</td><td><code>E9</code>, <code>E10</code></td></tr>
                   <tr><td><strong>Part 6</strong></td><td>Overview of Pretty Good Privacy (PGP 5 Services, Sign → Compress → Hybrid Encrypt → Radix-64, Key Rings, Web of Trust)</td><td><code>E11</code>, <code>E12</code></td></tr>
                   <tr><td><strong>Parts 7–10</strong></td><td>Printable Cheat Sheet, 5 Practice Problems, 6 Live Protocol Labs, 18 Exam Scaffolds, 33-Q Quiz</td><td><code>P1–P5</code>, <code>Q1–Q33</code></td></tr>
@@ -724,9 +724,9 @@
               </div>
               <div class="step">
                 <strong>Stepwise Reasoning:</strong>
-                <span class="step-line">1. Generate a one-time random symmetric <strong>Session Key</strong> $K_s$ (128 or 256 bits).</span>
-                <span class="step-line">2. Protect bulk application bytes with fast authenticated symmetric cipher (e.g., `AES-GCM` in TLS 1.3, `AES/CAST-128` in PGP).</span>
-                <span class="step-line">3. Exchange or transport tiny $K_s$ ONLY once at connection/message setup via asymmetric cryptography (ECDHE in TLS 1.3; recipient public key `E(PU_B, K_s)` in PGP).</span>
+                <span class="step-line">1. Generate a one-time random symmetric <strong>Session Key</strong> K<sub>s</sub> (128 or 256 bits).</span>
+                <span class="step-line">2. Protect bulk application bytes with fast authenticated symmetric cipher (e.g., <code>AES-GCM</code> in TLS 1.3, <code>AES/CAST-128</code> in PGP).</span>
+                <span class="step-line">3. Exchange or transport tiny K<sub>s</sub> ONLY once at connection/message setup via asymmetric cryptography (ECDHE in TLS 1.3; recipient public key <code>E(PU<sub>B</sub>, K<sub>s</sub>)</code> in PGP).</span>
               </div>
               <div class="final-ans">
                 <div>Result: Hybrid crypto achieves public-key scalability with symmetric wire speed</div>
@@ -844,12 +844,12 @@
             <details open class="solved-box">
               <summary class="solved-head">E1 — STRIDE Threat Analysis &amp; Quantitative Risk Prioritization</summary>
               <div class="solved-problem">
-                <strong>Given:</strong> A student portal exposes an API endpoint transferring scholarship balances. Threat modeling flags two findings: (A) Missing server-side ownership check on user IDs (Elevation of Privilege: Likelihood $L = 4/5$, Impact $I = 5/5$); (B) Verbose version header disclosure (Information Disclosure: $L = 2/5$, $I = 2/5$). Prioritize remediation using $Risk = L \times I$.
+                <strong>Given:</strong> A student portal exposes an API endpoint transferring scholarship balances. Threat modeling flags two findings: (A) Missing server-side ownership check on user IDs (Elevation of Privilege: Likelihood L = 4/5, Impact I = 5/5); (B) Verbose version header disclosure (Information Disclosure: L = 2/5, I = 2/5). Prioritize remediation using Risk = L × I.
               </div>
               <div class="step">
                 <strong>Step-by-step working:</strong>
-                <span class="step-line">1. Score Finding A (`Elevation of Privilege`): $Risk_A = 4 \times 5 = \mathbf{20}$ (Critical). Violates Authorization (`STRIDE — E`). Fix immediately by enforcing session-derived user ID check and RBAC guard on server!</span>
-                <span class="step-line">2. Score Finding B (`Information Disclosure`): $Risk_B = 2 \times 2 = \mathbf{4}$ (Low). Fix in routine sprint by stripping server version header.</span>
+                <span class="step-line">1. Score Finding A (<code>Elevation of Privilege</code>): Risk<sub>A</sub> = 4 × 5 = <strong>20</strong> (Critical). Violates Authorization (<code>STRIDE — E</code>). Fix immediately by enforcing session-derived user ID check and RBAC guard on server!</span>
+                <span class="step-line">2. Score Finding B (<code>Information Disclosure</code>): Risk<sub>B</sub> = 2 × 2 = <strong>4</strong> (Low). Fix in routine sprint by stripping server version header.</span>
               </div>
               <div class="final-ans">
                 <div>Answer: Prioritize Finding A (Risk = 20) over Finding B (Risk = 4)</div>
@@ -900,13 +900,13 @@
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
               <span class="callout-head">Beginner Analogy</span>
-              At an airport, showing a valid passport at security proves <strong>Authentication</strong> ("Who is this person?"). Showing a boarding pass for Gate 12 proves <strong>Authorization</strong> ("Which planes and lounges may this person enter?"). With <strong>Single Sign-On (SSO)</strong>, instead of carrying 20 different airline badges for 20 campus buildings, a visitor verifies their identity once with one central campus Identity Office (`IdP`), which hands out signed digital day-passes (`SAML Assertions` or tokens) accepted by every authorized portal (`SP`).
+              At an airport, showing a valid passport at security proves <strong>Authentication</strong> ("Who is this person?"). Showing a boarding pass for Gate 12 proves <strong>Authorization</strong> ("Which planes and lounges may this person enter?"). With <strong>Single Sign-On (SSO)</strong>, instead of carrying 20 different airline badges for 20 campus buildings, a visitor verifies their identity once with one central campus Identity Office (<code>IdP</code>), which hands out signed digital day-passes (<code>SAML Assertions</code> or tokens) accepted by every authorized portal (<code>SP</code>).
             </div>
 
             <h3>2. Formal Definitions &amp; Access Control Models (DAC, MAC, RBAC, ABAC)</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Authentication (`AuthN`) vs. Authorization (`AuthZ`):</strong> <em>Authentication</em> establishes identity ("Who claims access?"); <em>Authorization</em> evaluates security policies to determine permitted resources and actions ("What may that verified identity read, modify, or execute?").</span>
+              <span class="step-line">• <strong>Authentication (<code>AuthN</code>) vs. Authorization (<code>AuthZ</code>):</strong> <em>Authentication</em> establishes identity ("Who claims access?"); <em>Authorization</em> evaluates security policies to determine permitted resources and actions ("What may that verified identity read, modify, or execute?").</span>
               <span class="step-line">• <strong>Single Sign-On (SSO):</strong> An authentication and federated session architecture enabling a user to log in once at a central <em>Identity Provider (IdP)</em> and access multiple independent <em>Service Providers (SPs)</em> without re-entering credentials.</span>
               <span class="step-line">• <strong>SAML 2.0 (Security Assertion Markup Language):</strong> XML-based enterprise SSO standard exchanging cryptographically signed identity and attribute <em>Assertions</em> between an IdP and SP across browser redirects.</span>
             </div>
@@ -915,10 +915,10 @@
               <table>
                 <thead><tr><th>Access Control Model</th><th>Rule Basis</th><th>Real-World Example</th><th>Strength / Trade-off</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>DAC</strong> (Discretionary)</td><td>Resource owner sets Read/Write/Exec ACLs</td><td>POSIX file `chmod 640`, Google Drive share</td><td>Flexible, but owners can accidentally over-share</td></tr>
-                  <tr><td><strong>MAC</strong> (Mandatory)</td><td>Central admin sets security labels (`Top Secret`, `Confidential`)</td><td>Military Bell-LaPadula / SELinux policies</td><td>No user override possible; rigid admin overhead</td></tr>
-                  <tr><td><strong>RBAC</strong> (Role-Based)</td><td>Permissions mapped to Roles (`Admin`, `Student`), not individuals</td><td>University ERP, AWS IAM Roles</td><td>Scales cleanly; adheres to Least Privilege</td></tr>
-                  <tr><td><strong>ABAC</strong> (Attribute-Based)</td><td>Dynamic policy rules on user/resource/time attributes</td><td>"Allow `dept=HR` ONLY during 09:00–17:00 from VPN"</td><td>Fine-grained context control; complex rules</td></tr>
+                  <tr><td><strong>DAC</strong> (Discretionary)</td><td>Resource owner sets Read/Write/Exec ACLs</td><td>POSIX file <code>chmod 640</code>, Google Drive share</td><td>Flexible, but owners can accidentally over-share</td></tr>
+                  <tr><td><strong>MAC</strong> (Mandatory)</td><td>Central admin sets security labels (<code>Top Secret</code>, <code>Confidential</code>)</td><td>Military Bell-LaPadula / SELinux policies</td><td>No user override possible; rigid admin overhead</td></tr>
+                  <tr><td><strong>RBAC</strong> (Role-Based)</td><td>Permissions mapped to Roles (<code>Admin</code>, <code>Student</code>), not individuals</td><td>University ERP, AWS IAM Roles</td><td>Scales cleanly; adheres to Least Privilege</td></tr>
+                  <tr><td><strong>ABAC</strong> (Attribute-Based)</td><td>Dynamic policy rules on user/resource/time attributes</td><td>"Allow <code>dept=HR</code> ONLY during 09:00–17:00 from VPN"</td><td>Fine-grained context control; complex rules</td></tr>
                 </tbody>
               </table>
             </div>
@@ -969,13 +969,13 @@
             <details open class="solved-box">
               <summary class="solved-head">E3 — Enterprise SSO: Comparing Kerberos (LAN) vs. SAML 2.0 (Cloud Web) &amp; RBAC Check</summary>
               <div class="solved-problem">
-                <strong>Scenario:</strong> A university runs on-premise Windows Active Directory labs alongside cloud LMS portals (`lms.cloud.edu`). Explain why Kerberos handles local lab logins while SAML 2.0 federates cloud access, and verify how RBAC enforces authorization inside the LMS.
+                <strong>Scenario:</strong> A university runs on-premise Windows Active Directory labs alongside cloud LMS portals (<code>lms.cloud.edu</code>). Explain why Kerberos handles local lab logins while SAML 2.0 federates cloud access, and verify how RBAC enforces authorization inside the LMS.
               </div>
               <div class="step">
                 <strong>Stepwise Reasoning:</strong>
-                <span class="step-line">1. <strong>Local Labs (Kerberos / Symmetric KDC):</strong> Desktop clients inside the campus LAN talk directly to the Authentication Server (`AS`) and Ticket-Granting Server (`TGS`) over UDP/TCP port 88 using symmetric AES service tickets (Unit 3 Part 6).</span>
-                <span class="step-line">2. <strong>Cloud Web Portal (SAML 2.0):</strong> External browsers cannot open Kerberos ports across internet NAT firewalls; instead, the cloud SP redirects the user over HTTPS to the campus IdP, receives an XML SAML Assertion signed by `PR_IdP` containing `role=Instructor`, and verifies `PU_IdP` offline.</span>
-                <span class="step-line">3. <strong>Authorization Check (`RBAC`):</strong> Authentication proves `user=prof_sharma`; Authorization evaluates the `role=Instructor` assertion against LMS RBAC rules (allowing grade edits in CS-401 while denying university-wide payroll changes).</span>
+                <span class="step-line">1. <strong>Local Labs (Kerberos / Symmetric KDC):</strong> Desktop clients inside the campus LAN talk directly to the Authentication Server (<code>AS</code>) and Ticket-Granting Server (<code>TGS</code>) over UDP/TCP port 88 using symmetric AES service tickets (Unit 3 Part 6).</span>
+                <span class="step-line">2. <strong>Cloud Web Portal (SAML 2.0):</strong> External browsers cannot open Kerberos ports across internet NAT firewalls; instead, the cloud SP redirects the user over HTTPS to the campus IdP, receives an XML SAML Assertion signed by <code>PR<sub>IdP</sub></code> containing <code>role=Instructor</code>, and verifies <code>PU<sub>IdP</sub></code> offline.</span>
+                <span class="step-line">3. <strong>Authorization Check (<code>RBAC</code>):</strong> Authentication proves <code>user=prof_sharma</code>; Authorization evaluates the <code>role=Instructor</code> assertion against LMS RBAC rules (allowing grade edits in CS-401 while denying university-wide payroll changes).</span>
               </div>
               <div class="final-ans">
                 <div>Result: SAML federates identity across HTTPS origins; RBAC enforces Least Privilege locally inside each SP</div>
@@ -1017,9 +1017,9 @@
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
               <span class="step-line">• <strong>Biometrics:</strong> Automated identity verification measuring unique physiological traits (fingerprint minutiae, iris patterns, facial geometry, retina) or behavioral patterns (typing keystroke rhythm, voice cadence, gait) against an enrolled mathematical feature template.</span>
-              <span class="step-line">• <strong>FAR, FRR &amp; EER:</strong> <em>False Acceptance Rate (FAR)</em> is the fraction of unauthorized imposters wrongly matched as genuine; <em>False Rejection Rate (FRR)</em> is the fraction of genuine users wrongly denied; <em>Equal Error Rate (EER / Crossover Error Rate)</em> is the operating point where $\text{FAR} = \text{FRR}$ (lower EER indicates superior accuracy).</span>
-              <span class="step-line">• <strong>HOTP (RFC 4226):</strong> Event/counter-based One-Time Password computing $\text{HMAC-SHA1}(K, C)$ over an 8-byte synchronized counter $C$, reduced to 6–8 decimal digits via 31-bit <em>Dynamic Truncation</em>.</span>
-              <span class="step-line">• <strong>TOTP (RFC 6238):</strong> Time-based OTP extending HOTP by replacing counter $C$ with current time step $T = \lfloor (t - t_0) / X \rfloor$ (default $X = 30\text{ s}$).</span>
+              <span class="step-line">• <strong>FAR, FRR &amp; EER:</strong> <em>False Acceptance Rate (FAR)</em> is the fraction of unauthorized imposters wrongly matched as genuine; <em>False Rejection Rate (FRR)</em> is the fraction of genuine users wrongly denied; <em>Equal Error Rate (EER / Crossover Error Rate)</em> is the operating point where FAR = FRR (lower EER indicates superior accuracy).</span>
+              <span class="step-line">• <strong>HOTP (RFC 4226):</strong> Event/counter-based One-Time Password computing HMAC-SHA1(K, C) over an 8-byte synchronized counter C, reduced to 6–8 decimal digits via 31-bit <em>Dynamic Truncation</em>.</span>
+              <span class="step-line">• <strong>TOTP (RFC 6238):</strong> Time-based OTP extending HOTP by replacing counter C with current time step T = ⌊ (t - t<sub>0</sub>) / X ⌋ (default X = 30 s).</span>
             </div>
 
             <h3>3. Diagram: Biometrics Threshold Trade-Off (FAR vs. FRR) &amp; HOTP Truncation Pipeline</h3>
@@ -1059,29 +1059,23 @@
 
             <h3>4. Formula Block (Biometrics &amp; RFC 4226/6238 OTP)</h3>
             <div class="formula">
-              Biometrics Error Metrics:
-              <br/>  FAR (%) = (Imposters Falsely Accepted / Total Imposter Trials) × 100
-              <br/>  FRR (%) = (Genuine Users Falsely Rejected / Total Genuine Trials) × 100
-              <br/>  EER     = Point on ROC/DET curve where FAR(τ) == FRR(τ)
-              <br/><br/>HOTP (RFC 4226) &amp; TOTP (RFC 6238):
-              <br/>  TOTP Window Counter:   T = floor((t_unix - t₀) / X)    [standard: t₀ = 0, X = 30 seconds]
-              <br/>  HMAC Digest (20 bytes): HS = HMAC-SHA1(K, C_8bytes)    [or HMAC-SHA256/512 in TOTP]
-              <br/>  Dynamic Offset:        offset = HS[19] &amp; 0x0F          [range 0..15 from low 4 bits of last byte]
-              <br/>  31-Bit Integer Mask:   P = (HS[offset..offset+3] as uint32) &amp; 0x7FFFFFFF  [clears MSB sign bit!]
-              <br/>  d-Digit OTP:           OTP = P mod 10^d                [zero-padded to d=6 or d=8 digits]
+              Biometrics: &nbsp; FAR = Fake Logins Accepted / Total Fake Tries &nbsp;|&nbsp; FRR = Real Users Rejected / Total Real Tries &nbsp;|&nbsp; EER where FAR == FRR<br />
+              TOTP Counter: &nbsp; T = ⌊(t<sub>unix</sub> - t₀) / 30⌋ &nbsp;&nbsp;|&nbsp;&nbsp; HOTP Digest: &nbsp; HS = HMAC-SHA1(K, C)<br />
+              Dynamic Truncation: &nbsp; offset = HS[19] &amp; 0x0F &nbsp;→&nbsp; P = HS[offset..offset+3] &amp; 0x7FFFFFFF &nbsp;→&nbsp; OTP = P mod 10<sup>d</sup><br /><br />
+              <strong>In Simple Words:</strong> To turn a 20-byte HMAC hash into a clean 6-digit phone passcode: read the last nibble (<code>HS[19] &amp; 0x0F</code>) as a byte offset <code>0..15</code>, grab 4 consecutive bytes, clear the top sign bit (<code>&amp; 0x7FFFFFFF</code>) so the integer stays positive, and keep the last 6 digits (<code>mod 10⁶</code>)!
             </div>
 
             <h3>5. Solved Examples (E4 – E6)</h3>
             <details open class="solved-box">
               <summary class="solved-head">E4 — Biometrics FAR, FRR &amp; Threshold Behavior Numerical</summary>
               <div class="solved-problem">
-                <strong>Given:</strong> An enterprise fingerprint gate runs a benchmark across $1,000$ genuine employee attempts (rejecting $25$ valid employees) and $1,000$ unauthorized imposter attempts (accepting $12$ imposters) at threshold $\tau_1$. Compute `FRR`, `FAR`, and state how tightening threshold $\tau_2 &gt; \tau_1$ shifts both rates.
+                <strong>Given:</strong> An enterprise fingerprint gate runs a benchmark across 1,000 genuine employee attempts (rejecting 25 valid employees) and 1,000 unauthorized imposter attempts (accepting 12 imposters) at threshold τ_1. Compute <code>FRR</code>, <code>FAR</code>, and state how tightening threshold τ_2 &gt; τ_1 shifts both rates.
               </div>
               <div class="step">
                 <strong>Step-by-step working:</strong>
-                <span class="step-line">1. False Rejection Rate: $\text{FRR} = \frac{25}{1000} \times 100\% = \mathbf{2.50\%}$.</span>
-                <span class="step-line">2. False Acceptance Rate: $\text{FAR} = \frac{12}{1000} \times 100\% = \mathbf{1.20\%}$.</span>
-                <span class="step-line">3. <strong>Threshold Effect ($\tau_2 &gt; \tau_1$):</strong> Requiring closer feature similarity cuts imposter entry (FAR decreases below $1.20\%$), while simultaneously rejecting more genuine users with slightly dry/shifted fingers (FRR rises above $2.50\%$).</span>
+                <span class="step-line">1. False Rejection Rate: FRR = 25 / 1000 × 100% = <strong>2.50%</strong>.</span>
+                <span class="step-line">2. False Acceptance Rate: FAR = 12 / 1000 × 100% = <strong>1.20%</strong>.</span>
+                <span class="step-line">3. <strong>Threshold Effect (τ_2 &gt; τ_1):</strong> Requiring closer feature similarity cuts imposter entry (FAR decreases below 1.20%), while simultaneously rejecting more genuine users with slightly dry/shifted fingers (FRR rises above 2.50%).</span>
               </div>
               <div class="final-ans">
                 <div>Answer: FRR = 2.50% | FAR = 1.20% | Increasing τ lowers FAR and raises FRR</div>
@@ -1092,18 +1086,18 @@
             <details open class="solved-box">
               <summary class="solved-head">E5 — Official RFC 4226 HOTP Dynamic Truncation Numerical (Verified Appendix D Vector)</summary>
               <div class="solved-problem">
-                <strong>Given:</strong> Shared ASCII secret `K = "12345678901234567890"` and Counter `C = 0` (`0x0000000000000000`) yield the exact 20-byte RFC 4226 HMAC-SHA1 digest: `cc 93 cf 18 50 8d 94 93 4c 64 b6 5d 8b a7 66 7f b7 cd e4 b0`. Compute the 6-digit HOTP code step by step.
+                <strong>Given:</strong> Shared ASCII secret <code>K = "12345678901234567890"</code> and Counter <code>C = 0</code> (<code>0x0000000000000000</code>) yield the exact 20-byte RFC 4226 HMAC-SHA1 digest: <code>cc 93 cf 18 50 8d 94 93 4c 64 b6 5d 8b a7 66 7f b7 cd e4 b0</code>. Compute the 6-digit HOTP code step by step.
               </div>
               <div class="step">
                 <strong>Step-by-step working:</strong>
-                <span class="step-line">1. Inspect the 20th byte `HS[19] = 0xB0` (`1011 0000₂`). Take its lower 4 bits (`& 0x0F`): `offset = 0x0 = 0`.</span>
-                <span class="step-line">2. Extract 4 consecutive bytes starting at index `0` (`HS[0..3]`): `0xCC 93 CF 18`.</span>
-                <span class="step-line">3. Clear the top sign bit (`& 0x7FFFFFFF`) so all implementations yield an identical unsigned 31-bit integer:</span>
-                <span class="step-line">&nbsp;&nbsp;Notice top byte `0xCC = 1100 1100₂`; clearing bit 31 turns `0xCC` into `0x4C` (`0100 1100₂`).</span>
-                <span class="step-line">&nbsp;&nbsp;Result: `0x4C93CF18`.</span>
-                <span class="step-line">4. Convert hex `0x4C93CF18` to decimal:</span>
-                <span class="step-line">&nbsp;&nbsp;$4 \times 16^7 + 12 \times 16^6 + 9 \times 16^5 + 3 \times 16^4 + 12 \times 16^3 + 15 \times 16^2 + 1 \times 16 + 8 = \mathbf{1,284,755,224}$.</span>
-                <span class="step-line">5. Reduce modulo $10^6$ (take last 6 decimal digits): $1,284,755,224 \bmod 1,000,000 = \mathbf{755224}$.</span>
+                <span class="step-line">1. Inspect the 20th byte <code>HS[19] = 0xB0</code> (<code>1011 0000₂</code>). Take its lower 4 bits (<code>& 0x0F</code>): <code>offset = 0x0 = 0</code>.</span>
+                <span class="step-line">2. Extract 4 consecutive bytes starting at index <code>0</code> (<code>HS[0..3]</code>): <code>0xCC 93 CF 18</code>.</span>
+                <span class="step-line">3. Clear the top sign bit (<code>& 0x7FFFFFFF</code>) so all implementations yield an identical unsigned 31-bit integer:</span>
+                <span class="step-line">&nbsp;&nbsp;Notice top byte <code>0xCC = 1100 1100₂</code>; clearing bit 31 turns <code>0xCC</code> into <code>0x4C</code> (<code>0100 1100₂</code>).</span>
+                <span class="step-line">&nbsp;&nbsp;Result: <code>0x4C93CF18</code>.</span>
+                <span class="step-line">4. Convert hex <code>0x4C93CF18</code> to decimal:</span>
+                <span class="step-line">&nbsp;&nbsp;4 × 16<sup>7</sup> + 12 × 16<sup>6</sup> + 9 × 16<sup>5</sup> + 3 × 16<sup>4</sup> + 12 × 16<sup>3</sup> + 15 × 16<sup>2</sup> + 1 × 16 + 8 = <strong>1,284,755,224</strong>.</span>
+                <span class="step-line">5. Reduce modulo 10<sup>6</sup> (take last 6 decimal digits): 1,284,755,224 mod 1,000,000 = <strong>755224</strong>.</span>
               </div>
               <div class="final-ans">
                 <div>Answer: offset = 0 → Masked 31-bit = 1,284,755,224 → 6-Digit HOTP = 755224</div>
@@ -1114,13 +1108,13 @@
             <details open class="solved-box">
               <summary class="solved-head">E6 — RFC 6238 TOTP Counter Window &amp; Remaining Lifetime Numerical</summary>
               <div class="solved-problem">
-                <strong>Given:</strong> A TOTP authenticator app runs with standard $t_0 = 0$ and time step $X = 30\text{ s}$ at Unix timestamp $t = 1,700,000,055\text{ s}$. Calculate the current time-step counter $T$ passed into HMAC and how many seconds remain before the code rotates.
+                <strong>Given:</strong> A TOTP authenticator app runs with standard t<sub>0</sub> = 0 and time step X = 30 s at Unix timestamp t = 1,700,000,055 s. Calculate the current time-step counter T passed into HMAC and how many seconds remain before the code rotates.
               </div>
               <div class="step">
                 <strong>Step-by-step working:</strong>
-                <span class="step-line">1. Integer division by $30$: $1,700,000,055 = (56,666,668 \times 30) + 15$.</span>
-                <span class="step-line">2. Thus time-step counter $T = \lfloor 1,700,000,055 / 30 \rfloor = \mathbf{56,666,668}$ (packed as 8-byte big-endian `0x000000000360B3AC`).</span>
-                <span class="step-line">3. Elapsed seconds inside current 30s bucket = $15\text{ s}$, leaving $30 - 15 = \mathbf{15\text{ seconds}}$ remaining until next code generation! (Servers allow $\pm 1$ window drift tolerance for clock skew.)</span>
+                <span class="step-line">1. Integer division by 30: 1,700,000,055 = (56,666,668 × 30) + 15.</span>
+                <span class="step-line">2. Thus time-step counter T = ⌊ 1,700,000,055 / 30 ⌋ = <strong>56,666,668</strong> (packed as 8-byte big-endian <code>0x000000000360B3AC</code>).</span>
+                <span class="step-line">3. Elapsed seconds inside current 30s bucket = 15 s, leaving 30 - 15 = <strong>15 seconds</strong> remaining until next code generation! (Servers allow ± 1 window drift tolerance for clock skew.)</span>
               </div>
               <div class="final-ans">
                 <div>Answer: TOTP Window Counter T = 56,666,668 | Remaining Validity = 15 seconds</div>
@@ -1130,13 +1124,13 @@
 
             <div class="callout exam-box">
               <span class="callout-head">Exam Tip (Part 3)</span>
-              In Biometrics questions, ALWAYS draw <strong>Fig 3.1A (FAR vs. FRR intersection at EER)</strong> and highlight that biometrics verify identity probabilistically (threshold $\tau$) rather than as revocable secrets. For OTP questions, draw <strong>Fig 3.1B (HOTP/TOTP Dynamic Truncation)</strong> and mention `0x7FFFFFFF` + `mod 10⁶`.
+              In Biometrics questions, ALWAYS draw <strong>Fig 3.1A (FAR vs. FRR intersection at EER)</strong> and highlight that biometrics verify identity probabilistically (threshold τ) rather than as revocable secrets. For OTP questions, draw <strong>Fig 3.1B (HOTP/TOTP Dynamic Truncation)</strong> and mention <code>0x7FFFFFFF</code> + <code>mod 10⁶</code>.
             </div>
 
             <div class="callout mistake-box">
               <span class="callout-head">Common Mistakes (Part 3)</span>
               <span class="step-line">1. Confusing FAR (imposter wrongly accepted — security risk!) with FRR (valid user wrongly blocked — usability friction!).</span>
-              <span class="step-line">2. Forgetting the `& 0x7FFFFFFF` sign-bit mask in RFC 4226 Dynamic Truncation (`0xCC93CF18` becomes negative `-862728424` in signed 32-bit math unless masked!).</span>
+              <span class="step-line">2. Forgetting the <code>& 0x7FFFFFFF</code> sign-bit mask in RFC 4226 Dynamic Truncation (<code>0xCC93CF18</code> becomes negative <code>-862728424</code> in signed 32-bit math unless masked!).</span>
             </div>
           </article>
 
@@ -1155,16 +1149,16 @@
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
               <span class="callout-head">Beginner Analogy</span>
-              Before open authorization standards existed, giving a third-party printing app access to vacation photos meant handing over an actual cloud password—letting that app delete the entire drive! <strong>OAuth 2.0</strong> works like a hotel valet key: the car owner (`Resource Owner`) authenticates directly with the security desk (`Authorization Server`), which hands the valet app (`Client`) a restricted temporary <strong>Access Token</strong> scoped strictly to driving (`scope=read:photos`) without ever revealing the master key! Adding <strong>OpenID Connect (OIDC)</strong> atop OAuth 2.0 adds a signed identity card (a **JWT ID Token**) confirming exactly <em>who</em> signed in.
+              Before open authorization standards existed, giving a third-party printing app access to vacation photos meant handing over an actual cloud password—letting that app delete the entire drive! <strong>OAuth 2.0</strong> works like a hotel valet key: the car owner (<code>Resource Owner</code>) authenticates directly with the security desk (<code>Authorization Server</code>), which hands the valet app (<code>Client</code>) a restricted temporary <strong>Access Token</strong> scoped strictly to driving (<code>scope=read:photos</code>) without ever revealing the master key! Adding <strong>OpenID Connect (OIDC)</strong> atop OAuth 2.0 adds a signed identity card (a **JWT ID Token**) confirming exactly <em>who</em> signed in.
             </div>
 
             <h3>2. Formal Definitions</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
               <span class="step-line">• <strong>OAuth 2.0 (RFC 6749):</strong> An open <em>authorization</em> framework allowing a user (<em>Resource Owner</em>) to grant a third-party application (<em>Client</em>) limited, revocable, scoped access to resources hosted on a <em>Resource Server</em> via tokens issued by an <em>Authorization Server</em>—without sharing credentials.</span>
-              <span class="step-line">• <strong>Authorization Code Flow + PKCE (RFC 7636):</strong> Recommended OAuth 2.0 flow pairing a short-lived authorization code with <em>Proof Key for Code Exchange (PKCE)</em>: client generates secret `code_verifier`, hashes it into `code_challenge = Base64URL(SHA256(code_verifier))`, and proves ownership during token exchange.</span>
-              <span class="step-line">• <strong>OpenID Connect (OIDC):</strong> A thin interoperable <em>authentication</em> layer built strictly on top of OAuth 2.0, returning a cryptographically signed <strong>ID Token</strong> in <strong>JSON Web Token (JWT)</strong> format (`Header.Payload.Signature`) alongside the OAuth Access Token.</span>
-              <span class="step-line">• <strong>JSON Web Token (JWT — RFC 7519):</strong> A compact Base64URL-encoded token consisting of three dot-separated segments (`Header.Payload.Signature`) signed via HMAC (`HS256`) or asymmetric RSA/ECDSA (`RS256` / `ES256`).</span>
+              <span class="step-line">• <strong>Authorization Code Flow + PKCE (RFC 7636):</strong> Recommended OAuth 2.0 flow pairing a short-lived authorization code with <em>Proof Key for Code Exchange (PKCE)</em>: client generates secret <code>code_verifier</code>, hashes it into <code>code_challenge = Base64URL(SHA256(code_verifier))</code>, and proves ownership during token exchange.</span>
+              <span class="step-line">• <strong>OpenID Connect (OIDC):</strong> A thin interoperable <em>authentication</em> layer built strictly on top of OAuth 2.0, returning a cryptographically signed <strong>ID Token</strong> in <strong>JSON Web Token (JWT)</strong> format (<code>Header.Payload.Signature</code>) alongside the OAuth Access Token.</span>
+              <span class="step-line">• <strong>JSON Web Token (JWT — RFC 7519):</strong> A compact Base64URL-encoded token consisting of three dot-separated segments (<code>Header.Payload.Signature</code>) signed via HMAC (<code>HS256</code>) or asymmetric RSA/ECDSA (<code>RS256</code> / <code>ES256</code>).</span>
             </div>
 
             <h3>3. Diagram: OAuth 2.0 Authorization Code + PKCE &amp; OIDC ID Token Flow</h3>
@@ -1210,35 +1204,32 @@
                 <thead><tr><th>Feature</th><th>SAML 2.0</th><th>OAuth 2.0 (Pure)</th><th>OpenID Connect (OIDC)</th></tr></thead>
                 <tbody>
                   <tr><td><strong>Primary Purpose</strong></td><td>Authentication + Enterprise SSO</td><td><strong>Delegated Authorization</strong> (APIs)</td><td><strong>Authentication</strong> + SSO atop OAuth 2.0</td></tr>
-                  <tr><td><strong>Token / Format</strong></td><td>Signed XML Assertions</td><td>Opaque or JWT Access/Refresh Tokens</td><td>Signed <strong>JWT ID Token</strong> (`Header.Payload.Sig`)</td></tr>
+                  <tr><td><strong>Token / Format</strong></td><td>Signed XML Assertions</td><td>Opaque or JWT Access/Refresh Tokens</td><td>Signed <strong>JWT ID Token</strong> (<code>Header.Payload.Sig</code>)</td></tr>
                   <tr><td><strong>Transport Style</strong></td><td>Browser XML POST / Redirect</td><td>HTTPS REST + JSON</td><td>HTTPS REST + JSON (mobile &amp; SPA friendly!)</td></tr>
-                  <tr><td><strong>Deprecated / Risk Note</strong></td><td>Requires strict XML Signature wrapping guards</td><td>Legacy <em>Implicit Flow</em> deprecated; enforce <strong>PKCE</strong></td><td>Verify `iss`, `aud`, `exp`, `nonce`, and `RS256/ES256` sig</td></tr>
+                  <tr><td><strong>Deprecated / Risk Note</strong></td><td>Requires strict XML Signature wrapping guards</td><td>Legacy <em>Implicit Flow</em> deprecated; enforce <strong>PKCE</strong></td><td>Verify <code>iss</code>, <code>aud</code>, <code>exp</code>, <code>nonce</code>, and <code>RS256/ES256</code> sig</td></tr>
                 </tbody>
               </table>
             </div>
 
             <h3>5. Formula Block (PKCE S256 &amp; JWT Validation)</h3>
             <div class="formula">
-              PKCE S256 (RFC 7636):
-              <br/>  code_verifier  = 43–128 high-entropy random chars ([A-Z, a-z, 0-9, '-', '.', '_', '~'])
-              <br/>  code_challenge = Base64URL_NoPad( SHA-256(ASCII(code_verifier)) )
-              <br/><br/>JWT / OIDC ID Token Verification:
-              <br/>  JWT = Base64URL(Header) || "." || Base64URL(Payload) || "." || Base64URL(Sig)
-              <br/>  Verify Sig over "Header.Payload" using IdP JWKS public key + check iss, aud, exp, nonce
+              PKCE S256: &nbsp; code_challenge = Base64URL( SHA-256(code_verifier) )<br />
+              OIDC JWT: &nbsp; Header . Payload . Signature &nbsp;(verify IdP signature + check iss, aud, exp, nonce)<br /><br />
+              <strong>In Simple Words:</strong> Before opening login, the mobile app invents a secret string (<code>code_verifier</code>) and sends only its one-way hash (<code>code_challenge</code>). Later when swapping the callback code for tokens, revealing the original verifier proves the exact same app that started login is finishing it!
             </div>
 
             <h3>6. Solved Examples (E7 – E8)</h3>
             <details open class="solved-box">
-              <summary class="solved-head">E7 — RFC 7636 PKCE `S256` Challenge Vector &amp; Interception Defense</summary>
+              <summary class="solved-head">E7 — RFC 7636 PKCE <code>S256</code> Challenge Vector &amp; Interception Defense</summary>
               <div class="solved-problem">
-                <strong>Given:</strong> A mobile app generates PKCE verifier `V = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"` (`43` chars, RFC 7636 Appendix B standard vector). Explain how `code_challenge` is computed and what happens if a rogue app intercepts `code` on the redirect URI.
+                <strong>Given:</strong> A mobile app generates PKCE verifier <code>V = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"</code> (<code>43</code> chars, RFC 7636 Appendix B standard vector). Explain how <code>code_challenge</code> is computed and what happens if a rogue app intercepts <code>code</code> on the redirect URI.
               </div>
               <div class="step">
                 <strong>Step-by-step working:</strong>
-                <span class="step-line">1. Hash raw ASCII bytes of `V` via SHA-256 (`E9` engine from Unit 3) → 32 binary bytes.</span>
-                <span class="step-line">2. Encode those 32 bytes in URL-safe Base64 without `=` padding (`+ → -`, `/ → _`):</span>
-                <span class="step-line">&nbsp;&nbsp;`code_challenge = E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM`.</span>
-                <span class="step-line">3. Step 1 sends ONLY `code_challenge` (`method=S256`). Even if a rogue app hijacks the redirect URI `code` in Step 2, the attacker lacks the original random secret `V` (`43` high-entropy chars)! When submitting `code` to `/token`, the Authorization Server computes `Base64URL(SHA256(submitted_V))`, fails to match `code_challenge`, and rejects token issuance!</span>
+                <span class="step-line">1. Hash raw ASCII bytes of <code>V</code> via SHA-256 (<code>E9</code> engine from Unit 3) → 32 binary bytes.</span>
+                <span class="step-line">2. Encode those 32 bytes in URL-safe Base64 without <code>=</code> padding (<code>+ → -</code>, <code>/ → _</code>):</span>
+                <span class="step-line">&nbsp;&nbsp;<code>code_challenge = E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM</code>.</span>
+                <span class="step-line">3. Step 1 sends ONLY <code>code_challenge</code> (<code>method=S256</code>). Even if a rogue app hijacks the redirect URI <code>code</code> in Step 2, the attacker lacks the original random secret <code>V</code> (<code>43</code> high-entropy chars)! When submitting <code>code</code> to <code>/token</code>, the Authorization Server computes <code>Base64URL(SHA256(submitted_V))</code>, fails to match <code>code_challenge</code>, and rejects token issuance!</span>
               </div>
               <div class="final-ans">
                 <div>Answer: code_challenge = E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM | Rogue code rejected</div>
@@ -1249,29 +1240,29 @@
             <details open class="solved-box">
               <summary class="solved-head">E8 — Distinguishing OAuth Access Token Misuse vs. Verified OIDC ID Token Login</summary>
               <div class="solved-problem">
-                <strong>Scenario:</strong> A developer tries logging users in purely by checking whether `GET /userinfo` succeeded with an OAuth Access Token instead of verifying an OIDC JWT ID Token (`aud`, `iss`, `nonce`, signature). Identify the security risk and show how OIDC closes it.
+                <strong>Scenario:</strong> A developer tries logging users in purely by checking whether <code>GET /userinfo</code> succeeded with an OAuth Access Token instead of verifying an OIDC JWT ID Token (<code>aud</code>, <code>iss</code>, <code>nonce</code>, signature). Identify the security risk and show how OIDC closes it.
               </div>
               <div class="step">
                 <strong>Stepwise Reasoning:</strong>
-                <span class="step-line">1. Because OAuth Access Tokens lack an explicit intended-client audience (`aud`) claim for login authentication, an attacker can take an Access Token issued to <em>EvilApp</em> by the same IdP and inject it into <em>TargetApp</em> (`confused deputy` token substitution!).</span>
-                <span class="step-line">2. OIDC fixes this cleanly by issuing a signed JWT <strong>ID Token</strong> explicitly carrying `"iss": "https://idp.example"`, `"sub": "user_42"`, `"aud": "TargetApp_ClientID"`, `"exp": ...`, and `"nonce": ...`.</span>
-                <span class="step-line">3. <em>TargetApp</em> verifies the `RS256`/`ES256` signature via IdP's published JWKS public key AND asserts `"aud" == TargetApp_ClientID`, instantly blocking token replay from other apps!</span>
+                <span class="step-line">1. Because OAuth Access Tokens lack an explicit intended-client audience (<code>aud</code>) claim for login authentication, an attacker can take an Access Token issued to <em>EvilApp</em> by the same IdP and inject it into <em>TargetApp</em> (<code>confused deputy</code> token substitution!).</span>
+                <span class="step-line">2. OIDC fixes this cleanly by issuing a signed JWT <strong>ID Token</strong> explicitly carrying <code>"iss": "https://idp.example"</code>, <code>"sub": "user_42"</code>, <code>"aud": "TargetApp_ClientID"</code>, <code>"exp": ...</code>, and <code>"nonce": ...</code>.</span>
+                <span class="step-line">3. <em>TargetApp</em> verifies the <code>RS256</code>/<code>ES256</code> signature via IdP's published JWKS public key AND asserts <code>"aud" == TargetApp_ClientID</code>, instantly blocking token replay from other apps!</span>
               </div>
               <div class="final-ans">
-                <div>Result: Always validate signed OIDC ID Token claims (`iss`, `aud`, `exp`, `nonce`) for authentication; reserve Access Tokens strictly for API scopes</div>
-                <div>Check: Uses `state` CSRF binding + `nonce` replay binding ✓</div>
+                <div>Result: Always validate signed OIDC ID Token claims (<code>iss</code>, <code>aud</code>, <code>exp</code>, <code>nonce</code>) for authentication; reserve Access Tokens strictly for API scopes</div>
+                <div>Check: Uses <code>state</code> CSRF binding + <code>nonce</code> replay binding ✓</div>
               </div>
             </details>
 
             <div class="callout exam-box">
               <span class="callout-head">Exam Tip (Part 4)</span>
-              In any 10-mark Open Authentication Standards answer, draw <strong>Fig 4.1 (Auth Code + PKCE Flow)</strong>, name all 4 OAuth roles (`Resource Owner`, `Client`, `Authorization Server`, `Resource Server`), explain WHY OAuth is authorization whereas OIDC adds JWT authentication, and include the OAuth/OIDC/SAML comparison table!
+              In any 10-mark Open Authentication Standards answer, draw <strong>Fig 4.1 (Auth Code + PKCE Flow)</strong>, name all 4 OAuth roles (<code>Resource Owner</code>, <code>Client</code>, <code>Authorization Server</code>, <code>Resource Server</code>), explain WHY OAuth is authorization whereas OIDC adds JWT authentication, and include the OAuth/OIDC/SAML comparison table!
             </div>
 
             <div class="callout mistake-box">
               <span class="callout-head">Common Mistakes (Part 4)</span>
               <span class="step-line">1. Calling OAuth 2.0 an authentication protocol (Pure OAuth 2.0 only delegates authorization scopes; <strong>OIDC</strong> adds the authentication identity layer).</span>
-              <span class="step-line">2. Failing to require `state` (prevents Login CSRF) or `PKCE` (prevents Authorization Code interception) or forgetting to verify JWT signatures against `alg=none` spoofing.</span>
+              <span class="step-line">2. Failing to require <code>state</code> (prevents Login CSRF) or <code>PKCE</code> (prevents Authorization Code interception) or forgetting to verify JWT signatures against <code>alg=none</code> spoofing.</span>
             </div>
           </article>
 
@@ -1290,7 +1281,7 @@
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
               <span class="callout-head">Beginner Analogy</span>
-              Plain TCP carries web traffic like clear glass pipes anyone on the wire can read or alter. <strong>Secure Sockets Layer (SSL)</strong>—and its modern IETF successor <strong>Transport Layer Security (TLS)</strong>—wraps an armored, tamper-proof tunnel directly between TCP and HTTP (creating `HTTPS`). Every session starts with a rapid introduction and certificate handshake (like checking a server's notarized passport and agreeing on a fresh shared cipher key), after which the <strong>Record Protocol</strong> chops, seals (HMAC/AEAD), and encrypts every web packet transparently.
+              Plain TCP carries web traffic like clear glass pipes anyone on the wire can read or alter. <strong>Secure Sockets Layer (SSL)</strong>—and its modern IETF successor <strong>Transport Layer Security (TLS)</strong>—wraps an armored, tamper-proof tunnel directly between TCP and HTTP (creating <code>HTTPS</code>). Every session starts with a rapid introduction and certificate handshake (like checking a server's notarized passport and agreeing on a fresh shared cipher key), after which the <strong>Record Protocol</strong> chops, seals (HMAC/AEAD), and encrypts every web packet transparently.
             </div>
 
             <h3>2. Formal Definitions &amp; Protocol Stack</h3>
@@ -1298,7 +1289,7 @@
               <span class="callout-head">Exam-Ready Definitions</span>
               <span class="step-line">• <strong>SSL / TLS:</strong> A transport-layer cryptographic protocol family sitting directly above TCP and below application protocols (HTTP, SMTP, IMAP) providing end-to-end <em>Confidentiality</em>, <em>Data Integrity</em>, and <em>Server (and optional Mutual Client) Authentication</em>.</span>
               <span class="step-line">• <strong>SSL/TLS Record Protocol:</strong> Lower SSL sub-layer encapsulating all higher handshake and application data through fragmentation, optional compression (removed in TLS 1.3), MAC/AEAD authentication, symmetric encryption, and a 5-byte Record Header.</span>
-              <span class="step-line">• <strong>SSL/TLS Handshake Protocol:</strong> Upper sub-layer negotiating protocol version, cipher suite, X.509 certificate verification, and shared secret derivation (`Pre-Master` → `Master Secret` → `Session Keys`) before application bytes flow.</span>
+              <span class="step-line">• <strong>SSL/TLS Handshake Protocol:</strong> Upper sub-layer negotiating protocol version, cipher suite, X.509 certificate verification, and shared secret derivation (<code>Pre-Master</code> → <code>Master Secret</code> → <code>Session Keys</code>) before application bytes flow.</span>
             </div>
 
             <h3>3. Diagram: SSL/TLS Layered Architecture &amp; Handshake Comparison (TLS 1.2 vs. TLS 1.3)</h3>
@@ -1350,36 +1341,32 @@
 
             <h3>4. Record Protocol Steps &amp; Key Derivation</h3>
             <ol>
-              <li><strong>Fragmentation:</strong> Splits outgoing application messages into blocks $\le 2^{14}$ bytes (16,384 B).</li>
-              <li><strong>Compression (Optional in Legacy SSL / Removed in TLS 1.3):</strong> Compressing before encrypting leaked plaintext via size differences (`CRIME` attack), hence TLS 1.3 prohibits record compression.</li>
-              <li><strong>Authenticate &amp; Encrypt:</strong> Legacy TLS 1.2 computes HMAC + encrypts (`AES-CBC`) or uses AEAD (`AES-GCM`); TLS 1.3 mandates exclusively AEAD ciphers (`AES-GCM`, `ChaCha20-Poly1305`).</li>
-              <li><strong>Record Header (5 bytes):</strong> Prepends `ContentType (1B)` + `Version (2B)` + `PayloadLength (2B)`.</li>
+              <li><strong>Fragmentation:</strong> Splits outgoing application messages into blocks ≤ 2<sup>14</sup> bytes (16,384 B).</li>
+              <li><strong>Compression (Optional in Legacy SSL / Removed in TLS 1.3):</strong> Compressing before encrypting leaked plaintext via size differences (<code>CRIME</code> attack), hence TLS 1.3 prohibits record compression.</li>
+              <li><strong>Authenticate &amp; Encrypt:</strong> Legacy TLS 1.2 computes HMAC + encrypts (<code>AES-CBC</code>) or uses AEAD (<code>AES-GCM</code>); TLS 1.3 mandates exclusively AEAD ciphers (<code>AES-GCM</code>, <code>ChaCha20-Poly1305</code>).</li>
+              <li><strong>Record Header (5 bytes):</strong> Prepends <code>ContentType (1B)</code> + <code>Version (2B)</code> + <code>PayloadLength (2B)</code>.</li>
             </ol>
 
             <h3>5. Formula Block (Record Padding &amp; Key Hierarchy)</h3>
             <div class="formula">
-              SSL/TLS CBC Record Size:
-              <br/>  PrePadBytes = Plaintext_Bytes + MAC_Bytes     [e.g., 20B for HMAC-SHA1, 32B for HMAC-SHA256]
-              <br/>  PadBytes    = BlockSize - (PrePadBytes mod BlockSize)    [1 .. BlockSize bytes; always ≥ 1 byte!]
-              <br/>  WireBytes   = Header(5B) + [ExplicitIV(16B if TLS 1.2 CBC)] + PrePadBytes + PadBytes
-              <br/><br/>Key Derivation Flow (TLS 1.2):
-              <br/>  Pre-Master Secret (48B RSA / ECDHE shared) + ClientRandom + ServerRandom
-              <br/>    → PRF → 48-Byte Master Secret → Expanded Key Block (Client/Server Write Keys + MACs + IVs)
+              SSL/TLS CBC Record Size: &nbsp; PrePad = Plaintext + MAC &nbsp;|&nbsp; Pad = BlockSize - (PrePad mod BlockSize) [≥1B]<br />
+              Total Wire Size = Header(5B) + [ExplicitIV(16B in TLS 1.2 CBC)] + PrePad + Pad<br /><br />
+              <strong>In Simple Words:</strong> TLS packs web data like a sealed parcel: glue the authentication tag (<code>MAC</code>) onto the message, add <code>1..16</code> padding bytes so it fits cleanly inside 16-byte AES blocks (adding a full 16B pad if already aligned so decoding never confuses real data with padding!), then add the 5-byte TLS record header.
             </div>
 
             <h3>6. Solved Examples (E9 – E10)</h3>
             <details open class="solved-box">
               <summary class="solved-head">E9 — Computing Exact SSL/TLS Record Padding &amp; Final Wire Length</summary>
               <div class="solved-problem">
-                <strong>Given:</strong> A 200-byte HTTP application chunk is protected under AES-128-CBC (`BlockSize = 16 B`) with HMAC-SHA1 (`20 B`). Calculate the mandatory padding bytes and total wire size (both classic SSL/TLS 1.0 format without explicit IV and TLS 1.2 explicit-IV CBC format).
+                <strong>Given:</strong> A 200-byte HTTP application chunk is protected under AES-128-CBC (<code>BlockSize = 16 B</code>) with HMAC-SHA1 (<code>20 B</code>). Calculate the mandatory padding bytes and total wire size (both classic SSL/TLS 1.0 format without explicit IV and TLS 1.2 explicit-IV CBC format).
               </div>
               <div class="step">
                 <strong>Step-by-step working:</strong>
-                <span class="step-line">1. Sum application payload + MAC: $200 + 20 = \mathbf{220\text{ bytes}}$.</span>
-                <span class="step-line">2. Remainder modulo 16: $220 = 13 \times 16 + 12$ ($220 \bmod 16 = 12$).</span>
-                <span class="step-line">3. Remaining padding bytes needed to reach next multiple of 16 ($224$): $16 - 12 = \mathbf{4\text{ bytes}}$ (`03 03 03 03`).</span>
-                <span class="step-line">4. Encrypted ciphertext body = $220 + 4 = 224\text{ bytes}$.</span>
-                <span class="step-line">5. Add 5-byte TLS Record Header: $224 + 5 = \mathbf{229\text{ bytes}}$ (or $229 + 16 = \mathbf{245\text{ bytes}}$ in TLS 1.2 CBC which prepends a 16-byte explicit IV).</span>
+                <span class="step-line">1. Sum application payload + MAC: 200 + 20 = <strong>220 bytes</strong>.</span>
+                <span class="step-line">2. Remainder modulo 16: 220 = 13 × 16 + 12 (220 mod 16 = 12).</span>
+                <span class="step-line">3. Remaining padding bytes needed to reach next multiple of 16 (224): 16 - 12 = <strong>4 bytes</strong> (<code>03 03 03 03</code>).</span>
+                <span class="step-line">4. Encrypted ciphertext body = 220 + 4 = 224 bytes.</span>
+                <span class="step-line">5. Add 5-byte TLS Record Header: 224 + 5 = <strong>229 bytes</strong> (or 229 + 16 = <strong>245 bytes</strong> in TLS 1.2 CBC which prepends a 16-byte explicit IV).</span>
               </div>
               <div class="final-ans">
                 <div>Answer: 4 Padding Bytes → 229 Bytes (SSL/TLS 1.0) or 245 Bytes (TLS 1.2 Explicit-IV CBC)</div>
@@ -1390,13 +1377,13 @@
             <details open class="solved-box">
               <summary class="solved-head">E10 — Conceptual Case: Why TLS 1.3 Deprecated SSLv3, RSA Key Transport &amp; Compression</summary>
               <div class="solved-problem">
-                <strong>Scenario:</strong> Compare how SSLv3 / legacy TLS 1.2 behaved versus TLS 1.3 (RFC 8446) on handshake latency, Forward Secrecy, and side-channel resilience (`POODLE`, `CRIME`, `Heartbleed`/key leak).
+                <strong>Scenario:</strong> Compare how SSLv3 / legacy TLS 1.2 behaved versus TLS 1.3 (RFC 8446) on handshake latency, Forward Secrecy, and side-channel resilience (<code>POODLE</code>, <code>CRIME</code>, <code>Heartbleed</code>/key leak).
               </div>
               <div class="step">
                 <strong>Stepwise Reasoning:</strong>
-                <span class="step-line">1. <strong>Forward Secrecy:</strong> Legacy RSA Key Transport (`E(PU_server, PreMaster)`) lacked PFS—leaking the server's private key decrypted years of recorded traffic. TLS 1.3 removes RSA key transport completely, mandating ephemeral `ECDHE` / `DHE`.</span>
-                <span class="step-line">2. <strong>AEAD over MAC-then-Encrypt-CBC:</strong> SSLv3/TLS CBC padding suffered padding-oracle timing/error attacks (`POODLE`, `Lucky13`). TLS 1.3 requires AEAD (`AES-GCM` / `ChaCha20-Poly1305`), tying integrity tag and encryption atomically.</span>
-                <span class="step-line">3. <strong>Latency Drop:</strong> Speculatively sending the client `ECDHE key_share` directly inside `ClientHello` reduces setup from `2-RTT` down to `1-RTT` (or `0-RTT` resumption).</span>
+                <span class="step-line">1. <strong>Forward Secrecy:</strong> Legacy RSA Key Transport (<code>E(PU<sub>server</sub>, PreMaster)</code>) lacked PFS—leaking the server's private key decrypted years of recorded traffic. TLS 1.3 removes RSA key transport completely, mandating ephemeral <code>ECDHE</code> / <code>DHE</code>.</span>
+                <span class="step-line">2. <strong>AEAD over MAC-then-Encrypt-CBC:</strong> SSLv3/TLS CBC padding suffered padding-oracle timing/error attacks (<code>POODLE</code>, <code>Lucky13</code>). TLS 1.3 requires AEAD (<code>AES-GCM</code> / <code>ChaCha20-Poly1305</code>), tying integrity tag and encryption atomically.</span>
+                <span class="step-line">3. <strong>Latency Drop:</strong> Speculatively sending the client <code>ECDHE key_share</code> directly inside <code>ClientHello</code> reduces setup from <code>2-RTT</code> down to <code>1-RTT</code> (or <code>0-RTT</code> resumption).</span>
               </div>
               <div class="final-ans">
                 <div>Result: TLS 1.3 simultaneously tightens cryptography (mandatory PFS + AEAD) AND halves handshake round trips</div>
@@ -1406,7 +1393,7 @@
 
             <div class="callout exam-box">
               <span class="callout-head">Exam Tip (Part 5)</span>
-              Exams always ask for the **SSL/TLS Protocol Stack + Handshake Sequence**! Draw <strong>Fig 5.1</strong> clearly labeling Record vs. Handshake vs. ChangeCipherSpec vs. Alert, explain Pre-Master → Master Secret → Session Key derivation, and contrast TLS 1.2 (`2-RTT`) vs. TLS 1.3 (`1-RTT`, PFS mandatory).
+              Exams always ask for the **SSL/TLS Protocol Stack + Handshake Sequence**! Draw <strong>Fig 5.1</strong> clearly labeling Record vs. Handshake vs. ChangeCipherSpec vs. Alert, explain Pre-Master → Master Secret → Session Key derivation, and contrast TLS 1.2 (<code>2-RTT</code>) vs. TLS 1.3 (<code>1-RTT</code>, PFS mandatory).
             </div>
 
             <div class="callout mistake-box">
@@ -1431,7 +1418,7 @@
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
               <span class="callout-head">Beginner Analogy</span>
-              Web TLS protects emails only while flying between mail servers—leaving messages readable inside third-party mail inboxes. Created by Phil Zimmermann in 1991, <strong>Pretty Good Privacy (PGP)</strong> provides <strong>end-to-end security directly from Alice's computer to Bob's computer</strong> without needing any corporate central Certificate Authority! PGP signs the email, shrinks it via ZIP compression, locks it with a one-time symmetric session key sealed inside Bob's public key, and translates binary ciphertext into printable text (`Radix-64`) so any text-only email server delivers it undamaged.
+              Web TLS protects emails only while flying between mail servers—leaving messages readable inside third-party mail inboxes. Created by Phil Zimmermann in 1991, <strong>Pretty Good Privacy (PGP)</strong> provides <strong>end-to-end security directly from Alice's computer to Bob's computer</strong> without needing any corporate central Certificate Authority! PGP signs the email, shrinks it via ZIP compression, locks it with a one-time symmetric session key sealed inside Bob's public key, and translates binary ciphertext into printable text (<code>Radix-64</code>) so any text-only email server delivers it undamaged.
             </div>
 
             <h3>2. Formal Definitions &amp; Five Core PGP Services</h3>
@@ -1439,17 +1426,17 @@
               <span class="callout-head">Exam-Ready Definitions</span>
               <span class="step-line">• <strong>Pretty Good Privacy (PGP / OpenPGP RFC 4880):</strong> An open hybrid cryptographic system providing end-to-end confidentiality, digital signature authentication, ZIP compression, email Radix-64 compatibility, and segmentation for electronic mail and file storage using a decentralized <em>Web of Trust</em>.</span>
               <span class="step-line">• <strong>PGP Key Rings:</strong> Two local files maintained by every PGP node: the <em>Public Key Ring</em> (storing peer public keys, User IDs, Owner Trust, and Key Legitimacy) and the <em>Private Key Ring</em> (storing the user's own encrypted private keys locked under a salted SHA passphrase hash).</span>
-              <span class="step-line">• <strong>Web of Trust:</strong> Decentralized public-key verification model where users directly sign each other's keys (computing Key Legitimacy from accumulated `Marginal` / `Complete` Owner Trust weights) rather than trusting a single root CA hierarchy.</span>
+              <span class="step-line">• <strong>Web of Trust:</strong> Decentralized public-key verification model where users directly sign each other's keys (computing Key Legitimacy from accumulated <code>Marginal</code> / <code>Complete</code> Owner Trust weights) rather than trusting a single root CA hierarchy.</span>
             </div>
 
             <div class="table-scroll">
               <table>
                 <thead><tr><th>PGP Service</th><th>Algorithms Typically Used</th><th>Why Placed at This Exact Pipeline Stage</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>1. Authentication (Sign)</strong></td><td>SHA-256 / SHA-1 + RSA / DSS (`PR_A`)</td><td>Runs <strong>FIRST</strong> on uncompressed plaintext so recipient checks signature directly without re-running ZIP.</td></tr>
-                  <tr><td><strong>2. Confidentiality</strong></td><td>AES / CAST-128 / IDEA + RSA/ElGamal (`PU_B`)</td><td>One-time 128/256-bit session key encrypts compressed stream (`K_s` sealed with `PU_B`).</td></tr>
+                  <tr><td><strong>1. Authentication (Sign)</strong></td><td>SHA-256 / SHA-1 + RSA / DSS (<code>PR<sub>A</sub></code>)</td><td>Runs <strong>FIRST</strong> on uncompressed plaintext so recipient checks signature directly without re-running ZIP.</td></tr>
+                  <tr><td><strong>2. Confidentiality</strong></td><td>AES / CAST-128 / IDEA + RSA/ElGamal (<code>PU<sub>B</sub></code>)</td><td>One-time 128/256-bit session key encrypts compressed stream (<code>K<sub>s</sub></code> sealed with <code>PU<sub>B</sub></code>).</td></tr>
                   <tr><td><strong>3. Compression</strong></td><td>ZIP (RFC 1951 DEFLATE)</td><td>Runs <strong>AFTER Sign, BEFORE Encrypt</strong> (ciphertext is incompressible random noise, AND shrinking removes statistical redundancy before encryption!).</td></tr>
-                  <tr><td><strong>4. Email Compatibility</strong></td><td><strong>Radix-64 (Base64 + CRC-24)</strong></td><td>Maps arbitrary 8-bit binary bytes into printable 6-bit ASCII (`A-Z, a-z, 0-9, +, /`) across legacy 7-bit SMTP links (`33%` size growth).</td></tr>
+                  <tr><td><strong>4. Email Compatibility</strong></td><td><strong>Radix-64 (Base64 + CRC-24)</strong></td><td>Maps arbitrary 8-bit binary bytes into printable 6-bit ASCII (<code>A-Z, a-z, 0-9, +, /</code>) across legacy 7-bit SMTP links (<code>33%</code> size growth).</td></tr>
                   <tr><td><strong>5. Segmentation</strong></td><td>Split / Reassemble at block limit</td><td>Divides oversized Radix-64 outputs below RFC 822 / SMTP server line-size caps (typically ~50,000 bytes).</td></tr>
                 </tbody>
               </table>
@@ -1496,29 +1483,28 @@
 
             <h3>4. Formula Block (Radix-64 Bit Expansion &amp; PGP Size Ratio)</h3>
             <div class="formula">
-              Radix-64 (Base64) Encoding:
-              <br/>  Every 3 Binary Bytes (24 bits)  →  4 Printable ASCII Characters (6 bits each)
-              <br/>  Size Expansion Ratio            =  4 / 3 ≈ 1.333  (+33.3% inflation)
-              <br/>  Net Output After ZIP (ratio c)  =  Original_Size × c × (4 / 3)
+              Radix-64 Encoding: &nbsp; 3 Raw Bytes (24 bits) → 4 Printable Characters (6 bits each) &nbsp;|&nbsp; Expansion = 4/3 (+33.3%)<br />
+              Net Email Size = Original_Size × ZIP_Ratio × (4 / 3)<br /><br />
+              <strong>In Simple Words:</strong> Legacy email gateways break raw binary bytes, so PGP converts every 24 raw bits (<code>3 bytes × 8</code>) into four safe 6-bit alphabet letters (<code>4 × 6 = 24</code>). Because 3 bytes become 4 characters, email output expands by one-third (<code>+33.3%</code>)—which running ZIP compression right before encryption shrinks down!
             </div>
 
             <h3>5. Solved Examples (E11 – E12)</h3>
             <details open class="solved-box">
               <summary class="solved-head">E11 — PGP Radix-64 Manual Encoding ("PGP" → "UEdQ") &amp; Net Compressed Size</summary>
               <div class="solved-problem">
-                <strong>Given:</strong> (a) Manually convert the 3-character ASCII block `"PGP"` (`'P'=0x50, 'G'=0x47, 'P'=0x50`) into PGP Radix-64 (Base64 alphabet: `0–25=A–Z, 26–51=a–z, 52–61=0–9, 62=+, 63=/`). (b) Calculate final Radix-64 email size for a $120\text{ KB}$ document achieving $50\%$ ZIP compression.
+                <strong>Given:</strong> (a) Manually convert the 3-character ASCII block <code>"PGP"</code> (<code>'P'=0x50, 'G'=0x47, 'P'=0x50</code>) into PGP Radix-64 (Base64 alphabet: <code>0–25=A–Z, 26–51=a–z, 52–61=0–9, 62=+, 63=/</code>). (b) Calculate final Radix-64 email size for a 120 KB document achieving 50% ZIP compression.
               </div>
               <div class="step">
                 <strong>Step-by-step working:</strong>
-                <span class="step-line">1. Part (a) — Convert `"PGP"` to 24 binary bits:</span>
-                <span class="step-line">&nbsp;&nbsp;`'P' (80) = 01010000`, `'G' (71) = 01000111`, `'P' (80) = 01010000`.</span>
+                <span class="step-line">1. Part (a) — Convert <code>"PGP"</code> to 24 binary bits:</span>
+                <span class="step-line">&nbsp;&nbsp;<code>'P' (80) = 01010000</code>, <code>'G' (71) = 01000111</code>, <code>'P' (80) = 01010000</code>.</span>
                 <span class="step-line">2. Regroup the 24 bits into four 6-bit indices:</span>
-                <span class="step-line">&nbsp;&nbsp;Group 1: `010100₂ = 20` → Base64 char **`U`** (0=A .. 20=U)</span>
-                <span class="step-line">&nbsp;&nbsp;Group 2: `000100₂ = 4` → Base64 char **`E`**</span>
-                <span class="step-line">&nbsp;&nbsp;Group 3: `011101₂ = 29` → Base64 char **`d`** (26=a, 27=b, 28=c, 29=d)</span>
-                <span class="step-line">&nbsp;&nbsp;Group 4: `010000₂ = 16` → Base64 char **`Q`**</span>
-                <span class="step-line">3. Result: `"PGP"` encodes cleanly to **`UEdQ`**!</span>
-                <span class="step-line">4. Part (b) — Size calculation: $120\text{ KB} \times 0.50\text{ (ZIP)} = 60\text{ KB}$; then apply $4/3$ Radix-64 inflation: $60 \times \frac{4}{3} = \mathbf{80\text{ KB}}$ (net $33.3\%$ smaller than raw original!).</span>
+                <span class="step-line">&nbsp;&nbsp;Group 1: <code>010100₂ = 20</code> → Base64 char **<code>U</code>** (0=A .. 20=U)</span>
+                <span class="step-line">&nbsp;&nbsp;Group 2: <code>000100₂ = 4</code> → Base64 char **<code>E</code>**</span>
+                <span class="step-line">&nbsp;&nbsp;Group 3: <code>011101₂ = 29</code> → Base64 char **<code>d</code>** (26=a, 27=b, 28=c, 29=d)</span>
+                <span class="step-line">&nbsp;&nbsp;Group 4: <code>010000₂ = 16</code> → Base64 char **<code>Q</code>**</span>
+                <span class="step-line">3. Result: <code>"PGP"</code> encodes cleanly to **<code>UEdQ</code>**!</span>
+                <span class="step-line">4. Part (b) — Size calculation: 120 KB × 0.50 (ZIP) = 60 KB; then apply 4/3 Radix-64 inflation: 60 × 4 / 3 = <strong>80 KB</strong> (net 33.3% smaller than raw original!).</span>
               </div>
               <div class="final-ans">
                 <div>Answer: (a) "PGP" → Radix-64 "UEdQ" | (b) 120 KB → 80 KB Net Email Output</div>
@@ -1529,13 +1515,13 @@
             <details open class="solved-box">
               <summary class="solved-head">E12 — Conceptual Trace: Web of Trust vs. X.509 CA &amp; Why Compression Runs AFTER Signing</summary>
               <div class="solved-problem">
-                <strong>Scenario:</strong> Explain (a) why PGP runs ZIP compression <em>after</em> Digital Signing and <em>before</em> Symmetric Encryption, and (b) how PGP Web of Trust validates Dave's public key using Trust Threshold (`1 Complete` or `2 Marginal` introducers).
+                <strong>Scenario:</strong> Explain (a) why PGP runs ZIP compression <em>after</em> Digital Signing and <em>before</em> Symmetric Encryption, and (b) how PGP Web of Trust validates Dave's public key using Trust Threshold (<code>1 Complete</code> or <code>2 Marginal</code> introducers).
               </div>
               <div class="step">
                 <strong>Stepwise Reasoning:</strong>
-                <span class="step-line">1. <strong>Why Sign BEFORE Compress:</strong> Signing raw `M` lets Bob store `(M, Sig)` separately and re-verify `M` anytime later without needing identical non-deterministic ZIP compression settings.</span>
+                <span class="step-line">1. <strong>Why Sign BEFORE Compress:</strong> Signing raw <code>M</code> lets Bob store <code>(M, Sig)</code> separately and re-verify <code>M</code> anytime later without needing identical non-deterministic ZIP compression settings.</span>
                 <span class="step-line">2. <strong>Why Compress BEFORE Encrypt:</strong> Encrypted ciphertext resembles uniform random noise (uncompressible!), whereas compressing plaintext beforehand reduces file size AND strips linguistic redundancy prior to encryption.</span>
-                <span class="step-line">3. <strong>Web of Trust Calculation:</strong> Suppose Alice (`Ultimate Trust` in her own ring) sets `Marginal Trust` for Bob and `Marginal Trust` for Carol. Both Bob and Carol inspect Dave's passport offline and sign Dave's public key on Alice's ring. Under standard PGP defaults (`2 Marginal` signatures = `1 Full Legitimacy`), Alice accepts Dave's key as <strong>Valid</strong> without any centralized CA!</span>
+                <span class="step-line">3. <strong>Web of Trust Calculation:</strong> Suppose Alice (<code>Ultimate Trust</code> in her own ring) sets <code>Marginal Trust</code> for Bob and <code>Marginal Trust</code> for Carol. Both Bob and Carol inspect Dave's passport offline and sign Dave's public key on Alice's ring. Under standard PGP defaults (<code>2 Marginal</code> signatures = <code>1 Full Legitimacy</code>), Alice accepts Dave's key as <strong>Valid</strong> without any centralized CA!</span>
               </div>
               <div class="final-ans">
                 <div>Result: Exact pipeline ordering preserves ZIP ratio, security, and signature portability; Web of Trust removes central CA single points of failure</div>
@@ -1545,7 +1531,7 @@
 
             <div class="callout exam-box">
               <span class="callout-head">Exam Tip (Part 6)</span>
-              A classic 10-mark PGP question expects: (1) 5 PGP Services table (2M), (2) <strong>Fig 6.1 Sender/Receiver Pipeline</strong> explicitly showing Sign → Compress → Encrypt → Radix-64 and explaining WHY ZIP sits in the middle (`E12`) (4M), (3) Radix-64 `3B → 4B` math (`E11`) (2M), and (4) Public/Private Key Rings + decentralized <strong>Web of Trust</strong> vs. X.509 CA (2M).
+              A classic 10-mark PGP question expects: (1) 5 PGP Services table (2M), (2) <strong>Fig 6.1 Sender/Receiver Pipeline</strong> explicitly showing Sign → Compress → Encrypt → Radix-64 and explaining WHY ZIP sits in the middle (<code>E12</code>) (4M), (3) Radix-64 <code>3B → 4B</code> math (<code>E11</code>) (2M), and (4) Public/Private Key Rings + decentralized <strong>Web of Trust</strong> vs. X.509 CA (2M).
             </div>
 
             <div class="callout mistake-box">
@@ -1580,12 +1566,12 @@
                 <h4>2. Authorization &amp; SSO</h4>
                 <span class="step-line">AuthN ("who") ≠ AuthZ ("what permitted").</span>
                 <span class="step-line">Models: <strong>DAC</strong> (owner), <strong>MAC</strong> (labels), <strong>RBAC</strong> (roles), <strong>ABAC</strong> (context attrs).</span>
-                <span class="step-line"><strong>SAML 2.0:</strong> Signed XML Assertion (`IdP` → `Browser` → `SP`).</span>
+                <span class="step-line"><strong>SAML 2.0:</strong> Signed XML Assertion (<code>IdP</code> → <code>Browser</code> → <code>SP</code>).</span>
               </div>
 
               <div class="cheat-card">
                 <h4>3. Biometrics &amp; RFC 4226 / 6238 OTP</h4>
-                <span class="step-line"><code>FAR ↓</code> / <code>FRR ↑</code> as threshold $\tau$ rises; intersection = <strong>EER</strong>.</span>
+                <span class="step-line"><code>FAR ↓</code> / <code>FRR ↑</code> as threshold τ rises; intersection = <strong>EER</strong>.</span>
                 <span class="step-line">TOTP Window: <code>T = floor((t - t₀) / 30)</code></span>
                 <span class="step-line">Dynamic Truncation: <code>off = HS[19] &amp; 0x0F</code>; <code>(HS[off..off+3] &amp; 0x7FFFFFFF) mod 10^d</code></span>
               </div>
@@ -1593,8 +1579,8 @@
               <div class="cheat-card">
                 <h4>4. OAuth 2.0, PKCE &amp; OIDC</h4>
                 <span class="step-line">Roles: Owner, Client, AuthZ Server, Resource Server.</span>
-                <span class="step-line"><strong>PKCE `S256`:</strong> <code>Base64URL(SHA256(verifier))</code> blocks code theft.</span>
-                <span class="step-line"><strong>OIDC:</strong> Adds signed <strong>JWT ID Token</strong> (`iss`, `aud`, `exp`, `nonce`).</span>
+                <span class="step-line"><strong>PKCE <code>S256</code>:</strong> <code>Base64URL(SHA256(verifier))</code> blocks code theft.</span>
+                <span class="step-line"><strong>OIDC:</strong> Adds signed <strong>JWT ID Token</strong> (<code>iss</code>, <code>aud</code>, <code>exp</code>, <code>nonce</code>).</span>
               </div>
 
               <div class="cheat-card">
@@ -1606,8 +1592,8 @@
 
               <div class="cheat-card">
                 <h4>6. Pretty Good Privacy (PGP)</h4>
-                <span class="step-line">Order: <strong>Sign (PR_A) → ZIP Compress → Encrypt (K_s, PU_B) → Radix-64</strong>.</span>
-                <span class="step-line">Radix-64 maps <code>3B → 4 ASCII chars</code> (<code>+33.3%</code>, `+CRC-24`).</span>
+                <span class="step-line">Order: <strong>Sign (PR<sub>A</sub>) → ZIP Compress → Encrypt (K<sub>s</sub>, PU<sub>B</sub>) → Radix-64</strong>.</span>
+                <span class="step-line">Radix-64 maps <code>3B → 4 ASCII chars</code> (<code>+33.3%</code>, <code>+CRC-24</code>).</span>
                 <span class="step-line">Decentralized <strong>Web of Trust</strong> + Public/Private Key Rings.</span>
               </div>
             </div>
@@ -1642,42 +1628,42 @@ console.log("RFC 7636 PKCE S256:", pkce); // -> E9Melhoa2OwvFrEMTJguCHaoeK1t8URW
 
             <h3>A. Five Practice Problems (Answers Hidden Until Reveal)</h3>
             <div class="practice-card">
-              <strong>P1 (STRIDE Risk Prioritization):</strong> A threat review assigns Likelihood $L = 4$ and Impact $I = 5$ to a missing authorization check. Compute its risk score ($L \times I$) and identify its STRIDE category.<br/>
+              <strong>P1 (STRIDE Risk Prioritization):</strong> A threat review assigns Likelihood L = 4 and Impact I = 5 to a missing authorization check. Compute its risk score (L × I) and identify its STRIDE category.<br/>
               <button class="btn" style="margin-top:0.5rem;" data-reveal-target="pa1" type="button">Reveal Answer</button>
               <div class="practice-ans" id="pa1">
-                $Risk = 4 \times 5 = \mathbf{20}$ (Critical). Breaking authorization corresponds to <strong>E — Elevation of Privilege</strong> in STRIDE!
+                Risk = 4 × 5 = <strong>20</strong> (Critical). Breaking authorization corresponds to <strong>E — Elevation of Privilege</strong> in STRIDE!
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P2 (Biometrics Error Rates):</strong> A biometric door rejects $16$ out of $800$ genuine employees and falsely admits $5$ out of $1,000$ imposters. Compute FRR (%) and FAR (%).<br/>
+              <strong>P2 (Biometrics Error Rates):</strong> A biometric door rejects 16 out of 800 genuine employees and falsely admits 5 out of 1,000 imposters. Compute FRR (%) and FAR (%).<br/>
               <button class="btn" style="margin-top:0.5rem;" data-reveal-target="pa2" type="button">Reveal Answer</button>
               <div class="practice-ans" id="pa2">
-                $\text{FRR} = \frac{16}{800} \times 100\% = \mathbf{2.0\%}$; $\text{FAR} = \frac{5}{1000} \times 100\% = \mathbf{0.5\%}$.
+                FRR = 16 / 800 × 100% = <strong>2.0%</strong>; FAR = 5 / 1000 × 100% = <strong>0.5%</strong>.
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P3 (HOTP Dynamic Truncation):</strong> Suppose the 20th HMAC-SHA1 byte `HS[19] = 0x1F`, so offset is `15`, and the 4 bytes starting at index `15` are `0x92345678`. Compute the 6-digit HOTP integer.<br/>
+              <strong>P3 (HOTP Dynamic Truncation):</strong> Suppose the 20th HMAC-SHA1 byte <code>HS[19] = 0x1F</code>, so offset is <code>15</code>, and the 4 bytes starting at index <code>15</code> are <code>0x92345678</code>. Compute the 6-digit HOTP integer.<br/>
               <button class="btn" style="margin-top:0.5rem;" data-reveal-target="pa3" type="button">Reveal Answer</button>
               <div class="practice-ans" id="pa3">
-                Mask MSB sign bit: `0x92345678 &amp; 0x7FFFFFFF = 0x12345678`. Convert to decimal: `305,419,896`. Reduce mod $10^6$: **<code>419896</code>**.
+                Mask MSB sign bit: <code>0x92345678 &amp; 0x7FFFFFFF = 0x12345678</code>. Convert to decimal: <code>305,419,896</code>. Reduce mod 10<sup>6</sup>: **<code>419896</code>**.
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P4 (TLS Exact Block-Boundary Padding Trap):</strong> A 128-byte TLS payload + 32-byte HMAC-SHA256 equals $160$ bytes (an exact multiple of 16-byte AES-CBC!). How many padding bytes and total wire bytes (with 5B header, no explicit IV) are transmitted?<br/>
+              <strong>P4 (TLS Exact Block-Boundary Padding Trap):</strong> A 128-byte TLS payload + 32-byte HMAC-SHA256 equals 160 bytes (an exact multiple of 16-byte AES-CBC!). How many padding bytes and total wire bytes (with 5B header, no explicit IV) are transmitted?<br/>
               <button class="btn" style="margin-top:0.5rem;" data-reveal-target="pa4" type="button">Reveal Answer</button>
               <div class="practice-ans" id="pa4">
-                CBC padding MUST append at least 1 byte storing pad length (`BlockSize - (160 mod 16) = 16` full padding bytes `[0x0F..0x0F]`). Total $= 160 + 16 + 5 = \mathbf{181\text{ bytes}}$!
+                CBC padding MUST append at least 1 byte storing pad length (<code>BlockSize - (160 mod 16) = 16</code> full padding bytes <code>[0x0F..0x0F]</code>). Total = 160 + 16 + 5 = <strong>181 bytes</strong>!
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P5 (PGP Radix-64 + Compression Size):</strong> A $90\text{ KB}$ email shrinks by $40\%$ during PGP ZIP compression (`54 KB`) before Radix-64 encoding. Calculate the final ASCII message size.<br/>
+              <strong>P5 (PGP Radix-64 + Compression Size):</strong> A 90 KB email shrinks by 40% during PGP ZIP compression (<code>54 KB</code>) before Radix-64 encoding. Calculate the final ASCII message size.<br/>
               <button class="btn" style="margin-top:0.5rem;" data-reveal-target="pa5" type="button">Reveal Answer</button>
               <div class="practice-ans" id="pa5">
-                Compressed $= 90 \times 0.60 = 54\text{ KB}$. Radix-64 applies $4/3$ inflation: $54 \times \frac{4}{3} = \mathbf{72\text{ KB}}$.
+                Compressed = 90 × 0.60 = 54 KB. Radix-64 applies 4/3 inflation: 54 × 4 / 3 = <strong>72 KB</strong>.
               </div>
             </div>
 
@@ -1732,7 +1718,7 @@ console.log("RFC 7636 PKCE S256:", pkce); // -> E9Melhoa2OwvFrEMTJguCHaoeK1t8URW
             </div>
 
             <div class="lab-card">
-              <strong>4. OAuth 2.0 PKCE `S256` Challenge Generator &amp; OIDC JWT Inspector</strong>
+              <strong>4. OAuth 2.0 PKCE <code>S256</code> Challenge Generator &amp; OIDC JWT Inspector</strong>
               <div class="lab-row">
                 <div class="lab-field" style="flex:1; min-width:240px;"><label>PKCE code_verifier (43–128 chars)</label><input id="pkceIn" type="text" value="dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk" style="width:100%;" /></div>
                 <button class="btn btn-primary" id="pkceRunBtn" type="button">Compute S256 &amp; Sample JWT</button>
@@ -1782,24 +1768,24 @@ console.log("RFC 7636 PKCE S256:", pkce); // -> E9Melhoa2OwvFrEMTJguCHaoeK1t8URW
               </div>
             </div>
 
-            <details class="scaffold-card"><summary>Q1 (10M): Define Application Security and Secure SDLC. Explain STRIDE Threat Modeling with examples and controls.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> AppSec &amp; Shift-Left SSDLC definition (2M), Full 6-letter STRIDE table mapping security properties + controls (6M), Risk scoring example `E1` (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q1 (10M): Define Application Security and Secure SDLC. Explain STRIDE Threat Modeling with examples and controls.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> AppSec &amp; Shift-Left SSDLC definition (2M), Full 6-letter STRIDE table mapping security properties + controls (6M), Risk scoring example <code>E1</code> (2M).</li></ul></details>
             <details class="scaffold-card"><summary>Q2 (10M): Explain the Penetration Testing methodology (5 Phases), Rules of Engagement (RoE), and Black/Gray/White Box modes.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Definition + mandatory legal Authorization / RoE (2M), <strong>Fig 1.1 Five-Phase Lifecycle Diagram</strong> (4M), Black vs. Gray vs. White Box + VA vs. Pentest table (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q3 (10M): Distinguish Authentication vs. Authorization and compare DAC, MAC, RBAC, and ABAC access control models.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> AuthN vs. AuthZ distinction (2M), 4-row Comparison Matrix (DAC/MAC/RBAC/ABAC) with real-world usage &amp; Least Privilege (6M), Case trace `E3` (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Distinguish Authentication vs. Authorization and compare DAC, MAC, RBAC, and ABAC access control models.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> AuthN vs. AuthZ distinction (2M), 4-row Comparison Matrix (DAC/MAC/RBAC/ABAC) with real-world usage &amp; Least Privilege (6M), Case trace <code>E3</code> (2M).</li></ul></details>
             <details class="scaffold-card"><summary>Q4 (10M): What is Single Sign-On (SSO)? Draw and explain SAML 2.0 SP-Initiated SSO flow plus benefits and risks.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> SSO motivation &amp; IdP/SP roles (2M), <strong>Fig 2.1 SAML 2.0 5-Step Sequence Diagram</strong> (4M), Kerberos vs. SAML web comparison + IdP single-point-of-compromise mitigation (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q5 (10M): Explain Biometric authentication (physiological vs. behavioral traits), FAR, FRR, EER curve, and template privacy.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Physiological vs. Behavioral traits + enrollment vs. matching (3M), <strong>Fig 3.1A FAR vs. FRR EER Curve</strong> + formulas (4M), `E4` threshold numerical + liveness/privacy note (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q6 (10M): Describe One-Time Passwords (HOTP RFC 4226 and TOTP RFC 6238), explaining Dynamic Truncation with an example.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Why static passwords fail vs. OTP factors (2M), <strong>Fig 3.1B HOTP/TOTP Diagram</strong> + `0x7FFFFFFF` mask equations (4M), Verified numerical trace `E5`/`E6` + SIM-swap defense note (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q7 (10M): Explain OAuth 2.0 architecture, 4 protocol roles, scopes, and why PKCE secures Authorization Code Flow.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Delegated authorization (`valet key`) + 4 roles (3M), <strong>Fig 4.1 Auth Code + PKCE Diagram</strong> + `S256` formula (5M), Why Implicit Flow was deprecated + `E7` (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q8 (10M): Contrast SAML 2.0, OAuth 2.0, and OpenID Connect (OIDC), and explain the structure and verification of a JWT ID Token.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> OIDC identity layer on OAuth 2.0 (2M), JWT 3-part `Header.Payload.Signature` structure + `iss`/`aud`/`exp`/`nonce` (`E8`) (4M), Master 3-standard comparison table (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q9 (10M): Compare SAST, DAST, and Manual Pentesting inside an enterprise CI/CD AppSec pipeline.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Shift-left automation goals (2M), SAST (white-box code) vs. DAST (running staging black-box) vs. Manual business-logic review (5M), `E2` pre-release audit scenario (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q10 (10M): Describe the SSL/TLS architecture, naming all sub-protocols, and trace the Record Protocol step by step.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Position between TCP &amp; App + <strong>Fig 5.1A Sub-Layers</strong> (4M), Record Protocol 4 steps (Fragment → [Compress] → MAC/AEAD → Encrypt + 5B Header) (4M), Record sizing calculation `E9` (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q11 (10M): Draw and trace the complete SSL/TLS Handshake Protocol and contrast TLS 1.2 (2-RTT) vs. TLS 1.3 (1-RTT + PFS).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> <strong>Fig 5.1B Handshake Sequence</strong> (`ClientHello`, `ServerHello`, X.509 Cert, Key Exchange, `Finished` MAC) (5M), Master Secret key derivation (2M), TLS 1.3 security upgrades (`E10`) (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q12 (10M): Explain the 5 core services of Pretty Good Privacy (PGP) with algorithms and justify the Sign → Compress → Encrypt order.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Overview &amp; 5 Services Table (Authentication, Confidentiality, Compression, Radix-64, Segmentation) (4M), <strong>Fig 6.1 Complete Sender/Receiver Pipeline</strong> (4M), Proof why ZIP runs after Sign and before Encrypt (`E12`) (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q13 (10M): Explain PGP Key Rings (Public &amp; Private Key Rings) and compare the PGP Web of Trust against hierarchical X.509 CAs.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Public Key Ring (`Owner Trust`, `Key Legitimacy`, `64b Key ID`) vs. Private Key Ring (salted passphrase encryption) (4M), Web of Trust threshold rules (`1 Complete` vs. `2 Marginal`, `E12`) (4M), PGP vs. X.509/S/MIME comparison (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q14 (10M — Numerical): Given HMAC-SHA1 bytes or a TOTP Unix timestamp, compute the 6-digit OTP via Dynamic Truncation.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Show `offset = HS[19] &amp; 0x0F`, 4-byte extraction, `&amp; 0x7FFFFFFF` bitmask justification, decimal conversion, and `mod 10⁶` (`E5`/`E6`).</li></ul></details>
-            <details class="scaffold-card"><summary>Q15 (10M — Numerical): Compute Biometric FAR/FRR rates and PGP Radix-64 ASCII encoding + compressed email size.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Evaluate `FRR` / `FAR` percentages (`E4`), manually convert 3 ASCII bytes into 4 6-bit Radix-64 characters (`E11`), and multiply `Orig × (1 - zip) × 4/3`.</li></ul></details>
-            <details class="scaffold-card"><summary>Q16 (10M — Numerical): Compute SSL/TLS 1.2 CBC record padding and total wire bytes, then contrast with TLS 1.3 AEAD overhead.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Apply `PrePad = Data + MAC`, `Pad = 16 - (PrePad mod 16)` (remembering full 16B pad on exact multiples like `P4`!), add 5B header + optional 16B explicit IV (`E9`).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Explain Biometric authentication (physiological vs. behavioral traits), FAR, FRR, EER curve, and template privacy.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Physiological vs. Behavioral traits + enrollment vs. matching (3M), <strong>Fig 3.1A FAR vs. FRR EER Curve</strong> + formulas (4M), <code>E4</code> threshold numerical + liveness/privacy note (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Describe One-Time Passwords (HOTP RFC 4226 and TOTP RFC 6238), explaining Dynamic Truncation with an example.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Why static passwords fail vs. OTP factors (2M), <strong>Fig 3.1B HOTP/TOTP Diagram</strong> + <code>0x7FFFFFFF</code> mask equations (4M), Verified numerical trace <code>E5</code>/<code>E6</code> + SIM-swap defense note (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Explain OAuth 2.0 architecture, 4 protocol roles, scopes, and why PKCE secures Authorization Code Flow.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Delegated authorization (<code>valet key</code>) + 4 roles (3M), <strong>Fig 4.1 Auth Code + PKCE Diagram</strong> + <code>S256</code> formula (5M), Why Implicit Flow was deprecated + <code>E7</code> (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M): Contrast SAML 2.0, OAuth 2.0, and OpenID Connect (OIDC), and explain the structure and verification of a JWT ID Token.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> OIDC identity layer on OAuth 2.0 (2M), JWT 3-part <code>Header.Payload.Signature</code> structure + <code>iss</code>/<code>aud</code>/<code>exp</code>/<code>nonce</code> (<code>E8</code>) (4M), Master 3-standard comparison table (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): Compare SAST, DAST, and Manual Pentesting inside an enterprise CI/CD AppSec pipeline.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Shift-left automation goals (2M), SAST (white-box code) vs. DAST (running staging black-box) vs. Manual business-logic review (5M), <code>E2</code> pre-release audit scenario (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Describe the SSL/TLS architecture, naming all sub-protocols, and trace the Record Protocol step by step.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Position between TCP &amp; App + <strong>Fig 5.1A Sub-Layers</strong> (4M), Record Protocol 4 steps (Fragment → [Compress] → MAC/AEAD → Encrypt + 5B Header) (4M), Record sizing calculation <code>E9</code> (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Draw and trace the complete SSL/TLS Handshake Protocol and contrast TLS 1.2 (2-RTT) vs. TLS 1.3 (1-RTT + PFS).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> <strong>Fig 5.1B Handshake Sequence</strong> (<code>ClientHello</code>, <code>ServerHello</code>, X.509 Cert, Key Exchange, <code>Finished</code> MAC) (5M), Master Secret key derivation (2M), TLS 1.3 security upgrades (<code>E10</code>) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M): Explain the 5 core services of Pretty Good Privacy (PGP) with algorithms and justify the Sign → Compress → Encrypt order.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Overview &amp; 5 Services Table (Authentication, Confidentiality, Compression, Radix-64, Segmentation) (4M), <strong>Fig 6.1 Complete Sender/Receiver Pipeline</strong> (4M), Proof why ZIP runs after Sign and before Encrypt (<code>E12</code>) (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Explain PGP Key Rings (Public &amp; Private Key Rings) and compare the PGP Web of Trust against hierarchical X.509 CAs.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Public Key Ring (<code>Owner Trust</code>, <code>Key Legitimacy</code>, <code>64b Key ID</code>) vs. Private Key Ring (salted passphrase encryption) (4M), Web of Trust threshold rules (<code>1 Complete</code> vs. <code>2 Marginal</code>, <code>E12</code>) (4M), PGP vs. X.509/S/MIME comparison (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M — Numerical): Given HMAC-SHA1 bytes or a TOTP Unix timestamp, compute the 6-digit OTP via Dynamic Truncation.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Show <code>offset = HS[19] &amp; 0x0F</code>, 4-byte extraction, <code>&amp; 0x7FFFFFFF</code> bitmask justification, decimal conversion, and <code>mod 10⁶</code> (<code>E5</code>/<code>E6</code>).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M — Numerical): Compute Biometric FAR/FRR rates and PGP Radix-64 ASCII encoding + compressed email size.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Evaluate <code>FRR</code> / <code>FAR</code> percentages (<code>E4</code>), manually convert 3 ASCII bytes into 4 6-bit Radix-64 characters (<code>E11</code>), and multiply <code>Orig × (1 - zip) × 4/3</code>.</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M — Numerical): Compute SSL/TLS 1.2 CBC record padding and total wire bytes, then contrast with TLS 1.3 AEAD overhead.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Apply <code>PrePad = Data + MAC</code>, <code>Pad = 16 - (PrePad mod 16)</code> (remembering full 16B pad on exact multiples like <code>P4</code>!), add 5B header + optional 16B explicit IV (<code>E9</code>).</li></ul></details>
             <details class="scaffold-card"><summary>Q17 (10M): Contrast S/MIME (X.509) vs. OpenPGP for end-to-end email confidentiality and non-repudiation.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> S/MIME hierarchical CAs vs. PGP Web of Trust (4M), Similar hybrid session-key pipelines (3M), Deployment pros/cons across corporate vs. grassroots users (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q18 (10M — Capstone Architecture): Design an end-to-end enterprise identity + transport + email security blueprint using Unit 5 standards.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Web SSO (`OIDC` + `PKCE` + `FIDO2` / `TOTP` MFA) + `RBAC`/`ABAC` APIs + `TLS 1.3` transport + `PGP` / `S/MIME` mail + `STRIDE` &amp; authorized gray-box CI/CD pentest lifecycle.</li></ul></details>
+            <details class="scaffold-card"><summary>Q18 (10M — Capstone Architecture): Design an end-to-end enterprise identity + transport + email security blueprint using Unit 5 standards.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Web SSO (<code>OIDC</code> + <code>PKCE</code> + <code>FIDO2</code> / <code>TOTP</code> MFA) + <code>RBAC</code>/<code>ABAC</code> APIs + <code>TLS 1.3</code> transport + <code>PGP</code> / <code>S/MIME</code> mail + <code>STRIDE</code> &amp; authorized gray-box CI/CD pentest lifecycle.</li></ul></details>
           </article>
 
           <!-- ==============================================================
