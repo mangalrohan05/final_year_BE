@@ -69,3 +69,17 @@
 | Part 8 | `#part-8` | 5 Practice Problems (`P1`–`P5`, Reveal) + 6 Interactive Protocol & Math Labs | verified |
 | Part 9 | `#part-9` | 10-Mark Exam Question Bank (18 collapsible scaffolds) | verified |
 | Part 10 | `#part-10` | Unit 5 Interactive Quiz (25 MCQs + 8 fresh numericals behind `"Start Quiz"`) | verified |
+
+---
+
+# CNS Complete Revision Summary (`summary.html`) — Progress
+
+| Section | Anchor | Content Scope | Status |
+|---|---|---|---|
+| Overview & Tiles | `#sum-overview` | How to use, unit snapshot tiles, reading time (~45–60 min), Print buttons | in progress |
+| Unit 1 Revision | `#sum-u1` | Parts 1–8 cards + 3 SVGs + 5 examples + Unit formula sheet + 9 Qs | planned |
+| Unit 2 Revision | `#sum-u2` | Parts 0–11 cards + 4 SVGs + 5 examples (`E0, E1, E6, E10, E15`) + 18 Qs | planned |
+| Unit 3 Revision | `#sum-u3` | Parts 0–7 cards + 4 SVGs + 5 examples (`E1, E5, E10, E13, E15`) + 18 Qs | planned |
+| Unit 4 Revision | `#sum-u4` | Parts 0–7 cards + 4 SVGs + 5 examples (`E1, E3, E4, E5, E14`) + 18 Qs | planned |
+| Unit 5 Revision | `#sum-u5` | Parts 0–6 cards + 4 SVGs + 5 examples (`E4, E5, E7, E9, E11`) + 18 Qs | planned |
+| Cross-Unit Master Sheets | `#master-formulas` .. `#master-checklist` | Master formulas, comparisons, algorithms table, attack catalogue, flows, connections map, A–Z glossary, 56-diagram index, rapid recall deck, checklist | planned |

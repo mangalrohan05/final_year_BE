@@ -708,7 +708,7 @@
   <header class="topbar">
     <div style="display:flex; align-items:center; gap:0.65rem;">
       <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">☰ Parts</button>
-      <a href="index.html" class="btn">← Home</a>
+      <a href="../../index.html" class="btn">← Home</a>
       <a href="#top" class="brand">
         <span class="brand-tag">CNS</span>
         <span>Cryptography &amp; Network Security</span>
@@ -752,18 +752,21 @@
       <div class="container">
         <div class="crumb-bar">
           <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
-            <a href="index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <a href="../../index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
             <span>›</span>
-            <a id="branchCrumb" href="index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <a id="branchCrumb" href="../../index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
             <span>›</span>
-            <strong style="color:var(--text);">CNS — Unit 3</strong>
+            <a id="subjCrumb" href="index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">CNS</a>
+            <span>›</span>
+            <strong style="color:var(--text);">Unit 3</strong>
           </div>
           <div class="unit-tabs">
-            <a class="btn" id="u1Tab" href="cns.html">U1: Math/DES</a>
-            <a class="btn" id="u2Tab" href="cns-unit2.html">U2: AES/PKC</a>
-            <a class="btn btn-primary" id="u3Tab" href="cns-unit3.html">U3: Hash/DSS</a>
-            <a class="btn" id="u4Tab" href="cns-unit4.html">U4: Attacks</a>
-            <a class="btn" id="u5Tab" href="cns-unit5.html">U5: AppSec/SSL/PGP</a>
+            <a class="btn" id="u1Tab" href="unit-1.html">U1: Math/DES</a>
+            <a class="btn" id="u2Tab" href="unit-2.html">U2: AES/PKC</a>
+            <a class="btn btn-primary" id="u3Tab" href="unit-3.html">U3: Hash/DSS</a>
+            <a class="btn" id="u4Tab" href="unit-4.html">U4: Attacks</a>
+            <a class="btn" id="u5Tab" href="unit-5.html">U5: AppSec/SSL/PGP</a>
+            <a class="btn" id="sumTab" href="summary.html">Summary</a>
           </div>
         </div>
 
@@ -862,10 +865,10 @@
             <h3>2. Targeted Links to Prior Units</h3>
             <div class="callout remember-box">
               <span class="callout-head">Prerequisite Concepts Used in Unit 3</span>
-              <span class="step-line">• <a href="cns.html#part-2" style="color:var(--purple); font-weight:700;">Unit 1 Part 2 (Number Theory):</a> Modular inverse $a^{-1} \bmod n$ exists iff $\gcd(a, n) = 1$, computed via Extended Euclid; Fermat's Little Theorem states $a^{p-1} \equiv 1 \pmod p$ for prime $p$.</span>
-              <span class="step-line">• <a href="cns.html#part-7" style="color:var(--purple); font-weight:700;">Unit 1 Part 7 (CBC Block Mode):</a> Chaining each plaintext block via XOR with the previous ciphertext block ($C_i = E_K(P_i \oplus C_{i-1})$) produces a final digest-like block used by CBC-MAC and CMAC.</span>
-              <span class="step-line">• <a href="cns-unit2.html#part-3" style="color:var(--purple); font-weight:700;">Unit 2 Part 3 (Diffie-Hellman &amp; MITM):</a> Exchanging $g^a \bmod p$ and $g^b \bmod p$ without authentication allows Man-in-the-Middle attacks—motivating Station-to-Station and PKI in Parts 6 and 7.</span>
-              <span class="step-line">• <a href="cns-unit2.html#part-5" style="color:var(--purple); font-weight:700;">Unit 2 Parts 5, 7 &amp; 9 (RSA, ElGamal, ECC):</a> Public-key trapdoors split into encryption keys ($PU$) and signing keys ($PR$), directly underpinning RSA signatures, DSA, and ECDSA.</span>
+              <span class="step-line">• <a href="unit-1.html#part-2" style="color:var(--purple); font-weight:700;">Unit 1 Part 2 (Number Theory):</a> Modular inverse $a^{-1} \bmod n$ exists iff $\gcd(a, n) = 1$, computed via Extended Euclid; Fermat's Little Theorem states $a^{p-1} \equiv 1 \pmod p$ for prime $p$.</span>
+              <span class="step-line">• <a href="unit-1.html#part-7" style="color:var(--purple); font-weight:700;">Unit 1 Part 7 (CBC Block Mode):</a> Chaining each plaintext block via XOR with the previous ciphertext block ($C_i = E_K(P_i \oplus C_{i-1})$) produces a final digest-like block used by CBC-MAC and CMAC.</span>
+              <span class="step-line">• <a href="unit-2.html#part-3" style="color:var(--purple); font-weight:700;">Unit 2 Part 3 (Diffie-Hellman &amp; MITM):</a> Exchanging $g^a \bmod p$ and $g^b \bmod p$ without authentication allows Man-in-the-Middle attacks—motivating Station-to-Station and PKI in Parts 6 and 7.</span>
+              <span class="step-line">• <a href="unit-2.html#part-5" style="color:var(--purple); font-weight:700;">Unit 2 Parts 5, 7 &amp; 9 (RSA, ElGamal, ECC):</a> Public-key trapdoors split into encryption keys ($PU$) and signing keys ($PR$), directly underpinning RSA signatures, DSA, and ECDSA.</span>
             </div>
 
             <h3>3. Diagram: How Unit 1 &amp; Unit 2 Build Into Unit 3</h3>
@@ -2799,18 +2802,24 @@ console.log("HMAC('KEY','MSG'):", crypto.createHmac("sha256", "KEY").update("MSG
         const crumb = document.getElementById("branchCrumb");
         if (crumb) {
           crumb.textContent = LABELS[safeKey];
-          crumb.href = `index.html#branch/${safeKey}`;
+          crumb.href = `../../index.html#branch/${safeKey}`;
         }
+        const sc = document.getElementById("subjCrumb");
+        if (sc) sc.href = `index.html?branch=${safeKey}`;
         const u1 = document.getElementById("u1Tab");
         const u2 = document.getElementById("u2Tab");
         const u3 = document.getElementById("u3Tab");
         const u4 = document.getElementById("u4Tab");
         const u5 = document.getElementById("u5Tab");
-        if (u1) u1.href = `cns.html?branch=${safeKey}`;
-        if (u2) u2.href = `cns-unit2.html?branch=${safeKey}`;
-        if (u3) u3.href = `cns-unit3.html?branch=${safeKey}`;
-        if (u4) u4.href = `cns-unit4.html?branch=${safeKey}`;
-        if (u5) u5.href = `cns-unit5.html?branch=${safeKey}`;
+        if (u1) u1.href = `unit-1.html?branch=${safeKey}`;
+        if (u2) u2.href = `unit-2.html?branch=${safeKey}`;
+        if (u3) u3.href = `unit-3.html?branch=${safeKey}`;
+        if (u4) u4.href = `unit-4.html?branch=${safeKey}`;
+        if (u5) u5.href = `unit-5.html?branch=${safeKey}`;
+        const sum = document.getElementById("sumTab");
+        if (sum) sum.href = `summary.html?branch=${safeKey}`;
+        const sc = document.getElementById("subjCrumb");
+        if (sc) sc.href = `index.html?branch=${safeKey}`;
       })();
 
       /* 1. Theme Sync (Dark default if unset; respects saved cns_theme) */
@@ -2865,6 +2874,6 @@ console.log("HMAC('KEY','MSG'):", crypto.createHmac("sha256", "KEY").update("MSG
       }
     })();
   </script>
-  <script src="unit3-interactive.js"></script>
+  <script src="assets/unit3-interactive.js"></script>
 </body>
 </html>

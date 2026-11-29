@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CNS Complete Revision Summary — Units 1 to 5 (B.E. Exam Edition)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --hero: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      --sidebar-w: 280px;
+      --topbar-h: 56px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --blue: #60a5fa;
+      --blue-bg: rgba(37, 99, 235, 0.14);
+      --blue-border: rgba(96, 165, 250, 0.35);
+      --teal: #2dd4bf;
+      --teal-bg: rgba(20, 184, 166, 0.13);
+      --teal-border: rgba(45, 212, 191, 0.3);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(251, 191, 36, 0.3);
+      --green: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(52, 211, 153, 0.32);
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(248, 113, 113, 0.32);
+      --purple: #a78bfa;
+      --purple-bg: rgba(139, 92, 246, 0.14);
+      --purple-border: rgba(167, 139, 250, 0.35);
+      --hero: linear-gradient(135deg, #020617 0%, #172554 55%, #1e40af 100%);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 18px); }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); font-size: 15.5px; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4 { margin: 0 0 0.45rem; line-height: 1.28; color: var(--text); }
+    p { margin: 0 0 0.65rem; color: var(--text-soft); }
+    ul, ol { margin: 0.25rem 0 0.7rem; padding-left: 1.35rem; color: var(--text-soft); }
+    li { margin-bottom: 0.28rem; }
+    code { font-family: var(--mono); font-size: 0.87em; background: var(--subtle); color: var(--blue); padding: 0.08rem 0.34rem; border-radius: 4px; border: 1px solid var(--border); }
+
+    .topbar { position: fixed; inset: 0 0 auto 0; height: var(--topbar-h); background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 1.2rem; z-index: 50; }
+    .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1rem; color: var(--text); text-decoration: none; }
+    .brand-tag { background: var(--hero); color: #fff; font-family: var(--mono); font-size: 0.76rem; padding: 0.22rem 0.52rem; border-radius: 6px; }
+    .top-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .btn { font-family: inherit; font-size: 0.82rem; font-weight: 600; padding: 0.38rem 0.75rem; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.32rem; }
+    .btn:hover { background: var(--subtle); border-color: var(--blue); }
+    .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .menu-btn { display: none; }
+
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+    .sidebar { width: var(--sidebar-w); position: fixed; top: var(--topbar-h); bottom: 0; left: 0; background: var(--surface); border-right: 1px solid var(--border); padding: 0.9rem 0.85rem 2rem; overflow-y: auto; z-index: 40; transition: transform 0.2s ease; }
+    .prog-box { background: var(--subtle); border: 1px solid var(--border-strong); border-radius: 8px; padding: 0.6rem 0.75rem; margin-bottom: 0.75rem; font-size: 0.8rem; }
+    .prog-head { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 0.3rem; }
+    .prog-track { height: 7px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: var(--green); transition: width 0.2s ease; }
+    .nav-group-title { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0.65rem 0.45rem 0.3rem; }
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+    .nav-link { display: block; padding: 0.36rem 0.58rem; border-radius: 6px; font-size: 0.82rem; color: var(--text-soft); text-decoration: none; margin-bottom: 0.1rem; border-left: 3px solid transparent; }
+    .nav-link:hover { background: var(--subtle); color: var(--blue); }
+    .nav-link.active { background: var(--blue-bg); color: var(--blue); font-weight: 700; border-left-color: var(--blue); }
+
+    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.5rem 1.8rem 4rem; }
+    .container { max-width: 920px; margin: 0 auto; }
+    .crumb-bar { margin-bottom: 0.85rem; font-size: 0.86rem; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 0.55rem; flex-wrap: wrap; }
+    .unit-tabs { display: flex; gap: 0.38rem; flex-wrap: wrap; }
+
+    .hero { background: var(--hero); color: #fff; border-radius: 13px; padding: 1.6rem 1.85rem; margin-bottom: 1.35rem; }
+    .hero-kicker { display: inline-block; font-family: var(--mono); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); padding: 0.2rem 0.6rem; border-radius: 999px; margin-bottom: 0.55rem; }
+    .hero h1 { color: #fff; font-size: clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom: 0.35rem; }
+    .hero p { color: rgba(248, 250, 252, 0.92); margin-bottom: 0.85rem; font-size: 0.93rem; }
+    .tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 0.65rem; margin-top: 0.8rem; }
+    .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 0.72rem 0.85rem; text-decoration: none; color: var(--text); font-size: 0.83rem; }
+    .tile:hover { border-color: var(--blue); }
+    .tile strong { display: block; color: var(--blue); font-family: var(--mono); font-size: 0.78rem; margin-bottom: 0.15rem; }
+
+    .sec { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.45rem 1.6rem; margin-bottom: 1.55rem; }
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.55rem; border-bottom: 1px solid var(--border); padding-bottom: 0.65rem; margin-bottom: 0.95rem; }
+    .sec-head h2 { margin: 0; font-size: 1.28rem; }
+    .done-toggle { display: inline-flex; align-items: center; gap: 0.36rem; font-size: 0.78rem; font-weight: 700; color: var(--text-soft); background: var(--subtle); border: 1px solid var(--border-strong); padding: 0.22rem 0.58rem; border-radius: 7px; cursor: pointer; user-select: none; }
+    .done-toggle input { accent-color: var(--green); cursor: pointer; }
+    .done-toggle.is-done { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+
+    .snapshot { background: var(--teal-bg); border: 1px solid var(--teal-border); border-left: 4px solid var(--teal); border-radius: 8px; padding: 0.72rem 0.95rem; margin-bottom: 1rem; font-size: 0.9rem; }
+    .tcard { border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.95rem 1.1rem; margin-bottom: 0.85rem; background: var(--bg); }
+    .tcard-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.35rem; }
+    .tcard h3 { font-size: 1.04rem; margin: 0; color: var(--blue); }
+    .def-line { font-size: 0.91rem; margin-bottom: 0.45rem; color: var(--text); }
+    .formula-mini { font-family: var(--mono); font-size: 0.86rem; background: var(--surface); border: 1px solid var(--blue-border); border-left: 3px solid var(--blue); padding: 0.5rem 0.78rem; border-radius: 6px; margin: 0.45rem 0; overflow-x: auto; line-height: 1.62; color: var(--text); }
+    .rem-line { background: var(--amber-bg); border: 1px solid var(--amber-border); border-left: 3px solid var(--amber); border-radius: 6px; padding: 0.38rem 0.7rem; font-size: 0.86rem; margin-top: 0.45rem; color: var(--text); }
+    .rem-line strong { color: var(--amber); }
+
+    .ex-mini { background: var(--blue-bg); border: 1px solid var(--blue-border); border-radius: 8px; padding: 0.72rem 0.95rem; margin-bottom: 0.65rem; font-size: 0.89rem; }
+    .ex-mini-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.4rem; font-weight: 800; color: var(--blue); margin-bottom: 0.3rem; }
+
+    .diagram-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.75rem; margin: 0.8rem 0; }
+    .diagram-mini { background: var(--subtle); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem; text-align: center; }
+    .diagram-mini svg { max-width: 100%; height: auto; background: #fff; border-radius: 5px; }
+    .diagram-cap { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-top: 0.3rem; }
+
+    table { width: 100%; border-collapse: collapse; margin: 0.55rem 0 0.9rem; font-size: 0.86rem; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+    th, td { padding: 0.44rem 0.62rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .table-scroll { overflow-x: auto; }
+
+    .bank-list { margin: 0.4rem 0; padding-left: 1.2rem; font-size: 0.88rem; }
+    .bank-list li { margin-bottom: 0.32rem; }
+    .tcard-top a, .ex-mini-head a, .bank-list a { color: var(--blue); font-size: 0.8rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .tcard-top a:hover, .ex-mini-head a:hover, .bank-list a:hover { text-decoration: underline; }
+
+    .recall-card { border: 1px solid var(--border-strong); border-radius: 8px; padding: 0.7rem 0.95rem; margin-bottom: 0.55rem; background: var(--bg); }
+    .recall-ans { display: none; margin-top: 0.45rem; padding: 0.45rem 0.7rem; border-radius: 6px; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); font-size: 0.88rem; font-weight: 600; }
+    .recall-ans.is-shown { display: block; }
+
+    .check-item { display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.36rem 0.55rem; border-radius: 6px; margin-bottom: 0.25rem; cursor: pointer; font-size: 0.89rem; }
+    .check-item:hover { background: var(--subtle); }
+    .check-item input { margin-top: 0.28rem; accent-color: var(--green); }
+
+    .back-top { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+    @media (max-width: 920px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
+      .content { margin-left: 0; padding: 1.1rem 0.9rem 3.5rem; }
+    }
+
+    @media print {
+      :root, [data-theme="dark"] { --bg: #ffffff; --surface: #ffffff; --subtle: #f8fafc; --text: #0f172a; --text-soft: #1e293b; --muted: #475569; --border: #cbd5e1; --border-strong: #94a3b8; }
+      .topbar, .sidebar, .back-top, .crumb-bar, .done-toggle, .recall-btn { display: none !important; }
+      .content { margin-left: 0; padding: 0; }
+      .container { max-width: 100%; }
+      .sec, .tcard, .ex-mini { break-inside: avoid; }
+      .sec { padding: 0.9rem 1rem; margin-bottom: 0.9rem; }
+      body.print-masters-only .unit-only { display: none !important; }
+      .recall-ans { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.55rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle revision navigation">☰ Map</button>
+      <a href="../../index.html" class="btn">← Portal</a>
+      <a href="#top" class="brand"><span class="brand-tag">CNS</span><span>Complete Revision Summary</span></a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="printSummaryBtn" type="button">🖨️ Print Summary</button>
+      <button class="btn" id="printMastersBtn" type="button">📄 Print Master Sheets</button>
+      <button class="btn" id="themeBtn" type="button">☀️ Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Revision Summary Map">
+      <div class="prog-box">
+        <div class="prog-head"><span>Summary Review</span><span id="sumProgText">0 / 5 units</span></div>
+        <div class="prog-track"><div class="prog-fill" id="sumProgFill"></div></div>
+      </div>
+
+      <div class="nav-group-title">Units (1 to 5)</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#sum-overview">Overview &amp; Unit Tiles</a></li>
+        <li><a class="nav-link" href="#sum-u1">Unit 1: Intro, Math, DES &amp; LFSR</a></li>
+        <li><a class="nav-link" href="#sum-u2">Unit 2: AES, PKC, RSA, ECC &amp; Rabin</a></li>
+        <li><a class="nav-link" href="#sum-u3">Unit 3: MAC, Hash, SHA, DSS &amp; PKI</a></li>
+        <li><a class="nav-link" href="#sum-u4">Unit 4: Internet &amp; Side-Channel Attacks</a></li>
+        <li><a class="nav-link" href="#sum-u5">Unit 5: AppSec, SSO, OTP, SSL &amp; PGP</a></li>
+      </ul>
+
+      <div class="nav-group-title">Cross-Unit Master Sheets</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#master-formulas">Master Formula &amp; Constants</a></li>
+        <li><a class="nav-link" href="#master-comparisons">Master Comparison Tables</a></li>
+        <li><a class="nav-link" href="#master-algorithms">Algorithms at a Glance</a></li>
+        <li><a class="nav-link" href="#master-attacks">Attacks &amp; Failure Catalogue</a></li>
+        <li><a class="nav-link" href="#master-flows">Protocol Flow One-Liners</a></li>
+        <li><a class="nav-link" href="#master-connections">Connections Map (U1 → U5)</a></li>
+        <li><a class="nav-link" href="#master-glossary">Glossary A–Z &amp; Acronyms</a></li>
+        <li><a class="nav-link" href="#master-diagrams">Diagram Index (56 Figures)</a></li>
+        <li><a class="nav-link" href="#master-recall">Rapid-Fire Recall Cards</a></li>
+        <li><a class="nav-link" href="#master-checklist">Last-Minute Exam Checklist</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home</a>
+            <span>›</span>
+            <a id="branchCrumb" href="../../index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT</a>
+            <span>›</span>
+            <a id="subjCrumb" href="index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">CNS</a>
+            <span>›</span>
+            <strong style="color:var(--text);">Revision Summary</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" id="u1Tab" href="unit-1.html">U1</a>
+            <a class="btn" id="u2Tab" href="unit-2.html">U2</a>
+            <a class="btn" id="u3Tab" href="unit-3.html">U3</a>
+            <a class="btn" id="u4Tab" href="unit-4.html">U4</a>
+            <a class="btn" id="u5Tab" href="unit-5.html">U5</a>
+            <a class="btn btn-primary" id="sumTab" href="summary.html">Summary</a>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             0. OVERVIEW PAGE SECTION
+             ================================================================ -->
+        <section class="unit-only" id="sum-overview">
+          <div class="hero">
+            <span class="hero-kicker">FINAL REVISION CHAPTER • UNITS 1 TO 5 IN ONE SITTING</span>
+            <h1>CNS Complete Revision Summary</h1>
+            <p>Bullet-first exam notes distilled from Units 1–5 (~45–60 minute rapid read; ~12% target length per unit). Every formula, constant, parameter, attack, verified example, and exam scaffold aligns strictly with the source unit pages.</p>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="heroPrintBtn" type="button">🖨️ Print Full Revision Summary</button>
+              <a class="btn" href="#master-checklist" style="color:#fff; border-color:rgba(255,255,255,0.35); background:rgba(15,23,42,0.35);">Go to Last-Minute Checklist →</a>
+            </div>
+          </div>
+
+          <div class="sec">
+            <h2>How to Use Before the Exam</h2>
+            <ul>
+              <li><strong>Pass 1 (30 min):</strong> Read the Unit 1–5 Topic Cards, trace the bold <strong>Key points</strong>, and lock the <code>Formula</code> + <code>Remember</code> hooks.</li>
+              <li><strong>Pass 2 (15 min):</strong> Work through the 5 verified representative numericals per unit and skim the Master Formula &amp; Comparison tables.</li>
+              <li><strong>Pass 3 (10 min):</strong> Test active recall via Rapid-Fire Cards and verify every <em>Can state / derive / draw / compute</em> box in the Last-Minute Checklist.</li>
+            </ul>
+            <div class="tile-grid">
+              <a class="tile" href="#sum-u1"><strong>UNIT 1 (~10 min)</strong>Intro, Math, Classical, Feistel, DES, 3DES, Modes, LFSR</a>
+              <a class="tile" href="#sum-u2"><strong>UNIT 2 (~12 min)</strong>CRT, AES, PKC, DH, Knapsack, RSA, Primality, ElGamal, ECC, Rabin</a>
+              <a class="tile" href="#sum-u3"><strong>UNIT 3 (~12 min)</strong>MAC/HMAC, Hash/Birthday, SHA-2/3, Signatures, DSS/DSA, KDC, X.509</a>
+              <a class="tile" href="#sum-u4"><strong>UNIT 4 (~10 min)</strong>Sniffers/ARP/MAC, DoS, DNS, Session/HTTP, CSRF/SQLi, Phishing, SCA</a>
+              <a class="tile" href="#sum-u5"><strong>UNIT 5 (~10 min)</strong>AppSec/Pentest, AuthZ/SSO, Biometrics, HOTP/TOTP, OAuth/OIDC, SSL, PGP</a>
+              <a class="tile" href="#master-formulas"><strong>MASTER SHEETS</strong>Formulas, Comparisons, A–Z Glossary &amp; 56-Diagram Index</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             UNIT 1 REVISION SECTION
+             ================================================================ -->
+        <section class="sec unit-only" id="sum-u1">
+          <div class="sec-head">
+            <h2>Unit 1: Symmetric Cryptography, Math Foundations &amp; Classical/Modern Ciphers</h2>
+            <label class="done-toggle"><input type="checkbox" class="sum-unit-check" data-unit-id="u1" /> Mark U1 Reviewed</label>
+          </div>
+
+          <div class="snapshot">
+            <strong>Unit 1 Snapshot:</strong> Establishes X.800 security goals and modular number theory (<code>ExtEuclid</code>, Fermat, Euler <code>φ(n)</code>), then traces symmetric cipher evolution from classical substitution/transposition through Feistel structure, <strong>DES / Triple DES</strong>, five block modes (<code>ECB–CTR</code>), and <strong>LFSR</strong> stream ciphers.
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>1.1 Introduction to Cryptography &amp; Security Architecture</h3><a href="unit-1.html#part-1">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Cryptosystem 5-tuple <code>(P, C, K, E, D)</code> transforming plaintext <code>P</code> into ciphertext <code>C</code> via key <code>K</code> satisfying <code>D<sub>k</sub>(E<sub>k</sub>(m)) = m</code>.</p>
+            <ul>
+              <li><strong>Security Goals (X.800):</strong> Confidentiality, Integrity, Availability, Authentication, and Non-Repudiation.</li>
+              <li><strong>Passive vs. Active Attacks:</strong> Passive (release of contents, traffic analysis — undetectable); Active (masquerade, replay, modification, DoS).</li>
+              <li><strong>Attack Models (increasing attacker power):</strong> Ciphertext-Only (COA) → Known-Plaintext (KPA) → Chosen-Plaintext (CPA) → Chosen-Ciphertext (CCA).</li>
+              <li><strong>Kerckhoffs's Principle:</strong> Security rests strictly on key secrecy even when the entire cipher algorithm is public.</li>
+              <li><strong>Confusion &amp; Diffusion (Shannon):</strong> Confusion obscures key-to-ciphertext dependency (S-boxes); Diffusion spreads single plaintext/key flips across ~50% output bits (<em>Avalanche Effect</em>).</li>
+              <li><strong>Unconditional vs. Computational Security:</strong> Unconditional resists infinite compute (One-Time Pad only); Computational requires <code>O(2<sup>128</sup>+)</code> infeasible work.</li>
+            </ul>
+            <div class="formula-mini">Correctness: D<sub>k</sub>(E<sub>k</sub>(m)) = m   |   Perfect Secrecy: Pr(P = x | C = y) = Pr(P = x)</div>
+            <div class="rem-line"><strong>Remember:</strong> Contrast Confusion vs. Diffusion explicitly, cite Kerckhoffs's Principle, and draw U1 Fig 1.1 channel interception.</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>1.2 Mathematical Background (Algebra, GCD, Extended Euclid, Fermat &amp; Euler)</h3><a href="unit-1.html#part-2">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Modular arithmetic on integer rings <code>ℤ<sub>n</sub></code> and multiplicative coprime groups <code>ℤ<sub>n</sub>*</code> enabling exact inverses and fast exponentiation.</p>
+            <ul>
+              <li><strong>Algebraic Hierarchy:</strong> Group (Closure, Associativity, Identity, Inverse; +Commutative = Abelian) → Ring → Integral Domain → <strong>Field</strong> (<code>ℤ<sub>n</sub></code> is a field iff <code>n</code> is prime; e.g., <code>ℤ<sub>7</sub></code> yes, <code>ℤ<sub>6</sub></code> fails via zero divisors <code>2 × 3 ≡ 0</code>).</li>
+              <li><strong>Cyclic Group &amp; Generator:</strong> Generator <code>g</code> has order <code>ord(g) = |ℤ<sub>n</sub>*| = φ(n)</code>; finite fields <code>GF(p)</code> and <code>GF(2<sup>8</sup>)</code> form byte algebra.</li>
+              <li><strong>Modular Inverse Existence:</strong> <code>a<sup>-1</sup> mod n</code> exists iff <code>gcd(a, n) = 1</code>, solved via Extended Euclid (<code>s·a + t·n = 1</code>).</li>
+              <li><strong>Euler's Totient φ(n):</strong> Counts integers in <code>[1, n−1]</code> coprime to <code>n</code>: <code>φ(p) = p−1</code>, <code>φ(pq) = (p−1)(q−1)</code>, <code>φ(p<sup>k</sup>) = p<sup>k</sup>−p<sup>k−1</sup></code>, general <code>n·∏(1 − 1/p<sub>i</sub>)</code>.</li>
+              <li><strong>Fermat &amp; Euler Reduction:</strong> Prime <code>p</code> gives <code>a<sup>p−1</sup> ≡ 1 (mod p)</code> and inverse <code>a<sup>p−2</sup></code>; general <code>gcd(a, n) = 1</code> gives <code>a<sup>φ(n)</sup> ≡ 1 (mod n)</code>.</li>
+            </ul>
+            <div class="formula-mini">Euclid: gcd(a, b) = gcd(b, a mod b)   |   FLT: a<sup>p−1</sup> ≡ 1 (mod p)   |   Euler: a<sup>φ(n)</sup> ≡ 1 (mod n),  a<sup>−1</sup> ≡ a<sup>φ(n)−1</sup> (mod n)</div>
+            <div class="rem-line"><strong>Remember:</strong> Show Extended Euclid via the 7-column table or back-substitution; never write <code>a<sup>−1</sup></code> as a fraction!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>1.3 Classical Cryptosystems (Substitution, Transposition &amp; OTP)</h3><a href="unit-1.html#part-3">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Pre-digital character ciphers manipulating <code>ℤ<sub>26</sub></code> letter indices via substitution, linear matrix algebra, digraph grids, or permutation.</p>
+            <ul>
+              <li><strong>Monoalphabetic:</strong> Caesar <code>C = (P + k) mod 26</code> (keyspace 25); general permutation (<code>26! ≈ 4×10<sup>26</sup></code> keys, broken by letter frequency).</li>
+              <li><strong>Playfair &amp; Vigenère:</strong> Playfair <code>5×5</code> digraph grid (<code>I/J</code> merged, hides single-letter frequencies); Vigenère polyalphabetic shifts broken via <strong>Kasiski test</strong> + Index of Coincidence (<code>IC</code>).</li>
+              <li><strong>Hill Cipher:</strong> Matrix multiply <code>C = K·P mod 26</code>; invertible iff <code>gcd(det(K), 26) = 1</code> (<code>det ≠ 0 mod 2, 13</code>); vulnerable to <code>2×2</code> Known-Plaintext Attack.</li>
+              <li><strong>Transposition &amp; One-Time Pad:</strong> Rail Fence &amp; Columnar permute positions (preserve character counts); OTP <code>C<sub>i</sub> = P<sub>i</sub> ⊕ K<sub>i</sub></code> achieves perfect secrecy iff <code>|K| ≥ |P|</code>, truly random, never reused.</li>
+            </ul>
+            <div class="formula-mini">Caesar: C = (P + k) mod 26   |   Hill Decrypt: P = (det K)<sup>−1</sup> · adj(K) · C mod 26   |   Product Cipher = Substitution + Permutation</div>
+            <div class="rem-line"><strong>Remember:</strong> Check <code>gcd(det(K), 26) = 1</code> first in Hill problems and insert filler <code>X</code> between repeated Playfair letters!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>1.4 Block Ciphers &amp; Feistel Structure</h3><a href="unit-1.html#part-4">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Symmetric iterative structure splitting an <code>n</code>-bit block into <code>(L<sub>i</sub>, R<sub>i</sub>)</code> halves so identical encryption circuitry decrypts cleanly even when round function <code>F</code> is non-invertible.</p>
+            <ul>
+              <li><strong>Symmetry Proof Idea:</strong> <code>L<sub>i</sub> = R<sub>i−1</sub></code> and <code>R<sub>i</sub> = L<sub>i−1</sub> ⊕ F(R<sub>i−1</sub>, K<sub>i</sub>)</code>; applying the exact same round structure with subkeys in reverse order (<code>K<sub>n</sub> .. K<sub>1</sub></code>) cancels <code>F</code> via <code>A ⊕ B ⊕ B = A</code>.</li>
+              <li><strong>Design Parameters:</strong> Block size, key size, number of rounds, subkey schedule, round function <code>F</code> non-linearity, fast software/hardware speed.</li>
+            </ul>
+            <div class="formula-mini">Encrypt Round i: L<sub>i</sub> = R<sub>i−1</sub>,  R<sub>i</sub> = L<sub>i−1</sub> ⊕ F(R<sub>i−1</sub>, K<sub>i</sub>)   |   Decrypt: reverse key order K<sub>r</sub> .. K<sub>1</sub></div>
+            <div class="rem-line"><strong>Remember:</strong> Draw U1 Fig 4.1 explicitly showing final half-swap so decryption matches encryption structure!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>1.5 DES, Double DES (MITM) &amp; Triple DES (3DES)</h3><a href="unit-1.html#part-5">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> FIPS 46 Feistel cipher encrypting <strong>64-bit blocks</strong> across <strong>16 rounds</strong> using a <strong>56-bit effective key</strong> (64 bits with 8 parity bits).</p>
+            <ul>
+              <li><strong>Round Function f(R<sub>i−1</sub>, K<sub>i</sub>):</strong> Expansion <code>E</code> (<code>32 → 48</code> bits) → <code>⊕ K<sub>i</sub></code> → 8 S-boxes (<code>b<sub>1</sub>b<sub>6</sub></code> row <code>0..3</code>, <code>b<sub>2</sub>..b<sub>5</sub></code> col <code>0..15</code>, <code>48 → 32</code>) → <code>P</code>-box permutation.</li>
+              <li><strong>Key Schedule:</strong> <code>PC-1</code> (<code>64 → 56</code>) → <code>(C<sub>i</sub>, D<sub>i</sub>)</code> left shifts (1 bit in rounds <code>1, 2, 9, 16</code>; 2 bits in others = <strong>28 total shifts</strong>, giving <code>C<sub>16</sub> = C<sub>0</sub></code>) → <code>PC-2</code> (<code>56 → 48</code>).</li>
+              <li><strong>Weaknesses &amp; Double DES Break:</strong> 56-bit key cracked (<code>2<sup>56</sup></code>, EFF 1998), 4 weak keys, complementation property; <strong>Double DES</strong> collapses to <code>2<sup>57</sup></code> via <strong>Meet-in-the-Middle (MITM)</strong> checking <code>E<sub>K1</sub>(P) = D<sub>K2</sub>(C)</code>.</li>
+              <li><strong>Triple DES (EDE):</strong> <code>C = E<sub>K3</sub>(D<sub>K2</sub>(E<sub>K1</sub>(P)))</code>: 3-key (<code>168b</code> nominal / <code>112b</code> effective due to MITM), 2-key (<code>112b</code> / ~<code>80b</code>), 1-key (<code>K<sub>1</sub> = K<sub>2</sub> = K<sub>3</sub></code> = single DES compatibility); 64-bit block leaks via <strong>Sweet32</strong> at <code>2<sup>32</sup></code> blocks.</li>
+            </ul>
+            <div class="formula-mini">DES: L<sub>i</sub> = R<sub>i−1</sub>, R<sub>i</sub> = L<sub>i−1</sub> ⊕ P(S(E(R<sub>i−1</sub>) ⊕ K<sub>i</sub>))   |   MITM: E<sub>K1</sub>(P) = D<sub>K2</sub>(C)   |   3DES: E<sub>K3</sub>(D<sub>K2</sub>(E<sub>K1</sub>(P)))</div>
+            <div class="rem-line"><strong>Remember:</strong> Draw DES 16-round (U1 Fig 5.1) + <code>f(R, K)</code> S-box <code>b<sub>1</sub>b<sub>6</sub> / b<sub>2</sub>..b<sub>5</sub></code> rule (U1 Fig 5.2), plus EDE backward compatibility!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>1.6 Block Cipher Modes of Operation &amp; LFSR Stream Ciphers</h3><a href="unit-1.html#part-7">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Modes extend fixed-block ciphers securely to arbitrary messages (<code>ECB, CBC, CFB, OFB, CTR</code>), while Stream Ciphers XOR plaintext continuously with a pseudo-random keystream <code>z<sub>i</sub></code> (e.g., LFSR).</p>
+            <ul>
+              <li><strong>ECB vs. CBC vs. CFB vs. OFB vs. CTR:</strong> ECB exposes repeated blocks (<em>penguin</em> leak); CBC hides patterns via <code>C<sub>i−1</sub> ⊕ P<sub>i</sub></code>; CFB creates self-sync stream (<code>b</code>-bit shifts); OFB/CTR precompute keystream via <code>E<sub>K</sub></code> only (CTR allows full parallel random seek; never reuse IV/nonce).</li>
+              <li><strong>Synchronous vs. Self-Synchronizing Stream:</strong> Sync (<code>z<sub>i</sub></code> independent of <code>P/C</code>, e.g., LFSR/OFB — 1-bit flip stays 1 bit, slip breaks sync); Reusing same keystream leaks <code>C<sub>1</sub> ⊕ C<sub>2</sub> = P<sub>1</sub> ⊕ P<sub>2</sub></code>.</li>
+              <li><strong>LFSR Properties:</strong> Degree-<code>n</code> feedback taps form characteristic polynomial; <strong>primitive polynomial</strong> yields maximal <strong>m-sequence</strong> period <code>2<sup>n</sup> − 1</code>. Broken by <strong>Berlekamp-Massey</strong> from just <strong><code>2n</code> known bits</strong> — hardened via non-linear combiners/irregular clocking.</li>
+            </ul>
+            <div class="formula-mini">CBC: C<sub>i</sub> = E<sub>K</sub>(P<sub>i</sub> ⊕ C<sub>i−1</sub>)   |   CTR: C<sub>i</sub> = P<sub>i</sub> ⊕ E<sub>K</sub>(Nonce || i)   |   LFSR Max Period = 2<sup>n</sup> − 1 (Broken in 2n KPA bits)</div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Mode</th><th>Uses D<sub>K</sub>?</th><th>Parallel Enc / Dec</th><th>Error Propagation (1-bit in C<sub>i</sub>)</th><th>Nonce / IV Rule</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>ECB</strong></td><td>Yes</td><td>Yes / Yes</td><td>Scrambles <code>P<sub>i</sub></code> only (1 block)</td><td>None (unsafe for &gt;1 block)</td></tr>
+                  <tr><td><strong>CBC</strong></td><td>Yes</td><td>No / <strong>Yes</strong></td><td>Scrambles <code>P<sub>i</sub></code> + flips 1 bit in <code>P<sub>i+1</sub></code></td><td>Unpredictable random IV</td></tr>
+                  <tr><td><strong>CFB</strong></td><td><strong>No (E<sub>K</sub>)</strong></td><td>No / Yes</td><td>Flips 1 bit <code>P<sub>i</sub></code> + corrupts next <code>⌈n/s⌉</code></td><td>Unique IV per key</td></tr>
+                  <tr><td><strong>OFB</strong></td><td><strong>No (E<sub>K</sub>)</strong></td><td>No / No</td><td><strong>1-bit only in P<sub>i</sub></strong> (zero propagation)</td><td>Unique IV; never repeat</td></tr>
+                  <tr><td><strong>CTR</strong></td><td><strong>No (E<sub>K</sub>)</strong></td><td><strong>Yes / Yes</strong></td><td><strong>1-bit only in P<sub>i</sub></strong> (random seek)</td><td>Unique Nonce; never reuse</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rem-line"><strong>Remember:</strong> Highlight that CFB, OFB, and CTR never call <code>D<sub>K</sub></code>, and CTR enables parallel encryption plus random access!</div>
+          </div>
+
+          <h4 id="sum-u1-formulas">Unit 1 Formula &amp; Constants Sheet</h4>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Topic / Primitive</th><th>Formula / Parameter</th><th>Exam Constant / Condition</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Modular Inverse</strong></td><td><code>a·s + n·t = gcd(a, n) = 1</code></td><td>Inverse <code>s mod n</code> exists iff <code>gcd(a, n) = 1</code></td></tr>
+                <tr><td><strong>Euler Totient</strong></td><td><code>φ(p<sup>k</sup>) = p<sup>k</sup> − p<sup>k−1</sup></code>; <code>φ(pq) = (p−1)(q−1)</code></td><td><code>a<sup>φ(n)</sup> ≡ 1 (mod n)</code> if <code>gcd(a, n) = 1</code></td></tr>
+                <tr><td><strong>Hill Cipher</strong></td><td><code>C = K·P mod 26</code>; <code>P = (det K)<sup>−1</sup>·adj(K)·C mod 26</code></td><td>Valid key iff <code>gcd(det K, 26) = 1</code></td></tr>
+                <tr><td><strong>DES (FIPS 46-3)</strong></td><td>64b block, 56b effective key (64b w/ 8 parity), 16 rounds</td><td><code>PC-1</code>→56b; 28 total shifts; 8 S-boxes (<code>4×16</code>)</td></tr>
+                <tr><td><strong>Triple DES (EDE)</strong></td><td><code>C = E<sub>K3</sub>(D<sub>K2</sub>(E<sub>K1</sub>(P)))</code>; Double DES MITM ~<code>2<sup>57</sup></code></td><td>3-key: 168b/112b; 2-key: 112b/~80b; Sweet32 @ <code>2<sup>32</sup></code> blk</td></tr>
+                <tr><td><strong>LFSR Stream</strong></td><td><code>z<sub>t+n</sub> = Σ c<sub>i</sub>z<sub>t+i</sub> mod 2</code></td><td>Primitive poly → max period <code>2<sup>n</sup> − 1</code>; <code>2n</code> KPA break</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Exam-Critical Diagrams (Unit 1 — Selected 4 of 16)</h4>
+          <div class="diagram-row">
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#f5f3ff" stroke="#6d28d9"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">Feistel Symmetry: Lᵢ = Rᵢ₋₁, Rᵢ = Lᵢ₋₁ ⊕ F(Rᵢ₋₁, Kᵢ)</text><text x="170" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Enc (K₁..Kᵣ) → Swap Halves (Rᵣ || Lᵣ) → Dec (Kᵣ..K₁)</text><text x="170" y="74" text-anchor="middle" font-size="9.8" fill="#6d28d9">Cancellation: F(R, K) ⊕ F(R, K) = 0 even if F is non-invertible</text><text x="170" y="96" text-anchor="middle" font-size="9.5" fill="#047857">Exact identical hardware runs encryption &amp; decryption</text></svg>
+              <div class="diagram-cap">U1 Fig 4.1: Feistel Encryption vs. Reverse-Key Decryption</div>
+            </div>
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">DES f(Rᵢ₋₁, Kᵢ): E → ⊕ → S → P</text><rect x="20" y="42" width="60" height="36" rx="4" fill="#fff" stroke="#1d4ed8"/><text x="50" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">E (32→48)</text><rect x="95" y="42" width="55" height="36" rx="4" fill="#fff" stroke="#b45309"/><text x="122" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">⊕ Kᵢ(48)</text><rect x="165" y="42" width="75" height="36" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="202" y="64" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">8 S-Boxes (48→32)</text><rect x="255" y="42" width="65" height="36" rx="4" fill="#ecfdf5" stroke="#047857"/><text x="287" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">P-Box (32)</text><text x="170" y="98" text-anchor="middle" font-size="9.5" fill="#334155">Row = b₁b₆ (0..3), Col = b₂b₃b₄b₅ (0..15)</text></svg>
+              <div class="diagram-cap">U1 Fig 5.2: DES Round Function f(Rᵢ₋₁, Kᵢ)</div>
+            </div>
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#fef2f2" stroke="#b91c1c"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">Double DES MITM &amp; Triple DES EDE</text><text x="170" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">MITM Match: E_K1(P)  ≟  D_K2(C)  →  ~2⁵⁷ work</text><text x="170" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">3DES Encrypt: C = E_K3( D_K2( E_K1(P) ) )</text><text x="170" y="96" text-anchor="middle" font-size="9.5" fill="#334155">Set K₁ = K₂ = K₃ → Reduces cleanly to Single DES</text></svg>
+              <div class="diagram-cap">U1 Fig 6.1/6.2: Double DES MITM &amp; Triple DES EDE</div>
+            </div>
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#f0fdfa" stroke="#0f766e"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">4-Bit LFSR: P(x) = x⁴ + x + 1</text><rect x="55" y="48" width="42" height="32" rx="4" fill="#fff" stroke="#0f766e"/><text x="76" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">s₃</text><rect x="107" y="48" width="42" height="32" rx="4" fill="#fff" stroke="#0f766e"/><text x="128" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">s₂</text><rect x="159" y="48" width="42" height="32" rx="4" fill="#fff" stroke="#0f766e"/><text x="180" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">s₁</text><rect x="211" y="48" width="42" height="32" rx="4" fill="#fff" stroke="#0f766e"/><text x="232" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">s₀</text><text x="170" y="100" text-anchor="middle" font-size="9.5" fill="#0f766e">Feedback s_new = s₁ ⊕ s₀ → Max Period 2⁴−1 = 15</text></svg>
+              <div class="diagram-cap">U1 Fig 8.2: 4-Bit Primitive LFSR (m-sequence)</div>
+            </div>
+          </div>
+
+          <h3 id="sum-u1-examples">Representative Verified Numericals (Unit 1 — 5 Selected)</h3>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>Ex 2.2 — Extended Euclid (17⁻¹ mod 43)</span><a href="unit-1.html#part-2">Full →</a></div>
+            <div><strong>Given:</strong> <code>a=17, n=43</code>. <strong>Steps:</strong> <code>43=2(17)+9</code>; <code>17=1(9)+8</code>; <code>9=1(8)+1</code>; back-sub <code>1 = 2(43)−5(17)</code>; normalize <code>−5+43=38</code>. <strong>Answer:</strong> <code>38</code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>Ex 2.4 — Fermat, Phi &amp; Euler Reduction</span><a href="unit-1.html#part-2">Full →</a></div>
+            <div><strong>Given:</strong> <code>3<sup>201</sup> mod 11</code>, <code>5<sup>−1</sup> mod 13</code>; <code>φ(35), φ(240)</code>; <code>7<sup>1001</sup> mod 100</code>, <code>3<sup>−1</sup> mod 10</code>. <strong>Steps:</strong> <code>3<sup>10</sup>≡1 ⇒ 3<sup>1</sup>=3</code>; <code>5<sup>11</sup>≡(−1)<sup>5</sup>·5≡8</code>; <code>φ(35)=4·6=24</code>, <code>φ(240)=8·2·4=64</code>; <code>φ(100)=40 ⇒ 7<sup>1</sup>=07</code>; <code>3<sup>3</sup>=7</code>. <strong>Answer:</strong> <code>3, 8 | 24, 64 | 07, 7</code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>Ex 3.2 — 2×2 Hill Cipher + Inverse</span><a href="unit-1.html#part-3">Full →</a></div>
+            <div><strong>Given:</strong> <code>K=[[3,3],[2,5]]</code>, <code>"HI"</code>. <strong>Steps:</strong> <code>det=9</code>, <code>9<sup>−1</sup>≡3 (mod 26)</code>, <code>K<sup>−1</sup>=3·[[5,−3],[−2,3]] mod 26</code>. <strong>Answer:</strong> <code>C="TC"</code>, <code>K<sup>−1</sup>=[[15,17],[20,9]]</code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>Ex 5.1 — DES S-Box S1 Lookup</span><a href="unit-1.html#part-5">Full →</a></div>
+            <div><strong>Given:</strong> <code>101101</code> &amp; <code>011001</code>. <strong>Steps:</strong> Row <code>11<sub>2</sub>=3</code>, Col <code>0110<sub>2</sub>=6</code> → <code>1</code>; Row <code>01<sub>2</sub>=1</code>, Col <code>1100<sub>2</sub>=12</code> → <code>9</code>. <strong>Answer:</strong> <code>0001<sub>2</sub></code>, <code>1001<sub>2</sub></code>; <code>28</code> shifts.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>Ex 8.1 — 4-Bit LFSR 15-Cycle &amp; Tap Recovery</span><a href="unit-1.html#part-8">Full →</a></div>
+            <div><strong>Given:</strong> <code>x<sup>4</sup>+x+1</code>, seed <code>1001</code>. <strong>Steps:</strong> Cycle reaches <code>2<sup>4</sup>−1=15</code> (8 ones, 7 zeros); <code>2n=8</code> bits solve <code>GF(2)</code> linear system for <code>(c<sub>0</sub>..c<sub>3</sub>)=(1,1,0,0)</code>. <strong>Answer:</strong> Period <code>15</code>, <code>x<sup>4</sup>+x+1</code>.</div>
+          </div>
+
+          <h3 id="sum-u1-bank">Likely 10-Mark Questions (Unit 1 — Q1 to Q9)</h3>
+          <ol class="bank-list">
+            <li><strong>Q1:</strong> Cryptography, X.800 Security Goals &amp; Passive vs. Active Attacks. <a href="unit-1.html#part-9">Scaffold →</a></li>
+            <li><strong>Q2:</strong> Groups, Rings, Fields (<code>ℤ<sub>7</sub></code> vs. <code>ℤ<sub>6</sub></code>) &amp; Euler's Theorem Proof. <a href="unit-1.html#part-9">Scaffold →</a></li>
+            <li><strong>Q3:</strong> Extended Euclid &amp; Fermat/Euler Exponentiation Numerical. <a href="unit-1.html#part-9">Scaffold →</a></li>
+            <li><strong>Q4:</strong> Playfair 5×5 Matrix &amp; Hill Cipher (<code>K<sup>−1</sup></code>). <a href="unit-1.html#part-9">Scaffold →</a></li>
+            <li><strong>Q5:</strong> Feistel Decryption Symmetry Proof, Confusion &amp; Diffusion. <a href="unit-1.html#part-9">Scaffold →</a></li>
+            <li><strong>Q6:</strong> Full DES Architecture, <code>f(R,K)</code>, S-Boxes &amp; Key Schedule. <a href="unit-1.html#part-9">Scaffold →</a></li>
+            <li><strong>Q7:</strong> Double DES MITM (<code>2<sup>57</sup></code>) &amp; Triple DES EDE Keying. <a href="unit-1.html#part-9">Scaffold →</a></li>
+            <li><strong>Q8:</strong> Five Block Cipher Modes (ECB, CBC, CFB, OFB, CTR). <a href="unit-1.html#part-9">Scaffold →</a></li>
+            <li><strong>Q9:</strong> Stream Ciphers &amp; LFSR (Primitive Polys, <code>2n</code> Break &amp; Fixes). <a href="unit-1.html#part-9">Scaffold →</a></li>
+          </ol>
+        </section>
+
+        <!-- ================================================================
+             UNIT 2 REVISION SECTION
+             ================================================================ -->
+        <section class="sec unit-only" id="sum-u2">
+          <div class="sec-head">
+            <h2>Unit 2: AES, Public-Key Cryptography, DH, Knapsack, RSA, Primality, ElGamal, ECC &amp; Rabin</h2>
+            <label class="done-toggle"><input type="checkbox" class="sum-unit-check" data-unit-id="u2" /> Mark U2 Reviewed</label>
+          </div>
+
+          <div class="snapshot">
+            <strong>Unit 2 Snapshot:</strong> Covers modern symmetric standard <strong>AES (Rijndael over GF(2<sup>8</sup>))</strong> alongside the asymmetric revolution: trapdoor math (CRT, DLP, QR), key exchange (<strong>Diffie-Hellman &amp; MITM</strong>), broken <strong>Merkle-Hellman Knapsack</strong>, <strong>RSA + Miller-Rabin</strong>, <strong>ElGamal</strong>, <strong>Elliptic Curves (ℝ &amp; GF(p))</strong>, and provably factoring-equivalent <strong>Rabin</strong>.
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>2.0 Prerequisite Math (CRT, Primitive Roots, DLP &amp; Quadratic Residues)</h3><a href="unit-2.html#part-0">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Trapdoor math toolkit converting modular congruences into unique reconstructions (CRT) and defining discrete-log / modular square-root hardness.</p>
+            <ul>
+              <li><strong>Chinese Remainder Theorem (CRT):</strong> Pairwise coprime <code>m<sub>i</sub></code> guarantee a unique solution <code>x mod M</code> where <code>M = ∏ m<sub>i</sub></code> and <code>M<sub>i</sub> = M / m<sub>i</sub></code>.</li>
+              <li><strong>Primitive Root &amp; DLP:</strong> <code>g mod p</code> generates all <code>{1..p−1}</code> iff order equals <code>p−1</code> (count = <code>φ(p−1)</code>); finding <code>x</code> from <code>g<sup>x</sup> mod p</code> is the Discrete Logarithm Problem.</li>
+              <li><strong>Quadratic Residues (QR):</strong> <code>a</code> is a QR mod <code>p</code> iff <code>a<sup>(p−1)/2</sup> ≡ 1 (mod p)</code> (Euler's Criterion).</li>
+              <li><strong>Square Root Shortcut (p ≡ 3 mod 4):</strong> Any QR <code>c</code> yields instant square roots <code>±c<sup>(p+1)/4</sup> mod p</code> (used directly inside Rabin decryption).</li>
+            </ul>
+            <div class="formula-mini">CRT: x = (Σ a<sub>i</sub>·M<sub>i</sub>·M<sub>i</sub><sup>−1</sup>) mod M   |   QR Root (p ≡ 3 mod 4): x = ±c<sup>(p+1)/4</sup> mod p</div>
+            <div class="rem-line"><strong>Remember:</strong> Always verify pairwise coprime moduli before CRT and retain BOTH <code>±</code> signs for modular square roots!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>2.1 Advanced Encryption Standard (AES / Rijndael, FIPS 197)</h3><a href="unit-2.html#part-1">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Non-Feistel <strong>Substitution-Permutation Network (SPN)</strong> operating on a <strong>128-bit (4×4 byte column-major) State Matrix</strong> with keys of <strong>128 / 192 / 256 bits</strong>.</p>
+            <ul>
+              <li><strong>Rounds &amp; Expanded Words:</strong> AES-128 → <strong>10 rounds</strong> (44 words, <code>N<sub>k</sub>=4</code>); AES-192 → <strong>12 rounds</strong> (52 words, <code>N<sub>k</sub>=6</code>); AES-256 → <strong>14 rounds</strong> (60 words, <code>N<sub>k</sub>=8</code>).</li>
+              <li><strong>Round Structure:</strong> Initial <code>AddRoundKey</code> + <code>(N<sub>r</sub> − 1)</code> full rounds (<code>SubBytes → ShiftRows → MixColumns → AddRoundKey</code>) + Final Round <em>omitting</em> <code>MixColumns</code>.</li>
+              <li><strong>Finite Field GF(2<sup>8</sup>):</strong> Polynomials mod irreducible <code>m(x) = x<sup>8</sup> + x<sup>4</sup> + x<sup>3</sup> + x + 1</code> (<code>0x11B</code>); addition = <code>⊕</code>; <code>xtime(b)</code> shifts left 1 bit then XORs <code>0x1B</code> iff old MSB = 1.</li>
+              <li><strong>Transformations:</strong> <code>SubBytes</code> (GF inverse <code>0→0</code> + affine map, <code>0x00→0x63</code>); <code>ShiftRows</code> (row <code>r</code> cyclic left <code>r</code> bytes); <code>MixColumns</code> (<code>[2 3 1 1; 1 2 3 1; 1 1 2 3; 3 1 1 2]</code>); Key Expansion uses <code>RotWord</code>, <code>SubWord</code>, <code>Rcon[j]</code>; Decrypt uses <code>InvMixColumns [0E 0B 0D 09]</code>.</li>
+            </ul>
+            <div class="formula-mini">GF(2⁸) Mod: 0x11B   |   xtime(b): (b &lt;&lt; 1) ⊕ (0x1B if b<sub>7</sub>=1)   |   g(w) = SubWord(RotWord(w)) ⊕ Rcon[i/N<sub>k</sub>]</div>
+            <div class="rem-line"><strong>Remember:</strong> State explicitly that AES is an SPN (NOT Feistel), the final round omits <code>MixColumns</code>, and State bytes fill column-major!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>2.2 Public-Key Principles, Diffie-Hellman &amp; Knapsack</h3><a href="unit-2.html#part-2">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Asymmetric cryptography separates public key <code>PU<sub>A</sub></code> from private key <code>PR<sub>A</sub></code>, supporting confidentiality, signatures, and open-channel key agreement.</p>
+            <ul>
+              <li><strong>Six PKC Requirements &amp; 3 Models:</strong> Easy keygen, easy <code>E/D</code>, hard <code>PR</code> or <code>M</code> recovery without <code>PR</code>; Confidentiality (encrypt w/ receiver <code>PU<sub>B</sub></code>), Authentication/Signature (<code>PR<sub>A</sub></code>), or Both (Sign-then-Encrypt).</li>
+              <li><strong>Diffie-Hellman (DLP):</strong> Public <code>(p, g)</code>; Alice sends <code>A = g<sup>a</sup> mod p</code>, Bob sends <code>B = g<sup>b</sup> mod p</code>, shared secret <code>K = B<sup>a</sup> = A<sup>b</sup> = g<sup>ab</sup> mod p</code>; <strong>MITM Attack</strong> establishes separate <code>(K<sub>AE</sub>, K<sub>BE</sub>)</code> keys unless authenticated (STS / Unit 3).</li>
+              <li><strong>Merkle-Hellman Knapsack (Broken):</strong> Hides greedy <em>superincreasing</em> sequence (<code>w<sub>i</sub> &gt; Σ<sub>j&lt;i</sub> w<sub>j</sub></code>) via public weights <code>β<sub>i</sub> = (n · w<sub>i</sub>) mod m</code>; broken in polynomial time by <strong>Shamir / LLL lattice reduction</strong>.</li>
+            </ul>
+            <div class="formula-mini">DH Shared Secret: K = g<sup>ab</sup> mod p   |   Knapsack Enc: S = Σ m<sub>i</sub>·β<sub>i</sub>   |   Dec Sum: S' = (S · n<sup>−1</sup>) mod m</div>
+            <div class="rem-line"><strong>Remember:</strong> Draw Diffie-Hellman + MITM two-party split (U2 Fig 3.1/3.2) and explain WHY LLL broke Merkle-Hellman Knapsack!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>2.3 RSA Cryptosystem &amp; Primality Testing (Fermat, Miller-Rabin, AKS)</h3><a href="unit-2.html#part-5">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Integer-factorization PKC encrypting/decrypting via <code>C = M<sup>e</sup> mod n</code> and <code>M = C<sup>d</sup> mod n</code>, built using large probable primes vetted by Miller-Rabin.</p>
+            <ul>
+              <li><strong>RSA Proof Idea:</strong> <code>e·d ≡ 1 (mod φ(n))</code> gives <code>ed = 1 + k·φ(n)</code>, so <code>M<sup>ed</sup> ≡ M (mod n)</code> by Euler's Theorem (and for <code>gcd(M, n) &gt; 1</code> via CRT mod <code>p</code> and <code>q</code>).</li>
+              <li><strong>RSA-CRT &amp; Attacks:</strong> Garner CRT cuts decryption cost ~<code>4×</code>; defeat small-<code>d</code> (Wiener: <code>d &lt; n<sup>0.25</sup>/3</code>), broadcast small-<code>e</code> (Håstad), common-modulus, and malleability via <code>≥ 2048</code>-bit keys, <code>e = 65537</code>, and <strong>OAEP padding</strong>.</li>
+              <li><strong>Primality Tests:</strong> Fermat fooled on all coprime bases by <strong>Carmichael numbers</strong> (smallest: <code>561 = 3 × 11 × 17</code>); <strong>Miller-Rabin</strong> writes <code>n−1 = 2<sup>s</sup>d</code>, checks <code>a<sup>d</sup> ≡ 1</code> or any <code>a<sup>2<sup>r</sup>d</sup> ≡ −1 (mod n)</code> with composite error <code>≤ (1/4)<sup>k</sup></code>; <strong>AKS</strong> is deterministic polynomial; prime density <code>≈ 1 / ln n</code>.</li>
+            </ul>
+            <div class="formula-mini">RSA: n = p·q, φ(n) = (p−1)(q−1), e·d ≡ 1 (mod φ), C = M<sup>e</sup> mod n, M = C<sup>d</sup> mod n   |   MR Error ≤ (1/4)<sup>k</sup></div>
+            <div class="rem-line"><strong>Remember:</strong> Contrast Carmichael 561 fooling Fermat vs. witness <code>a = 2</code> exposing 561 in Miller-Rabin via non-trivial <code>√1 mod n</code>!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>2.4 ElGamal, Elliptic Curves (ℝ &amp; GF(p)), Generalized ElGamal &amp; Rabin</h3><a href="unit-2.html#part-7">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Discrete-log probabilistic encryption (ElGamal), point-addition Abelian curves (ECC), and modular-squaring scheme (Rabin) provably as hard as factoring <code>n = p·q</code>.</p>
+            <ul>
+              <li><strong>ElGamal Encryption:</strong> Public key <code>y = g<sup>x</sup> mod p</code>; fresh random <code>k</code> produces ciphertext pair <code>(c<sub>1</sub> = g<sup>k</sup>, c<sub>2</sub> = m·y<sup>k</sup>) mod p</code> (<code>2×</code> expansion; <strong>reusing k leaks m<sub>1</sub>/m<sub>2</sub></strong>).</li>
+              <li><strong>EC Over ℝ &amp; GF(p):</strong> Short Weierstrass <code>y<sup>2</sup> = x<sup>3</sup> + ax + b</code> is non-singular iff <code>4a<sup>3</sup> + 27b<sup>2</sup> ≠ 0</code>; chord (<code>P ≠ Q</code>) &amp; tangent (<code>P = Q</code>) + <code>y</code>-reflection form an Abelian group with point at infinity <code>O</code>; <strong>Hasse's Theorem</strong> bounds <code>|N − (p+1)| ≤ 2√p</code>; 256-bit ECC matches ~3072-bit RSA.</li>
+              <li><strong>EC-ElGamal &amp; Koblitz:</strong> Encode <code>m → P<sub>m</sub></code> via <code>x = m·k + j</code>; encrypt <code>(kG, P<sub>m</sub> + kQ<sub>B</sub>)</code>; decrypt <code>P<sub>m</sub> = C<sub>2</sub> − d<sub>B</sub>C<sub>1</sub></code> using scalar double-and-add.</li>
+              <li><strong>Rabin Cryptosystem:</strong> Choose Blum primes <code>p ≡ q ≡ 3 (mod 4)</code>; encrypt <code>c = m<sup>2</sup> mod n</code>; decrypt extracts <strong>4 square roots</strong> <code>{r, n−r, s, n−s}</code> via CRT (redundancy selects true plaintext; unpadded decryption oracle breaks under CCA).</li>
+            </ul>
+            <div class="formula-mini">EC Slope: λ = (y<sub>2</sub>−y<sub>1</sub>)/(x<sub>2</sub>−x<sub>1</sub>) [or (3x<sub>1</sub><sup>2</sup>+a)/(2y<sub>1</sub>)],  x<sub>3</sub> = λ<sup>2</sup>−x<sub>1</sub>−x<sub>2</sub>,  y<sub>3</sub> = λ(x<sub>1</sub>−x<sub>3</sub>)−y<sub>1</sub>   |   Rabin: c = m<sup>2</sup> mod n</div>
+            <div class="rem-line"><strong>Remember:</strong> Verify discriminant <code>4a<sup>3</sup> + 27b<sup>2</sup> ≠ 0</code>, mention Double-and-Add for ECC, and note Rabin's 4-root redundancy + CCA oracle risk!</div>
+          </div>
+
+          <h4 id="sum-u2-formulas">Unit 2 Formula &amp; Constants Sheet</h4>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Scheme / Topic</th><th>Key Formula / Size Parameters</th><th>Hard Problem &amp; Critical Guard</th></tr></thead>
+              <tbody>
+                <tr><td><strong>AES (FIPS 197)</strong></td><td>128b State (4×4); keys 128/192/256b → <strong>10 / 12 / 14</strong> rounds</td><td>Irreducible poly <code>0x11B</code>; final round omits <code>MixColumns</code></td></tr>
+                <tr><td><strong>Diffie-Hellman</strong></td><td><code>A = g<sup>a</sup>, B = g<sup>b</sup>, K = g<sup>ab</sup> mod p</code></td><td>DLP; vulnerable to MITM unless authenticated (STS)</td></tr>
+                <tr><td><strong>Knapsack (MH)</strong></td><td>Superincreasing <code>w<sub>i</sub></code> → <code>β<sub>i</sub> = n·w<sub>i</sub> mod m</code></td><td>Subset Sum; broken in poly-time by LLL lattice attack</td></tr>
+                <tr><td><strong>RSA &amp; Miller-Rabin</strong></td><td><code>ed ≡ 1 (mod φ)</code>; <code>n−1 = 2<sup>s</sup>d</code>, error <code>≤ (1/4)<sup>k</sup></code></td><td>IFP; smallest Carmichael <code>561</code>; always use OAEP padding</td></tr>
+                <tr><td><strong>ElGamal &amp; ECC</strong></td><td><code>(g<sup>k</sup>, m·y<sup>k</sup>)</code>; Hasse <code>|N−(p+1)| ≤ 2√p</code></td><td>DLP / ECDLP; never reuse <code>k</code>; 256b ECC ≈ 3072b RSA</td></tr>
+                <tr><td><strong>Rabin</strong></td><td><code>p ≡ q ≡ 3 (mod 4)</code>; <code>c = m<sup>2</sup> mod n</code>; 4 roots via CRT</td><td>Equiv to Factoring; needs structured redundancy vs. CCA</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Exam-Critical Diagrams (Unit 2 — Selected 4 of 14)</h4>
+          <div class="diagram-row">
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">AES 4×4 State Transformations</text><text x="170" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Init AddRoundKey → (Nr−1) Full Rounds → Final Round</text><text x="170" y="72" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f766e">Full: SubBytes → ShiftRows → MixColumns → AddRoundKey</text><text x="170" y="94" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">Final Round OMITS MixColumns (Nr = 10 / 12 / 14)</text></svg>
+              <div class="diagram-cap">U2 Fig 1.1/1.2: AES Flow &amp; Round Transformations</div>
+            </div>
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#fef2f2" stroke="#b91c1c"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">Diffie-Hellman MITM Split</text><text x="170" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Alice (gᵃ) ↔ Eve (g^{e₁}, g^{e₂}) ↔ Bob (gᵇ)</text><text x="170" y="74" text-anchor="middle" font-size="9.8" fill="#b91c1c">Alice shares K_AE = g^{a·e₁} | Bob shares K_BE = g^{b·e₂}</text><text x="170" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">Defeated by Authenticated DH (STS / Signatures)</text></svg>
+              <div class="diagram-cap">U2 Fig 3.2: DH Man-in-the-Middle Attack Flow</div>
+            </div>
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#f5f3ff" stroke="#6d28d9"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">Elliptic Curve Geometric Add (ℝ)</text><text x="170" y="52" text-anchor="middle" font-size="10" fill="#0f172a">1. Draw chord through P, Q (or tangent if P = Q)</text><text x="170" y="72" text-anchor="middle" font-size="10" fill="#0f172a">2. Intersect curve at third root (−R)</text><text x="170" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#047857">3. Reflect over x-axis → R = P + Q</text></svg>
+              <div class="diagram-cap">U2 Fig 8.1: EC Chord/Tangent &amp; Reflection</div>
+            </div>
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#ecfdf5" stroke="#047857"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">Rabin 4-Root CRT Decryption</text><text x="170" y="50" text-anchor="middle" font-size="9.8" fill="#0f172a">c = m² mod n → m_p = ±c^((p+1)/4), m_q = ±c^((q+1)/4)</text><text x="170" y="72" text-anchor="middle" font-size="9.8" fill="#0f766e">Combine 4 pairs via CRT → Roots {r, n−r, s, n−s}</text><text x="170" y="94" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">Redundancy selects unique true plaintext m</text></svg>
+              <div class="diagram-cap">U2 Fig 11.1: Rabin Four-Root CRT Pipeline</div>
+            </div>
+          </div>
+
+          <h3 id="sum-u2-examples">Representative Verified Numericals (Unit 2 — 5 Selected)</h3>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E0 — CRT System Solution</span><a href="unit-2.html#part-0">Full working →</a></div>
+            <div><strong>Given:</strong> <code>x ≡ 2 (mod 3), x ≡ 3 (mod 5), x ≡ 2 (mod 7)</code>. <strong>Steps:</strong> <code>M = 105</code>; <code>M<sub>1</sub> = 35, M<sub>2</sub> = 21, M<sub>3</sub> = 15</code>; modular inverses <code>[2, 1, 1]</code>; <code>x = (2·35·2 + 3·21·1 + 2·15·1) mod 105 = 233 mod 105</code>. <strong>Answer:</strong> <code>x = 23 (mod 105)</code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E1 — GF(2⁸) xtime Multiplication (0x57 × 0x83)</span><a href="unit-2.html#part-1">Full working →</a></div>
+            <div><strong>Given:</strong> <code>0x57 × 0x83</code> modulo <code>0x11B</code> (reduction constant <code>0x1B</code> when MSB = 1). <strong>Steps:</strong> <code>0x57×0x02 = 0xAE</code> (MSB 0); <code>×0x04 = 0x47</code> (shift <code>0x5C ⊕ 0x1B</code>); <code>×0x08 = 0x8E</code>; <code>×0x10 = 0x07</code>; <code>×0x20 = 0x0E</code>; <code>×0x40 = 0x1C</code>; <code>×0x80 = 0x38</code>. Decompose <code>0x83 = 0x80 ⊕ 0x02 ⊕ 0x01</code>: compute <code>0x38 ⊕ 0xAE ⊕ 0x57</code>. <strong>Answer:</strong> <code>0xC1</code> (also <code>0x57 × 0x13 = 0xFE</code>).</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E6 — Diffie-Hellman Key Exchange</span><a href="unit-2.html#part-3">Full working →</a></div>
+            <div><strong>Given:</strong> <code>p = 23, g = 5, a = 6, b = 15</code>. <strong>Steps:</strong> Alice computes <code>A = 5<sup>6</sup> mod 23 = 8</code>; Bob computes <code>B = 5<sup>15</sup> mod 23 = 19</code>; shared key <code>K = 19<sup>6</sup> mod 23 = 8<sup>15</sup> mod 23 = 2</code>. <strong>Answer:</strong> <code>A = 8, B = 19, K = 2</code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E10 — Classic RSA KeyGen, Encrypt &amp; Sign</span><a href="unit-2.html#part-5">Full working →</a></div>
+            <div><strong>Given:</strong> <code>p = 61, q = 53, e = 17, M = 65</code>. <strong>Steps:</strong> <code>n = 3233, φ(n) = 3120</code>; Extended Euclid gives <code>d = 17<sup>−1</sup> mod 3120 = 2753</code>; Encrypt <code>C = 65<sup>17</sup> mod 3233 = 2790</code>; Sign <code>S = 65<sup>2753</sup> mod 3233 = 588</code>. <strong>Answer:</strong> <code>d = 2753, C = 2790, S = 588</code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E15 — Miller-Rabin Witness Exposes Carmichael n=561</span><a href="unit-2.html#part-6">Full working →</a></div>
+            <div><strong>Given:</strong> <code>n = 561</code>, witness base <code>a = 2</code>. <strong>Steps:</strong> Factor <code>560 = 2<sup>4</sup> × 35</code> (<code>s = 4, d = 35</code>); initial <code>x<sub>0</sub> = 2<sup>35</sup> mod 561 = 263</code>; squarings give <code>263 → 166 → 67 → 1</code> (reaches <code>1</code> without passing through <code>−1 ≡ 560</code>). <strong>Answer:</strong> <code>COMPOSITE</code> (witness <code>a = 2</code>).</div>
+          </div>
+
+          <h3 id="sum-u2-bank">Likely 10-Mark Questions (Unit 2 — Q1 to Q18)</h3>
+          <ol class="bank-list">
+            <li><strong>Q1:</strong> CRT Statement, Formula &amp; Numerical — <em>Unique mod <code>M</code>, <code>E0</code>.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+            <li><strong>Q2:</strong> AES Overall Structure, State Matrix &amp; Key/Round Sizes — <em>128/192/256b, 4×4 matrix, Fig 1.1/1.2.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+            <li><strong>Q3:</strong> <code>GF(2<sup>8</sup>)</code> Arithmetic, <code>xtime</code> &amp; AES S-Box Construction — <em><code>0x11B</code> inverse + affine (<code>0→63</code>), <code>E1</code>/<code>E2</code>.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+            <li><strong>Q4:</strong> AES Key Expansion &amp; MixColumns Matrix — <em><code>RotWord</code>/<code>SubWord</code>/<code>Rcon</code>, <code>E3</code>/<code>E4</code>.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+            <li><strong>Q5:</strong> Public-Key Concepts, Models &amp; 6 Requirements — <em>Conf/Auth/Dual flows in Fig 2.1.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+            <li><strong>Q6:</strong> Diffie-Hellman Protocol, MITM Attack &amp; Fixes — <em>DLP + Fig 3.1/3.2 + STS + <code>E6</code>–<code>E8</code>.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+            <li><strong>Q7:</strong> Merkle-Hellman Knapsack &amp; LLL Break — <em>Superincreasing greedy + <code>β<sub>i</sub></code> + <code>E9</code>.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+            <li><strong>Q8:</strong> RSA Algorithm &amp; Euler/CRT Proof — <em>KeyGen/Sign/Decrypt + <code>E10</code>.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+            <li><strong>Q9:</strong> RSA Numerical (<code>p,q,e,M</code>) &amp; RSA-CRT Speedup — <em>Extended Euclid + <code>E11</code>–<code>E13</code>.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+            <li><strong>Q10:</strong> RSA Attacks (Wiener, Håstad, Common Mod, Timing) &amp; OAEP — <em>Mitigations per attack.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+            <li><strong>Q11:</strong> Fermat Test vs. Carmichael 561 &amp; Miller-Rabin Algorithm — <em><code>2<sup>s</sup>d</code>, Fig 6.1, <code>(1/4)<sup>k</sup></code>, <code>E14</code>–<code>E17</code>.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+            <li><strong>Q12:</strong> ElGamal Encryption, <code>k</code>-Reuse &amp; Digital Signatures — <em><code>(c<sub>1</sub>, c<sub>2</sub>)</code> + <code>E18</code>–<code>E19</code>.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+            <li><strong>Q13:</strong> Elliptic Curves Over <code>ℝ</code> (Geometry + Algebra) — <em><code>4a<sup>3</sup> + 27b<sup>2</sup> ≠ 0</code>, Fig 8.1, <code>E20</code>.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+            <li><strong>Q14:</strong> Elliptic Curves Over <code>GF(p)</code>, Hasse &amp; Double-and-Add — <em><code>E21</code> group order &amp; point table.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+            <li><strong>Q15:</strong> ECDH &amp; Key-Size Advantage Over RSA — <em>256b ECC vs. 3072b RSA + <code>E22</code>.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+            <li><strong>Q16:</strong> Generalized ElGamal &amp; EC-ElGamal (Koblitz) — <em>Scalar mapping + <code>E23</code>.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+            <li><strong>Q17:</strong> Rabin Cryptosystem &amp; 4-Root CRT Decryption — <em><code>p ≡ q ≡ 3 (mod 4)</code>, CCA risk, <code>E24</code>.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+            <li><strong>Q18:</strong> Cross-Scheme PKC Comparison (RSA, ElGamal, ECC, Rabin) — <em>Hard problem &amp; key-size matrix.</em> <a href="unit-2.html#part-12">Scaffold →</a></li>
+          </ol>
+        </section>
+
+
+        <!-- ================================================================
+             UNIT 3 REVISION SECTION
+             ================================================================ -->
+        <section class="sec unit-only" id="sum-u3">
+          <div class="sec-head">
+            <h2>Unit 3: Message Authentication, Hash Functions, SHA, Digital Signatures, DSS &amp; PKI</h2>
+            <label class="done-toggle"><input type="checkbox" class="sum-unit-check" data-unit-id="u3" /> Mark U3 Reviewed</label>
+          </div>
+
+          <div class="snapshot">
+            <strong>Unit 3 Snapshot:</strong> Transitions from confidentiality to integrity and authenticity: symmetric authenticators (<strong>MAC, HMAC, CMAC</strong>), collision-resistant hashing (<strong>Birthday Bound, Merkle-Damgård, SHA-256/512/SHA-3</strong>), verifiable signatures (<strong>RSA, ElGamal, Schnorr, NIST DSS/DSA &amp; k-reuse break</strong>), and key distribution/trust infrastructure (<strong>KDC, Needham-Schroeder, STS, X.509 PKI</strong>).
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>3.0 Prerequisite Refresher &amp; Order-q Subgroup Setup</h3><a href="unit-3.html#part-0">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Modular exponentiation, Euler/Fermat reductions, and cyclic subgroups of prime order <code>q</code> dividing <code>p − 1</code> form the algebraic backbone for DSA, Schnorr, STS, and X.509 verification.</p>
+            <ul>
+              <li><strong>Encryption vs. Authentication Separation:</strong> Encryption hides content without necessarily detecting chosen bit tampering; dedicated authenticators verify integrity and source identity explicitly.</li>
+              <li><strong>Subgroup Generator Construction:</strong> Given prime <code>p</code> and large prime factor <code>q | (p − 1)</code>, pick <code>1 &lt; h &lt; p − 1</code> and compute <code>g = h<sup>(p−1)/q</sup> mod p</code> until <code>g &gt; 1</code> (guaranteeing prime order <code>q</code>).</li>
+            </ul>
+            <div class="formula-mini">Subgroup Generator: g = h<sup>(p−1)/q</sup> mod p  (&gt; 1),  satisfying g<sup>q</sup> ≡ 1 (mod p)</div>
+            <div class="rem-line"><strong>Remember:</strong> State how small subgroup <code>q</code> (e.g., 160–256 bits) shrinks DSA signature size while keeping mod-<code>p</code> DLP hard!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>3.1 Message Authentication, MACs, HMAC &amp; CMAC</h3><a href="unit-3.html#part-1">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> A Message Authentication Code <code>T = MAC(K, M)</code> uses a shared symmetric secret key <code>K</code> to prove message integrity and source authenticity between sender and receiver.</p>
+            <ul>
+              <li><strong>Three Authenticators:</strong> Message Encryption (ciphertext as tag — weak alone), Keyed <code>MAC(K, M)</code>, and Hash-with-Key/Encryption.</li>
+              <li><strong>Why Naive H(K || M) Fails:</strong> Merkle-Damgård hashes permit <strong>Length Extension Attacks</strong> — appending extra blocks without knowing <code>K</code>!</li>
+              <li><strong>HMAC Structure (RFC 2104):</strong> Nested double-hash with fixed pads <code>ipad = 0x36</code> (repeated <code>b/8</code> bytes) and <code>opad = 0x5C</code> stops length extension and treats the underlying hash as a black box.</li>
+              <li><strong>CBC-MAC vs. CMAC:</strong> Plain CBC-MAC is secure only on fixed-length messages (variable-length forgery: <code>X<sub>1</sub> || (X<sub>1</sub> ⊕ T<sub>1</sub>)</code> has identical tag <code>T<sub>1</sub></code>); <strong>CMAC</strong> fixes this by XORing subkey <code>K<sub>1</sub></code> (aligned) or <code>K<sub>2</sub></code> (padded) into the last block.</li>
+              <li><strong>No Non-Repudiation:</strong> Because both sender and receiver share <code>K</code>, neither can prove origin to a third-party judge using a MAC.</li>
+            </ul>
+            <div class="formula-mini">HMAC(K, M) = H((K<sup>+</sup> ⊕ opad) || H((K<sup>+</sup> ⊕ ipad) || M))   |   ipad = 0x36..36,  opad = 0x5C..5C</div>
+            <div class="rem-line"><strong>Remember:</strong> Explain both why <code>H(K || M)</code> leaks via length extension AND why MACs cannot offer non-repudiation!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>3.2 Cryptographic Hash Functions &amp; Birthday Paradox</h3><a href="unit-3.html#part-2">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Deterministic compression function <code>h = H(M)</code> mapping arbitrary inputs to a fixed <code>n</code>-bit digest with one-way and collision resistance.</p>
+            <ul>
+              <li><strong>Three Security Properties:</strong> <strong>Preimage</strong> (given <code>h</code>, hard to find any <code>M</code>: work <code>~2<sup>n</sup></code>); <strong>Second Preimage</strong> (given <code>M<sub>1</sub></code>, find <code>M<sub>2</sub> ≠ M<sub>1</sub></code> matching <code>H(M<sub>1</sub>)</code>: <code>~2<sup>n</sup></code>); <strong>Collision Resistance</strong> (find any pair <code>H(M<sub>1</sub>) = H(M<sub>2</sub>)</code>: <code>~2<sup>n/2</sup></code>).</li>
+              <li><strong>Implication Hierarchy:</strong> Collision Resistance strictly implies Second Preimage Resistance, yet does <strong>NOT</strong> strictly imply Preimage Resistance.</li>
+              <li><strong>Birthday Paradox Bound:</strong> Probability exceeds 50% around <code>k ≈ 1.1774 · 2<sup>n/2</sup></code> hashes (<code>k = 23</code> gives <code>50.73%</code> for <code>N = 365</code>), reducing effective hash security by half (<code>n → n/2</code> bits).</li>
+              <li><strong>Merkle-Damgård Construction:</strong> Pads <code>M</code> with <code>'1'</code> + <code>k</code> zeros + <code>w</code>-bit binary length so total length is a multiple of block <code>b</code>; boundary length (e.g., <code>L = 448</code> mod 512) forces an extra block!</li>
+            </ul>
+            <div class="formula-mini">Birthday 50%: k ≈ √(2N·ln 2) ≈ 1.1774 · 2<sup>n/2</sup>   |   MD Padding Zeros: k = (b − w − (L + 1)) mod b</div>
+            <div class="rem-line"><strong>Remember:</strong> Highlight the mandatory `'1'` bit boundary trap at <code>L = 448</code> (512b blk) and <code>L = 896</code> (1024b blk)!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>3.3 Secure Hash Algorithm Family (MD5, SHA-1, SHA-256, SHA-512, SHA-3)</h3><a href="unit-3.html#part-3">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Standardized cryptographic digests progressing from broken Merkle-Damgård hashes (MD5, SHA-1) to SHA-2 bit-mixing compression and Keccak Sponge SHA-3.</p>
+            <ul>
+              <li><strong>SHA-256 / SHA-512 Pipeline:</strong> Initializes 8 working variables <code>a..h</code> from fractional square roots of primes; expands message schedule <code>W<sub>t</sub></code>; runs 64 (SHA-256) or 80 (SHA-512) modular-add rounds using nonlinear <code>Ch</code>, <code>Maj</code>, and rotate-XOR <code>Σ<sub>0</sub>, Σ<sub>1</sub></code> functions.</li>
+              <li><strong>SHA-3 (Keccak Sponge):</strong> Splits 1600-bit permutation state <code>Keccak-f[1600]</code> into exposed <strong>rate <code>r</code></strong> + secret <strong>capacity <code>c = 1600 − r</code></strong> (security <code>c/2</code>); immune to length-extension attacks!</li>
+            </ul>
+            <div class="formula-mini">Ch(e,f,g) = (e ∧ f) ⊕ (¬e ∧ g)   |   Maj(a,b,c) = (a ∧ b) ⊕ (a ∧ c) ⊕ (b ∧ c)   |   T<sub>1</sub> = h + Σ<sub>1</sub>(e) + Ch + K<sub>t</sub> + W<sub>t</sub>,  T<sub>2</sub> = Σ<sub>0</sub>(a) + Maj</div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Algorithm</th><th>Digest</th><th>Block Size</th><th>Word Size</th><th>Rounds</th><th>Length Field</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>MD5</strong></td><td>128 bits</td><td>512 bits</td><td>32 bits</td><td>64 (4×16)</td><td>64 bits</td><td><strong>Broken</strong> (trivial collisions)</td></tr>
+                  <tr><td><strong>SHA-1</strong></td><td>160 bits</td><td>512 bits</td><td>32 bits</td><td>80 (4×20)</td><td>64 bits</td><td><strong>Broken</strong> (SHAttered 2017)</td></tr>
+                  <tr><td><strong>SHA-256</strong></td><td>256 bits</td><td>512 bits</td><td>32 bits</td><td>64</td><td>64 bits</td><td>Secure (FIPS 180-4)</td></tr>
+                  <tr><td><strong>SHA-512</strong></td><td>512 bits</td><td>1024 bits</td><td>64 bits</td><td>80</td><td>128 bits</td><td>Secure (FIPS 180-4)</td></tr>
+                  <tr><td><strong>SHA3-256</strong></td><td>256 bits</td><td><code>r=1088</code> (<code>c=512</code>)</td><td>Sponge 1600</td><td>24 perm</td><td>None (Sponge)</td><td>Secure (FIPS 202)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rem-line"><strong>Remember:</strong> Memorize the 5-row MD5/SHA-1/SHA-256/SHA-512/SHA-3 table verbatim and explain why SHA-3 capacity <code>c</code> stops length extension!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>3.4 Digital Signatures &amp; NIST DSS / DSA (Plus ECDSA &amp; k-Reuse Break)</h3><a href="unit-3.html#part-5">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Asymmetric mechanism signing message hash <code>h = H(M)</code> with private key <code>PR<sub>A</sub></code> so any verifier with <code>PU<sub>A</sub></code> confirms authenticity, integrity, and <strong>Non-Repudiation</strong>.</p>
+            <ul>
+              <li><strong>Direct vs. Arbitrated Signatures:</strong> Direct uses public keys alone (vulnerable if signer claims key theft earlier without timestamps); Arbitrated routes messages through a trusted arbiter <code>A</code>.</li>
+              <li><strong>RSA, ElGamal &amp; Schnorr Sigs:</strong> RSA computes <code>S = H(M)<sup>d</sup> mod n</code> (signing unhashed raw integers enables multiplicative forgery!); ElGamal outputs <code>(r = g<sup>k</sup> mod p, s = k<sup>−1</sup>(h−xr) mod p−1)</code>; Schnorr uses short subgroup <code>q</code> with challenge <code>e = H(M || r)</code>.</li>
+              <li><strong>NIST DSS / DSA (FIPS 186):</strong> Domain <code>(p, q, g)</code>, private <code>x &lt; q</code>, public <code>y = g<sup>x</sup> mod p</code>; random per-message nonce <code>k &lt; q</code> generates <code>r = (g<sup>k</sup> mod p) mod q</code> and <code>s = k<sup>−1</sup>(h + x·r) mod q</code>; verification computes <code>w = s<sup>−1</sup> mod q</code>, <code>v = (g<sup>hw</sup> y<sup>rw</sup> mod p) mod q == r</code>.</li>
+              <li><strong>ECDSA &amp; Catastrophic k-Reuse:</strong> ECDSA replaces mod-<code>p</code> group with EC point <code>kG = (x<sub>1</sub>, y<sub>1</sub>)</code>, setting <code>r = x<sub>1</sub> mod n</code>; reusing nonce <code>k</code> across <code>h<sub>1</sub> ≠ h<sub>2</sub></code> exposes both <code>k</code> and private key <code>x</code> algebraically!</li>
+            </ul>
+            <div class="formula-mini">DSA Sign: r = (g<sup>k</sup> mod p) mod q, s = k<sup>−1</sup>(h + xr) mod q   |   k-Reuse Break: k = (h<sub>1</sub>−h<sub>2</sub>)(s<sub>1</sub>−s<sub>2</sub>)<sup>−1</sup> mod q, x = (s<sub>1</sub>k − h<sub>1</sub>)r<sup>−1</sup> mod q</div>
+            <div class="rem-line"><strong>Remember:</strong> Always hash <code>M</code> before signing, show the algebraic proof that <code>v = r</code> in DSA, and never reuse nonce <code>k</code> (RFC 6979)!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>3.5 Key Management, KDC, Key Exchange (STS) &amp; X.509 PKI</h3><a href="unit-3.html#part-6">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Protocols scaling key distribution from <code>O(N<sup>2</sup>)</code> meshes to <code>O(N)</code> Key Distribution Centers (KDCs), authenticated ephemeral key exchange (STS), and offline Certificate Authorities (X.509).</p>
+            <ul>
+              <li><strong>Mesh vs. KDC Scaling:</strong> Pairwise mesh requires <code>N(N − 1)/2</code> keys (<code>124,750</code> for <code>N = 500</code>); KDC needs only <code>N</code> master keys.</li>
+              <li><strong>Needham-Schroeder &amp; Denning-Sacco Fix:</strong> 5-step KDC protocol distributes session key <code>K<sub>s</sub></code> + encrypted ticket <code>E(K<sub>B</sub>, [K<sub>s</sub> || ID<sub>A</sub>])</code>; stale Step (3) replay of a compromised old <code>K<sub>s</sub></code> is defeated by embedding timestamp <code>T</code> (Denning-Sacco / Kerberos).</li>
+              <li><strong>Station-to-Station (STS) &amp; PFS:</strong> Adds signed + session-key-encrypted exchanges over Diffie-Hellman (<code>E<sub>K</sub>(Sig<sub>A</sub>(g<sup>b</sup> || g<sup>a</sup>))</code>), stopping MITM while delivering <strong>Perfect Forward Secrecy (PFS)</strong>.</li>
+              <li><strong>Four Public-Key Schemes &amp; X.509 v3:</strong> Announcement (spoofable) → Directory → Online Authority (bottleneck) → <strong>X.509 Certificates</strong> (CA signs <code>Subject, PU, Validity, Serial, Ext</code>; relying party verifies CA signature offline, checks dates, and polls <strong>CRL / OCSP</strong>); hybrid key transport wraps session key via <code>E(PU<sub>B</sub>, E(PR<sub>A</sub>, K<sub>s</sub>))</code>.</li>
+            </ul>
+            <div class="formula-mini">Mesh Keys = N(N − 1)/2 vs. KDC Keys = N   |   Hybrid Sign+Encrypt Transport: C = E(PU<sub>B</sub>, E(PR<sub>A</sub>, K<sub>s</sub>))</div>
+            <div class="rem-line"><strong>Remember:</strong> Draw Needham-Schroeder Step 3 replay + timestamp <code>T</code> fix, and list all X.509 v3 fields + offline verification steps!</div>
+          </div>
+
+          <h4 id="sum-u3-formulas">Unit 3 Formula &amp; Constants Sheet</h4>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Primitive / Protocol</th><th>Exact Equation / Parameters</th><th>Key Exam Security Note</th></tr></thead>
+              <tbody>
+                <tr><td><strong>HMAC (RFC 2104)</strong></td><td><code>H((K<sup>+</sup> ⊕ opad) || H((K<sup>+</sup> ⊕ ipad) || M))</code></td><td><code>ipad = 0x36</code>, <code>opad = 0x5C</code>; stops length extension</td></tr>
+                <tr><td><strong>Birthday / MD Pad</strong></td><td><code>k ≈ 1.1774·2<sup>n/2</sup></code>; <code>zeros = (b−w−(L+1)) mod b</code></td><td>128b MD5 → <code>2<sup>64</sup></code> collision (unsafe); <code>L=448</code> forces 2 blocks</td></tr>
+                <tr><td><strong>DSA Verify</strong></td><td><code>w=s<sup>−1</sup>, u<sub>1</sub>=hw, u<sub>2</sub>=rw mod q, v=(g<sup>u1</sup>y<sup>u2</sup> mod p) mod q</code></td><td>Must satisfy <code>v == r</code>; <code>0 &lt; r, s &lt; q</code>; never reuse <code>k</code></td></tr>
+                <tr><td><strong>Key Scaling</strong></td><td>Pairwise <code>N(N−1)/2</code> vs. KDC <code>N</code> master keys</td><td><code>N=500</code> → <code>124,750</code> pairwise vs. <code>500</code> KDC keys</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Exam-Critical Diagrams (Unit 3 — Selected 4 of 12)</h4>
+          <div class="diagram-row">
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">HMAC Nested Double-Hash Pipeline</text><text x="170" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Inner: Sᵢ = K⁺ ⊕ 0x36 → H(Sᵢ || M) = h_in</text><text x="170" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">Outer: Sₒ = K⁺ ⊕ 0x5C → Tag = H(Sₒ || h_in)</text><text x="170" y="95" text-anchor="middle" font-size="9.5" fill="#334155">Outer hash seals length-extension attack on inner digest</text></svg>
+              <div class="diagram-cap">U3 Fig 1.2: HMAC Nested Construction</div>
+            </div>
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#f0fdfa" stroke="#0f766e"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">Merkle-Damgård Iterated Compression</text><text x="170" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">IV → f(IV, Y₀) → f(H₁, Y₁) → ... → f(Hₙ, Y_pad) = Digest</text><text x="170" y="74" text-anchor="middle" font-size="9.8" fill="#0f766e">Final Block Y_pad = Msg || 1 || 0..0 || L (64b / 128b)</text><text x="170" y="95" text-anchor="middle" font-size="9.5" fill="#b45309">Contrast SHA-3 Keccak Sponge (rate r ⊕ M, hidden capacity c)</text></svg>
+              <div class="diagram-cap">U3 Fig 2.1: Merkle-Damgård Iterated Hash</div>
+            </div>
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#f5f3ff" stroke="#6d28d9"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">NIST DSS / DSA Sign &amp; Verify</text><text x="170" y="50" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Sign(x, k): r=(gᵏ mod p) mod q, s=k⁻¹(h+xr) mod q</text><text x="170" y="72" text-anchor="middle" font-size="9.8" font-weight="700" fill="#047857">Verify(y): w=s⁻¹, u₁=hw, u₂=rw → v=(gᵘ¹yᵘ² mod p) mod q</text><text x="170" y="94" text-anchor="middle" font-size="9.5" fill="#b91c1c">Accept iff v == r (Nonce k-reuse immediately leaks x!)</text></svg>
+              <div class="diagram-cap">U3 Fig 5.1: NIST DSS / DSA Architecture</div>
+            </div>
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#ecfdf5" stroke="#047857"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">X.509 v3 Certificate Offline Verify</text><text x="170" y="50" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Cert = [Ver, Serial, Alg, Issuer, Valid, Subject, PU, Sign_CA]</text><text x="170" y="72" text-anchor="middle" font-size="9.8" fill="#0f766e">4 Checks: 1) Sig_CA valid 2) Time valid 3) Issuer/Subject 4) Not Revoked</text><text x="170" y="94" text-anchor="middle" font-size="9.5" fill="#334155">Revocation checked via CRL list or real-time OCSP</text></svg>
+              <div class="diagram-cap">U3 Fig 7.2: X.509 v3 Fields &amp; 4-Step Verification</div>
+            </div>
+          </div>
+
+          <h3 id="sum-u3-examples">Representative Verified Numericals (Unit 3 — 5 Selected)</h3>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E1 — HMAC-SHA256 Prep &amp; Tag</span><a href="unit-3.html#part-1">Full →</a></div>
+            <div><strong>Given:</strong> SHA-256 (64 B), <code>K="KEY"</code> (<code>4B,45,59</code>), <code>M="MSG"</code>. <strong>Steps:</strong> Pad 61 zeros; <code>S<sub>i</sub>=K<sup>+</sup>⊕0x36=[7D,73,6F..]</code>; <code>S<sub>o</sub>=K<sup>+</sup>⊕0x5C=[17,19,05..]</code>; double hash. <strong>Answer:</strong> <code>3685b83e76c8315a6a8b9efda646072b6ba21e720b13f916c09e94fbcf593b18</code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E5 — Merkle-Damgård Boundary Padding</span><a href="unit-3.html#part-2">Full →</a></div>
+            <div><strong>Given:</strong> 512b block (<code>b−w=448</code>), <code>L=1000</code> and <code>L=448</code>. <strong>Steps:</strong> (a) <code>(448−1001) mod 512 = 471</code> zeros → 3 blks; (b) mandatory <code>'1'</code> forces <code>(448−449) mod 512 = 511</code> zeros → 2 blks. <strong>Answer:</strong> <code>471 (3 blk) | 511 (2 blk)</code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E10 — ElGamal Digital Signature</span><a href="unit-3.html#part-4">Full →</a></div>
+            <div><strong>Given:</strong> <code>p=19, g=2, x=5, h=7, k=5</code>. <strong>Steps:</strong> <code>y=2<sup>5</sup> mod 19=13</code>; <code>r=13</code>; <code>5<sup>−1</sup> mod 18=11</code>; <code>s=11·(7−65) mod 18=11·14 mod 18=10</code>. <strong>Answer:</strong> <code>y=13, (r,s)=(13,10)</code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E13 — DSA KeyGen, Sign &amp; Verify</span><a href="unit-3.html#part-5">Full →</a></div>
+            <div><strong>Given:</strong> <code>p=23, q=11, g=4, x=6, h=5, k=3</code>. <strong>Steps:</strong> <code>y=4<sup>6</sup> mod 23=2</code>; <code>r=(4<sup>3</sup> mod 23) mod 11=7</code>; <code>3<sup>−1</sup> mod 11=4</code>; <code>s=4(5+42) mod 11=1</code>; verify <code>w=1, v=7=r</code>. <strong>Answer:</strong> <code>y=2, (7,1), v=7</code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E15 — DSA k-Reuse Key Recovery</span><a href="unit-3.html#part-5">Full →</a></div>
+            <div><strong>Given:</strong> <code>q=11</code>; <code>Sig<sub>1</sub>=(7,1)</code> (<code>h<sub>1</sub>=5</code>), <code>Sig<sub>2</sub>=(7,6)</code> (<code>h<sub>2</sub>=9</code>). <strong>Steps:</strong> <code>Δh=−4≡7</code>, <code>Δs=−5≡6</code>; <code>6<sup>−1</sup> mod 11=2 ⇒ k=3</code>; <code>7<sup>−1</sup> mod 11=8 ⇒ x=(3−5)·8≡6</code>. <strong>Answer:</strong> <code>k=3, x=6</code>.</div>
+          </div>
+
+          <h3 id="sum-u3-bank">Likely 10-Mark Questions (Unit 3 — Q1 to Q18)</h3>
+          <ol class="bank-list">
+            <li><strong>Q1:</strong> Auth Goals &amp; 3 Functions (Encryption/MAC/Hash). <a href="unit-3.html#part-10">Scaffold →</a></li>
+            <li><strong>Q2:</strong> HMAC Structure &amp; Length-Extension Fix (<code>E1/E3</code>). <a href="unit-3.html#part-10">Scaffold →</a></li>
+            <li><strong>Q3:</strong> CBC-MAC Forgery &amp; CMAC Subkey Fix (<code>E2</code>). <a href="unit-3.html#part-10">Scaffold →</a></li>
+            <li><strong>Q4:</strong> Hash Properties &amp; Implication Hierarchy (<code>E6</code>). <a href="unit-3.html#part-10">Scaffold →</a></li>
+            <li><strong>Q5:</strong> Birthday Paradox Derivation &amp; 128b Risk (<code>E4</code>). <a href="unit-3.html#part-10">Scaffold →</a></li>
+            <li><strong>Q6:</strong> Merkle-Damgård &amp; Boundary Padding (<code>E5</code>). <a href="unit-3.html#part-10">Scaffold →</a></li>
+            <li><strong>Q7:</strong> Compare MD5, SHA-1, SHA-256, SHA-512, SHA-3. <a href="unit-3.html#part-10">Scaffold →</a></li>
+            <li><strong>Q8:</strong> SHA-512 / SHA-256 Rounds &amp; Boolean Functions. <a href="unit-3.html#part-10">Scaffold →</a></li>
+            <li><strong>Q9:</strong> SHA Padding &amp; Round 0 Numerical (<code>E7/E8</code>). <a href="unit-3.html#part-10">Scaffold →</a></li>
+            <li><strong>Q10:</strong> Direct vs. Arbitrated Sigs &amp; MAC Contrast. <a href="unit-3.html#part-10">Scaffold →</a></li>
+            <li><strong>Q11:</strong> ElGamal &amp; Schnorr Signatures + Numerical (<code>E10/E11</code>). <a href="unit-3.html#part-10">Scaffold →</a></li>
+            <li><strong>Q12:</strong> NIST DSS / DSA Architecture &amp; Proof. <a href="unit-3.html#part-10">Scaffold →</a></li>
+            <li><strong>Q13:</strong> DSA Numerical &amp; ECDSA Contrast (<code>E13/E14</code>). <a href="unit-3.html#part-10">Scaffold →</a></li>
+            <li><strong>Q14:</strong> Numerical: Ephemeral <code>k</code>-Reuse Break (<code>E15</code>). <a href="unit-3.html#part-10">Scaffold →</a></li>
+            <li><strong>Q15:</strong> KDC, Needham-Schroeder &amp; Denning-Sacco (<code>E16</code>). <a href="unit-3.html#part-10">Scaffold →</a></li>
+            <li><strong>Q16:</strong> DH vs. STS Key Exchange &amp; PFS (<code>E17</code>). <a href="unit-3.html#part-10">Scaffold →</a></li>
+            <li><strong>Q17:</strong> Public-Key Schemes &amp; X.509 Cert Verification (<code>E18</code>). <a href="unit-3.html#part-10">Scaffold →</a></li>
+            <li><strong>Q18:</strong> Hybrid Sign+Encrypt Key Transport &amp; Lifecycle (<code>E19</code>). <a href="unit-3.html#part-10">Scaffold →</a></li>
+          </ol>
+        </section>
+
+        <!-- ================================================================
+             UNIT 4 REVISION SECTION
+             ================================================================ -->
+        <section class="sec unit-only" id="sum-u4">
+          <div class="sec-head">
+            <h2>Unit 4: Internet Security Attacks (L2–L7, Social Engineering &amp; Side-Channel)</h2>
+            <label class="done-toggle"><input type="checkbox" class="sum-unit-check" data-unit-id="u4" /> Mark U4 Reviewed</label>
+          </div>
+
+          <div class="snapshot">
+            <strong>Unit 4 Snapshot:</strong> Maps attacks across every layer below and above TLS: link-layer eavesdropping (<strong>Sniffers, MAC Flooding, ARP Poisoning</strong>), transport/network overload (<strong>Spoofing, SYN Flood, UDP Amplification</strong>), naming races (<strong>DNS Cache Poisoning &amp; Kaminsky</strong>), web/session bugs (<strong>Session Hijacking, HTTP Smuggling, CSRF, SQLi</strong>), human exploitation (<strong>Social Engineering &amp; Phishing</strong>), and hardware leakage (<strong>SPA/DPA, Timing &amp; Bellcore RSA-CRT Faults</strong>).
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>4.0 Trust Boundaries &amp; Layer Mapping (Why TLS Alone Fails)</h3><a href="unit-4.html#part-0">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> HTTPS/TLS secures in-flight TCP transport only; attacks at lower LAN frames (L2 ARP/CAM), higher application parsers (L7 SQL/HTTP), humans, and physical hardware bypass TLS cleanly.</p>
+            <ul>
+              <li><strong>Defense-in-Depth Principle:</strong> Each protocol boundary requires matching controls: L2 Port Security/DAI, L3/L4 BCP 38 &amp; SYN Cookies, DNSSEC, L7 Parameterized Queries &amp; CSP, FIDO2 WebAuthn, and Constant-Time Hardware.</li>
+            </ul>
+            <div class="formula-mini">Security Coverage = L2 (DAI) + L3/L4 (BCP 38 / SYN Cookie) + DNSSEC + L7 (Prepared SQL / CSRF) + Human (FIDO2) + Hardware (Blinding)</div>
+            <div class="rem-line"><strong>Remember:</strong> State clearly why HTTPS never stops ARP spoofing, SQL injection, BEC phishing, or cache timing leaks!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>4.1 Packet Sniffers, MAC Flooding &amp; ARP Poisoning</h3><a href="unit-4.html#part-1">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Link-layer interception captures local LAN traffic using promiscuous NICs, switch CAM exhaustion, or unauthenticated Address Resolution Protocol spoofing.</p>
+            <ul>
+              <li><strong>Sniffers (Hub vs. Switch):</strong> Hubs broadcast every frame trivially; switches isolate traffic via hardware <code>CAM table</code> unless traffic is mirrored or spoofed.</li>
+              <li><strong>MAC Flooding:</strong> Forged source-MAC bursts fill fixed <code>C<sub>CAM</sub></code> tables rapidly, degrading switches into hub-like fail-open broadcasting.</li>
+              <li><strong>ARP Poisoning (Spoofing):</strong> Stateless ARP overwrites <code>IP → MAC</code> mappings via unsolicited gratuitous ARP replies to perform bidirectional Layer-2 MitM.</li>
+              <li><strong>LAN Defenses:</strong> Switch Port Security (max MACs/port), <strong>DHCP Snooping + Dynamic ARP Inspection (DAI)</strong>, IEEE <code>802.1X</code> port auth, and encrypted TLS payloads.</li>
+            </ul>
+            <div class="formula-mini">CAM Fill Time: t<sub>fill</sub> = C<sub>CAM</sub> / R<sub>frames</sub>   |   Wire Load: BW (Mbps) = (R × L<sub>bytes</sub> × 8) / 10<sup>6</sup></div>
+            <div class="rem-line"><strong>Remember:</strong> Explain how DHCP Snooping feeds verified <code>IP-MAC-Port</code> bindings to DAI to stop ARP poisoning at the switch port!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>4.2 Spoofing &amp; Denial of Service (DoS / DDoS)</h3><a href="unit-4.html#part-2">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Identity falsification (IP/MAC/Email spoofing) enables untraceable packet floods and amplification attacks saturating server queues or network links.</p>
+            <ul>
+              <li><strong>SYN Flood &amp; SYN Cookies:</strong> Spoofed TCP SYN packets fill half-open <code>SYN_RCVD</code> backlogs; stateless <strong>SYN Cookies</strong> allocate zero queue RAM by encoding <code>Hash(secret, IP, port, TS)</code> inside the ISN.</li>
+              <li><strong>UDP Reflection &amp; Amplification:</strong> Small spoofed UDP queries (DNS <code>ANY</code>, NTP, Memcached) trigger huge replies aimed at the victim's spoofed IP (defeated by <strong>BCP 38 / uRPF</strong> ingress filtering + disabling open resolvers).</li>
+              <li><strong>Other Vectors:</strong> Smurf (ICMP directed broadcast), Ping of Death (oversized fragmented IP), Slowloris (partial HTTP keep-open slots exhausting app threads).</li>
+            </ul>
+            <div class="formula-mini">SYN Saturation Rate: R<sub>min</sub> = Q<sub>backlog</sub> / T<sub>timeout</sub>   |   Amplification Factor: A = Resp<sub>Bytes</sub> / Req<sub>Bytes</sub></div>
+            <div class="rem-line"><strong>Remember:</strong> Contrast SYN Cookies (stateless 0-RAM TCB defense) against BCP 38 / uRPF (stopping spoofed source IPs at ISP ingress)!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>4.3 DNS Attacks (Cache Poisoning, Kaminsky &amp; DNSSEC)</h3><a href="unit-4.html#part-3">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Unauthenticated UDP/16-bit Transaction ID naming lookups allow racing spoofed replies to poison resolver caches across entire organizations.</p>
+            <ul>
+              <li><strong>Cache Poisoning &amp; RFC 5452:</strong> Fixed source ports limit entropy to <code>2<sup>16</sup> = 65,536</code> TXIDs; <strong>RFC 5452 Port Randomization</strong> adds ~<code>64,512</code> UDP ports (<code>~4.23 × 10<sup>9</sup></code> total space).</li>
+              <li><strong>Kaminsky Attack (2008):</strong> Queries nonexistent random subdomains (e.g., <code>rand1.example.com</code>) to bypass cached TTL limits and inject poisoned authoritative <code>NS</code> glue records.</li>
+              <li><strong>DNSSEC vs. DoH/DoT:</strong> <strong>DNSSEC</strong> signs DNS records cryptographically via <code>RRSIG</code>, <code>DNSKEY</code>, and parent-chain <code>DS</code> records (authenticity, NOT confidentiality); <strong>DoH (443) / DoT (853)</strong> encrypt stub-to-resolver links; contrast DNS Hijacking (rogue resolver) vs. Tunneling (exfiltration inside DNS queries).</li>
+            </ul>
+            <div class="formula-mini">Fixed Port Hit: k / 65,536   |   RFC 5452 Randomized Hit: k / (65,536 × 64,512)   [64,512× harder]</div>
+            <div class="rem-line"><strong>Remember:</strong> Emphasize DNSSEC proves record integrity/origin (not secrecy) while DoH/DoT provide transport confidentiality!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>4.4 Session Hijacking &amp; HTTP Protocol Attacks</h3><a href="unit-4.html#part-4">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Attacks seizing authenticated user tokens via network sniffing, weak PRNG prediction, pre-login fixation, or HTTP header parsing ambiguities.</p>
+            <ul>
+              <li><strong>Session Threats &amp; Token Hardening:</strong> Defend Sniffing (<code>Secure</code> + HTTPS), XSS Theft (<code>HttpOnly</code> + strict CSP), CSRF (<code>SameSite=Lax/Strict</code>), Weak Prediction (<code>≥ 128</code>-bit CSPRNG), and Fixation (unconditionally regenerate Session ID upon login!).</li>
+              <li><strong>HTTP Request Smuggling:</strong> Front-end reverse proxies and back-end servers disagree on <code>Content-Length</code> vs. <code>Transfer-Encoding: chunked</code> boundaries (<code>CL.TE</code> / <code>TE.CL</code>); prevented by strict RFC 9112 parsing or end-to-end <strong>HTTP/2</strong>.</li>
+              <li><strong>CRLF Splitting &amp; Clickjacking:</strong> Sanitize CR/LF header breaks; stop invisible iframe Clickjacking with <code>CSP frame-ancestors</code> and <code>X-Frame-Options</code>.</li>
+            </ul>
+            <div class="formula-mini">Avg Online Token Brute Force: 2<sup>b</sup> / (2 · R)   |   Hardened Cookie: Set-Cookie: sid=...; Secure; HttpOnly; SameSite=Lax</div>
+            <div class="rem-line"><strong>Remember:</strong> State all three cookie flags explicitly plus unconditional post-login session ID rotation!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>4.5 Cross-Site Request Forgery (CSRF) &amp; SQL Injection</h3><a href="unit-4.html#part-5">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Web application logic flaws exploiting ambient browser credentials across origins (CSRF) or mixing untrusted strings into executable database SQL grammar (SQLi).</p>
+            <ul>
+              <li><strong>CSRF vs. XSS Contrast:</strong> <strong>CSRF</strong> abuses browser auto-attached cookies on forged requests (same-origin read blocked; fixed via unpredictable <strong>Synchronizer Tokens</strong> + <code>SameSite</code> + <code>Origin/Referer</code> check); <strong>XSS</strong> executes attacker script inside the trusted victim origin (can read/defeat CSRF tokens directly).</li>
+              <li><strong>SQL Injection (AST Boundary Failure):</strong> Concatenating user input lets data mutate SQL structure (In-band/Error/UNION, Blind Boolean/Time, Out-of-Band); <strong>Prepared Statements (Parameterized Queries)</strong> compile the SQL AST first before binding typed scalar values, blocking syntax alteration permanently.</li>
+            </ul>
+            <div class="formula-mini">SQLi Root Cause: String Concatenation (Code + Data mixed)   |   Permanent Fix: AST Compile BEFORE Parameter Binding (?)</div>
+            <div class="rem-line"><strong>Remember:</strong> Explain WHY Prepared Statements defeat all SQLi classes structurally rather than relying on fragile character blacklists!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>4.6 Social Engineering &amp; Phishing (+ SPF, DKIM, DMARC, FIDO2)</h3><a href="unit-4.html#part-6">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Psychological manipulation exploiting human trust biases rather than software bugs to harvest credentials, execute unauthorized actions, or bypass physical/perimeter controls.</p>
+            <ul>
+              <li><strong>Taxonomy &amp; Psychological Triggers:</strong> Uses Cialdini's triggers (Authority, Urgency, Scarcity, Reciprocity, Social Proof) across <strong>Pretexting, Baiting, Quid Pro Quo, Tailgating</strong>, and Phishing variants (Bulk, targeted Spear, executive Whaling, voice Vishing, SMS Smishing, BEC).</li>
+              <li><strong>Email Auth Stack &amp; Proxy-Proof MFA:</strong> <strong>SPF</strong> (authorized sender IPs) + <strong>DKIM</strong> (cryptographic body/header signature) + <strong>DMARC</strong> (domain alignment + policy <code>p=reject</code>); SMS/TOTP can still be proxied live by AitM phishing sites, whereas <strong>FIDO2 WebAuthn</strong> binds cryptographic challenges to the exact TLS origin!</li>
+            </ul>
+            <div class="formula-mini">Email Defense: SPF + DKIM + DMARC (Alignment + Policy)   |   Phishing-Resistant MFA: FIDO2 WebAuthn Signature(Challenge || Origin)</div>
+            <div class="rem-line"><strong>Remember:</strong> Contrast SMS/TOTP vulnerability under reverse-proxy phishing against origin-bound FIDO2 WebAuthn!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>4.7 Side-Channel Attacks (Timing, Power, Cache &amp; Bellcore Faults)</h3><a href="unit-4.html#part-7">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Cryptanalysis extracting secret keys from physical execution metadata (execution time, power draw, cache latency, EM emissions) or induced hardware computation glitches.</p>
+            <ul>
+              <li><strong>Passive Leakage:</strong> Timing attacks and Simple/Differential Power Analysis (<strong>SPA / DPA</strong>) distinguish fast Square-Only (<code>0</code> bit) vs. slow/high-current Square+Multiply (<code>1</code> bit) cycles inside binary exponentiation, plus microarchitectural Cache timing (Flush+Reload / Prime+Probe).</li>
+              <li><strong>Active Fault Injection (Bellcore RSA-CRT):</strong> Glitches disrupting one prime computation (<code>S<sub>q</sub>'</code> intact <code>S<sub>p</sub></code>) emit faulty <code>S<sub>fault</sub></code> exposing prime factor <code>p = gcd(|S<sub>fault</sub><sup>e</sup> mod n − M|, n)</code> immediately!</li>
+              <li><strong>Countermeasures:</strong> <strong>Constant-time</strong> execution + Montgomery Ladder (fixed work per bit), <strong>RSA Blinding</strong> (<code>M' = M·r<sup>e</sup> mod n</code>), power Masking, and mandatory pre-output signature verification (<code>S<sup>e</sup> == M</code>).</li>
+            </ul>
+            <div class="formula-mini">Bellcore CRT Break: p = gcd(|S<sub>fault</sub><sup>e</sup> mod n − M|, n)   |   RSA Blinding: M' = M·r<sup>e</sup> mod n,  S = S'·r<sup>−1</sup> mod n</div>
+            <div class="rem-line"><strong>Remember:</strong> Always include the pre-output check <code>S<sup>e</sup> ≡ M (mod n)</code> alongside RSA Blinding to defeat fault attacks!</div>
+          </div>
+
+          <h4 id="sum-u4-formulas">Unit 4 Formula &amp; Defense Constants Sheet</h4>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Attack Layer / Class</th><th>Quantitative Formula / Threshold</th><th>Primary Technical Defense</th></tr></thead>
+              <tbody>
+                <tr><td><strong>L2 CAM / ARP</strong></td><td><code>t<sub>fill</sub> = C<sub>CAM</sub> / R</code>; <code>BW = R·L·8 / 10<sup>6</sup> Mbps</code></td><td>Port Security + DHCP Snooping + DAI</td></tr>
+                <tr><td><strong>DoS / DDoS</strong></td><td><code>R<sub>min</sub> = Q / T</code>; <code>Amp = Resp / Req</code></td><td>Stateless SYN Cookies; BCP 38 / uRPF</td></tr>
+                <tr><td><strong>DNS / Session</strong></td><td>Fixed <code>65,536</code> vs. RFC 5452 <code>4.23×10<sup>9</sup></code>; <code>≥128b</code> SID</td><td>DNSSEC (RRSIG/DS); Rotate SID + cookie flags</td></tr>
+                <tr><td><strong>Side-Channel</strong></td><td><code>p = gcd(|S<sub>fault</sub><sup>e</sup> − M|, n)</code>; <code>M'=M·r<sup>e</sup></code></td><td>Constant-time ladder, Blinding, check <code>S<sup>e</sup>==M</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Exam-Critical Diagrams (Unit 4 — Selected 4 of 8)</h4>
+          <div class="diagram-row">
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#fef2f2" stroke="#b91c1c"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">MAC Flooding &amp; ARP Cache Poisoning (L2)</text><text x="170" y="52" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Victim (IP_V) ↔ [Forged ARP: GW is MAC_Att] ↔ Attacker ↔ GW</text><text x="170" y="74" text-anchor="middle" font-size="9.8" fill="#b91c1c">CAM Flood forces switch Fail-Open Hub broadcast</text><text x="170" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">Defenses: Port Security + DHCP Snooping + DAI</text></svg>
+              <div class="diagram-cap">U4 Fig 1.1: MAC Flooding &amp; ARP Poisoning MitM</div>
+            </div>
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">SYN Cookies (0 RAM) &amp; UDP Amplification</text><text x="170" y="52" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">SYN Cookie ISN = Hash(secret, src, dst, ts) [Zero Backlog]</text><text x="170" y="74" text-anchor="middle" font-size="9.8" fill="#b91c1c">UDP Reflector: Small Spoofed Query → 50× Flood → Victim</text><text x="170" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">Blocked by BCP 38 / uRPF Ingress Filtering</text></svg>
+              <div class="diagram-cap">U4 Fig 2.1: SYN Cookie Defense &amp; UDP Reflection</div>
+            </div>
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#ecfdf5" stroke="#047857"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">CSRF Defense &amp; Prepared SQL Statements</text><text x="170" y="52" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">CSRF Block: SameSite Cookie + Unpredictable CSRF Token</text><text x="170" y="74" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f766e">SQLi Block: Compile SQL AST ("...= ?") BEFORE Binding Input</text><text x="170" y="95" text-anchor="middle" font-size="9.5" fill="#334155">Data stays typed scalar; cannot modify AST syntax</text></svg>
+              <div class="diagram-cap">U4 Fig 5.1: Synchronizer CSRF &amp; Parameterized SQL</div>
+            </div>
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#f5f3ff" stroke="#6d28d9"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">SPA Power Trace Leakage &amp; RSA Blinding</text><text x="170" y="52" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Trace Peaks: Short Square = Bit 0  |  Long S + M = Bit 1</text><text x="170" y="74" text-anchor="middle" font-size="9.8" fill="#047857">Defenses: Montgomery Ladder + Blind M' = M·rᵉ + Check Sᵉ==M</text><text x="170" y="95" text-anchor="middle" font-size="9.5" fill="#b91c1c">Stops SPA, Timing &amp; Bellcore CRT Fault Attacks</text></svg>
+              <div class="diagram-cap">U4 Fig 7.1: Side-Channel Power Trace &amp; Defenses</div>
+            </div>
+          </div>
+
+          <h3 id="sum-u4-examples">Representative Verified Numericals (Unit 4 — 5 Selected)</h3>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E1 — Switch CAM Exhaustion Timing &amp; Wire Bandwidth</span><a href="unit-4.html#part-1">Full working →</a></div>
+            <div><strong>Given:</strong> <code>C<sub>CAM</sub> = 8,192</code> entries, <code>R = 2,000 frames/s</code> of <code>64 B</code> frames. <strong>Steps:</strong> <code>t<sub>fill</sub> = 8,192 / 2,000 = 4.096 s</code>; <code>BW = (2,000 × 64 × 8) / 10<sup>6</sup> = 1.024 Mbps</code> (~0.1% of 1 Gbps). <strong>Answer:</strong> <code>t<sub>fill</sub> = 4.096 seconds | BW = 1.024 Mbps</code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E3 — TCP SYN Backlog Exhaustion vs. Burst Timing</span><a href="unit-4.html#part-2">Full working →</a></div>
+            <div><strong>Given:</strong> Queue <code>Q = 1,024</code>, retry timeout <code>T = 75 s</code>, <code>60 B</code> TCP packets. <strong>Steps:</strong> Sustained rate <code>1,024 / 75 = 13.65 SYN/s</code> (<code>6.55 kbps</code>); burst at <code>500 SYN/s</code> fills backlog in <code>1,024 / 500 = 2.048 s</code> (stopped by 0-RAM SYN Cookies). <strong>Answer:</strong> <code>13.65 SYN/s (~6.55 kbps) | 2.048 s burst fill</code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E4 — UDP DNS Reflection-Amplification Load</span><a href="unit-4.html#part-2">Full working →</a></div>
+            <div><strong>Given:</strong> Bot upload <code>20 Mbps</code>, spoofed <code>64 B</code> query yielding <code>3,200 B</code> reply. <strong>Steps:</strong> Amplification <code>A = 3,200 / 64 = 50×</code>; victim bandwidth = <code>20 Mbps × 50 = 1,000 Mbps</code> (1 Gbps). <strong>Answer:</strong> <code>50× Amplification | 1,000 Mbps (1 Gbps) flood</code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E5 — DNS Poisoning Odds (Fixed Port vs. RFC 5452)</span><a href="unit-4.html#part-3">Full working →</a></div>
+            <div><strong>Given:</strong> <code>k = 500</code> spoofed packets land before authentic reply. <strong>Steps:</strong> Fixed port: <code>500 / 65,536 = 0.763%</code>; RFC 5452 (<code>65,536 × 64,512 = 4,227,858,432</code>): <code>500 / 4,227,858,432 = 1.183 × 10<sup>−7</sup></code>. <strong>Answer:</strong> <code>Fixed = 0.763% | Port-Rand = 1.183 × 10<sup>−7</sup></code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E14 — Bellcore RSA-CRT Fault Factorization (n = 77)</span><a href="unit-4.html#part-7">Full working →</a></div>
+            <div><strong>Given:</strong> <code>n = 77, e = 13, M = 15</code>; fault corrupts only <code>S<sub>q</sub></code> yielding <code>S<sub>fault</sub> = 50</code>. <strong>Steps:</strong> <code>50<sup>2</sup> mod 77 = 36</code>, <code>50<sup>4</sup> ≡ 64</code>, <code>50<sup>8</sup> ≡ 15 ⇒ 50<sup>13</sup> = 50<sup>8</sup>·50<sup>4</sup>·50<sup>1</sup> mod 77 = 29</code>; <code>gcd(|29 − 15|, 77) = gcd(14, 77) = 7</code>. <strong>Answer:</strong> <code>Recovered prime p = 7 (q = 11)</code>.</div>
+          </div>
+
+          <h3 id="sum-u4-bank">Likely 10-Mark Questions (Unit 4 — Q1 to Q18)</h3>
+          <ol class="bank-list">
+            <li><strong>Q1:</strong> Packet Sniffers (Hub vs. Switch), Promiscuous Mode &amp; MAC Flooding — <em><code>E1</code>.</em> <a href="unit-4.html#part-10">Scaffold →</a></li>
+            <li><strong>Q2:</strong> ARP Poisoning &amp; Dynamic ARP Inspection (DAI + DHCP Snooping) — <em>Fig 1.1, <code>E2</code>.</em> <a href="unit-4.html#part-10">Scaffold →</a></li>
+            <li><strong>Q3:</strong> Spoofing (IP, MAC, Email) &amp; Anti-Spoofing Controls (BCP 38/uRPF). <a href="unit-4.html#part-10">Scaffold →</a></li>
+            <li><strong>Q4:</strong> DoS vs. DDoS, TCP SYN Flood &amp; SYN Cookies — <em>Fig 2.1, <code>E3</code>.</em> <a href="unit-4.html#part-10">Scaffold →</a></li>
+            <li><strong>Q5:</strong> UDP Amplification, Smurf, Ping of Death, Slowloris &amp; Numerical — <em><code>E4</code>.</em> <a href="unit-4.html#part-10">Scaffold →</a></li>
+            <li><strong>Q6:</strong> DNS Cache Poisoning, Kaminsky, RFC 5452 &amp; DNSSEC — <em>Fig 3.1, <code>E5</code>/<code>E6</code>.</em> <a href="unit-4.html#part-10">Scaffold →</a></li>
+            <li><strong>Q7:</strong> Compare DNSSEC vs. DoH/DoT; DNS Hijacking vs. Tunneling. <a href="unit-4.html#part-10">Scaffold →</a></li>
+            <li><strong>Q8:</strong> Session Hijacking (Sniff/Predict/Fixation/TCP) &amp; Cookie Hardening — <em>Fig 4.1, <code>E7</code>.</em> <a href="unit-4.html#part-10">Scaffold →</a></li>
+            <li><strong>Q9:</strong> HTTP Smuggling (<code>CL.TE</code>), Response Splitting, Clickjacking &amp; XSS — <em>Fig 4.1, <code>E8</code>.</em> <a href="unit-4.html#part-10">Scaffold →</a></li>
+            <li><strong>Q10:</strong> CSRF Mechanism, CSRF vs. XSS Matrix &amp; Complete Defenses — <em>Fig 5.1, <code>E9</code>.</em> <a href="unit-4.html#part-10">Scaffold →</a></li>
+            <li><strong>Q11:</strong> SQL Injection AST Boundary Failure &amp; Prepared Statements — <em>Fig 5.1, <code>E10</code>.</em> <a href="unit-4.html#part-10">Scaffold →</a></li>
+            <li><strong>Q12:</strong> Social Engineering Psychology (Cialdini) &amp; Pretexting/Baiting/Tailgating. <a href="unit-4.html#part-10">Scaffold →</a></li>
+            <li><strong>Q13:</strong> Phishing Variants, SPF/DKIM/DMARC &amp; FIDO2 WebAuthn — <em>Fig 6.1, <code>E11</code>/<code>E12</code>.</em> <a href="unit-4.html#part-10">Scaffold →</a></li>
+            <li><strong>Q14:</strong> Side-Channel Attack Classification (Passive, Cache, Active Fault). <a href="unit-4.html#part-10">Scaffold →</a></li>
+            <li><strong>Q15:</strong> Timing Attacks &amp; SPA/DPA with Blinding / Constant-Time Fixes — <em>Fig 7.1, <code>E15</code>.</em> <a href="unit-4.html#part-10">Scaffold →</a></li>
+            <li><strong>Q16:</strong> Numerical: CAM Overflow, SYN Queue, UDP Amp &amp; DNS Probability — <em><code>E1</code>–<code>E5</code>.</em> <a href="unit-4.html#part-10">Scaffold →</a></li>
+            <li><strong>Q17:</strong> Numerical: SPA Bit Recovery &amp; Bellcore RSA-CRT Fault Factoring — <em><code>E13</code>/<code>E14</code>.</em> <a href="unit-4.html#part-10">Scaffold →</a></li>
+            <li><strong>Q18:</strong> Capstone Architecture: Defense-in-Depth Internet Banking L2–Hardware — <em>Fig 0.1.</em> <a href="unit-4.html#part-10">Scaffold →</a></li>
+          </ol>
+        </section>
+
+        <!-- ================================================================
+             UNIT 5 REVISION SECTION
+             ================================================================ -->
+        <section class="sec unit-only" id="sum-u5">
+          <div class="sec-head">
+            <h2>Unit 5: AppSec, Pentesting, Authorization, SSO, Biometrics, OTP, OAuth/OIDC, SSL &amp; PGP</h2>
+            <label class="done-toggle"><input type="checkbox" class="sum-unit-check" data-unit-id="u5" /> Mark U5 Reviewed</label>
+          </div>
+
+          <div class="snapshot">
+            <strong>Unit 5 Snapshot:</strong> Unifies Units 1–4 into production systems: proactive AppSec &amp; 5-phase Penetration Testing (<strong>STRIDE, SAST/DAST</strong>), identity/access control (<strong>DAC/MAC/RBAC/ABAC &amp; SAML SSO</strong>), multifactor auth (<strong>Biometrics FAR/FRR/EER &amp; HOTP/TOTP</strong>), delegated APIs (<strong>OAuth 2.0 + PKCE &amp; OIDC JWT</strong>), transport security (<strong>SSL/TLS 1.2 &amp; 1.3</strong>), and email privacy (<strong>PGP Sign-Compress-Encrypt &amp; Web of Trust</strong>).
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>5.1 Application Security &amp; Penetration Testing</h3><a href="unit-5.html#part-1">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Embedding security across the Secure SDLC using STRIDE threat modeling, automated code/runtime scanners (SAST/DAST), and authorized Penetration Testing.</p>
+            <ul>
+              <li><strong>STRIDE Threat Model:</strong> Spoofing, Tampering, Repudiation, Information Disclosure, DoS, Elevation of Privilege; prioritized quantitatively via <code>Risk = Likelihood × Impact</code>.</li>
+              <li><strong>SAST vs. DAST vs. VA vs. Pentest:</strong> SAST scans source statically (white-box); DAST probes live staging apps (black-box); VA scans breadth while Pentesting safely chains findings for business-impact proof.</li>
+              <li><strong>5 Pentest Phases &amp; Visibility:</strong> Written <strong>Rules of Engagement (RoE) Auth</strong> → Reconnaissance → Threat Analysis → Safe Exploit Validation → Reporting + Retest (conducted under Black, Gray, or White Box scope).</li>
+            </ul>
+            <div class="formula-mini">Quantitative Risk: Risk = Likelihood (1..5) × Impact (1..5)   |   SDLC Defense = STRIDE + SAST + DAST + Pentest</div>
+            <div class="rem-line"><strong>Remember:</strong> Always mandate written Rules of Engagement (RoE) authorization BEFORE starting reconnaissance or active validation!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>5.2 Authorization Models &amp; Single Sign-On (SAML 2.0 vs. Kerberos)</h3><a href="unit-5.html#part-2">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Authentication (<code>AuthN</code>: who the user is) pairs with Authorization (<code>AuthZ</code>: permitted actions), while SSO eliminates repeated logins across services.</p>
+            <ul>
+              <li><strong>Access Control Models:</strong> <strong>DAC</strong> (resource owner sets ACLs), <strong>MAC</strong> (OS kernel enforces security labels/clearances), <strong>RBAC</strong> (permissions tied to organizational roles — enterprise standard), <strong>ABAC</strong> (fine-grained dynamic policies on user/resource/time/IP attributes).</li>
+              <li><strong>Single Sign-On (SAML 2.0 vs. Kerberos):</strong> <strong>Kerberos</strong> uses symmetric tickets for LAN/AD authentication; <strong>SAML 2.0</strong> federates cloud web SSO cleanly via signed XML assertions passed <code>IdP → Browser → SP</code>.</li>
+            </ul>
+            <div class="formula-mini">Access Pipeline: Identity Verification (AuthN) → Signed Assertion/Ticket (SSO) → Policy Enforcement (AuthZ / RBAC)</div>
+            <div class="rem-line"><strong>Remember:</strong> Draw SAML SP-Initiated SSO step-by-step and explain both the convenience benefit AND single-point-of-failure IdP risk!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>5.3 Biometrics (FAR/FRR/EER) &amp; One-Time Passwords (HOTP/TOTP)</h3><a href="unit-5.html#part-3">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Strong MFA combining inherent physiological/behavioral traits or single-use HMAC-truncated passcodes resilient to password replay.</p>
+            <ul>
+              <li><strong>Biometrics Threshold Trade-Off:</strong> Raising strictness threshold <code>τ</code> decreases impostor errors (<strong>FAR</strong> ↓) while increasing genuine rejections (<strong>FRR</strong> ↑); their intersection defines the <strong>Equal Error Rate (EER)</strong> (lower EER = better sensor). Never store raw templates — store salted cryptographic feature hashes!</li>
+              <li><strong>RFC 4226 HOTP &amp; RFC 6238 TOTP:</strong> Event counter <code>C</code> (HOTP) or 30-second time step <code>T = ⌊(t − t<sub>0</sub>) / X⌋</code> (TOTP) feeds <code>HMAC-SHA1(K, C)</code>, then <strong>Dynamic Truncation</strong> extracts 4 bytes from <code>offset = HS[19] &amp; 0x0F</code>, masks the sign bit, and computes <code>mod 10<sup>6</sup></code>.</li>
+            </ul>
+            <div class="formula-mini">TOTP Window: T = ⌊(t − t<sub>0</sub>) / 30⌋   |   HOTP Dynamic Truncation: off = HS[19] &amp; 0x0F;  code = (HS[off..off+3] &amp; 0x7FFFFFFF) mod 10<sup>d</sup></div>
+            <div class="rem-line"><strong>Remember:</strong> Draw the crossing FAR/FRR curve marking EER, and walk through bit-31 sign masking (<code>&amp; 0x7FFFFFFF</code>) in HOTP!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>5.4 Open Authentication Standards (OAuth 2.0, PKCE &amp; OpenID Connect)</h3><a href="unit-5.html#part-4">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> OAuth 2.0 delegates scoped API authorization cleanly without sharing user passwords, while OpenID Connect (OIDC) layers verifiable user authentication via signed JWT ID Tokens.</p>
+            <ul>
+              <li><strong>Four OAuth Roles &amp; PKCE:</strong> Resource Owner, Client, Authorization Server, Resource Server; mobile/SPA public clients mandate <strong>RFC 7636 PKCE</strong> (<code>code_challenge = Base64URL(SHA256(verifier))</code>) to render intercepted authorization codes useless.</li>
+              <li><strong>OIDC ID Token (JWT):</strong> Three dot-separated Base64URL parts (<code>Header.Payload.Signature</code>) carrying verified identity claims (<code>iss</code>, <code>aud</code>, <code>exp</code>, <code>nonce</code>) — never abuse opaque API Access Tokens alone as login proof!</li>
+            </ul>
+            <div class="formula-mini">PKCE S256: code_challenge = Base64URL(SHA256(code_verifier))   |   JWT Format: Header.Payload.Signature</div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Standard</th><th>Primary Goal</th><th>Token / Assertion Format</th><th>Typical Transport</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>SAML 2.0</strong></td><td>Enterprise Web SSO (AuthN)</td><td>Signed XML Assertion</td><td>Browser POST / Redirect</td></tr>
+                  <tr><td><strong>OAuth 2.0</strong></td><td>Delegated API AuthZ (Scopes)</td><td>Access Token (+ Refresh)</td><td>REST JSON + Bearer Header</td></tr>
+                  <tr><td><strong>OpenID Connect</strong></td><td>Modern Web/Mobile AuthN + AuthZ</td><td>Signed JWT ID Token + Access Token</td><td>REST / Mobile + PKCE</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rem-line"><strong>Remember:</strong> Distinguish AuthZ (OAuth Access Token) from AuthN (OIDC verified JWT ID Token with <code>aud</code>, <code>iss</code>, <code>nonce</code>)!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>5.5 Secure Sockets Layer &amp; Transport Layer Security (SSL / TLS 1.2–1.3)</h3><a href="unit-5.html#part-5">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> Layered transport security protocol protecting TCP connections with confidentiality, integrity, and server/mutual X.509 authentication.</p>
+            <ul>
+              <li><strong>Two Sub-Layers:</strong> Upper control (<strong>Handshake, ChangeCipherSpec, Alert</strong>) negotiates ciphers and keys; lower <strong>Record Protocol</strong> fragments, (optionally compresses in legacy only), authenticates, encrypts, and adds a 5-byte Record Header.</li>
+              <li><strong>TLS 1.2 (2-RTT) vs. TLS 1.3 (1-RTT, RFC 8446):</strong> TLS 1.3 slashes handshake round trips in half (plus 0-RTT resumption), encrypts certificates after ServerHello, and bans broken legacy algorithms (SSLv3/POODLE, TLS compression/CRIME, static RSA key transport without <strong>ECDHE PFS</strong>, CBC in favor of <strong>AEAD</strong> ciphers).</li>
+            </ul>
+            <div class="formula-mini">TLS 1.2 CBC Wire Length = 5B Header + [16B Explicit IV] + Payload + MAC + Pad (1..16B)</div>
+            <div class="rem-line"><strong>Remember:</strong> Explain ALL four removals in TLS 1.3 (static RSA, CBC, RC4/SHA-1, TLS compression) and why 1-RTT cuts latency!</div>
+          </div>
+
+          <div class="tcard">
+            <div class="tcard-top"><h3>5.6 Pretty Good Privacy (PGP — Services, Order &amp; Web of Trust)</h3><a href="unit-5.html#part-6">Full page →</a></div>
+            <p class="def-line"><strong>Definition:</strong> End-to-end decentralized email/file security system combining hashing, asymmetric signing, compression, hybrid symmetric encryption, and ASCII transport.</p>
+            <ul>
+              <li><strong>Five PGP Services:</strong> Authentication (<code>SHA + RSA/DSA</code>), Confidentiality (<code>AES/CAST + encrypted K<sub>s</sub></code>), ZIP Compression, Email Compatibility (<strong>Radix-64</strong>: 3 bytes → 4 ASCII chars = <code>+33.3%</code> overhead + <code>CRC-24</code>), Segmentation.</li>
+              <li><strong>Mandatory Pipeline Order:</strong> <strong>Sign → Compress (ZIP) → Encrypt (K<sub>s</sub>) → Radix-64</strong> (signing before ZIP lets receivers re-verify the original data directly; compressing before encryption strips statistical redundancy and shrinks ciphertext!).</li>
+              <li><strong>Key Rings &amp; Web of Trust:</strong> Local Public &amp; Private Key Rings replace central CAs — keys earn validity from <code>1 Complete</code> or <code>2 Marginal</code> trusted introducers (contrasting S/MIME's hierarchical X.509 CA tree).</li>
+            </ul>
+            <div class="formula-mini">PGP Send Order: Hash &amp; Sign(PR_A) → ZIP Compress → Hybrid Encrypt(K_s, PU_B) → Radix-64 (+33.3% + CRC-24)</div>
+            <div class="rem-line"><strong>Remember:</strong> Always justify WHY PGP compresses AFTER signing and BEFORE encrypting, and contrast PGP Web of Trust vs. S/MIME X.509 CAs!</div>
+          </div>
+
+          <h4 id="sum-u5-formulas">Unit 5 Formula &amp; Protocol Constants Sheet</h4>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Standard / Metric</th><th>Exact Formula / Constant</th><th>Exam Highlight</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Biometrics</strong></td><td><code>FRR = Rejected_Gen / Total_Gen</code>; <code>FAR = Accept_Imp / Total_Imp</code></td><td>Threshold <code>τ↑ ⇒ FAR↓, FRR↑</code>; intersection = <code>EER</code></td></tr>
+                <tr><td><strong>HOTP / TOTP</strong></td><td><code>T = ⌊(t−t<sub>0</sub>)/30⌋</code>; <code>off = HS[19] &amp; 0x0F</code>; mask <code>0x7FFFFFFF</code></td><td>App TOTP immune to SMS SS7 / SIM swap</td></tr>
+                <tr><td><strong>SSL/TLS &amp; PGP</strong></td><td>TLS 1.2 CBC (5B hdr + 16B IV + pad); PGP Radix-64 3B→4 chars</td><td>TLS 1.3: 1-RTT + mandatory PFS + AEAD; PGP <code>+33.3%</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Exam-Critical Diagrams (Unit 5 — Selected 4 of 6)</h4>
+          <div class="diagram-row">
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">5-Phase Penetration Testing Lifecycle</text><text x="170" y="52" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">1. RoE Auth → 2. Recon → 3. Analysis → 4. Validate → 5. Report+Retest</text><text x="170" y="74" text-anchor="middle" font-size="9.8" fill="#0f766e">Scopes: Black Box (0 info) | Gray Box (partial) | White Box (full)</text><text x="170" y="95" text-anchor="middle" font-size="9.5" fill="#b45309">RoE defines IP bounds, timing windows &amp; legal permission</text></svg>
+              <div class="diagram-cap">U5 Fig 1.1: Pentest Phases &amp; Visibility Models</div>
+            </div>
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#f0fdfa" stroke="#0f766e"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">Biometric EER &amp; RFC 4226 OTP Truncation</text><text x="170" y="52" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Biometric: FAR ↓ &amp; FRR ↑ as τ rises → Cross Point = EER</text><text x="170" y="74" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1d4ed8">OTP: HMAC-SHA1(K, C) → offset = HS[19] &amp; 0x0F</text><text x="170" y="95" text-anchor="middle" font-size="9.5" fill="#047857">(HS[off..off+3] &amp; 0x7FFFFFFF) mod 10⁶ → 6-Digit Token</text></svg>
+              <div class="diagram-cap">U5 Fig 3.1: Biometric EER &amp; Dynamic Truncation</div>
+            </div>
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#f5f3ff" stroke="#6d28d9"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">SSL/TLS Stack &amp; TLS 1.2 vs. TLS 1.3</text><text x="170" y="52" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Upper: Handshake / CCS / Alert  |  Lower: Record Protocol</text><text x="170" y="74" text-anchor="middle" font-size="9.8" fill="#6d28d9">TLS 1.2: 2-RTT (legacy RSA/CBC allowed)</text><text x="170" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">TLS 1.3: 1-RTT (+0-RTT), Mandatory ECDHE PFS + AEAD Only</text></svg>
+              <div class="diagram-cap">U5 Fig 5.1: TLS Architecture &amp; Handshake Speedup</div>
+            </div>
+            <div class="diagram-mini">
+              <svg viewBox="0 0 340 120" width="340" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="100" rx="6" fill="#ecfdf5" stroke="#047857"/><text x="170" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">PGP Send &amp; Receive Cryptographic Pipeline</text><text x="170" y="52" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Send: Data → Sign(PR_A) → ZIP → Enc(K_s, PU_B) → Radix-64</text><text x="170" y="74" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f766e">Recv: Decode R64 → Dec(K_s, PR_B) → Unzip → Verify(PU_A)</text><text x="170" y="95" text-anchor="middle" font-size="9.5" fill="#b45309">Key Trust via Local Rings (1 Complete OR 2 Marginal Introducers)</text></svg>
+              <div class="diagram-cap">U5 Fig 6.1: Complete PGP Message Pipeline</div>
+            </div>
+          </div>
+
+          <h3 id="sum-u5-examples">Representative Verified Numericals (Unit 5 — 5 Selected)</h3>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E4 — Biometrics FAR, FRR &amp; Threshold Shift</span><a href="unit-5.html#part-3">Full working →</a></div>
+            <div><strong>Given:</strong> 1,000 genuine attempts (25 rejected) and 1,000 imposter attempts (12 accepted) at threshold <code>τ<sub>1</sub></code>. <strong>Steps:</strong> <code>FRR = 25/1000 = 2.50%</code>; <code>FAR = 12/1000 = 1.20%</code>; raising <code>τ<sub>2</sub> &gt; τ<sub>1</sub></code> tightens matching so <code>FAR</code> falls and <code>FRR</code> rises. <strong>Answer:</strong> <code>FRR = 2.50% | FAR = 1.20% | τ↑ lowers FAR &amp; raises FRR</code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E5 — RFC 4226 HOTP Dynamic Truncation (Vector C=0)</span><a href="unit-5.html#part-3">Full working →</a></div>
+            <div><strong>Given:</strong> <code>HMAC-SHA1("12345678901234567890", C=0)</code> gives <code>cc 93 cf 18 .. b0</code>. <strong>Steps:</strong> Last byte <code>HS[19] = 0xB0 ⇒ offset = 0xB0 &amp; 0x0F = 0</code>; 4 bytes <code>HS[0..3] = 0xCC93CF18</code>; mask sign bit (<code>&amp; 0x7FFFFFFF</code>) → <code>0x4C93CF18 = 1,284,755,224</code>; take <code>mod 10<sup>6</sup></code>. <strong>Answer:</strong> <code>755224</code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E6 — RFC 6238 TOTP Counter &amp; Window Remaining</span><a href="unit-5.html#part-3">Full working →</a></div>
+            <div><strong>Given:</strong> <code>t<sub>0</sub> = 0, X = 30 s, Unix t = 1,700,000,055 s</code>. <strong>Steps:</strong> Divide <code>1,700,000,055 = 56,666,668 × 30 + 15</code>; remaining lifetime inside bucket = <code>30 − 15 = 15 s</code>. <strong>Answer:</strong> <code>Counter T = 56,666,668 | Remaining = 15 seconds</code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E9 — SSL/TLS Record Padding &amp; Wire Length</span><a href="unit-5.html#part-5">Full working →</a></div>
+            <div><strong>Given:</strong> 200 B payload + 16 B AES-CBC block + 20 B HMAC-SHA1. <strong>Steps:</strong> <code>200 + 20 = 220 B</code>; <code>220 mod 16 = 12</code> → add <code>4 B</code> pad → <code>224 B</code> encrypted body + <code>5 B</code> TLS header = <code>229 B</code> (or <code>245 B</code> in TLS 1.2 CBC with 16 B explicit IV). <strong>Answer:</strong> <code>4 B Pad → 229 B (SSL/TLS 1.0) or 245 B (TLS 1.2 Explicit-IV CBC)</code>.</div>
+          </div>
+          <div class="ex-mini">
+            <div class="ex-mini-head"><span>E11 — PGP Radix-64 Manual Encoding &amp; Email Size</span><a href="unit-5.html#part-6">Full working →</a></div>
+            <div><strong>Given:</strong> ASCII <code>"PGP"</code> (<code>01010000 01000111 01010000</code>) and 120 KB doc @ 50% ZIP. <strong>Steps:</strong> (a) Split 24 bits into four 6-bit indices <code>20, 4, 29, 16</code> → Base64 chars <code>U, E, d, Q</code>. (b) <code>120 KB × 0.5 = 60 KB</code> ZIP → <code>60 KB × 4/3 = 80 KB</code> Radix-64. <strong>Answer:</strong> <code>"PGP" → "UEdQ" | 80 KB Net Email Output</code>.</div>
+          </div>
+
+          <h3 id="sum-u5-bank">Likely 10-Mark Questions (Unit 5 — Q1 to Q18)</h3>
+          <ol class="bank-list">
+            <li><strong>Q1:</strong> AppSec, Secure SDLC &amp; STRIDE Threat Modeling — <em><code>E1</code>.</em> <a href="unit-5.html#part-9">Scaffold →</a></li>
+            <li><strong>Q2:</strong> Penetration Testing 5 Phases, RoE &amp; Black/Gray/White Box — <em>Fig 1.1, <code>E2</code>.</em> <a href="unit-5.html#part-9">Scaffold →</a></li>
+            <li><strong>Q3:</strong> AuthN vs. AuthZ &amp; DAC/MAC/RBAC/ABAC Models — <em>Comparison matrix, <code>E3</code>.</em> <a href="unit-5.html#part-9">Scaffold →</a></li>
+            <li><strong>Q4:</strong> Single Sign-On &amp; SAML 2.0 SP-Initiated Flow — <em>Fig 2.1.</em> <a href="unit-5.html#part-9">Scaffold →</a></li>
+            <li><strong>Q5:</strong> Biometrics (Physiological/Behavioral), FAR/FRR/EER &amp; Template Privacy — <em>Fig 3.1.</em> <a href="unit-5.html#part-9">Scaffold →</a></li>
+            <li><strong>Q6:</strong> HOTP (RFC 4226) &amp; TOTP (RFC 6238) + Dynamic Truncation — <em>Fig 3.1, <code>E5</code>/<code>E6</code>.</em> <a href="unit-5.html#part-9">Scaffold →</a></li>
+            <li><strong>Q7:</strong> OAuth 2.0 Architecture, 4 Roles, Scopes &amp; PKCE — <em>Fig 4.1, <code>E7</code>.</em> <a href="unit-5.html#part-9">Scaffold →</a></li>
+            <li><strong>Q8:</strong> Contrast SAML 2.0 vs. OAuth 2.0 vs. OIDC &amp; JWT ID Token — <em><code>E8</code>.</em> <a href="unit-5.html#part-9">Scaffold →</a></li>
+            <li><strong>Q9:</strong> Compare SAST, DAST &amp; Manual Pentesting inside CI/CD Pipelines. <a href="unit-5.html#part-9">Scaffold →</a></li>
+            <li><strong>Q10:</strong> SSL/TLS Layered Architecture &amp; Step-by-Step Record Protocol — <em>Fig 5.1.</em> <a href="unit-5.html#part-9">Scaffold →</a></li>
+            <li><strong>Q11:</strong> SSL/TLS Handshake Trace &amp; TLS 1.2 (2-RTT) vs. TLS 1.3 (1-RTT + PFS) — <em>Fig 5.1, <code>E10</code>.</em> <a href="unit-5.html#part-9">Scaffold →</a></li>
+            <li><strong>Q12:</strong> Five PGP Services &amp; Why Sign → Compress → Encrypt Order Applies — <em>Fig 6.1.</em> <a href="unit-5.html#part-9">Scaffold →</a></li>
+            <li><strong>Q13:</strong> PGP Public/Private Key Rings &amp; Web of Trust vs. X.509 CAs — <em><code>E12</code>.</em> <a href="unit-5.html#part-9">Scaffold →</a></li>
+            <li><strong>Q14:</strong> Numerical: 6-Digit HOTP / TOTP Computation via Dynamic Truncation — <em><code>E5</code>/<code>E6</code>.</em> <a href="unit-5.html#part-9">Scaffold →</a></li>
+            <li><strong>Q15:</strong> Numerical: Biometric FAR/FRR &amp; PGP Radix-64 + Compressed Size — <em><code>E4</code>/<code>E11</code>.</em> <a href="unit-5.html#part-9">Scaffold →</a></li>
+            <li><strong>Q16:</strong> Numerical: SSL/TLS 1.2 CBC Padding, Wire Bytes &amp; TLS 1.3 AEAD — <em><code>E9</code>.</em> <a href="unit-5.html#part-9">Scaffold →</a></li>
+            <li><strong>Q17:</strong> Contrast S/MIME (X.509) vs. OpenPGP for Email Security. <a href="unit-5.html#part-9">Scaffold →</a></li>
+            <li><strong>Q18:</strong> Capstone Architecture: End-to-End Enterprise Identity, TLS &amp; Email Security — <em><code>E0</code>.</em> <a href="unit-5.html#part-9">Scaffold →</a></li>
+          </ol>
+        </section>

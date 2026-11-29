@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -65,7 +66,11 @@
       --hero: linear-gradient(135deg, #020617 0%, #172554 55%, #1e40af 100%);
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -307,7 +312,8 @@
       color: var(--green);
     }
 
-    .card h2, .card h3 {
+    .card h2,
+    .card h3 {
       margin: 0 0 0.35rem;
       font-size: 1.18rem;
       color: var(--text);
@@ -373,6 +379,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <header class="topbar">
@@ -390,7 +397,8 @@
       <span class="hero-kicker">B.E. UNIVERSITY EXAM PREP</span>
       <h1>Branch-Wise &amp; Unit-Wise Engineering Notes</h1>
       <p>
-        Built from scratch for deep understanding and full 10-mark BE university exam answers—featuring plain-English symbol guides, diagrams, line-by-line solved numericals, and end-of-unit quizzes.
+        Built from scratch for deep understanding and full 10-mark BE university exam answers—featuring plain-English
+        symbol guides, diagrams, line-by-line solved numericals, and end-of-unit quizzes.
       </p>
       <div class="flow-steps">
         <span class="flow-pill">1. Pick Your Branch</span>
@@ -420,13 +428,13 @@
       function setTheme(mode) {
         root.setAttribute("data-theme", mode);
         themeBtn.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
-        try { localStorage.setItem("cns_theme", mode); } catch (_) {}
+        try { localStorage.setItem("cns_theme", mode); } catch (_) { }
       }
 
       try {
         const saved = localStorage.getItem("cns_theme");
         if (saved === "dark" || saved === "light") setTheme(saved);
-      } catch (_) {}
+      } catch (_) { }
 
       themeBtn.addEventListener("click", () => {
         setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
@@ -439,16 +447,18 @@
         cns: {
           code: "CNS",
           name: "Cryptography & Network Security",
-          desc: "Complete 5-Unit Syllabus Live: Math & DES (U1), AES & PKC (U2), MAC/Hash/SHA/DSS/PKI (U3), Internet & Side-Channel Attacks (U4), and AppSec, Pentesting, SSO, Biometrics, OTP, OAuth/OIDC, SSL/TLS & PGP (U5).",
-          status: "All 5 Units Live",
+          desc: "Complete 5-Unit Syllabus + Revision Summary organized cleanly under subjects/cns/. Covers Classical/DES, AES/PKC/RSA/ECC, MAC/SHA/DSS/PKI, Internet/Side-Channel Attacks, and AppSec/SSO/OAuth/SSL/PGP.",
+          status: "All 5 Units + Summary",
           isLive: true,
-          file: "cns.html",
+          file: "subjects/cns/index.html",
           units: [
-            { label: "Unit 1: Math & DES", file: "cns.html", primary: false },
-            { label: "Unit 2: AES & PKC", file: "cns-unit2.html", primary: false, progKey: "cns_u2_progress_v1", totalParts: 13 },
-            { label: "Unit 3: Auth, Hash & DSS", file: "cns-unit3.html", primary: false, progKey: "cns_u3_progress_v1", totalParts: 12 },
-            { label: "Unit 4: Internet Attacks", file: "cns-unit4.html", primary: false, progKey: "cns_u4_progress_v1", totalParts: 12 },
-            { label: "Unit 5: AppSec, SSL & PGP", file: "cns-unit5.html", primary: true, progKey: "cns_u5_progress_v1", totalParts: 11 }
+            { label: "Subject Hub (Overview)", file: "subjects/cns/index.html", primary: false },
+            { label: "U1: Math/DES", file: "subjects/cns/unit-1.html", primary: false },
+            { label: "U2: AES/PKC", file: "subjects/cns/unit-2.html", primary: false, progKey: "cns_u2_progress_v1", totalParts: 13 },
+            { label: "U3: Hash/DSS", file: "subjects/cns/unit-3.html", primary: false, progKey: "cns_u3_progress_v1", totalParts: 12 },
+            { label: "U4: Attacks", file: "subjects/cns/unit-4.html", primary: false, progKey: "cns_u4_progress_v1", totalParts: 12 },
+            { label: "U5: AppSec/SSL", file: "subjects/cns/unit-5.html", primary: false, progKey: "cns_u5_progress_v1", totalParts: 11 },
+            { label: "Complete Revision Summary", file: "subjects/cns/summary.html", primary: true }
           ]
         }
       };
@@ -479,7 +489,7 @@
           code: "CSE",
           name: "Computer Science & Engineering",
           desc: "Core CS theory, security, systems, and architecture subjects for B.E. CSE.",
-          subjects: []
+          subjects: ["cns"]
         },
         {
           id: "aids",
@@ -661,4 +671,5 @@
     })();
   </script>
 </body>
+
 </html>

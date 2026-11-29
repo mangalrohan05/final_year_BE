@@ -574,7 +574,7 @@
   <header class="topbar">
     <div style="display:flex; align-items:center; gap:0.65rem;">
       <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">☰ Parts</button>
-      <a href="index.html" class="btn">← Home</a>
+      <a href="../../index.html" class="btn">← Home</a>
       <a href="#top" class="brand">
         <span class="brand-tag">CNS</span>
         <span>Cryptography &amp; Network Security</span>
@@ -617,18 +617,21 @@
       <div class="container">
         <div class="crumb-bar">
           <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
-            <a href="index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <a href="../../index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
             <span>›</span>
-            <a id="branchCrumb" href="index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <a id="branchCrumb" href="../../index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
             <span>›</span>
-            <strong style="color:var(--text);">CNS — Unit 5</strong>
+            <a id="subjCrumb" href="index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">CNS</a>
+            <span>›</span>
+            <strong style="color:var(--text);">Unit 5</strong>
           </div>
           <div class="unit-tabs">
-            <a class="btn" id="u1Tab" href="cns.html">U1: Math/DES</a>
-            <a class="btn" id="u2Tab" href="cns-unit2.html">U2: AES/PKC</a>
-            <a class="btn" id="u3Tab" href="cns-unit3.html">U3: Hash/DSS</a>
-            <a class="btn" id="u4Tab" href="cns-unit4.html">U4: Attacks</a>
-            <a class="btn btn-primary" id="u5Tab" href="cns-unit5.html">U5: AppSec/SSL/PGP</a>
+            <a class="btn" id="u1Tab" href="unit-1.html">U1: Math/DES</a>
+            <a class="btn" id="u2Tab" href="unit-2.html">U2: AES/PKC</a>
+            <a class="btn" id="u3Tab" href="unit-3.html">U3: Hash/DSS</a>
+            <a class="btn" id="u4Tab" href="unit-4.html">U4: Attacks</a>
+            <a class="btn btn-primary" id="u5Tab" href="unit-5.html">U5: AppSec/SSL/PGP</a>
+            <a class="btn" id="sumTab" href="summary.html">Summary</a>
           </div>
         </div>
 
@@ -708,10 +711,10 @@
 
             <div class="callout remember-box">
               <span class="callout-head">Unit 1–4 Quick Links</span>
-              <span class="step-line">• <a href="cns-unit2.html#part-3" style="color:var(--purple); font-weight:700;">Unit 2 Parts 3 &amp; 9 (Diffie-Hellman &amp; ECDHE):</a> Power Perfect Forward Secrecy in TLS 1.3.</span>
-              <span class="step-line">• <a href="cns-unit3.html#part-1" style="color:var(--purple); font-weight:700;">Unit 3 Part 1 (HMAC):</a> Core engine inside HOTP, TOTP, and TLS Record integrity checks.</span>
-              <span class="step-line">• <a href="cns-unit3.html#part-7" style="color:var(--purple); font-weight:700;">Unit 3 Part 7 (X.509 Certificates &amp; CA Chains vs. Web of Trust):</a> Central CA trust model drives TLS, while decentralized peer signing drives PGP.</span>
-              <span class="step-line">• <a href="cns-unit4.html#part-5" style="color:var(--purple); font-weight:700;">Unit 4 Parts 4–6 (Session Security, CSRF, SQLi, FIDO2):</a> Directly explain why AppSec SDLC, OAuth PKCE, and phishing-resistant MFA matter.</span>
+              <span class="step-line">• <a href="unit-2.html#part-3" style="color:var(--purple); font-weight:700;">Unit 2 Parts 3 &amp; 9 (Diffie-Hellman &amp; ECDHE):</a> Power Perfect Forward Secrecy in TLS 1.3.</span>
+              <span class="step-line">• <a href="unit-3.html#part-1" style="color:var(--purple); font-weight:700;">Unit 3 Part 1 (HMAC):</a> Core engine inside HOTP, TOTP, and TLS Record integrity checks.</span>
+              <span class="step-line">• <a href="unit-3.html#part-7" style="color:var(--purple); font-weight:700;">Unit 3 Part 7 (X.509 Certificates &amp; CA Chains vs. Web of Trust):</a> Central CA trust model drives TLS, while decentralized peer signing drives PGP.</span>
+              <span class="step-line">• <a href="unit-4.html#part-5" style="color:var(--purple); font-weight:700;">Unit 4 Parts 4–6 (Session Security, CSRF, SQLi, FIDO2):</a> Directly explain why AppSec SDLC, OAuth PKCE, and phishing-resistant MFA matter.</span>
             </div>
 
             <details open class="solved-box">
@@ -1851,9 +1854,11 @@ console.log("RFC 7636 PKCE S256:", pkce); // -> E9Melhoa2OwvFrEMTJguCHaoeK1t8URW
         const crumb = document.getElementById("branchCrumb");
         if (crumb) {
           crumb.textContent = LABELS[safeKey];
-          crumb.href = `index.html#branch/${safeKey}`;
+          crumb.href = `../../index.html#branch/${safeKey}`;
         }
-        const ids = [["u1Tab","cns.html"],["u2Tab","cns-unit2.html"],["u3Tab","cns-unit3.html"],["u4Tab","cns-unit4.html"],["u5Tab","cns-unit5.html"]];
+        const sc = document.getElementById("subjCrumb");
+        if (sc) sc.href = `index.html?branch=${safeKey}`;
+        const ids = [["u1Tab","unit-1.html"],["u2Tab","unit-2.html"],["u3Tab","unit-3.html"],["u4Tab","unit-4.html"],["u5Tab","unit-5.html"],["sumTab","summary.html"]];
         ids.forEach(([id, file]) => {
           const el = document.getElementById(id);
           if (el) el.href = `${file}?branch=${safeKey}`;
@@ -1912,6 +1917,6 @@ console.log("RFC 7636 PKCE S256:", pkce); // -> E9Melhoa2OwvFrEMTJguCHaoeK1t8URW
       }
     })();
   </script>
-  <script src="unit5-interactive.js"></script>
+  <script src="assets/unit5-interactive.js"></script>
 </body>
 </html>
