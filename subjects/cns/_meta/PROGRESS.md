@@ -72,14 +72,15 @@
 
 ---
 
-# CNS Complete Revision Summary (`summary.html`) — Progress
+# CNS Complete Revision Summary (`subjects/cns/summary.html` + `assets/summary-interactive.js`) — Progress
 
 | Section | Anchor | Content Scope | Status |
 |---|---|---|---|
-| Overview & Tiles | `#sum-overview` | How to use, unit snapshot tiles, reading time (~45–60 min), Print buttons | in progress |
-| Unit 1 Revision | `#sum-u1` | Parts 1–8 cards + 3 SVGs + 5 examples + Unit formula sheet + 9 Qs | planned |
-| Unit 2 Revision | `#sum-u2` | Parts 0–11 cards + 4 SVGs + 5 examples (`E0, E1, E6, E10, E15`) + 18 Qs | planned |
-| Unit 3 Revision | `#sum-u3` | Parts 0–7 cards + 4 SVGs + 5 examples (`E1, E5, E10, E13, E15`) + 18 Qs | planned |
-| Unit 4 Revision | `#sum-u4` | Parts 0–7 cards + 4 SVGs + 5 examples (`E1, E3, E4, E5, E14`) + 18 Qs | planned |
-| Unit 5 Revision | `#sum-u5` | Parts 0–6 cards + 4 SVGs + 5 examples (`E4, E5, E7, E9, E11`) + 18 Qs | planned |
-| Cross-Unit Master Sheets | `#master-formulas` .. `#master-checklist` | Master formulas, comparisons, algorithms table, attack catalogue, flows, connections map, A–Z glossary, 56-diagram index, rapid recall deck, checklist | planned |
+| Subject Hub &amp; Portal Links | `index.html`, `subjects/cns/index.html`, `unit-1..5.html` | Multi-subject folder layout, branch breadcrumbs (`?branch=`), unit/summary tabs | verified |
+| Overview &amp; Tiles | `#sum-overview` | How to use, unit snapshot tiles, reading time (~45–60 min), Print buttons | verified |
+| Unit 1 Revision | `#sum-u1` | Parts 1–8 cards + 4 SVGs + 5 examples + Unit formula sheet + 9 Qs (13.3% ratio) | verified |
+| Unit 2 Revision | `#sum-u2` | Parts 0–11 cards + 4 SVGs + 5 examples (`E0, E1, E6, E10, E15`) + 18 Qs (13.9% ratio) | verified |
+| Unit 3 Revision | `#sum-u3` | Parts 0–7 cards + 4 SVGs + 5 examples (`E1, E5, E10, E13, E15`) + 18 Qs (13.4% ratio) | verified |
+| Unit 4 Revision | `#sum-u4` | Parts 0–7 cards + 4 SVGs + 5 examples (`E1, E3, E4, E5, E14`) + 18 Qs (14.2% ratio) | verified |
+| Unit 5 Revision | `#sum-u5` | Parts 0–6 cards + 4 SVGs + 5 examples (`E4, E5, E6, E9, E11`) + 18 Qs (14.4% ratio) | verified |
+| Cross-Unit Master Sheets | `#master-formulas` .. `#master-checklist` | Master formulas, comparisons, algorithms table, attack catalogue, flows, connections map, A–Z glossary, 56-diagram index, 18 rapid recall cards, checklist | verified |

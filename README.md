@@ -6,16 +6,42 @@ A clean, distraction-free **Final Year B.E. Study Hub** designed for 10-mark uni
 
 ---
 
-## Navigation Structure
+## Repository Structure & Navigation
+
+```text
+final_year_BE/
+├── index.html                        # Root Branch Portal (IT, CSE, AIDS → Subject Cards)
+├── README.md
+└── subjects/
+    └── cns/
+        ├── index.html                # CNS Subject Hub (Units 1–5 + Revision Summary + Live Progress)
+        ├── unit-1.html               # Unit 1: Intro, Number Theory, Classical, Feistel, DES, 3DES, Modes, LFSR
+        ├── unit-2.html               # Unit 2: AES, PKC, Diffie-Hellman, Knapsack, RSA, Primality, ElGamal, ECC, Rabin
+        ├── unit-3.html               # Unit 3: MAC/HMAC/CMAC, Hash/Birthday, SHA-2/3, Signatures, DSS/DSA, KDC, X.509
+        ├── unit-4.html               # Unit 4: Internet & Side-Channel Attacks (L2–L7, Phishing, SPA/DPA, Bellcore)
+        ├── unit-5.html               # Unit 5: AppSec, Pentesting, AuthZ/SSO, Biometrics, HOTP/TOTP, OAuth/OIDC, TLS, PGP
+        ├── summary.html              # Complete Revision Summary (Units 1–5 + Master Formulas/Comparisons/56 Diagrams)
+        ├── assets/
+        │   ├── unit2-interactive.js
+        │   ├── unit3-interactive.js
+        │   ├── unit4-interactive.js
+        │   ├── unit5-interactive.js
+        │   └── summary-interactive.js
+        └── _meta/
+            ├── COVERAGE.md           # Full syllabus & source-unit coverage inventory (375 items)
+            ├── PROGRESS.md           # Unit 1–5 & Summary build status
+            ├── SUMMARY-AUDIT.md      # Cross-unit discrepancy & verification audit log
+            └── VERIFICATION.md       # Numerical & cryptographic verification outputs
+```
 
 ```text
 Home (index.html) — Branches
   ├── IT (Information Technology)
-  │     └── CNS — Complete Units 1–5 (`cns.html`, `cns-unit2.html`, `cns-unit3.html`, `cns-unit4.html`, `cns-unit5.html`)
+  │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   ├── CSE (Computer Science & Engineering)
   │     └── (Subjects coming soon)
   ├── AIDS (Artificial Intelligence & Data Science)
-  │     └── CNS — Complete Units 1–5 (`cns.html`, `cns-unit2.html`, `cns-unit3.html`, `cns-unit4.html`, `cns-unit5.html`)
+  │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   └── More branches (ECE, EEE, MECH, CIVIL — coming soon)
 ```
 
@@ -23,14 +49,22 @@ Home (index.html) — Branches
 
 ## Tech Stack
 
-- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive labs & quizzes powered by `unit2-interactive.js`, `unit3-interactive.js`, `unit4-interactive.js`, and `unit5-interactive.js`).
-- Shared Dark/Light theme preference via `localStorage` (`cns_theme`), per-unit progress tracking (`cns_u2_progress_v1`, `cns_u3_progress_v1`, `cns_u4_progress_v1`, `cns_u5_progress_v1`), and Print/PDF-ready stylesheets.
+- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive labs, quizzes & summary recall deck powered by `subjects/cns/assets/unit2..unit5-interactive.js` and `subjects/cns/assets/summary-interactive.js`).
+- Shared Dark/Light theme preference via `localStorage` (`cns_theme`), per-unit progress tracking (`cns_u2_progress_v1`..`cns_u5_progress_v1`, `cns_summary_check_v1`, `cns_summary_lastmin_v1`), and Print/PDF-ready stylesheets (including Master-Sheets-only print mode).
 
 ---
 
 ## Current Subject Coverage
 
-### Cryptography & Network Security — Unit 1 (`cns.html`)
+### Cryptography & Network Security — Subject Hub (`subjects/cns/index.html`)
+- Live unit completion meters aggregated from browser `localStorage`, direct unit launchers preserving `?branch=`, and one-click access to the Complete Revision Summary.
+
+### Cryptography & Network Security — Complete Revision Summary (`subjects/cns/summary.html` + `assets/summary-interactive.js`)
+- **Bullet-first complete revision across Units 1–5** (~13.3%–14.4% concise target length per unit; 100% concept & formula coverage verified against all source pages in `subjects/cns/_meta/COVERAGE.md`).
+- **5 Selected Representative Numericals per Unit** (25 worked capsules) + all **81 10-Mark Exam Bank Scaffold Links** (`Q1–Q9` in U1; `Q1–Q18` in U2–U5).
+- **10 Cross-Unit Master Sections:** Master Formula & Constants Sheet (`#master-formulas`), Master Comparison Tables (`#master-comparisons`), Algorithms at a Glance (`#master-algorithms`), Attacks & Failure Catalogue (`#master-attacks`), Protocol Flow One-Liners (`#master-flows`), Cross-Unit Connections Map SVG (`#master-connections`), Glossary A–Z & Acronyms (`#master-glossary`), Complete Diagram Index listing all **56 SVG figures** (`#master-diagrams`), 18 Interactive Rapid-Fire Recall Cards (`#master-recall`), and persistent Last-Minute Exam Checklist (`#master-checklist`).
+
+### Cryptography & Network Security — Unit 1 (`subjects/cns/unit-1.html`)
 - **Beginner's Symbol & Notation Guide**
 - **Part 1:** Introduction to Cryptography (5-tuple, security goals, passive vs. active attacks, COA/KPA/CPA/CCA, classification, Kerckhoffs's principle, confusion & diffusion, avalanche effect, unconditional vs. computational security)
 - **Part 2:** Mathematical Background (modular arithmetic, Group/Ring/Field hierarchy, `Z₇` vs. `Z₆`, `Zₙ*`, cyclic generators & order, `GF(p)` & `GF(2⁸)`, Euclid GCD, Extended Euclid via both Back-Substitution & Tabular methods, Square-and-Multiply, Fermat's Little Theorem, all 6 Euler Phi rules, Euler's Theorem + proof via permuting coprime residues)
@@ -43,7 +77,7 @@ Home (index.html) — Branches
 - **Part 9:** 10-Mark Exam Question Bank (mark-allocated answer scaffolds)
 - **Part 10:** Unit 1 Interactive Quiz (15 questions hidden behind a `"Start Quiz"` button)
 
-### Cryptography & Network Security — Unit 2 (`cns-unit2.html` + `unit2-interactive.js`)
+### Cryptography & Network Security — Unit 2 (`subjects/cns/unit-2.html` + `assets/unit2-interactive.js`)
 - **Part 0:** Prerequisite Math Refresher (Chinese Remainder Theorem, primitive roots & order, Discrete Logarithm Problem, quadratic residues & `c^((p+1)/4) mod p`, one-way & trapdoor functions, `E0`)
 - **Part 1:** Advanced Encryption Standard — AES / Rijndael (`GF(2⁸)` arithmetic mod `0x11B`, `xtime`, official copyable FIPS-197 S-Box & Inverse S-Box, SubBytes, ShiftRows, MixColumns, AddRoundKey, Key Expansion `RotWord`/`SubWord`/`Rcon`, decryption `InvMixColumns`, AES vs. DES, `E1`–`E5`)
 - **Part 2:** Introduction to Public-Key Cryptosystems (confidentiality, authentication, combined flows, 6 requirements, hard problems, PKI/X.509)
@@ -60,7 +94,7 @@ Home (index.html) — Branches
 - **Part 12:** 10-Mark Exam Question Bank (18 collapsible scaffolds)
 - **Part 13:** Unit 2 Interactive Quiz (25 MCQs + 8 fresh numericals behind `"Start Quiz"` with hints & retry-wrong mode)
 
-### Cryptography & Network Security — Unit 3 (`cns-unit3.html` + `unit3-interactive.js`)
+### Cryptography & Network Security — Unit 3 (`subjects/cns/unit-3.html` + `assets/unit3-interactive.js`)
 - **Unit Overview & Roadmap:** Syllabus-to-part mapping, study order, live progress bar, consistent notation box
 - **Part 0:** Prerequisite Refresher (links to Units 1 & 2, subgroup order `g = h^((p-1)/q) mod p`, `E0`)
 - **Part 1:** Message Authentication, MACs, HMAC & CMAC (`ipad = 0x36`, `opad = 0x5C`, length-extension defense, CBC-MAC variable-length forgery, `E1`–`E3`)
@@ -75,7 +109,7 @@ Home (index.html) — Branches
 - **Part 10:** 10-Mark Exam Question Bank (18 collapsible model scaffolds)
 - **Part 11:** Unit 3 Interactive Quiz (25 MCQs + 8 fresh verified numericals behind `"Start Quiz"`, hints & retry-wrong mode)
 
-### Cryptography & Network Security — Unit 4 (`cns-unit4.html` + `unit4-interactive.js`)
+### Cryptography & Network Security — Unit 4 (`subjects/cns/unit-4.html` + `assets/unit4-interactive.js`)
 - **Unit Overview & Roadmap:** Syllabus-to-part mapping, OSI/TCP-IP layer attack matrix, study plan, live progress bar
 - **Part 0:** Prerequisite Refresher (links to Units 1–3, protocol encapsulation & trust boundaries, `E0`)
 - **Part 1:** Sniffers, ARP Poisoning & MAC Flooding (promiscuous NIC, CAM table exhaustion math, DAI + DHCP Snooping, Port Security, `E1`–`E2`)
@@ -90,7 +124,7 @@ Home (index.html) — Branches
 - **Part 10:** 10-Mark Exam Question Bank (18 collapsible model scaffolds)
 - **Part 11:** Unit 4 Interactive Quiz (25 MCQs + 8 fresh verified numericals behind `"Start Quiz"`, hints & retry-wrong mode)
 
-### Cryptography & Network Security — Unit 5 (`cns-unit5.html` + `unit5-interactive.js`)
+### Cryptography & Network Security — Unit 5 (`subjects/cns/unit-5.html` + `assets/unit5-interactive.js`)
 - **Unit Overview & Roadmap:** Full syllabus-to-part mapping across all 5 units
 - **Part 0:** Prerequisite Refresher (hybrid cryptography linking Units 1–4, `E0`)
 - **Part 1:** Application Security & Penetration Testing (SSDLC, STRIDE, SAST vs. DAST, 5-phase Pentest lifecycle, Rules of Engagement, Black/Gray/White Box, VA vs. Pentest, `E1`–`E2`)
