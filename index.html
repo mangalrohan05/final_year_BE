@@ -3,11 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CNS Study Guide — Cryptography &amp; Network Security (Unit 1 Deep Edition)</title>
+  <title>Final Year BE Study Hub — Branches &amp; Subjects</title>
   <style>
-    /* ==========================================================================
-       1. CLEAN ACADEMIC DESIGN SYSTEM (LIGHT & DARK)
-       ========================================================================== */
     :root {
       --bg: #f8fafc;
       --surface: #ffffff;
@@ -34,13 +31,7 @@
       --green-bg: #ecfdf5;
       --green-border: #a7f3d0;
 
-      --red: #b91c1c;
-      --red-bg: #fef2f2;
-      --red-border: #fecaca;
-
       --hero: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
-      --sidebar-w: 275px;
-      --topbar-h: 56px;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       --mono: "Cascadia Code", Consolas, "Courier New", monospace;
     }
@@ -71,19 +62,10 @@
       --green-bg: rgba(16, 185, 129, 0.14);
       --green-border: rgba(52, 211, 153, 0.32);
 
-      --red: #f87171;
-      --red-bg: rgba(239, 68, 68, 0.14);
-      --red-border: rgba(248, 113, 113, 0.32);
-
       --hero: linear-gradient(135deg, #020617 0%, #172554 55%, #1e40af 100%);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--topbar-h) + 20px);
-    }
 
     body {
       margin: 0;
@@ -91,96 +73,24 @@
       background: var(--bg);
       color: var(--text);
       font-size: 16px;
-      line-height: 1.72;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    h1, h2, h3, h4 {
-      margin: 0 0 0.55rem;
-      line-height: 1.32;
-      color: var(--text);
-    }
-
-    p {
-      margin: 0 0 0.85rem;
-      color: var(--text-soft);
-    }
-
-    ul, ol {
-      margin: 0.35rem 0 1rem;
-      padding-left: 1.45rem;
-      color: var(--text-soft);
-    }
-
-    li { margin-bottom: 0.38rem; }
-
-    code, .math {
-      font-family: var(--mono);
-      font-size: 0.89em;
-      background: var(--subtle);
-      color: var(--blue);
-      padding: 0.1rem 0.38rem;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-    }
-
-    .formula {
-      font-family: var(--mono);
-      font-size: 0.93rem;
-      background: var(--subtle);
-      color: var(--text);
-      border-left: 4px solid var(--blue);
-      padding: 0.78rem 1rem;
-      border-radius: 6px;
-      margin: 0.75rem 0 1rem;
-      overflow-x: auto;
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 0.8rem 0 1.25rem;
-      font-size: 0.91rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    th, td {
-      padding: 0.58rem 0.78rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    th {
-      background: var(--subtle);
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    tr:last-child td { border-bottom: none; }
-
-    .table-scroll {
-      overflow-x: auto;
-      margin-bottom: 0.6rem;
-    }
-
-    /* ==========================================================================
-       2. SIMPLE TOP BAR & CLEAN SIDEBAR
-       ========================================================================== */
     .topbar {
-      position: fixed;
-      inset: 0 0 auto 0;
-      height: var(--topbar-h);
+      position: sticky;
+      top: 0;
+      height: 58px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 1.25rem;
-      z-index: 50;
+      padding: 0 1.4rem;
+      z-index: 20;
     }
 
     .brand {
@@ -188,7 +98,7 @@
       align-items: center;
       gap: 0.65rem;
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       color: var(--text);
       text-decoration: none;
     }
@@ -198,21 +108,15 @@
       color: #fff;
       font-family: var(--mono);
       font-size: 0.78rem;
-      padding: 0.25rem 0.55rem;
+      padding: 0.25rem 0.58rem;
       border-radius: 6px;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
     }
 
     .btn {
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      padding: 0.42rem 0.82rem;
+      padding: 0.45rem 0.9rem;
       border-radius: 7px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
@@ -221,7 +125,7 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.4rem;
     }
 
     .btn:hover {
@@ -240,96 +144,23 @@
       filter: brightness(1.08);
     }
 
-    .menu-btn { display: none; }
-
-    .layout {
-      display: flex;
-      padding-top: var(--topbar-h);
-      min-height: 100vh;
-    }
-
-    .sidebar {
-      width: var(--sidebar-w);
-      position: fixed;
-      top: var(--topbar-h);
-      bottom: 0;
-      left: 0;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      padding: 1.1rem 0.9rem 2rem;
-      overflow-y: auto;
-      z-index: 40;
-      transition: transform 0.2s ease;
-    }
-
-    .nav-group-title {
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin: 0.6rem 0.5rem 0.4rem;
-    }
-
-    .nav-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .nav-link {
-      display: block;
-      padding: 0.42rem 0.62rem;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      color: var(--text-soft);
-      text-decoration: none;
-      margin-bottom: 0.15rem;
-      border-left: 3px solid transparent;
-    }
-
-    .nav-link:hover {
-      background: var(--subtle);
-      color: var(--blue);
-    }
-
-    .nav-link.active {
-      background: var(--blue-bg);
-      color: var(--blue);
-      font-weight: 700;
-      border-left-color: var(--blue);
-    }
-
-    .nav-link-unit {
-      font-weight: 800;
-      color: var(--text);
-      background: var(--subtle);
-      margin-bottom: 0.4rem;
-    }
-
-    /* ==========================================================================
-       3. MAIN READING COLUMN & SUPER HEADING
-       ========================================================================== */
-    .content {
+    .main {
       flex: 1;
-      margin-left: var(--sidebar-w);
-      padding: 1.8rem 2rem 4.5rem;
-    }
-
-    .container {
-      max-width: 860px;
+      max-width: 980px;
+      width: 100%;
       margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
     }
 
-    .unit-super-heading {
+    .hero {
       background: var(--hero);
       color: #fff;
       border-radius: 14px;
-      padding: 1.85rem 2rem;
-      margin-bottom: 1.5rem;
+      padding: 2rem 2.1rem;
+      margin-bottom: 1.75rem;
     }
 
-    .unit-label {
+    .hero-kicker {
       display: inline-block;
       font-family: var(--mono);
       font-size: 0.76rem;
@@ -337,1762 +168,254 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       background: rgba(255, 255, 255, 0.18);
-      padding: 0.22rem 0.65rem;
+      padding: 0.22rem 0.68rem;
       border-radius: 999px;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.7rem;
     }
 
-    .unit-super-heading h1 {
+    .hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      line-height: 1.25;
       color: #fff;
-      font-size: clamp(1.55rem, 2.6vw, 2.05rem);
-      margin-bottom: 0.45rem;
     }
 
-    .unit-super-heading p {
+    .hero p {
+      margin: 0;
       color: rgba(248, 250, 252, 0.9);
-      margin-bottom: 1rem;
-      font-size: 0.96rem;
+      max-width: 68ch;
+      font-size: 0.97rem;
     }
 
-    .quick-jump {
+    .flow-steps {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.5rem;
+      margin-top: 1.15rem;
     }
 
-    .jump-chip {
-      font-size: 0.79rem;
+    .flow-pill {
+      font-size: 0.8rem;
       font-weight: 600;
-      color: #fff;
       background: rgba(15, 23, 42, 0.35);
       border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.25rem 0.65rem;
+      padding: 0.26rem 0.7rem;
       border-radius: 6px;
+      color: #fff;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .crumb-trail {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.94rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .crumb-trail a {
+      color: var(--blue);
       text-decoration: none;
     }
 
-    .jump-chip:hover {
-      background: rgba(255, 255, 255, 0.2);
+    .crumb-trail a:hover {
+      text-decoration: underline;
     }
 
-    /* ==========================================================================
-       4. TOPIC CARDS & PEDAGOGICAL BLOCKS
-       ========================================================================== */
-    .topic {
+    .crumb-current {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0 0 1rem;
+      color: var(--text);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.65rem 1.8rem;
-      margin-bottom: 1.65rem;
-    }
-
-    .topic-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      padding-bottom: 0.7rem;
-      margin-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.5rem;
-    }
-
-    .marks-note {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--amber);
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      padding: 0.16rem 0.55rem;
-      border-radius: 999px;
-    }
-
-    .topic h3 {
-      font-size: 1.07rem;
-      margin-top: 1.35rem;
-      margin-bottom: 0.45rem;
-      color: var(--text);
-    }
-
-    .topic h4 {
-      font-size: 0.97rem;
-      margin-top: 0.95rem;
-      margin-bottom: 0.35rem;
-      color: var(--blue);
-    }
-
-    .simple-box {
-      background: var(--teal-bg);
-      border: 1px solid var(--teal-border);
-      border-left: 4px solid var(--teal);
-      border-radius: 8px;
-      padding: 0.9rem 1.05rem;
-      margin-bottom: 1.1rem;
-    }
-
-    .simple-box strong.box-head {
-      display: block;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--teal);
-      margin-bottom: 0.28rem;
-    }
-
-    .exam-box {
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      border-left: 4px solid var(--amber);
-      border-radius: 8px;
-      padding: 0.85rem 1.05rem;
-      margin: 1rem 0;
-    }
-
-    .exam-box strong.box-head {
-      display: block;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--amber);
-      margin-bottom: 0.28rem;
-    }
-
-    .diagram {
-      background: var(--subtle);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.9rem;
-      margin: 0.95rem 0 1.15rem;
-      text-align: center;
-      overflow-x: auto;
-    }
-
-    .diagram svg {
-      max-width: 100%;
-      height: auto;
-      background: #ffffff;
-      border-radius: 6px;
-      padding: 0.35rem;
-    }
-
-    .diagram-caption {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 0.45rem;
-      font-weight: 600;
-    }
-
-    /* SOLVED NUMERICALS */
-    .solved-box {
-      background: var(--blue-bg);
-      border: 1px solid var(--blue-border);
-      border-radius: 10px;
-      padding: 1.15rem 1.25rem;
-      margin: 1.15rem 0;
-    }
-
-    .solved-head {
-      font-weight: 800;
-      color: var(--blue);
-      font-size: 0.97rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .solved-problem {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 0.75rem 0.95rem;
-      margin-bottom: 0.85rem;
-      font-weight: 500;
-      color: var(--text);
-    }
-
-    .step {
-      margin-bottom: 0.7rem;
-      padding-left: 0.85rem;
-      border-left: 2px solid var(--blue-border);
-      line-height: 1.8;
-    }
-
-    .step-line {
-      display: block;
-      margin: 0.18rem 0;
-    }
-
-    .final-ans {
-      margin-top: 0.85rem;
-      padding: 0.75rem 0.95rem;
-      background: var(--green-bg);
-      border: 1px solid var(--green-border);
-      border-radius: 7px;
-      font-weight: 700;
-      color: var(--green);
-      line-height: 1.75;
-    }
-
-    .playfair-grid {
-      width: auto;
-      margin: 0.55rem 0;
-      font-family: var(--mono);
-      text-align: center;
-    }
-
-    .playfair-grid td {
-      width: 44px;
-      height: 36px;
-      text-align: center;
-      font-weight: 700;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-    }
-
-    .compact-table td, .compact-table th {
-      padding: 0.35rem 0.45rem;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      text-align: center;
-    }
-
-    /* ==========================================================================
-       5. CLEAN UNIT QUIZ
-       ========================================================================== */
-    .quiz-card {
-      background: var(--surface);
-      border: 2px solid var(--blue-border);
-      border-radius: 12px;
-      padding: 1.6rem 1.75rem;
-      margin-top: 2rem;
-    }
-
-    .quiz-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      padding-bottom: 0.85rem;
-      margin-bottom: 1.2rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .score-badge {
-      font-family: var(--mono);
-      font-weight: 800;
-      font-size: 0.88rem;
-      padding: 0.35rem 0.8rem;
-      border-radius: 999px;
-      background: var(--blue-bg);
-      color: var(--blue);
-      border: 1px solid var(--blue-border);
-    }
-
-    .q-block {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem 1.1rem;
-      margin-bottom: 1rem;
-      background: var(--bg);
-    }
-
-    .q-block.is-right {
-      background: var(--green-bg);
-      border-color: var(--green-border);
-    }
-
-    .q-block.is-wrong {
-      background: var(--red-bg);
-      border-color: var(--red-border);
-    }
-
-    .q-text {
-      font-weight: 700;
-      margin-bottom: 0.65rem;
-      color: var(--text);
-    }
-
-    .q-opts {
+      padding: 1.4rem 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
-    .q-opt {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.55rem;
-      padding: 0.48rem 0.7rem;
-      border-radius: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .card.clickable {
       cursor: pointer;
     }
 
-    .q-opt:hover { border-color: var(--blue); }
-
-    .q-opt input {
-      margin-top: 0.25rem;
-      accent-color: var(--blue);
+    .card.clickable:hover {
+      border-color: var(--blue);
+      transform: translateY(-2px);
     }
 
-    .q-input {
-      width: 220px;
-      max-width: 100%;
-      padding: 0.45rem 0.7rem;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .code-badge {
       font-family: var(--mono);
-      font-size: 0.95rem;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
     }
 
-    .q-feedback {
-      margin-top: 0.65rem;
-      padding: 0.6rem 0.8rem;
-      border-radius: 6px;
+    .status-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--muted);
+    }
+
+    .status-live {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .card h2, .card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.18rem;
+      color: var(--text);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .upcoming-strip {
+      margin-top: 2rem;
       background: var(--surface);
-      border: 1px solid var(--border-strong);
-      font-size: 0.9rem;
-      display: none;
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
     }
 
-    .q-feedback.show { display: block; }
-
-    .quiz-actions {
+    .upcoming-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 1.2rem;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
     }
 
-    .next-unit-note {
-      margin-top: 2rem;
-      padding: 1.3rem 1.5rem;
-      border: 2px dashed var(--border-strong);
-      border-radius: 12px;
-      text-align: center;
+    .upcoming-chip {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
       color: var(--muted);
+    }
+
+    .empty-box {
       background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem 1.6rem;
+      text-align: center;
     }
 
-    .back-top {
-      position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      z-index: 45;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    }
-
-    @media (max-width: 920px) {
-      .menu-btn { display: inline-flex; }
-      .sidebar { transform: translateX(-105%); }
-      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
-      .content { margin-left: 0; padding: 1.2rem 1rem 4rem; }
-    }
-
-    @media print {
-      .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump { display: none !important; }
-      .content { margin-left: 0; padding: 0; }
-      .container { max-width: 100%; }
-      .unit-super-heading {
-        background: #1e293b !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .topic, .solved-box, .quiz-card { break-inside: avoid; }
+    .footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
     }
   </style>
 </head>
 <body>
 
-  <!-- SIMPLE TOP BAR -->
   <header class="topbar">
-    <div style="display:flex; align-items:center; gap:0.65rem;">
-      <button class="btn menu-btn" id="menuBtn" type="button">☰ Topics</button>
-      <a href="#top" class="brand">
-        <span class="brand-tag">CNS</span>
-        <span>Cryptography &amp; Network Security</span>
-      </a>
-    </div>
-    <div class="top-actions">
-      <button class="btn" id="printBtn" type="button">🖨️ Print / PDF</button>
+    <a href="#branches" class="brand" id="homeBrand">
+      <span class="brand-tag">BE</span>
+      <span>Final Year BE Study Hub</span>
+    </a>
+    <div>
       <button class="btn" id="themeBtn" type="button">🌙 Dark</button>
     </div>
   </header>
 
-  <div class="layout" id="top">
-    <!-- CLEAN SIDEBAR NAVIGATION -->
-    <aside class="sidebar" id="sidebar">
-      <div class="nav-group-title">Unit 1 Navigation</div>
-      <ul class="nav-list" id="sidebarNav">
-        <li><a class="nav-link nav-link-unit" href="#unit-1">UNIT 1: Deep Study Guide</a></li>
-        <li><a class="nav-link" href="#t-1-0">1.0 Symbols &amp; Math Cheat Sheet</a></li>
-        <li><a class="nav-link" href="#t-1-1">1.1 Intro, OSI X.800 &amp; Attacks</a></li>
-        <li><a class="nav-link" href="#t-1-2">1.2 Classical Cryptosystems</a></li>
-        <li><a class="nav-link" href="#t-1-3">1.3 Block Cipher &amp; Feistel</a></li>
-        <li><a class="nav-link" href="#t-1-4">1.4 DES (Bit-Level &amp; Analysis)</a></li>
-        <li><a class="nav-link" href="#t-1-5">1.5 Double DES (MITM) &amp; 3DES</a></li>
-        <li><a class="nav-link" href="#t-1-6">1.6 Modes of Operation</a></li>
-        <li><a class="nav-link" href="#t-1-7">1.7 Stream Ciphers &amp; LFSR</a></li>
-        <li><a class="nav-link" href="#t-1-8">1.8 Abstract Algebra &amp; Number Theory</a></li>
-        <li><a class="nav-link" href="#t-1-9">1.9 Modular Inverse &amp; Ext. Euclid</a></li>
-        <li><a class="nav-link" href="#t-1-10">1.10 Fermat, Euler Phi &amp; Euler</a></li>
-        <li><a class="nav-link" href="#quiz-unit-1">📝 Unit 1 Quiz (15 Qs)</a></li>
-      </ul>
-    </aside>
-
-    <!-- MAIN CONTENT -->
-    <main class="content">
-      <div class="container">
-
-        <!-- ================================================================
-             UNIT 1 SUPER HEADING
-             ================================================================ -->
-        <section id="unit-1">
-          <div class="unit-super-heading">
-            <span class="unit-label">UNIT 1 • FULL TECHNICAL &amp; EXAM DEPTH</span>
-            <h1>Symmetric Ciphers, Block &amp; Stream Ciphers, and Number Theory</h1>
-            <p>
-              <strong>Syllabus:</strong> Introduction to cryptography, Classical Cryptosystem, Block Cipher, Data Encryption Standard (DES), Triple DES, Modes of Operation, Stream Cipher, LFSR-based Stream Cipher, Mathematical background, Abstract algebra, Number Theory, Modular Inverse, Extended Euclid Algorithm, Fermat's Little Theorem, Euler Phi-Function, Euler's Theorem.
-            </p>
-            <div class="quick-jump">
-              <a class="jump-chip" href="#t-1-0">1.0 Symbols Guide</a>
-              <a class="jump-chip" href="#t-1-1">1.1 Intro &amp; X.800</a>
-              <a class="jump-chip" href="#t-1-2">1.2 Classical</a>
-              <a class="jump-chip" href="#t-1-3">1.3 Block &amp; Feistel</a>
-              <a class="jump-chip" href="#t-1-4">1.4 DES</a>
-              <a class="jump-chip" href="#t-1-5">1.5 MITM &amp; 3DES</a>
-              <a class="jump-chip" href="#t-1-6">1.6 Modes</a>
-              <a class="jump-chip" href="#t-1-7">1.7 Stream &amp; LFSR</a>
-              <a class="jump-chip" href="#t-1-8">1.8 Algebra</a>
-              <a class="jump-chip" href="#t-1-9">1.9 Ext. Euclid</a>
-              <a class="jump-chip" href="#t-1-10">1.10 Fermat &amp; Euler</a>
-              <a class="jump-chip" href="#quiz-unit-1">📝 Quiz</a>
-            </div>
-          </div>
-
-          <!-- ==============================================================
-               1.0 BEGINNER'S GUIDE TO CNS SYMBOLS & NOTATION
-               ============================================================== -->
-          <article class="topic" id="t-1-0">
-            <div class="topic-title">
-              <span>1.0 Beginner's Guide to CNS Symbols &amp; Notation (Read First!)</span>
-              <span class="marks-note">Quick Reference</span>
-            </div>
-
-            <div class="simple-box">
-              <strong class="box-head">Don't Let Symbols Slow You Down</strong>
-              Cryptography uses compact mathematical symbols as shorthand. Whenever you see an unfamiliar symbol below in Unit 1, check this table—every symbol has a very simple meaning!
-            </div>
-
-            <div class="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Symbol</th>
-                    <th>How to Read It Out Loud</th>
-                    <th>Plain-English Meaning &amp; Simple Example</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td><code>a mod n</code></td><td>"a modulo n"</td><td>Divide <code>a</code> by <code>n</code> and take the <strong>non-negative remainder</strong> (<code>0 ≤ r &lt; n</code>). Example: <code>15 mod 12 = 3</code>; <code>(-3) mod 26 = 23</code>.</td></tr>
-                  <tr><td><code>a ≡ b (mod n)</code></td><td>"a is congruent to b mod n"</td><td><code>a</code> and <code>b</code> leave the <strong>exact same remainder</strong> when divided by <code>n</code>. Example: <code>27 ≡ 1 (mod 26)</code>. (<code>≢</code> means NOT congruent.)</td></tr>
-                  <tr><td><code>⊕</code></td><td>"XOR" (Exclusive OR)</td><td>Bit-by-bit check: output is <code>1</code> if bits are <strong>different</strong>, <code>0</code> if <strong>same</strong>. Example: <code>1 ⊕ 0 = 1</code>, <code>1 ⊕ 1 = 0</code>. Crucial property: <code>A ⊕ B ⊕ B = A</code>.</td></tr>
-                  <tr><td><code>a⁻¹ mod n</code></td><td>"modular inverse of a"</td><td><strong>NOT</strong> the fraction <code>1/a</code>! It is a whole number <code>x</code> such that <code>(a × x) mod n = 1</code>. Example: <code>5⁻¹ mod 26 = 21</code> because <code>5 × 21 = 105 ≡ 1 (mod 26)</code>.</td></tr>
-                  <tr><td><code>a | b</code> &amp; <code>a ∤ b</code></td><td>"a divides b" / "does not divide"</td><td><code>a | b</code> means <code>b / a</code> leaves zero remainder (e.g., <code>3 | 12</code>). <code>a ∤ b</code> means it does NOT divide evenly (e.g., <code>2 ∤ 5</code>).</td></tr>
-                  <tr><td><code>||</code></td><td>"concatenated with"</td><td>Joining bits or blocks side-by-side (NOT logical OR!). Example: <code>101 || 00 = 10100</code>.</td></tr>
-                  <tr><td><code>∈</code> and <code>|X|</code></td><td>"belongs to" / "size of set X"</td><td><code>k ∈ K</code> means "key <code>k</code> is one item inside key set <code>K</code>". <code>|K|</code> means how many total keys exist in <code>K</code>.</td></tr>
-                  <tr><td><code>∀</code> and <code>∃</code></td><td>"for all" / "there exists"</td><td><code>∀</code> means "for every value"; <code>∃</code> means "there is at least one value".</td></tr>
-                  <tr><td><code>⇒</code> and <code>⇔</code></td><td>"implies" / "if and only if"</td><td><code>A ⇒ B</code> means "if A is true, then B follows". <code>A ⇔ B</code> (or "iff") means A and B are always true or false together.</td></tr>
-                  <tr><td><code>⌊x⌋</code> and <code>⌈x⌉</code></td><td>"floor" / "ceiling"</td><td><code>⌊x⌋</code> rounds <strong>down</strong> to the nearest integer (<code>⌊3.9⌋ = 3</code>). <code>⌈x⌉</code> rounds <strong>up</strong> (<code>⌈3.1⌉ = 4</code>).</td></tr>
-                  <tr><td><code>∧</code> and <code>¬</code></td><td>"logical AND" / "NOT"</td><td><code>A ∧ B</code> is 1 only if both are 1. <code>¬A</code> flips 0 to 1 and 1 to 0.</td></tr>
-                  <tr><td><code>K̄, P̄, C̄</code></td><td>"bitwise complement"</td><td>Flip every <code>0</code> bit to <code>1</code> and every <code>1</code> bit to <code>0</code> (e.g., complement of <code>1010</code> is <code>0101</code>).</td></tr>
-                  <tr><td><code>Zₙ</code> and <code>Zₙ*</code></td><td>"integers mod n" / "coprime set"</td><td><code>Zₙ = {0, 1, ..., n-1}</code>. Adding a star (<code>Zₙ*</code>) keeps only numbers in <code>Zₙ</code> whose <code>gcd</code> with <code>n</code> is <code>1</code> (so they have a modular inverse).</td></tr>
-                  <tr><td><code>φ(n)</code></td><td>"Euler's Phi / Totient of n"</td><td>Count of integers from <code>1</code> to <code>n</code> that share no common factor with <code>n</code> (i.e., <code>gcd(k, n) = 1</code>). Equals <code>|Zₙ*|</code>.</td></tr>
-                  <tr><td><code>∑</code> and <code>∏</code></td><td>"sum" / "product"</td><td><code>∑</code> means add all listed terms together; <code>∏</code> means multiply all listed terms together.</td></tr>
-                  <tr><td><code>MSBₛ</code> / <code>LSB</code></td><td>"Most / Least Significant Bits"</td><td><code>MSBₛ</code> = leftmost <code>s</code> bits of a block. <code>LSB</code> = rightmost bits of a block.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </article>
-
-          <!-- ==============================================================
-               1.1 INTRODUCTION TO CRYPTOGRAPHY & OSI SECURITY ARCHITECTURE
-               ============================================================== -->
-          <article class="topic" id="t-1-1">
-            <div class="topic-title">
-              <span>1.1 Introduction to Cryptography &amp; Security Architecture</span>
-              <span class="marks-note">10-Mark Answer Depth</span>
-            </div>
-
-            <div class="simple-box">
-              <strong class="box-head">Core Idea</strong>
-              A <strong>Cryptosystem</strong> is a mathematical framework that transforms readable messages into pseudorandom bitstrings over an untrusted network so that only authorized key-holders can recover, verify, or authenticate them.
-            </div>
-
-            <h3>1. Formal 5-Tuple Definition of a Cryptosystem</h3>
-            <p>Mathematically, a symmetric cryptosystem is defined as a 5-tuple <code>(P, C, K, E, D)</code> where:</p>
-            <ul>
-              <li><code>P</code> = Finite set of all possible <strong>plaintexts</strong> (message space).</li>
-              <li><code>C</code> = Finite set of all possible <strong>ciphertexts</strong> (ciphertext space).</li>
-              <li><code>K</code> = Finite set of all possible <strong>keys</strong> (key space; size <code>|K|</code> dictates brute-force resistance).</li>
-              <li><code>E = {Eₖ : P → C | k ∈ K}</code> (encryption rule for every key <code>k</code> in set <code>K</code>, mapping plaintext <code>P</code> to ciphertext <code>C</code>)</li>
-              <li><code>D = {Dₖ : C → P | k ∈ K}</code> (decryption rule for every key <code>k</code> in <code>K</code>, mapping ciphertext <code>C</code> back to plaintext <code>P</code>)</li>
-              <li>For every key <code>k</code> in <code>K</code> and every message <code>m</code> in <code>P</code>, decryption must always undo encryption:
-                <div class="formula">Dₖ(Eₖ(m)) = m &nbsp;&nbsp;(Invertibility / Correctness Condition)</div>
-              </li>
-              <li><strong>Kerckhoffs's Principle (1883):</strong> The algorithm <code>(E, D)</code> is assumed to be <em>completely public</em>; security must reside exclusively in the secrecy of key <code>k</code> (and a sufficiently large key space <code>|K|</code>).</li>
-            </ul>
-
-            <h3>2. The OSI Security Architecture (ITU-T X.800 — Key 10-Mark Exam Framework)</h3>
-            <p>Universities frequently ask for the 3-pillar <strong>X.800 Security Architecture</strong>:</p>
-            <table>
-              <thead>
-                <tr>
-                  <th>1. Security Attacks (Threats)</th>
-                  <th>2. Security Services (What to Guarantee)</th>
-                  <th>3. Security Mechanisms (How to Enforce)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <strong>Passive (Observe only, preserves data):</strong><br />
-                    • <em>Release of message contents</em> (sniffing plaintext)<br />
-                    • <em>Traffic analysis</em> (inferring packet lengths, timing, endpoints)<br /><br />
-                    <strong>Active (Alter/inject stream):</strong><br />
-                    • <em>Masquerade</em> (identity spoofing)<br />
-                    • <em>Replay</em> (retransmitting captured valid frames)<br />
-                    • <em>Modification</em> (bit tampering / MITM)<br />
-                    • <em>Denial of Service (DoS)</em> (exhausting CPU/bandwidth)
-                  </td>
-                  <td>
-                    • <strong>Authentication:</strong> <em>Peer-Entity</em> (mutual identity in session) &amp; <em>Data-Origin</em> (source verification per packet).<br />
-                    • <strong>Access Control:</strong> Preventing unauthorized resource usage.<br />
-                    • <strong>Data Confidentiality:</strong> <em>Connection</em>, <em>Connectionless</em>, <em>Selective-Field</em>, and <em>Traffic-Flow</em> secrecy.<br />
-                    • <strong>Data Integrity:</strong> Connection/connectionless integrity (with or without recovery) detecting modification, insertion, or deletion.<br />
-                    • <strong>Non-Repudiation:</strong> Proof of <em>Origin</em> (sender cannot deny) &amp; Proof of <em>Delivery</em> (receiver cannot deny).
-                  </td>
-                  <td>
-                    • <strong>Encipherment:</strong> Mathematical transformations (AES, RSA).<br />
-                    • <strong>Digital Signature:</strong> Cryptographic binding of identity to data.<br />
-                    • <strong>Data Integrity:</strong> MACs / Hash checksums.<br />
-                    • <strong>Authentication Exchange:</strong> Challenge-response protocols.<br />
-                    • <strong>Traffic Padding:</strong> Injecting dummy traffic to defeat traffic analysis.<br />
-                    • <strong>Routing Control &amp; Notarization:</strong> Trusted paths &amp; third-party timestamps.
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-
-            <h3>3. Cryptanalysis Attack Models (Ordered Weakest → Strongest Attacker)</h3>
-            <ol>
-              <li><strong>Ciphertext-Only Attack (COA):</strong> Attacker possesses only captured ciphertexts <code>C₁, C₂, ...</code> (hardest for attacker; statistical/frequency attacks).</li>
-              <li><strong>Known-Plaintext Attack (KPA):</strong> Attacker knows one or more <code>(Pᵢ, Cᵢ)</code> pairs (e.g., standard file headers like <code>%PDF-</code> or HTTP greetings).</li>
-              <li><strong>Chosen-Plaintext Attack (CPA):</strong> Attacker can submit arbitrary plaintexts <code>P</code> to an encryption oracle and inspect <code>Eₖ(P)</code> (critical against deterministic encryption like ECB!).</li>
-              <li><strong>Chosen-Ciphertext Attack (CCA / Adaptive CCA2):</strong> Attacker submits modified ciphertexts <code>C'</code> to a decryption oracle (except the target <code>C*</code>) to learn information about the key or plaintext (e.g., CBC padding oracle attacks).</li>
-            </ol>
-
-            <h3>4. Unconditional vs. Computational Security</h3>
-            <ul>
-              <li><strong>Unconditional Security (Information-Theoretic):</strong> Even with infinite CPU power and time, the attacker learns zero information about the plaintext. Formally, Claude Shannon's <strong>Perfect Secrecy</strong> states that observing ciphertext <code>c</code> does not change the probability of guessing message <code>m</code>:
-                <div class="formula">Pr(P = m given C = c) = Pr(P = m) &nbsp;&nbsp;[written formally as Pr(P = m | C = c) = Pr(P = m)]</div>
-                This requires at least as many keys as messages (<code>|K| ≥ |P|</code>, e.g., One-Time Pad).
-              </li>
-              <li><strong>Computational Security:</strong> Breaking the cipher requires resources vastly exceeding the value or lifetime of the protected data (e.g., brute-forcing 128-bit AES requires <code>2¹²⁸ ≈ 3.4 × 10³⁸</code> operations).</li>
-            </ul>
-
-            <div class="diagram">
-              <svg viewBox="0 0 740 165" width="740" height="165" role="img" aria-label="Symmetric encryption model">
-                <defs>
-                  <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
-                  </marker>
-                </defs>
-                <rect x="14" y="58" width="110" height="52" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-                <text x="69" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Plaintext P</text>
-                <text x="69" y="99" text-anchor="middle" font-size="11" fill="#475569">Sender (Alice)</text>
-                <line x1="124" y1="84" x2="174" y2="84" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr1)"/>
-
-                <rect x="178" y="51" width="136" height="66" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
-                <text x="246" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Encrypt Eₖ(P)</text>
-                <text x="246" y="98" text-anchor="middle" font-size="11" fill="#475569">Public Algorithm</text>
-                <line x1="314" y1="84" x2="424" y2="84" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr1)"/>
-                <text x="369" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Ciphertext C</text>
-
-                <text x="369" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">Cryptanalyst / Attacker (COA, KPA, CPA, CCA)</text>
-                <line x1="369" y1="87" x2="369" y2="124" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,3"/>
-
-                <rect x="428" y="51" width="136" height="66" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
-                <text x="496" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Decrypt Dₖ(C)</text>
-                <text x="496" y="98" text-anchor="middle" font-size="11" fill="#475569">Public Algorithm</text>
-                <line x1="564" y1="84" x2="612" y2="84" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr1)"/>
-
-                <rect x="616" y="58" width="110" height="52" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-                <text x="671" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Plaintext P</text>
-                <text x="671" y="99" text-anchor="middle" font-size="11" fill="#475569">Receiver (Bob)</text>
-
-                <path d="M 246 51 L 246 22 L 496 22 L 496 47" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr1)"/>
-                <text x="371" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Secret Key K ∈ K (Secure Channel — n(n-1)/2 Pairwise Keys)</text>
-              </svg>
-              <div class="diagram-caption">Fig 1.1 — Formal Symmetric Cryptosystem Model &amp; Adversarial Channel</div>
-            </div>
-
-            <table>
-              <thead>
-                <tr>
-                  <th>Comparison Dimension</th>
-                  <th>Symmetric-Key Cryptography</th>
-                  <th>Asymmetric (Public-Key) Cryptography</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>Keys &amp; Network Scaling</td><td>Shared single key <code>K</code>; <code>n</code> users require <code>n(n-1)/2</code> secret keys</td><td>Key pair <code>(Kₚᵤᵦ, Kₚᵣᵢᵥ)</code>; <code>n</code> users need only <code>2n</code> keys</td></tr>
-                <tr><td>Mathematical Basis</td><td>Substitution-Permutation (XOR, S-box, bit shifts)</td><td>Trapdoor One-Way Functions (Factoring, Discrete Log, Elliptic Curves)</td></tr>
-                <tr><td>Throughput &amp; Key Size</td><td>Gbps speed; strong at 128–256 bits</td><td>1000× slower; requires 2048–4096 bits (RSA) or 256 bits (ECC)</td></tr>
-                <tr><td>Primary Role in TLS/HTTPS</td><td>Bulk payload encryption (AES-GCM, ChaCha20)</td><td>Key exchange (ECDHE) &amp; Digital Signatures (RSA, ECDSA)</td></tr>
-              </tbody>
-            </table>
-          </article>
-
-          <!-- ==============================================================
-               1.2 CLASSICAL CRYPTOSYSTEMS
-               ============================================================== -->
-          <article class="topic" id="t-1-2">
-            <div class="topic-title">
-              <span>1.2 Classical Cryptosystems (Algebra, Mechanics &amp; Cryptanalysis)</span>
-              <span class="marks-note">Theory + Numericals + Attacks</span>
-            </div>
-
-            <div class="simple-box">
-              <strong class="box-head">Structural Perspective</strong>
-              Every classical cipher operates over the finite ring <code>Z₂₆ = {0, 1, ..., 25}</code> (<code>A=0, ..., Z=25</code>) using two fundamental primitives:
-              <strong>Substitution</strong> (algebraic mapping over residue classes) and <strong>Transposition</strong> (permutation matrix reordering indices).
-            </div>
-
-            <div class="formula">
-              A=0, B=1, C=2, D=3, E=4, F=5, G=6, H=7, I=8, J=9, K=10, L=11, M=12,<br />
-              N=13, O=14, P=15, Q=16, R=17, S=18, T=19, U=20, V=21, W=22, X=23, Y=24, Z=25
-            </div>
-
-            <h3>1. Monoalphabetic Substitution Ciphers &amp; Key Spaces</h3>
-            <ul>
-              <li><strong>Additive / Caesar Cipher:</strong> <code>Eₖ(P) = (P + k) mod 26</code>, <code>Dₖ(C) = (C - k) mod 26</code>. Key space = <code>26</code> (25 non-trivial). Broken trivially by brute force.</li>
-              <li><strong>Multiplicative Cipher:</strong> <code>Eₐ(P) = (a·P) mod 26</code>, <code>Dₐ(C) = (a⁻¹·C) mod 26</code>. Valid iff <code>gcd(a, 26) = 1</code>, giving exactly <strong><code>φ(26) = 12</code></strong> valid keys: <code>{1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25}</code>.</li>
-              <li><strong>Affine Cipher:</strong> Combines multiplication and addition:
-                <div class="formula">
-                  Encryption: C = (a · P + b) mod 26<br />
-                  Decryption: P = a⁻¹ · (C - b) mod 26<br />
-                  Total Keys = φ(26) × 26 = 12 × 26 = 312 &nbsp;(Note: a⁻¹ is the modular inverse whole number of a mod 26)
-                </div>
-                <strong>Cryptanalysis:</strong> Any monoalphabetic cipher preserves letter frequencies (e.g., English <code>E ≈ 12.7%, T ≈ 9.1%, A ≈ 8.2%</code>). Specifically, Affine requires only <strong>2 known plaintext-ciphertext pairs</strong> to solve simultaneous linear congruences mod 26!
-              </li>
-            </ul>
-
-            <h3>2. Polygraphic Substitution: Playfair &amp; Hill Ciphers</h3>
-            <ul>
-              <li>
-                <strong>Playfair Cipher (Digraph Cipher, 5×5 Matrix over 25 symbols merging I/J):</strong>
-                <ul>
-                  <li><em>Preprocessing:</em> Split plaintext into 2-letter digraphs. If a pair has identical letters (<code>LL</code>), insert filler <code>X</code> (<code>LX</code>, then continue from second <code>L</code>). Pad trailing odd character with <code>X</code> or <code>Z</code>.</li>
-                  <li><em>Transformation:</em> Same row → cyclic right shift (decrypt: left); Same column → cyclic down shift (decrypt: up); Rectangle → swap column coordinates keeping same row (self-inverse).</li>
-                  <li><em>Cryptanalysis:</em> Hides single-letter frequencies across <code>26×26 = 676</code> digraphs (uniformizes distribution), yet leaks statistical digraph pairs (<code>TH, HE, IN, ER</code>) and reverse pairs (<code>RE ↔ ER</code>) in large ciphertexts.</li>
-                </ul>
-              </li>
-              <li>
-                <strong>Hill Cipher (Linear Algebra over <code>m</code>-letter vectors mod 26):</strong>
-                Encrypts a column vector <code>P</code> of <code>m</code> letters (each letter in <code>{0..25}</code>) using an invertible <code>m × m</code> key matrix <code>K</code>:
-                <div class="formula">
-                  Encryption: C ≡ K · P (mod 26)<br />
-                  Decryption: P ≡ K⁻¹ · C (mod 26)<br />
-                  Matrix Inverse: K⁻¹ ≡ det(K)⁻¹ · adj(K) (mod 26)
-                </div>
-                <em>Beginners note:</em> <code>det(K)</code> is the matrix determinant (for a 2×2 matrix <code>[[a, b], [c, d]]</code>, <code>det = a·d - b·c</code>); <code>adj(K)</code> is the adjugate matrix (swap diagonal <code>a, d</code> and negate <code>b, c</code>: <code>[[d, -b], [-c, a]]</code>); and <code>det(K)⁻¹</code> is the modular inverse of that determinant mod 26.<br />
-                <strong>Invertibility Theorem:</strong> Matrix <code>K</code> is invertible mod 26 if and only if <strong><code>gcd(det(K), 26) = 1</code></strong> (equivalently, <code>det(K)</code> is not divisible by 2 and not divisible by 13).<br />
-                <strong>Vulnerability (Known-Plaintext Attack):</strong> Completely linear! Knowing <code>m</code> linearly independent plaintext-ciphertext vectors <code>(P₁..Pₘ, C₁..Cₘ)</code> yields the key directly via <code>K ≡ C · P⁻¹ (mod 26)</code>.
-              </li>
-            </ul>
-
-            <h3>3. Polyalphabetic Ciphers: Vigenère, Auto-Key &amp; One-Time Pad (OTP)</h3>
-            <ul>
-              <li><strong>Vigenère Cipher:</strong> For keyword of length <code>m</code>, <code>Cᵢ = (Pᵢ + Kᵢ mod m) mod 26</code>. A single plaintext letter maps to up to <code>m</code> different ciphertext letters, flattening single-letter frequency histograms.
-                <br /><em>Breaking Vigenère:</em> (1) Find key length <code>m</code> via <strong>Kasiski Examination</strong> (GCD of distances between repeated trigrams) or <strong>Friedman's Index of Coincidence (IoC)</strong> (English IoC ≈ <code>0.065</code> vs. uniform random ≈ <code>0.038</code>); (2) Split into <code>m</code> Caesar columns and break each with frequency analysis!</li>
-              <li><strong>Auto-Key Cipher:</strong> Eliminates periodic repetition by using plaintext itself as subsequent keystream: <code>k₀ = seed, kᵢ = Pᵢ₋₁</code>.</li>
-              <li><strong>Vernam Cipher / One-Time Pad (OTP):</strong> <code>Cᵢ = Pᵢ ⊕ Kᵢ</code> (or mod 26) where key <code>K</code> is (1) truly random, (2) <code>|K| ≥ |P|</code>, and (3) <strong>used once only</strong>.
-                <br /><em>Why OTP achieves Perfect Secrecy:</em> Given any ciphertext <code>C</code> of length <code>n</code> and <em>any</em> plausible plaintext <code>P'</code> of length <code>n</code>, there exists an equally likely key <code>K' = C ⊕ P'</code>! However, <strong>key reuse (Two-Time Pad)</strong> collapses security instantly because <code>C₁ ⊕ C₂ = (P₁ ⊕ K) ⊕ (P₂ ⊕ K) = P₁ ⊕ P₂</code>.</li>
-            </ul>
-
-            <h3>4. Transposition Ciphers (Permutation Ciphers)</h3>
-            <ul>
-              <li><strong>Rail Fence:</strong> Diagonally zig-zags across <code>d</code> rails; trivial key space (<code>d</code>).</li>
-              <li><strong>Keyed Columnar Transposition &amp; Double Transposition:</strong> Writes rows of width <code>n</code>, permutes columns by key permutation <code>π</code>. Single columnar leaves anagramming patterns intact; applying <strong>Double Columnar Transposition</strong> with two distinct widths defeats straightforward anagramming and was widely used in practice before modern block ciphers.</li>
-            </ul>
-
-            <!-- SOLVED EXAMPLE 1.1: AFFINE + CRYPTANALYSIS -->
-            <div class="solved-box">
-              <div class="solved-head">Solved Example 1.1 — Affine Cipher: Encryption, Decryption &amp; Known-Plaintext Attack</div>
-              <div class="solved-problem">
-                <strong>Part A:</strong> Encrypt <code>HELLO</code> using Affine key <code>a = 5, b = 8</code> and verify decryption.<br />
-                <strong>Part B (Cryptanalysis):</strong> Intercepted ciphertext produced by an unknown Affine cipher maps <code>E → F</code> and <code>T → G</code>. Recover <code>(a, b)</code>.
-              </div>
-              <div class="step">
-                <strong>Part A — Encryption (HELLO = [7, 4, 11, 11, 14] using C = (5P + 8) mod 26):</strong><br />
-                <span class="step-line">• <code>H (7) → (5×7 + 8) mod 26 = 43 mod 26 = 17 → R</code></span>
-                <span class="step-line">• <code>E (4) → (5×4 + 8) mod 26 = 28 mod 26 = 2 → C</code></span>
-                <span class="step-line">• <code>L (11) → (5×11 + 8) mod 26 = 63 mod 26 = 11 → L</code></span>
-                <span class="step-line">• <code>L (11) → 11 → L</code></span>
-                <span class="step-line">• <code>O (14) → (5×14 + 8) mod 26 = 78 mod 26 = 0 → A</code></span>
-                <span class="step-line">So Ciphertext = <code>RCLLA</code>.</span>
-              </div>
-              <div class="step">
-                <strong>Part A — Decryption (Find 5⁻¹ mod 26, then use P = a⁻¹(C - b) mod 26):</strong><br />
-                <span class="step-line">• Find <code>5⁻¹ mod 26</code>: Since <code>5 × 21 = 105 = 4 × 26 + 1</code> (remainder 1), we get <code>5⁻¹ = 21</code>.</span>
-                <span class="step-line">• <code>R (17) → 21 × (17 - 8) mod 26 = 189 mod 26 = 7 → H</code></span>
-                <span class="step-line">• <code>C (2) → 21 × (2 - 8) mod 26 = -126 mod 26 = (-126 + 130) = 4 → E</code></span>
-                <span class="step-line">• <code>L (11) → 21 × (11 - 8) mod 26 = 63 mod 26 = 11 → L</code></span>
-                <span class="step-line">• <code>L (11) → 11 → L</code></span>
-                <span class="step-line">• <code>A (0) → 21 × (0 - 8) mod 26 = -168 mod 26 = (-168 + 182) = 14 → O</code></span>
-              </div>
-              <div class="step">
-                <strong>Part B — Cryptanalysis from E(4) → F(5) and T(19) → G(6):</strong><br />
-                <span class="step-line">• Equation (1): <code>4a + b ≡ 5 (mod 26)</code></span>
-                <span class="step-line">• Equation (2): <code>19a + b ≡ 6 (mod 26)</code></span>
-                <span class="step-line">• Subtract (1) from (2): <code>15a ≡ 1 (mod 26)</code></span>
-                <span class="step-line">• Find <code>15⁻¹ mod 26</code>: Since <code>15 × 7 = 105 = 4 × 26 + 1</code> (remainder 1), we get <code>a = 7</code>.</span>
-                <span class="step-line">• Plug <code>a = 7</code> into Equation (1): <code>4(7) + b ≡ 5 (mod 26)</code></span>
-                <span class="step-line">• Simplify: <code>28 + b ≡ 5 (mod 26)</code>, and since <code>28 mod 26 = 2</code>, <code>2 + b ≡ 5 (mod 26)</code>, so <code>b = 3</code>.</span>
-              </div>
-              <div class="final-ans">
-                <div>Part A: Ciphertext = RCLLA (Decrypts back to HELLO)</div>
-                <div>Part B: Broken Key is a = 7, b = 3</div>
-              </div>
-            </div>
-
-            <!-- SOLVED EXAMPLE 1.2: PLAYFAIR -->
-            <div class="solved-box">
-              <div class="solved-head">Solved Example 1.2 — Playfair Cipher Matrix &amp; Digraph Encryption</div>
-              <div class="solved-problem">
-                Build the 5×5 Playfair matrix for keyword <code>MONARCHY</code> and encrypt <code>INSTRUMENTS</code> (with <code>X</code> padding).
-              </div>
-              <div class="step">
-                <strong>Step 1 (5×5 Matrix):</strong>
-                <table class="playfair-grid">
-                  <tr><td>M</td><td>O</td><td>N</td><td>A</td><td>R</td></tr>
-                  <tr><td>C</td><td>H</td><td>Y</td><td>B</td><td>D</td></tr>
-                  <tr><td>E</td><td>F</td><td>G</td><td>I/J</td><td>K</td></tr>
-                  <tr><td>L</td><td>P</td><td>Q</td><td>S</td><td>T</td></tr>
-                  <tr><td>U</td><td>V</td><td>W</td><td>X</td><td>Z</td></tr>
-                </table>
-                <em>Note:</em> Double-letter rule example — if plaintext were <code>HELLO</code>, digraphs would split as <code>HE</code>, <code>LX</code>, <code>LO</code>.
-              </div>
-              <div class="step">
-                <strong>Step 2 (Split into 2-letter pairs / digraphs):</strong><br />
-                <code>IN</code>, <code>ST</code>, <code>RU</code>, <code>ME</code>, <code>NT</code>, <code>SX</code>
-              </div>
-              <div class="step">
-                <strong>Step 3 (Apply Playfair Matrix Rules to Each Pair):</strong><br />
-                <span class="step-line">• <code>IN</code> (Rectangle) → <code>GA</code></span>
-                <span class="step-line">• <code>ST</code> (Same Row, shift right) → <code>TL</code></span>
-                <span class="step-line">• <code>RU</code> (Rectangle) → <code>MZ</code></span>
-                <span class="step-line">• <code>ME</code> (Same Column, shift down) → <code>CL</code></span>
-                <span class="step-line">• <code>NT</code> (Rectangle) → <code>RQ</code></span>
-                <span class="step-line">• <code>SX</code> (Same Column, wrap down) → <code>XA</code></span>
-              </div>
-              <div class="final-ans">Ciphertext = GATLMZCLRQXA</div>
-            </div>
-
-            <!-- SOLVED EXAMPLE 1.3: HILL + KPA -->
-            <div class="solved-box">
-              <div class="solved-head">Solved Example 1.3 — 2×2 Hill Cipher: Encryption, Inversion &amp; Known-Plaintext Attack</div>
-              <div class="solved-problem">
-                <strong>Part A:</strong> Encrypt <code>HI</code> using <code>K = [[3, 3], [2, 5]]</code> mod 26, compute <code>K⁻¹ mod 26</code>, and decrypt.<br />
-                <strong>Part B (KPA):</strong> Suppose an attacker knows <code>HI → TC</code> and <code>AT → FR</code> under a 2×2 Hill cipher. Recover <code>K</code>.
-              </div>
-              <div class="step">
-                <strong>Part A — Step 1 (Encrypt HI = [7, 8]ᵀ):</strong><br />
-                <span class="step-line">• Top row: <code>c₁ = (3×7 + 3×8) mod 26 = 45 mod 26 = 19 → T</code></span>
-                <span class="step-line">• Bottom row: <code>c₂ = (2×7 + 5×8) mod 26 = 54 mod 26 = 2 → C</code></span>
-                <span class="step-line">• So Ciphertext = <code>TC</code>.</span>
-              </div>
-              <div class="step">
-                <strong>Part A — Step 2 (Find K⁻¹ mod 26 &amp; Decrypt):</strong><br />
-                <span class="step-line">• Determinant: <code>det(K) = (3×5) - (3×2) = 15 - 6 = 9</code> (<code>gcd(9, 26) = 1</code>, so inverse exists!).</span>
-                <span class="step-line">• Modular inverse of determinant: <code>9 × 3 = 27 ≡ 1 (mod 26)</code>, so <code>det(K)⁻¹ = 3</code>.</span>
-                <span class="step-line">• Adjugate matrix: <code>adj(K) = [[5, -3], [-2, 3]] mod 26 = [[5, 23], [24, 3]]</code> (added 26 to negative entries).</span>
-                <span class="step-line">• Multiply by 3 mod 26: <code>K⁻¹ = 3 × [[5, 23], [24, 3]] mod 26 = [[15, 69], [72, 9]] mod 26 = [[15, 17], [20, 9]]</code>.</span>
-                <span class="step-line">• Decrypt <code>TC = [19, 2]ᵀ</code>: <code>p₁ = (15×19 + 17×2) mod 26 = 319 mod 26 = 7 → H</code></span>
-                <span class="step-line">• Bottom row: <code>p₂ = (20×19 + 9×2) mod 26 = 398 mod 26 = 8 → I</code></span>
-              </div>
-              <div class="step">
-                <strong>Part B — Known-Plaintext Recovery (Find K = C · P⁻¹ mod 26):</strong><br />
-                <span class="step-line">• Pack the 2 known pairs as columns: <code>P = [[7, 0], [8, 19]]</code> and <code>C = [[19, 5], [2, 17]]</code>.</span>
-                <span class="step-line">• Determinant: <code>det(P) = (7×19) - (0×8) = 133 ≡ 3 (mod 26)</code> (since <code>26×5 = 130</code>).</span>
-                <span class="step-line">• Inverse of det(P): Since <code>3 × 9 = 27 ≡ 1 (mod 26)</code>, <code>det(P)⁻¹ = 9</code>.</span>
-                <span class="step-line">• Adjugate &amp; inverse: <code>P⁻¹ = 9 × [[19, 0], [-8, 7]] mod 26 = 9 × [[19, 0], [18, 7]] mod 26 = [[171, 0], [162, 63]] mod 26 = [[15, 0], [6, 11]]</code>.</span>
-                <span class="step-line">• Multiply <code>C · P⁻¹ mod 26</code>: <code>[[19, 5], [2, 17]] × [[15, 0], [6, 11]] mod 26 = [[315, 55], [132, 187]] mod 26 = [[3, 3], [2, 5]]</code>.</span>
-              </div>
-              <div class="final-ans">
-                <div>Part A: Ciphertext = TC (Decrypts back to HI)</div>
-                <div>Part B: Recovered Key Matrix K = [[3, 3], [2, 5]]</div>
-              </div>
-            </div>
-
-            <!-- SOLVED EXAMPLE 1.4: VIGENERE & DOUBLE COLUMNAR -->
-            <div class="solved-box">
-              <div class="solved-head">Solved Example 1.4 — Vigenère &amp; Keyed Columnar Transposition</div>
-              <div class="solved-problem">
-                Encrypt <code>ATTACKATDAWN</code> using (a) Vigenère key <code>LEMON</code>, and (b) Keyed Columnar Transposition with key <code>4 3 1 2</code>.
-              </div>
-              <div class="step">
-                <strong>(a) Vigenère Encryption:</strong><br />
-                <span class="step-line">• Plaintext: <code>A T T A C K A T D A W N</code></span>
-                <span class="step-line">• Repeated Key: <code>L E M O N L E M O N L E</code></span>
-                <span class="step-line">• Add each column mod 26 (e.g., <code>A(0)+L(11)=L</code>, <code>T(19)+E(4)=X</code>, <code>T(19)+M(12)=31≡5=F</code>, ...) → <code>LXFOPVEFRNHR</code>.</span>
-              </div>
-              <div class="step">
-                <strong>(b) Keyed Columnar Transposition (4 columns, key 4-3-1-2):</strong><br />
-                <span class="step-line">• Row 1: <code>A T T A</code></span>
-                <span class="step-line">• Row 2: <code>C K A T</code></span>
-                <span class="step-line">• Row 3: <code>D A W N</code></span>
-                <span class="step-line">• Read columns in rank order 1 → 2 → 3 → 4 (3rd col, 4th col, 2nd col, 1st col):</span>
-                <span class="step-line">• Col 1 (3rd col) = <code>TAW</code>, Col 2 (4th col) = <code>ATN</code>, Col 3 (2nd col) = <code>TKA</code>, Col 4 (1st col) = <code>ACD</code>.</span>
-              </div>
-              <div class="final-ans">
-                <div>(a) Vigenère Ciphertext = LXFOPVEFRNHR</div>
-                <div>(b) Columnar Ciphertext = TAWATNTKAACD</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- ==============================================================
-               1.3 BLOCK CIPHER & FEISTEL STRUCTURE
-               ============================================================== -->
-          <article class="topic" id="t-1-3">
-            <div class="topic-title">
-              <span>1.3 Block Ciphers: Theory, Product Ciphers &amp; Feistel Networks</span>
-              <span class="marks-note">10-Mark Exam Core</span>
-            </div>
-
-            <div class="simple-box">
-              <strong class="box-head">Core Idea</strong>
-              An <code>n</code>-bit block cipher is a keyed bijection (every <code>n</code>-bit input maps to a unique <code>n</code>-bit output so it can be reversed cleanly).
-              Because storing an arbitrary lookup table for <code>n = 64</code> or <code>128</code> is impossible, real block ciphers approximate random scrambling using multi-round <strong>Product Ciphers</strong> (alternating Substitution and Permutation).
-            </div>
-
-            <h3>1. Ideal Block Cipher vs. Product Cipher</h3>
-            <ul>
-              <li><strong>Ideal Block Cipher:</strong> Maps every <code>n</code>-bit block via a completely arbitrary invertible lookup table. Total possible bijections = <code>(2ⁿ)!</code>, requiring a key size of roughly <code>n × 2ⁿ</code> bits! Even for <code>n = 64</code>, that's <code>~10²¹</code> bits of key memory—completely impossible.</li>
-              <li><strong>Block Size Trade-off:</strong> If <code>n</code> is too small (e.g., 4 bits), a codebook frequency attack breaks it trivially. Modern ciphers require <code>n ≥ 128</code> bits (64-bit DES/3DES faces <code>2³²</code> Sweet32 birthday collisions!).</li>
-              <li><strong>Shannon's Product Cipher Principles (1949):</strong>
-                <ul>
-                  <li><strong>Confusion:</strong> Obscures the algebraic dependence of ciphertext on the key. Implemented via <em>non-linear Substitution boxes (S-Boxes)</em>.</li>
-                  <li><strong>Diffusion:</strong> Dissipates statistical structure of plaintext over many ciphertext bits. Measured by the <strong>Avalanche Effect</strong> (flipping 1 plaintext/key bit flips ~50% of output bits), <strong>Strict Avalanche Criterion (SAC)</strong>, and <strong>Bit Independence Criterion (BIC)</strong>. Implemented via <em>Permutations (P-Boxes) / linear mixing</em>.</li>
-                </ul>
-              </li>
-            </ul>
-
-            <h3>2. Substitution-Permutation Network (SPN) vs. Feistel Network</h3>
-            <ul>
-              <li><strong>SPN (e.g., AES):</strong> Transforms the entire <code>n</code>-bit block each round using invertible S-boxes, P-boxes, and key XOR. Decryption requires implementing the <em>inverse</em> S-boxes and inverse P-layers.</li>
-              <li><strong>Feistel Network (e.g., DES, Blowfish, Twofish):</strong> Splits a <code>2w</code>-bit block into two halves <code>(L₀, R₀)</code> and updates only half per round:
-                <div class="formula">
-                  Encryption Round i (for i = 1 to n):<br />
-                  Lᵢ = Rᵢ₋₁<br />
-                  Rᵢ = Lᵢ₋₁ ⊕ F(Rᵢ₋₁, Kᵢ) &nbsp;&nbsp;(where ⊕ is bit-by-bit XOR)<br />
-                  After Round n: Swap halves → Output (Rₙ, Lₙ)
-                </div>
-                <strong>Rigorous Proof of Invertibility (Write in 10-mark answers!):</strong><br />
-                Let decryption input be <code>(LE₀, RE₀) = (Rₙ, Lₙ)</code>. In decryption round 1 (using key <code>Kₙ</code>):
-                <div class="formula">
-                  LE₁ = RE₀ = Lₙ = Rₙ₋₁<br />
-                  RE₁ = LE₀ ⊕ F(RE₀, Kₙ) = Rₙ ⊕ F(Lₙ, Kₙ) = [Lₙ₋₁ ⊕ F(Rₙ₋₁, Kₙ)] ⊕ F(Rₙ₋₁, Kₙ) = Lₙ₋₁
-                </div>
-                Because <code>A ⊕ B ⊕ B = A</code>, the round function <code>F</code> cancels out completely! Therefore, <strong><code>F</code> can be ANY arbitrary non-invertible hash/compression function</strong> and encryption/decryption share identical hardware/code (just reverse subkey order <code>Kₙ..K₁</code>).
-              </li>
-            </ul>
-
-            <div class="diagram">
-              <svg viewBox="0 0 700 235" width="700" height="235" role="img" aria-label="Feistel encryption and decryption symmetry">
-                <defs>
-                  <marker id="arrF" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
-                  </marker>
-                </defs>
-                <text x="175" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Encryption (Round i)</text>
-                <rect x="65" y="28" width="80" height="32" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
-                <text x="105" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Lᵢ₋₁</text>
-                <rect x="205" y="28" width="80" height="32" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
-                <text x="245" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Rᵢ₋₁</text>
-
-                <rect x="148" y="82" width="58" height="34" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
-                <text x="177" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">F(R,Kᵢ)</text>
-                <line x1="245" y1="60" x2="245" y2="99" stroke="#1d4ed8" stroke-width="1.8"/>
-                <line x1="245" y1="99" x2="210" y2="99" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrF)"/>
-                <text x="177" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Subkey Kᵢ</text>
-
-                <circle cx="105" cy="99" r="12" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
-                <text x="105" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">⊕</text>
-                <line x1="105" y1="60" x2="105" y2="85" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrF)"/>
-                <line x1="148" y1="99" x2="120" y2="99" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrF)"/>
-
-                <line x1="105" y1="111" x2="245" y2="172" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrF)"/>
-                <line x1="245" y1="99" x2="105" y2="172" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrF)"/>
-
-                <rect x="65" y="176" width="80" height="32" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
-                <text x="105" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Lᵢ = Rᵢ₋₁</text>
-                <rect x="205" y="176" width="80" height="32" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
-                <text x="245" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Rᵢ</text>
-
-                <rect x="355" y="26" width="325" height="186" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-                <text x="372" y="52" font-size="13" font-weight="800" fill="#0f172a">5 Feistel Design Parameters:</text>
-                <text x="372" y="78" font-size="12" fill="#334155">1. Block Size (2w): Larger blocks thwart codebook attacks</text>
-                <text x="372" y="103" font-size="12" fill="#334155">2. Key Size: Larger |K| defeats exhaustive search</text>
-                <text x="372" y="128" font-size="12" fill="#334155">3. Round Count (n): Balances diffusion vs throughput</text>
-                <text x="372" y="153" font-size="12" fill="#334155">4. Subkey Schedule: Prevents related-key / slide attacks</text>
-                <text x="372" y="178" font-size="12" fill="#334155">5. Round Function F: High non-linearity resists differential</text>
-                <text x="372" y="198" font-size="12" fill="#334155">&amp; linear cryptanalysis (no invertibility needed!)</text>
-              </svg>
-              <div class="diagram-caption">Fig 1.2 — Feistel Round Symmetry &amp; Architectural Parameters</div>
-            </div>
-
-            <div class="solved-box">
-              <div class="solved-head">Solved Example 1.5 — 2-Round Feistel Cipher with Non-Invertible F (Including Final Swap)</div>
-              <div class="solved-problem">
-                Encrypt <code>P = (L₀ = 1010, R₀ = 1100)</code> using <code>K₁ = 0110, K₂ = 1011</code> and non-invertible <code>F(R, K) = (R AND K) ⊕ 0101</code>, perform the final swap, and verify decryption using the exact same Feistel machine with reversed keys <code>(K₂, K₁)</code>.
-              </div>
-              <div class="step">
-                <strong>Encryption:</strong><br />
-                <span class="step-line">• Round 1 Left: <code>L₁ = R₀ = 1100</code></span>
-                <span class="step-line">• Round 1 F-function: <code>F(1100, 0110) = (1100 AND 0110) ⊕ 0101 = 0100 ⊕ 0101 = 0001</code></span>
-                <span class="step-line">• Round 1 Right: <code>R₁ = L₀ ⊕ F = 1010 ⊕ 0001 = 1011</code></span>
-                <span class="step-line">• Round 2 Left: <code>L₂ = R₁ = 1011</code></span>
-                <span class="step-line">• Round 2 F-function: <code>F(1011, 1011) = (1011 AND 1011) ⊕ 0101 = 1011 ⊕ 0101 = 1110</code></span>
-                <span class="step-line">• Round 2 Right: <code>R₂ = L₁ ⊕ F = 1100 ⊕ 1110 = 0010</code></span>
-                <span class="step-line">• Final Swap: Ciphertext <code>(LE₀, RE₀) = (R₂, L₂) = (0010, 1011)</code></span>
-              </div>
-              <div class="step">
-                <strong>Decryption (Using IDENTICAL Feistel Round Formula with reversed keys K₂ then K₁):</strong><br />
-                <span class="step-line">• Dec Round 1 (<code>K₂ = 1011</code>): <code>LE₁ = RE₀ = 1011</code></span>
-                <span class="step-line">• Dec Round 1 Right: <code>RE₁ = 0010 ⊕ F(1011, 1011) = 0010 ⊕ 1110 = 1100</code></span>
-                <span class="step-line">• Dec Round 2 (<code>K₁ = 0110</code>): <code>LE₂ = RE₁ = 1100</code></span>
-                <span class="step-line">• Dec Round 2 Right: <code>RE₂ = 1011 ⊕ F(1100, 0110) = 1011 ⊕ 0001 = 1010</code></span>
-                <span class="step-line">• Final Swap of <code>(LE₂, RE₂)</code> → <code>(1010, 1100) = (L₀, R₀)</code>!</span>
-              </div>
-              <div class="final-ans">
-                <div>Ciphertext = 0010 1011</div>
-                <div>Decrypted Output = 1010 1100 (Exact Match!)</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- ==============================================================
-               1.4 DATA ENCRYPTION STANDARD (DES)
-               ============================================================== -->
-          <article class="topic" id="t-1-4">
-            <div class="topic-title">
-              <span>1.4 Data Encryption Standard (DES — Full Bit-Level Architecture)</span>
-              <span class="marks-note">Guaranteed 10-Mark Exam Q</span>
-            </div>
-
-            <div class="simple-box">
-              <strong class="box-head">Architectural Overview</strong>
-              Standardized by NIST (FIPS 46, 1977) based on IBM's Lucifer cipher, DES is a <strong>16-round balanced Feistel cipher</strong> operating on <strong>64-bit blocks</strong> with a <strong>56-bit effective key</strong> (formatted as 64 bits with 8 odd-parity check bits at positions 8, 16, ..., 64).
-            </div>
-
-            <h3>1. Complete DES Pipeline</h3>
-            <ol>
-              <li><strong>Initial Permutation (IP):</strong> Bitwise permutation of the 64-bit input into <code>L₀ (32 bits) || R₀ (32 bits)</code>. (Cryptographically neutral; designed for 1970s 8-bit hardware bus loading.)</li>
-              <li><strong>16 Feistel Rounds (i = 1..16):</strong> <code>Lᵢ = Rᵢ₋₁</code> and <code>Rᵢ = Lᵢ₋₁ ⊕ f(Rᵢ₋₁, Kᵢ)</code> using 48-bit subkey <code>Kᵢ</code>.</li>
-              <li><strong>32-Bit Swap &amp; Inverse Initial Permutation (IP⁻¹):</strong> Forms <code>R₁₆ || L₁₆</code> and applies <code>IP⁻¹</code> (the exact inverse permutation of <code>IP</code>) to emit 64-bit ciphertext.</li>
-            </ol>
-
-            <h3>2. Inside the Mangler / Round Function f(Rᵢ₋₁, Kᵢ)</h3>
-            <div class="diagram">
-              <svg viewBox="0 0 720 155" width="720" height="155" role="img" aria-label="DES round function pipeline">
-                <defs>
-                  <marker id="arrD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
-                  </marker>
-                </defs>
-                <rect x="12" y="55" width="84" height="44" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
-                <text x="54" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Rᵢ₋₁</text>
-                <text x="54" y="90" text-anchor="middle" font-size="11" fill="#475569">32 bits</text>
-                <line x1="96" y1="77" x2="128" y2="77" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrD)"/>
-
-                <rect x="132" y="50" width="112" height="54" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
-                <text x="188" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Expansion (E)</text>
-                <text x="188" y="92" text-anchor="middle" font-size="11" fill="#475569">32 → 48 bits</text>
-                <line x1="244" y1="77" x2="278" y2="77" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrD)"/>
-
-                <circle cx="296" cy="77" r="14" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
-                <text x="296" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">⊕</text>
-                <line x1="296" y1="28" x2="296" y2="60" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrD)"/>
-                <text x="296" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Subkey Kᵢ (48 bits)</text>
-                <line x1="310" y1="77" x2="346" y2="77" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrD)"/>
-
-                <rect x="350" y="45" width="142" height="64" rx="7" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
-                <text x="421" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">8 S-Boxes (S1–S8)</text>
-                <text x="421" y="90" text-anchor="middle" font-size="11" fill="#475569">8 × (6 → 4 bits) = 32b</text>
-                <line x1="492" y1="77" x2="526" y2="77" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrD)"/>
-
-                <rect x="530" y="50" width="112" height="54" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
-                <text x="586" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Permutation (P)</text>
-                <text x="586" y="92" text-anchor="middle" font-size="11" fill="#475569">32 → 32 bits</text>
-                <line x1="642" y1="77" x2="672" y2="77" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrD)"/>
-                <text x="695" y="81" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">32b out</text>
-              </svg>
-              <div class="diagram-caption">Fig 1.3 — DES Round Function f(Rᵢ₋₁, Kᵢ)</div>
-            </div>
-
-            <ol>
-              <li><strong>Expansion E-Box (32 → 48 bits):</strong> Divides 32 bits into eight 4-bit nibbles. Each nibble duplicates its immediate left and right boundary bits (wrap-around for bits 1 and 32) to form a 6-bit block: e.g., nibble 1 <code>[b₁ b₂ b₃ b₄]</code> becomes <code>[b₃₂ b₁ b₂ b₃ b₄ b₅]</code>. Because 16 edge bits appear twice, <strong>changing 1 input bit affects two adjacent S-boxes</strong>!</li>
-              <li><strong>Key Mixing:</strong> <code>E(Rᵢ₋₁) ⊕ Kᵢ</code> (48-bit XOR).</li>
-              <li><strong>8 S-Boxes (48 → 32 bits, Non-Linear Confusion Core):</strong> Each S-Box maps 6 bits <code>(b₁b₂b₃b₄b₅b₆)</code> to 4 bits using a <code>4 × 16</code> lookup table: outer bits <code>b₁b₆</code> select row <code>0–3</code>; inner 4 bits <code>b₂b₃b₄b₅</code> select column <code>0–15</code>. Every row is a permutation of <code>0..15</code>; changing 1 input bit changes at least 2 output bits (IBM/NSA hardened S-boxes against differential cryptanalysis!).</li>
-              <li><strong>Straight P-Box (32 → 32 bits):</strong> Permutes the 32 S-box output bits so that the 4 output bits from any single S-box scatter into 4 <em>different</em> S-boxes in the very next round (ensures rapid <strong>Avalanche Effect</strong> — typically ~34 bits flip within 3–5 rounds).</li>
-            </ol>
-
-            <h3>3. DES Key Schedule (64-bit → Sixteen 48-bit Subkeys)</h3>
-            <ol>
-              <li><strong>PC-1 (Permuted Choice 1):</strong> Discards bits <code>8, 16, 24, 32, 40, 48, 56, 64</code> (parity bits) and splits the remaining 56 bits into two 28-bit halves: <code>C₀</code> and <code>D₀</code>.</li>
-              <li><strong>Left Circular Shifts (LSᵢ):</strong> In rounds <code>1, 2, 9, 16</code>, rotate <code>Cᵢ₋₁, Dᵢ₋₁</code> left by <strong>1 bit</strong>; in all other 12 rounds (<code>3–8, 10–15</code>), rotate left by <strong>2 bits</strong>.
-                <br /><em>Algebraic Beauty:</em> Total shifts across 16 rounds = <code>(4 × 1) + (12 × 2) = 28</code> bits! Since each half is 28 bits wide, <code>C₁₆ = C₀</code> and <code>D₁₆ = D₀</code>, meaning decryption generates keys <code>K₁₆..K₁</code> cleanly via right circular shifts (<code>0, 1, 2</code> bits).</li>
-              <li><strong>PC-2 (Permuted Choice 2):</strong> Compresses 56 bits <code>(Cᵢ || Dᵢ)</code> into 48-bit subkey <code>Kᵢ</code>.</li>
-            </ol>
-
-            <h3>4. Cryptanalysis &amp; Known Structural Properties of DES</h3>
-            <ul>
-              <li><strong>Exhaustive Key Search:</strong> Only <code>2⁵⁶ ≈ 7.2 × 10¹⁶</code> keys. Broken in 56 hours by the EFF "Deep Crack" ASIC machine (1998), and in under a day on modern FPGAs.</li>
-              <li><strong>Complementation Property:</strong> If <code>Eₖ(P) = C</code>, then flipping every bit of both key and plaintext flips every bit of the ciphertext: <code>Eₖ̄(P̄) = C̄</code> (where the bar <code>¯</code> means bitwise complement: 0↔1). Cuts a Chosen-Plaintext brute-force attack in half (<code>2⁵⁵</code> trials).</li>
-              <li><strong>Weak Keys (4) &amp; Semi-Weak Keys (6 pairs):</strong> A <em>Weak Key</em> makes <code>C₀, D₀</code> all-0s, all-1s, or alternating, so all 16 subkeys are identical (<code>K₁ = K₂ = ... = K₁₆</code>), making encryption an involution: <strong><code>Eₖ(Eₖ(P)) = P</code></strong>! Semi-weak key pairs satisfy <code>Eₖ₁(Eₖ₂(P)) = P</code>.</li>
-              <li><strong>Differential Cryptanalysis (Biham &amp; Shamir, 1990):</strong> Chosen-plaintext attack analyzing XOR propagation differences; takes <code>2⁴⁷</code> chosen plaintexts against full 16-round DES (less practical than brute force, yet proved DES S-boxes were specifically tuned against it!).</li>
-              <li><strong>Linear Cryptanalysis (Matsui, 1993):</strong> Known-plaintext attack finding probabilistic linear approximations across S-boxes; needs <code>2⁴³</code> known plaintexts.</li>
-            </ul>
-
-            <div class="solved-box">
-              <div class="solved-head">Solved Example 1.6 — Official DES S-Box S1 Table Lookup &amp; Expansion Bit Tracing</div>
-              <div class="solved-problem">
-                Below is the official FIPS 46-3 DES S-Box <code>S1</code> table.
-                (a) Find the 4-bit output for 6-bit input <code>101101</code> and <code>011001</code>.<br />
-                (b) If the first 5 bits of <code>R</code> are <code>10110...</code> and the last bit <code>b₃₂ = 1</code>, what 6-bit block enters S-Box <code>S1</code> after Expansion <code>E</code>?
-              </div>
-              <div class="table-scroll">
-                <table class="compact-table">
-                  <thead>
-                    <tr><th>Row \ Col</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><th>0 (00)</th><td>14</td><td>4</td><td>13</td><td>1</td><td>2</td><td>15</td><td>11</td><td>8</td><td>3</td><td>10</td><td>6</td><td>12</td><td>5</td><td>9</td><td>0</td><td>7</td></tr>
-                    <tr><th>1 (01)</th><td>0</td><td>15</td><td>7</td><td>4</td><td>14</td><td>2</td><td>13</td><td>1</td><td>10</td><td>6</td><td>12</td><td>11</td><td>9</td><td>5</td><td>3</td><td>8</td></tr>
-                    <tr><th>2 (10)</th><td>4</td><td>1</td><td>14</td><td>8</td><td>13</td><td>6</td><td>2</td><td>11</td><td>15</td><td>12</td><td>9</td><td>7</td><td>3</td><td>10</td><td>5</td><td>0</td></tr>
-                    <tr><th>3 (11)</th><td>15</td><td>12</td><td>8</td><td>2</td><td>4</td><td>9</td><td>1</td><td>7</td><td>5</td><td>11</td><td>3</td><td>14</td><td>10</td><td>0</td><td>6</td><td>13</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="step">
-                <strong>(a) S1 Lookup:</strong><br />
-                <span class="step-line">• Input <code><strong>1</strong>0110<strong>1</strong></code>:</span>
-                <span class="step-line">&nbsp;&nbsp;Row = outer bits <code>11₂ = 3</code> (Row 3)</span>
-                <span class="step-line">&nbsp;&nbsp;Col = inner bits <code>0110₂ = 6</code> (Column 6)</span>
-                <span class="step-line">&nbsp;&nbsp;Table[3][6] = <code>1</code> → 4-bit binary <code>0001₂</code></span>
-                <span class="step-line">• Input <code><strong>0</strong>1100<strong>1</strong></code>:</span>
-                <span class="step-line">&nbsp;&nbsp;Row = outer bits <code>01₂ = 1</code> (Row 1)</span>
-                <span class="step-line">&nbsp;&nbsp;Col = inner bits <code>1100₂ = 12</code> (Column 12)</span>
-                <span class="step-line">&nbsp;&nbsp;Table[1][12] = <code>9</code> → 4-bit binary <code>1001₂</code></span>
-              </div>
-              <div class="step">
-                <strong>(b) Expansion E for S1:</strong><br />
-                <span class="step-line">S1 receives the last bit of R followed by its first 5 bits: <code>[b₃₂, b₁, b₂, b₃, b₄, b₅]</code>.</span>
-                <span class="step-line">Substituting <code>b₃₂ = 1</code> and <code>b₁..b₅ = 10110</code> gives <code>110110</code>.</span>
-              </div>
-              <div class="final-ans">
-                <div>(a) S1(101101) = 0001₂ and S1(011001) = 1001₂</div>
-                <div>(b) Expanded 6-bit input to S1 = 110110₂</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- ==============================================================
-               1.5 DOUBLE DES (MEET-IN-THE-MIDDLE) & TRIPLE DES
-               ============================================================== -->
-          <article class="topic" id="t-1-5">
-            <div class="topic-title">
-              <span>1.5 Double DES (Meet-in-the-Middle Attack) &amp; Triple DES (3DES)</span>
-              <span class="marks-note">8–10 Mark Topic</span>
-            </div>
-
-            <div class="simple-box">
-              <strong class="box-head">Why Double DES Failed &amp; Triple DES Succeeded</strong>
-              Note first an algebraic fact: DES is <em>not</em> a closed mathematical group under composition (proven by Campbell &amp; Wiener, 1992), so <code>Eₖ₂(Eₖ₁(P))</code> cannot simply be rewritten as a single <code>Eₖ₃(P)</code>. Yet Double DES still falls drastically short of <code>2¹¹²</code> security due to a classic time-memory tradeoff!
-            </div>
-
-            <h3>1. Double DES &amp; Full Meet-in-the-Middle (MITM) Attack Analysis</h3>
-            <p>Double DES computes <code>C = Eₖ₂(Eₖ₁(P))</code> using two 56-bit keys (112 bits total). Define intermediate block <code>X</code>:</p>
-            <div class="formula">X = Eₖ₁(P) = Dₖ₂(C)</div>
-            <ol>
-              <li><strong>Phase 1 (Build Table):</strong> Given known pair <code>(P₁, C₁)</code>, compute <code>X = Eₖ₁(P₁)</code> for all <code>2⁵⁶</code> values of <code>K₁</code>, and store <code>(X, K₁)</code> in a sorted hash table (requires <code>~2⁵⁶ × 15 bytes ≈ 10¹⁸ bytes</code> storage, or time-memory tradeoffs).</li>
-              <li><strong>Phase 2 (Probe):</strong> For each of the <code>2⁵⁶</code> keys <code>K₂</code>, compute <code>Dₖ₂(C₁)</code> and look up matches in the table.</li>
-              <li><strong>False-Positive Filtering (Critical Exam Detail!):</strong>
-                A single 64-bit pair <code>(P₁, C₁)</code> leaves <code>2¹¹² / 2⁶⁴ = 2⁴⁸</code> false candidate pairs <code>(K₁, K₂)</code> that collide by chance! Testing candidates against a <strong>second</strong> known pair <code>(P₂, C₂)</code> reduces false positives to <code>2¹¹² / 2¹²⁸ = 2⁻¹⁶ ≈ 0.000015</code>, pinpointing the unique key pair!</li>
-              <li><strong>Complexity Result:</strong> Work drops from <code>2¹¹²</code> down to <strong><code>2⁵⁶ + 2⁵⁶ = 2⁵⁷</code></strong> operations — barely 2× harder than single DES!</li>
-            </ol>
-
-            <h3>2. Triple DES (3DES / TDEA)</h3>
-            <div class="formula">
-              Encryption (EDE): C = Eₖ₃( Dₖ₂( Eₖ₁(P) ) )<br />
-              Decryption (DED): P = Dₖ₁( Eₖ₂( Dₖ₃(C) ) )
-            </div>
-            <ul>
-              <li><strong>Why Decrypt in the Middle (EDE)?</strong> Setting <code>K₁ = K₂ = K₃</code> reduces <code>Eₖ₁(Dₖ₁(Eₖ₁(P)))</code> to <code>Eₖ₁(P)</code> — giving seamless <strong>backward compatibility</strong> with legacy single-DES deployments.</li>
-              <li><strong>2-Key 3DES (<code>K₃ = K₁</code>):</strong> Uses 112 key bits; vulnerable to van Oorschot-Wiener / Merkle-Hellman MITM variants at ~<code>2⁸⁰</code> work if many known plaintexts are available (deprecated by NIST).</li>
-              <li><strong>3-Key 3DES (<code>K₁ ≠ K₂ ≠ K₃</code>):</strong> Uses 168 nominal key bits, but a Meet-in-the-Middle split between stage 1 and stage 2+3 breaks it in <code>2¹¹²</code> operations (with <code>2⁵⁶</code> memory), yielding <strong>112-bit effective security</strong>.</li>
-              <li><strong>Sweet32 Vulnerability (2016):</strong> Regardless of 112-bit key strength, 3DES still uses a 64-bit block size; after encrypting <code>2³²</code> blocks (~32 GB under one key in CBC mode), birthday collisions reveal XORs of plaintext blocks.</li>
-            </ul>
-
-            <div class="diagram">
-              <svg viewBox="0 0 680 105" width="680" height="105" role="img" aria-label="Triple DES EDE pipeline">
-                <defs>
-                  <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
-                  </marker>
-                </defs>
-                <text x="42" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">P (64b)</text>
-                <line x1="74" y1="53" x2="112" y2="53" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr3)"/>
-
-                <rect x="116" y="30" width="110" height="46" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
-                <text x="171" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">DES Encrypt</text>
-                <text x="171" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Key K₁</text>
-                <line x1="226" y1="53" x2="264" y2="53" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr3)"/>
-
-                <rect x="268" y="30" width="110" height="46" rx="7" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
-                <text x="323" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">DES Decrypt</text>
-                <text x="323" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Key K₂</text>
-                <line x1="378" y1="53" x2="416" y2="53" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr3)"/>
-
-                <rect x="420" y="30" width="110" height="46" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
-                <text x="475" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">DES Encrypt</text>
-                <text x="475" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Key K₃</text>
-                <line x1="530" y1="53" x2="568" y2="53" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr3)"/>
-
-                <text x="612" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">C (64b)</text>
-              </svg>
-              <div class="diagram-caption">Fig 1.4 — Triple DES (EDE Pipeline: 112-bit Effective Security, 3× DES Latency)</div>
-            </div>
-          </article>
-
-          <!-- ==============================================================
-               1.6 MODES OF OPERATION
-               ============================================================== -->
-          <article class="topic" id="t-1-6">
-            <div class="topic-title">
-              <span>1.6 Block Cipher Modes of Operation (NIST SP 800-38A)</span>
-              <span class="marks-note">10-Mark Comparison + Numerical</span>
-            </div>
-
-            <div class="simple-box">
-              <strong class="box-head">Padding &amp; Multi-Block Design</strong>
-              Modes extend a fixed <code>b</code>-bit block cipher to arbitrary-length byte streams. For block-aligned modes (ECB, CBC), messages not ending on a block boundary use <strong>PKCS#7 padding</strong> (append <code>k</code> bytes each equal to <code>k</code>; if already aligned, append a full dummy block of value <code>B</code> so unpadding is unambiguous). Stream-like modes (CFB, OFB, CTR) require <strong>no padding</strong>.
-            </div>
-
-            <div class="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Mode</th>
-                    <th>Equations</th>
-                    <th>IV / Nonce Requirement</th>
-                    <th>Parallelism</th>
-                    <th>Error Propagation &amp; Security Notes</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>ECB</strong></td>
-                    <td><code>Cᵢ = Eₖ(Pᵢ)</code><br /><code>Pᵢ = Dₖ(Cᵢ)</code></td>
-                    <td>None</td>
-                    <td>Encrypt: Yes<br />Decrypt: Yes</td>
-                    <td>1-bit error in <code>Cᵢ</code> scrambles only <code>Pᵢ</code>. <strong>Not IND-CPA secure!</strong> Identical blocks leak plaintext structure ("ECB penguin") and allow block-reordering attacks.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>CBC</strong></td>
-                    <td><code>Cᵢ = Eₖ(Pᵢ ⊕ Cᵢ₋₁)</code><br /><code>Pᵢ = Dₖ(Cᵢ) ⊕ Cᵢ₋₁</code><br />(<code>C₀ = IV</code>)</td>
-                    <td><strong>Unpredictable, random IV</strong> (never predictable counter under CPA!)</td>
-                    <td>Encrypt: No<br />Decrypt: Yes</td>
-                    <td>1-bit error in <code>Cᵢ</code> scrambles entire <code>Pᵢ</code> AND flips exact same bit in <code>Pᵢ₊₁</code> (self-recovers at <code>Pᵢ₊₂</code>!). Vulnerable to <em>Padding Oracle</em> if unauthenticated.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>CFB</strong></td>
-                    <td>
-                      <code>I₁ = IV</code><br />
-                      <code>Iᵢ = LSB_{b-s}(Iᵢ₋₁) || Cᵢ₋₁</code><br />
-                      <code>Cᵢ = Pᵢ ⊕ MSBₛ(Eₖ(Iᵢ))</code><br />
-                      <small>(<code>MSBₛ</code> = leftmost s bits; <code>||</code> = join side-by-side)</small>
-                    </td>
-                    <td>Unique IV (random preferred)</td>
-                    <td>Encrypt: No<br />Decrypt: Yes</td>
-                    <td><strong>Self-synchronizing stream cipher</strong> for <code>s</code>-bit units. Bit error in <code>Cᵢ</code> flips 1 bit in <code>Pᵢ</code> and scrambles next <code>⌈b/s⌉</code> (rounded up) blocks until shift register flushes.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>OFB</strong></td>
-                    <td>
-                      <code>O₀ = IV</code><br />
-                      <code>Oᵢ = Eₖ(Oᵢ₋₁)</code><br />
-                      <code>Cᵢ = Pᵢ ⊕ Oᵢ</code>
-                    </td>
-                    <td><strong>Unique IV</strong> per key</td>
-                    <td>Encrypt: No<br />Decrypt: No (keystream precomputable)</td>
-                    <td><strong>Zero error propagation</strong> (1 bit error in <code>Cᵢ</code> flips only 1 bit in <code>Pᵢ</code>). Loss of synchronization breaks remaining stream; malleable without MAC.</td>
-                  </tr>
-                  <tr>
-                    <td><strong>CTR</strong></td>
-                    <td>
-                      <code>Tᵢ = Nonce || Counterᵢ</code><br />
-                      <code>Cᵢ = Pᵢ ⊕ Eₖ(Tᵢ)</code><br />
-                      <small>(<code>||</code> joins Nonce &amp; Counter bits side-by-side)</small>
-                    </td>
-                    <td><strong>Strictly unique Nonce</strong> (reusing key+nonce leaks <code>P₁ ⊕ P₂</code>!)</td>
-                    <td>Encrypt: Yes<br />Decrypt: Yes (Random Access!)</td>
-                    <td>Zero error propagation; requires <strong>only <code>Eₖ</code></strong> (never <code>Dₖ</code>); supports random seek to block <code>i</code>. Basis of modern authenticated encryption (AES-GCM).</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="solved-box">
-              <div class="solved-head">Solved Example 1.7 — CBC Error Propagation &amp; CTR Mode Trace</div>
-              <div class="solved-problem">
-                <strong>(a) CBC + Bit Flip:</strong> Encrypt <code>P₁ = 1011, P₂ = 0110</code> with <code>IV = 1100</code>, where <code>E(X) = ROL₁(X)</code> (rotate left 1 bit) and <code>D(Y) = ROR₁(Y)</code>. Then suppose bit 0 (rightmost bit) of <code>C₁</code> flips in transit! Show the exact damage to decrypted <code>P₁'</code> and <code>P₂'</code>.<br />
-                <strong>(b) CTR:</strong> Encrypt <code>P₁ = 1011, P₂ = 0110</code> with <code>Nonce || Counter₁ = 0100</code>, <code>Counter₂ = 0101</code> under the same <code>E</code>.
-              </div>
-              <div class="step">
-                <strong>(a) CBC Normal Encryption &amp; Error Propagation:</strong><br />
-                <span class="step-line">• Encrypt Block 1: <code>C₁ = ROL₁(1011 ⊕ 1100) = ROL₁(0111) = 1110</code></span>
-                <span class="step-line">• Encrypt Block 2: <code>C₂ = ROL₁(0110 ⊕ 1110) = ROL₁(1000) = 0001</code></span>
-                <span class="step-line">• Simulate bit flip on rightmost bit of <code>C₁</code>: <code>C₁' = 111<strong>1</strong></code></span>
-                <span class="step-line">• Decrypt Block 1: <code>P₁' = ROR₁(1111) ⊕ 1100 = 1111 ⊕ 1100 = 0011</code> (entire block corrupted!)</span>
-                <span class="step-line">• Decrypt Block 2: <code>P₂' = ROR₁(0001) ⊕ C₁' = 1000 ⊕ 1111 = 011<strong>1</strong></code> (only the same rightmost bit flipped vs true <code>P₂ = 011<strong>0</strong></code>!)</span>
-              </div>
-              <div class="step">
-                <strong>(b) CTR Encryption:</strong><br />
-                <span class="step-line">• Block 1 Keystream: <code>E(0100) = ROL₁(0100) = 1000</code></span>
-                <span class="step-line">• Block 1 Ciphertext: <code>C₁ = 1011 ⊕ 1000 = 0011</code></span>
-                <span class="step-line">• Block 2 Keystream: <code>E(0101) = ROL₁(0101) = 1010</code></span>
-                <span class="step-line">• Block 2 Ciphertext: <code>C₂ = 0110 ⊕ 1010 = 1100</code></span>
-              </div>
-              <div class="final-ans">
-                <div>(a) CBC Ciphertext = 1110 0001 (Flipping LSB of C₁ scrambles P₁ and flips LSB of P₂)</div>
-                <div>(b) CTR Ciphertext = 0011 1100</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- ==============================================================
-               1.7 STREAM CIPHER & LFSR
-               ============================================================== -->
-          <article class="topic" id="t-1-7">
-            <div class="topic-title">
-              <span>1.7 Stream Ciphers &amp; LFSR-Based Stream Ciphers</span>
-              <span class="marks-note">Hardware, Algebra &amp; Attacks</span>
-            </div>
-
-            <div class="simple-box">
-              <strong class="box-head">Stream Cipher Engineering</strong>
-              Instead of padding data into blocks, a <strong>Stream Cipher</strong> derives a continuous pseudorandom bit/byte sequence <code>z = (z₀, z₁, z₂, ...)</code> from <code>(Key, IV)</code> and encrypts via <code>cᵢ = pᵢ ⊕ zᵢ</code>.
-            </div>
-
-            <h3>1. Synchronous vs. Self-Synchronizing &amp; Active Malleability</h3>
-            <ul>
-              <li><strong>Synchronous:</strong> <code>zᵢ</code> depends only on internal state and <code>(K, IV)</code> (e.g., LFSRs, RC4, ChaCha20, OFB, CTR). Losing 1 ciphertext bit desynchronizes all subsequent decryption; flipping 1 ciphertext bit flips ONLY that 1 plaintext bit (<strong>Zero Error Propagation</strong>, but attacker can deterministically alter known fields via <code>C' = C ⊕ Δ</code> unless protected by a MAC!).</li>
-              <li><strong>Self-Synchronizing (Asynchronous):</strong> Next keystream bit depends on the last <code>N</code> ciphertext bits (e.g., CFB). Recovers automatically after <code>N</code> bits if bits are dropped/inserted.</li>
-            </ul>
-
-            <h3>2. LFSR Mathematical Theory (Fibonacci Configuration)</h3>
-            <p>An <code>m</code>-stage LFSR stores state <code>[sₘ₋₁, ..., s₁, s₀]</code> and satisfies the linear recurrence mod 2:</p>
-            <div class="formula">
-              zₜ₊ₘ = (cₘ₋₁·zₜ₊ₘ₋₁ ⊕ ... ⊕ c₁·zₜ₊₁ ⊕ c₀·zₜ) mod 2<br />
-              where each tap coefficient cᵢ is either 0 (tap open) or 1 (tap connected)
-            </div>
-            <ul>
-              <li><strong>Characteristic / Feedback Polynomial:</strong> <code>P(x) = xᵐ + cₘ₋₁xᵐ⁻¹ + ... + c₁x + c₀</code> over binary bits (<code>0</code> and <code>1</code>), where <code>cᵢ = 1</code> means that stage feeds into the XOR gate.</li>
-              <li><strong>Maximum Period (m-Sequence):</strong> Since the all-zero state stays zero forever, there are at most <code>2ᵐ - 1</code> non-zero states. An LFSR achieves the full maximum period <strong><code>2ᵐ - 1</code></strong> if and only if <code>P(x)</code> is a <strong>primitive polynomial</strong>.</li>
-              <li><strong>Golomb's Randomness Postulates (for m-sequences):</strong> In one full period of length <code>2ᵐ - 1</code>: (1) There are <code>2ᵐ⁻¹</code> ones and <code>2ᵐ⁻¹ - 1</code> zeros (near-perfect balance); (2) Half the runs have length 1, 1/4 have length 2, etc.; (3) Out-of-phase autocorrelation is constant <code>-1</code>.</li>
-              <li><strong>Fatal Weakness — Known-Plaintext Attack (Berlekamp-Massey / Linear System):</strong> Because the transition is strictly linear mod 2, observing just <strong><code>2m</code> consecutive keystream bits</strong> (<code>z₀..z₂ₘ₋₁</code>) gives <code>m</code> linear equations in the <code>m</code> unknown tap coefficients <code>c₀..cₘ₋₁</code>—completely breaking the cipher in <code>O(m²)</code>!</li>
-              <li><strong>Non-Linear Hardening in Practice:</strong> Real designs destroy linearity by combining multiple LFSRs via a non-linear combiner (<strong>Geffe Generator</strong>: <code>F(x₁,x₂,x₃) = (x₁ AND x₂) ⊕ ((NOT x₁) AND x₃)</code>), irregular clocking (<strong>A5/1</strong> in GSM), or a non-linear filter over stages.</li>
-            </ul>
-
-            <div class="diagram">
-              <svg viewBox="0 0 620 150" width="620" height="150" role="img" aria-label="4-bit LFSR x4 + x + 1">
-                <defs>
-                  <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
-                  </marker>
-                </defs>
-                <path d="M 520 88 L 520 32 L 328 32" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrL)"/>
-                <line x1="420" y1="88" x2="420" y2="32" stroke="#b45309" stroke-width="2"/>
-                <circle cx="420" cy="88" r="4" fill="#b45309"/>
-                <circle cx="520" cy="88" r="4" fill="#b45309"/>
-
-                <circle cx="310" cy="32" r="13" fill="#fff" stroke="#b45309" stroke-width="2"/>
-                <text x="310" y="37" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">⊕</text>
-
-                <path d="M 297 32 L 75 32 L 75 88 L 112 88" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrL)"/>
-                <text x="180" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Feedback = s₁ ⊕ s₀ (c₁=1, c₀=1)</text>
-
-                <rect x="116" y="66" width="76" height="44" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
-                <text x="154" y="93" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">s₃</text>
-                <line x1="192" y1="88" x2="216" y2="88" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrL)"/>
-
-                <rect x="220" y="66" width="76" height="44" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
-                <text x="258" y="93" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">s₂</text>
-                <line x1="296" y1="88" x2="320" y2="88" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrL)"/>
-
-                <rect x="324" y="66" width="76" height="44" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
-                <text x="362" y="93" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">s₁</text>
-                <line x1="400" y1="88" x2="424" y2="88" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrL)"/>
-
-                <rect x="428" y="66" width="76" height="44" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
-                <text x="466" y="93" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">s₀</text>
-                <line x1="504" y1="88" x2="558" y2="88" stroke="#047857" stroke-width="2" marker-end="url(#arrL)"/>
-                <text x="588" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">zₜ (Out)</text>
-              </svg>
-              <div class="diagram-caption">Fig 1.5 — 4-Stage Fibonacci LFSR for Primitive Polynomial P(x) = x⁴ + x + 1</div>
-            </div>
-
-            <div class="solved-box">
-              <div class="solved-head">Solved Example 1.8 — 4-bit LFSR Cycle Trace &amp; Known-Plaintext Cryptanalysis</div>
-              <div class="solved-problem">
-                <strong>(a) Generation:</strong> Trace the 4-bit LFSR <code>x⁴ + x + 1</code> (<code>zₜ₊₄ = zₜ₊₁ ⊕ zₜ</code>) from seed <code>[s₃,s₂,s₁,s₀] = 1001</code> until it repeats, and verify Golomb's balance property.<br />
-                <strong>(b) Cryptanalysis:</strong> Suppose an attacker intercepts 8 known keystream bits <code>z₀..z₇ = 1, 0, 0, 1, 1, 0, 1, 0</code> from an unknown 4-bit LFSR. Recover its feedback taps <code>(c₀, c₁, c₂, c₃)</code>!
-              </div>
-              <div class="step">
-                <strong>(a) Full 15-Cycle Trace (Output = rightmost bit s₀, new leftmost bit = s₁ ⊕ s₀):</strong>
-                <div class="table-scroll">
-                  <table class="compact-table">
-                    <thead>
-                      <tr><th>Clock t</th><th>State [s₃ s₂ s₁ s₀]</th><th>Output zₜ (= s₀)</th><th>Feedback (s₁ ⊕ s₀)</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr><td>0</td><td>1001</td><td>1</td><td>0 ⊕ 1 = 1</td></tr>
-                      <tr><td>1</td><td>1100</td><td>0</td><td>0 ⊕ 0 = 0</td></tr>
-                      <tr><td>2</td><td>0110</td><td>0</td><td>1 ⊕ 0 = 1</td></tr>
-                      <tr><td>3</td><td>1011</td><td>1</td><td>1 ⊕ 1 = 0</td></tr>
-                      <tr><td>4</td><td>0101</td><td>1</td><td>0 ⊕ 1 = 1</td></tr>
-                      <tr><td>5</td><td>1010</td><td>0</td><td>1 ⊕ 0 = 1</td></tr>
-                      <tr><td>6</td><td>1101</td><td>1</td><td>0 ⊕ 1 = 1</td></tr>
-                      <tr><td>7</td><td>1110</td><td>0</td><td>1 ⊕ 0 = 1</td></tr>
-                      <tr><td>8</td><td>1111</td><td>1</td><td>1 ⊕ 1 = 0</td></tr>
-                      <tr><td>9</td><td>0111</td><td>1</td><td>1 ⊕ 1 = 0</td></tr>
-                      <tr><td>10</td><td>0011</td><td>1</td><td>1 ⊕ 1 = 0</td></tr>
-                      <tr><td>11</td><td>0001</td><td>1</td><td>0 ⊕ 1 = 1</td></tr>
-                      <tr><td>12</td><td>1000</td><td>0</td><td>0 ⊕ 0 = 0</td></tr>
-                      <tr><td>13</td><td>0100</td><td>0</td><td>0 ⊕ 0 = 0</td></tr>
-                      <tr><td>14</td><td>0010</td><td>0</td><td>1 ⊕ 0 = 1</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <span class="step-line">At clock t = 15, state returns to <code>1001</code>!</span>
-                <span class="step-line">Full 15-bit repeating sequence = <code>100110101111000</code> (count: <strong>8 ones</strong> and <strong>7 zeros</strong> — exact Golomb balance for period <code>2⁴ - 1 = 15</code>!).</span>
-              </div>
-              <div class="step">
-                <strong>(b) Breaking the LFSR from 2m = 8 known bits (z₀..z₇ = 1, 0, 0, 1, 1, 0, 1, 0):</strong><br />
-                <span class="step-line">Write the recurrence equation <code>zₜ₊₄ = c₀·zₜ ⊕ c₁·zₜ₊₁ ⊕ c₂·zₜ₊₂ ⊕ c₃·zₜ₊₃</code> for t = 0, 1, 2, 3:</span>
-                <span class="step-line">• Equation (1) at t = 0: <code>c₀(1) ⊕ c₁(0) ⊕ c₂(0) ⊕ c₃(1) = 1</code> → simplifies to <code>c₀ ⊕ c₃ = 1</code></span>
-                <span class="step-line">• Equation (2) at t = 1: <code>c₀(0) ⊕ c₁(0) ⊕ c₂(1) ⊕ c₃(1) = 0</code> → simplifies to <code>c₂ = c₃</code></span>
-                <span class="step-line">• Equation (3) at t = 2: <code>c₀(0) ⊕ c₁(1) ⊕ c₂(1) ⊕ c₃(0) = 1</code> → simplifies to <code>c₁ ⊕ c₂ = 1</code></span>
-                <span class="step-line">• Equation (4) at t = 3: <code>c₀(1) ⊕ c₁(1) ⊕ c₂(0) ⊕ c₃(1) = 0</code> → simplifies to <code>c₀ ⊕ c₁ ⊕ c₃ = 0</code></span>
-                <span class="step-line">• Substitute <code>(c₀ ⊕ c₃) = 1</code> from Eq(1) into Eq(4): <code>1 ⊕ c₁ = 0</code> → so <code><strong>c₁ = 1</strong></code></span>
-                <span class="step-line">• Plug <code>c₁ = 1</code> into Eq(3): <code>1 ⊕ c₂ = 1</code> → so <code><strong>c₂ = 0</strong></code></span>
-                <span class="step-line">• From Eq(2): <code><strong>c₃ = c₂ = 0</strong></code></span>
-                <span class="step-line">• Plug <code>c₃ = 0</code> into Eq(1): <code>c₀ ⊕ 0 = 1</code> → so <code><strong>c₀ = 1</strong></code></span>
-              </div>
-              <div class="final-ans">
-                <div>(a) Maximum Period = 15 (8 ones, 7 zeros)</div>
-                <div>(b) Recovered Taps: (c₀, c₁, c₂, c₃) = (1, 1, 0, 0), giving polynomial x⁴ + x + 1</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- ==============================================================
-               1.8 MATHEMATICAL BACKGROUND: ABSTRACT ALGEBRA & NUMBER THEORY
-               ============================================================== -->
-          <article class="topic" id="t-1-8">
-            <div class="topic-title">
-              <span>1.8 Mathematical Background: Abstract Algebra &amp; Number Theory</span>
-              <span class="marks-note">Rigorous 10-Mark Foundations</span>
-            </div>
-
-            <div class="simple-box">
-              <strong class="box-head">Why Cryptography Needs Abstract Algebra</strong>
-              Computers need bounded, exact, invertible arithmetic without rounding errors. Finite residue rings <code>Zₙ</code> and finite fields <code>GF(p)</code> / <code>GF(2ⁿ)</code> give us exact closed arithmetic—powering RSA, Diffie-Hellman, ECC, and AES S-Boxes.
-            </div>
-
-            <h3>1. Number Theory Foundations</h3>
-            <ul>
-              <li><strong>Division Algorithm:</strong> For any integer <code>a</code> and positive integer <code>n &gt; 0</code>, there exist <em>unique</em> integers <code>q</code> (quotient) and <code>r</code> (remainder) such that <code>a = q·n + r</code> with <code>0 ≤ r &lt; n</code>. We write <code>a mod n = r</code>.</li>
-              <li><strong>Congruence Relation:</strong> <code>a ≡ b (mod n)</code> means <code>n</code> divides <code>(a - b)</code> evenly (written <code>n | (a - b)</code>). That simply means <code>a</code> and <code>b</code> leave the exact same remainder mod <code>n</code>, splitting all integers <code>ℤ</code> into <code>n</code> remainder buckets <code>Zₙ = {0, 1, ..., n - 1}</code>.</li>
-              <li><strong>Cancellation Trap in Zₙ:</strong> In ordinary math, if <code>a·c = b·c</code> (with <code>c ≠ 0</code>), you can cancel <code>c</code> to get <code>a = b</code>. In modular math, canceling <code>c</code> works <strong>ONLY IF <code>gcd(c, n) = 1</code></strong>! (Example mod 6: <code>2·3 ≡ 4·3 ≡ 0 (mod 6)</code>, yet <code>2 ≢ 4</code> because <code>gcd(3, 6) = 3 ≠ 1</code>.)</li>
-              <li><strong>Reduced Residue Group <code>Zₙ*</code>:</strong> The subset of numbers in <code>Zₙ</code> that share no common factor with <code>n</code> (<code>gcd(a, n) = 1</code>). Its size is <code>φ(n)</code>.</li>
-            </ul>
-
-            <h3>2. Algebraic Structures Hierarchy</h3>
-            <div class="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Structure</th>
-                    <th>Axioms Satisfied</th>
-                    <th>Key Properties &amp; Cryptographic Importance</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Group</strong> <code>(G, •)</code><br />(<strong>Abelian</strong> if order doesn't matter;<br /><strong>Cyclic</strong> if 1 generator creates all elements)</td>
-                    <td>Closure, Associativity, Identity (<code>e</code>), Inverse (<code>a⁻¹</code>).<br />(+ Commutativity <code>a•b = b•a</code> makes it Abelian)</td>
-                    <td>
-                      • <strong>Order of Group <code>|G|</code>:</strong> Total number of items in set <code>G</code>.<br />
-                      • <strong>Order of Element <code>ord(a)</code>:</strong> Smallest positive power <code>k</code> such that <code>aᵏ = e</code>.<br />
-                      • <strong>Lagrange's Theorem:</strong> In any finite group <code>G</code>, <code>ord(a)</code> always divides <code>|G|</code> evenly!<br />
-                      • <strong>Generator (Primitive Root):</strong> An item <code>g</code> whose powers visit every item in <code>G</code>, so <code>ord(g) = |G|</code> (used in Diffie-Hellman).
-                    </td>
-                  </tr>
-                  <tr>
-                    <td><strong>Ring</strong> <code>(R, +, ×)</code><br />(Integral Domain if no zero divisors)</td>
-                    <td><code>(R, +)</code> is Abelian Group; <code>×</code> is associative &amp; closed; Distributive laws hold.</td>
-                    <td>
-                      • <strong>Zero Divisors:</strong> Two non-zero numbers <code>a, b</code> in <code>R</code> whose product gives <code>0</code> (e.g., <code>2 × 2 = 4 ≡ 0 mod 4</code>).<br />
-                      • <strong>Integral Domain:</strong> Commutative ring with unity <code>1</code> and <strong>NO zero divisors</strong>.<br />
-                      • Example: <code>(Zₙ, +, ×)</code> for composite <code>n</code> is a commutative ring with unity, NOT an integral domain.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td><strong>Field</strong> <code>(F, +, ×)</code><br />(Galois Field <code>GF(pⁿ)</code>)</td>
-                    <td>Integral domain + every non-zero element has a <strong>multiplicative inverse</strong>.</td>
-                    <td>
-                      • <strong>Existence Theorem:</strong> A finite field of size <code>q</code> exists <strong>if and only if <code>q = pⁿ</code></strong> (prime power).<br />
-                      • <strong>Prime Field <code>GF(p) = Zₚ</code>:</strong> Integer arithmetic mod prime <code>p</code>.<br />
-                      • <strong>Extension Field <code>GF(2ⁿ)</code>:</strong> Binary polynomials of degree <code>&lt; n</code> reduced modulo an unfactorable (irreducible) polynomial of degree <code>n</code> (e.g., AES uses <code>GF(2⁸)</code> mod <code>x⁸+x⁴+x³+x+1</code>!).
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="solved-box">
-              <div class="solved-head">Solved Example 1.9 — Zero Divisors (Z₄ vs Z₅), Cyclic Generators in Z₇* &amp; GF(2³) Multiplication</div>
-              <div class="solved-problem">
-                (a) Prove <code>Z₄</code> is not a Field while <code>Z₅ = GF(5)</code> is.<br />
-                (b) Find the order of every element in multiplicative group <code>Z₇* = {1, 2, 3, 4, 5, 6}</code> and identify all generators.<br />
-                (c) Multiply <code>(x² + 1) · (x² + x + 1)</code> in finite field <code>GF(2³)</code> using irreducible polynomial <code>P(x) = x³ + x + 1</code>.
-              </div>
-              <div class="step">
-                <strong>(a) Z₄ vs Z₅:</strong><br />
-                <span class="step-line">• In <code>Z₄ = {0, 1, 2, 3}</code>: <code>2 × 2 = 4 ≡ 0 (mod 4)</code>, so <code>2</code> is a zero divisor and has no inverse (<code>Z₄</code> is only a Ring).</span>
-                <span class="step-line">• In <code>Z₅ = {0, 1, 2, 3, 4}</code>: <code>1⁻¹ = 1</code>, <code>2⁻¹ = 3</code> (<code>2×3=6≡1</code>), <code>3⁻¹ = 2</code>, <code>4⁻¹ = 4</code> (<code>4×4=16≡1</code>).</span>
-                <span class="step-line">• Every non-zero element has a multiplicative inverse, so <code>Z₅ = GF(5)</code> is a Field.</span>
-              </div>
-              <div class="step">
-                <strong>(b) Element Orders in Z₇* (|Z₇*| = φ(7) = 6):</strong><br />
-                <span class="step-line">• <code>ord(1) = 1</code> because <code>1¹ = 1</code></span>
-                <span class="step-line">• <code>ord(2) = 3</code> because <code>2¹ = 2, 2² = 4, 2³ = 8 ≡ 1 (mod 7)</code></span>
-                <span class="step-line">• <code>ord(3) = 6</code> because <code>3¹ = 3, 3² = 2, 3³ = 6, 3⁴ = 4, 3⁵ = 5, 3⁶ = 1 (mod 7)</code> → <strong>Generator!</strong></span>
-                <span class="step-line">• <code>ord(4) = 3</code> because <code>4¹ = 4, 4² = 2, 4³ = 1 (mod 7)</code></span>
-                <span class="step-line">• <code>ord(5) = 6</code> because <code>5¹ = 5, 5² = 4, 5³ = 6, 5⁴ = 2, 5⁵ = 3, 5⁶ = 1 (mod 7)</code> → <strong>Generator!</strong></span>
-                <span class="step-line">• <code>ord(6) = 2</code> because <code>6¹ = 6, 6² = 36 ≡ 1 (mod 7)</code></span>
-                <span class="step-line">Notice every order (<code>1, 2, 3, 6</code>) divides <code>|Z₇*| = 6</code> evenly (Lagrange's Theorem!).</span>
-              </div>
-              <div class="step">
-                <strong>(c) GF(2³) Multiplication mod (x³ + x + 1):</strong><br />
-                <span class="step-line">• In <code>GF(2)</code>, coefficients are binary bits (0 or 1), so adding two identical terms cancels them out (<code>1 + 1 = 0</code>, just like XOR).</span>
-                <span class="step-line">• Expand: <code>(x² + 1)(x² + x + 1) = x⁴ + x³ + x² + x² + x + 1</code></span>
-                <span class="step-line">• Cancel <code>x² + x² = 0</code>: leaves <code>x⁴ + x³ + x + 1</code></span>
-                <span class="step-line">• Since <code>x³ + x + 1 ≡ 0</code> (with <code>-1 ≡ +1</code> mod 2), we replace <code>x³</code> with <code>x + 1</code>, and <code>x⁴ = x·x³</code> with <code>x(x + 1) = x² + x</code>.</span>
-                <span class="step-line">• Substitute into <code>x⁴ + x³ + x + 1</code>: <code>(x² + x) + (x + 1) + x + 1</code></span>
-                <span class="step-line">• Cancel pairs (<code>x + x = 0</code> and <code>1 + 1 = 0</code>): leaves <code><strong>x² + x</strong></code> (binary <code>110</code>).</span>
-              </div>
-              <div class="final-ans">
-                <div>(a) Z₄ is a Ring (not a Field); Z₅ is a Field GF(5)</div>
-                <div>(b) Generators of Z₇* = 3 and 5</div>
-                <div>(c) GF(2³) Product = x² + x (110₂)</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- ==============================================================
-               1.9 MODULAR INVERSE & EXTENDED EUCLIDEAN ALGORITHM
-               ============================================================== -->
-          <article class="topic" id="t-1-9">
-            <div class="topic-title">
-              <span>1.9 Modular Inverse, Extended Euclid &amp; Linear Congruences</span>
-              <span class="marks-note">Guaranteed Exam Numerical</span>
-            </div>
-
-            <div class="simple-box">
-              <strong class="box-head">Algebraic Foundation</strong>
-              Modular division by <code>b</code> modulo <code>n</code> is defined as multiplication by its modular inverse <code>b⁻¹ mod n</code>.
-              Unlike ordinary division, <code>b⁻¹ mod n</code> exists <strong>if and only if <code>gcd(b, n) = 1</code></strong>.
-            </div>
-
-            <h3>1. Euclidean Algorithm &amp; Lamé's Complexity Bound</h3>
-            <p>Based on <code>gcd(a, b) = gcd(b, a mod b)</code> (since any divisor of <code>a</code> and <code>b</code> also divides <code>a - q·b = r</code>). By <strong>Lamé's Theorem</strong>, the worst-case number of divisions occurs on consecutive Fibonacci numbers and never exceeds <code>5 × (digits of smaller integer)</code> — giving <strong><code>O(log min(a, b))</code></strong> polynomial time!</p>
-
-            <h3>2. Bézout's Identity &amp; Full Extended Euclidean Algorithm</h3>
-            <p>For any integers <code>a, b</code>, the Extended Euclidean Algorithm finds integers <code>(s, t)</code> satisfying <strong>Bézout's Identity</strong>:</p>
-            <div class="formula">s·a + t·b = gcd(a, b)</div>
-            <p><strong>Why this yields Modular Inverse:</strong> If <code>gcd(a, b) = 1</code>, then <code>s·a + t·b = 1</code>. Taking <code>mod a</code> kills <code>s·a</code>, leaving <strong><code>t·b ≡ 1 (mod a)</code></strong> — so <strong><code>b⁻¹ ≡ t mod a</code></strong>!</p>
-
-            <div class="formula">
-              Initialize: r₁ = a, r₂ = b, s₁ = 1, s₂ = 0, t₁ = 0, t₂ = 1<br />
-              While r₂ &gt; 0:<br />
-              &nbsp;&nbsp;q = ⌊r₁ / r₂⌋ &nbsp;(integer quotient rounded down)<br />
-              &nbsp;&nbsp;r = r₁ - q·r₂<br />
-              &nbsp;&nbsp;s = s₁ - q·s₂<br />
-              &nbsp;&nbsp;t = t₁ - q·t₂<br />
-              &nbsp;&nbsp;Shift left: r₁ ← r₂, r₂ ← r, &nbsp;s₁ ← s₂, s₂ ← s, &nbsp;t₁ ← t₂, t₂ ← t<br />
-              When r₂ = 0: gcd = r₁, and s₁·a + t₁·b = r₁<br />
-              If gcd = 1, then b⁻¹ mod a = t₁ (if t₁ is negative, add a until 0 ≤ t₁ &lt; a)
-            </div>
-
-            <h3>3. Solving General Linear Congruences: ax ≡ b (mod n)</h3>
-            <ul>
-              <li>Let <code>d = gcd(a, n)</code>.</li>
-              <li>If <code>d</code> does <strong>NOT</strong> divide <code>b</code> evenly (written <code>d ∤ b</code>): <strong>No solution exists!</strong></li>
-              <li>If <code>d</code> divides <code>b</code> evenly (written <code>d | b</code>): Exactly <strong><code>d</code> distinct solutions</strong> exist mod <code>n</code>! Divide the entire congruence by <code>d</code>: <code>(a/d)x ≡ (b/d) (mod n/d)</code>, find unique <code>x₀</code> via modular inverse mod <code>(n/d)</code>, then generate all solutions: <strong><code>x₀ + k·(n/d)</code></strong> for <code>k = 0, 1, ..., d - 1</code>.</li>
-            </ul>
-
-            <div class="solved-box">
-              <div class="solved-head">Solved Example 1.10 — Full Extended Euclid (Bézout + 11⁻¹ mod 26)</div>
-              <div class="solved-problem">
-                Using the Extended Euclidean Algorithm, compute integers <code>s, t</code> such that <code>26·s + 11·t = gcd(26, 11)</code>, and deduce <code>11⁻¹ mod 26</code>.
-              </div>
-              <div class="step">
-                <div class="table-scroll">
-                  <table>
-                    <thead>
-                      <tr><th>q</th><th>r₁</th><th>r₂</th><th>r</th><th>s₁</th><th>s₂</th><th>s</th><th>t₁</th><th>t₂</th><th>t</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr><td>2</td><td>26</td><td>11</td><td>4</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>-2</td></tr>
-                      <tr><td>2</td><td>11</td><td>4</td><td>3</td><td>0</td><td>1</td><td>-2</td><td>1</td><td>-2</td><td>5</td></tr>
-                      <tr><td>1</td><td>4</td><td>3</td><td>1</td><td>1</td><td>-2</td><td>3</td><td>-2</td><td>5</td><td>-7</td></tr>
-                      <tr><td>3</td><td>3</td><td>1</td><td>0</td><td>-2</td><td>3</td><td>-11</td><td>5</td><td>-7</td><td>26</td></tr>
-                      <tr><td>—</td><td><strong>1</strong></td><td>0</td><td>—</td><td><strong>3</strong></td><td>-11</td><td>—</td><td><strong>-7</strong></td><td>26</td><td>—</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-              <div class="step">
-                <strong>Verify &amp; Normalize:</strong><br />
-                <span class="step-line">• Bézout check: <code>3(26) + (-7)(11) = 78 - 77 = 1</code> ✓</span>
-                <span class="step-line">• Since <code>t₁ = -7</code> is negative, add 26: <code>-7 + 26 = 19</code></span>
-                <span class="step-line">• Inverse check: <code>11 × 19 = 209 = 8 × 26 + 1 ≡ 1 (mod 26)</code> ✓</span>
-              </div>
-              <div class="final-ans">
-                <div>Bézout Coefficients: s = 3, t = -7</div>
-                <div>Modular Inverse: 11⁻¹ mod 26 = 19</div>
-              </div>
-            </div>
-
-            <div class="solved-box">
-              <div class="solved-head">Solved Example 1.11 — Solving a Multi-Solution Linear Congruence &amp; Non-Invertibility</div>
-              <div class="solved-problem">
-                (a) Solve <code>14x ≡ 30 (mod 100)</code> for all solutions in <code>Z₁₀₀</code>.<br />
-                (b) Explain why <code>12⁻¹ mod 26</code> does not exist.
-              </div>
-              <div class="step">
-                <strong>(a) Solve 14x ≡ 30 (mod 100):</strong><br />
-                <span class="step-line">1. Compute <code>d = gcd(14, 100) = 2</code>. Since <code>2</code> divides <code>30</code> evenly, there are <strong>2 distinct solutions</strong> mod 100.</span>
-                <span class="step-line">2. Divide everything (including the modulus 100) by 2: <code>7x ≡ 15 (mod 50)</code>.</span>
-                <span class="step-line">3. Find <code>7⁻¹ mod 50</code>: Since <code>50 = 7 × 7 + 1</code>, rearranging gives <code>(-7) × 7 ≡ 1 (mod 50)</code>, so <code>7⁻¹ = -7 + 50 = 43</code>.</span>
-                <span class="step-line">4. Multiply both sides by 43: <code>x₀ ≡ 43 × 15 = 645 ≡ 45 (mod 50)</code> (since <code>645 = 12×50 + 45</code>).</span>
-                <span class="step-line">5. Generate both solutions mod 100 by adding <code>n/d = 100/2 = 50</code>: <code>x₀ = 45</code> and <code>x₁ = 45 + 50 = 95</code>.</span>
-                <span class="step-line">• Verification: <code>14 × 45 = 630 ≡ 30 (mod 100)</code> ✓ and <code>14 × 95 = 1330 ≡ 30 (mod 100)</code> ✓.</span>
-              </div>
-              <div class="step">
-                <strong>(b) Non-Existence of 12⁻¹ mod 26:</strong><br />
-                <span class="step-line">Compute <code>gcd(12, 26) = 2 ≠ 1</code>. Since <code>2</code> does not divide <code>1</code>, <code>12x ≡ 1 (mod 26)</code> has no integer solution.</span>
-              </div>
-              <div class="final-ans">
-                <div>(a) All Solutions: x = 45 and x = 95 (mod 100)</div>
-                <div>(b) 12⁻¹ mod 26 does not exist because gcd(12, 26) = 2 ≠ 1</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- ==============================================================
-               1.10 FERMAT'S LITTLE THEOREM, EULER PHI & EULER'S THEOREM
-               ============================================================== -->
-          <article class="topic" id="t-1-10">
-            <div class="topic-title">
-              <span>1.10 Fermat's Little Theorem, Euler Phi-Function &amp; Euler's Theorem</span>
-              <span class="marks-note">Proofs, Reductions &amp; Edge Cases</span>
-            </div>
-
-            <div class="simple-box">
-              <strong class="box-head">Exponential Reduction Power</strong>
-              Both theorems exploit the cyclic group structure of <code>Zₙ*</code> (Lagrange's Theorem: raising any element to the group order yields the identity <code>1</code>), letting us collapse massive exponents like <code>7¹⁰⁰¹</code> instantly.
-            </div>
-
-            <h3>1. Fermat's Little Theorem (FLT) &amp; Proof Sketch</h3>
-            <p>If <code>p</code> is prime and <code>gcd(a, p) = 1</code>, then <strong><code>aᵖ⁻¹ ≡ 1 (mod p)</code></strong> (and for any integer <code>a</code>, <code>aᵖ ≡ a (mod p)</code>).</p>
-            <ul>
-              <li><strong>Proof Idea (5 lines for full exam marks!):</strong> Multiplying every element of <code>{1, 2, ..., p-1}</code> by <code>a</code> mod <code>p</code> produces the exact same set in a different order (because <code>gcd(a, p) = 1</code> guarantees distinct non-zero remainders). Multiplying all elements together:
-                <code>(a·1)(a·2)...(a·(p-1)) ≡ 1·2...(p-1) (mod p) ⇒ aᵖ⁻¹·(p-1)! ≡ (p-1)! (mod p)</code>. Since <code>gcd((p-1)!, p) = 1</code>, cancel <code>(p-1)!</code> to get <code>aᵖ⁻¹ ≡ 1 (mod p)</code>. ∎</li>
-              <li><strong>Inverse Formula:</strong> <code>a⁻¹ ≡ aᵖ⁻² (mod p)</code> (for prime <code>p</code>).</li>
-              <li><strong>Converse Warning (Fermat Pseudoprimes &amp; Carmichael Numbers!):</strong> Passing <code>aⁿ⁻¹ ≡ 1 (mod n)</code> does <em>NOT</em> prove <code>n</code> is prime! Composite numbers like <code>341 = 11×31</code> pass for base <code>a = 2</code>, and <strong>Carmichael numbers</strong> (smallest = <code>561 = 3×11×17</code>) pass for <em>every</em> coprime base <code>a</code>!</li>
-            </ul>
-
-            <h3>2. Euler's Phi-Function (Totient) <code>φ(n)</code></h3>
-            <p><code>φ(n)</code> counts how many numbers from <code>1</code> to <code>n</code> share no common factor with <code>n</code> (this equals the size of <code>Zₙ*</code>).</p>
-            <div class="formula">
-              1. Base case: φ(1) = 1<br />
-              2. Prime p: φ(p) = p - 1<br />
-              3. Prime power pᵏ: φ(pᵏ) = pᵏ - pᵏ⁻¹ = pᵏ(1 - 1/p) &nbsp;(multiples of p among 1..pᵏ are pᵏ⁻¹)<br />
-              4. Multiplicativity (when gcd(m, n) = 1): φ(m·n) = φ(m)·φ(n) &nbsp;⇒&nbsp; For RSA (n = p·q): φ(p·q) = (p-1)(q-1)<br />
-              5. General formula for prime factorization n = p₁ᵉ¹ · p₂ᵉ² · ...: &nbsp; φ(n) = n · (1 - 1/p₁) · (1 - 1/p₂) · ...
-            </div>
-
-            <h3>3. Euler's Theorem &amp; Coprime Precondition Trap</h3>
-            <div class="formula">
-              If gcd(a, n) = 1:<br />
-              &nbsp;&nbsp;a^φ(n) ≡ 1 (mod n)<br />
-              Therefore, we can shrink huge exponents k:<br />
-              &nbsp;&nbsp;aᵏ ≡ a^(k mod φ(n)) (mod n)
-            </div>
-            <div class="exam-box">
-              <strong class="box-head">Crucial Exam Warning — When gcd(a, n) ≠ 1!</strong>
-              You CANNOT shrink exponents using <code>k mod φ(n)</code> if <code>gcd(a, n) ≠ 1</code>!
-              For example, <code>6¹⁰⁰ mod 10</code>: blindly computing <code>6^(100 mod 4) = 6⁰ = 1</code> gives the <strong>WRONG answer</strong> because <code>gcd(6, 10) = 2 ≠ 1</code>! (True value: <code>6ⁿ ≡ 6 mod 10</code> for all <code>n ≥ 1</code>!)
-            </div>
-
-            <div class="solved-box">
-              <div class="solved-head">Solved Example 1.12 — Totient Calculations φ(n)</div>
-              <div class="solved-problem">
-                Compute <code>φ(35)</code>, <code>φ(240)</code>, and <code>φ(1000)</code>. Also verify Euler's Divisor Sum Identity: the sum of <code>φ(d)</code> over all divisors <code>d</code> of 12 equals 12.
-              </div>
-              <div class="step">
-                <span class="step-line">• <code>φ(35) = φ(5 × 7) = (5 - 1)(7 - 1) = 4 × 6 = 24</code></span>
-                <span class="step-line">• <code>φ(240) = φ(2⁴ × 3 × 5) = (16 - 8) × 2 × 4 = 8 × 2 × 4 = 64</code></span>
-                <span class="step-line">• <code>φ(1000) = φ(2³ × 5³) = 1000 × (1 - 1/2) × (1 - 1/5) = 1000 × (1/2) × (4/5) = 400</code></span>
-                <span class="step-line">• Divisors of 12 are <code>1, 2, 3, 4, 6, 12</code>:</span>
-                <span class="step-line">&nbsp;&nbsp;<code>φ(1) + φ(2) + φ(3) + φ(4) + φ(6) + φ(12) = 1 + 1 + 2 + 2 + 2 + 4 = 12</code> ✓</span>
-              </div>
-              <div class="final-ans">
-                <div>φ(35) = 24</div>
-                <div>φ(240) = 64</div>
-                <div>φ(1000) = 400</div>
-              </div>
-            </div>
-
-            <div class="solved-box">
-              <div class="solved-head">Solved Example 1.13 — Fermat's Little Theorem &amp; Pseudoprime Counterexample</div>
-              <div class="solved-problem">
-                (a) Find <code>3²⁰¹ mod 11</code>.<br />
-                (b) Find <code>5⁻¹ mod 13</code> via Fermat's Little Theorem.<br />
-                (c) Show <code>2³⁴⁰ ≡ 1 (mod 341)</code> even though <code>341 = 11 × 31</code> is composite!
-              </div>
-              <div class="step">
-                <strong>(a) Find 3²⁰¹ mod 11:</strong><br />
-                <span class="step-line">• Since <code>p = 11</code> is prime and <code>gcd(3, 11) = 1</code>, Fermat's Little Theorem gives <code>3¹⁰ ≡ 1 (mod 11)</code>.</span>
-                <span class="step-line">• Split exponent 201 by 10: <code>201 = 10 × 20 + 1</code>.</span>
-                <span class="step-line">• Therefore: <code>3²⁰¹ = (3¹⁰)²⁰ × 3¹ ≡ 1²⁰ × 3 = 3 (mod 11)</code>.</span>
-              </div>
-              <div class="step">
-                <strong>(b) Find 5⁻¹ mod 13 via FLT (using a⁻¹ ≡ aᵖ⁻² mod p):</strong><br />
-                <span class="step-line">• Here <code>p = 13</code>, so <code>5⁻¹ ≡ 5¹³⁻² = 5¹¹ (mod 13)</code>.</span>
-                <span class="step-line">• Notice <code>5² = 25 = 2 × 13 - 1 ≡ -1 (mod 13)</code>.</span>
-                <span class="step-line">• Rewrite <code>5¹¹ = (5²)⁵ × 5 ≡ (-1)⁵ × 5 = -5 ≡ -5 + 13 = 8 (mod 13)</code>.</span>
-                <span class="step-line">• Check: <code>5 × 8 = 40 = 3 × 13 + 1 ≡ 1 (mod 13)</code> ✓.</span>
-              </div>
-              <div class="step">
-                <strong>(c) Pseudoprime Check on n = 341 (= 11 × 31):</strong><br />
-                <span class="step-line">• Notice <code>2¹⁰ = 1024 = 3 × 341 + 1 ≡ 1 (mod 341)</code>.</span>
-                <span class="step-line">• Raising both sides to power 34: <code>2³⁴⁰ = (2¹⁰)³⁴ ≡ 1³⁴ = 1 (mod 341)</code>.</span>
-                <span class="step-line">• This proves composite number <code>341</code> fools the base-2 Fermat primality test!</span>
-              </div>
-              <div class="final-ans">
-                <div>(a) 3²⁰¹ mod 11 = 3</div>
-                <div>(b) 5⁻¹ mod 13 = 8</div>
-                <div>(c) 2³⁴⁰ ≡ 1 (mod 341) — Composite Pseudoprime!</div>
-              </div>
-            </div>
-
-            <div class="solved-box">
-              <div class="solved-head">Solved Example 1.14 — Euler's Theorem &amp; Non-Coprime Trap</div>
-              <div class="solved-problem">
-                (a) Find the last two digits of <code>7¹⁰⁰¹</code> (i.e., <code>7¹⁰⁰¹ mod 100</code>).<br />
-                (b) Evaluate <code>3¹⁰⁰ mod 28</code>.<br />
-                (c) Evaluate <code>6¹⁰⁰ mod 10</code> (where <code>gcd(6, 10) ≠ 1</code>!).
-              </div>
-              <div class="step">
-                <strong>(a) Find 7¹⁰⁰¹ mod 100:</strong><br />
-                <span class="step-line">• Check coprime condition: <code>gcd(7, 100) = 1</code> ✓.</span>
-                <span class="step-line">• Compute <code>φ(100) = 100 × (1 - 1/2) × (1 - 1/5) = 40</code>.</span>
-                <span class="step-line">• By Euler's Theorem: <code>7⁴⁰ ≡ 1 (mod 100)</code>.</span>
-                <span class="step-line">• Split exponent 1001 by 40: <code>1001 = 40 × 25 + 1</code>.</span>
-                <span class="step-line">• Thus <code>7¹⁰⁰¹ = (7⁴⁰)²⁵ × 7¹ ≡ 1 × 7 = 07 (mod 100)</code>.</span>
-              </div>
-              <div class="step">
-                <strong>(b) Evaluate 3¹⁰⁰ mod 28:</strong><br />
-                <span class="step-line">• Check coprime condition: <code>gcd(3, 28) = 1</code> ✓.</span>
-                <span class="step-line">• Compute <code>φ(28) = φ(4) × φ(7) = 2 × 6 = 12</code>.</span>
-                <span class="step-line">• By Euler's Theorem: <code>3¹² ≡ 1 (mod 28)</code>.</span>
-                <span class="step-line">• Split exponent 100 by 12: <code>100 = 12 × 8 + 4</code>.</span>
-                <span class="step-line">• Thus <code>3¹⁰⁰ ≡ 3⁴ = 81 mod 28 = 25</code> (since <code>28 × 2 = 56</code>, and <code>81 - 56 = 25</code>).</span>
-              </div>
-              <div class="step">
-                <strong>(c) Non-Coprime Case 6¹⁰⁰ mod 10:</strong><br />
-                <span class="step-line">• Since <code>gcd(6, 10) = 2 ≠ 1</code>, Euler's exponent reduction does NOT apply!</span>
-                <span class="step-line">• Inspect pattern directly: <code>6¹ = 6</code>, <code>6² = 36 ≡ 6 (mod 10)</code>, <code>6³ = 216 ≡ 6 (mod 10)</code>...</span>
-                <span class="step-line">• Every positive power of 6 ends in the digit <code>6</code>!</span>
-              </div>
-              <div class="final-ans">
-                <div>(a) Last two digits of 7¹⁰⁰¹ = 07</div>
-                <div>(b) 3¹⁰⁰ mod 28 = 25</div>
-                <div>(c) 6¹⁰⁰ mod 10 = 6 (NOT 1!)</div>
-              </div>
-            </div>
-          </article>
-
-          <!-- ==============================================================
-               UNIT 1 QUIZ (15 DEEP QUESTIONS)
-               ============================================================== -->
-          <section class="quiz-card" id="quiz-unit-1">
-            <div class="quiz-top">
-              <div>
-                <h2 style="margin-bottom:0.2rem;">Unit 1 Quiz: Deep Mastery Check</h2>
-                <p style="margin:0; font-size:0.9rem;">15 technical &amp; numerical exam questions covering all topics in Unit 1.</p>
-              </div>
-              <div class="score-badge" id="score-unit-1">Not Graded Yet</div>
-            </div>
-
-            <div id="quizMount-unit-1"></div>
-          </section>
-
-          <div class="next-unit-note">
-            <strong>Unit 1 Deep Guide Ready!</strong> Share your <strong>Unit 2 syllabus</strong> whenever you're ready to append the next unit.
-          </div>
-        </section>
-
+  <main class="main">
+    <section class="hero">
+      <span class="hero-kicker">B.E. UNIVERSITY EXAM PREP</span>
+      <h1>Branch-Wise &amp; Unit-Wise Engineering Notes</h1>
+      <p>
+        Built from scratch for deep understanding and full 10-mark BE university exam answers—featuring plain-English symbol guides, diagrams, line-by-line solved numericals, and end-of-unit quizzes.
+      </p>
+      <div class="flow-steps">
+        <span class="flow-pill">1. Pick Your Branch</span>
+        <span class="flow-pill">2. Pick Your Subject</span>
+        <span class="flow-pill">3. Study Unit-by-Unit + Quiz</span>
       </div>
-    </main>
-  </div>
+    </section>
 
-  <a href="#top" class="btn back-top" id="backTopBtn">↑ Top</a>
+    <!-- DYNAMIC VIEWPORT: BRANCHES OR SUBJECTS -->
+    <div id="portalView"></div>
+  </main>
 
-  <!-- ========================================================================
-       MINIMAL, ROCK-SOLID JAVASCRIPT (THEME, ACTIVE NAV, QUIZ ENGINE)
-       ======================================================================== -->
+  <footer class="footer">
+    Final Year BE Study Hub • Open-source notes on GitHub &amp; live on Vercel
+  </footer>
+
   <script>
     (function () {
       "use strict";
 
-      /* 1. Theme & Mobile Sidebar */
+      /* --------------------------------------------------------------------
+         1. THEME SYNC (Shared with cns.html via localStorage "cns_theme")
+         -------------------------------------------------------------------- */
       const root = document.documentElement;
       const themeBtn = document.getElementById("themeBtn");
-      const sidebar = document.getElementById("sidebar");
-      const menuBtn = document.getElementById("menuBtn");
 
       function setTheme(mode) {
         root.setAttribute("data-theme", mode);
@@ -2109,307 +432,211 @@
         setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
 
-      document.getElementById("printBtn").addEventListener("click", () => window.print());
-
-      menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
-
-      sidebar.addEventListener("click", (e) => {
-        if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
-          sidebar.classList.remove("open");
+      /* --------------------------------------------------------------------
+         2. BRANCHES & SUBJECTS DATA REGISTRY
+         -------------------------------------------------------------------- */
+      const SUBJECTS = {
+        cns: {
+          code: "CNS",
+          name: "Cryptography & Network Security",
+          desc: "Unit 1 Ready: Symbols Guide, Classical Ciphers, Block Ciphers, Feistel, DES, 3DES, Modes, Stream/LFSR, Algebra, Extended Euclid, Fermat & Euler Theorems + 15-Q Quiz.",
+          status: "Unit 1 Live",
+          isLive: true,
+          file: "cns.html"
         }
-      });
+      };
 
-      /* 2. Highlight Current Topic in Sidebar on Scroll */
-      const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#t-'], .nav-link[href^='#quiz-']"));
-      const targets = navLinks
-        .map((link) => document.querySelector(link.getAttribute("href")))
-        .filter(Boolean);
-
-      if ("IntersectionObserver" in window && targets.length > 0) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                navLinks.forEach((l) => l.classList.remove("active"));
-                const match = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
-                if (match) match.classList.add("active");
-              }
-            });
-          },
-          { rootMargin: "-20% 0px -65% 0px" }
-        );
-        targets.forEach((el) => observer.observe(el));
-      }
-
-      /* 3. Unit 1 Quiz Data (15 Deep Questions) */
-      const UNIT1_QUIZ = [
+      const BRANCHES = [
         {
-          type: "mcq",
-          q: "1. Which attack model gives the cryptanalyst the power to query an encryption oracle on arbitrary messages of their choice and inspect the ciphertexts?",
-          options: [
-            "Ciphertext-Only Attack (COA)",
-            "Known-Plaintext Attack (KPA)",
-            "Chosen-Plaintext Attack (CPA)",
-            "Traffic Analysis"
-          ],
-          ans: 2,
-          exp: "In a Chosen-Plaintext Attack (CPA), the adversary selects arbitrary plaintexts P and obtains E_K(P) from an oracle—which immediately breaks deterministic modes like ECB."
+          id: "it",
+          code: "IT",
+          name: "Information Technology",
+          desc: "Core security, networking, software, and system engineering subjects for B.E. IT.",
+          subjects: ["cns"]
         },
         {
-          type: "mcq",
-          q: "2. How many valid keys exist in the Multiplicative Cipher over Z₂₆ (C = a·P mod 26)?",
-          options: [
-            "26",
-            "25",
-            "12",
-            "312"
-          ],
-          ans: 2,
-          exp: "Valid multipliers require gcd(a, 26) = 1. Thus there are φ(26) = φ(2)·φ(13) = 1 × 12 = 12 valid multiplicative keys (Affine has 12 × 26 = 312 keys)."
+          id: "cse",
+          code: "CSE",
+          name: "Computer Science & Engineering",
+          desc: "Core CS theory, security, systems, and architecture subjects for B.E. CSE.",
+          subjects: []
         },
         {
-          type: "mcq",
-          q: "3. Which condition guarantees a 2×2 Hill Cipher key matrix K is invertible modulo 26?",
-          options: [
-            "det(K) ≠ 0",
-            "det(K) is prime",
-            "gcd(det(K), 26) = 1 (det(K) not divisible by 2 or 13)",
-            "All entries of K are odd"
-          ],
-          ans: 2,
-          exp: "Since K⁻¹ ≡ det(K)⁻¹·adj(K) (mod 26), det(K)⁻¹ mod 26 exists iff gcd(det(K), 26) = 1."
-        },
-        {
-          type: "mcq",
-          q: "4. Why does reusing the same One-Time Pad key across two ciphertexts C₁ = P₁ ⊕ K and C₂ = P₂ ⊕ K destroy perfect secrecy?",
-          options: [
-            "It increases the block size beyond 64 bits",
-            "XORing them yields C₁ ⊕ C₂ = P₁ ⊕ P₂, allowing crib-dragging recovery",
-            "It turns the pad into a Feistel network",
-            "It reduces the key period to 2ᵐ - 1"
-          ],
-          ans: 1,
-          exp: "Because K ⊕ K = 0, computing C₁ ⊕ C₂ eliminates K completely and leaves P₁ ⊕ P₂, which leaks both plaintexts via English redundancy."
-        },
-        {
-          type: "mcq",
-          q: "5. In a Feistel cipher, which component provides non-linear confusion without needing to be invertible itself?",
-          options: [
-            "Initial Permutation (IP)",
-            "The Round Function F(Rᵢ₋₁, Kᵢ)",
-            "The final 32-bit swap",
-            "The parity drop PC-1"
-          ],
-          ans: 1,
-          exp: "XOR cancels F(R, K) during decryption regardless of whether F is invertible, letting DES use non-invertible 6-to-4 S-Boxes inside F."
-        },
-        {
-          type: "mcq",
-          q: "6. In DES Key Schedule, how many total circular left shifts happen across all 16 rounds on each 28-bit half (C and D), and why does that matter?",
-          options: [
-            "16 shifts — halves stay scrambled at the end",
-            "28 shifts (4 rounds of 1 + 12 rounds of 2) — so C₁₆ = C₀ and D₁₆ = D₀ for clean reverse decryption",
-            "32 shifts — matching the 32-bit block half",
-            "48 shifts — matching the round subkey size"
-          ],
-          ans: 1,
-          exp: "Rounds 1, 2, 9, 16 shift by 1 bit and the other 12 rounds shift by 2 bits: 4(1) + 12(2) = 28 shifts, returning (C₁₆, D₁₆) cleanly to (C₀, D₀)."
-        },
-        {
-          type: "mcq",
-          q: "7. In DES, what is the Complementation Property?",
-          options: [
-            "E_K(P) = D_K(P)",
-            "E_{K̄}(P̄) = C̄ (complementing key & plaintext complements ciphertext, halving brute force)",
-            "E_{K₁}(E_{K₂}(P)) = P",
-            "Changing 1 bit of P flips all 64 bits of C"
-          ],
-          ans: 1,
-          exp: "Because (E(R) ⊕ 1) ⊕ (Kᵢ ⊕ 1) = E(R) ⊕ Kᵢ, the S-box outputs remain unchanged while the left half stays complemented—yielding E_{K̄}(P̄) = C̄ and halving CPA brute force to 2⁵⁵."
-        },
-        {
-          type: "mcq",
-          q: "8. In a Meet-in-the-Middle attack on Double DES, why is ONE known (P₁, C₁) pair insufficient to uniquely identify (K₁, K₂)?",
-          options: [
-            "Because Double DES uses a 128-bit block",
-            "Because 2¹¹² key pairs colliding in a 64-bit space leave 2⁴⁸ false positives, so a second pair (P₂, C₂) is needed",
-            "Because DES is a mathematical group",
-            "Because D_{K₂}(C₁) takes 2¹¹² time"
-          ],
-          ans: 1,
-          exp: "With 2¹¹² total key pairs mapping into 2⁶⁴ possible 64-bit ciphertexts, roughly 2¹¹²/2⁶⁴ = 2⁴⁸ false key pairs match (P₁, C₁). Testing a 2nd pair drops false positives to 2⁻¹⁶."
-        },
-        {
-          type: "mcq",
-          q: "9. Suppose 1 bit of ciphertext block Cᵢ is corrupted during transmission in CBC mode. Which plaintext blocks are affected upon decryption?",
-          options: [
-            "Only Pᵢ has 1 bit flipped",
-            "All blocks from Pᵢ to the end of the file are destroyed",
-            "Pᵢ is completely scrambled, and Pᵢ₊₁ has the exact same single bit flipped",
-            "Both Pᵢ₋₁ and Pᵢ are completely scrambled"
-          ],
-          ans: 2,
-          exp: "Corrupted Cᵢ enters D_K(Cᵢ), scrambling Pᵢ completely, and is XORed as Cᵢ into D_K(Cᵢ₊₁) ⊕ Cᵢ, flipping that exact bit in Pᵢ₊₁."
-        },
-        {
-          type: "num",
-          q: "10. (Numerical) How many consecutive output bits must an attacker observe from an m = 6 stage LFSR to recover its feedback taps via linear equations over GF(2)?",
-          ans: ["12"],
-          exp: "An m-stage LFSR is broken by solving m linear equations over GF(2) using 2m consecutive output bits (here 2 × 6 = 12 bits) or Berlekamp-Massey."
-        },
-        {
-          type: "mcq",
-          q: "11. Which statement about Finite (Galois) Fields is mathematically TRUE?",
-          options: [
-            "A finite field exists for every positive integer order n",
-            "Z₆ is a finite field because 6 is even",
-            "A finite field of order q exists iff q = pⁿ (a prime power); AES uses GF(2⁸)",
-            "Fields allow zero divisors as long as addition is commutative"
-          ],
-          ans: 2,
-          exp: "Finite fields GF(q) exist if and only if q = pⁿ for prime p and integer n ≥ 1. Z₆ has zero divisors (2×3 ≡ 0), so it is only a Ring."
-        },
-        {
-          type: "num",
-          q: "12. (Numerical) In the multiplicative cyclic group Z₇*, what is the order ord(2) of element 2?",
-          ans: ["3"],
-          exp: "2¹ = 2, 2² = 4, 2³ = 8 ≡ 1 (mod 7). Thus ord(2) = 3 (which divides |Z₇*| = 6 by Lagrange's Theorem)."
-        },
-        {
-          type: "num",
-          q: "13. (Numerical) Find the modular multiplicative inverse of 7 modulo 26 (enter a value in 0..25).",
-          ans: ["15"],
-          exp: "Extended Euclid: 26 = 3×7 + 5, 7 = 1×5 + 2, 5 = 2×2 + 1 → 7 × 15 = 105 = 4×26 + 1 ≡ 1 (mod 26)."
-        },
-        {
-          type: "num",
-          q: "14. (Numerical) How many distinct solutions modulo 100 does the linear congruence 14x ≡ 30 (mod 100) have?",
-          ans: ["2"],
-          exp: "Since d = gcd(14, 100) = 2 and 2 divides 30, there are exactly d = 2 incongruent solutions mod 100 (x = 45 and x = 95)."
-        },
-        {
-          type: "num",
-          q: "15. (Numerical) Evaluate 6¹⁰⁰ mod 10 carefully! (Watch the gcd condition.)",
-          ans: ["6"],
-          exp: "Notice gcd(6, 10) = 2 ≠ 1, so you CANNOT reduce 100 mod φ(10)! Every positive power of 6 ends in 6 (6¹=6, 6²=36, ...), so 6¹⁰⁰ ≡ 6 (mod 10)."
+          id: "aids",
+          code: "AIDS",
+          name: "Artificial Intelligence & Data Science",
+          desc: "AI, data science, and security engineering subjects for B.E. AIDS.",
+          subjects: ["cns"]
         }
       ];
 
-      function esc(s) {
-        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const UPCOMING_BRANCHES = [
+        "ECE — Electronics & Communication",
+        "EEE — Electrical & Electronics",
+        "MECH — Mechanical Engineering",
+        "CIVIL — Civil Engineering"
+      ];
+
+      const viewEl = document.getElementById("portalView");
+
+      function getSelectedBranchId() {
+        const hash = window.location.hash || "";
+        const match = hash.match(/^#branch\/([a-z0-9_-]+)$/i);
+        return match ? match[1].toLowerCase() : null;
       }
 
-      const mount = document.getElementById("quizMount-unit-1");
-      const scoreBadge = document.getElementById("score-unit-1");
+      function renderBranchesView() {
+        viewEl.innerHTML = "";
 
-      function renderQuiz() {
-        mount.innerHTML = "";
+        const crumb = document.createElement("div");
+        crumb.className = "breadcrumb";
+        crumb.innerHTML = `<div class="crumb-trail"><span class="crumb-current">All Branches</span></div>`;
+        viewEl.appendChild(crumb);
 
-        UNIT1_QUIZ.forEach((item, idx) => {
-          const block = document.createElement("div");
-          block.className = "q-block";
+        const heading = document.createElement("h2");
+        heading.className = "section-title";
+        heading.textContent = "Select Your Engineering Branch";
+        viewEl.appendChild(heading);
 
-          const title = document.createElement("div");
-          title.className = "q-text";
-          title.textContent = item.q;
-          block.appendChild(title);
+        const grid = document.createElement("div");
+        grid.className = "card-grid";
 
-          if (item.type === "mcq") {
-            const opts = document.createElement("div");
-            opts.className = "q-opts";
-            item.options.forEach((optText, oIdx) => {
-              const label = document.createElement("label");
-              label.className = "q-opt";
-              const radio = document.createElement("input");
-              radio.type = "radio";
-              radio.name = `u1-q${idx}`;
-              radio.value = String(oIdx);
-              const span = document.createElement("span");
-              span.textContent = optText;
-              label.appendChild(radio);
-              label.appendChild(span);
-              opts.appendChild(label);
-            });
-            block.appendChild(opts);
-          } else {
-            const inp = document.createElement("input");
-            inp.type = "text";
-            inp.className = "q-input";
-            inp.placeholder = "Your answer...";
-            block.appendChild(inp);
-          }
+        BRANCHES.forEach((branch) => {
+          const count = branch.subjects.length;
+          const card = document.createElement("div");
+          card.className = "card clickable";
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
 
-          const fb = document.createElement("div");
-          fb.className = "q-feedback";
-          block.appendChild(fb);
+          const statusHtml = count > 0
+            ? `<span class="status-pill status-live">${count} Subject Live</span>`
+            : `<span class="status-pill">Coming Soon</span>`;
 
-          mount.appendChild(block);
+          card.innerHTML = `
+            <div>
+              <div class="card-top">
+                <span class="code-badge">${branch.code}</span>
+                ${statusHtml}
+              </div>
+              <h3>${branch.name}</h3>
+              <p>${branch.desc}</p>
+            </div>
+            <div class="card-footer">
+              <span>View ${branch.code} Subjects</span>
+              <span>→</span>
+            </div>
+          `;
+
+          const openBranch = () => {
+            window.location.hash = `#branch/${branch.id}`;
+          };
+          card.addEventListener("click", openBranch);
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openBranch();
+            }
+          });
+
+          grid.appendChild(card);
         });
 
-        const actions = document.createElement("div");
-        actions.className = "quiz-actions";
+        viewEl.appendChild(grid);
 
-        const checkBtn = document.createElement("button");
-        checkBtn.type = "button";
-        checkBtn.className = "btn btn-primary";
-        checkBtn.textContent = "Check All Answers";
-        checkBtn.addEventListener("click", gradeQuiz);
-
-        const resetBtn = document.createElement("button");
-        resetBtn.type = "button";
-        resetBtn.className = "btn";
-        resetBtn.textContent = "Reset Quiz";
-        resetBtn.addEventListener("click", () => {
-          scoreBadge.textContent = "Not Graded Yet";
-          renderQuiz();
-        });
-
-        actions.appendChild(checkBtn);
-        actions.appendChild(resetBtn);
-        mount.appendChild(actions);
+        const upcoming = document.createElement("div");
+        upcoming.className = "upcoming-strip";
+        upcoming.innerHTML = `
+          <div style="font-weight:800; font-size:0.95rem;">More Branches Coming Soon</div>
+          <p style="margin:0.25rem 0 0; font-size:0.88rem; color:var(--muted);">
+            Additional branches will be added here unit-wise as new syllabi are shared:
+          </p>
+          <div class="upcoming-list">
+            ${UPCOMING_BRANCHES.map((b) => `<span class="upcoming-chip">${b}</span>`).join("")}
+          </div>
+        `;
+        viewEl.appendChild(upcoming);
       }
 
-      function gradeQuiz() {
-        const blocks = mount.querySelectorAll(".q-block");
-        let correctCount = 0;
+      function renderSubjectsView(branch) {
+        viewEl.innerHTML = "";
 
-        UNIT1_QUIZ.forEach((item, idx) => {
-          const block = blocks[idx];
-          const fb = block.querySelector(".q-feedback");
-          let ok = false;
-          let expectedText = "";
+        const crumb = document.createElement("div");
+        crumb.className = "breadcrumb";
+        crumb.innerHTML = `
+          <div class="crumb-trail">
+            <a href="#branches">All Branches</a>
+            <span>›</span>
+            <span class="crumb-current">${branch.code} — ${branch.name}</span>
+          </div>
+          <a href="#branches" class="btn">← Back to Branches</a>
+        `;
+        viewEl.appendChild(crumb);
 
-          if (item.type === "mcq") {
-            const chosen = block.querySelector("input[type='radio']:checked");
-            ok = chosen && Number(chosen.value) === item.ans;
-            expectedText = item.options[item.ans];
-          } else {
-            const val = (block.querySelector(".q-input")?.value || "").trim().toLowerCase();
-            const numVal = Number(val);
-            ok = item.ans.some((a) => {
-              const norm = String(a).trim().toLowerCase();
-              if (val === norm) return true;
-              const numA = Number(norm);
-              return val !== "" && !Number.isNaN(numVal) && !Number.isNaN(numA) && numVal === numA;
-            });
-            expectedText = item.ans.join(" / ").toUpperCase();
-          }
+        const heading = document.createElement("h2");
+        heading.className = "section-title";
+        heading.textContent = `Subjects in ${branch.code} (${branch.name})`;
+        viewEl.appendChild(heading);
 
-          block.classList.remove("is-right", "is-wrong");
-          block.classList.add(ok ? "is-right" : "is-wrong");
-          if (ok) correctCount += 1;
+        if (branch.subjects.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-box";
+          empty.innerHTML = `
+            <span class="code-badge">${branch.code}</span>
+            <h3 style="margin:0.85rem 0 0.4rem;">Subjects for ${branch.name} Coming Soon</h3>
+            <p style="max-width:52ch; margin:0 auto 1.15rem; color:var(--muted);">
+              No subjects have been published under ${branch.code} yet. Select <strong>IT</strong> or <strong>AIDS</strong> to study <strong>CNS (Cryptography &amp; Network Security)</strong> right now!
+            </p>
+            <a href="#branches" class="btn btn-primary">← Browse All Branches</a>
+          `;
+          viewEl.appendChild(empty);
+          return;
+        }
 
-          fb.innerHTML = ok
-            ? `<strong>✅ Correct!</strong> ${esc(item.exp)}`
-            : `<strong>❌ Correct answer: <code>${esc(expectedText)}</code>.</strong> ${esc(item.exp)}`;
-          fb.classList.add("show");
+        const grid = document.createElement("div");
+        grid.className = "card-grid";
+
+        branch.subjects.forEach((subKey) => {
+          const sub = SUBJECTS[subKey];
+          if (!sub) return;
+
+          const card = document.createElement("a");
+          card.className = "card clickable";
+          card.style.textDecoration = "none";
+          card.href = `${sub.file}?branch=${branch.id}`;
+
+          card.innerHTML = `
+            <div>
+              <div class="card-top">
+                <span class="code-badge">${sub.code}</span>
+                <span class="status-pill status-live">${sub.status}</span>
+              </div>
+              <h3>${sub.name}</h3>
+              <p>${sub.desc}</p>
+            </div>
+            <div class="card-footer">
+              <span>Open Unit-Wise Notes &amp; Quiz</span>
+              <span>→</span>
+            </div>
+          `;
+
+          grid.appendChild(card);
         });
 
-        const pct = Math.round((correctCount / UNIT1_QUIZ.length) * 100);
-        scoreBadge.textContent = `Score: ${correctCount} / ${UNIT1_QUIZ.length} (${pct}%)`;
+        viewEl.appendChild(grid);
       }
 
-      renderQuiz();
+      function renderRoute() {
+        const branchId = getSelectedBranchId();
+        const found = BRANCHES.find((b) => b.id === branchId);
+        if (found) {
+          renderSubjectsView(found);
+        } else {
+          renderBranchesView();
+        }
+      }
+
+      window.addEventListener("hashchange", renderRoute);
+      renderRoute();
     })();
   </script>
 </body>
