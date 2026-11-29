@@ -511,19 +511,26 @@
     }
 
     .step {
-      margin-bottom: 0.6rem;
-      padding-left: 0.78rem;
+      margin-bottom: 0.7rem;
+      padding-left: 0.85rem;
       border-left: 2px solid var(--blue-border);
+      line-height: 1.8;
+    }
+
+    .step-line {
+      display: block;
+      margin: 0.18rem 0;
     }
 
     .final-ans {
-      margin-top: 0.75rem;
-      padding: 0.65rem 0.9rem;
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.95rem;
       background: var(--green-bg);
       border: 1px solid var(--green-border);
       border-radius: 7px;
       font-weight: 700;
       color: var(--green);
+      line-height: 1.75;
     }
 
     .playfair-grid {
@@ -722,6 +729,7 @@
       <div class="nav-group-title">Unit 1 Navigation</div>
       <ul class="nav-list" id="sidebarNav">
         <li><a class="nav-link nav-link-unit" href="#unit-1">UNIT 1: Deep Study Guide</a></li>
+        <li><a class="nav-link" href="#t-1-0">1.0 Symbols &amp; Math Cheat Sheet</a></li>
         <li><a class="nav-link" href="#t-1-1">1.1 Intro, OSI X.800 &amp; Attacks</a></li>
         <li><a class="nav-link" href="#t-1-2">1.2 Classical Cryptosystems</a></li>
         <li><a class="nav-link" href="#t-1-3">1.3 Block Cipher &amp; Feistel</a></li>
@@ -751,6 +759,7 @@
               <strong>Syllabus:</strong> Introduction to cryptography, Classical Cryptosystem, Block Cipher, Data Encryption Standard (DES), Triple DES, Modes of Operation, Stream Cipher, LFSR-based Stream Cipher, Mathematical background, Abstract algebra, Number Theory, Modular Inverse, Extended Euclid Algorithm, Fermat's Little Theorem, Euler Phi-Function, Euler's Theorem.
             </p>
             <div class="quick-jump">
+              <a class="jump-chip" href="#t-1-0">1.0 Symbols Guide</a>
               <a class="jump-chip" href="#t-1-1">1.1 Intro &amp; X.800</a>
               <a class="jump-chip" href="#t-1-2">1.2 Classical</a>
               <a class="jump-chip" href="#t-1-3">1.3 Block &amp; Feistel</a>
@@ -764,6 +773,51 @@
               <a class="jump-chip" href="#quiz-unit-1">📝 Quiz</a>
             </div>
           </div>
+
+          <!-- ==============================================================
+               1.0 BEGINNER'S GUIDE TO CNS SYMBOLS & NOTATION
+               ============================================================== -->
+          <article class="topic" id="t-1-0">
+            <div class="topic-title">
+              <span>1.0 Beginner's Guide to CNS Symbols &amp; Notation (Read First!)</span>
+              <span class="marks-note">Quick Reference</span>
+            </div>
+
+            <div class="simple-box">
+              <strong class="box-head">Don't Let Symbols Slow You Down</strong>
+              Cryptography uses compact mathematical symbols as shorthand. Whenever you see an unfamiliar symbol below in Unit 1, check this table—every symbol has a very simple meaning!
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Symbol</th>
+                    <th>How to Read It Out Loud</th>
+                    <th>Plain-English Meaning &amp; Simple Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>a mod n</code></td><td>"a modulo n"</td><td>Divide <code>a</code> by <code>n</code> and take the <strong>non-negative remainder</strong> (<code>0 ≤ r &lt; n</code>). Example: <code>15 mod 12 = 3</code>; <code>(-3) mod 26 = 23</code>.</td></tr>
+                  <tr><td><code>a ≡ b (mod n)</code></td><td>"a is congruent to b mod n"</td><td><code>a</code> and <code>b</code> leave the <strong>exact same remainder</strong> when divided by <code>n</code>. Example: <code>27 ≡ 1 (mod 26)</code>. (<code>≢</code> means NOT congruent.)</td></tr>
+                  <tr><td><code>⊕</code></td><td>"XOR" (Exclusive OR)</td><td>Bit-by-bit check: output is <code>1</code> if bits are <strong>different</strong>, <code>0</code> if <strong>same</strong>. Example: <code>1 ⊕ 0 = 1</code>, <code>1 ⊕ 1 = 0</code>. Crucial property: <code>A ⊕ B ⊕ B = A</code>.</td></tr>
+                  <tr><td><code>a⁻¹ mod n</code></td><td>"modular inverse of a"</td><td><strong>NOT</strong> the fraction <code>1/a</code>! It is a whole number <code>x</code> such that <code>(a × x) mod n = 1</code>. Example: <code>5⁻¹ mod 26 = 21</code> because <code>5 × 21 = 105 ≡ 1 (mod 26)</code>.</td></tr>
+                  <tr><td><code>a | b</code> &amp; <code>a ∤ b</code></td><td>"a divides b" / "does not divide"</td><td><code>a | b</code> means <code>b / a</code> leaves zero remainder (e.g., <code>3 | 12</code>). <code>a ∤ b</code> means it does NOT divide evenly (e.g., <code>2 ∤ 5</code>).</td></tr>
+                  <tr><td><code>||</code></td><td>"concatenated with"</td><td>Joining bits or blocks side-by-side (NOT logical OR!). Example: <code>101 || 00 = 10100</code>.</td></tr>
+                  <tr><td><code>∈</code> and <code>|X|</code></td><td>"belongs to" / "size of set X"</td><td><code>k ∈ K</code> means "key <code>k</code> is one item inside key set <code>K</code>". <code>|K|</code> means how many total keys exist in <code>K</code>.</td></tr>
+                  <tr><td><code>∀</code> and <code>∃</code></td><td>"for all" / "there exists"</td><td><code>∀</code> means "for every value"; <code>∃</code> means "there is at least one value".</td></tr>
+                  <tr><td><code>⇒</code> and <code>⇔</code></td><td>"implies" / "if and only if"</td><td><code>A ⇒ B</code> means "if A is true, then B follows". <code>A ⇔ B</code> (or "iff") means A and B are always true or false together.</td></tr>
+                  <tr><td><code>⌊x⌋</code> and <code>⌈x⌉</code></td><td>"floor" / "ceiling"</td><td><code>⌊x⌋</code> rounds <strong>down</strong> to the nearest integer (<code>⌊3.9⌋ = 3</code>). <code>⌈x⌉</code> rounds <strong>up</strong> (<code>⌈3.1⌉ = 4</code>).</td></tr>
+                  <tr><td><code>∧</code> and <code>¬</code></td><td>"logical AND" / "NOT"</td><td><code>A ∧ B</code> is 1 only if both are 1. <code>¬A</code> flips 0 to 1 and 1 to 0.</td></tr>
+                  <tr><td><code>K̄, P̄, C̄</code></td><td>"bitwise complement"</td><td>Flip every <code>0</code> bit to <code>1</code> and every <code>1</code> bit to <code>0</code> (e.g., complement of <code>1010</code> is <code>0101</code>).</td></tr>
+                  <tr><td><code>Zₙ</code> and <code>Zₙ*</code></td><td>"integers mod n" / "coprime set"</td><td><code>Zₙ = {0, 1, ..., n-1}</code>. Adding a star (<code>Zₙ*</code>) keeps only numbers in <code>Zₙ</code> whose <code>gcd</code> with <code>n</code> is <code>1</code> (so they have a modular inverse).</td></tr>
+                  <tr><td><code>φ(n)</code></td><td>"Euler's Phi / Totient of n"</td><td>Count of integers from <code>1</code> to <code>n</code> that share no common factor with <code>n</code> (i.e., <code>gcd(k, n) = 1</code>). Equals <code>|Zₙ*|</code>.</td></tr>
+                  <tr><td><code>∑</code> and <code>∏</code></td><td>"sum" / "product"</td><td><code>∑</code> means add all listed terms together; <code>∏</code> means multiply all listed terms together.</td></tr>
+                  <tr><td><code>MSBₛ</code> / <code>LSB</code></td><td>"Most / Least Significant Bits"</td><td><code>MSBₛ</code> = leftmost <code>s</code> bits of a block. <code>LSB</code> = rightmost bits of a block.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
 
           <!-- ==============================================================
                1.1 INTRODUCTION TO CRYPTOGRAPHY & OSI SECURITY ARCHITECTURE
@@ -785,7 +839,9 @@
               <li><code>P</code> = Finite set of all possible <strong>plaintexts</strong> (message space).</li>
               <li><code>C</code> = Finite set of all possible <strong>ciphertexts</strong> (ciphertext space).</li>
               <li><code>K</code> = Finite set of all possible <strong>keys</strong> (key space; size <code>|K|</code> dictates brute-force resistance).</li>
-              <li><code>E = {Eₖ : P → C | k ∈ K}</code> and <code>D = {Dₖ : C → P | k ∈ K}</code> such that for every <code>k ∈ K</code> and every <code>m ∈ P</code>:
+              <li><code>E = {Eₖ : P → C | k ∈ K}</code> (encryption rule for every key <code>k</code> in set <code>K</code>, mapping plaintext <code>P</code> to ciphertext <code>C</code>)</li>
+              <li><code>D = {Dₖ : C → P | k ∈ K}</code> (decryption rule for every key <code>k</code> in <code>K</code>, mapping ciphertext <code>C</code> back to plaintext <code>P</code>)</li>
+              <li>For every key <code>k</code> in <code>K</code> and every message <code>m</code> in <code>P</code>, decryption must always undo encryption:
                 <div class="formula">Dₖ(Eₖ(m)) = m &nbsp;&nbsp;(Invertibility / Correctness Condition)</div>
               </li>
               <li><strong>Kerckhoffs's Principle (1883):</strong> The algorithm <code>(E, D)</code> is assumed to be <em>completely public</em>; security must reside exclusively in the secrecy of key <code>k</code> (and a sufficiently large key space <code>|K|</code>).</li>
@@ -842,7 +898,10 @@
 
             <h3>4. Unconditional vs. Computational Security</h3>
             <ul>
-              <li><strong>Unconditional Security (Information-Theoretic):</strong> Even with infinite CPU power and time, the attacker cannot determine plaintext better than random guessing. Formally, Claude Shannon's <strong>Perfect Secrecy</strong>: <code>Pr(P = m | C = c) = Pr(P = m)</code> for all <code>m, c</code> (requires <code>|K| ≥ |P|</code>, e.g., One-Time Pad).</li>
+              <li><strong>Unconditional Security (Information-Theoretic):</strong> Even with infinite CPU power and time, the attacker learns zero information about the plaintext. Formally, Claude Shannon's <strong>Perfect Secrecy</strong> states that observing ciphertext <code>c</code> does not change the probability of guessing message <code>m</code>:
+                <div class="formula">Pr(P = m given C = c) = Pr(P = m) &nbsp;&nbsp;[written formally as Pr(P = m | C = c) = Pr(P = m)]</div>
+                This requires at least as many keys as messages (<code>|K| ≥ |P|</code>, e.g., One-Time Pad).
+              </li>
               <li><strong>Computational Security:</strong> Breaking the cipher requires resources vastly exceeding the value or lifetime of the protected data (e.g., brute-forcing 128-bit AES requires <code>2¹²⁸ ≈ 3.4 × 10³⁸</code> operations).</li>
             </ul>
 
@@ -923,8 +982,12 @@
             <ul>
               <li><strong>Additive / Caesar Cipher:</strong> <code>Eₖ(P) = (P + k) mod 26</code>, <code>Dₖ(C) = (C - k) mod 26</code>. Key space = <code>26</code> (25 non-trivial). Broken trivially by brute force.</li>
               <li><strong>Multiplicative Cipher:</strong> <code>Eₐ(P) = (a·P) mod 26</code>, <code>Dₐ(C) = (a⁻¹·C) mod 26</code>. Valid iff <code>gcd(a, 26) = 1</code>, giving exactly <strong><code>φ(26) = 12</code></strong> valid keys: <code>{1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25}</code>.</li>
-              <li><strong>Affine Cipher:</strong> Combines both:
-                <div class="formula">E(P) = (a·P + b) mod 26 &nbsp;&nbsp;|&nbsp;&nbsp; D(C) = a⁻¹·(C - b) mod 26 &nbsp;&nbsp;[Total Keys = φ(26) × 26 = 12 × 26 = 312]</div>
+              <li><strong>Affine Cipher:</strong> Combines multiplication and addition:
+                <div class="formula">
+                  Encryption: C = (a · P + b) mod 26<br />
+                  Decryption: P = a⁻¹ · (C - b) mod 26<br />
+                  Total Keys = φ(26) × 26 = 12 × 26 = 312 &nbsp;(Note: a⁻¹ is the modular inverse whole number of a mod 26)
+                </div>
                 <strong>Cryptanalysis:</strong> Any monoalphabetic cipher preserves letter frequencies (e.g., English <code>E ≈ 12.7%, T ≈ 9.1%, A ≈ 8.2%</code>). Specifically, Affine requires only <strong>2 known plaintext-ciphertext pairs</strong> to solve simultaneous linear congruences mod 26!
               </li>
             </ul>
@@ -940,11 +1003,16 @@
                 </ul>
               </li>
               <li>
-                <strong>Hill Cipher (Linear Algebra over <code>Z₂₆ᵐ</code>):</strong>
-                Encrypts a column vector <code>P ∈ Z₂₆ᵐ</code> using an invertible <code>m × m</code> key matrix <code>K</code>:
-                <div class="formula">C ≡ K · P (mod 26) &nbsp;&nbsp;|&nbsp;&nbsp; P ≡ K⁻¹ · C (mod 26) &nbsp;&nbsp;where&nbsp;&nbsp; K⁻¹ ≡ det(K)⁻¹ · adj(K) (mod 26)</div>
-                <strong>Invertibility Theorem:</strong> Matrix <code>K</code> is invertible over <code>Z₂₆</code> iff <strong><code>gcd(det(K), 26) = 1</code></strong> (equivalently, <code>det(K) ≠ 0 mod 2</code> AND <code>det(K) ≠ 0 mod 13</code>).<br />
-                <strong>Vulnerability (KPA):</strong> Completely linear! Knowing <code>m</code> linearly independent plaintext-ciphertext vectors <code>(P₁..Pₘ, C₁..Cₘ)</code> yields the key directly via <code>K ≡ C · P⁻¹ (mod 26)</code>.
+                <strong>Hill Cipher (Linear Algebra over <code>m</code>-letter vectors mod 26):</strong>
+                Encrypts a column vector <code>P</code> of <code>m</code> letters (each letter in <code>{0..25}</code>) using an invertible <code>m × m</code> key matrix <code>K</code>:
+                <div class="formula">
+                  Encryption: C ≡ K · P (mod 26)<br />
+                  Decryption: P ≡ K⁻¹ · C (mod 26)<br />
+                  Matrix Inverse: K⁻¹ ≡ det(K)⁻¹ · adj(K) (mod 26)
+                </div>
+                <em>Beginners note:</em> <code>det(K)</code> is the matrix determinant (for a 2×2 matrix <code>[[a, b], [c, d]]</code>, <code>det = a·d - b·c</code>); <code>adj(K)</code> is the adjugate matrix (swap diagonal <code>a, d</code> and negate <code>b, c</code>: <code>[[d, -b], [-c, a]]</code>); and <code>det(K)⁻¹</code> is the modular inverse of that determinant mod 26.<br />
+                <strong>Invertibility Theorem:</strong> Matrix <code>K</code> is invertible mod 26 if and only if <strong><code>gcd(det(K), 26) = 1</code></strong> (equivalently, <code>det(K)</code> is not divisible by 2 and not divisible by 13).<br />
+                <strong>Vulnerability (Known-Plaintext Attack):</strong> Completely linear! Knowing <code>m</code> linearly independent plaintext-ciphertext vectors <code>(P₁..Pₘ, C₁..Cₘ)</code> yields the key directly via <code>K ≡ C · P⁻¹ (mod 26)</code>.
               </li>
             </ul>
 
@@ -971,20 +1039,36 @@
                 <strong>Part B (Cryptanalysis):</strong> Intercepted ciphertext produced by an unknown Affine cipher maps <code>E → F</code> and <code>T → G</code>. Recover <code>(a, b)</code>.
               </div>
               <div class="step">
-                <strong>Part A (Encrypt HELLO = [7, 4, 11, 11, 14] with C = (5P + 8) mod 26):</strong><br />
-                <code>H(7) → (35+8) mod 26 = 17(R)</code> | <code>E(4) → 28 mod 26 = 2(C)</code> | <code>L(11) → 63 mod 26 = 11(L)</code> | <code>O(14) → 78 mod 26 = 0(A)</code> ⇒ <code>RCLLA</code>.<br />
-                Inverse: <code>5 × 21 = 105 ≡ 1 (mod 26) ⇒ 5⁻¹ = 21</code>. Decrypt <code>P = 21(C - 8) mod 26</code>:<br />
-                <code>R(17) → 21(9) = 189 ≡ 7(H)</code> | <code>C(2) → 21(-6) = -126 ≡ 4(E)</code> | <code>L(11) → 63 ≡ 11(L)</code> | <code>A(0) → -168 ≡ 14(O)</code>.
+                <strong>Part A — Encryption (HELLO = [7, 4, 11, 11, 14] using C = (5P + 8) mod 26):</strong><br />
+                <span class="step-line">• <code>H (7) → (5×7 + 8) mod 26 = 43 mod 26 = 17 → R</code></span>
+                <span class="step-line">• <code>E (4) → (5×4 + 8) mod 26 = 28 mod 26 = 2 → C</code></span>
+                <span class="step-line">• <code>L (11) → (5×11 + 8) mod 26 = 63 mod 26 = 11 → L</code></span>
+                <span class="step-line">• <code>L (11) → 11 → L</code></span>
+                <span class="step-line">• <code>O (14) → (5×14 + 8) mod 26 = 78 mod 26 = 0 → A</code></span>
+                <span class="step-line">So Ciphertext = <code>RCLLA</code>.</span>
               </div>
               <div class="step">
-                <strong>Part B (Cryptanalysis from E(4)→F(5) and T(19)→G(6)):</strong><br />
-                Set up linear congruences:<br />
-                (1) <code>4a + b ≡ 5 (mod 26)</code> &nbsp;&nbsp; (2) <code>19a + b ≡ 6 (mod 26)</code><br />
-                Subtract (1) from (2): <code>15a ≡ 1 (mod 26)</code>.<br />
-                Find <code>15⁻¹ mod 26</code>: <code>15 × 7 = 105 = 4×26 + 1 ≡ 1 (mod 26) ⇒ a = 7</code>.<br />
-                Substitute <code>a = 7</code> into (1): <code>4(7) + b ≡ 5 ⇒ 28 + b ≡ 5 ⇒ 2 + b ≡ 5 ⇒ b = 3</code>.
+                <strong>Part A — Decryption (Find 5⁻¹ mod 26, then use P = a⁻¹(C - b) mod 26):</strong><br />
+                <span class="step-line">• Find <code>5⁻¹ mod 26</code>: Since <code>5 × 21 = 105 = 4 × 26 + 1</code> (remainder 1), we get <code>5⁻¹ = 21</code>.</span>
+                <span class="step-line">• <code>R (17) → 21 × (17 - 8) mod 26 = 189 mod 26 = 7 → H</code></span>
+                <span class="step-line">• <code>C (2) → 21 × (2 - 8) mod 26 = -126 mod 26 = (-126 + 130) = 4 → E</code></span>
+                <span class="step-line">• <code>L (11) → 21 × (11 - 8) mod 26 = 63 mod 26 = 11 → L</code></span>
+                <span class="step-line">• <code>L (11) → 11 → L</code></span>
+                <span class="step-line">• <code>A (0) → 21 × (0 - 8) mod 26 = -168 mod 26 = (-168 + 182) = 14 → O</code></span>
               </div>
-              <div class="final-ans">Part A: RCLLA ↔ HELLO &nbsp;|&nbsp; Part B: Broken Key is (a = 7, b = 3)</div>
+              <div class="step">
+                <strong>Part B — Cryptanalysis from E(4) → F(5) and T(19) → G(6):</strong><br />
+                <span class="step-line">• Equation (1): <code>4a + b ≡ 5 (mod 26)</code></span>
+                <span class="step-line">• Equation (2): <code>19a + b ≡ 6 (mod 26)</code></span>
+                <span class="step-line">• Subtract (1) from (2): <code>15a ≡ 1 (mod 26)</code></span>
+                <span class="step-line">• Find <code>15⁻¹ mod 26</code>: Since <code>15 × 7 = 105 = 4 × 26 + 1</code> (remainder 1), we get <code>a = 7</code>.</span>
+                <span class="step-line">• Plug <code>a = 7</code> into Equation (1): <code>4(7) + b ≡ 5 (mod 26)</code></span>
+                <span class="step-line">• Simplify: <code>28 + b ≡ 5 (mod 26)</code>, and since <code>28 mod 26 = 2</code>, <code>2 + b ≡ 5 (mod 26)</code>, so <code>b = 3</code>.</span>
+              </div>
+              <div class="final-ans">
+                <div>Part A: Ciphertext = RCLLA (Decrypts back to HELLO)</div>
+                <div>Part B: Broken Key is a = 7, b = 3</div>
+              </div>
             </div>
 
             <!-- SOLVED EXAMPLE 1.2: PLAYFAIR -->
@@ -1002,16 +1086,20 @@
                   <tr><td>L</td><td>P</td><td>Q</td><td>S</td><td>T</td></tr>
                   <tr><td>U</td><td>V</td><td>W</td><td>X</td><td>Z</td></tr>
                 </table>
-                <em>Note:</em> Double-letter rule example — if plaintext were <code>HELLO</code>, digraphs would split as <code>HE | LX | LO</code>.
+                <em>Note:</em> Double-letter rule example — if plaintext were <code>HELLO</code>, digraphs would split as <code>HE</code>, <code>LX</code>, <code>LO</code>.
               </div>
               <div class="step">
-                <strong>Step 2 (Digraph Mapping for IN | ST | RU | ME | NT | SX):</strong><br />
-                • <code>IN</code> (Rectangle) → <code>GA</code> &nbsp;|&nbsp;
-                • <code>ST</code> (Same Row, shift right) → <code>TL</code> &nbsp;|&nbsp;
-                • <code>RU</code> (Rectangle) → <code>MZ</code><br />
-                • <code>ME</code> (Same Col, shift down) → <code>CL</code> &nbsp;|&nbsp;
-                • <code>NT</code> (Rectangle) → <code>RQ</code> &nbsp;|&nbsp;
-                • <code>SX</code> (Same Col, wrap down) → <code>XA</code>
+                <strong>Step 2 (Split into 2-letter pairs / digraphs):</strong><br />
+                <code>IN</code>, <code>ST</code>, <code>RU</code>, <code>ME</code>, <code>NT</code>, <code>SX</code>
+              </div>
+              <div class="step">
+                <strong>Step 3 (Apply Playfair Matrix Rules to Each Pair):</strong><br />
+                <span class="step-line">• <code>IN</code> (Rectangle) → <code>GA</code></span>
+                <span class="step-line">• <code>ST</code> (Same Row, shift right) → <code>TL</code></span>
+                <span class="step-line">• <code>RU</code> (Rectangle) → <code>MZ</code></span>
+                <span class="step-line">• <code>ME</code> (Same Column, shift down) → <code>CL</code></span>
+                <span class="step-line">• <code>NT</code> (Rectangle) → <code>RQ</code></span>
+                <span class="step-line">• <code>SX</code> (Same Column, wrap down) → <code>XA</code></span>
               </div>
               <div class="final-ans">Ciphertext = GATLMZCLRQXA</div>
             </div>
@@ -1024,21 +1112,32 @@
                 <strong>Part B (KPA):</strong> Suppose an attacker knows <code>HI → TC</code> and <code>AT → FR</code> under a 2×2 Hill cipher. Recover <code>K</code>.
               </div>
               <div class="step">
-                <strong>Part A (Encrypt &amp; Invert):</strong><br />
-                <code>P = [7, 8]ᵀ</code> → <code>C = [(3×7+3×8), (2×7+5×8)] mod 26 = [45, 54] mod 26 = [19, 2]ᵀ = TC</code>.<br />
-                <code>det(K) = 15 - 6 = 9</code> (<code>gcd(9, 26) = 1</code>, invertible!). Since <code>9 × 3 = 27 ≡ 1 (mod 26)</code>, <code>det(K)⁻¹ = 3</code>.<br />
-                <code>adj(K) = [[5, -3], [-2, 3]] mod 26 = [[5, 23], [24, 3]]</code>.<br />
-                <code>K⁻¹ = 3 × [[5, 23], [24, 3]] mod 26 = [[15, 69], [72, 9]] mod 26 = [[15, 17], [20, 9]]</code>.<br />
-                Decrypt <code>[19, 2]ᵀ</code>: <code>[(15×19+17×2), (20×19+9×2)] mod 26 = [319, 398] mod 26 = [7, 8]ᵀ = HI</code>.
+                <strong>Part A — Step 1 (Encrypt HI = [7, 8]ᵀ):</strong><br />
+                <span class="step-line">• Top row: <code>c₁ = (3×7 + 3×8) mod 26 = 45 mod 26 = 19 → T</code></span>
+                <span class="step-line">• Bottom row: <code>c₂ = (2×7 + 5×8) mod 26 = 54 mod 26 = 2 → C</code></span>
+                <span class="step-line">• So Ciphertext = <code>TC</code>.</span>
               </div>
               <div class="step">
-                <strong>Part B (Known-Plaintext Recovery K = C · P⁻¹ mod 26):</strong><br />
-                Column vectors form <code>P = [[7, 0], [8, 19]]</code> and <code>C = [[19, 5], [2, 17]]</code>.<br />
-                <code>det(P) = 7×19 - 0 = 133 ≡ 3 (mod 26)</code>. Since <code>3 × 9 = 27 ≡ 1</code>, <code>det(P)⁻¹ = 9</code>.<br />
-                <code>P⁻¹ = 9 × [[19, 0], [-8, 7]] mod 26 = 9 × [[19, 0], [18, 7]] mod 26 = [[171, 0], [162, 63]] mod 26 = [[15, 0], [6, 11]]</code>.<br />
-                <code>K = [[19, 5], [2, 17]] × [[15, 0], [6, 11]] mod 26 = [[315, 55], [132, 187]] mod 26 = [[3, 3], [2, 5]]</code>!
+                <strong>Part A — Step 2 (Find K⁻¹ mod 26 &amp; Decrypt):</strong><br />
+                <span class="step-line">• Determinant: <code>det(K) = (3×5) - (3×2) = 15 - 6 = 9</code> (<code>gcd(9, 26) = 1</code>, so inverse exists!).</span>
+                <span class="step-line">• Modular inverse of determinant: <code>9 × 3 = 27 ≡ 1 (mod 26)</code>, so <code>det(K)⁻¹ = 3</code>.</span>
+                <span class="step-line">• Adjugate matrix: <code>adj(K) = [[5, -3], [-2, 3]] mod 26 = [[5, 23], [24, 3]]</code> (added 26 to negative entries).</span>
+                <span class="step-line">• Multiply by 3 mod 26: <code>K⁻¹ = 3 × [[5, 23], [24, 3]] mod 26 = [[15, 69], [72, 9]] mod 26 = [[15, 17], [20, 9]]</code>.</span>
+                <span class="step-line">• Decrypt <code>TC = [19, 2]ᵀ</code>: <code>p₁ = (15×19 + 17×2) mod 26 = 319 mod 26 = 7 → H</code></span>
+                <span class="step-line">• Bottom row: <code>p₂ = (20×19 + 9×2) mod 26 = 398 mod 26 = 8 → I</code></span>
               </div>
-              <div class="final-ans">Part A: TC ↔ HI &nbsp;|&nbsp; Part B: Key Matrix Recovered = [[3, 3], [2, 5]]</div>
+              <div class="step">
+                <strong>Part B — Known-Plaintext Recovery (Find K = C · P⁻¹ mod 26):</strong><br />
+                <span class="step-line">• Pack the 2 known pairs as columns: <code>P = [[7, 0], [8, 19]]</code> and <code>C = [[19, 5], [2, 17]]</code>.</span>
+                <span class="step-line">• Determinant: <code>det(P) = (7×19) - (0×8) = 133 ≡ 3 (mod 26)</code> (since <code>26×5 = 130</code>).</span>
+                <span class="step-line">• Inverse of det(P): Since <code>3 × 9 = 27 ≡ 1 (mod 26)</code>, <code>det(P)⁻¹ = 9</code>.</span>
+                <span class="step-line">• Adjugate &amp; inverse: <code>P⁻¹ = 9 × [[19, 0], [-8, 7]] mod 26 = 9 × [[19, 0], [18, 7]] mod 26 = [[171, 0], [162, 63]] mod 26 = [[15, 0], [6, 11]]</code>.</span>
+                <span class="step-line">• Multiply <code>C · P⁻¹ mod 26</code>: <code>[[19, 5], [2, 17]] × [[15, 0], [6, 11]] mod 26 = [[315, 55], [132, 187]] mod 26 = [[3, 3], [2, 5]]</code>.</span>
+              </div>
+              <div class="final-ans">
+                <div>Part A: Ciphertext = TC (Decrypts back to HI)</div>
+                <div>Part B: Recovered Key Matrix K = [[3, 3], [2, 5]]</div>
+              </div>
             </div>
 
             <!-- SOLVED EXAMPLE 1.4: VIGENERE & DOUBLE COLUMNAR -->
@@ -1048,13 +1147,23 @@
                 Encrypt <code>ATTACKATDAWN</code> using (a) Vigenère key <code>LEMON</code>, and (b) Keyed Columnar Transposition with key <code>4 3 1 2</code>.
               </div>
               <div class="step">
-                <strong>(a) Vigenère:</strong> Align plaintext <code>ATTACKATDAWN</code> with repeated key <code>LEMONLEMONLE</code> and add mod 26 → <code>LXFOPVEFRNHR</code>.
+                <strong>(a) Vigenère Encryption:</strong><br />
+                <span class="step-line">• Plaintext: <code>A T T A C K A T D A W N</code></span>
+                <span class="step-line">• Repeated Key: <code>L E M O N L E M O N L E</code></span>
+                <span class="step-line">• Add each column mod 26 (e.g., <code>A(0)+L(11)=L</code>, <code>T(19)+E(4)=X</code>, <code>T(19)+M(12)=31≡5=F</code>, ...) → <code>LXFOPVEFRNHR</code>.</span>
               </div>
               <div class="step">
-                <strong>(b) Columnar (4 cols):</strong> Row 1: <code>A T T A</code>, Row 2: <code>C K A T</code>, Row 3: <code>D A W N</code>.<br />
-                Read columns by rank 1→4 (3rd, 4th, 2nd, 1st): <code>TAW</code> + <code>ATN</code> + <code>TKA</code> + <code>ACD</code> = <code>TAWATNTKAACD</code>.
+                <strong>(b) Keyed Columnar Transposition (4 columns, key 4-3-1-2):</strong><br />
+                <span class="step-line">• Row 1: <code>A T T A</code></span>
+                <span class="step-line">• Row 2: <code>C K A T</code></span>
+                <span class="step-line">• Row 3: <code>D A W N</code></span>
+                <span class="step-line">• Read columns in rank order 1 → 2 → 3 → 4 (3rd col, 4th col, 2nd col, 1st col):</span>
+                <span class="step-line">• Col 1 (3rd col) = <code>TAW</code>, Col 2 (4th col) = <code>ATN</code>, Col 3 (2nd col) = <code>TKA</code>, Col 4 (1st col) = <code>ACD</code>.</span>
               </div>
-              <div class="final-ans">(a) LXFOPVEFRNHR &nbsp;|&nbsp; (b) TAWATNTKAACD</div>
+              <div class="final-ans">
+                <div>(a) Vigenère Ciphertext = LXFOPVEFRNHR</div>
+                <div>(b) Columnar Ciphertext = TAWATNTKAACD</div>
+              </div>
             </div>
           </article>
 
@@ -1069,8 +1178,8 @@
 
             <div class="simple-box">
               <strong class="box-head">Core Idea</strong>
-              An <code>n</code>-bit block cipher is a keyed bijection (one-to-one invertible permutation) from <code>{0,1}ⁿ → {0,1}ⁿ</code>.
-              Because storing an arbitrary lookup table for <code>n = 64</code> or <code>128</code> is impossible, real block ciphers approximate random permutations using multi-round <strong>Product Ciphers</strong> (alternating Substitution and Permutation).
+              An <code>n</code>-bit block cipher is a keyed bijection (every <code>n</code>-bit input maps to a unique <code>n</code>-bit output so it can be reversed cleanly).
+              Because storing an arbitrary lookup table for <code>n = 64</code> or <code>128</code> is impossible, real block ciphers approximate random scrambling using multi-round <strong>Product Ciphers</strong> (alternating Substitution and Permutation).
             </div>
 
             <h3>1. Ideal Block Cipher vs. Product Cipher</h3>
@@ -1088,9 +1197,11 @@
             <h3>2. Substitution-Permutation Network (SPN) vs. Feistel Network</h3>
             <ul>
               <li><strong>SPN (e.g., AES):</strong> Transforms the entire <code>n</code>-bit block each round using invertible S-boxes, P-boxes, and key XOR. Decryption requires implementing the <em>inverse</em> S-boxes and inverse P-layers.</li>
-              <li><strong>Feistel Network (e.g., DES, Blowfish, Twofish):</strong> Splits the <code>2w</code>-bit block into <code>(L₀, R₀)</code> and updates only half per round:
+              <li><strong>Feistel Network (e.g., DES, Blowfish, Twofish):</strong> Splits a <code>2w</code>-bit block into two halves <code>(L₀, R₀)</code> and updates only half per round:
                 <div class="formula">
-                  Encryption Round i (i = 1..n): &nbsp; Lᵢ = Rᵢ₋₁ &nbsp;&nbsp;|&nbsp;&nbsp; Rᵢ = Lᵢ₋₁ ⊕ F(Rᵢ₋₁, Kᵢ)<br />
+                  Encryption Round i (for i = 1 to n):<br />
+                  Lᵢ = Rᵢ₋₁<br />
+                  Rᵢ = Lᵢ₋₁ ⊕ F(Rᵢ₋₁, Kᵢ) &nbsp;&nbsp;(where ⊕ is bit-by-bit XOR)<br />
                   After Round n: Swap halves → Output (Rₙ, Lₙ)
                 </div>
                 <strong>Rigorous Proof of Invertibility (Write in 10-mark answers!):</strong><br />
@@ -1154,17 +1265,26 @@
               </div>
               <div class="step">
                 <strong>Encryption:</strong><br />
-                • Round 1: <code>L₁ = R₀ = 1100</code>; <code>F(1100, 0110) = 0100 ⊕ 0101 = 0001</code>; <code>R₁ = 1010 ⊕ 0001 = 1011</code>.<br />
-                • Round 2: <code>L₂ = R₁ = 1011</code>; <code>F(1011, 1011) = 1011 ⊕ 0101 = 1110</code>; <code>R₂ = 1100 ⊕ 1110 = 0010</code>.<br />
-                • Final 32-bit-style Swap: Ciphertext <code>(LE₀, RE₀) = (R₂, L₂) = (0010, 1011)</code>.
+                <span class="step-line">• Round 1 Left: <code>L₁ = R₀ = 1100</code></span>
+                <span class="step-line">• Round 1 F-function: <code>F(1100, 0110) = (1100 AND 0110) ⊕ 0101 = 0100 ⊕ 0101 = 0001</code></span>
+                <span class="step-line">• Round 1 Right: <code>R₁ = L₀ ⊕ F = 1010 ⊕ 0001 = 1011</code></span>
+                <span class="step-line">• Round 2 Left: <code>L₂ = R₁ = 1011</code></span>
+                <span class="step-line">• Round 2 F-function: <code>F(1011, 1011) = (1011 AND 1011) ⊕ 0101 = 1011 ⊕ 0101 = 1110</code></span>
+                <span class="step-line">• Round 2 Right: <code>R₂ = L₁ ⊕ F = 1100 ⊕ 1110 = 0010</code></span>
+                <span class="step-line">• Final Swap: Ciphertext <code>(LE₀, RE₀) = (R₂, L₂) = (0010, 1011)</code></span>
               </div>
               <div class="step">
-                <strong>Decryption (Using IDENTICAL Feistel Round Formula with K₂ then K₁):</strong><br />
-                • Dec Round 1 (<code>K₂ = 1011</code>): <code>LE₁ = RE₀ = 1011</code>; <code>RE₁ = 0010 ⊕ F(1011, 1011) = 0010 ⊕ 1110 = 1100</code>.<br />
-                • Dec Round 2 (<code>K₁ = 0110</code>): <code>LE₂ = RE₁ = 1100</code>; <code>RE₂ = 1011 ⊕ F(1100, 0110) = 1011 ⊕ 0001 = 1010</code>.<br />
-                • Final Swap of <code>(LE₂, RE₂)</code> → <code>(1010, 1100) = (L₀, R₀)</code>!
+                <strong>Decryption (Using IDENTICAL Feistel Round Formula with reversed keys K₂ then K₁):</strong><br />
+                <span class="step-line">• Dec Round 1 (<code>K₂ = 1011</code>): <code>LE₁ = RE₀ = 1011</code></span>
+                <span class="step-line">• Dec Round 1 Right: <code>RE₁ = 0010 ⊕ F(1011, 1011) = 0010 ⊕ 1110 = 1100</code></span>
+                <span class="step-line">• Dec Round 2 (<code>K₁ = 0110</code>): <code>LE₂ = RE₁ = 1100</code></span>
+                <span class="step-line">• Dec Round 2 Right: <code>RE₂ = 1011 ⊕ F(1100, 0110) = 1011 ⊕ 0001 = 1010</code></span>
+                <span class="step-line">• Final Swap of <code>(LE₂, RE₂)</code> → <code>(1010, 1100) = (L₀, R₀)</code>!</span>
               </div>
-              <div class="final-ans">Ciphertext = 0010 1011 &nbsp;|&nbsp; Decrypted = 1010 1100 (Exact Match)</div>
+              <div class="final-ans">
+                <div>Ciphertext = 0010 1011</div>
+                <div>Decrypted Output = 1010 1100 (Exact Match!)</div>
+              </div>
             </div>
           </article>
 
@@ -1245,7 +1365,7 @@
             <h3>4. Cryptanalysis &amp; Known Structural Properties of DES</h3>
             <ul>
               <li><strong>Exhaustive Key Search:</strong> Only <code>2⁵⁶ ≈ 7.2 × 10¹⁶</code> keys. Broken in 56 hours by the EFF "Deep Crack" ASIC machine (1998), and in under a day on modern FPGAs.</li>
-              <li><strong>Complementation Property:</strong> If <code>Eₖ(P) = C</code>, then <code>Eₖ̄(P̄) = C̄</code> (bitwise complement of key and plaintext produces bitwise complement of ciphertext!). Cuts a Chosen-Plaintext brute-force attack in half (<code>2⁵⁵</code> trials).</li>
+              <li><strong>Complementation Property:</strong> If <code>Eₖ(P) = C</code>, then flipping every bit of both key and plaintext flips every bit of the ciphertext: <code>Eₖ̄(P̄) = C̄</code> (where the bar <code>¯</code> means bitwise complement: 0↔1). Cuts a Chosen-Plaintext brute-force attack in half (<code>2⁵⁵</code> trials).</li>
               <li><strong>Weak Keys (4) &amp; Semi-Weak Keys (6 pairs):</strong> A <em>Weak Key</em> makes <code>C₀, D₀</code> all-0s, all-1s, or alternating, so all 16 subkeys are identical (<code>K₁ = K₂ = ... = K₁₆</code>), making encryption an involution: <strong><code>Eₖ(Eₖ(P)) = P</code></strong>! Semi-weak key pairs satisfy <code>Eₖ₁(Eₖ₂(P)) = P</code>.</li>
               <li><strong>Differential Cryptanalysis (Biham &amp; Shamir, 1990):</strong> Chosen-plaintext attack analyzing XOR propagation differences; takes <code>2⁴⁷</code> chosen plaintexts against full 16-round DES (less practical than brute force, yet proved DES S-boxes were specifically tuned against it!).</li>
               <li><strong>Linear Cryptanalysis (Matsui, 1993):</strong> Known-plaintext attack finding probabilistic linear approximations across S-boxes; needs <code>2⁴³</code> known plaintexts.</li>
@@ -1273,14 +1393,24 @@
               </div>
               <div class="step">
                 <strong>(a) S1 Lookup:</strong><br />
-                • Input <code><strong>1</strong>0110<strong>1</strong></code>: Row = outer bits <code>11₂ = 3</code>; Col = inner <code>0110₂ = 6</code>. Table[3][6] = <code>1</code> → <code>0001₂</code>.<br />
-                • Input <code><strong>0</strong>1100<strong>1</strong></code>: Row = outer bits <code>01₂ = 1</code>; Col = inner <code>1100₂ = 12</code>. Table[1][12] = <code>9</code> → <code>1001₂</code>.
+                <span class="step-line">• Input <code><strong>1</strong>0110<strong>1</strong></code>:</span>
+                <span class="step-line">&nbsp;&nbsp;Row = outer bits <code>11₂ = 3</code> (Row 3)</span>
+                <span class="step-line">&nbsp;&nbsp;Col = inner bits <code>0110₂ = 6</code> (Column 6)</span>
+                <span class="step-line">&nbsp;&nbsp;Table[3][6] = <code>1</code> → 4-bit binary <code>0001₂</code></span>
+                <span class="step-line">• Input <code><strong>0</strong>1100<strong>1</strong></code>:</span>
+                <span class="step-line">&nbsp;&nbsp;Row = outer bits <code>01₂ = 1</code> (Row 1)</span>
+                <span class="step-line">&nbsp;&nbsp;Col = inner bits <code>1100₂ = 12</code> (Column 12)</span>
+                <span class="step-line">&nbsp;&nbsp;Table[1][12] = <code>9</code> → 4-bit binary <code>1001₂</code></span>
               </div>
               <div class="step">
                 <strong>(b) Expansion E for S1:</strong><br />
-                S1 receives bits <code>[b₃₂, b₁, b₂, b₃, b₄, b₅]</code>. Given <code>b₃₂=1</code> and <code>b₁..b₅ = 10110</code>, the expanded 6-bit input is <code>110110</code>.
+                <span class="step-line">S1 receives the last bit of R followed by its first 5 bits: <code>[b₃₂, b₁, b₂, b₃, b₄, b₅]</code>.</span>
+                <span class="step-line">Substituting <code>b₃₂ = 1</code> and <code>b₁..b₅ = 10110</code> gives <code>110110</code>.</span>
               </div>
-              <div class="final-ans">(a) S1(101101) = 0001₂, S1(011001) = 1001₂ &nbsp;|&nbsp; (b) E-output to S1 = 110110₂</div>
+              <div class="final-ans">
+                <div>(a) S1(101101) = 0001₂ and S1(011001) = 1001₂</div>
+                <div>(b) Expanded 6-bit input to S1 = 110110₂</div>
+              </div>
             </div>
           </article>
 
@@ -1311,7 +1441,8 @@
 
             <h3>2. Triple DES (3DES / TDEA)</h3>
             <div class="formula">
-              Encryption (EDE): C = Eₖ₃(Dₖ₂(Eₖ₁(P))) &nbsp;&nbsp;|&nbsp;&nbsp; Decryption (DED): P = Dₖ₁(Eₖ₂(Dₖ₃(C)))
+              Encryption (EDE): C = Eₖ₃( Dₖ₂( Eₖ₁(P) ) )<br />
+              Decryption (DED): P = Dₖ₁( Eₖ₂( Dₖ₃(C) ) )
             </div>
             <ul>
               <li><strong>Why Decrypt in the Middle (EDE)?</strong> Setting <code>K₁ = K₂ = K₃</code> reduces <code>Eₖ₁(Dₖ₁(Eₖ₁(P)))</code> to <code>Eₖ₁(P)</code> — giving seamless <strong>backward compatibility</strong> with legacy single-DES deployments.</li>
@@ -1393,21 +1524,34 @@
                   </tr>
                   <tr>
                     <td><strong>CFB</strong></td>
-                    <td><code>I₁ = IV; Iᵢ = LSB_{b-s}(Iᵢ₋₁)||Cᵢ₋₁</code><br /><code>Cᵢ = Pᵢ ⊕ MSBₛ(Eₖ(Iᵢ))</code></td>
+                    <td>
+                      <code>I₁ = IV</code><br />
+                      <code>Iᵢ = LSB_{b-s}(Iᵢ₋₁) || Cᵢ₋₁</code><br />
+                      <code>Cᵢ = Pᵢ ⊕ MSBₛ(Eₖ(Iᵢ))</code><br />
+                      <small>(<code>MSBₛ</code> = leftmost s bits; <code>||</code> = join side-by-side)</small>
+                    </td>
                     <td>Unique IV (random preferred)</td>
                     <td>Encrypt: No<br />Decrypt: Yes</td>
-                    <td><strong>Self-synchronizing stream cipher</strong> for <code>s</code>-bit units. Bit error in <code>Cᵢ</code> flips 1 bit in <code>Pᵢ</code> and scrambles next <code>⌈b/s⌉</code> blocks until shift register flushes.</td>
+                    <td><strong>Self-synchronizing stream cipher</strong> for <code>s</code>-bit units. Bit error in <code>Cᵢ</code> flips 1 bit in <code>Pᵢ</code> and scrambles next <code>⌈b/s⌉</code> (rounded up) blocks until shift register flushes.</td>
                   </tr>
                   <tr>
                     <td><strong>OFB</strong></td>
-                    <td><code>O₀ = IV; Oᵢ = Eₖ(Oᵢ₋₁)</code><br /><code>Cᵢ = Pᵢ ⊕ Oᵢ</code></td>
+                    <td>
+                      <code>O₀ = IV</code><br />
+                      <code>Oᵢ = Eₖ(Oᵢ₋₁)</code><br />
+                      <code>Cᵢ = Pᵢ ⊕ Oᵢ</code>
+                    </td>
                     <td><strong>Unique IV</strong> per key</td>
                     <td>Encrypt: No<br />Decrypt: No (keystream precomputable)</td>
                     <td><strong>Zero error propagation</strong> (1 bit error in <code>Cᵢ</code> flips only 1 bit in <code>Pᵢ</code>). Loss of synchronization breaks remaining stream; malleable without MAC.</td>
                   </tr>
                   <tr>
                     <td><strong>CTR</strong></td>
-                    <td><code>Tᵢ = Nonce || Counterᵢ</code><br /><code>Cᵢ = Pᵢ ⊕ Eₖ(Tᵢ)</code></td>
+                    <td>
+                      <code>Tᵢ = Nonce || Counterᵢ</code><br />
+                      <code>Cᵢ = Pᵢ ⊕ Eₖ(Tᵢ)</code><br />
+                      <small>(<code>||</code> joins Nonce &amp; Counter bits side-by-side)</small>
+                    </td>
                     <td><strong>Strictly unique Nonce</strong> (reusing key+nonce leaks <code>P₁ ⊕ P₂</code>!)</td>
                     <td>Encrypt: Yes<br />Decrypt: Yes (Random Access!)</td>
                     <td>Zero error propagation; requires <strong>only <code>Eₖ</code></strong> (never <code>Dₖ</code>); supports random seek to block <code>i</code>. Basis of modern authenticated encryption (AES-GCM).</td>
@@ -1424,17 +1568,23 @@
               </div>
               <div class="step">
                 <strong>(a) CBC Normal Encryption &amp; Error Propagation:</strong><br />
-                • Encrypt: <code>C₁ = ROL₁(1011 ⊕ 1100) = ROL₁(0111) = 1110</code>; <code>C₂ = ROL₁(0110 ⊕ 1110) = ROL₁(1000) = 0001</code>.<br />
-                • Corrupt rightmost bit of <code>C₁</code>: <code>C₁' = 111<strong>1</strong></code>.<br />
-                • Decrypt <code>P₁' = ROR₁(1111) ⊕ 1100 = 1111 ⊕ 1100 = 0011</code> (corrupted!).<br />
-                • Decrypt <code>P₂' = ROR₁(0001) ⊕ C₁' = 1000 ⊕ 1111 = 011<strong>1</strong></code> (exact same rightmost bit flipped vs true <code>P₂ = 011<strong>0</strong></code>!).
+                <span class="step-line">• Encrypt Block 1: <code>C₁ = ROL₁(1011 ⊕ 1100) = ROL₁(0111) = 1110</code></span>
+                <span class="step-line">• Encrypt Block 2: <code>C₂ = ROL₁(0110 ⊕ 1110) = ROL₁(1000) = 0001</code></span>
+                <span class="step-line">• Simulate bit flip on rightmost bit of <code>C₁</code>: <code>C₁' = 111<strong>1</strong></code></span>
+                <span class="step-line">• Decrypt Block 1: <code>P₁' = ROR₁(1111) ⊕ 1100 = 1111 ⊕ 1100 = 0011</code> (entire block corrupted!)</span>
+                <span class="step-line">• Decrypt Block 2: <code>P₂' = ROR₁(0001) ⊕ C₁' = 1000 ⊕ 1111 = 011<strong>1</strong></code> (only the same rightmost bit flipped vs true <code>P₂ = 011<strong>0</strong></code>!)</span>
               </div>
               <div class="step">
                 <strong>(b) CTR Encryption:</strong><br />
-                • Keystream 1: <code>E(0100) = ROL₁(0100) = 1000</code> → <code>C₁ = 1011 ⊕ 1000 = 0011</code>.<br />
-                • Keystream 2: <code>E(0101) = ROL₁(0101) = 1010</code> → <code>C₂ = 0110 ⊕ 1010 = 1100</code>.
+                <span class="step-line">• Block 1 Keystream: <code>E(0100) = ROL₁(0100) = 1000</code></span>
+                <span class="step-line">• Block 1 Ciphertext: <code>C₁ = 1011 ⊕ 1000 = 0011</code></span>
+                <span class="step-line">• Block 2 Keystream: <code>E(0101) = ROL₁(0101) = 1010</code></span>
+                <span class="step-line">• Block 2 Ciphertext: <code>C₂ = 0110 ⊕ 1010 = 1100</code></span>
               </div>
-              <div class="final-ans">(a) CBC C = 1110 0001; flipping LSB of C₁ flips LSB of P₂ &nbsp;|&nbsp; (b) CTR C = 0011 1100</div>
+              <div class="final-ans">
+                <div>(a) CBC Ciphertext = 1110 0001 (Flipping LSB of C₁ scrambles P₁ and flips LSB of P₂)</div>
+                <div>(b) CTR Ciphertext = 0011 1100</div>
+              </div>
             </div>
           </article>
 
@@ -1461,14 +1611,15 @@
             <h3>2. LFSR Mathematical Theory (Fibonacci Configuration)</h3>
             <p>An <code>m</code>-stage LFSR stores state <code>[sₘ₋₁, ..., s₁, s₀]</code> and satisfies the linear recurrence mod 2:</p>
             <div class="formula">
-              zₜ₊ₘ = (cₘ₋₁·zₜ₊ₘ₋₁ ⊕ ... ⊕ c₁·zₜ₊₁ ⊕ c₀·zₜ) mod 2, &nbsp;&nbsp; cᵢ ∈ {0, 1}
+              zₜ₊ₘ = (cₘ₋₁·zₜ₊ₘ₋₁ ⊕ ... ⊕ c₁·zₜ₊₁ ⊕ c₀·zₜ) mod 2<br />
+              where each tap coefficient cᵢ is either 0 (tap open) or 1 (tap connected)
             </div>
             <ul>
-              <li><strong>Characteristic / Feedback Polynomial:</strong> <code>P(x) = xᵐ + cₘ₋₁xᵐ⁻¹ + ... + c₁x + c₀</code> over <code>GF(2)</code> (where <code>cᵢ = 1</code> denotes a closed XOR feedback tap).</li>
-              <li><strong>Maximum Period (m-Sequence):</strong> Since the all-zero state stays zero forever, there are at most <code>2ᵐ - 1</code> non-zero states. An LFSR achieves the full maximum period <strong><code>2ᵐ - 1</code></strong> iff <code>P(x)</code> is a <strong>primitive polynomial</strong> over <code>GF(2)</code>.</li>
+              <li><strong>Characteristic / Feedback Polynomial:</strong> <code>P(x) = xᵐ + cₘ₋₁xᵐ⁻¹ + ... + c₁x + c₀</code> over binary bits (<code>0</code> and <code>1</code>), where <code>cᵢ = 1</code> means that stage feeds into the XOR gate.</li>
+              <li><strong>Maximum Period (m-Sequence):</strong> Since the all-zero state stays zero forever, there are at most <code>2ᵐ - 1</code> non-zero states. An LFSR achieves the full maximum period <strong><code>2ᵐ - 1</code></strong> if and only if <code>P(x)</code> is a <strong>primitive polynomial</strong>.</li>
               <li><strong>Golomb's Randomness Postulates (for m-sequences):</strong> In one full period of length <code>2ᵐ - 1</code>: (1) There are <code>2ᵐ⁻¹</code> ones and <code>2ᵐ⁻¹ - 1</code> zeros (near-perfect balance); (2) Half the runs have length 1, 1/4 have length 2, etc.; (3) Out-of-phase autocorrelation is constant <code>-1</code>.</li>
-              <li><strong>Fatal Weakness — Known-Plaintext Attack (Berlekamp-Massey / Linear System):</strong> Because the transition is strictly linear over <code>GF(2)</code>, observing just <strong><code>2m</code> consecutive keystream bits</strong> (<code>z₀..z₂ₘ₋₁</code>) gives <code>m</code> linear equations in the <code>m</code> unknown tap coefficients <code>c₀..cₘ₋₁</code>—completely breaking the cipher in <code>O(m²)</code>!</li>
-              <li><strong>Non-Linear Hardening in Practice:</strong> Real designs destroy linearity by combining multiple LFSRs via a non-linear combiner (<strong>Geffe Generator</strong>: <code>F(x₁,x₂,x₃) = (x₁∧x₂) ⊕ (¬x₁∧x₃)</code>), irregular clocking (<strong>A5/1</strong> in GSM), or a non-linear filter over stages.</li>
+              <li><strong>Fatal Weakness — Known-Plaintext Attack (Berlekamp-Massey / Linear System):</strong> Because the transition is strictly linear mod 2, observing just <strong><code>2m</code> consecutive keystream bits</strong> (<code>z₀..z₂ₘ₋₁</code>) gives <code>m</code> linear equations in the <code>m</code> unknown tap coefficients <code>c₀..cₘ₋₁</code>—completely breaking the cipher in <code>O(m²)</code>!</li>
+              <li><strong>Non-Linear Hardening in Practice:</strong> Real designs destroy linearity by combining multiple LFSRs via a non-linear combiner (<strong>Geffe Generator</strong>: <code>F(x₁,x₂,x₃) = (x₁ AND x₂) ⊕ ((NOT x₁) AND x₃)</code>), irregular clocking (<strong>A5/1</strong> in GSM), or a non-linear filter over stages.</li>
             </ul>
 
             <div class="diagram">
@@ -1516,23 +1667,50 @@
                 <strong>(b) Cryptanalysis:</strong> Suppose an attacker intercepts 8 known keystream bits <code>z₀..z₇ = 1, 0, 0, 1, 1, 0, 1, 0</code> from an unknown 4-bit LFSR. Recover its feedback taps <code>(c₀, c₁, c₂, c₃)</code>!
               </div>
               <div class="step">
-                <strong>(a) Full 15-Cycle Trace (Output = s₀, next MSB = s₁ ⊕ s₀):</strong><br />
-                t=0: <code>1001→1</code> | t=1: <code>1100→0</code> | t=2: <code>0110→0</code> | t=3: <code>1011→1</code> | t=4: <code>0101→1</code><br />
-                t=5: <code>1010→0</code> | t=6: <code>1101→1</code> | t=7: <code>1110→0</code> | t=8: <code>1111→1</code> | t=9: <code>0111→1</code><br />
-                t=10: <code>0011→1</code> | t=11: <code>0001→1</code> | t=12: <code>1000→0</code> | t=13: <code>0100→0</code> | t=14: <code>0010→0</code><br />
-                At t=15, state returns to <code>1001</code>! Full sequence = <code>100110101111000</code> (count: <strong>8 ones</strong> and <strong>7 zeros</strong> — exact Golomb balance for period <code>2⁴ - 1 = 15</code>!).
+                <strong>(a) Full 15-Cycle Trace (Output = rightmost bit s₀, new leftmost bit = s₁ ⊕ s₀):</strong>
+                <div class="table-scroll">
+                  <table class="compact-table">
+                    <thead>
+                      <tr><th>Clock t</th><th>State [s₃ s₂ s₁ s₀]</th><th>Output zₜ (= s₀)</th><th>Feedback (s₁ ⊕ s₀)</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>0</td><td>1001</td><td>1</td><td>0 ⊕ 1 = 1</td></tr>
+                      <tr><td>1</td><td>1100</td><td>0</td><td>0 ⊕ 0 = 0</td></tr>
+                      <tr><td>2</td><td>0110</td><td>0</td><td>1 ⊕ 0 = 1</td></tr>
+                      <tr><td>3</td><td>1011</td><td>1</td><td>1 ⊕ 1 = 0</td></tr>
+                      <tr><td>4</td><td>0101</td><td>1</td><td>0 ⊕ 1 = 1</td></tr>
+                      <tr><td>5</td><td>1010</td><td>0</td><td>1 ⊕ 0 = 1</td></tr>
+                      <tr><td>6</td><td>1101</td><td>1</td><td>0 ⊕ 1 = 1</td></tr>
+                      <tr><td>7</td><td>1110</td><td>0</td><td>1 ⊕ 0 = 1</td></tr>
+                      <tr><td>8</td><td>1111</td><td>1</td><td>1 ⊕ 1 = 0</td></tr>
+                      <tr><td>9</td><td>0111</td><td>1</td><td>1 ⊕ 1 = 0</td></tr>
+                      <tr><td>10</td><td>0011</td><td>1</td><td>1 ⊕ 1 = 0</td></tr>
+                      <tr><td>11</td><td>0001</td><td>1</td><td>0 ⊕ 1 = 1</td></tr>
+                      <tr><td>12</td><td>1000</td><td>0</td><td>0 ⊕ 0 = 0</td></tr>
+                      <tr><td>13</td><td>0100</td><td>0</td><td>0 ⊕ 0 = 0</td></tr>
+                      <tr><td>14</td><td>0010</td><td>0</td><td>1 ⊕ 0 = 1</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <span class="step-line">At clock t = 15, state returns to <code>1001</code>!</span>
+                <span class="step-line">Full 15-bit repeating sequence = <code>100110101111000</code> (count: <strong>8 ones</strong> and <strong>7 zeros</strong> — exact Golomb balance for period <code>2⁴ - 1 = 15</code>!).</span>
               </div>
               <div class="step">
-                <strong>(b) Breaking the LFSR from 2m = 8 bits (z₀..z₇ = 1,0,0,1, 1,0,1,0):</strong><br />
-                Write <code>zₜ₊₄ = c₀zₜ ⊕ c₁zₜ₊₁ ⊕ c₂zₜ₊₂ ⊕ c₃zₜ₊₃</code> for <code>t = 0, 1, 2, 3</code>:<br />
-                • t=0: <code>c₀(1) ⊕ c₁(0) ⊕ c₂(0) ⊕ c₃(1) = 1</code> ⇒ <code>c₀ ⊕ c₃ = 1</code><br />
-                • t=1: <code>c₀(0) ⊕ c₁(0) ⊕ c₂(1) ⊕ c₃(1) = 0</code> ⇒ <code>c₂ = c₃</code><br />
-                • t=2: <code>c₀(0) ⊕ c₁(1) ⊕ c₂(1) ⊕ c₃(0) = 1</code> ⇒ <code>c₁ ⊕ c₂ = 1</code><br />
-                • t=3: <code>c₀(1) ⊕ c₁(1) ⊕ c₂(0) ⊕ c₃(1) = 0</code> ⇒ <code>c₀ ⊕ c₁ ⊕ c₃ = 0</code><br />
-                From eq(1) &amp; eq(4): <code>(c₀ ⊕ c₃) ⊕ c₁ = 0 ⇒ 1 ⊕ c₁ = 0 ⇒ <strong>c₁ = 1</strong></code>.<br />
-                From eq(3): <code>1 ⊕ c₂ = 1 ⇒ <strong>c₂ = 0</strong></code>. From eq(2): <code><strong>c₃ = 0</strong></code>. From eq(1): <code><strong>c₀ = 1</strong></code>.
+                <strong>(b) Breaking the LFSR from 2m = 8 known bits (z₀..z₇ = 1, 0, 0, 1, 1, 0, 1, 0):</strong><br />
+                <span class="step-line">Write the recurrence equation <code>zₜ₊₄ = c₀·zₜ ⊕ c₁·zₜ₊₁ ⊕ c₂·zₜ₊₂ ⊕ c₃·zₜ₊₃</code> for t = 0, 1, 2, 3:</span>
+                <span class="step-line">• Equation (1) at t = 0: <code>c₀(1) ⊕ c₁(0) ⊕ c₂(0) ⊕ c₃(1) = 1</code> → simplifies to <code>c₀ ⊕ c₃ = 1</code></span>
+                <span class="step-line">• Equation (2) at t = 1: <code>c₀(0) ⊕ c₁(0) ⊕ c₂(1) ⊕ c₃(1) = 0</code> → simplifies to <code>c₂ = c₃</code></span>
+                <span class="step-line">• Equation (3) at t = 2: <code>c₀(0) ⊕ c₁(1) ⊕ c₂(1) ⊕ c₃(0) = 1</code> → simplifies to <code>c₁ ⊕ c₂ = 1</code></span>
+                <span class="step-line">• Equation (4) at t = 3: <code>c₀(1) ⊕ c₁(1) ⊕ c₂(0) ⊕ c₃(1) = 0</code> → simplifies to <code>c₀ ⊕ c₁ ⊕ c₃ = 0</code></span>
+                <span class="step-line">• Substitute <code>(c₀ ⊕ c₃) = 1</code> from Eq(1) into Eq(4): <code>1 ⊕ c₁ = 0</code> → so <code><strong>c₁ = 1</strong></code></span>
+                <span class="step-line">• Plug <code>c₁ = 1</code> into Eq(3): <code>1 ⊕ c₂ = 1</code> → so <code><strong>c₂ = 0</strong></code></span>
+                <span class="step-line">• From Eq(2): <code><strong>c₃ = c₂ = 0</strong></code></span>
+                <span class="step-line">• Plug <code>c₃ = 0</code> into Eq(1): <code>c₀ ⊕ 0 = 1</code> → so <code><strong>c₀ = 1</strong></code></span>
               </div>
-              <div class="final-ans">(a) Period = 15 (8 ones, 7 zeros) &nbsp;|&nbsp; (b) Recovered Taps: (c₀, c₁, c₂, c₃) = (1, 1, 0, 0) ⇒ x⁴ + x + 1</div>
+              <div class="final-ans">
+                <div>(a) Maximum Period = 15 (8 ones, 7 zeros)</div>
+                <div>(b) Recovered Taps: (c₀, c₁, c₂, c₃) = (1, 1, 0, 0), giving polynomial x⁴ + x + 1</div>
+              </div>
             </div>
           </article>
 
@@ -1553,9 +1731,9 @@
             <h3>1. Number Theory Foundations</h3>
             <ul>
               <li><strong>Division Algorithm:</strong> For any integer <code>a</code> and positive integer <code>n &gt; 0</code>, there exist <em>unique</em> integers <code>q</code> (quotient) and <code>r</code> (remainder) such that <code>a = q·n + r</code> with <code>0 ≤ r &lt; n</code>. We write <code>a mod n = r</code>.</li>
-              <li><strong>Congruence Relation:</strong> <code>a ≡ b (mod n)</code> iff <code>n | (a - b)</code>. Congruence is an equivalence relation splitting <code>ℤ</code> into <code>n</code> residue classes <code>Zₙ = {0, 1, ..., n - 1}</code>.</li>
-              <li><strong>Cancellation Trap in Zₙ:</strong> In ordinary algebra, <code>a·c = b·c (c ≠ 0) ⇒ a = b</code>. In <code>Zₙ</code>, this holds <strong>ONLY IF <code>gcd(c, n) = 1</code></strong>! (Example mod 6: <code>2·3 ≡ 4·3 ≡ 0 (mod 6)</code>, yet <code>2 ≢ 4</code>.)</li>
-              <li><strong>Reduced Residue Group <code>Zₙ*</code>:</strong> The set of all elements in <code>Zₙ</code> coprime to <code>n</code>: <code>Zₙ* = {a ∈ Zₙ | gcd(a, n) = 1}</code>, whose size is <code>φ(n)</code>.</li>
+              <li><strong>Congruence Relation:</strong> <code>a ≡ b (mod n)</code> means <code>n</code> divides <code>(a - b)</code> evenly (written <code>n | (a - b)</code>). That simply means <code>a</code> and <code>b</code> leave the exact same remainder mod <code>n</code>, splitting all integers <code>ℤ</code> into <code>n</code> remainder buckets <code>Zₙ = {0, 1, ..., n - 1}</code>.</li>
+              <li><strong>Cancellation Trap in Zₙ:</strong> In ordinary math, if <code>a·c = b·c</code> (with <code>c ≠ 0</code>), you can cancel <code>c</code> to get <code>a = b</code>. In modular math, canceling <code>c</code> works <strong>ONLY IF <code>gcd(c, n) = 1</code></strong>! (Example mod 6: <code>2·3 ≡ 4·3 ≡ 0 (mod 6)</code>, yet <code>2 ≢ 4</code> because <code>gcd(3, 6) = 3 ≠ 1</code>.)</li>
+              <li><strong>Reduced Residue Group <code>Zₙ*</code>:</strong> The subset of numbers in <code>Zₙ</code> that share no common factor with <code>n</code> (<code>gcd(a, n) = 1</code>). Its size is <code>φ(n)</code>.</li>
             </ul>
 
             <h3>2. Algebraic Structures Hierarchy</h3>
@@ -1570,20 +1748,20 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>Group</strong> <code>(G, •)</code><br />(<strong>Abelian</strong> if commutative;<br /><strong>Cyclic</strong> if generated by <code>g</code>)</td>
-                    <td>Closure, Associativity, Identity (<code>e</code>), Inverse (<code>a⁻¹</code>). (+ Commutativity ⇒ Abelian)</td>
+                    <td><strong>Group</strong> <code>(G, •)</code><br />(<strong>Abelian</strong> if order doesn't matter;<br /><strong>Cyclic</strong> if 1 generator creates all elements)</td>
+                    <td>Closure, Associativity, Identity (<code>e</code>), Inverse (<code>a⁻¹</code>).<br />(+ Commutativity <code>a•b = b•a</code> makes it Abelian)</td>
                     <td>
-                      • <strong>Order of Group <code>|G|</code>:</strong> Number of elements in <code>G</code>.<br />
-                      • <strong>Order of Element <code>ord(a)</code>:</strong> Smallest positive integer <code>k</code> such that <code>aᵏ = e</code>.<br />
-                      • <strong>Lagrange's Theorem:</strong> In any finite group <code>G</code>, <code>ord(a)</code> always divides <code>|G|</code>!<br />
-                      • <strong>Generator (Primitive Root):</strong> An element <code>g</code> with <code>ord(g) = |G|</code> (used in Diffie-Hellman).
+                      • <strong>Order of Group <code>|G|</code>:</strong> Total number of items in set <code>G</code>.<br />
+                      • <strong>Order of Element <code>ord(a)</code>:</strong> Smallest positive power <code>k</code> such that <code>aᵏ = e</code>.<br />
+                      • <strong>Lagrange's Theorem:</strong> In any finite group <code>G</code>, <code>ord(a)</code> always divides <code>|G|</code> evenly!<br />
+                      • <strong>Generator (Primitive Root):</strong> An item <code>g</code> whose powers visit every item in <code>G</code>, so <code>ord(g) = |G|</code> (used in Diffie-Hellman).
                     </td>
                   </tr>
                   <tr>
                     <td><strong>Ring</strong> <code>(R, +, ×)</code><br />(Integral Domain if no zero divisors)</td>
                     <td><code>(R, +)</code> is Abelian Group; <code>×</code> is associative &amp; closed; Distributive laws hold.</td>
                     <td>
-                      • <strong>Zero Divisors:</strong> Non-zero <code>a, b ∈ R</code> with <code>a × b = 0</code> (e.g., <code>2 × 2 ≡ 0 mod 4</code>).<br />
+                      • <strong>Zero Divisors:</strong> Two non-zero numbers <code>a, b</code> in <code>R</code> whose product gives <code>0</code> (e.g., <code>2 × 2 = 4 ≡ 0 mod 4</code>).<br />
                       • <strong>Integral Domain:</strong> Commutative ring with unity <code>1</code> and <strong>NO zero divisors</strong>.<br />
                       • Example: <code>(Zₙ, +, ×)</code> for composite <code>n</code> is a commutative ring with unity, NOT an integral domain.
                     </td>
@@ -1592,9 +1770,9 @@
                     <td><strong>Field</strong> <code>(F, +, ×)</code><br />(Galois Field <code>GF(pⁿ)</code>)</td>
                     <td>Integral domain + every non-zero element has a <strong>multiplicative inverse</strong>.</td>
                     <td>
-                      • <strong>Existence Theorem:</strong> A finite field of order <code>q</code> exists <strong>if and only if <code>q = pⁿ</code></strong> (prime power).<br />
+                      • <strong>Existence Theorem:</strong> A finite field of size <code>q</code> exists <strong>if and only if <code>q = pⁿ</code></strong> (prime power).<br />
                       • <strong>Prime Field <code>GF(p) = Zₚ</code>:</strong> Integer arithmetic mod prime <code>p</code>.<br />
-                      • <strong>Extension Field <code>GF(2ⁿ)</code>:</strong> Polynomials of degree <code>&lt; n</code> over <code>GF(2)</code> modulo an irreducible polynomial of degree <code>n</code> (e.g., AES uses <code>GF(2⁸)</code> mod <code>x⁸+x⁴+x³+x+1</code>!).
+                      • <strong>Extension Field <code>GF(2ⁿ)</code>:</strong> Binary polynomials of degree <code>&lt; n</code> reduced modulo an unfactorable (irreducible) polynomial of degree <code>n</code> (e.g., AES uses <code>GF(2⁸)</code> mod <code>x⁸+x⁴+x³+x+1</code>!).
                     </td>
                   </tr>
                 </tbody>
@@ -1609,26 +1787,35 @@
                 (c) Multiply <code>(x² + 1) · (x² + x + 1)</code> in finite field <code>GF(2³)</code> using irreducible polynomial <code>P(x) = x³ + x + 1</code>.
               </div>
               <div class="step">
-                <strong>(a) Z₄ vs Z₅:</strong> In <code>Z₄</code>, <code>2 × 2 = 4 ≡ 0 (mod 4)</code>, so <code>2</code> is a zero divisor and lacks a multiplicative inverse (<code>Z₄</code> is only a Ring). In <code>Z₅</code>, <code>1⁻¹=1, 2⁻¹=3, 3⁻¹=2, 4⁻¹=4</code> — all non-zero elements are invertible, so <code>Z₅ = GF(5)</code> is a Field.
+                <strong>(a) Z₄ vs Z₅:</strong><br />
+                <span class="step-line">• In <code>Z₄ = {0, 1, 2, 3}</code>: <code>2 × 2 = 4 ≡ 0 (mod 4)</code>, so <code>2</code> is a zero divisor and has no inverse (<code>Z₄</code> is only a Ring).</span>
+                <span class="step-line">• In <code>Z₅ = {0, 1, 2, 3, 4}</code>: <code>1⁻¹ = 1</code>, <code>2⁻¹ = 3</code> (<code>2×3=6≡1</code>), <code>3⁻¹ = 2</code>, <code>4⁻¹ = 4</code> (<code>4×4=16≡1</code>).</span>
+                <span class="step-line">• Every non-zero element has a multiplicative inverse, so <code>Z₅ = GF(5)</code> is a Field.</span>
               </div>
               <div class="step">
                 <strong>(b) Element Orders in Z₇* (|Z₇*| = φ(7) = 6):</strong><br />
-                • <code>ord(1) = 1</code> (<code>1¹ = 1</code>)<br />
-                • <code>ord(2) = 3</code> (<code>2¹=2, 2²=4, 2³=8≡1</code>)<br />
-                • <code>ord(3) = 6</code> (<code>3¹=3, 3²=2, 3³=6, 3⁴=4, 3⁵=5, 3⁶=1</code>) → <strong>Generator!</strong><br />
-                • <code>ord(4) = 3</code> (<code>4¹=4, 4²=2, 4³=1</code>)<br />
-                • <code>ord(5) = 6</code> (<code>5¹=5, 5²=4, 5³=6, 5⁴=2, 5⁵=3, 5⁶=1</code>) → <strong>Generator!</strong><br />
-                • <code>ord(6) = 2</code> (<code>6¹=6, 6²=36≡1</code>)<br />
-                Notice every order (<code>1, 2, 3, 6</code>) divides <code>|Z₇*| = 6</code> (Lagrange's Theorem!).
+                <span class="step-line">• <code>ord(1) = 1</code> because <code>1¹ = 1</code></span>
+                <span class="step-line">• <code>ord(2) = 3</code> because <code>2¹ = 2, 2² = 4, 2³ = 8 ≡ 1 (mod 7)</code></span>
+                <span class="step-line">• <code>ord(3) = 6</code> because <code>3¹ = 3, 3² = 2, 3³ = 6, 3⁴ = 4, 3⁵ = 5, 3⁶ = 1 (mod 7)</code> → <strong>Generator!</strong></span>
+                <span class="step-line">• <code>ord(4) = 3</code> because <code>4¹ = 4, 4² = 2, 4³ = 1 (mod 7)</code></span>
+                <span class="step-line">• <code>ord(5) = 6</code> because <code>5¹ = 5, 5² = 4, 5³ = 6, 5⁴ = 2, 5⁵ = 3, 5⁶ = 1 (mod 7)</code> → <strong>Generator!</strong></span>
+                <span class="step-line">• <code>ord(6) = 2</code> because <code>6¹ = 6, 6² = 36 ≡ 1 (mod 7)</code></span>
+                <span class="step-line">Notice every order (<code>1, 2, 3, 6</code>) divides <code>|Z₇*| = 6</code> evenly (Lagrange's Theorem!).</span>
               </div>
               <div class="step">
                 <strong>(c) GF(2³) Multiplication mod (x³ + x + 1):</strong><br />
-                Over <code>GF(2)</code> (coefficients mod 2, so <code>+</code> is XOR and <code>1 + 1 = 0</code>):<br />
-                <code>(x² + 1)(x² + x + 1) = x⁴ + x³ + x² + x² + x + 1 = x⁴ + x³ + x + 1</code>.<br />
-                Since <code>x³ + x + 1 ≡ 0 ⇒ x³ ≡ x + 1</code> and <code>x⁴ = x·x³ ≡ x² + x</code>:<br />
-                Substitute: <code>(x² + x) + (x + 1) + x + 1 = x² + (x+x+x) + (1+1) = <strong>x² + x</strong></code> (binary <code>110</code>).
+                <span class="step-line">• In <code>GF(2)</code>, coefficients are binary bits (0 or 1), so adding two identical terms cancels them out (<code>1 + 1 = 0</code>, just like XOR).</span>
+                <span class="step-line">• Expand: <code>(x² + 1)(x² + x + 1) = x⁴ + x³ + x² + x² + x + 1</code></span>
+                <span class="step-line">• Cancel <code>x² + x² = 0</code>: leaves <code>x⁴ + x³ + x + 1</code></span>
+                <span class="step-line">• Since <code>x³ + x + 1 ≡ 0</code> (with <code>-1 ≡ +1</code> mod 2), we replace <code>x³</code> with <code>x + 1</code>, and <code>x⁴ = x·x³</code> with <code>x(x + 1) = x² + x</code>.</span>
+                <span class="step-line">• Substitute into <code>x⁴ + x³ + x + 1</code>: <code>(x² + x) + (x + 1) + x + 1</code></span>
+                <span class="step-line">• Cancel pairs (<code>x + x = 0</code> and <code>1 + 1 = 0</code>): leaves <code><strong>x² + x</strong></code> (binary <code>110</code>).</span>
               </div>
-              <div class="final-ans">(a) Z₄ Ring / Z₅ Field &nbsp;|&nbsp; (b) Generators of Z₇*: 3 and 5 &nbsp;|&nbsp; (c) GF(2³) product = x² + x (110₂)</div>
+              <div class="final-ans">
+                <div>(a) Z₄ is a Ring (not a Field); Z₅ is a Field GF(5)</div>
+                <div>(b) Generators of Z₇* = 3 and 5</div>
+                <div>(c) GF(2³) Product = x² + x (110₂)</div>
+              </div>
             </div>
           </article>
 
@@ -1657,17 +1844,21 @@
 
             <div class="formula">
               Initialize: r₁ = a, r₂ = b, s₁ = 1, s₂ = 0, t₁ = 0, t₂ = 1<br />
-              Loop while r₂ &gt; 0:<br />
-              &nbsp;&nbsp;q = ⌊r₁ / r₂⌋; &nbsp; r = r₁ - q·r₂; &nbsp; s = s₁ - q·s₂; &nbsp; t = t₁ - q·t₂<br />
-              &nbsp;&nbsp;Shift: (r₁,r₂) ← (r₂,r); &nbsp; (s₁,s₂) ← (s₂,s); &nbsp; (t₁,t₂) ← (t₂,t)<br />
-              End: gcd = r₁, &nbsp; s₁·a + t₁·b = r₁. &nbsp; If r₁ = 1, b⁻¹ mod a = (t₁ mod a + a) mod a.
+              While r₂ &gt; 0:<br />
+              &nbsp;&nbsp;q = ⌊r₁ / r₂⌋ &nbsp;(integer quotient rounded down)<br />
+              &nbsp;&nbsp;r = r₁ - q·r₂<br />
+              &nbsp;&nbsp;s = s₁ - q·s₂<br />
+              &nbsp;&nbsp;t = t₁ - q·t₂<br />
+              &nbsp;&nbsp;Shift left: r₁ ← r₂, r₂ ← r, &nbsp;s₁ ← s₂, s₂ ← s, &nbsp;t₁ ← t₂, t₂ ← t<br />
+              When r₂ = 0: gcd = r₁, and s₁·a + t₁·b = r₁<br />
+              If gcd = 1, then b⁻¹ mod a = t₁ (if t₁ is negative, add a until 0 ≤ t₁ &lt; a)
             </div>
 
             <h3>3. Solving General Linear Congruences: ax ≡ b (mod n)</h3>
             <ul>
               <li>Let <code>d = gcd(a, n)</code>.</li>
-              <li>If <code>d ∤ b</code> (does not divide <code>b</code>): <strong>No solution exists!</strong></li>
-              <li>If <code>d | b</code>: Exactly <strong><code>d</code> incongruent solutions</strong> exist mod <code>n</code>! Divide the entire congruence by <code>d</code>: <code>(a/d)x ≡ (b/d) (mod n/d)</code>, find unique <code>x₀</code> via modular inverse mod <code>(n/d)</code>, then generate all solutions: <strong><code>x₀ + k·(n/d)</code></strong> for <code>k = 0, 1, ..., d - 1</code>.</li>
+              <li>If <code>d</code> does <strong>NOT</strong> divide <code>b</code> evenly (written <code>d ∤ b</code>): <strong>No solution exists!</strong></li>
+              <li>If <code>d</code> divides <code>b</code> evenly (written <code>d | b</code>): Exactly <strong><code>d</code> distinct solutions</strong> exist mod <code>n</code>! Divide the entire congruence by <code>d</code>: <code>(a/d)x ≡ (b/d) (mod n/d)</code>, find unique <code>x₀</code> via modular inverse mod <code>(n/d)</code>, then generate all solutions: <strong><code>x₀ + k·(n/d)</code></strong> for <code>k = 0, 1, ..., d - 1</code>.</li>
             </ul>
 
             <div class="solved-box">
@@ -1692,10 +1883,15 @@
                 </div>
               </div>
               <div class="step">
-                <strong>Verify Bézout's Identity:</strong> <code>3(26) + (-7)(11) = 78 - 77 = 1</code> ✓.<br />
-                <strong>Normalize Inverse mod 26:</strong> <code>t₁ = -7 ≡ -7 + 26 = 19 (mod 26)</code>. Verify: <code>11 × 19 = 209 = 8×26 + 1 ≡ 1</code>.
+                <strong>Verify &amp; Normalize:</strong><br />
+                <span class="step-line">• Bézout check: <code>3(26) + (-7)(11) = 78 - 77 = 1</code> ✓</span>
+                <span class="step-line">• Since <code>t₁ = -7</code> is negative, add 26: <code>-7 + 26 = 19</code></span>
+                <span class="step-line">• Inverse check: <code>11 × 19 = 209 = 8 × 26 + 1 ≡ 1 (mod 26)</code> ✓</span>
               </div>
-              <div class="final-ans">s = 3, t = -7 &nbsp;|&nbsp; 11⁻¹ mod 26 = 19</div>
+              <div class="final-ans">
+                <div>Bézout Coefficients: s = 3, t = -7</div>
+                <div>Modular Inverse: 11⁻¹ mod 26 = 19</div>
+              </div>
             </div>
 
             <div class="solved-box">
@@ -1706,17 +1902,21 @@
               </div>
               <div class="step">
                 <strong>(a) Solve 14x ≡ 30 (mod 100):</strong><br />
-                1. Compute <code>d = gcd(14, 100) = 2</code>. Does <code>2 | 30</code>? Yes! So there are <strong>2 distinct solutions</strong> mod 100.<br />
-                2. Divide everything (including modulus) by 2: <code>7x ≡ 15 (mod 50)</code>.<br />
-                3. Find <code>7⁻¹ mod 50</code> via Euclid: <code>50 = 7×7 + 1 ⇒ 1 = 50 - 7×7 ⇒ 7⁻¹ ≡ -7 ≡ 43 (mod 50)</code>.<br />
-                4. First solution: <code>x₀ ≡ 43 × 15 = 645 ≡ 45 (mod 50)</code>.<br />
-                5. All solutions mod 100: <code>x₀ = 45</code> and <code>x₁ = 45 + (100/2) = 95</code>.<br />
-                <em>Check:</em> <code>14×45 = 630 ≡ 30 (mod 100)</code> ✓ and <code>14×95 = 1330 ≡ 30 (mod 100)</code> ✓.
+                <span class="step-line">1. Compute <code>d = gcd(14, 100) = 2</code>. Since <code>2</code> divides <code>30</code> evenly, there are <strong>2 distinct solutions</strong> mod 100.</span>
+                <span class="step-line">2. Divide everything (including the modulus 100) by 2: <code>7x ≡ 15 (mod 50)</code>.</span>
+                <span class="step-line">3. Find <code>7⁻¹ mod 50</code>: Since <code>50 = 7 × 7 + 1</code>, rearranging gives <code>(-7) × 7 ≡ 1 (mod 50)</code>, so <code>7⁻¹ = -7 + 50 = 43</code>.</span>
+                <span class="step-line">4. Multiply both sides by 43: <code>x₀ ≡ 43 × 15 = 645 ≡ 45 (mod 50)</code> (since <code>645 = 12×50 + 45</code>).</span>
+                <span class="step-line">5. Generate both solutions mod 100 by adding <code>n/d = 100/2 = 50</code>: <code>x₀ = 45</code> and <code>x₁ = 45 + 50 = 95</code>.</span>
+                <span class="step-line">• Verification: <code>14 × 45 = 630 ≡ 30 (mod 100)</code> ✓ and <code>14 × 95 = 1330 ≡ 30 (mod 100)</code> ✓.</span>
               </div>
               <div class="step">
-                <strong>(b) Non-Existence of 12⁻¹ mod 26:</strong> <code>gcd(12, 26) = 2 ≠ 1</code>, so <code>12x ≡ 1 (mod 26)</code> has zero solutions (<code>2 ∤ 1</code>).
+                <strong>(b) Non-Existence of 12⁻¹ mod 26:</strong><br />
+                <span class="step-line">Compute <code>gcd(12, 26) = 2 ≠ 1</code>. Since <code>2</code> does not divide <code>1</code>, <code>12x ≡ 1 (mod 26)</code> has no integer solution.</span>
               </div>
-              <div class="final-ans">(a) x ∈ {45, 95} mod 100 &nbsp;|&nbsp; (b) gcd(12, 26) = 2 ≠ 1 ⇒ No inverse</div>
+              <div class="final-ans">
+                <div>(a) All Solutions: x = 45 and x = 95 (mod 100)</div>
+                <div>(b) 12⁻¹ mod 26 does not exist because gcd(12, 26) = 2 ≠ 1</div>
+              </div>
             </div>
           </article>
 
@@ -1744,49 +1944,78 @@
             </ul>
 
             <h3>2. Euler's Phi-Function (Totient) <code>φ(n)</code></h3>
-            <p><code>φ(n) = |Zₙ*|</code> = count of positive integers <code>≤ n</code> coprime to <code>n</code>.</p>
+            <p><code>φ(n)</code> counts how many numbers from <code>1</code> to <code>n</code> share no common factor with <code>n</code> (this equals the size of <code>Zₙ*</code>).</p>
             <div class="formula">
-              1. φ(1) = 1 &nbsp;&nbsp;|&nbsp;&nbsp; 2. Prime p: φ(p) = p - 1<br />
+              1. Base case: φ(1) = 1<br />
+              2. Prime p: φ(p) = p - 1<br />
               3. Prime power pᵏ: φ(pᵏ) = pᵏ - pᵏ⁻¹ = pᵏ(1 - 1/p) &nbsp;(multiples of p among 1..pᵏ are pᵏ⁻¹)<br />
-              4. Multiplicativity (if gcd(m, n) = 1): φ(m·n) = φ(m)·φ(n) &nbsp;⇒&nbsp; RSA: φ(p·q) = (p-1)(q-1)<br />
-              5. General Prime Factorization n = ∏ pᵢᵉⁱ: &nbsp; φ(n) = n · ∏ (1 - 1/pᵢ)
+              4. Multiplicativity (when gcd(m, n) = 1): φ(m·n) = φ(m)·φ(n) &nbsp;⇒&nbsp; For RSA (n = p·q): φ(p·q) = (p-1)(q-1)<br />
+              5. General formula for prime factorization n = p₁ᵉ¹ · p₂ᵉ² · ...: &nbsp; φ(n) = n · (1 - 1/p₁) · (1 - 1/p₂) · ...
             </div>
 
             <h3>3. Euler's Theorem &amp; Coprime Precondition Trap</h3>
             <div class="formula">
-              If gcd(a, n) = 1: &nbsp;&nbsp; a^φ(n) ≡ 1 (mod n) &nbsp;&nbsp;⇒&nbsp;&nbsp; aᵏ ≡ a^(k mod φ(n)) (mod n)
+              If gcd(a, n) = 1:<br />
+              &nbsp;&nbsp;a^φ(n) ≡ 1 (mod n)<br />
+              Therefore, we can shrink huge exponents k:<br />
+              &nbsp;&nbsp;aᵏ ≡ a^(k mod φ(n)) (mod n)
             </div>
             <div class="exam-box">
               <strong class="box-head">Crucial Exam Warning — When gcd(a, n) ≠ 1!</strong>
-              You CANNOT write <code>aᵏ ≡ a^(k mod φ(n)) (mod n)</code> if <code>gcd(a, n) ≠ 1</code>!
+              You CANNOT shrink exponents using <code>k mod φ(n)</code> if <code>gcd(a, n) ≠ 1</code>!
               For example, <code>6¹⁰⁰ mod 10</code>: blindly computing <code>6^(100 mod 4) = 6⁰ = 1</code> gives the <strong>WRONG answer</strong> because <code>gcd(6, 10) = 2 ≠ 1</code>! (True value: <code>6ⁿ ≡ 6 mod 10</code> for all <code>n ≥ 1</code>!)
             </div>
 
             <div class="solved-box">
               <div class="solved-head">Solved Example 1.12 — Totient Calculations φ(n)</div>
               <div class="solved-problem">
-                Compute <code>φ(35)</code>, <code>φ(240)</code>, and <code>φ(1000)</code>. Also verify Euler's Divisor Sum Identity <code>∑_{d|12} φ(d) = 12</code>.
+                Compute <code>φ(35)</code>, <code>φ(240)</code>, and <code>φ(1000)</code>. Also verify Euler's Divisor Sum Identity: the sum of <code>φ(d)</code> over all divisors <code>d</code> of 12 equals 12.
               </div>
               <div class="step">
-                • <code>φ(35) = φ(5×7) = (5-1)(7-1) = 24</code>.<br />
-                • <code>φ(240) = φ(2⁴×3×5) = (16-8)×2×4 = 64</code>.<br />
-                • <code>φ(1000) = φ(2³×5³) = 1000(1 - 1/2)(1 - 1/5) = 400</code>.<br />
-                • Divisors of 12 are <code>1, 2, 3, 4, 6, 12</code>: <code>φ(1)+φ(2)+φ(3)+φ(4)+φ(6)+φ(12) = 1+1+2+2+2+4 = 12</code> ✓.
+                <span class="step-line">• <code>φ(35) = φ(5 × 7) = (5 - 1)(7 - 1) = 4 × 6 = 24</code></span>
+                <span class="step-line">• <code>φ(240) = φ(2⁴ × 3 × 5) = (16 - 8) × 2 × 4 = 8 × 2 × 4 = 64</code></span>
+                <span class="step-line">• <code>φ(1000) = φ(2³ × 5³) = 1000 × (1 - 1/2) × (1 - 1/5) = 1000 × (1/2) × (4/5) = 400</code></span>
+                <span class="step-line">• Divisors of 12 are <code>1, 2, 3, 4, 6, 12</code>:</span>
+                <span class="step-line">&nbsp;&nbsp;<code>φ(1) + φ(2) + φ(3) + φ(4) + φ(6) + φ(12) = 1 + 1 + 2 + 2 + 2 + 4 = 12</code> ✓</span>
               </div>
-              <div class="final-ans">φ(35) = 24 &nbsp;|&nbsp; φ(240) = 64 &nbsp;|&nbsp; φ(1000) = 400</div>
+              <div class="final-ans">
+                <div>φ(35) = 24</div>
+                <div>φ(240) = 64</div>
+                <div>φ(1000) = 400</div>
+              </div>
             </div>
 
             <div class="solved-box">
               <div class="solved-head">Solved Example 1.13 — Fermat's Little Theorem &amp; Pseudoprime Counterexample</div>
               <div class="solved-problem">
-                (a) Find <code>3²⁰¹ mod 11</code>. &nbsp; (b) Find <code>5⁻¹ mod 13</code> via FLT. &nbsp; (c) Show <code>2³⁴⁰ ≡ 1 (mod 341)</code> even though <code>341 = 11 × 31</code> is composite!
+                (a) Find <code>3²⁰¹ mod 11</code>.<br />
+                (b) Find <code>5⁻¹ mod 13</code> via Fermat's Little Theorem.<br />
+                (c) Show <code>2³⁴⁰ ≡ 1 (mod 341)</code> even though <code>341 = 11 × 31</code> is composite!
               </div>
               <div class="step">
-                <strong>(a) 3²⁰¹ mod 11:</strong> Prime <code>p=11, gcd(3,11)=1 ⇒ 3¹⁰ ≡ 1 (mod 11)</code>. Since <code>201 = 10×20 + 1</code>, <code>3²⁰¹ ≡ (3¹⁰)²⁰·3¹ ≡ 3 (mod 11)</code>.<br />
-                <strong>(b) 5⁻¹ mod 13:</strong> <code>5⁻¹ ≡ 5¹¹ = (5²)⁵·5 ≡ (25)⁵·5 ≡ (-1)⁵·5 = -5 ≡ 8 (mod 13)</code>.<br />
-                <strong>(c) Pseudoprime Check:</strong> Notice <code>2¹⁰ = 1024 = 3×341 + 1 ≡ 1 (mod 341)</code>. Therefore <code>2³⁴⁰ = (2¹⁰)³⁴ ≡ 1³⁴ = 1 (mod 341)</code>, proving <code>341</code> fools the base-2 Fermat test!
+                <strong>(a) Find 3²⁰¹ mod 11:</strong><br />
+                <span class="step-line">• Since <code>p = 11</code> is prime and <code>gcd(3, 11) = 1</code>, Fermat's Little Theorem gives <code>3¹⁰ ≡ 1 (mod 11)</code>.</span>
+                <span class="step-line">• Split exponent 201 by 10: <code>201 = 10 × 20 + 1</code>.</span>
+                <span class="step-line">• Therefore: <code>3²⁰¹ = (3¹⁰)²⁰ × 3¹ ≡ 1²⁰ × 3 = 3 (mod 11)</code>.</span>
               </div>
-              <div class="final-ans">(a) 3 &nbsp;|&nbsp; (b) 8 &nbsp;|&nbsp; (c) 2³⁴⁰ ≡ 1 (mod 341) — Composite Pseudoprime!</div>
+              <div class="step">
+                <strong>(b) Find 5⁻¹ mod 13 via FLT (using a⁻¹ ≡ aᵖ⁻² mod p):</strong><br />
+                <span class="step-line">• Here <code>p = 13</code>, so <code>5⁻¹ ≡ 5¹³⁻² = 5¹¹ (mod 13)</code>.</span>
+                <span class="step-line">• Notice <code>5² = 25 = 2 × 13 - 1 ≡ -1 (mod 13)</code>.</span>
+                <span class="step-line">• Rewrite <code>5¹¹ = (5²)⁵ × 5 ≡ (-1)⁵ × 5 = -5 ≡ -5 + 13 = 8 (mod 13)</code>.</span>
+                <span class="step-line">• Check: <code>5 × 8 = 40 = 3 × 13 + 1 ≡ 1 (mod 13)</code> ✓.</span>
+              </div>
+              <div class="step">
+                <strong>(c) Pseudoprime Check on n = 341 (= 11 × 31):</strong><br />
+                <span class="step-line">• Notice <code>2¹⁰ = 1024 = 3 × 341 + 1 ≡ 1 (mod 341)</code>.</span>
+                <span class="step-line">• Raising both sides to power 34: <code>2³⁴⁰ = (2¹⁰)³⁴ ≡ 1³⁴ = 1 (mod 341)</code>.</span>
+                <span class="step-line">• This proves composite number <code>341</code> fools the base-2 Fermat primality test!</span>
+              </div>
+              <div class="final-ans">
+                <div>(a) 3²⁰¹ mod 11 = 3</div>
+                <div>(b) 5⁻¹ mod 13 = 8</div>
+                <div>(c) 2³⁴⁰ ≡ 1 (mod 341) — Composite Pseudoprime!</div>
+              </div>
             </div>
 
             <div class="solved-box">
@@ -1797,11 +2026,32 @@
                 (c) Evaluate <code>6¹⁰⁰ mod 10</code> (where <code>gcd(6, 10) ≠ 1</code>!).
               </div>
               <div class="step">
-                <strong>(a) 7¹⁰⁰¹ mod 100:</strong> <code>gcd(7, 100)=1</code>; <code>φ(100) = 100(1/2)(4/5) = 40</code>. Thus <code>7⁴⁰ ≡ 1 (mod 100)</code>. <code>1001 = 40×25 + 1 ⇒ 7¹⁰⁰¹ ≡ 7¹ = 07 (mod 100)</code>.<br />
-                <strong>(b) 3¹⁰⁰ mod 28:</strong> <code>gcd(3, 28)=1</code>; <code>φ(28) = φ(4)×φ(7) = 2×6 = 12</code>. <code>100 = 12×8 + 4 ⇒ 3¹⁰⁰ ≡ 3⁴ = 81 ≡ 25 (mod 28)</code>.<br />
-                <strong>(c) Non-Coprime Case 6¹⁰⁰ mod 10:</strong> Since <code>gcd(6, 10) = 2 ≠ 1</code>, split via Chinese Remainder mod 2 and mod 5 (or check powers directly): <code>6¹ = 6, 6² = 36 ≡ 6, 6³ ≡ 6</code>... Every positive power of 6 ends in 6!
+                <strong>(a) Find 7¹⁰⁰¹ mod 100:</strong><br />
+                <span class="step-line">• Check coprime condition: <code>gcd(7, 100) = 1</code> ✓.</span>
+                <span class="step-line">• Compute <code>φ(100) = 100 × (1 - 1/2) × (1 - 1/5) = 40</code>.</span>
+                <span class="step-line">• By Euler's Theorem: <code>7⁴⁰ ≡ 1 (mod 100)</code>.</span>
+                <span class="step-line">• Split exponent 1001 by 40: <code>1001 = 40 × 25 + 1</code>.</span>
+                <span class="step-line">• Thus <code>7¹⁰⁰¹ = (7⁴⁰)²⁵ × 7¹ ≡ 1 × 7 = 07 (mod 100)</code>.</span>
               </div>
-              <div class="final-ans">(a) 07 &nbsp;|&nbsp; (b) 25 &nbsp;|&nbsp; (c) 6 (NOT 1!)</div>
+              <div class="step">
+                <strong>(b) Evaluate 3¹⁰⁰ mod 28:</strong><br />
+                <span class="step-line">• Check coprime condition: <code>gcd(3, 28) = 1</code> ✓.</span>
+                <span class="step-line">• Compute <code>φ(28) = φ(4) × φ(7) = 2 × 6 = 12</code>.</span>
+                <span class="step-line">• By Euler's Theorem: <code>3¹² ≡ 1 (mod 28)</code>.</span>
+                <span class="step-line">• Split exponent 100 by 12: <code>100 = 12 × 8 + 4</code>.</span>
+                <span class="step-line">• Thus <code>3¹⁰⁰ ≡ 3⁴ = 81 mod 28 = 25</code> (since <code>28 × 2 = 56</code>, and <code>81 - 56 = 25</code>).</span>
+              </div>
+              <div class="step">
+                <strong>(c) Non-Coprime Case 6¹⁰⁰ mod 10:</strong><br />
+                <span class="step-line">• Since <code>gcd(6, 10) = 2 ≠ 1</code>, Euler's exponent reduction does NOT apply!</span>
+                <span class="step-line">• Inspect pattern directly: <code>6¹ = 6</code>, <code>6² = 36 ≡ 6 (mod 10)</code>, <code>6³ = 216 ≡ 6 (mod 10)</code>...</span>
+                <span class="step-line">• Every positive power of 6 ends in the digit <code>6</code>!</span>
+              </div>
+              <div class="final-ans">
+                <div>(a) Last two digits of 7¹⁰⁰¹ = 07</div>
+                <div>(b) 3¹⁰⁰ mod 28 = 25</div>
+                <div>(c) 6¹⁰⁰ mod 10 = 6 (NOT 1!)</div>
+              </div>
             </div>
           </article>
 
