@@ -665,8 +665,7 @@
             </div>
 
             <div class="callout simple-box">
-              <span class="callout-head">How Unit 4 Connects Protocol Weaknesses to Defensive Engineering</span>
-              Units 1–3 built strong mathematical locks (AES, RSA, SHA-256, DSA, X.509). Yet real internet failures happen when attackers bypass mathematics altogether—tricking unauthenticated local LAN protocols (Layer 2 ARP), flooding resource queues (Layer 3/4 DoS), abusing parser trust boundaries (Layer 7 HTTP/SQLi/CSRF), deceiving humans (Social Engineering/Phishing), or measuring physical power and timing leaks on hardware (Side-Channel Attacks). Unit 4 studies every mechanism and its standardized defensive countermeasure bottom-up.
+              <span class="callout-head">How Unit 4 Connects Protocol Weaknesses to Defensive Engineering</span> Units 1–3 built strong maths-based locks (AES, RSA, SHA-256, DSA, X.509). But real internet attacks often skip the maths. They trick local-network protocols that do no checking (Layer 2 ARP), flood queues until services run out of resources (Layer 3/4 DoS), abuse how websites trust input (Layer 7 HTTP/SQLi/CSRF), fool people (Social Engineering/Phishing), or measure power and timing leaks from hardware (Side-Channel Attacks). Unit 4 studies each attack and its standard defence, starting from the bottom layer and moving up.
             </div>
 
             <h3>Syllabus-to-Part Mapping</h3>
@@ -703,8 +702,7 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              An internet message travels like an international parcel wrapped in nested envelopes: a street label for the local building guard (Layer 2 MAC), a city postal code (Layer 3 IP), a signed delivery receipt (Layer 4 TCP), and the sealed letter inside (Layer 7 HTTP). Early internet engineers designed most outer envelopes assuming cooperative users rather than adversaries—meaning cryptographic defenses from Units 1–3 only protect the layers explicitly configured to verify them.
+              <span class="callout-head">Beginner Analogy</span> An internet message travels like a parcel in nested envelopes: a street label for the local building guard (Layer 2 MAC), a city postal code (Layer 3 IP), a signed delivery receipt (Layer 4 TCP), and the sealed letter inside (Layer 7 HTTP). The early internet was designed for cooperative users, not attackers. So the cryptographic defences from Units 1–3 protect only the layers that are set up to check them.
             </div>
 
             <div class="callout remember-box">
@@ -787,16 +785,15 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              An office mail sorter normally drops each letter strictly into the right desk tray (switch CAM table). If someone floods the sorter with thousands of fake employee badges until its desk list overflows (<strong>MAC Flooding</strong>), the overwhelmed sorter dumps all mail onto a public table where anyone can read every letter (<strong>Passive Sniffing</strong>). Alternatively, in <strong>ARP Poisoning</strong>, a dishonest insider repeatedly announces over the intercom that the gateway manager moved to their own desk—causing everyone's messages to route silently through the insider's inbox.
+              <span class="callout-head">Beginner Analogy</span> An office mail sorter normally puts each letter in the right desk tray (the switch's CAM table). If someone floods the sorter with thousands of fake employee badges until its list is full (<strong>MAC Flooding</strong>), the sorter gives up and dumps all the mail on a public table where anyone can read it (<strong>Passive Sniffing</strong>). In <strong>ARP Poisoning</strong>, a dishonest insider keeps announcing over the intercom that the gateway manager has moved to their desk, so everyone's messages quietly go through the insider's inbox.
             </div>
 
             <h3>2. Formal Definitions</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Packet Sniffer:</strong> A hardware or software monitor placing a Network Interface Card (NIC) into <em>promiscuous mode</em> so it captures all visible link-layer frames rather than discarding frames addressed to other MAC destinations.</span>
-              <span class="step-line">• <strong>MAC Flooding:</strong> A Layer-2 denial/downgrade attack that overflows an Ethernet switch's finite <em>Content Addressable Memory (CAM) table</em> using thousands of spoofed source MAC addresses, forcing the switch into fail-open broadcast mode (acting like a shared hub).</span>
-              <span class="step-line">• <strong>ARP Poisoning (ARP Spoofing):</strong> A stateless Layer-2 spoofing attack transmitting forged ARP Reply frames associating the attacker's MAC address with a victim host or default gateway's IP address, establishing a Man-in-the-Middle (MITM) path on a switched LAN.</span>
+              <span class="step-line">• <strong>Packet Sniffer:</strong> A hardware or software tool that puts a Network Interface Card (NIC) into <em>promiscuous mode</em>, so it captures all frames it can see instead of ignoring frames meant for other MAC addresses.</span>
+              <span class="step-line">• <strong>MAC Flooding:</strong> A Layer-2 attack that fills an Ethernet switch's limited <em>Content Addressable Memory (CAM) table</em> with thousands of fake source MAC addresses. The switch then "fails open" and broadcasts every frame to all ports, like a hub.</span>
+              <span class="step-line">• <strong>ARP Poisoning (ARP Spoofing):</strong> A Layer-2 attack that sends fake ARP Reply messages linking the attacker's MAC address to a victim's or the default gateway's IP address. This creates a Man-in-the-Middle (MITM) path on a switched LAN.</span>
             </div>
 
             <h3>3. Key Terms Table</h3>
@@ -866,9 +863,9 @@
 
             <h3>5. Step-by-Step Mechanisms &amp; Mitigations</h3>
             <ol>
-              <li><strong>Switch Passive Isolation Bypass (MAC Flooding):</strong> Switch learns <code>(MAC_src, Port)</code> on every incoming frame up to fixed CAM capacity C. Flooding &gt; C unique synthetic source MACs evicts legitimate host entries, forcing unicast frames to flood all VLAN ports where a passive sniffer captures unencrypted traffic.</li>
-              <li><strong>ARP Poisoning Flow:</strong> ARP has zero cryptographic authentication or stateful request tracking—hosts overwrite their ARP cache upon receiving an unsolicited ("gratuitous") ARP Reply. Poisoning both victim (<code>IP_GW → MAC_Att</code>) and gateway (<code>IP_Victim → MAC_Att</code>) with IP forwarding enabled creates silent interception.</li>
-              <li><strong>Standard Defenses:</strong> Enable <strong>Switch Port Security</strong> (restrict max MACs per access port, e.g., 1–2), enable <strong>DHCP Snooping + Dynamic ARP Inspection (DAI)</strong> (switch drops any ARP packet whose IP-to-MAC tuple mismatches the verified DHCP binding table), deploy <strong>IEEE 802.1X</strong> port authentication, and encrypt all sessions end-to-end (<strong>TLS / SSH</strong>) so sniffed bytes yield only ciphertext.</li>
+              <li><strong>Switch Isolation Bypass (MAC Flooding):</strong> A switch learns <code>(MAC_src, Port)</code> from every incoming frame, up to a fixed CAM size C. Sending more than C unique fake source MACs pushes out the real entries. The switch then floods unicast frames to all ports in the VLAN, and a passive sniffer can capture unencrypted traffic.</li>
+              <li><strong>ARP Poisoning Flow:</strong> ARP has no authentication and does not track requests. Hosts overwrite their ARP cache when they receive an unrequested ("gratuitous") ARP Reply. Poisoning both the victim (<code>IP_GW → MAC_Att</code>) and the gateway (<code>IP_Victim → MAC_Att</code>) with IP forwarding turned on gives the attacker silent interception.</li>
+              <li><strong>Standard Defences:</strong> Turn on <strong>Switch Port Security</strong> (limit the MACs per access port, e.g. 1–2). Use <strong>DHCP Snooping + Dynamic ARP Inspection (DAI)</strong> (the switch drops any ARP packet whose IP-to-MAC pair does not match the trusted DHCP table). Use <strong>IEEE 802.1X</strong> port authentication. Encrypt sessions end to end (<strong>TLS / SSH</strong>) so a sniffer sees only ciphertext.</li>
             </ol>
 
             <h3>6. Formula Block (CAM Exhaustion Timing)</h3>
@@ -939,16 +936,15 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              <strong>Spoofing</strong> is writing a victim's return address on thousands of fake mail-order catalogs so every warehouse mails heavy packages back to the victim's porch. <strong>Denial of Service (DoS)</strong> happens when malicious callers fill every customer service hold line simultaneously and never answer (<strong>SYN Flood</strong>) or send hundreds of automated delivery trucks to block a restaurant doorway (<strong>DDoS Reflection-Amplification</strong>) so legitimate customers cannot enter.
+              <span class="callout-head">Beginner Analogy</span> <strong>Spoofing</strong> is like writing a victim's return address on thousands of fake mail-order forms, so warehouses send heavy parcels to the victim's door. <strong>Denial of Service (DoS)</strong> is like callers filling every customer-service line and never answering (<strong>SYN Flood</strong>), or hundreds of trucks blocking a restaurant door (<strong>DDoS Reflection-Amplification</strong>), so real customers cannot get in.
             </div>
 
             <h3>2. Formal Definitions &amp; Spoofing Taxonomy</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Spoofing:</strong> Falsifying identity attributes in network headers or application fields (such as Source IP address, MAC address, DNS record, or email <code>From</code> header) to evade filtering, impersonate a trusted peer, or redirect replies toward a victim.</span>
-              <span class="step-line">• <strong>Denial of Service (DoS) &amp; DDoS:</strong> An active availability attack attempting to exhaust target bandwidth, memory, CPU, or connection-state tables so legitimate users are denied access; <em>Distributed DoS (DDoS)</em> coordinates floods simultaneously from thousands of compromised hosts (a <em>botnet</em>).</span>
-              <span class="step-line">• <strong>SYN Cookie:</strong> A stateless TCP defense (RFC 4987) that avoids allocating Transmission Control Block (TCB) kernel memory on incoming <code>SYN</code> packets by cryptographically encoding connection parameters inside the Initial Sequence Number (<code>ISN</code>) of <code>SYN-ACK</code>.</span>
+              <span class="step-line">• <strong>Spoofing:</strong> Faking identity details in network headers or application fields (such as the source IP address, MAC address, DNS record or email <code>From</code> header) to avoid filters, pretend to be a trusted peer, or send replies to a victim.</span>
+              <span class="step-line">• <strong>Denial of Service (DoS) &amp; DDoS:</strong> An attack on availability that uses up the target's bandwidth, memory, CPU or connection tables so real users are refused. <em>Distributed DoS (DDoS)</em> sends the flood from thousands of hacked machines at once (a <em>botnet</em>).</span>
+              <span class="step-line">• <strong>SYN Cookie:</strong> A TCP defence (RFC 4987) that avoids reserving kernel memory (the Transmission Control Block, TCB) for each incoming <code>SYN</code> packet. Instead, it encodes the connection details inside the Initial Sequence Number (<code>ISN</code>) of the <code>SYN-ACK</code>.</span>
             </div>
 
             <h3>3. Taxonomy of DoS / DDoS &amp; Spoofing Attacks</h3>
@@ -1024,9 +1020,7 @@
 
             <h3>5. Formula Block</h3>
             <div class="formula">
-              SYN Sustained Saturation = Q<sub>backlog</sub> / T<sub>timeout</sub> &nbsp;(SYN/s) &nbsp;&nbsp;|&nbsp;&nbsp; Burst Fill Time = Q<sub>backlog</sub> / R<sub>syn</sub> &nbsp;(s)<br />
-              UDP Amplification Factor (A) = Response_Bytes / Request_Bytes &nbsp;&nbsp;|&nbsp;&nbsp; Victim Load = Upload_Rate × A<br /><br />
-              <strong>In Simple Words:</strong> A server's tiny half-open waiting queue (<code>Q<sub>backlog</sub></code>) stays clogged if new fake SYNs refill slots just as fast as old entries time out! Meanwhile, UDP amplification sends tiny fake requests whose huge replies bounce onto the victim (<code>A</code> times larger!).
+              SYN Sustained Saturation = Q<sub>backlog</sub> / T<sub>timeout</sub> &nbsp;(SYN/s) &nbsp;&nbsp;|&nbsp;&nbsp; Burst Fill Time = Q<sub>backlog</sub> / R<sub>syn</sub> &nbsp;(s)<br /> UDP Amplification Factor (A) = Response_Bytes / Request_Bytes &nbsp;&nbsp;|&nbsp;&nbsp; Victim Load = Upload_Rate × A<br /><br /> <strong>In Simple Words:</strong> A server has only a small waiting queue (<code>Q<sub>backlog</sub></code>) for half-open connections. If fake SYNs fill the slots as fast as old ones time out, the queue stays full. With UDP amplification, the attacker sends tiny fake requests and the huge replies go to the victim (<code>A</code> times bigger).
             </div>
 
             <h3>6. Solved Examples (E3 – E4)</h3>
@@ -1091,17 +1085,16 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              The <strong>Domain Name System (DNS)</strong> acts like the internet's phonebook, converting human names (<code>bank.example</code>) into IP addresses. Traditional DNS lookups happened over unencrypted, unsigned UDP postcards numbered with a tiny 16-bit ticket ID. If an imposter floods the local receptionist with forged reply postcards guessing the ticket number BEFORE the genuine directory replies, the receptionist caches the bogus IP address for hours—quietly misrouting every employee in the building!
+              <span class="callout-head">Beginner Analogy</span> The <strong>Domain Name System (DNS)</strong> is the internet's phonebook. It turns names (<code>bank.example</code>) into IP addresses. Old DNS lookups used plain, unsigned UDP "postcards" with a small 16-bit ticket number. If an attacker floods the local receptionist with fake reply postcards guessing that number BEFORE the real answer arrives, the receptionist remembers the fake IP address for hours and sends every employee to the wrong place.
             </div>
 
             <h3>2. Formal Definitions</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>DNS Cache Poisoning (DNS Spoofing):</strong> An active integrity attack injecting forged DNS resource records (typically via spoofed UDP replies guessing Transaction ID and UDP port) into a recursive resolver's cache so subsequent queries return attacker-chosen IP addresses.</span>
-              <span class="step-line">• <strong>Kaminsky Attack:</strong> An optimization (2008) where the attacker queries random nonexistent subdomains (<code>rnd123.example.com</code>), bypassing cached domain TTL restrictions and poisoning the parent zone's authoritative Nameserver (<code>NS</code>) glue record across repeated races.</span>
+              <span class="step-line">• <strong>DNS Cache Poisoning (DNS Spoofing):</strong> An attack that puts forged DNS records into a resolver's cache (usually by sending fake UDP replies that guess the Transaction ID and UDP port). Later queries then return the attacker's IP address.</span>
+              <span class="step-line">• <strong>Kaminsky Attack:</strong> A faster method (2008). The attacker asks for random non-existent subdomains (<code>rnd123.example.com</code>), which avoids the cache time limit, and keeps racing to poison the parent zone's Nameserver (<code>NS</code>) glue record.</span>
               <span class="step-line">• <strong>DNSSEC (DNS Security Extensions):</strong> Cryptographic extension to DNS attaching digital signatures (<code>RRSIG</code>) to DNS record sets verified along a parent-to-child chain of trust (<code>DS</code> + <code>DNSKEY</code> keys up to the Root Zone).</span>
-              <span class="step-line">• <strong>DNS Tunneling &amp; DNS Hijacking:</strong> Hijacking steals registrar/router credentials to alter domain <code>NS</code> records directly; DNS Tunneling encodes hidden payloads inside DNS <code>TXT</code> or subdomain labels to bypass strict firewalls.</span>
+              <span class="step-line">• <strong>DNS Tunneling &amp; DNS Hijacking:</strong> Hijacking steals registrar or router logins to change the domain's <code>NS</code> records directly. DNS Tunneling hides data inside DNS <code>TXT</code> records or subdomain names to sneak past strict firewalls.</span>
             </div>
 
             <h3>3. Diagram: DNS Cache Poisoning Race vs. DNSSEC Verification Chain</h3>
@@ -1205,8 +1198,7 @@
             </details>
 
             <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (Part 3)</span>
-              In any 10-mark DNS attack answer, distinguish 4 variants (Cache Poisoning/Kaminsky, DNS Amplification, DNS Hijacking, DNS Tunneling), draw <strong>Fig 3.1 (Poisoning Race + DNSSEC <code>DS</code>/<code>RRSIG</code> Chain)</strong>, show why 16-bit TXID fails via probability (<code>E5</code>), and emphasize BOTH DNSSEC (authenticity) and DoT/DoH (encryption).
+              <span class="callout-head">Exam Tip (Part 3)</span> In any 10-mark DNS attack answer, explain the 4 types (Cache Poisoning/Kaminsky, DNS Amplification, DNS Hijacking, DNS Tunneling), draw <strong>Fig 3.1 (Poisoning Race + DNSSEC <code>DS</code>/<code>RRSIG</code> Chain)</strong>, show with probability why a 16-bit TXID is weak (<code>E5</code>), and stress BOTH DNSSEC (proves the answer is genuine) and DoT/DoH (encrypts the query).
             </div>
 
             <div class="callout mistake-box">
@@ -1229,17 +1221,16 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              Because HTTP forgets every visitor between page clicks, websites hand out a secret digital wristband (a <strong>Session ID Cookie</strong>) right after login so subsequent clicks remain signed in. <strong>Session Hijacking</strong> is stealing, predicting, or planting someone else's wristband so the server confuses the thief with the logged-in owner; meanwhile <strong>HTTP Attacks</strong> abuse mismatches in how web proxies and backend servers slice, frame, or reflect HTTP headers and HTML markup.
+              <span class="callout-head">Beginner Analogy</span> HTTP forgets visitors between clicks, so a website gives you a secret digital wristband (a <strong>Session ID Cookie</strong>) after login to keep you signed in. <strong>Session Hijacking</strong> is stealing, guessing or planting someone else's wristband so the server mistakes the thief for the real user. <strong>HTTP Attacks</strong> take advantage of proxies and back-end servers reading HTTP headers and HTML differently.
             </div>
 
             <h3>2. Formal Definitions</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Session Hijacking:</strong> Exploitation of a valid web or transport session mechanism (by sniffing, predicting, fixing, or stealing a Session Token or TCP sequence number) to gain unauthorized authenticated access without supplying credentials.</span>
-              <span class="step-line">• <strong>Session Fixation:</strong> Variant in which an attacker supplies a known Session ID to a victim before login, and the vulnerable server preserves that same pre-login Session ID after authentication instead of rotating it.</span>
+              <span class="step-line">• <strong>Session Hijacking:</strong> Taking over a valid web or network session (by sniffing, guessing, fixing or stealing a Session Token or TCP sequence number) to get access without knowing the password.</span>
+              <span class="step-line">• <strong>Session Fixation:</strong> The attacker gives the victim a Session ID they already know before login. A weak server keeps the same ID after login instead of changing it.</span>
               <span class="step-line">• <strong>HTTP Request Smuggling:</strong> Protocol-parsing desynchronization attack where a front-end reverse proxy and a back-end origin server disagree on HTTP/1.1 message boundaries (<code>Content-Length</code> vs. <code>Transfer-Encoding</code>), causing one request's trailing bytes to prefix the next user's request.</span>
-              <span class="step-line">• <strong>Cross-Site Scripting (XSS) &amp; Clickjacking (HTTP Application Attacks):</strong> <em>XSS</em> occurs when an application renders unencoded user input inside HTML/DOM scripts capable of reading non-<code>HttpOnly</code> session cookies; <em>Clickjacking</em> overlays invisible iframes to hijack button clicks.</span>
+              <span class="step-line">• <strong>Cross-Site Scripting (XSS) &amp; Clickjacking (HTTP Application Attacks):</strong> <em>XSS</em> happens when a site shows user input without encoding it, so injected scripts can read session cookies that are not <code>HttpOnly</code>. <em>Clickjacking</em> hides an invisible iframe over a page to steal button clicks.</span>
             </div>
 
             <h3>3. HTTP Attack &amp; Session Hijacking Mechanisms + Countermeasures</h3>
@@ -1348,8 +1339,7 @@
             </details>
 
             <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (Part 4)</span>
-              When writing a 10-mark Session Hijacking + HTTP Attacks answer, cover the 3 cookie security flags (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>), explain Session Fixation + CSPRNG token entropy (<code>E7</code>), draw <strong>Fig 4.1</strong>, and distinguish <code>HTTP Request Smuggling</code>, <code>CRLF Splitting</code>, <code>Clickjacking</code>, and <code>XSS</code> defenses cleanly.
+              <span class="callout-head">Exam Tip (Part 4)</span> In a 10-mark Session Hijacking + HTTP Attacks answer, cover the 3 cookie flags (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>), explain Session Fixation and why random session tokens (CSPRNG) matter (<code>E7</code>), draw <strong>Fig 4.1</strong>, and clearly separate the defences for <code>HTTP Request Smuggling</code>, <code>CRLF Splitting</code>, <code>Clickjacking</code> and <code>XSS</code>.
             </div>
 
             <div class="callout mistake-box">
@@ -1372,17 +1362,16 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              <strong>CSRF (Cross-Site Request Forgery)</strong> is like mailing a bank withdrawal slip to a victim's browser: because browsers automatically staple active membership badges (ambient cookies) onto every envelope bound for the bank, visiting an untrusted website triggers a valid-looking state change without the victim's intent. <strong>SQL Injection</strong> is like handing a blank fill-in-the-box legal form where the blank line lets untrusted text overwrite the surrounding instructions—fixed permanently by keeping instructions compiled separately from bound data parameters.
+              <span class="callout-head">Beginner Analogy</span> <strong>CSRF (Cross-Site Request Forgery)</strong> is like sending a bank withdrawal slip through a victim's browser. Browsers automatically attach your login cookies to every request to the bank, so just visiting a bad website can trigger a real action you never intended. <strong>SQL Injection</strong> is like a form with a blank line where whatever you write can overwrite the printed instructions. The permanent fix is to keep the instructions separate from the data.
             </div>
 
             <h3>2. Formal Definitions</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Cross-Site Request Forgery (CSRF / XSRF):</strong> An application-layer confused-deputy attack forcing a victim's authenticated browser to emit unwanted state-changing HTTP requests to a trusted site (<code>Origin B</code>) where the browser automatically includes ambient credentials (cookies, HTTP Basic auth, or Kerberos tickets).</span>
-              <span class="step-line">• <strong>Synchronizer Token Pattern (Anti-CSRF Token):</strong> Primary CSRF mitigation binding an unpredictable secret token to the user's session; any state-changing request must echo the token inside a custom header or hidden field inaccessible to third-party origins via the Same-Origin Policy (SOP).</span>
-              <span class="step-line">• <strong>SQL Injection (SQLi):</strong> A code-vs.-data boundary failure occurring when untrusted input is concatenated directly into a raw SQL command string, altering the parsed Abstract Syntax Tree (AST) grammar (in-band/error-based, union-based, or blind boolean/time-inference variants).</span>
-              <span class="step-line">• <strong>Parameterized Query (Prepared Statement):</strong> Primary SQLi prevention compiling the fixed SQL template structure first with parameter placeholders (<code>?</code> or <code>$1</code>), then binding typed user data strictly as scalar literals incapable of modifying query syntax.</span>
+              <span class="step-line">• <strong>Cross-Site Request Forgery (CSRF / XSRF):</strong> An attack where a victim's logged-in browser is tricked into sending an unwanted state-changing HTTP request to a trusted site (<code>Origin B</code>). The browser automatically adds the victim's credentials (cookies, HTTP Basic auth or Kerberos tickets).</span>
+              <span class="step-line">• <strong>Synchronizer Token Pattern (Anti-CSRF Token):</strong> The main CSRF defence. A secret, unpredictable token is tied to the user's session. Every state-changing request must send the token back in a custom header or hidden field, which other websites cannot read because of the Same-Origin Policy (SOP).</span>
+              <span class="step-line">• <strong>SQL Injection (SQLi):</strong> A failure to separate code from data. Untrusted input is joined directly into a raw SQL command string and changes the meaning of the query (the parsed Abstract Syntax Tree, AST). Types include in-band/error-based, union-based, and blind (boolean/time-based).</span>
+              <span class="step-line">• <strong>Parameterized Query (Prepared Statement):</strong> The main SQLi defence. The fixed SQL template is compiled first with placeholders (<code>?</code> or <code>$1</code>). User data is then bound only as plain values, so it can never change the query structure.</span>
             </div>
 
             <h3>3. Diagrams: CSRF Ambient-Cookie Abuse vs. Prepared Statement AST Boundary</h3>
@@ -1444,8 +1433,8 @@
               </table>
             </div>
             <ul>
-              <li><strong>Note on SQL Injection Categories (Conceptual):</strong> (1) <em>In-Band Classic</em> (direct query errors or <code>UNION</code> column output returned on screen), (2) <em>Blind / Inferential</em> (boolean true/false response differences or time delays when output is hidden), and (3) <em>Out-of-Band</em> (triggering secondary DNS/HTTP DB lookups).</li>
-              <li><strong>Defense-in-Depth for Databases:</strong> Beyond mandatory <strong>Prepared Statements</strong>, enforce allowlist type/range validation, grant web apps minimum-privilege DB accounts (<code>SELECT/INSERT</code> on required tables only — no <code>DROP</code> or DBA/filesystem roles), disable verbose SQL error stack traces in production, and avoid dynamic table/column concatenation (map allowed column names strictly via fixed dictionary lookup).</li>
+              <li><strong>Note on SQL Injection Categories (Conceptual):</strong> (1) <em>In-Band Classic</em> (query errors or <code>UNION</code> results shown on screen), (2) <em>Blind / Inferential</em> (the attacker watches true/false differences or time delays when nothing is shown), and (3) <em>Out-of-Band</em> (the database is made to send a separate DNS/HTTP request).</li>
+              <li><strong>Defense-in-Depth for Databases:</strong> Besides mandatory <strong>Prepared Statements</strong>, validate input against an allowlist of types and ranges, give web apps minimum-privilege DB accounts (<code>SELECT/INSERT</code> on needed tables only; no <code>DROP</code> or admin/filesystem roles), turn off detailed SQL error messages in production, and avoid building table or column names from input (map allowed names through a fixed dictionary).</li>
             </ul>
 
             <h3>5. Solved Examples (E9 – E10)</h3>
@@ -1485,8 +1474,7 @@
             </details>
 
             <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (Part 5)</span>
-              Exams frequently ask **"Compare CSRF vs. XSS"** or **"Explain SQL Injection and countermeasures"** for 10 marks. Draw <strong>Fig 5.1</strong>, explain WHY Synchronizer Tokens + <code>SameSite</code> protect CSRF while **Prepared Statements** compile syntax separately from bound parameters to defeat SQLi, and never confuse CSRF tokens with XSS escaping!
+              <span class="callout-head">Exam Tip (Part 5)</span> Exams often ask <strong>"Compare CSRF vs. XSS"</strong> or <strong>"Explain SQL Injection and countermeasures"</strong> for 10 marks. Draw <strong>Fig 5.1</strong>, explain WHY Synchronizer Tokens + <code>SameSite</code> stop CSRF while <strong>Prepared Statements</strong> keep the SQL structure separate from bound values to stop SQLi, and never confuse CSRF tokens with XSS escaping.
             </div>
 
             <div class="callout mistake-box">
@@ -1509,17 +1497,16 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              Breaking through a bank's 10-ton titanium vault door (AES-256) may be impossible—yet walking up to the front desk in a forged maintenance uniform holding an "Urgent Fire Audit" clipboard can convince an employee to hold the door open voluntarily. <strong>Social Engineering</strong> exploits human psychology (urgency, authority, trust) rather than software bugs, and <strong>Phishing</strong> scales that deception through forged emails, SMS messages, voice calls, or lookalike login pages—combated technically via email authentication (<strong>SPF/DKIM/DMARC</strong>) and origin-bound hardware keys (<strong>FIDO2/WebAuthn</strong>).
+              <span class="callout-head">Beginner Analogy</span> Breaking a bank's 10-ton vault door (AES-256) may be impossible, but walking to the front desk in a fake maintenance uniform with an "Urgent Fire Audit" clipboard can make an employee open the door for you. <strong>Social Engineering</strong> uses human psychology (urgency, authority, trust) instead of software bugs. <strong>Phishing</strong> spreads that trick through fake emails, SMS, calls or look-alike login pages. It is fought with email checks (<strong>SPF/DKIM/DMARC</strong>) and hardware keys tied to the real website (<strong>FIDO2/WebAuthn</strong>).
             </div>
 
             <h3>2. Formal Definitions</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Social Engineering:</strong> Psychological manipulation of human victims into disclosing confidential information, bypassing security controls, or performing unauthorized actions using deception and persuasion principles rather than technical exploits.</span>
-              <span class="step-line">• <strong>Phishing:</strong> A targeted or mass social-engineering attack using deceptive electronic messages and spoofed identities/domains to trick victims into revealing credentials, approving MFA prompts, or opening malicious attachments.</span>
-              <span class="step-line">• <strong>SPF / DKIM / DMARC:</strong> Complementary DNS + cryptographic email defenses authenticating sender IPs (<em>SPF</em>), signing message headers/body (<em>DKIM</em> via Unit 3 RSA/EdDSA), and enforcing domain policy alignment + rejection (<em>DMARC</em>).</span>
-              <span class="step-line">• <strong>Phishing-Resistant MFA (FIDO2 / WebAuthn):</strong> Public-key challenge-response authentication binding each signed assertion strictly to the browser's genuine TLS origin domain, neutralizing Adversary-in-the-Middle (AiTM) credential-harvesting proxies.</span>
+              <span class="step-line">• <strong>Social Engineering:</strong> Tricking people into giving away secrets, skipping security rules or doing unauthorised things, using deception and persuasion instead of technical exploits.</span>
+              <span class="step-line">• <strong>Phishing:</strong> A targeted or mass social-engineering attack that uses fake messages and spoofed identities or domains to trick victims into giving up passwords, approving MFA prompts or opening malicious attachments.</span>
+              <span class="step-line">• <strong>SPF / DKIM / DMARC:</strong> Three email defences that work together: <em>SPF</em> checks the sending IP, <em>DKIM</em> signs the message (using Unit 3 RSA/EdDSA), and <em>DMARC</em> sets the policy and rejects mail that fails.</span>
+              <span class="step-line">• <strong>Phishing-Resistant MFA (FIDO2 / WebAuthn):</strong> Public-key challenge-response login where each signed answer is tied to the real website domain (the TLS origin). This defeats Adversary-in-the-Middle (AiTM) proxies that steal logins.</span>
             </div>
 
             <h3>3. Taxonomy of Social Engineering &amp; Phishing Attacks</h3>
@@ -1586,7 +1573,7 @@
             </div>
 
             <h3>5. Six Psychological Triggers &amp; Solved Case Analyses (E11 – E12)</h3>
-            <p>Cialdini's six social-engineering persuasion principles exploited by attackers are: <strong>Authority</strong> (executive/IT demand), <strong>Urgency / Scarcity</strong> ("account closes in 1 hour"), <strong>Social Proof</strong> ("your teammates completed this"), <strong>Likability</strong> (rapport building), <strong>Reciprocity</strong> (helpful gesture followed by request), and <strong>Consistency</strong> (small prior compliance escalating to sensitive actions).</p>
+            <p>Cialdini's six persuasion principles used in social engineering: <strong>Authority</strong> (an executive or IT demand), <strong>Urgency / Scarcity</strong> ("account closes in 1 hour"), <strong>Social Proof</strong> ("your teammates already did this"), <strong>Likability</strong> (building friendly rapport), <strong>Reciprocity</strong> (a helpful favour followed by a request), and <strong>Consistency</strong> (small first agreements that grow into sensitive requests).</p>
 
             <details open class="solved-box">
               <summary class="solved-head">E11 — BEC Spear-Phishing &amp; Email Header Authentication Failure Trace</summary>
@@ -1622,8 +1609,7 @@
             </details>
 
             <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (Part 6)</span>
-              Avoid purely vague essays on Phishing/Social Engineering! Secure full 10 marks by pairing the <strong>6 psychological principles + attack variants</strong> (Spear, Whaling, Vishing, Smishing, BEC, Pretexting, Tailgating) with the concrete technical defenses: <strong>Fig 6.1 (SPF + DKIM + DMARC + FIDO2)</strong>.
+              <span class="callout-head">Exam Tip (Part 6)</span> Do not write vague essays on Phishing/Social Engineering! To get the full 10 marks, combine the <strong>6 psychological principles + attack types</strong> (Spear, Whaling, Vishing, Smishing, BEC, Pretexting, Tailgating) with the technical defences in <strong>Fig 6.1 (SPF + DKIM + DMARC + FIDO2)</strong>.
             </div>
 
             <div class="callout mistake-box">
@@ -1646,15 +1632,14 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              Imagine a combination safe whose steel lock is mathematically impossible to crack by brute force—yet the safecracker places a stethoscope on the door to hear slightly louder metallic clicks on correct digits (<strong>Acoustic / Power Analysis</strong>), times how many milliseconds each dial spin takes (<strong>Timing Attack</strong>), or taps the safe sharply with a rubber mallet so one wheel slips wrong, instantly revealing the remaining digits (<strong>Fault Injection</strong>). <strong>Side-Channel Attacks</strong> exploit physical leaks in how hardware and software execute cryptography rather than breaking the abstract math equations themselves.
+              <span class="callout-head">Beginner Analogy</span> Imagine a safe whose lock cannot be brute-forced. The safecracker still presses a stethoscope to the door to hear louder clicks on correct digits (<strong>Acoustic / Power Analysis</strong>), times how long each dial turn takes (<strong>Timing Attack</strong>), or taps the safe with a mallet so one wheel slips, revealing the other digits (<strong>Fault Injection</strong>). <strong>Side-Channel Attacks</strong> use physical leaks from how hardware and software run cryptography, instead of breaking the maths.
             </div>
 
             <h3>2. Formal Definitions</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Side-Channel Attack (SCA):</strong> A cryptanalytic attack extracting secret keys or internal state from information unintentionally leaked by the physical or microarchitectural implementation (execution timing, power draw, electromagnetic emissions, CPU cache state, acoustic noise, or induced computation faults).</span>
-              <span class="step-line">• <strong>Timing Attack (Kocher):</strong> Passive side channel measuring secret-dependent execution duration variations (such as non-constant-time conditional branching in Square-and-Multiply or early-exit string equality checks).</span>
+              <span class="step-line">• <strong>Side-Channel Attack (SCA):</strong> An attack that gets secret keys or internal data from information leaked by the physical device or the way it runs (timing, power use, electromagnetic signals, CPU cache state, sound, or faults caused on purpose).</span>
+              <span class="step-line">• <strong>Timing Attack (Kocher):</strong> A passive side channel that measures how the running time depends on secret data (for example, non-constant-time branches in Square-and-Multiply, or string comparisons that stop at the first mismatch).</span>
               <span class="step-line">• <strong>Simple Power Analysis (SPA) vs. Differential Power Analysis (DPA):</strong> <em>SPA</em> visually reads one power trace to distinguish operations (e.g., RSA Square vs. Multiply); <em>DPA</em> correlates statistical power averages across hundreds or thousands of traces against guessed subkey bits to extract AES/DES keys even beneath heavy noise.</span>
               <span class="step-line">• <strong>Bellcore Fault Attack (Differential Fault Analysis):</strong> Active physical side channel introducing a transient bit/computation error into one branch of an RSA-CRT signature so comparing good vs. faulty output factors modulus n via gcd(S<sub>fault</sub>^e - M, n).</span>
             </div>
@@ -1775,8 +1760,7 @@
             </details>
 
             <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (Part 7)</span>
-              For a 10-mark Side-Channel Attacks question, classify <strong>Passive Physical</strong> (Timing, SPA/DPA Power, EM, Acoustic), <strong>Microarchitectural Cache</strong> (Flush+Reload / AES T-tables), and <strong>Active Fault Injection</strong> (Bellcore RSA-CRT), draw <strong>Fig 7.1 (SPA trace)</strong>, explain <code>E13</code> or <code>E14</code>, and pair each attack with its engineering fix (Constant-Time, Montgomery Ladder, Masking, Blinding, Pre-output Check).
+              <span class="callout-head">Exam Tip (Part 7)</span> For a 10-mark Side-Channel Attacks question, group the attacks as <strong>Passive Physical</strong> (Timing, SPA/DPA Power, EM, Acoustic), <strong>Microarchitectural Cache</strong> (Flush+Reload / AES T-tables) and <strong>Active Fault Injection</strong> (Bellcore RSA-CRT). Draw <strong>Fig 7.1 (SPA trace)</strong>, explain <code>E13</code> or <code>E14</code>, and pair each attack with its fix (Constant-Time, Montgomery Ladder, Masking, Blinding, Pre-output Check).
             </div>
 
             <div class="callout mistake-box">
@@ -1972,7 +1956,7 @@ console.log("Prepared:", JSON.stringify(buildSafeQuery("alice@example.edu")));</
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:56ch; margin:0 auto 1rem;">
-                Test mastery across Sniffers, MAC Flooding, ARP Poisoning, Spoofing, DoS/SYN Cookies, DNS Attacks/DNSSEC, Session Hijacking, HTTP Attacks, CSRF, SQL Injection defenses, Social Engineering/Phishing, and Side-Channel Attacks. Hints, detailed explanations, and retry-wrong mode included.
+                Test yourself on Sniffers, MAC Flooding, ARP Poisoning, Spoofing, DoS/SYN Cookies, DNS Attacks/DNSSEC, Session Hijacking, HTTP Attacks, CSRF, SQL Injection defences, Social Engineering/Phishing and Side-Channel Attacks. Hints, detailed explanations and a retry-wrong mode are included.
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
                 Start Unit 4 Quiz (33 Questions)

@@ -799,8 +799,7 @@
             </div>
 
             <div class="callout simple-box">
-              <span class="callout-head">Why Unit 3 Follows This Teaching Order</span>
-              Encryption in Units 1 and 2 protects <strong>secrecy</strong> (hiding what a message says), yet an attacker can still tamper with encrypted bytes, impersonate a sender, or distribute fake public keys. Unit 3 solves integrity, origin proof, and trusted key distribution step by step: first building symmetric authentication tags (<strong>MAC/HMAC</strong>), then understanding the general mathematical fingerprints behind them (<strong>Hash Functions &amp; SHA</strong>), upgrading to publicly verifiable sender proofs (<strong>Digital Signatures &amp; DSS</strong>), and finally establishing how communicating parties safely distribute and agree on keys in the first place (<strong>Key Management &amp; Key Exchange</strong>).
+              <span class="callout-head">Why Unit 3 Follows This Teaching Order</span> Encryption in Units 1 and 2 keeps a message <strong>secret</strong>, but an attacker can still change the encrypted bytes, pretend to be the sender, or hand out fake public keys. Unit 3 fixes these problems step by step. First come tags that prove a message was not changed (<strong>MAC/HMAC</strong>). Then the one-way fingerprints behind them (<strong>Hash Functions &amp; SHA</strong>). Then proofs of the sender that anyone can check (<strong>Digital Signatures &amp; DSS</strong>). Finally, how people share and agree on keys safely in the first place (<strong>Key Management &amp; Key Exchange</strong>).
             </div>
 
             <h3>Syllabus-to-Part Mapping &amp; Estimated Study Plan</h3>
@@ -965,25 +964,24 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              Placing a cash-filled envelope inside a locked briefcase keeps strangers from reading it (confidentiality), yet if someone drops the briefcase or swaps the letter inside a tampered box, a lock alone does not prove who wrote the letter or whether the exact pages arrived intact. A <strong>Message Authentication Code (MAC)</strong> acts like a cryptographic wax seal stamped with a secret signet ring shared only between sender and receiver: anyone can inspect the message text if needed, yet nobody lacking the shared secret key can forge or alter a single character without breaking the seal.
+              <span class="callout-head">Beginner Analogy</span> Putting a letter with cash in a locked briefcase keeps strangers from reading it (confidentiality). But a lock does not prove who wrote the letter, or that all the pages arrived unchanged. A <strong>Message Authentication Code (MAC)</strong> is like a wax seal made with a secret ring that only the sender and receiver have. Anyone can read the message if needed, but nobody without the shared secret key can forge or change even one character without breaking the seal.
             </div>
 
             <h3>2. Formal Definitions</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Message Authentication:</strong> A security service that verifies to a receiver that (1) an incoming message genuinely originated from the claimed source (<em>source authentication</em>) and (2) its contents were not modified, inserted, deleted, or replayed in transit (<em>data integrity</em>).</span>
-              <span class="step-line">• <strong>Message Authentication Code (MAC):</strong> A symmetric authentication function that uses a shared secret key K and a variable-length message M to produce a small fixed-size authentication tag TAG = C<sub>K</sub>(M) = MAC(K, M), appended to the message before transmission.</span>
-              <span class="step-line">• <strong>HMAC (Hash-based MAC):</strong> A standardized MAC algorithm (RFC 2104 / FIPS 198) that builds a provably strong keyed authenticator from any unkeyed cryptographic hash function H (such as SHA-256) using nested inner (<code>ipad</code>) and outer (<code>opad</code>) key-padded passes.</span>
+              <span class="step-line">• <strong>Message Authentication:</strong> A security service that lets the receiver check that (1) a message really came from the claimed sender (<em>source authentication</em>) and (2) it was not changed, added, deleted or replayed on the way (<em>data integrity</em>).</span>
+              <span class="step-line">• <strong>Message Authentication Code (MAC):</strong> A function that uses a shared secret key K and a message M of any length to produce a small fixed-size tag, TAG = C<sub>K</sub>(M) = MAC(K, M). The tag is sent along with the message.</span>
+              <span class="step-line">• <strong>HMAC (Hash-based MAC):</strong> A standard MAC (RFC 2104 / FIPS 198) built from any ordinary hash function H (such as SHA-256). It hashes the message twice, using the key padded with an inner (<code>ipad</code>) and an outer (<code>opad</code>) value. Its strength can be proven.</span>
               <span class="step-line">• <strong>CMAC (Cipher-based MAC):</strong> A block-cipher-based MAC (NIST SP 800-38B) improving upon CBC-MAC/DAA by deriving two subkeys (K<sub>1</sub>, K<sub>2</sub>) and XORing one into the final block to stop variable-length forgery attacks.</span>
             </div>
 
             <h3>3. Threats &amp; Authentication vs. Confidentiality</h3>
             <p>
-              Network adversaries threaten message traffic through seven canonical attacks (Stallings classification): (1) <em>Disclosure</em> (confidentiality loss), (2) <em>Traffic analysis</em>, (3) <em>Masquerade</em> (forged source), (4) <em>Content modification</em>, (5) <em>Sequence modification</em> (insert/delete/reorder), (6) <em>Timing modification</em> (delay/replay), and (7) <em>Source/destination repudiation</em>. Message authentication directly counters threats 3–6, while Digital Signatures (Part 4) additionally counter threat 7.
+              An attacker can threaten message traffic in seven main ways (Stallings classification): (1) <em>Disclosure</em> (loss of secrecy), (2) <em>Traffic analysis</em>, (3) <em>Masquerade</em> (fake sender), (4) <em>Content modification</em>, (5) <em>Sequence modification</em> (insert, delete or reorder), (6) <em>Timing modification</em> (delay or replay), and (7) <em>Source/destination repudiation</em> (denying sending or receiving). Message authentication stops threats 3–6. Digital Signatures (Part 4) also stop threat 7.
             </p>
             <p>
-              Real systems often require <strong>authentication without encryption</strong> when broadcasts, software updates, routing headers, or high-speed audit logs must remain publicly readable while still protected against tampering, or when decrypt-on-receive software needs integrity proof before trusting a storage medium.
+              Sometimes <strong>authentication without encryption</strong> is what is needed: for example broadcasts, software updates, routing headers or fast audit logs that must stay readable by everyone but still be protected against tampering, or when software needs proof of integrity before trusting a storage device.
             </p>
 
             <h3>4. Key Terms Table</h3>
@@ -1200,13 +1198,12 @@
 
             <h3>9. Advantages, Limitations &amp; Security Notes</h3>
             <ul>
-              <li><strong>HMAC Advantage:</strong> Speed (hash functions run significantly faster in software than block ciphers/RSA), provable security reduction to compression-function properties, drop-in modularity (upgrade SHA-1 → SHA-256 cleanly).</li>
+              <li><strong>HMAC Advantage:</strong> It is fast (hash functions run much faster in software than block ciphers or RSA), its security can be proven from the properties of the compression function, and it is easy to upgrade (for example SHA-1 → SHA-256).</li>
               <li><strong>Limitation of ALL MACs (Lack of Non-Repudiation):</strong> Because BOTH sender Alice and receiver Bob share identical secret key K, Alice can always claim in court that Bob forged <code>(M, T)</code> himself. True third-party proof requires an asymmetric <strong>Digital Signature</strong> (Part 4).</li>
             </ul>
 
             <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (Part 1)</span>
-              In a 10-mark HMAC or MAC question, draw <strong>Fig 1.2 (HMAC Two-Pass Diagram)</strong>, explicitly state the hexadecimal constants <code>ipad = 0x36</code> and <code>opad = 0x5C</code>, explain why naive H(K || M) fails via length-extension, and conclude with why MAC provides integrity + authentication but NOT non-repudiation. Typical split: Definition/Need (2) + HMAC Diagram (3) + Algorithm Steps (3) + Security/Limitations (2).
+              <span class="callout-head">Exam Tip (Part 1)</span> In a 10-mark HMAC or MAC question, draw <strong>Fig 1.2 (HMAC Two-Pass Diagram)</strong>, write the constants <code>ipad = 0x36</code> and <code>opad = 0x5C</code>, explain why the simple H(K || M) fails because of length-extension, and end by saying a MAC gives integrity and authentication but NOT non-repudiation. Typical marks: Definition/Need (2) + HMAC Diagram (3) + Algorithm Steps (3) + Security/Limitations (2).
             </div>
 
             <div class="callout mistake-box">
@@ -1243,16 +1240,15 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              A cryptographic hash function behaves like a precision digital DNA extractor for files: feeding a single word or an entire 4-GB ISO image produces a compact, fixed-length 256-bit fingerprint. Changing even one comma inside the file completely scrambles half the bits in the fingerprint, and looking at the fingerprint alone makes reconstructing the original file just as impossible as regenerating a human being from an ink thumbprint.
+              <span class="callout-head">Beginner Analogy</span> A cryptographic hash function is like a fingerprint scanner for files. A single word or a 4-GB ISO image both give a short, fixed-length 256-bit fingerprint. Change even one comma and about half the bits of the fingerprint change. And just as you cannot rebuild a person from a thumbprint, you cannot rebuild the file from its fingerprint.
             </div>
 
             <h3>2. Formal Definitions</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
               <span class="step-line">• <strong>Hash Function (H):</strong> A deterministic algorithm that maps a message M of arbitrary finite length into a fixed-length bit string h = H(M), called a <em>hash value</em> or <em>message digest</em>.</span>
-              <span class="step-line">• <strong>Cryptographic Hash Function:</strong> A hash function that additionally satisfies three computational intractability requirements: <strong>Preimage Resistance</strong> (one-way property), <strong>Second Preimage Resistance</strong> (weak collision resistance), and <strong>Collision Resistance</strong> (strong collision resistance).</span>
-              <span class="step-line">• <strong>Merkle-Damgård Construction:</strong> A general architecture that turns a fixed-input-length collision-resistant compression function f into an arbitrary-length collision-resistant hash function H by padding M with its original bit length and chaining blocks iteratively from a fixed Initialization Vector (IV).</span>
+              <span class="step-line">• <strong>Cryptographic Hash Function:</strong> A hash function that is also hard to attack in three ways: <strong>Preimage Resistance</strong> (cannot be reversed, the one-way property), <strong>Second Preimage Resistance</strong> (weak collision resistance) and <strong>Collision Resistance</strong> (strong collision resistance).</span>
+              <span class="step-line">• <strong>Merkle-Damgård Construction:</strong> A method that turns a collision-resistant compression function f (which takes a fixed-size input) into a hash function H that accepts messages of any length. It pads M with its original bit length and then chains the blocks one after another, starting from a fixed Initialization Vector (IV).</span>
             </div>
 
             <h3>3. Three Mandatory Security Properties (and Their Exact Hierarchy)</h3>
@@ -1267,7 +1263,7 @@
               </table>
             </div>
             <p>
-              <strong>Crucial Hierarchy Theorem:</strong> <strong>Collision Resistance ⇒ Second Preimage Resistance</strong> (any algorithm that solves H(y)=H(x) for a fixed x automatically finds a pair (x,y), whereas searching for any arbitrary colliding pair has 2<sup>n/2</sup> freedom). Conversely, <em>neither</em> Collision Resistance nor Second Preimage Resistance automatically guarantees Preimage Resistance on synthetic edge constructions (<code>E6</code>), though practical hashes like SHA-256 possess all three.
+              <strong>Key Relationship:</strong> <strong>Collision Resistance ⇒ Second Preimage Resistance</strong> (anyone who can find y with H(y)=H(x) for a given x has also found a colliding pair (x,y), and finding any colliding pair is easier because there is more freedom, about 2<sup>n/2</sup> work). The reverse is not guaranteed: in special artificial constructions (<code>E6</code>), collision resistance and second preimage resistance do <em>not</em> guarantee preimage resistance, although real hashes like SHA-256 have all three.
             </p>
 
             <h3>4. Diagram: Security Properties &amp; Merkle-Damgård Iterated Architecture</h3>
@@ -1325,7 +1321,7 @@
               <li>Draw k distinct candidate messages. The probability that all k outputs are distinct is:
                 <code>P(no collision) = ∏<sub>i=0..k-1</sub> (1 - i / N) ≈ ∏<sub>i=0..k-1</sub> e<sup>-i/N</sup> = e<sup>-(k(k-1))/(2N)</sup></code>.</li>
               <li>Setting P(collision) = 1 - P(no collision) ≥ 0.5 gives (k(k-1))/(2N) ≈ ln 2 ≈ 0.6931.</li>
-              <li>Solving yields k ≈ √(2 ln 2 · N) ≈ 1.1774 √(2<sup>n</sup>) ≈ 2<sup>n/2</sup> comparisons! That square-root reduction forces cryptographic hashes to use digests of <strong>at least 256 bits</strong> (2<sup>128</sup> collision resistance) rather than 128 bits (2<sup>64</sup> collision cost, already easily broken).</li>
+              <li>Solving gives k ≈ √(2 ln 2 · N) ≈ 1.1774 √(2<sup>n</sup>) ≈ 2<sup>n/2</sup> comparisons. This square-root effect is why hashes must use digests of <strong>at least 256 bits</strong> (2<sup>128</sup> work to find a collision) instead of 128 bits (only 2<sup>64</sup> work, which is already easy to break).</li>
             </ol>
 
             <h3>6. Formula Block</h3>
@@ -1387,7 +1383,7 @@
             <details open class="solved-box">
               <summary class="solved-head">E6 — Conceptual Proof: Collision-Resistant Need NOT Imply Preimage-Resistant</summary>
               <div class="solved-problem">
-                <strong>Scenario:</strong> Demonstrate via a formal counterexample why a hash function can be collision-resistant yet fail preimage resistance—explaining why textbooks draw Preimage Resistance separately from Collision Resistance.
+                <strong>Scenario:</strong> Show with a counterexample that a hash function can be collision-resistant and still fail preimage resistance. This is why textbooks list Preimage Resistance separately from Collision Resistance.
               </div>
               <div class="step">
                 <strong>Concepts Applied:</strong> Reduction Proof &amp; Padding/Prefix Construction.<br/>
@@ -1406,8 +1402,7 @@
             </details>
 
             <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (Part 2)</span>
-              Whenever an exam asks for the three cryptographic hash properties (usually 6–10 marks), define all three cleanly, draw <strong>Fig 2.1 (Merkle-Damgård)</strong>, state the birthday bound 2<sup>n/2</sup>, and clearly state the exact padding trap: if message length is 448 mod 512, an ENTIRE extra 512-bit block is added because the <code>'1'</code> bit pushes the message past 448 bits.
+              <span class="callout-head">Exam Tip (Part 2)</span> Whenever the exam asks for the three hash properties (usually 6–10 marks), define all three, draw <strong>Fig 2.1 (Merkle-Damgård)</strong>, state the birthday bound 2<sup>n/2</sup>, and mention the padding trap: if the message length is 448 mod 512, a WHOLE extra 512-bit block is added, because the <code>'1'</code> bit pushes the message past 448 bits.
             </div>
 
             <div class="callout mistake-box">
@@ -1430,16 +1425,15 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              If Merkle-Damgård is a multi-stage industrial blender, the <strong>Secure Hash Algorithm (SHA)</strong> family supplies the exact standardized blade speeds, mixing steps, and prime-derived constants certified by NIST. After research broke older 128-bit MD5 and 160-bit SHA-1 blades, modern systems standardized on <strong>SHA-2</strong> (<code>SHA-256</code> and <code>SHA-512</code>) and the structurally distinct sponge-based <strong>SHA-3 (Keccak)</strong> so no attacker can engineer matching digests.
+              <span class="callout-head">Beginner Analogy</span> If Merkle-Damgård is the general recipe for a blender, the <strong>Secure Hash Algorithm (SHA)</strong> family gives the exact settings, steps and constants approved by NIST. After researchers broke the older 128-bit MD5 and 160-bit SHA-1, systems moved to <strong>SHA-2</strong> (<code>SHA-256</code> and <code>SHA-512</code>) and to the very different sponge-based <strong>SHA-3 (Keccak)</strong>, so that nobody can build two messages with the same digest.
             </div>
 
             <h3>2. Formal Definitions &amp; SHA Family Evolution</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Secure Hash Algorithm (SHA):</strong> A family of cryptographic hash standards published by NIST (FIPS 180 / FIPS 202), progressing from SHA-0 (1993, flawed) and SHA-1 (1995, deprecated after practical collisions in 2017) to SHA-2 (2001/2002) and SHA-3 (Keccak, 2015).</span>
+              <span class="step-line">• <strong>Secure Hash Algorithm (SHA):</strong> A family of hash standards published by NIST (FIPS 180 / FIPS 202). It went from SHA-0 (1993, flawed) and SHA-1 (1995, deprecated after real collisions were found in 2017) to SHA-2 (2001/2002) and SHA-3 (Keccak, 2015).</span>
               <span class="step-line">• <strong>SHA-256 / SHA-512:</strong> Merkle-Damgård iterated cryptographic hashes processing 512-bit / 1024-bit blocks across 64 / 80 ARX rounds (Addition, Rotation, XOR) to yield 256-bit / 512-bit digests.</span>
-              <span class="step-line">• <strong>SHA-3 (Keccak):</strong> NIST's FIPS 202 alternative standard using a <strong>Sponge Construction</strong> (1600-bit permutation state divided into rate r and capacity c), inherently immune to Merkle-Damgård length-extension attacks.</span>
+              <span class="step-line">• <strong>SHA-3 (Keccak):</strong> NIST's alternative standard (FIPS 202) based on a <strong>Sponge Construction</strong> (a 1600-bit state split into a rate r and a capacity c). It is naturally immune to the length-extension attacks that affect Merkle-Damgård.</span>
             </div>
 
             <h3>3. Complete Comparison of SHA Family Variants (Plus MD5 Baseline)</h3>
@@ -1702,19 +1696,18 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              While a MAC resembles a secret stamp shared by two partners—meaning either partner could stamp a document and falsely blame the other—a <strong>Digital Signature</strong> works like signing a physical contract with a unique biometric autograph verifiable by any public notary on Earth. Alice produces a cryptographic signature using her strictly private key PR<sub>A</sub>, while anyone in the world (including Bob or an independent judge) verifies authenticity using Alice's public key PU<sub>A</sub>.
+              <span class="callout-head">Beginner Analogy</span> A MAC is like a secret stamp shared by two partners, so either one could stamp a document and then blame the other. A <strong>Digital Signature</strong> is more like signing a contract with your own personal signature that any notary in the world can check. Alice signs with her private key PR<sub>A</sub>, and anyone (Bob or an independent judge) can verify it with Alice's public key PU<sub>A</sub>.
             </div>
 
             <h3>2. Formal Definitions &amp; Five Essential Properties</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Digital Signature:</strong> An authentication mechanism generated from a message (usually its cryptographic hash digest H(M)) and the signer's private key PR<sub>A</sub> that binds both source identity and message integrity such that any third party can verify it via public key PU<sub>A</sub> without learning PR<sub>A</sub>.</span>
-              <span class="step-line">• <strong>Non-Repudiation:</strong> The property preventing the sender from credibly denying creation or transmission of a signed message, because only the holder of private key PR<sub>A</sub> could compute a valid signature verifiable under PU<sub>A</sub>.</span>
-              <span class="step-line">• <strong>Direct Digital Signature:</strong> A signature scheme involving only the communicating sender and receiver, assuming the receiver already trusts the sender's authentic public key.</span>
-              <span class="step-line">• <strong>Arbitrated Digital Signature:</strong> A signature design routing messages or verifications through a mutually trusted third party called an <em>Arbiter</em> (A) to resolve timestamping, shared-key disputes, or compromised-key claims.</span>
+              <span class="step-line">• <strong>Digital Signature:</strong> A value made from a message (usually its hash H(M)) and the signer's private key PR<sub>A</sub>. It proves who signed and that the message is unchanged. Anyone can verify it using the public key PU<sub>A</sub> without learning PR<sub>A</sub>.</span>
+              <span class="step-line">• <strong>Non-Repudiation:</strong> The sender cannot convincingly deny having sent a signed message, because only the owner of the private key PR<sub>A</sub> could have made a signature that verifies under PU<sub>A</sub>.</span>
+              <span class="step-line">• <strong>Direct Digital Signature:</strong> A signature scheme between only the sender and the receiver. The receiver is assumed to already have the sender's real public key.</span>
+              <span class="step-line">• <strong>Arbitrated Digital Signature:</strong> A signature scheme where messages or checks go through a trusted third party called an <em>Arbiter</em> (A), who settles disputes about timing, shared keys or stolen keys.</span>
             </div>
-            <p>Every usable digital signature must satisfy five properties: (1) <strong>Authentic</strong> (verifies author, date, and time), (2) <strong>Unforgeable</strong> (only PR<sub>A</sub> owner can produce it), (3) <strong>Not Reusable</strong> (bound strictly to one message; copying to another message fails), (4) <strong>Unalterable</strong> (changing one bit invalidates verification), and (5) <strong>Non-Repudiable</strong> (third-party dispute resolution works without secret keys).</p>
+            <p>Every usable digital signature needs five properties: (1) <strong>Authentic</strong> (shows the author, date and time), (2) <strong>Unforgeable</strong> (only the owner of PR<sub>A</sub> can make it), (3) <strong>Not Reusable</strong> (tied to one message; copying it to another message fails), (4) <strong>Unalterable</strong> (changing one bit makes verification fail), and (5) <strong>Non-Repudiable</strong> (a third party can settle a dispute without any secret key).</p>
 
             <h3>3. Key Terms Table</h3>
             <div class="table-scroll">
@@ -1904,14 +1897,13 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              When the U.S. government created the <strong>Digital Signature Standard (DSS)</strong>, it wanted a dedicated signing tool derived from ElGamal and Schnorr that could ONLY prove authorship without acting as a backdoor encryption cipher—and with compact signatures instead of bulky 2048-bit blobs. <strong>DSA</strong> achieves this by performing calculations inside a small prime-order subgroup q living within a large modulus p, compressing the entire signature down to just two q-bit numbers (r, s).
+              <span class="callout-head">Beginner Analogy</span> When the U.S. government created the <strong>Digital Signature Standard (DSS)</strong>, it wanted a tool built from ElGamal and Schnorr that could ONLY sign (not secretly work as an encryption tool) and that gave short signatures instead of bulky 2048-bit ones. <strong>DSA</strong> does this by working inside a small prime-order subgroup q within a large modulus p, so the whole signature is just two q-bit numbers (r, s).
             </div>
 
             <h3>2. Formal Definitions</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Digital Signature Standard (DSS / FIPS 186):</strong> A U.S. NIST standard specifying approved algorithms strictly for digital signature generation and verification: <strong>DSA</strong> (Digital Signature Algorithm), RSA signatures, and <strong>ECDSA</strong> (Elliptic Curve DSA).</span>
+              <span class="step-line">• <strong>Digital Signature Standard (DSS / FIPS 186):</strong> A U.S. NIST standard that lists the approved algorithms for creating and checking digital signatures: <strong>DSA</strong> (Digital Signature Algorithm), RSA signatures and <strong>ECDSA</strong> (Elliptic Curve DSA).</span>
               <span class="step-line">• <strong>DSA (Digital Signature Algorithm):</strong> A discrete-logarithm signature algorithm operating in a prime-order-q subgroup of ℤ<sub>p</sub>^*, outputting a (2 · |q|)-bit signature (r, s). Unlike RSA, DSA <em>cannot</em> be used for encryption or key exchange.</span>
               <span class="step-line">• <strong>ECDSA:</strong> The elliptic-curve counterpart of DSA operating on a base point G of prime order n on curve E(𝔽<sub>p</sub>) (or 𝔽<sub>2<sup>m</sup></sub>), delivering equal security with tiny 256-bit keys instead of 2048/3072-bit DSA primes.</span>
             </div>
@@ -2108,17 +2100,16 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              If 1,000 students each needed a separate secret padlock key to message every other student privately, they would have to physically trade nearly half a million distinct keys! Instead, a campus administrator acts as a <strong>Key Distribution Center (KDC)</strong>: each student needs just ONE master key registered with the KDC, which mints fresh single-use <em>session keys</em> on demand—while protocols like <strong>Station-to-Station (STS)</strong> let two strangers compute a shared temporary secret live over an untrusted network with cryptographic signatures proving who is on the other end.
+              <span class="callout-head">Beginner Analogy</span> If 1,000 students each needed a separate secret key to message every other student privately, they would need nearly half a million keys! Instead, a campus office acts as a <strong>Key Distribution Center (KDC)</strong>. Each student has just ONE master key registered with the KDC, and the KDC creates fresh single-use <em>session keys</em> when needed. Protocols such as <strong>Station-to-Station (STS)</strong> let two strangers agree on a temporary shared secret over an untrusted network, using signatures to prove who is on the other end.
             </div>
 
             <h3>2. Formal Definitions</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Key Management:</strong> The complete lifecycle governance covering cryptographic key generation, secure distribution, storage, usage scoping, rotation, backup, revocation, and destruction.</span>
-              <span class="step-line">• <strong>Key Distribution Center (KDC):</strong> A trusted centralized server sharing one unique permanent <em>Master Key</em> (K<sub>X</sub>) with each user X, issuing temporary single-use <em>Session Keys</em> (K<sub>s</sub>) to pairs wishing to communicate.</span>
-              <span class="step-line">• <strong>Key Exchange (Key Agreement):</strong> A cryptographic protocol enabling two or more parties to derive a shared secret key over an insecure public channel (such as authenticated Diffie-Hellman) where neither party predetermines the key alone.</span>
-              <span class="step-line">• <strong>Perfect Forward Secrecy (PFS):</strong> Property ensuring that compromise of long-term static private keys does NOT compromise past ephemeral session keys (achieved via DHE/ECDHE where temporary exponents are erased immediately).</span>
+              <span class="step-line">• <strong>Key Management:</strong> Looking after keys through their whole life: generation, safe distribution, storage, use, rotation, backup, revocation and destruction.</span>
+              <span class="step-line">• <strong>Key Distribution Center (KDC):</strong> A trusted central server that shares one permanent <em>Master Key</em> (K<sub>X</sub>) with each user X and hands out temporary single-use <em>Session Keys</em> (K<sub>s</sub>) to pairs who want to talk.</span>
+              <span class="step-line">• <strong>Key Exchange (Key Agreement):</strong> A protocol that lets two or more parties build a shared secret key over an insecure public channel (for example authenticated Diffie-Hellman), where no single party chooses the key alone.</span>
+              <span class="step-line">• <strong>Perfect Forward Secrecy (PFS):</strong> Even if long-term private keys are stolen later, past session keys stay safe (achieved with DHE/ECDHE, where the temporary values are erased immediately).</span>
             </div>
 
             <h3>3. Four Symmetric Distribution Methods &amp; Key Hierarchy</h3>
@@ -2200,7 +2191,7 @@
             <ul>
               <li><strong>Needham-Schroeder Attack:</strong> In the original 5-step scheme without timestamp T, if an attacker records old Step (3) ticket E(K<sub>B</sub>, [K<sub>s</sub> || ID<sub>A</sub>]) and months later breaks that expired session key K<sub>s</sub>, the attacker can replay Step (3) directly to Bob! Bob cannot tell whether K<sub>s</sub> is stale, completes Steps (4)–(5) falsely, and impersonates Alice.</li>
               <li><strong>Denning-Sacco Fix:</strong> Embed a timestamp T inside the encrypted ticket (E(K<sub>B</sub>, [K<sub>s</sub> || ID<sub>A</sub> || T])) so Bob rejects expired tickets.</li>
-              <li><strong>Background — Kerberos v4/v5 Architecture:</strong> Real campus/enterprise systems (Active Directory, Unix Kerberos) implement timestamp-hardened Needham-Schroeder split into an <strong>Authentication Server (AS)</strong> issuing a <em>Ticket-Granting Ticket (TGT)</em> and a <strong>Ticket-Granting Server (TGS)</strong> issuing per-service tickets without sending user passwords over the wire.</li>
+              <li><strong>Background — Kerberos v4/v5 Architecture:</strong> Real campus and company systems (Active Directory, Unix Kerberos) use Needham-Schroeder with timestamps added. It is split into an <strong>Authentication Server (AS)</strong> that issues a <em>Ticket-Granting Ticket (TGT)</em> and a <strong>Ticket-Granting Server (TGS)</strong> that issues a ticket for each service, so passwords never travel over the network.</li>
               <li><strong>Decentralized Key Control:</strong> When central KDC single-point failure is unacceptable among peers, any pair A–B holds long-term secret K<sub>m</sub> and derives temporary session key K<sub>s</sub> via nonces N<sub>1</sub>, N<sub>2</sub> over A→B→A→B handshake.</li>
             </ul>
 
@@ -2275,17 +2266,16 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              Public keys are meant to be shouted in public—but if a scammer walks onto a street corner claiming "Here is the Bank's public key!", passersby cannot tell whose key it actually is. A <strong>Public-Key Certificate (X.509)</strong> works exactly like a government-issued passport: an independent <strong>Certificate Authority (CA)</strong> checks identity offline, binds a name to a public key inside one structured document, and signs the entire document with the CA's own private key so any browser can verify it instantly offline.
+              <span class="callout-head">Beginner Analogy</span> Public keys are meant to be shared openly. But if a scammer on the street says "Here is the Bank's public key!", nobody can tell whose key it really is. A <strong>Public-Key Certificate (X.509)</strong> works like a passport. An independent <strong>Certificate Authority (CA)</strong> checks the identity, puts the name and public key together in one document, and signs it with the CA's own private key, so any browser can verify it instantly.
             </div>
 
             <h3>2. Formal Definitions &amp; Four Public-Key Distribution Schemes</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Public-Key Infrastructure (PKI):</strong> The hardware, software, policies, Certificate Authorities, directories, and revocation mechanisms required to create, manage, distribute, store, and revoke digital certificates.</span>
-              <span class="step-line">• <strong>Public-Key Certificate:</strong> A digitally signed electronic credential issued by a trusted <em>Certificate Authority (CA)</em> binding a Subject's identity to its public key for a specified validity window.</span>
-              <span class="step-line">• <strong>X.509 Certificate Standard:</strong> The universal ITU-T / IETF format defining exact fields (Serial Number, Issuer, Validity, Subject, Public Key, Signature) used in HTTPS/TLS, S/MIME, and code signing.</span>
-              <span class="step-line">• <strong>CRL &amp; OCSP:</strong> Revocation mechanisms declaring compromised or retired certificates invalid before expiry: <em>Certificate Revocation List (CRL)</em> (periodic signed blacklist) vs. <em>Online Certificate Status Protocol (OCSP)</em> (real-time per-certificate query).</span>
+              <span class="step-line">• <strong>Public-Key Infrastructure (PKI):</strong> All the hardware, software, rules, Certificate Authorities, directories and revocation systems needed to create, manage, share, store and cancel digital certificates.</span>
+              <span class="step-line">• <strong>Public-Key Certificate:</strong> A digitally signed document issued by a trusted <em>Certificate Authority (CA)</em> that links a person's or website's identity to its public key for a set period.</span>
+              <span class="step-line">• <strong>X.509 Certificate Standard:</strong> The common ITU-T / IETF format that defines the fields (Serial Number, Issuer, Validity, Subject, Public Key, Signature) used in HTTPS/TLS, S/MIME and code signing.</span>
+              <span class="step-line">• <strong>CRL &amp; OCSP:</strong> Ways to cancel a certificate before it expires if it is stolen or no longer needed: a <em>Certificate Revocation List (CRL)</em> (a signed blacklist published regularly) or the <em>Online Certificate Status Protocol (OCSP)</em> (a live check for one certificate).</span>
             </div>
 
             <div class="table-scroll">
@@ -2381,8 +2371,8 @@
               <li><strong>Authenticated Hybrid Key Transport (Confidentiality + Auth):</strong> Alice signs K<sub>s</sub> with her private key first, then encrypts the result under Bob's public key:
                 M = E(PU<sub>B</sub>, E(PR<sub>A</sub>, K<sub>s</sub>)).
                 Only Bob can unwrap the outer layer (PR<sub>B</sub>), and only Alice could have sealed the inner layer (PU<sub>A</sub>).</li>
-              <li><strong>PKI Trust Models:</strong> (1) <em>Strict Hierarchy</em> (Root CA → Intermediate CAs → End-Entity leaf certificates, verifying chains upward), (2) <em>Cross-Certification</em> (peer CAs cross-signing each other's roots), and (3) <em>Web of Trust</em> (PGP decentralized model where users sign one another's keys).</li>
-              <li><strong>Key Lifecycle Stages:</strong> Generation → Certified Distribution → Active Operational Use → Backup/Escrow → Rotation/Archival → Revocation (via CRL/OCSP/OCSP Stapling) &amp; Secure Destruction.</li>
+              <li><strong>PKI Trust Models:</strong> (1) <em>Strict Hierarchy</em> (Root CA → Intermediate CAs → End-user certificates, checked upward along the chain), (2) <em>Cross-Certification</em> (CAs sign each other's root certificates), and (3) <em>Web of Trust</em> (PGP's model where users sign each other's keys).</li>
+              <li><strong>Key Lifecycle Stages:</strong> Generation → Certified Distribution → Active Use → Backup/Escrow → Rotation/Archive → Revocation (via CRL/OCSP/OCSP Stapling) &amp; Secure Destruction.</li>
             </ul>
 
             <h3>5. Formula Block</h3>
@@ -2440,8 +2430,7 @@
             </details>
 
             <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (Part 7)</span>
-              When answering X.509 / PKI questions (typically 10 marks), draw <strong>Fig 7.2 (All 9 X.509 Fields + Verification Checklist)</strong>, contrast the 4 public-key distribution methods explaining WHY Authority bottlenecks while Certificates scale offline, and explain CRL vs. OCSP revocation cleanly!
+              <span class="callout-head">Exam Tip (Part 7)</span> In 10-mark X.509 / PKI questions, draw <strong>Fig 7.2 (All 9 X.509 Fields + Verification Checklist)</strong>, compare the 4 public-key distribution methods (and explain WHY a central Authority becomes a bottleneck while certificates scale offline), and explain CRL vs. OCSP clearly.
             </div>
 
             <div class="callout mistake-box">
@@ -2636,7 +2625,7 @@ console.log("HMAC('KEY','MSG'):", crypto.createHmac("sha256", "KEY").update("MSG
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:56ch; margin:0 auto 1rem;">
-                Test mastery across MAC/HMAC, Cryptographic Hashes, Birthday Bound, SHA-256/512/SHA-3, Direct &amp; Arbitrated Signatures, DSA/ECDSA &amp; k-Reuse, Needham-Schroeder/STS, and X.509 PKI. Hints, step-by-step explanations, and retry-wrong mode appear inside.
+                Test yourself on MAC/HMAC, Cryptographic Hashes, Birthday Bound, SHA-256/512/SHA-3, Direct &amp; Arbitrated Signatures, DSA/ECDSA &amp; k-Reuse, Needham-Schroeder/STS and X.509 PKI. Hints, step-by-step explanations and a retry-wrong mode are included.
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
                 Start Unit 3 Quiz (33 Questions)

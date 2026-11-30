@@ -663,8 +663,7 @@
             </div>
 
             <div class="callout simple-box">
-              <span class="callout-head">How Unit 5 Ties All Five Units Together</span>
-              Unit 5 shifts from raw math and attacks to <strong>deployable real-world security engineering</strong>: designing and auditing software securely (<strong>Application Security &amp; Authorized Penetration Testing</strong>), controlling identity and permissions at scale (<strong>Access Control, SSO/SAML, Biometrics, HOTP/TOTP, OAuth 2.0 &amp; OpenID Connect</strong>), and seeing how symmetric AES, asymmetric RSA/ECDHE, HMAC, X.509 certificates, and compression combine cleanly inside the two most famous deployed protocols in networking history: <strong>SSL/TLS</strong> for web transport and <strong>PGP</strong> for end-to-end encrypted email.
+              <span class="callout-head">How Unit 5 Ties All Five Units Together</span> Unit 5 moves from raw maths and attacks to <strong>real-world security engineering</strong>: building and testing software securely (<strong>Application Security &amp; Authorized Penetration Testing</strong>), controlling who you are and what you may do at scale (<strong>Access Control, SSO/SAML, Biometrics, HOTP/TOTP, OAuth 2.0 &amp; OpenID Connect</strong>), and seeing how AES, RSA/ECDHE, HMAC, X.509 certificates and compression work together in the two most famous protocols: <strong>SSL/TLS</strong> for web traffic and <strong>PGP</strong> for end-to-end encrypted email.
             </div>
 
             <h3>Syllabus-to-Part Mapping</h3>
@@ -740,17 +739,16 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              <strong>Application Security (AppSec)</strong> is building a house with reinforced fireproof walls, inspected locks, and blueprints reviewed <em>before</em> construction starts (<strong>Secure SDLC</strong>). <strong>Penetration Testing</strong> is then hiring a licensed locksmith under a signed legal contract (<strong>Rules of Engagement</strong>) to audit whether any window latches were left unlocked—so engineers fix real weaknesses before criminals discover them.
+              <span class="callout-head">Beginner Analogy</span> <strong>Application Security (AppSec)</strong> is like building a house with strong fireproof walls, checked locks and plans reviewed <em>before</em> construction starts (<strong>Secure SDLC</strong>). <strong>Penetration Testing</strong> is then like hiring a licensed locksmith under a signed contract (<strong>Rules of Engagement</strong>) to check whether any window was left unlocked, so engineers can fix real weak spots before criminals find them.
             </div>
 
             <h3>2. Formal Definitions</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Application Security (AppSec):</strong> The disciplined set of architectural practices, threat modeling, coding standards, automated static/dynamic analysis, and runtime defenses embedded across the Software Development Lifecycle (SDLC) to prevent software flaws.</span>
-              <span class="step-line">• <strong>STRIDE Threat Model:</strong> Microsoft's mnemonic categorizing software design threats cleanly into six families: <em>Spoofing</em>, <em>Tampering</em>, <em>Repudiation</em>, <em>Information Disclosure</em>, <em>Denial of Service</em>, and <em>Elevation of Privilege</em>.</span>
-              <span class="step-line">• <strong>Penetration Testing (Pentesting):</strong> A structured, strictly <strong>authorized</strong> simulated security evaluation conducted within written scope to identify, validate business impact of, and prioritize remediation for weaknesses across applications or networks.</span>
-              <span class="step-line">• <strong>Rules of Engagement (RoE):</strong> The formal legal authorization document specifying target IP/URL scope, allowed testing windows, prohibited disruptive techniques, emergency contact escalation, and data-handling obligations prior to any testing.</span>
+              <span class="step-line">• <strong>Application Security (AppSec):</strong> Practices that build security into every stage of the Software Development Lifecycle (SDLC): secure design, threat modelling, coding standards, automated static/dynamic analysis and runtime protection, to prevent software flaws.</span>
+              <span class="step-line">• <strong>STRIDE Threat Model:</strong> Microsoft's memory aid that groups design threats into six types: <em>Spoofing</em>, <em>Tampering</em>, <em>Repudiation</em>, <em>Information Disclosure</em>, <em>Denial of Service</em> and <em>Elevation of Privilege</em>.</span>
+              <span class="step-line">• <strong>Penetration Testing (Pentesting):</strong> A planned, strictly <strong>authorized</strong> simulated attack, done within a written scope, to find weaknesses in applications or networks, show their business impact, and rank what to fix first.</span>
+              <span class="step-line">• <strong>Rules of Engagement (RoE):</strong> The written legal permission that states the targets (IP/URL scope), allowed test times, banned disruptive techniques, emergency contacts and data-handling duties before any testing starts.</span>
             </div>
 
             <h3>3. STRIDE Threat Modeling &amp; SAST / DAST AppSec Tooling</h3>
@@ -768,8 +766,8 @@
               </table>
             </div>
             <ul>
-              <li><strong>SAST (Static Application Security Testing):</strong> White-box code analyzer inspecting source code or binaries <em>without running the app</em> (catches unsafe queries, hardcoded secrets early inside CI/CD).</li>
-              <li><strong>DAST (Dynamic Application Security Testing):</strong> Black-box analyzer testing a running staging application over HTTP/APIs (catches missing headers, CORS misconfigs, broken session flags).</li>
+              <li><strong>SAST (Static Application Security Testing):</strong> A white-box tool that reads source code or binaries <em>without running the app</em> (it finds unsafe queries and hard-coded secrets early, inside CI/CD).</li>
+              <li><strong>DAST (Dynamic Application Security Testing):</strong> A black-box tool that tests a running staging app over HTTP/APIs (it finds missing headers, CORS mistakes and weak session flags).</li>
             </ul>
 
             <h3>4. Diagram: Five-Phase Penetration Testing Lifecycle &amp; SDLC Shift-Left</h3>
@@ -855,8 +853,8 @@
               </div>
               <div class="step">
                 <strong>Stepwise Reasoning:</strong>
-                <span class="step-line">1. <strong>Visibility Choice:</strong> Under a 3-week deadline, <em>Gray-Box</em> + <em>SAST</em> provides far deeper coverage than pure Black-Box because providing staging accounts, OpenAPI specs, and test roles eliminates guessing endpoints, focusing tester effort on business logic and authorization checks.</span>
-                <span class="step-line">2. <strong>Mandatory RoE Clauses:</strong> (a) Explicit staging target domains/IP ranges (excluding third-party payment gateways), (b) Prohibition of destructive DoS load testing against shared databases, and (c) Emergency point-of-contact and confidentiality handling for sensitive test findings.</span>
+                <span class="step-line">1. <strong>Visibility Choice:</strong> With a 3-week deadline, <em>Gray-Box</em> + <em>SAST</em> gives much better coverage than pure Black-Box. Staging accounts, OpenAPI specs and test roles remove the need to guess endpoints, so testers can focus on business logic and authorization checks.</span>
+                <span class="step-line">2. <strong>Mandatory RoE Clauses:</strong> (a) Clear staging target domains/IP ranges (excluding third-party payment gateways), (b) No destructive DoS load testing on shared databases, and (c) An emergency contact and rules for keeping sensitive findings confidential.</span>
               </div>
               <div class="final-ans">
                 <div>Result: Gray-Box Pentest + SAST maximizes pre-release defect discovery inside legal RoE limits</div>
@@ -865,8 +863,7 @@
             </details>
 
             <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (Part 1)</span>
-              In 10-mark questions on Application Security / Penetration Testing, draw <strong>Fig 1.1 (5 Phases)</strong>, contrast <strong>Black/Gray/White Box</strong> + <strong>VA vs. Pentest</strong>, include the <strong>STRIDE</strong> table, and always highlight legal authorization (<strong>Rules of Engagement</strong>).
+              <span class="callout-head">Exam Tip (Part 1)</span> In 10-mark Application Security / Penetration Testing questions, draw <strong>Fig 1.1 (5 Phases)</strong>, compare <strong>Black/Gray/White Box</strong> and <strong>VA vs. Pentest</strong>, include the <strong>STRIDE</strong> table, and always stress legal authorization (<strong>Rules of Engagement</strong>).
             </div>
 
             <div class="callout mistake-box">
@@ -889,16 +886,15 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              At an airport, showing a valid passport at security proves <strong>Authentication</strong> ("Who is this person?"). Showing a boarding pass for Gate 12 proves <strong>Authorization</strong> ("Which planes and lounges may this person enter?"). With <strong>Single Sign-On (SSO)</strong>, instead of carrying 20 different airline badges for 20 campus buildings, a visitor verifies their identity once with one central campus Identity Office (<code>IdP</code>), which hands out signed digital day-passes (<code>SAML Assertions</code> or tokens) accepted by every authorized portal (<code>SP</code>).
+              <span class="callout-head">Beginner Analogy</span> At an airport, showing your passport at security proves <strong>Authentication</strong> ("Who are you?"). Showing a boarding pass for Gate 12 proves <strong>Authorization</strong> ("Where are you allowed to go?"). With <strong>Single Sign-On (SSO)</strong>, a visitor does not carry 20 different badges for 20 campus buildings. They prove their identity once at one central campus Identity Office (<code>IdP</code>), which gives them a signed digital day-pass (<code>SAML Assertion</code> or token) that every approved portal (<code>SP</code>) accepts.
             </div>
 
             <h3>2. Formal Definitions &amp; Access Control Models (DAC, MAC, RBAC, ABAC)</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Authentication (<code>AuthN</code>) vs. Authorization (<code>AuthZ</code>):</strong> <em>Authentication</em> establishes identity ("Who claims access?"); <em>Authorization</em> evaluates security policies to determine permitted resources and actions ("What may that verified identity read, modify, or execute?").</span>
-              <span class="step-line">• <strong>Single Sign-On (SSO):</strong> An authentication and federated session architecture enabling a user to log in once at a central <em>Identity Provider (IdP)</em> and access multiple independent <em>Service Providers (SPs)</em> without re-entering credentials.</span>
-              <span class="step-line">• <strong>SAML 2.0 (Security Assertion Markup Language):</strong> XML-based enterprise SSO standard exchanging cryptographically signed identity and attribute <em>Assertions</em> between an IdP and SP across browser redirects.</span>
+              <span class="step-line">• <strong>Authentication (<code>AuthN</code>) vs. Authorization (<code>AuthZ</code>):</strong> <em>Authentication</em> checks identity ("Who is asking for access?"). <em>Authorization</em> checks the rules to decide what that verified person may read, change or run ("What is this person allowed to do?").</span>
+              <span class="step-line">• <strong>Single Sign-On (SSO):</strong> A system where a user logs in once at a central <em>Identity Provider (IdP)</em> and then uses many separate <em>Service Providers (SPs)</em> without typing the password again.</span>
+              <span class="step-line">• <strong>SAML 2.0 (Security Assertion Markup Language):</strong> An XML-based enterprise SSO standard. The IdP and SP pass digitally signed identity and attribute <em>Assertions</em> through browser redirects.</span>
             </div>
 
             <div class="table-scroll">
@@ -952,14 +948,14 @@
 
             <h3>4. Advantages, Limitations &amp; Solved Example (E3)</h3>
             <ul>
-              <li><strong>SSO Advantages:</strong> Eliminates password fatigue across dozens of apps, enforces unified MFA/password policies at one IdP, and instantly revokes access across all SPs when an employee departs.</li>
-              <li><strong>SSO Risk (Single Point of Compromise / Availability):</strong> Compromise of one user's central IdP account unlocks all linked SPs (making phishing-resistant MFA mandatory at the IdP!), and an IdP outage stalls logins everywhere unless replicated.</li>
+              <li><strong>SSO Advantages:</strong> No password fatigue across dozens of apps, one place to enforce MFA and password rules, and access can be removed everywhere at once when an employee leaves.</li>
+              <li><strong>SSO Risk (Single Point of Compromise / Availability):</strong> If one user's central IdP account is stolen, all linked SPs are exposed (so phishing-resistant MFA is a must at the IdP), and if the IdP goes down, nobody can log in anywhere unless it is replicated.</li>
             </ul>
 
             <details open class="solved-box">
               <summary class="solved-head">E3 — Enterprise SSO: Comparing Kerberos (LAN) vs. SAML 2.0 (Cloud Web) &amp; RBAC Check</summary>
               <div class="solved-problem">
-                <strong>Scenario:</strong> A university runs on-premise Windows Active Directory labs alongside cloud LMS portals (<code>lms.cloud.edu</code>). Explain why Kerberos handles local lab logins while SAML 2.0 federates cloud access, and verify how RBAC enforces authorization inside the LMS.
+                <strong>Scenario:</strong> A university has on-premise Windows Active Directory labs and cloud LMS portals (<code>lms.cloud.edu</code>). Explain why Kerberos handles local lab logins while SAML 2.0 handles cloud access, and show how RBAC controls permissions inside the LMS.
               </div>
               <div class="step">
                 <strong>Stepwise Reasoning:</strong>
@@ -980,7 +976,7 @@
 
             <div class="callout mistake-box">
               <span class="callout-head">Common Mistakes (Part 2)</span>
-              <span class="step-line">1. Equating Authentication (identity login) with Authorization (permission enforcement)—logged-in low-privilege users must still be blocked from admin APIs!</span>
+              <span class="step-line">1. Treating Authentication (logging in) as the same as Authorization (enforcing permissions). A logged-in low-privilege user must still be blocked from admin APIs!</span>
               <span class="step-line">2. Confusing SAML (XML-based HTTP-POST/Redirect assertions) with OAuth 2.0 / OIDC (JSON/JWT REST authorization &amp; identity).</span>
             </div>
           </article>
@@ -998,14 +994,13 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              Classic security relies on three factors: <em>something you know</em> (password), <em>something you have</em> (<strong>OTP token / smartphone</strong>), and <em>something you are</em> (<strong>Biometrics</strong>). Static passwords leak easily via credential stuffing and reuse; an <strong>OTP generator</strong> works like two synchronized wristwatches spinning matching 6-digit passcodes every 30 seconds using a secret seed and HMAC-SHA1, while <strong>Biometrics</strong> measures physical or behavioral body traits matched against a calibrated tolerance threshold so neither legitimate users are blocked nor imposters accepted.
+              <span class="callout-head">Beginner Analogy</span> Classic security uses three factors: <em>something you know</em> (password), <em>something you have</em> (<strong>OTP token / smartphone</strong>), and <em>something you are</em> (<strong>Biometrics</strong>). Fixed passwords leak easily through credential stuffing and reuse. An <strong>OTP generator</strong> is like two matching wristwatches that show the same 6-digit code every 30 seconds, using a secret seed and HMAC-SHA1. <strong>Biometrics</strong> measures body or behaviour traits and compares them with a tolerance threshold, so real users are not blocked and imposters are not accepted.
             </div>
 
             <h3>2. Formal Definitions &amp; Traits</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Biometrics:</strong> Automated identity verification measuring unique physiological traits (fingerprint minutiae, iris patterns, facial geometry, retina) or behavioral patterns (typing keystroke rhythm, voice cadence, gait) against an enrolled mathematical feature template.</span>
+              <span class="step-line">• <strong>Biometrics:</strong> Automatic identity checking using unique body traits (fingerprint minutiae, iris pattern, face shape, retina) or behaviour patterns (typing rhythm, voice, gait), compared with a stored feature template made at enrolment.</span>
               <span class="step-line">• <strong>FAR, FRR &amp; EER:</strong> <em>False Acceptance Rate (FAR)</em> is the fraction of unauthorized imposters wrongly matched as genuine; <em>False Rejection Rate (FRR)</em> is the fraction of genuine users wrongly denied; <em>Equal Error Rate (EER / Crossover Error Rate)</em> is the operating point where FAR = FRR (lower EER indicates superior accuracy).</span>
               <span class="step-line">• <strong>HOTP (RFC 4226):</strong> Event/counter-based One-Time Password computing HMAC-SHA1(K, C) over an 8-byte synchronized counter C, reduced to 6–8 decimal digits via 31-bit <em>Dynamic Truncation</em>.</span>
               <span class="step-line">• <strong>TOTP (RFC 6238):</strong> Time-based OTP extending HOTP by replacing counter C with current time step T = ⌊ (t - t<sub>0</sub>) / X ⌋ (default X = 30 s).</span>
@@ -1058,13 +1053,13 @@
             <details open class="solved-box">
               <summary class="solved-head">E4 — Biometrics FAR, FRR &amp; Threshold Behavior Numerical</summary>
               <div class="solved-problem">
-                <strong>Given:</strong> An enterprise fingerprint gate runs a benchmark across 1,000 genuine employee attempts (rejecting 25 valid employees) and 1,000 unauthorized imposter attempts (accepting 12 imposters) at threshold τ_1. Compute <code>FRR</code>, <code>FAR</code>, and state how tightening threshold τ_2 &gt; τ_1 shifts both rates.
+                <strong>Given:</strong> A fingerprint gate is tested with 1,000 genuine employee attempts (25 valid employees rejected) and 1,000 imposter attempts (12 imposters accepted) at threshold τ_1. Compute <code>FRR</code> and <code>FAR</code>, and say how both change if the threshold is made stricter (τ_2 &gt; τ_1).
               </div>
               <div class="step">
                 <strong>Step-by-step working:</strong>
                 <span class="step-line">1. False Rejection Rate: FRR = 25 / 1000 × 100% = <strong>2.50%</strong>.</span>
                 <span class="step-line">2. False Acceptance Rate: FAR = 12 / 1000 × 100% = <strong>1.20%</strong>.</span>
-                <span class="step-line">3. <strong>Threshold Effect (τ_2 &gt; τ_1):</strong> Requiring closer feature similarity cuts imposter entry (FAR decreases below 1.20%), while simultaneously rejecting more genuine users with slightly dry/shifted fingers (FRR rises above 2.50%).</span>
+                <span class="step-line">3. <strong>Threshold Effect (τ_2 &gt; τ_1):</strong> Asking for a closer match keeps more imposters out (FAR falls below 1.20%), but also rejects more genuine users whose fingers are dry or placed differently (FRR rises above 2.50%).</span>
               </div>
               <div class="final-ans">
                 <div>Answer: FRR = 2.50% | FAR = 1.20% | Increasing τ lowers FAR and raises FRR</div>
@@ -1118,7 +1113,7 @@
 
             <div class="callout mistake-box">
               <span class="callout-head">Common Mistakes (Part 3)</span>
-              <span class="step-line">1. Confusing FAR (imposter wrongly accepted — security risk!) with FRR (valid user wrongly blocked — usability friction!).</span>
+              <span class="step-line">1. Mixing up FAR (an imposter wrongly accepted: a security risk) with FRR (a valid user wrongly blocked: a usability problem).</span>
               <span class="step-line">2. Forgetting the <code>& 0x7FFFFFFF</code> sign-bit mask in RFC 4226 Dynamic Truncation (<code>0xCC93CF18</code> becomes negative <code>-862728424</code> in signed 32-bit math unless masked!).</span>
             </div>
           </article>
@@ -1136,16 +1131,15 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              Before open authorization standards existed, giving a third-party printing app access to vacation photos meant handing over an actual cloud password—letting that app delete the entire drive! <strong>OAuth 2.0</strong> works like a hotel valet key: the car owner (<code>Resource Owner</code>) authenticates directly with the security desk (<code>Authorization Server</code>), which hands the valet app (<code>Client</code>) a restricted temporary <strong>Access Token</strong> scoped strictly to driving (<code>scope=read:photos</code>) without ever revealing the master key! Adding <strong>OpenID Connect (OIDC)</strong> atop OAuth 2.0 adds a signed identity card (a **JWT ID Token**) confirming exactly <em>who</em> signed in.
+              <span class="callout-head">Beginner Analogy</span> Before open authorization standards, giving a third-party printing app access to your holiday photos meant handing over your real cloud password, which could let the app delete the whole drive! <strong>OAuth 2.0</strong> works like a hotel valet key. The car owner (<code>Resource Owner</code>) logs in directly at the security desk (<code>Authorization Server</code>), which gives the valet app (<code>Client</code>) a limited, temporary <strong>Access Token</strong> that only allows driving (<code>scope=read:photos</code>), without ever sharing the master key. <strong>OpenID Connect (OIDC)</strong> sits on top of OAuth 2.0 and adds a signed identity card (a <strong>JWT ID Token</strong>) that says exactly <em>who</em> signed in.
             </div>
 
             <h3>2. Formal Definitions</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>OAuth 2.0 (RFC 6749):</strong> An open <em>authorization</em> framework allowing a user (<em>Resource Owner</em>) to grant a third-party application (<em>Client</em>) limited, revocable, scoped access to resources hosted on a <em>Resource Server</em> via tokens issued by an <em>Authorization Server</em>—without sharing credentials.</span>
+              <span class="step-line">• <strong>OAuth 2.0 (RFC 6749):</strong> An open <em>authorization</em> framework. A user (<em>Resource Owner</em>) lets a third-party app (<em>Client</em>) use limited, revocable, scoped access to data on a <em>Resource Server</em>, using tokens from an <em>Authorization Server</em>, without sharing the password.</span>
               <span class="step-line">• <strong>Authorization Code Flow + PKCE (RFC 7636):</strong> Recommended OAuth 2.0 flow pairing a short-lived authorization code with <em>Proof Key for Code Exchange (PKCE)</em>: client generates secret <code>code_verifier</code>, hashes it into <code>code_challenge = Base64URL(SHA256(code_verifier))</code>, and proves ownership during token exchange.</span>
-              <span class="step-line">• <strong>OpenID Connect (OIDC):</strong> A thin interoperable <em>authentication</em> layer built strictly on top of OAuth 2.0, returning a cryptographically signed <strong>ID Token</strong> in <strong>JSON Web Token (JWT)</strong> format (<code>Header.Payload.Signature</code>) alongside the OAuth Access Token.</span>
+              <span class="step-line">• <strong>OpenID Connect (OIDC):</strong> A simple <em>authentication</em> layer built on top of OAuth 2.0. It returns a signed <strong>ID Token</strong> in <strong>JSON Web Token (JWT)</strong> format (<code>Header.Payload.Signature</code>) together with the OAuth Access Token.</span>
               <span class="step-line">• <strong>JSON Web Token (JWT — RFC 7519):</strong> A compact Base64URL-encoded token consisting of three dot-separated segments (<code>Header.Payload.Signature</code>) signed via HMAC (<code>HS256</code>) or asymmetric RSA/ECDSA (<code>RS256</code> / <code>ES256</code>).</span>
             </div>
 
@@ -1232,7 +1226,7 @@
               </div>
               <div class="step">
                 <strong>Stepwise Reasoning:</strong>
-                <span class="step-line">1. Because OAuth Access Tokens lack an explicit intended-client audience (<code>aud</code>) claim for login authentication, an attacker can take an Access Token issued to <em>EvilApp</em> by the same IdP and inject it into <em>TargetApp</em> (<code>confused deputy</code> token substitution!).</span>
+                <span class="step-line">1. An OAuth Access Token does not name its intended client (<code>aud</code>) for login purposes, so an attacker can take an Access Token that the same IdP issued to <em>EvilApp</em> and use it in <em>TargetApp</em> (<code>confused deputy</code> token substitution).</span>
                 <span class="step-line">2. OIDC fixes this cleanly by issuing a signed JWT <strong>ID Token</strong> explicitly carrying <code>"iss": "https://idp.example"</code>, <code>"sub": "user_42"</code>, <code>"aud": "TargetApp_ClientID"</code>, <code>"exp": ...</code>, and <code>"nonce": ...</code>.</span>
                 <span class="step-line">3. <em>TargetApp</em> verifies the <code>RS256</code>/<code>ES256</code> signature via IdP's published JWKS public key AND asserts <code>"aud" == TargetApp_ClientID</code>, instantly blocking token replay from other apps!</span>
               </div>
@@ -1243,14 +1237,13 @@
             </details>
 
             <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (Part 4)</span>
-              In any 10-mark Open Authentication Standards answer, draw <strong>Fig 4.1 (Auth Code + PKCE Flow)</strong>, name all 4 OAuth roles (<code>Resource Owner</code>, <code>Client</code>, <code>Authorization Server</code>, <code>Resource Server</code>), explain WHY OAuth is authorization whereas OIDC adds JWT authentication, and include the OAuth/OIDC/SAML comparison table!
+              <span class="callout-head">Exam Tip (Part 4)</span> In any 10-mark Open Authentication Standards answer, draw <strong>Fig 4.1 (Auth Code + PKCE Flow)</strong>, name all 4 OAuth roles (<code>Resource Owner</code>, <code>Client</code>, <code>Authorization Server</code>, <code>Resource Server</code>), explain WHY OAuth is for authorization while OIDC adds JWT-based authentication, and include the OAuth/OIDC/SAML comparison table.
             </div>
 
             <div class="callout mistake-box">
               <span class="callout-head">Common Mistakes (Part 4)</span>
-              <span class="step-line">1. Calling OAuth 2.0 an authentication protocol (Pure OAuth 2.0 only delegates authorization scopes; <strong>OIDC</strong> adds the authentication identity layer).</span>
-              <span class="step-line">2. Failing to require <code>state</code> (prevents Login CSRF) or <code>PKCE</code> (prevents Authorization Code interception) or forgetting to verify JWT signatures against <code>alg=none</code> spoofing.</span>
+              <span class="step-line">1. Calling OAuth 2.0 an authentication protocol. Plain OAuth 2.0 only hands out permission scopes; <strong>OIDC</strong> adds the login identity layer.</span>
+              <span class="step-line">2. Not requiring <code>state</code> (stops Login CSRF) or <code>PKCE</code> (stops Authorization Code theft), or not checking JWT signatures against <code>alg=none</code> tricks.</span>
             </div>
           </article>
 
@@ -1267,16 +1260,15 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              Plain TCP carries web traffic like clear glass pipes anyone on the wire can read or alter. <strong>Secure Sockets Layer (SSL)</strong>—and its modern IETF successor <strong>Transport Layer Security (TLS)</strong>—wraps an armored, tamper-proof tunnel directly between TCP and HTTP (creating <code>HTTPS</code>). Every session starts with a rapid introduction and certificate handshake (like checking a server's notarized passport and agreeing on a fresh shared cipher key), after which the <strong>Record Protocol</strong> chops, seals (HMAC/AEAD), and encrypts every web packet transparently.
+              <span class="callout-head">Beginner Analogy</span> Plain TCP carries web traffic like clear glass pipes that anyone on the wire can read or change. <strong>Secure Sockets Layer (SSL)</strong>, and its modern successor <strong>Transport Layer Security (TLS)</strong>, add a protected tunnel between TCP and HTTP (this makes <code>HTTPS</code>). Every session starts with a quick handshake: the browser checks the server's certificate (like a notarized passport) and both sides agree on a fresh shared key. After that, the <strong>Record Protocol</strong> splits, seals (HMAC/AEAD) and encrypts every web packet automatically.
             </div>
 
             <h3>2. Formal Definitions &amp; Protocol Stack</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>SSL / TLS:</strong> A transport-layer cryptographic protocol family sitting directly above TCP and below application protocols (HTTP, SMTP, IMAP) providing end-to-end <em>Confidentiality</em>, <em>Data Integrity</em>, and <em>Server (and optional Mutual Client) Authentication</em>.</span>
-              <span class="step-line">• <strong>SSL/TLS Record Protocol:</strong> Lower SSL sub-layer encapsulating all higher handshake and application data through fragmentation, optional compression (removed in TLS 1.3), MAC/AEAD authentication, symmetric encryption, and a 5-byte Record Header.</span>
-              <span class="step-line">• <strong>SSL/TLS Handshake Protocol:</strong> Upper sub-layer negotiating protocol version, cipher suite, X.509 certificate verification, and shared secret derivation (<code>Pre-Master</code> → <code>Master Secret</code> → <code>Session Keys</code>) before application bytes flow.</span>
+              <span class="step-line">• <strong>SSL / TLS:</strong> A family of transport-layer security protocols that sit above TCP and below application protocols (HTTP, SMTP, IMAP). They give end-to-end <em>Confidentiality</em>, <em>Data Integrity</em> and <em>Server (and optionally Client) Authentication</em>.</span>
+              <span class="step-line">• <strong>SSL/TLS Record Protocol:</strong> The lower sub-layer. It wraps all handshake and application data by splitting it into fragments, optionally compressing (removed in TLS 1.3), adding a MAC/AEAD tag, encrypting with a symmetric key, and adding a 5-byte Record Header.</span>
+              <span class="step-line">• <strong>SSL/TLS Handshake Protocol:</strong> The upper sub-layer. Before any application data flows, it agrees on the protocol version and cipher suite, checks the X.509 certificate, and builds the shared secrets (<code>Pre-Master</code> → <code>Master Secret</code> → <code>Session Keys</code>).</span>
             </div>
 
             <h3>3. Diagram: SSL/TLS Layered Architecture &amp; Handshake Comparison (TLS 1.2 vs. TLS 1.3)</h3>
@@ -1329,7 +1321,7 @@
             <h3>4. Record Protocol Steps &amp; Key Derivation</h3>
             <ol>
               <li><strong>Fragmentation:</strong> Splits outgoing application messages into blocks ≤ 2<sup>14</sup> bytes (16,384 B).</li>
-              <li><strong>Compression (Optional in Legacy SSL / Removed in TLS 1.3):</strong> Compressing before encrypting leaked plaintext via size differences (<code>CRIME</code> attack), hence TLS 1.3 prohibits record compression.</li>
+              <li><strong>Compression (Optional in Legacy SSL / Removed in TLS 1.3):</strong> Compressing before encrypting leaked plaintext through size differences (the <code>CRIME</code> attack), so TLS 1.3 does not allow record compression.</li>
               <li><strong>Authenticate &amp; Encrypt:</strong> Legacy TLS 1.2 computes HMAC + encrypts (<code>AES-CBC</code>) or uses AEAD (<code>AES-GCM</code>); TLS 1.3 mandates exclusively AEAD ciphers (<code>AES-GCM</code>, <code>ChaCha20-Poly1305</code>).</li>
               <li><strong>Record Header (5 bytes):</strong> Prepends <code>ContentType (1B)</code> + <code>Version (2B)</code> + <code>PayloadLength (2B)</code>.</li>
             </ol>
@@ -1403,16 +1395,15 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              Web TLS protects emails only while flying between mail servers—leaving messages readable inside third-party mail inboxes. Created by Phil Zimmermann in 1991, <strong>Pretty Good Privacy (PGP)</strong> provides <strong>end-to-end security directly from Alice's computer to Bob's computer</strong> without needing any corporate central Certificate Authority! PGP signs the email, shrinks it via ZIP compression, locks it with a one-time symmetric session key sealed inside Bob's public key, and translates binary ciphertext into printable text (<code>Radix-64</code>) so any text-only email server delivers it undamaged.
+              <span class="callout-head">Beginner Analogy</span> Web TLS protects email only while it travels between mail servers; messages can still be read inside third-party mail inboxes. <strong>Pretty Good Privacy (PGP)</strong>, created by Phil Zimmermann in 1991, gives <strong>end-to-end security from Alice's computer to Bob's computer</strong> without needing a central Certificate Authority. PGP signs the email, shrinks it with ZIP compression, locks it with a one-time symmetric session key that is sealed with Bob's public key, and turns the binary result into printable text (<code>Radix-64</code>) so any text-only mail server can deliver it safely.
             </div>
 
             <h3>2. Formal Definitions &amp; Five Core PGP Services</h3>
             <div class="callout def-box">
               <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">• <strong>Pretty Good Privacy (PGP / OpenPGP RFC 4880):</strong> An open hybrid cryptographic system providing end-to-end confidentiality, digital signature authentication, ZIP compression, email Radix-64 compatibility, and segmentation for electronic mail and file storage using a decentralized <em>Web of Trust</em>.</span>
+              <span class="step-line">• <strong>Pretty Good Privacy (PGP / OpenPGP RFC 4880):</strong> An open hybrid cryptosystem for email and file storage. It gives end-to-end confidentiality, signature authentication, ZIP compression, Radix-64 email compatibility and segmentation, and uses a decentralized <em>Web of Trust</em>.</span>
               <span class="step-line">• <strong>PGP Key Rings:</strong> Two local files maintained by every PGP node: the <em>Public Key Ring</em> (storing peer public keys, User IDs, Owner Trust, and Key Legitimacy) and the <em>Private Key Ring</em> (storing the user's own encrypted private keys locked under a salted SHA passphrase hash).</span>
-              <span class="step-line">• <strong>Web of Trust:</strong> Decentralized public-key verification model where users directly sign each other's keys (computing Key Legitimacy from accumulated <code>Marginal</code> / <code>Complete</code> Owner Trust weights) rather than trusting a single root CA hierarchy.</span>
+              <span class="step-line">• <strong>Web of Trust:</strong> A decentralized way to verify public keys: users sign each other's keys (Key Legitimacy is worked out from the <code>Marginal</code> / <code>Complete</code> Owner Trust values) instead of trusting one root CA hierarchy.</span>
             </div>
 
             <div class="table-scroll">
@@ -1422,7 +1413,7 @@
                   <tr><td><strong>1. Authentication (Sign)</strong></td><td>SHA-256 / SHA-1 + RSA / DSS (<code>PR<sub>A</sub></code>)</td><td>Runs <strong>FIRST</strong> on uncompressed plaintext so recipient checks signature directly without re-running ZIP.</td></tr>
                   <tr><td><strong>2. Confidentiality</strong></td><td>AES / CAST-128 / IDEA + RSA/ElGamal (<code>PU<sub>B</sub></code>)</td><td>One-time 128/256-bit session key encrypts compressed stream (<code>K<sub>s</sub></code> sealed with <code>PU<sub>B</sub></code>).</td></tr>
                   <tr><td><strong>3. Compression</strong></td><td>ZIP (RFC 1951 DEFLATE)</td><td>Runs <strong>AFTER Sign, BEFORE Encrypt</strong> (ciphertext is incompressible random noise, AND shrinking removes statistical redundancy before encryption!).</td></tr>
-                  <tr><td><strong>4. Email Compatibility</strong></td><td><strong>Radix-64 (Base64 + CRC-24)</strong></td><td>Maps arbitrary 8-bit binary bytes into printable 6-bit ASCII (<code>A-Z, a-z, 0-9, +, /</code>) across legacy 7-bit SMTP links (<code>33%</code> size growth).</td></tr>
+                  <tr><td><strong>4. Email Compatibility</strong></td><td><strong>Radix-64 (Base64 + CRC-24)</strong></td><td>Turns any 8-bit binary bytes into printable 6-bit ASCII characters (<code>A-Z, a-z, 0-9, +, /</code>) so they can cross old 7-bit SMTP links (<code>33%</code> bigger).</td></tr>
                   <tr><td><strong>5. Segmentation</strong></td><td>Split / Reassemble at block limit</td><td>Divides oversized Radix-64 outputs below RFC 822 / SMTP server line-size caps (typically ~50,000 bytes).</td></tr>
                 </tbody>
               </table>
@@ -1501,16 +1492,16 @@
             <details open class="solved-box">
               <summary class="solved-head">E12 — Conceptual Trace: Web of Trust vs. X.509 CA &amp; Why Compression Runs AFTER Signing</summary>
               <div class="solved-problem">
-                <strong>Scenario:</strong> Explain (a) why PGP runs ZIP compression <em>after</em> Digital Signing and <em>before</em> Symmetric Encryption, and (b) how PGP Web of Trust validates Dave's public key using Trust Threshold (<code>1 Complete</code> or <code>2 Marginal</code> introducers).
+                <strong>Scenario:</strong> Explain (a) why PGP applies ZIP compression <em>after</em> signing and <em>before</em> symmetric encryption, and (b) how the PGP Web of Trust checks Dave's public key using the trust threshold (<code>1 Complete</code> or <code>2 Marginal</code> introducers).
               </div>
               <div class="step">
                 <strong>Stepwise Reasoning:</strong>
                 <span class="step-line">1. <strong>Why Sign BEFORE Compress:</strong> Signing raw <code>M</code> lets Bob store <code>(M, Sig)</code> separately and re-verify <code>M</code> anytime later without needing identical non-deterministic ZIP compression settings.</span>
-                <span class="step-line">2. <strong>Why Compress BEFORE Encrypt:</strong> Encrypted ciphertext resembles uniform random noise (uncompressible!), whereas compressing plaintext beforehand reduces file size AND strips linguistic redundancy prior to encryption.</span>
+                <span class="step-line">2. <strong>Why Compress BEFORE Encrypt:</strong> Encrypted data looks like random noise and cannot be compressed, but compressing the plaintext first makes it smaller AND removes patterns in the language before encryption.</span>
                 <span class="step-line">3. <strong>Web of Trust Calculation:</strong> Suppose Alice (<code>Ultimate Trust</code> in her own ring) sets <code>Marginal Trust</code> for Bob and <code>Marginal Trust</code> for Carol. Both Bob and Carol inspect Dave's passport offline and sign Dave's public key on Alice's ring. Under standard PGP defaults (<code>2 Marginal</code> signatures = <code>1 Full Legitimacy</code>), Alice accepts Dave's key as <strong>Valid</strong> without any centralized CA!</span>
               </div>
               <div class="final-ans">
-                <div>Result: Exact pipeline ordering preserves ZIP ratio, security, and signature portability; Web of Trust removes central CA single points of failure</div>
+                <div>Result: This exact order keeps the ZIP savings, the security and the portable signature; the Web of Trust removes the single point of failure of a central CA.</div>
                 <div>Check: Contrasts cleanly with TLS hierarchical CAs (Unit 3 Part 7 &amp; Part 5 above) ✓</div>
               </div>
             </details>
@@ -1701,7 +1692,7 @@ console.log("RFC 7636 PKCE S256:", pkce); // -> E9Melhoa2OwvFrEMTJguCHaoeK1t8URW
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:56ch; margin:0 auto 1rem;">
-                Test mastery across Application Security (STRIDE, SAST/DAST), Penetration Testing Phases &amp; RoE, Authorization (RBAC/ABAC/SSO/SAML), Biometrics (FAR/FRR/EER), OTP (HOTP/TOTP), OAuth 2.0 PKCE &amp; OIDC JWTs, SSL/TLS, and PGP.
+                Test yourself on Application Security (STRIDE, SAST/DAST), Penetration Testing Phases &amp; RoE, Authorization (RBAC/ABAC/SSO/SAML), Biometrics (FAR/FRR/EER), OTP (HOTP/TOTP), OAuth 2.0 PKCE &amp; OIDC JWTs, SSL/TLS and PGP.
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
                 Start Unit 5 Quiz (33 Questions)

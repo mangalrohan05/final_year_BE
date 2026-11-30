@@ -906,16 +906,12 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              Imagine mailing a confidential bank form on a postcard. Any postal worker along the route could read the numbers, erase ₹500 and write ₹50,000, or throw the card away.
-              <strong>Cryptography</strong> acts like locking that message inside a tamper-proof mathematical safe whose combination is known only to the sender and receiver. Even if an attacker intercepts the locked safe in public, they see meaningless gibberish and cannot silently alter it.
+              <span class="callout-head">Beginner Analogy</span> Imagine mailing a private bank form on a postcard. Anyone at the post office could read the numbers, change ₹500 to ₹50,000, or throw the card away. <strong>Cryptography</strong> is like putting the message in a locked box. Only the sender and the receiver know the combination. If an attacker grabs the box on the way, all they see is meaningless scrambled data, and they cannot change it without being noticed.
             </div>
 
             <h3>2. Formal Definition</h3>
             <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definition</span>
-              <strong>Cryptography</strong> is the science of designing mathematical algorithms and protocols that transform readable information (<em>plaintext</em>) into unintelligible form (<em>ciphertext</em>) using secret parameters (<em>keys</em>) to provide confidentiality, data integrity, authentication, and non-repudiation across insecure communication channels.
-              Formally, a cryptosystem is a <strong>5-tuple</strong> <code>(P, C, K, E, D)</code> where <code>P</code> is the plaintext space, <code>C</code> is the ciphertext space, <code>K</code> is the key space, <code>E</code> is the family of encryption functions, and <code>D</code> is the family of decryption functions satisfying <code>Dₖ(Eₖ(m)) = m</code> for every <code>k ∈ K</code> and <code>m ∈ P</code>.
+              <span class="callout-head">Exam-Ready Definition</span> <strong>Cryptography</strong> is the science of protecting information. It uses mathematical methods to turn readable data (<em>plaintext</em>) into unreadable data (<em>ciphertext</em>) with a secret value called a <em>key</em>. This gives confidentiality (secrecy), integrity (no tampering), authentication (proof of who sent it) and non-repudiation (the sender cannot deny it later), even over an insecure channel. Formally, a cryptosystem is a <strong>5-tuple</strong> <code>(P, C, K, E, D)</code>: <code>P</code> is the set of plaintexts, <code>C</code> the set of ciphertexts, <code>K</code> the set of keys, <code>E</code> the encryption functions and <code>D</code> the decryption functions. For every key <code>k ∈ K</code> and message <code>m ∈ P</code>, decrypting an encrypted message gives back the original: <code>Dₖ(Eₖ(m)) = m</code>.
             </div>
 
             <h3>3. Key Terms Table</h3>
@@ -985,21 +981,15 @@
                   <li><strong>Confidentiality:</strong> Ensures data is kept secret from unauthorized readers (achieved via encryption).</li>
                   <li><strong>Integrity:</strong> Guarantees data has not been altered, inserted, or deleted in transit (achieved via MACs/hashes).</li>
                   <li><strong>Availability:</strong> Ensures authorized users can access systems and data reliably when needed.</li>
-                  <li><strong>Authentication:</strong> Verifies the genuine identity of the communicating entity (<em>Peer-Entity</em>) or message sender (<em>Data-Origin</em>).</li>
+                  <li><strong>Authentication:</strong> Checks who is on the other side. It can confirm the identity of the other party (<em>Peer-Entity</em>) or of the person who sent a message (<em>Data-Origin</em>).</li>
                   <li><strong>Non-Repudiation:</strong> Prevents either sender or receiver from falsely denying a past transmission (achieved via digital signatures).</li>
                 </ul>
               </li>
               <li>
                 <strong>Passive vs. Active Attacks (X.800 Security Attacks):</strong>
                 <ul>
-                  <li><strong>Passive Attacks</strong> (eavesdropping/monitoring only; data is untouched; <em>hard to detect, focus is prevention</em>):
-                    (a) <em>Release of message contents</em> (reading private emails/files);
-                    (b) <em>Traffic analysis</em> (inferring communication frequency, packet length, and endpoints even when data is encrypted).</li>
-                  <li><strong>Active Attacks</strong> (modify data stream or inject fake traffic; <em>hard to prevent completely, focus is detection + recovery</em>):
-                    (a) <em>Masquerade</em> (impersonating an authorized user);
-                    (b) <em>Replay</em> (capturing valid packets and resending them later);
-                    (c) <em>Modification</em> (altering bits of an authentic message);
-                    (d) <em>Denial of Service (DoS)</em> (flooding servers/links to block legitimate traffic).</li>
+                  <li><strong>Passive Attacks</strong> (the attacker only watches; the data is not changed; <em>hard to detect, so the focus is prevention</em>): (a) <em>Release of message contents</em> (reading private emails or files); (b) <em>Traffic analysis</em> (learning who talks to whom, how often and how big the messages are, even when the data is encrypted).</li>
+                  <li><strong>Active Attacks</strong> (the attacker changes data or adds fake data; <em>hard to prevent completely, so the focus is detection and recovery</em>): (a) <em>Masquerade</em> (pretending to be an authorised user); (b) <em>Replay</em> (recording a valid message and sending it again later); (c) <em>Modification</em> (changing bits of a genuine message); (d) <em>Denial of Service (DoS)</em> (flooding a server or link so real users cannot get through).</li>
                 </ul>
               </li>
               <li>
@@ -1008,7 +998,7 @@
                   <li><strong>Ciphertext-Only Attack (COA):</strong> Attacker has only captured ciphertexts <code>C₁, C₂, ...</code> (hardest for attacker).</li>
                   <li><strong>Known-Plaintext Attack (KPA):</strong> Attacker knows one or more matching <code>(Pᵢ, Cᵢ)</code> pairs (e.g., standard file headers).</li>
                   <li><strong>Chosen-Plaintext Attack (CPA):</strong> Attacker can submit arbitrary plaintexts <code>P</code> to an encryption oracle and inspect <code>Eₖ(P)</code>.</li>
-                  <li><strong>Chosen-Ciphertext Attack (CCA):</strong> Attacker submits modified ciphertexts <code>C'</code> to a decryption oracle to learn information about the key or target message.</li>
+                  <li><strong>Chosen-Ciphertext Attack (CCA):</strong> The attacker sends modified ciphertexts <code>C'</code> to a decryption service (an "oracle") and studies the answers to learn about the key or the hidden message.</li>
                 </ul>
               </li>
               <li>
@@ -1022,9 +1012,9 @@
               <li>
                 <strong>Kerckhoffs's Principle, Confusion, Diffusion &amp; Avalanche Effect:</strong>
                 <ul>
-                  <li><strong>Kerckhoffs's Principle (1883):</strong> A cryptosystem must remain secure even if the adversary knows every detail of the algorithm <code>(E, D)</code>; security must depend <em>only</em> on keeping the key <code>K</code> secret. (Opposite is "security through obscurity", which fails whenever code leaks.)</li>
-                  <li><strong>Claude Shannon's Confusion:</strong> Makes the mathematical link between ciphertext and key as complex and non-linear as possible (implemented using <em>S-Boxes / substitution</em>).</li>
-                  <li><strong>Claude Shannon's Diffusion:</strong> Spreads the statistical signature of each plaintext bit across many ciphertext bits so patterns disappear (implemented using <em>P-Boxes / permutations</em>).</li>
+                  <li><strong>Kerckhoffs's Principle (1883):</strong> A cryptosystem must stay secure even if the attacker knows everything about the algorithm <code>(E, D)</code>. Only the key <code>K</code> should be secret. (The opposite idea, "security through obscurity", fails as soon as the code leaks.)</li>
+                  <li><strong>Shannon's Confusion:</strong> Make the link between the key and the ciphertext as complicated as possible. This is done with <em>S-Boxes (substitution)</em>.</li>
+                  <li><strong>Shannon's Diffusion:</strong> Spread the effect of each plaintext bit over many ciphertext bits so that no pattern is left. This is done with <em>P-Boxes (permutation)</em>.</li>
                   <li><strong>Avalanche Effect:</strong> A desirable concrete test of diffusion/confusion: flipping just <strong>1 single bit</strong> in either plaintext or key should flip roughly <strong>50% of all ciphertext bits</strong>!</li>
                 </ul>
               </li>
@@ -1032,7 +1022,7 @@
                 <strong>Unconditional vs. Computational Security:</strong>
                 <ul>
                   <li><strong>Unconditional (Information-Theoretic) Security:</strong> Holds even against an attacker with <em>infinite</em> computing time and power. Formally, <code>Pr(P = m | C = c) = Pr(P = m)</code> (knowing ciphertext gives zero clue about plaintext). Requires key size <code>|K| ≥ |P|</code> (One-Time Pad).</li>
-                  <li><strong>Computational Security:</strong> Breaking the cipher requires computational cost/time vastly exceeding the value or useful lifetime of the data (e.g., <code>2¹²⁸</code> operations for AES-128).</li>
+                  <li><strong>Computational Security:</strong> Breaking the cipher would take so much computing time and cost that it is not worth it, or it takes longer than the data stays useful (for example, about <code>2¹²⁸</code> steps for AES-128).</li>
                 </ul>
               </li>
             </ol>
@@ -1085,23 +1075,15 @@
             <h3>8. Advantages, Limitations &amp; Attacks (Symmetric vs. Asymmetric)</h3>
             <ul>
               <li><strong>Symmetric Advantages:</strong> Very fast (Gbps hardware/software throughput), compact keys (128–256 bits). <strong>Limitations:</strong> Hard key distribution (<code>n(n-1)/2</code>), no built-in non-repudiation.</li>
-              <li><strong>Asymmetric Advantages:</strong> Easy key distribution over public channels, enables digital signatures (non-repudiation). <strong>Limitations:</strong> ~1000× slower, larger keys (2048+ bits RSA). Hybrid systems (HTTPS/TLS) combine both!</li>
+              <li><strong>Asymmetric Advantages:</strong> Keys can be shared safely over public channels, and digital signatures (non-repudiation) become possible. <strong>Limitations:</strong> about 1000× slower and needs larger keys (RSA 2048+ bits). Real systems such as HTTPS/TLS use both together (hybrid).</li>
             </ul>
 
             <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (10-Mark Answer Strategy)</span>
-              In university questions like <em>"Explain OSI Security Architecture / Passive &amp; Active Attacks / Cryptosystem Model"</em>:
-              (1) Define the 5-tuple <code>(P, C, K, E, D)</code> and Kerckhoffs's principle (2 marks);
-              (2) Draw Fig 1.1 cleanly with labeled attacker eavesdropping/modifying the channel (2 marks);
-              (3) List all 5 Security Goals + Passive (2 types) vs Active (4 types) attacks clearly (4 marks);
-              (4) Close with the Symmetric vs Asymmetric table or Attack Models hierarchy (2 marks).
+              <span class="callout-head">Exam Tip (10-Mark Answer Strategy)</span> For questions like <em>"Explain OSI Security Architecture / Passive &amp; Active Attacks / Cryptosystem Model"</em>, write in this order: (1) Define the 5-tuple <code>(P, C, K, E, D)</code> and Kerckhoffs's principle (2 marks); (2) Draw Fig 1.1 neatly, showing the attacker listening to or changing the channel (2 marks); (3) List the 5 security goals, the 2 passive attacks and the 4 active attacks (4 marks); (4) Finish with the Symmetric vs Asymmetric table or the attack models (2 marks).
             </div>
 
             <div class="callout mistake-box">
-              <span class="callout-head">Common Mistakes to Avoid</span>
-              • Confusing <strong>Integrity</strong> (detecting tampering) with <strong>Authentication</strong> (verifying sender identity) or <strong>Non-Repudiation</strong> (proving identity to a 3rd party so sender can't deny later).<br />
-              • Writing that <em>"encryption stops traffic analysis"</em> — encryption hides content (confidentiality), NOT packet sizes/timing; <strong>traffic padding</strong> stops traffic analysis!<br />
-              • Confusing <strong>Confusion</strong> (key-to-ciphertext complexity via S-boxes) with <strong>Diffusion</strong> (plaintext bit spreading via P-boxes).
+              <span class="callout-head">Common Mistakes to Avoid</span> • Mixing up <strong>Integrity</strong> (detecting changes), <strong>Authentication</strong> (checking who the sender is) and <strong>Non-Repudiation</strong> (proving to a third party who sent it, so the sender cannot deny it later).<br /> • Writing that <em>"encryption stops traffic analysis"</em>. Encryption hides the content only. It does NOT hide message sizes or timing. <strong>Traffic padding</strong> is what helps against traffic analysis.<br /> • Mixing up <strong>Confusion</strong> (hiding the key-to-ciphertext link using S-boxes) with <strong>Diffusion</strong> (spreading plaintext bits using P-boxes).
             </div>
 
             <h3>11. Summary Table: Passive vs. Active Attacks</h3>
@@ -1128,9 +1110,7 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Clock Arithmetic Analogy</span>
-              Ordinary numbers go on to infinity, which causes overflow and ugly fractions in computers.
-              Cryptography uses <strong>clock arithmetic (modular arithmetic)</strong>: just as a 12-hour clock wraps <code>15 o'clock</code> back to <code>3 o'clock</code>, wrapping numbers modulo <code>n</code> keeps all calculations cleanly inside <code>{0, 1, ..., n - 1}</code> with exact whole numbers—no fractions ever!
+              <span class="callout-head">Clock Arithmetic Analogy</span> Ordinary numbers keep growing forever, which causes overflow and awkward fractions in computers. Cryptography uses <strong>clock arithmetic (modular arithmetic)</strong> instead. A 12-hour clock turns <code>15 o'clock</code> into <code>3 o'clock</code>. In the same way, working modulo <code>n</code> keeps every number inside <code>{0, 1, ..., n - 1}</code>. Only whole numbers are used, so there are no fractions.
             </div>
 
             <h3>2. Formal Definitions</h3>
@@ -1419,8 +1399,7 @@
             </div>
 
             <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (Part 2 Scoring Guide)</span>
-              In 10-mark Extended Euclid questions, ALWAYS draw the 7-column table (<code>q, r₁, r₂, r, t₁, t₂, t</code>), circle the last non-zero <code>r₁</code>, state <code>gcd = 1</code> explicitly, add <code>n</code> if <code>t₁ &lt; 0</code>, and write the 1-line check <code>(b × b⁻¹) mod n = 1</code>. For Euler's Theorem proofs, define <code>Zₙ*</code> first, explain why multiplying by <code>a</code> permutes it, and cancel <code>∏ rᵢ</code>!
+              <span class="callout-head">Exam Tip (Part 2 Scoring Guide)</span> In a 10-mark Extended Euclid question, ALWAYS draw the 7-column table (<code>q, r₁, r₂, r, t₁, t₂, t</code>), circle the last non-zero <code>r₁</code>, state <code>gcd = 1</code> clearly, add <code>n</code> if <code>t₁ &lt; 0</code>, and finish with the 1-line check <code>(b × b⁻¹) mod n = 1</code>. For the Euler's Theorem proof, first define <code>Zₙ*</code>, explain why multiplying by <code>a</code> only reshuffles it, and then cancel <code>∏ rᵢ</code>.
             </div>
 
             <div class="callout mistake-box">
@@ -1455,15 +1434,12 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Alphabet Puzzles Before Computers</span>
-              Before electronic bits existed, spies encrypted messages written in 26 alphabet letters (<code>A–Z</code>). They had only two tools:
-              <strong>replace</strong> each letter with another letter (like sliding an alphabet wheel—<em>Substitution</em>), or <strong>shuffle</strong> the positions of existing letters (like writing into a grid and reading columns—<em>Transposition</em>).
+              <span class="callout-head">Alphabet Puzzles Before Computers</span> Before computers, spies wrote secret messages using the 26 letters (<code>A–Z</code>). They had only two tools: <strong>replace</strong> each letter with another letter (like turning an alphabet wheel, called <em>Substitution</em>), or <strong>shuffle</strong> the positions of the letters (like writing in a grid and reading the columns, called <em>Transposition</em>).
             </div>
 
             <h3>2. Formal Definition</h3>
             <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definition</span>
-              A <strong>Classical Cryptosystem</strong> operates over a finite character alphabet (typically <code>Z₂₆ = {0..25}</code> for <code>A..Z</code>) using <strong>Substitution</strong> techniques (monoalphabetic, polygraphic, or polyalphabetic mappings of symbols) and/or <strong>Transposition</strong> techniques (permutation of symbol positions without altering symbol identities).
+              <span class="callout-head">Exam-Ready Definition</span> A <strong>Classical Cryptosystem</strong> works on a small alphabet (usually <code>Z₂₆ = {0..25}</code> for <code>A..Z</code>). It uses <strong>Substitution</strong> (replacing symbols: monoalphabetic, polygraphic or polyalphabetic) and/or <strong>Transposition</strong> (moving symbols to new positions without changing the symbols).
             </div>
 
             <div class="formula">
@@ -1530,7 +1506,7 @@
 
             <h3>5. Working &amp; Algorithms</h3>
             <ol>
-              <li><strong>Caesar &amp; General Monoalphabetic Cipher:</strong> Caesar adds <code>k</code> mod 26 (<code>k = 3</code> historically). General monoalphabetic picks any permutation of the 26 letters (<code>26! ≈ 4.03 × 10²⁶</code> keys). Despite the huge key space, single-letter frequency distribution is completely preserved (in English, <code>E ≈ 12.7%</code>, <code>T ≈ 9.1%</code>, <code>A ≈ 8.2%</code>, <code>O ≈ 7.5%</code>), allowing easy statistical cryptanalysis!</li>
+              <li><strong>Caesar &amp; General Monoalphabetic Cipher:</strong> Caesar adds a shift <code>k</code> mod 26 (<code>k = 3</code> historically). A general monoalphabetic cipher uses any rearrangement of the 26 letters (<code>26! ≈ 4.03 × 10²⁶</code> keys). Even with so many keys, the letter frequencies stay the same (in English, <code>E ≈ 12.7%</code>, <code>T ≈ 9.1%</code>, <code>A ≈ 8.2%</code>, <code>O ≈ 7.5%</code>), so the cipher is easy to break by counting letters.</li>
               <li>
                 <strong>Playfair Cipher Rules (5×5 Matrix, I &amp; J share 1 cell):</strong>
                 <br />• <em>Matrix Construction:</em> Fill keyword letters left-to-right (skipping duplicates), then fill remaining letters A–Z (treating I/J as one cell).
@@ -1664,11 +1640,10 @@
             </div>
 
             <h3>8. Why Classical Ciphers Fail</h3>
-            <p>All classical ciphers except One-Time Pad fail against modern computers because: (1) small key spaces (Caesar, Playfair), (2) preserved single-letter or digraph frequency distributions (Monoalphabetic, Playfair, Vigenère via Kasiski), or (3) pure linearity (Hill Cipher broken by <code>m</code> known pairs). Modern ciphers fix this by operating on raw binary bits in multi-round non-linear <strong>Product Ciphers</strong>.</p>
+            <p>All classical ciphers except the One-Time Pad fail against modern computers because: (1) the key space is small (Caesar, Playfair), (2) letter or letter-pair frequencies are preserved (Monoalphabetic, Playfair, Vigenère via Kasiski), or (3) they are purely linear (the Hill cipher is broken with <code>m</code> known pairs). Modern ciphers fix this by working on binary bits through many rounds of non-linear mixing, called <strong>Product Ciphers</strong>.</p>
 
             <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (Part 3)</span>
-              Playfair and Hill numericals are guaranteed 8–10 mark favorites! Write the alphabet numbering <code>A=0..Z=25</code> cleanly at the top of your page, show the <code>5×5</code> grid clearly for Playfair (never forget duplicate-letter <code>X</code> insertion), and check <code>gcd(det(K), 26) = 1</code> first in Hill!
+              <span class="callout-head">Exam Tip (Part 3)</span> Playfair and Hill numericals are very likely to come in the exam (8–10 marks)! Write the numbering <code>A=0..Z=25</code> at the top of your page, draw the <code>5×5</code> grid clearly for Playfair (and never forget to insert <code>X</code> between repeated letters), and for Hill check <code>gcd(det(K), 26) = 1</code> first.
             </div>
 
             <div class="callout mistake-box">
@@ -1690,9 +1665,7 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Symmetric Machine Analogy</span>
-              Imagine a meat grinder that only turns forward—you cannot run it backward to recover the original steak.
-              Horst Feistel invented an ingenious split-block trick where you only scramble the <em>right half</em> of a data block and XOR it onto the <em>left half</em>. Because XOR cancels itself out (<code>A ⊕ B ⊕ B = A</code>), <strong>running the exact same one-way scrambler forward with keys reversed miraculously unlocks the message!</strong>
+              <span class="callout-head">Symmetric Machine Analogy</span> Imagine a meat grinder that only turns one way: you cannot run it backwards to get the steak back. Horst Feistel found a clever trick. Split the block into two halves, scramble only the <em>right half</em> and XOR the result onto the <em>left half</em>. XOR cancels itself (<code>A ⊕ B ⊕ B = A</code>), so <strong>running the same steps again with the keys in reverse order brings the original message back!</strong>
             </div>
 
             <h3>2. Formal Definitions</h3>
@@ -1877,14 +1850,12 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">16-Stage Digital Blender</span>
-              If a Feistel cipher is the general recipe, <strong>DES</strong> is the classic industrial machine built using that recipe. It grabs 64 bits of data (8 characters), splits them in half, and puts them through a 16-round mixing blender controlled by a 56-bit secret key. Every round expands, mixes, scrambles through secret lookup tables (S-Boxes), and shuffles bits until the output looks completely random.
+              <span class="callout-head">16-Stage Digital Blender</span> A Feistel cipher is the general recipe, and <strong>DES</strong> is the famous machine built from it. It takes 64 bits of data (8 characters), splits them into two halves, and passes them through 16 rounds of mixing controlled by a 56-bit secret key. In every round the data is expanded, mixed with the key, passed through lookup tables (S-Boxes) and shuffled, until the output looks completely random.
             </div>
 
             <h3>2. Formal Definition</h3>
             <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definition</span>
-              <strong>Data Encryption Standard (DES)</strong> (NIST FIPS 46, 1977, derived from IBM's Lucifer) is a symmetric-key <strong>16-round balanced Feistel block cipher</strong> that encrypts <strong>64-bit plaintext blocks</strong> into <strong>64-bit ciphertext blocks</strong> using a <strong>56-bit effective key</strong> (supplied as a 64-bit block containing 8 parity bits) and sixteen <strong>48-bit round subkeys</strong>.
+              <span class="callout-head">Exam-Ready Definition</span> The <strong>Data Encryption Standard (DES)</strong> (NIST FIPS 46, 1977, based on IBM's Lucifer) is a symmetric-key <strong>16-round Feistel block cipher</strong>. It turns each <strong>64-bit plaintext block</strong> into a <strong>64-bit ciphertext block</strong> using a <strong>56-bit effective key</strong> (given as 64 bits, of which 8 are parity bits) and sixteen <strong>48-bit round subkeys</strong>.
             </div>
 
             <h3>3. DES Overview &amp; Key Terms Table</h3>
@@ -2098,7 +2069,7 @@
 
             <h3>8. Strengths, Weaknesses &amp; Replacement</h3>
             <ul>
-              <li><strong>Strengths:</strong> Strong <strong>Avalanche Effect</strong> (1-bit input change flips ~34 bits within 5 rounds); S-boxes resisted differential cryptanalysis decades before it was publicly discovered.</li>
+              <li><strong>Strengths:</strong> A strong <strong>Avalanche Effect</strong> (changing 1 input bit changes about 34 output bits within 5 rounds). Its S-boxes also resisted differential cryptanalysis, which was publicly discovered only decades later.</li>
               <li><strong>Weaknesses &amp; Attacks:</strong>
                 <br />• <strong>56-bit Brute Force:</strong> Only <code>2⁵⁶</code> keys — broken by the <strong>EFF Deep Crack machine in 1998 in ~56 hours</strong> (and today in hours on cloud GPUs/FPGAs).
                 <br />• <strong>Complementation Property:</strong> <code>E<sub>K̄</sub>(P̄) = C̄</code> cuts Chosen-Plaintext brute force in half (<code>2⁵⁵</code> trials).
@@ -2137,8 +2108,7 @@
 
             <h3>2. Formal Definition</h3>
             <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definition</span>
-              <strong>Triple DES (3DES / TDEA)</strong> applies the single DES cipher three times sequentially to each 64-bit block in an <strong>Encrypt–Decrypt–Encrypt (EDE)</strong> chain: <code>C = E<sub>K3</sub>(D<sub>K2</sub>(E<sub>K1</sub>(P)))</code>, strengthening DES against 56-bit brute-force attacks while retaining backward compatibility with single DES.
+              <span class="callout-head">Exam-Ready Definition</span> <strong>Triple DES (3DES / TDEA)</strong> runs the DES cipher three times on each 64-bit block in an <strong>Encrypt–Decrypt–Encrypt (EDE)</strong> chain: <code>C = E<sub>K3</sub>(D<sub>K2</sub>(E<sub>K1</sub>(P)))</code>. This protects against 56-bit brute-force attacks and still works with single DES (backward compatible).
             </div>
 
             <h3>3. Keying Options Table</h3>
@@ -2295,8 +2265,7 @@
 
             <h3>2. Formal Definition</h3>
             <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definition</span>
-              <strong>Block Cipher Modes of Operation</strong> (standardized in NIST SP 800-38A) define standardized algorithms for repeatedly applying a single-block cipher <code>E<sub>K</sub></code> / <code>D<sub>K</sub></code> across arbitrary-length multi-block messages—using padding (like PKCS#7 for ECB/CBC) and Initialization Vectors (IVs) or Nonces to achieve semantic security, streaming capability, or parallel execution.
+              <span class="callout-head">Exam-Ready Definition</span> <strong>Block Cipher Modes of Operation</strong> (standardised in NIST SP 800-38A) are standard methods for using a single-block cipher <code>E<sub>K</sub></code> / <code>D<sub>K</sub></code> on messages of any length. They use padding (such as PKCS#7 for ECB/CBC) and Initialization Vectors (IVs) or nonces to hide patterns, allow streaming, or allow parallel processing.
             </div>
 
             <h3>3. Key Terms Table</h3>
@@ -2473,7 +2442,7 @@
             <ul>
               <li><strong>Formulas:</strong> Keystream: <code>O₀ = IV</code>, <code>Oᵢ = E<sub>K</sub>(Oᵢ₋₁)</code>; Encrypt: <code>Cᵢ = Pᵢ ⊕ Oᵢ</code>; Decrypt: <code>Pᵢ = Cᵢ ⊕ Oᵢ</code>.</li>
               <li><strong>IV &amp; Parallelism:</strong> Strictly unique IV per key (never reuse!); neither encryption nor decryption can run in parallel (sequential keystream, though keystream can be precomputed offline!).</li>
-              <li><strong>Error Propagation &amp; Pros/Cons:</strong> <strong>Zero error propagation</strong> (1 bit flip in <code>Cᵢ</code> flips only that 1 bit in <code>Pᵢ</code> — ideal for noisy satellite links!), but losing synchronization breaks remaining text and requires MAC against bit-flipping malleability.</li>
+              <li><strong>Error Propagation &amp; Pros/Cons:</strong> <strong>No error spreading</strong> (a 1-bit flip in <code>Cᵢ</code> flips only that 1 bit in <code>Pᵢ</code>, which is good for noisy satellite links). But if synchronisation is lost, the rest of the text is damaged, and a MAC is needed because an attacker can flip bits on purpose (malleability).</li>
             </ul>
 
             <h4>Mode 5: CTR (Counter Mode)</h4>
@@ -2584,14 +2553,11 @@
             </div>
 
             <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (Part 7)</span>
-              In 10-mark "Compare Modes of Operation" questions, draw simplified block sketches for all 5 modes (Figs 7.1–7.5), write both Encryption and Decryption equations for each, and finish with the clean comparison matrix below!
+              <span class="callout-head">Exam Tip (Part 7)</span> In a 10-mark "Compare Modes of Operation" question, draw simple block diagrams for all 5 modes (Figs 7.1–7.5), write both the Encryption and Decryption equations for each, and finish with the comparison table below.
             </div>
 
             <div class="callout mistake-box">
-              <span class="callout-head">Common Mistakes to Avoid</span>
-              • Writing <code>D<sub>K</sub></code> in CFB, OFB, or CTR decryption — all three stream-based modes use ONLY the forward encryption function <code>E<sub>K</sub></code> for both encryption and decryption!<br />
-              • Confusing OFB (feeds cipher output <code>Oᵢ</code> back) with CFB (feeds ciphertext <code>Cᵢ</code> back).
+              <span class="callout-head">Common Mistakes to Avoid</span> • Writing <code>D<sub>K</sub></code> for CFB, OFB or CTR decryption. All three modes use ONLY the forward encryption function <code>E<sub>K</sub></code> for both encryption and decryption.<br /> • Mixing up OFB (feeds the cipher output <code>Oᵢ</code> back) with CFB (feeds the ciphertext <code>Cᵢ</code> back).
             </div>
 
             <h3>11. Final Comparison Table (All 5 Modes)</h3>
@@ -2622,8 +2588,7 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Shift-Register Keystream Generator</span>
-              Instead of waiting for 64 or 128 bits to fill a block, a <strong>Stream Cipher</strong> generates an endless stream of unpredictable 0s and 1s (keystream) and immediately XORs each incoming bit of your message as it arrives. An <strong>LFSR (Linear Feedback Shift Register)</strong> is a fast hardware loop of memory bits that shifts right on every clock pulse and computes its next input bit by XORing a few fixed positions ("taps").
+              <span class="callout-head">Shift-Register Keystream Generator</span> A <strong>Stream Cipher</strong> does not wait to fill a 64- or 128-bit block. It produces an endless stream of unpredictable 0s and 1s (the keystream) and XORs each bit of your message with it as the bit arrives. An <strong>LFSR (Linear Feedback Shift Register)</strong> is a fast hardware loop of memory bits. On every clock tick the bits shift right, and the new bit is made by XORing a few fixed positions (called "taps").
             </div>
 
             <h3>2. Formal Definitions</h3>
@@ -2784,8 +2749,7 @@
             </div>
 
             <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (Part 8)</span>
-              When asked about LFSRs for 10 marks: draw Fig 8.2, define feedback polynomial &amp; primitive polynomial condition (period <code>2ⁿ - 1</code>), list Golomb's 3 properties, explain the <code>2n</code>-bit Berlekamp-Massey weakness, and mention Geffe/A5-1 nonlinear hardening!
+              <span class="callout-head">Exam Tip (Part 8)</span> For a 10-mark LFSR question: draw Fig 8.2, define the feedback polynomial and the primitive polynomial condition (period <code>2ⁿ - 1</code>), list Golomb's 3 properties, explain the Berlekamp-Massey weakness (it needs only <code>2n</code> bits), and mention Geffe/A5-1 as non-linear fixes.
             </div>
 
             <div class="callout mistake-box">
@@ -2816,8 +2780,7 @@
               <span class="marks-note">Revision Blueprint</span>
             </div>
             <div class="callout simple-box">
-              <span class="callout-head">How to Use This Question Bank</span>
-              Each card below maps a real BE University 10-mark exam question to the exact mark-by-mark headings, diagrams, and formulas examiners look for on your answer sheet.
+              <span class="callout-head">How to Use This Question Bank</span> Each card below is a typical BE University 10-mark question, with the headings, diagrams and formulas to write for each mark.
             </div>
 
             <div class="scaffold-card">
@@ -2925,7 +2888,7 @@
             <div class="quiz-start-panel" id="quizStartPanel">
               <h3 style="margin-bottom:0.4rem;">Ready to Test Your Unit 1 Mastery?</h3>
               <p style="max-width:52ch; margin:0 auto 1rem; color:var(--muted);">
-                Once you finish studying Parts 1–9, click below to launch the 15-question Unit 1 assessment with instant grading and full worked explanations.
+                After you finish Parts 1–9, click below to start the 15-question Unit 1 quiz with instant marking and full explanations.
               </p>
               <button type="button" class="btn btn-primary" id="startQuizBtn">Start Quiz</button>
             </div>

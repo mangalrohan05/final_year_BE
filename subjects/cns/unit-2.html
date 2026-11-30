@@ -736,8 +736,7 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              Imagine trying to guess someone's secret age from three hints: "divided by 3 leaves 2, divided by 5 leaves 3, divided by 7 leaves 2." The <strong>Chinese Remainder Theorem (CRT)</strong> puts those clues back together to recover the exact number! Similarly, Unit 2 uses <strong>one-way math traps</strong>—calculations that are effortless to run forward (multiplying primes or computing powers) yet astronomically hard to reverse unless you hold a secret trapdoor key.
+              <span class="callout-head">Beginner Analogy</span> Imagine guessing a secret age from three clues: "divide by 3 and 2 is left, divide by 5 and 3 is left, divide by 7 and 2 is left." The <strong>Chinese Remainder Theorem (CRT)</strong> combines such clues to find the exact number. In the same way, Unit 2 uses <strong>one-way maths tricks</strong>: calculations that are easy in one direction (multiplying primes or computing powers) but extremely hard to undo, unless you hold a secret "trapdoor" key.
             </div>
 
             <div class="callout remember-box">
@@ -882,14 +881,12 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">4×4 Byte Grid Scrambler</span>
-              Think of AES as taking a 16-byte message and arranging it into a <code>4×4</code> Rubik's-cube grid of bytes called the <strong>State</strong>. Unlike DES (which mixes only half the block at a time), AES transforms <em>every byte in the entire grid</em> in every round: swapping bytes via a lookup table (<strong>SubBytes</strong>), sliding rows sideways (<strong>ShiftRows</strong>), blending columns mathematically (<strong>MixColumns</strong>), and XORing with a round key (<strong>AddRoundKey</strong>).
+              <span class="callout-head">4×4 Byte Grid Scrambler</span> Think of AES as taking a 16-byte message and placing it in a <code>4×4</code> grid of bytes called the <strong>State</strong>. Unlike DES, which changes only half the block at a time, AES changes <em>every byte of the grid</em> in every round. It swaps bytes using a lookup table (<strong>SubBytes</strong>), slides rows sideways (<strong>ShiftRows</strong>), mixes the columns using maths (<strong>MixColumns</strong>), and XORs with a round key (<strong>AddRoundKey</strong>).
             </div>
 
             <h3>2. Formal Definition</h3>
             <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definition</span>
-              <strong>Advanced Encryption Standard (AES)</strong> (originally <em>Rijndael</em>, designed by Joan Daemen and Vincent Rijmen; standardized as <strong>NIST FIPS-197</strong> in 2001 to replace DES) is a symmetric-key <strong>Substitution-Permutation Network (SPN)</strong> — <em>NOT</em> a Feistel cipher — operating on a fixed <strong>128-bit (16-byte) block</strong> arranged as a <code>4×4</code> byte State matrix, using <strong>128-, 192-, or 256-bit keys</strong> across <strong>10, 12, or 14 rounds</strong>.
+              <span class="callout-head">Exam-Ready Definition</span> <strong>Advanced Encryption Standard (AES)</strong> (originally <em>Rijndael</em>, designed by Joan Daemen and Vincent Rijmen; standardised as <strong>NIST FIPS-197</strong> in 2001 to replace DES) is a symmetric-key <strong>Substitution-Permutation Network (SPN)</strong>. It is <em>NOT</em> a Feistel cipher. It works on a fixed <strong>128-bit (16-byte) block</strong> placed in a <code>4×4</code> byte State matrix, and uses a <strong>128-, 192- or 256-bit key</strong> with <strong>10, 12 or 14 rounds</strong>.
             </div>
 
             <h3>3. AES Variants &amp; Key Terms Table</h3>
@@ -1320,15 +1317,12 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Open Padlock Analogy</span>
-              With symmetric encryption (DES/AES), both friends must somehow share the exact same secret key beforehand—almost impossible if you want to buy safely from a website you have never met!
-              <strong>Public-Key Cryptography</strong> solves this using a mailbox with a public mail slot and a private key: <em>anyone in the world</em> can drop a letter through your public slot (encrypt with your <strong>Public Key</strong>), yet <em>only you</em> hold the <strong>Private Key</strong> that unlocks the mailbox!
+              <span class="callout-head">Open Padlock Analogy</span> With symmetric encryption (DES/AES), both people must already share the same secret key. That is almost impossible when you buy from a website you have never visited! <strong>Public-Key Cryptography</strong> solves this with a mailbox that has a public slot and a private key. <em>Anyone</em> can drop a letter in the slot (encrypt with your <strong>Public Key</strong>), but <em>only you</em> have the <strong>Private Key</strong> that opens the mailbox.
             </div>
 
             <h3>2. Formal Definition</h3>
             <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definition</span>
-              <strong>Public-Key (Asymmetric) Cryptography</strong> (introduced by Whitfield Diffie &amp; Martin Hellman in 1976, and realized by Rivest-Shamir-Adleman in 1977) uses a mathematically linked key pair—a publicly distributed <strong>Public Key (<code>PU</code>)</strong> and a strictly secret <strong>Private Key (<code>PR</code>)</strong>—built on a <em>one-way trapdoor function</em> so knowing <code>PU</code> cannot feasibly reveal <code>PR</code>.
+              <span class="callout-head">Exam-Ready Definition</span> <strong>Public-Key (Asymmetric) Cryptography</strong> (introduced by Whitfield Diffie and Martin Hellman in 1976, and first built by Rivest, Shamir and Adleman in 1977) uses a linked pair of keys: a <strong>Public Key (<code>PU</code>)</strong> that everyone can see and a <strong>Private Key (<code>PR</code>)</strong> that stays secret. It is based on a <em>one-way trapdoor function</em>, so knowing <code>PU</code> does not let anyone work out <code>PR</code> in practice.
             </div>
 
             <h3>3. Key Terms &amp; Symmetric vs. Asymmetric Comparison Table</h3>
@@ -1389,13 +1383,12 @@
                 (4) Computationally infeasible for adversary knowing <code>PU<sub>B</sub></code> to recover <code>PR<sub>B</sub></code>;
                 (5) Infeasible knowing <code>PU<sub>B</sub></code> and <code>C</code> to recover <code>M</code>;
                 (6) Useful if <code>D(PU, E(PR, M)) = M</code> and <code>E(PR, D(PU, M)) = M</code> (order-interchangeable for signatures).</li>
-              <li><strong>Four Hard Mathematical Problems Used:</strong>
-                <strong>Integer Factorization</strong> (RSA, Rabin), <strong>Discrete Logarithm Problem / DLP</strong> (Diffie-Hellman, ElGamal), <strong>Elliptic Curve DLP / ECDLP</strong> (ECC), and <strong>Subset Sum</strong> (broken Merkle-Hellman Knapsack).</li>
+              <li><strong>Four Hard Maths Problems Used:</strong> <strong>Integer Factorization</strong> (RSA, Rabin), <strong>Discrete Logarithm Problem / DLP</strong> (Diffie-Hellman, ElGamal), <strong>Elliptic Curve DLP / ECDLP</strong> (ECC), and <strong>Subset Sum</strong> (the broken Merkle-Hellman Knapsack).</li>
               <li><strong>Three Common Misconceptions:</strong>
                 (i) <em>"Public-key is inherently more secure than symmetric"</em> — FALSE (both depend on key length and math attacks);
                 (ii) <em>"Public-key replaces symmetric encryption"</em> — FALSE (it is ~1000× slower, so HTTPS uses <strong>Hybrid Encryption</strong>: asymmetric crypto exchanges a session key, then AES encrypts bulk data!);
                 (iii) <em>"Key distribution requires zero trust"</em> — FALSE (without verification, Eve can post a fake public key!).</li>
-              <li><strong>Public-Key Distribution (PKI &amp; X.509 Certificates):</strong> A trusted <strong>Certificate Authority (CA)</strong> digitally signs an <strong>X.509 Certificate</strong> binding a user's identity/domain to their public key <code>PU</code>, forming a <strong>Public-Key Infrastructure (PKI)</strong> so browsers trust website keys automatically.</li>
+              <li><strong>Public-Key Distribution (PKI &amp; X.509 Certificates):</strong> A trusted <strong>Certificate Authority (CA)</strong> digitally signs an <strong>X.509 Certificate</strong> that links a person's identity or website name to their public key <code>PU</code>. Together this forms a <strong>Public-Key Infrastructure (PKI)</strong>, so browsers can trust website keys automatically.</li>
             </ol>
 
             <h3>6. Formula Block (with Symbols Explained)</h3>
@@ -1416,8 +1409,7 @@
               Draw all 3 flows in Fig 2.1! Examiners award 4 marks alone just for showing which key (<code>PU<sub>B</sub></code> vs <code>PR<sub>A</sub></code>) goes into each box for Confidentiality vs Authentication vs Both.
             </div>
             <div class="callout mistake-box">
-              <span class="callout-head">Common Mistake</span>
-              Swapping the order when combining confidentiality &amp; authentication: Alice MUST sign with <code>PR<sub>A</sub></code> <em>first</em> and encrypt with <code>PU<sub>B</sub></code> <em>second</em> (so only Bob can strip the outer layer and inspect Alice's signature).
+              <span class="callout-head">Common Mistake</span> Getting the order wrong when you need both secrecy and authentication. Alice MUST sign with <code>PR<sub>A</sub></code> <em>first</em> and then encrypt with <code>PU<sub>B</sub></code>. That way only Bob can remove the outer layer and check Alice's signature.
             </div>
           </article>
 
@@ -1440,8 +1432,7 @@
 
             <h3>2. Formal Definition</h3>
             <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definition</span>
-              <strong>Diffie-Hellman (DH) Key Exchange</strong> (1976) is a public-key <strong>key-agreement protocol</strong> (NOT an encryption or signature scheme) enabling two parties without prior shared secrets to establish a common symmetric session key <code>K = g^(ab) mod p</code> over an insecure channel, relying on the hardness of the <strong>Discrete Logarithm Problem (DLP)</strong> / Computational Diffie-Hellman (CDH) problem.
+              <span class="callout-head">Exam-Ready Definition</span> <strong>Diffie-Hellman (DH) Key Exchange</strong> (1976) is a <strong>key-agreement protocol</strong> (NOT an encryption or signature scheme). It lets two people who share no secret agree on a common symmetric session key <code>K = g^(ab) mod p</code> over an insecure channel. Its security depends on the hardness of the <strong>Discrete Logarithm Problem (DLP)</strong> / Computational Diffie-Hellman (CDH) problem.
             </div>
 
             <h3>3. Key Terms Table</h3>
@@ -1610,8 +1601,7 @@
 
             <h3>2. Formal Definition</h3>
             <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definition</span>
-              The <strong>Merkle-Hellman Knapsack Cryptosystem</strong> (1978) is an early asymmetric scheme based on the NP-complete <strong>Subset-Sum Problem</strong>: it disguises an easily solvable <em>superincreasing sequence</em> <code>w</code> into a hard public knapsack <code>βᵢ = (n · wᵢ) mod m</code> using modular multiplication trapdoor <code>(n, m)</code>.
+              <span class="callout-head">Exam-Ready Definition</span> The <strong>Merkle-Hellman Knapsack Cryptosystem</strong> (1978) is an early public-key scheme based on the NP-complete <strong>Subset-Sum Problem</strong>. It hides an easy <em>superincreasing sequence</em> <code>w</code> inside a hard-looking public knapsack <code>βᵢ = (n · wᵢ) mod m</code>, where the secret trapdoor is the pair <code>(n, m)</code>.
             </div>
 
             <h3>3. Diagram &amp; Key Terms</h3>
@@ -1685,7 +1675,7 @@
             </details>
 
             <h3>8. Why Merkle-Hellman Was Broken</h3>
-            <p>Although general subset-sum is NP-complete, the modular transformation <code>βᵢ = n·wᵢ mod m</code> preserves enough lattice structure that <strong>Adi Shamir (1982)</strong> and <strong>LLL lattice-reduction algorithms</strong> broke it in polynomial time. Consequently, Knapsack cryptosystems are <strong>no longer used in practice</strong>.</p>
+            <p>General subset-sum is NP-complete, but the modular step <code>βᵢ = n·wᵢ mod m</code> keeps enough structure to be broken. <strong>Adi Shamir (1982)</strong> and <strong>LLL lattice-reduction algorithms</strong> broke it in polynomial time. So Knapsack cryptosystems are <strong>no longer used in practice</strong>.</p>
           </article>
 
           <!-- ==============================================================
@@ -1707,8 +1697,7 @@
 
             <h3>2. Formal Definition</h3>
             <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definition</span>
-              <strong>RSA</strong> (1977) is the world's most widely deployed public-key cryptosystem supporting both encryption and digital signatures. Its security rests on the computational infeasibility of <strong>Integer Factorization</strong> of a large semiprime modulus <code>n = p · q</code>.
+              <span class="callout-head">Exam-Ready Definition</span> <strong>RSA</strong> (1977) is the most widely used public-key cryptosystem. It supports both encryption and digital signatures. Its security depends on how hard it is to <strong>factor</strong> a large number <code>n = p · q</code> that is the product of two primes.
             </div>
 
             <h3>4. Diagram: RSA Key Generation, Encryption &amp; Signature Flow</h3>
@@ -1831,8 +1820,8 @@
               <li><strong>Brute-Forcing <code>d</code> / Small <code>d</code> (Wiener's Attack):</strong> Never choose tiny <code>d</code> (if <code>d &lt; n<sup>1/4</sup>/3</code>, continued fractions leak <code>d</code>!).</li>
               <li><strong>Small <code>e</code> &amp; Broadcast Attack (Håstad):</strong> If <code>e = 3</code> and <code>M³ &lt; n</code>, attacker simply takes cube root! Or sending same <code>M</code> with <code>e = 3</code> to 3 recipients allows CRT recovery of <code>M³</code> without knowing any private keys!</li>
               <li><strong>Common Modulus Attack:</strong> Never share the same <code>n</code> among different users with different <code>(e₁, e₂)</code> — anyone seeing <code>C₁ = M<sup>e_1</sup></code> and <code>C₂ = M<sup>e_2</sup></code> with <code>gcd(e₁, e₂) = 1</code> recovers <code>M</code> via Extended Euclid!</li>
-              <li><strong>Timing Side-Channel Attack:</strong> Measuring decryption runtime differences reveals bits of <code>d</code> (prevented via constant-time implementation / random blinding).</li>
-              <li><strong>Chosen-Ciphertext / Malleability &amp; Why OAEP Is Mandatory:</strong> Textbook RSA is deterministic and multiplicatively malleable (<code>C₁·C₂ = (M₁·M₂)^e</code>). <strong>OAEP (Optimal Asymmetric Encryption Padding)</strong> adds random padding and hashing before modular exponentiation to achieve IND-CCA2 security!</li>
+              <li><strong>Timing Side-Channel Attack:</strong> By measuring small differences in decryption time, an attacker can learn bits of <code>d</code>. (Prevented with constant-time code or random blinding.)</li>
+              <li><strong>Chosen-Ciphertext / Malleability &amp; Why OAEP Is Mandatory:</strong> Textbook RSA always gives the same ciphertext for the same message, and ciphertexts can be multiplied (<code>C₁·C₂ = (M₁·M₂)^e</code>). <strong>OAEP (Optimal Asymmetric Encryption Padding)</strong> adds random padding and hashing before the modular exponentiation, which gives IND-CCA2 security.</li>
             </ul>
 
             <div class="callout exam-box">
@@ -1858,15 +1847,12 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Spot-Checking a 300-Digit Candidate</span>
-              RSA, Diffie-Hellman, and ElGamal all require 1024- to 2048-bit prime numbers (300–600 digits long). Testing divisors up to <code>√n</code> on a 300-digit number would take longer than the age of the universe! Instead, computers pick a random odd number and run clever algebraic sanity checks like the <strong>Miller-Rabin test</strong> that every true prime passes—and catch fakes within a handful of rounds!
+              <span class="callout-head">Spot-Checking a 300-Digit Candidate</span> RSA, Diffie-Hellman and ElGamal need prime numbers of 1024 to 2048 bits (300–600 digits). Trying every divisor up to <code>√n</code> on a 300-digit number would take longer than the age of the universe! Instead, a computer picks a random odd number and runs quick checks such as the <strong>Miller-Rabin test</strong>. Every real prime passes, and fakes are caught within a few rounds.
             </div>
 
             <h3>2. Formal Definition &amp; Key Terms</h3>
             <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definition</span>
-              <strong>Primality Testing</strong> determines whether a large integer <code>n</code> is prime or composite without factoring it.
-              By the <strong>Prime Number Theorem</strong>, prime density near <code>n</code> is approximately <strong><code>1 / ln(n)</code></strong> (roughly 1 in every 350 odd 1024-bit numbers is prime, so picking random odd integers quickly finds one).
+              <span class="callout-head">Exam-Ready Definition</span> <strong>Primality Testing</strong> decides whether a large number <code>n</code> is prime or composite without factoring it. By the <strong>Prime Number Theorem</strong>, about <strong><code>1 / ln(n)</code></strong> of the numbers near <code>n</code> are prime (roughly 1 in every 350 odd 1024-bit numbers). So picking random odd numbers finds a prime quickly.
             </div>
 
             <table>
@@ -1970,8 +1956,7 @@
             </details>
 
             <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (Part 6)</span>
-              Write the exact decomposition <code>n - 1 = 2ˢ · d</code>, trace every squaring <code>x = x² mod n</code> clearly, and explain <em>why</em> hitting <code>1</code> without first seeing <code>n - 1</code> proves <code>n</code> is composite (because prime fields have only <code>±1</code> as square roots of 1!).
+              <span class="callout-head">Exam Tip (Part 6)</span> Write the split <code>n - 1 = 2ˢ · d</code> clearly, show every squaring <code>x = x² mod n</code>, and explain <em>why</em> reaching <code>1</code> without first seeing <code>n - 1</code> proves <code>n</code> is composite (a prime has only <code>±1</code> as square roots of 1).
             </div>
             <div class="callout mistake-box">
               <span class="callout-head">Common Mistake</span>
@@ -1992,14 +1977,12 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Fresh Disguise Every Single Time</span>
-              Unlike textbook RSA—where encrypting <code>"YES"</code> twice gives the exact same ciphertext—<strong>ElGamal</strong> mixes a brand-new random secret number <code>k</code> into every encryption! Think of it as doing a one-time Diffie-Hellman handshake inside the message envelope: Alice hides her message behind <code>yᵏ</code> and ships the clue <code>gᵏ</code> alongside it so only Bob (holding <code>x</code>) can reconstruct <code>yᵏ = (gᵏ)ˣ</code> and peel off the mask!
+              <span class="callout-head">Fresh Disguise Every Single Time</span> Textbook RSA gives the same ciphertext every time you encrypt <code>"YES"</code>. <strong>ElGamal</strong> is different: it mixes a new random number <code>k</code> into every encryption. Think of it as a small Diffie-Hellman exchange inside each message. Alice hides her message behind <code>yᵏ</code> and sends the clue <code>gᵏ</code> with it. Only Bob (who holds <code>x</code>) can rebuild <code>yᵏ = (gᵏ)ˣ</code> and remove the mask.
             </div>
 
             <h3>2. Formal Definition &amp; Diagram</h3>
             <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definition</span>
-              <strong>ElGamal Cryptosystem</strong> (Taher Elgamal, 1985) is a probabilistic public-key encryption and signature scheme built over multiplicative group <code>Zₚ*</code> whose security relies on the hardness of the <strong>Discrete Logarithm Problem (DLP)</strong>.
+              <span class="callout-head">Exam-Ready Definition</span> <strong>ElGamal Cryptosystem</strong> (Taher Elgamal, 1985) is a probabilistic public-key encryption and signature scheme that works in the multiplicative group <code>Zₚ*</code>. Its security depends on the hardness of the <strong>Discrete Logarithm Problem (DLP)</strong>.
             </div>
 
             <div class="diagram">
@@ -2108,8 +2091,7 @@
 
             <h3>2. Formal Definition &amp; Non-Singularity</h3>
             <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definition</span>
-              An <strong>Elliptic Curve</strong> over the real numbers (in short <strong>Weierstrass form</strong>) is the set of all points <code>(x, y) ∈ ℝ²</code> satisfying <code>y² = x³ + a·x + b</code> together with a special identity point at infinity <code>O</code>, provided the curve is non-singular: <strong><code>4a³ + 27b² ≠ 0</code></strong> (no cusps or self-intersections).
+              <span class="callout-head">Exam-Ready Definition</span> An <strong>Elliptic Curve</strong> over the real numbers (<strong>Weierstrass form</strong>) is the set of all points <code>(x, y) ∈ ℝ²</code> that satisfy <code>y² = x³ + a·x + b</code>, plus one special point at infinity <code>O</code> that acts as the identity. The curve must be non-singular: <strong><code>4a³ + 27b² ≠ 0</code></strong> (no sharp points or self-crossings).
             </div>
 
             <h3>4. Diagram: Chord Addition (P + Q) &amp; Tangent Doubling (2P)</h3>
@@ -2300,14 +2282,12 @@
 
             <h3>1. In Plain Words</h3>
             <div class="callout simple-box">
-              <span class="callout-head">Same Blueprint, Different Playground</span>
-              ElGamal encryption does not strictly need prime numbers with modular multiplication—it works inside <strong>ANY finite cyclic group</strong> where jumping forward is fast and finding the number of jumps backward is hard! Swap modular powers (<code>gᵏ</code>) for elliptic-curve point hopping (<code>kG</code>), and ElGamal immediately shrinks its keys from 3072 bits down to 256 bits!
+              <span class="callout-head">Same Blueprint, Different Playground</span> ElGamal does not need modular multiplication with primes. It works in <strong>ANY finite cyclic group</strong> where moving forward is fast but finding how many steps were taken is hard. Replace modular powers (<code>gᵏ</code>) with elliptic-curve point multiplication (<code>kG</code>), and the keys shrink from 3072 bits to 256 bits.
             </div>
 
             <h3>2. Formal Definition</h3>
             <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definition</span>
-              <strong>Generalized ElGamal</strong> defines ElGamal over an arbitrary finite cyclic group <code>(G, •)</code> of order <code>n</code> with generator <code>g</code> (such as <code>Zₚ*</code>, <code>GF(2ⁿ)*</code>, or an elliptic curve group <code>E(GF(p))</code>), where security relies on the generalized Discrete Logarithm Problem in <code>G</code>.
+              <span class="callout-head">Exam-Ready Definition</span> <strong>Generalized ElGamal</strong> is ElGamal in any finite cyclic group <code>(G, •)</code> of order <code>n</code> with generator <code>g</code> (for example <code>Zₚ*</code>, <code>GF(2ⁿ)*</code> or an elliptic curve group <code>E(GF(p))</code>). Its security depends on the Discrete Logarithm Problem in that group <code>G</code>.
             </div>
 
             <h3>4. Diagram: Generic vs. Elliptic-Curve ElGamal</h3>
@@ -2409,8 +2389,7 @@
 
             <h3>2. Formal Definition &amp; Diagram</h3>
             <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definition</span>
-              <strong>Rabin Cryptosystem</strong> (Michael O. Rabin, 1979) is an asymmetric cryptosystem using encryption <code>c = m² mod n</code> (where <code>n = p·q</code> with primes <code>p ≡ q ≡ 3 (mod 4)</code>), famous for being the first scheme <strong>provably computationally equivalent to Integer Factorization</strong>.
+              <span class="callout-head">Exam-Ready Definition</span> <strong>Rabin Cryptosystem</strong> (Michael O. Rabin, 1979) is a public-key system that encrypts with <code>c = m² mod n</code>, where <code>n = p·q</code> and the primes satisfy <code>p ≡ q ≡ 3 (mod 4)</code>. It is famous as the first scheme <strong>proven to be as hard as Integer Factorization</strong>.
             </div>
 
             <div class="diagram">
@@ -2598,7 +2577,7 @@
             <div class="quiz-start-panel" id="quizStartPanel">
               <h3 style="margin-bottom:0.4rem;">Ready to Test Your Unit 2 Mastery?</h3>
               <p style="max-width:54ch; margin:0 auto 1rem; color:var(--muted);">
-                Click below to reveal 33 fresh exam-style questions (25 conceptual MCQs + 8 numerical problems across AES, CRT, DH, Knapsack, RSA, ElGamal, ECC &amp; Rabin).
+                Click below to reveal 33 fresh exam-style questions (25 concept MCQs + 8 numerical problems on AES, CRT, DH, Knapsack, RSA, ElGamal, ECC &amp; Rabin).
               </p>
               <button type="button" class="btn btn-primary" id="startQuizBtn">Start Quiz</button>
             </div>

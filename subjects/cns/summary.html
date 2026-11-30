@@ -245,7 +245,7 @@
           <div class="hero">
             <span class="hero-kicker">FINAL REVISION CHAPTER • UNITS 1 TO 5 IN ONE SITTING</span>
             <h1>CNS Complete Revision Summary</h1>
-            <p>Beginner-clear, bullet-first exam notes distilled from Units 1–5 (~45–60 minute rapid read). Every concept starts in simple everyday English before giving the exact formulas, constants, examples, and diagrams needed for 10-mark answers.</p>
+            <p>Short, bullet-point exam notes from Units 1–5 (about a 45–60 minute read). Every idea starts in simple everyday English, followed by the formulas, constants, examples and diagrams you need for 10-mark answers.</p>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
             </div>
           </div>
@@ -493,7 +493,7 @@
 
           <div class="tcard">
             <div class="tcard-top"><h3>2.2 Public-Key Principles, Diffie-Hellman &amp; Knapsack</h3><a href="unit-2.html#part-2">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Two-key padlock cryptography separating a shared <strong>Public Key (<code>PU<sub>A</sub></code>)</strong> from a secret <strong>Private Key (<code>PR<sub>A</sub></code>)</strong> for secrecy, signatures, and open-channel key sharing.</p>
+            <p class="def-line"><strong>Definition:</strong> Two-key (padlock) cryptography. A public key (<code>PU<sub>A</sub></code>) is shared with everyone and a private key (<code>PR<sub>A</sub></code>) is kept secret. It is used for secrecy, signatures and key sharing over open channels.</p>
             <ul>
               <li><strong>Six Rules &amp; Three Uses:</strong> Easy keygen and lock/unlock, hard to guess <code>PR</code> or <code>M</code>; provides Secrecy (lock w/ receiver <code>PU<sub>B</sub></code>), Signatures (sign w/ sender <code>PR<sub>A</sub></code>; written <code>KU<sub>A</sub>/KR<sub>A</sub></code> in U3), or Both (Sign-then-Encrypt).</li>
               <li><strong>Diffie-Hellman (DLP):</strong> Over public <code>(p, g)</code>, Alice sends <code>A = g<sup>a</sup> mod p</code>, Bob sends <code>B = g<sup>b</sup> mod p</code>, both build shared <code>K = B<sup>a</sup> = A<sup>b</sup> = g<sup>ab</sup> mod p</code>; vulnerable to <strong>MITM split</strong> (<code>K<sub>AE</sub>, K<sub>BE</sub></code>) unless authenticated (STS).</li>
@@ -618,14 +618,14 @@
           </div>
 
           <div class="snapshot">
-            <strong>Unit 3 Snapshot:</strong> Shifts from hiding secrets to proving identity and detecting tampering: shared-key integrity tags (<strong>MAC, HMAC, CMAC</strong>), one-way digital fingerprints (<strong>Birthday Bound, Merkle-Damgård, SHA-256/512/SHA-3</strong>), unforgeable <strong>Digital Signatures</strong> (<strong>RSA, ElGamal, Schnorr, DSA &amp; nonce reuse</strong>), and key distribution/identity certificates (<strong>KDC, Needham-Schroeder, STS, X.509</strong>).
+            <strong>Unit 3 Snapshot:</strong> Moves from hiding secrets to proving identity and spotting tampering: shared-key tags (<strong>MAC, HMAC, CMAC</strong>), one-way digital fingerprints (<strong>Birthday Bound, Merkle-Damgård, SHA-256/512/SHA-3</strong>), unforgeable <strong>Digital Signatures</strong> (<strong>RSA, ElGamal, Schnorr, DSA &amp; nonce reuse</strong>), and key sharing and identity certificates (<strong>KDC, Needham-Schroeder, STS, X.509</strong>).
           </div>
 
           <div class="tcard">
             <div class="tcard-top"><h3>3.0 Prerequisite Refresher &amp; Order-q Subgroup Setup</h3><a href="unit-3.html#part-0">Full page →</a></div>
             <p class="def-line"><strong>Definition:</strong> Clock math shortcuts (Fermat/Euler) and a smaller prime cycle <code>q</code> inside <code>p − 1</code> keep digital signatures tiny without shrinking clock size <code>p</code>.</p>
             <ul>
-              <li><strong>Encryption vs. Authentication:</strong> Hiding a message does not automatically prove who sent it or catch altered bits; dedicated MACs and signatures prove integrity and sender identity directly.</li>
+              <li><strong>Encryption vs. Authentication:</strong> Hiding a message does not prove who sent it or show that bits were changed. MACs and signatures prove the sender and that the message is unchanged.</li>
               <li><strong>Subgroup Generator Setup:</strong> Given large prime <code>p</code> and prime factor <code>q | (p − 1)</code>, pick <code>1 &lt; h &lt; p − 1</code> and compute <code>g = h<sup>(p−1)/q</sup> mod p</code> until <code>g &gt; 1</code> (locking cycle size to <code>q</code>).</li>
             </ul>
             <div class="formula-mini">Subgroup Generator: g = h<sup>(p−1)/q</sup> mod p  (&gt; 1),  satisfying g<sup>q</sup> ≡ 1 (mod p)<br /><strong>In Simple Words:</strong> Raising <code>h</code> to <code>(p−1)/q</code> shrinks its repeat cycle down to small prime <code>q</code>, giving short DSA signatures inside a giant secure modulus <code>p</code>.</div>
@@ -648,7 +648,7 @@
 
           <div class="tcard">
             <div class="tcard-top"><h3>3.2 Cryptographic Hash Functions &amp; Birthday Paradox</h3><a href="unit-3.html#part-2">Full page →</a></div>
-            <p class="def-line"><strong>Definition:</strong> Deterministic one-way digital fingerprint <code>h = H(M)</code> compressing any message into a fixed <code>n</code>-bit ID that resists forgery.</p>
+            <p class="def-line"><strong>Definition:</strong> A one-way digital fingerprint <code>h = H(M)</code>. The same message always gives the same fingerprint, and any message is shrunk to a fixed-length <code>n</code>-bit value that is hard to forge.</p>
             <ul>
               <li><strong>Three Hash Rules:</strong> <strong>Preimage</strong> (given <code>h</code>, find any matching input: <code>~2<sup>n</sup></code>); <strong>Second Preimage</strong> (given <code>M<sub>1</sub></code>, find different <code>M<sub>2</sub></code> matching its hash: <code>~2<sup>n</sup></code>); <strong>Collision</strong> (find ANY two matching files: only <code>~2<sup>n/2</sup></code>!).</li>
               <li><strong>Implication Rule:</strong> Blocking Collisions automatically blocks Second Preimage attacks, yet does <strong>NOT</strong> mathematically guarantee Preimage resistance.</li>
@@ -1127,7 +1127,7 @@
             <h2>Master Formula &amp; Constants Sheet (Units 1 to 5)</h2>
             <span class="badge badge-blue">One-Page Exam Reference</span>
           </div>
-          <p>All numbers, field polynomials, key/block sizes, and attack limits across Units 1–5, with simple-word meanings right next to every formula.</p>
+          <p>All numbers, field polynomials, key and block sizes, and attack limits from Units 1–5, with a simple meaning next to every formula.</p>
 
           <h3>A. Number Theory, Algebra &amp; Classical Ciphers (Unit 1 &amp; Unit 2 Part 0)</h3>
           <div class="table-scroll">
@@ -1151,7 +1151,7 @@
               <tbody>
                 <tr><td><strong>Feistel &amp; DES</strong></td><td><code>L<sub>i</sub> = R<sub>i−1</sub></code>; <code>R<sub>i</sub> = L<sub>i−1</sub> ⊕ F(R<sub>i−1</sub>, K<sub>i</sub>)</code></td><td>DES: 64b blk, 56b key (64b w/ parity), 16 rounds, 8 S-boxes — swaps &amp; XORs halves so one circuit encrypts and decrypts.</td></tr>
                 <tr><td><strong>Triple DES (EDE)</strong></td><td><code>C = E<sub>K3</sub>(D<sub>K2</sub>(E<sub>K1</sub>(P)))</code></td><td>3-key: 168b/112b; Double DES MITM ~<code>2<sup>57</sup></code>; Sweet32 @ <code>2<sup>32</sup></code> — Lock–Unlock–Lock shrinks to single DES if <code>K<sub>1</sub>=K<sub>2</sub>=K<sub>3</sub></code>.</td></tr>
-                <tr><td><strong>CBC / CFB / OFB / CTR</strong></td><td>CBC: <code>C<sub>i</sub> = E<sub>K</sub>(P<sub>i</sub> ⊕ C<sub>i−1</sub>)</code>; CTR: <code>C<sub>i</sub> = P<sub>i</sub> ⊕ E<sub>K</sub>(Nonce||i)</code></td><td>CFB/OFB/CTR never invoke <code>D<sub>K</sub></code> — CBC chains blocks together, while CTR XORs independent encrypted counters in parallel.</td></tr>
+                <tr><td><strong>CBC / CFB / OFB / CTR</strong></td><td>CBC: <code>C<sub>i</sub> = E<sub>K</sub>(P<sub>i</sub> ⊕ C<sub>i−1</sub>)</code>; CTR: <code>C<sub>i</sub> = P<sub>i</sub> ⊕ E<sub>K</sub>(Nonce||i)</code></td><td>CFB/OFB/CTR never use <code>D<sub>K</sub></code>. CBC chains blocks together, while CTR XORs independent encrypted counters in parallel.</td></tr>
                 <tr><td><strong>LFSR Stream Cipher</strong></td><td><code>z<sub>t+n</sub> = Σ<sub>i=0..n−1</sub> c<sub>i</sub>·z<sub>t+i</sub> mod 2</code></td><td>Primitive polynomial → max period <code>2<sup>n</sup> − 1</code> — shifts tapped bits to generate a stream; cracked from <code>2n</code> bits.</td></tr>
                 <tr><td><strong>AES (FIPS 197)</strong></td><td>State 128b (4×4 bytes); Keys <code>128/192/256b</code> → <code>10/12/14</code> rds</td><td><code>GF(2<sup>8</sup>)</code> mod <code>0x11B</code>; <code>xtime</code> XORs <code>0x1B</code>; Final round skips <code>MixColumns</code> — scrambles a 4×4 byte grid as an SPN.</td></tr>
               </tbody>
@@ -1378,7 +1378,7 @@
                 <tr><td><strong>Dynamic ARP Inspection (DAI)</strong></td><td>Switch defense checking ARP packets against verified DHCP Snooping <code>IP-MAC-Port</code> bindings.</td><td>U4</td></tr>
                 <tr><td><strong>Dynamic Truncation</strong></td><td>RFC 4226 step extracting 31 bits at <code>HS[19] &amp; 0x0F</code> modulo <code>10<sup>d</sup></code> for OTP generation.</td><td>U5</td></tr>
                 <tr><td><strong>Equal Error Rate (EER)</strong></td><td>Biometric threshold operating point where False Acceptance Rate (FAR) equals False Rejection Rate (FRR).</td><td>U5</td></tr>
-                <tr><td><strong>Euler's Totient φ(n)</strong></td><td>Count of positive integers <code>≤ n</code> coprime to <code>n</code> (gives modular exponent periodicity <code>a<sup>φ(n)</sup> ≡ 1</code>).</td><td>U1</td></tr>
+                <tr><td><strong>Euler's Totient φ(n)</strong></td><td>Number of integers from 1 to <code>n</code> that share no factor with <code>n</code> (it gives the repeating pattern <code>a<sup>φ(n)</sup> ≡ 1</code>).</td><td>U1</td></tr>
                 <tr><td><strong>Feistel Cipher</strong></td><td>Block architecture splitting halves <code>(L, R)</code> so identical hardware encrypts and decrypts via reversed keys.</td><td>U1</td></tr>
                 <tr><td><strong>Finite Field GF(p) / GF(2⁸)</strong></td><td>Closed field under mod-<code>p</code> arithmetic or polynomial mod irreducible <code>0x11B</code> (powers AES byte math).</td><td>U1/U2</td></tr>
                 <tr><td><strong>Hasse's Theorem</strong></td><td>Bounds total points <code>N</code> on EC mod <code>p</code> inside interval <code>|N − (p + 1)| ≤ 2√p</code>.</td><td>U2</td></tr>
@@ -1392,7 +1392,7 @@
                 <tr><td><strong>Perfect Forward Secrecy (PFS)</strong></td><td>Property (e.g., ephemeral ECDHE/STS) where long-term key compromise never reveals past session keys.</td><td>U3/U5</td></tr>
                 <tr><td><strong>Prepared Statement</strong></td><td>Parameterized SQL template compiling the AST before binding scalar input parameters, eliminating SQLi.</td><td>U4</td></tr>
                 <tr><td><strong>Quadratic Residue (QR)</strong></td><td>Integer <code>a</code> having a modular square root mod <code>n</code>; tested via Euler's Criterion <code>a<sup>(p−1)/2</sup> ≡ 1</code>.</td><td>U2</td></tr>
-                <tr><td><strong>Radix-64</strong></td><td>PGP ASCII armor encoding every 3 raw bytes into 4 printable chars (<code>+33.3%</code> overhead) plus CRC-24 checksum.</td><td>U5</td></tr>
+                <tr><td><strong>Radix-64</strong></td><td>PGP ASCII armor: turns every 3 raw bytes into 4 printable characters (<code>+33.3%</code> larger) and adds a CRC-24 checksum.</td><td>U5</td></tr>
                 <tr><td><strong>RSA Blinding</strong></td><td>Multiplying message by <code>r<sup>e</sup> mod n</code> prior to signing to remove power/timing input correlation.</td><td>U4</td></tr>
                 <tr><td><strong>S-Box (Substitution Box)</strong></td><td>Non-linear lookup table (DES: 8×<code>6→4b</code>; AES: 1×<code>8→8b</code> inverse+affine over <code>GF(2⁸)</code>) providing Confusion.</td><td>U1/U2</td></tr>
                 <tr><td><strong>Side-Channel Attack</strong></td><td>Recovering secrets via physical leakage (timing, power SPA/DPA, cache, EM) or induced faults.</td><td>U4</td></tr>
@@ -1503,7 +1503,7 @@
           </div>
           <div class="recall-card">
             <div><strong>R2 (U1):</strong> Why can a Feistel cipher decrypt with a NON-invertible round function <code>F</code>? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans">During decryption with reversed subkeys, the exact same pair of inputs goes into <code>F</code> on both ends, so XORing <code>F ⊕ F = 0</code> cancels out the one-way <code>F</code> function automatically.</div>
+            <div class="recall-ans">When decrypting with reversed subkeys, the same input goes into <code>F</code> at both ends, so <code>F ⊕ F = 0</code> cancels it out automatically.</div>
           </div>
           <div class="recall-card">
             <div><strong>R3 (U1):</strong> Name DES block size, effective key size, round count, and which block modes NEVER call <code>D<sub>K</sub></code>. <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
@@ -1559,7 +1559,7 @@
           </div>
           <div class="recall-card">
             <div><strong>R16 (U5):</strong> Five phases of Penetration Testing (what precedes Recon?) and effect of raising biometric threshold <code>τ</code>? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
-            <div class="recall-ans"><strong>Signed Rules of Engagement (RoE) Authorization</strong> → Recon → Analysis → Safe Validation → Report+Retest; stricter <code>τ</code> lowers impostor matches (<strong>FAR</strong>) and raises genuine rejections (<strong>FRR</strong>).</div>
+            <div class="recall-ans"><strong>Signed Rules of Engagement (RoE) Authorization</strong> → Recon → Analysis → Safe Validation → Report+Retest; a stricter threshold <code>τ</code> lowers impostor matches (<strong>FAR</strong>) but raises genuine rejections (<strong>FRR</strong>).</div>
           </div>
           <div class="recall-card">
             <div><strong>R17 (U5):</strong> Distinct role of OAuth 2.0 + PKCE vs. OIDC ID Token vs. SAML 2.0, plus TLS 1.3 speedup &amp; removals? <button class="btn recall-btn" type="button" style="margin-left:0.5rem;">Show Answer</button></div>
