@@ -192,22 +192,7 @@
       font-size: 0.97rem;
     }
 
-    .flow-steps {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1.15rem;
-    }
 
-    .flow-pill {
-      font-size: 0.8rem;
-      font-weight: 600;
-      background: rgba(15, 23, 42, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.26rem 0.7rem;
-      border-radius: 6px;
-      color: #fff;
-    }
 
     .breadcrumb {
       display: flex;
@@ -336,30 +321,8 @@
       color: var(--blue);
     }
 
-    .upcoming-strip {
-      margin-top: 2rem;
-      background: var(--surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: 12px;
-      padding: 1.15rem 1.35rem;
-    }
 
-    .upcoming-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.6rem;
-    }
 
-    .upcoming-chip {
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      background: var(--subtle);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
 
     .empty-box {
       background: var(--surface);
@@ -394,17 +357,11 @@
 
   <main class="main">
     <section class="hero">
-      <span class="hero-kicker">B.E. UNIVERSITY EXAM PREP</span>
-      <h1>Branch-Wise &amp; Unit-Wise Engineering Notes</h1>
+      <span class="hero-kicker">B.E. EXAM PREP</span>
+      <h1>Simple Study Notes for B.E. Exams</h1>
       <p>
-        Built from scratch for deep understanding and full 10-mark BE university exam answers—featuring plain-English
-        symbol guides, diagrams, line-by-line solved numericals, and end-of-unit quizzes.
+        Easy, step-by-step notes written for beginners. Pick your branch, choose a subject and study it unit by unit.
       </p>
-      <div class="flow-steps">
-        <span class="flow-pill">1. Pick Your Branch</span>
-        <span class="flow-pill">2. Pick Your Subject</span>
-        <span class="flow-pill">3. Study Unit-by-Unit + Quiz</span>
-      </div>
     </section>
 
     <!-- DYNAMIC VIEWPORT: BRANCHES OR SUBJECTS -->
@@ -412,7 +369,7 @@
   </main>
 
   <footer class="footer">
-    Final Year BE Study Hub • Open-source notes on GitHub &amp; live on Vercel
+    Final Year BE Study Hub
   </footer>
 
   <script>
@@ -447,34 +404,21 @@
         cns: {
           code: "CNS",
           name: "Cryptography & Network Security",
-          desc: "Complete 5-Unit Syllabus + Revision Summary organized cleanly under subjects/cns/. Covers Classical/DES, AES/PKC/RSA/ECC, MAC/SHA/DSS/PKI, Internet/Side-Channel Attacks, and AppSec/SSO/OAuth/SSL/PGP.",
-          status: "All 5 Units + Summary",
+          desc: "Five units plus a short revision summary. Covers ciphers, AES, RSA, hash functions, signatures, internet attacks and application security.",
           isLive: true,
           file: "subjects/cns/index.html",
           units: [
             { label: "Subject Hub (Overview)", file: "subjects/cns/index.html", primary: false },
             { label: "U1: Math/DES", file: "subjects/cns/unit-1.html", primary: false },
-            { label: "U2: AES/PKC", file: "subjects/cns/unit-2.html", primary: false, progKey: "cns_u2_progress_v1", totalParts: 13 },
-            { label: "U3: Hash/DSS", file: "subjects/cns/unit-3.html", primary: false, progKey: "cns_u3_progress_v1", totalParts: 12 },
-            { label: "U4: Attacks", file: "subjects/cns/unit-4.html", primary: false, progKey: "cns_u4_progress_v1", totalParts: 12 },
-            { label: "U5: AppSec/SSL", file: "subjects/cns/unit-5.html", primary: false, progKey: "cns_u5_progress_v1", totalParts: 11 },
+            { label: "U2: AES/PKC", file: "subjects/cns/unit-2.html", primary: false },
+            { label: "U3: Hash/DSS", file: "subjects/cns/unit-3.html", primary: false },
+            { label: "U4: Attacks", file: "subjects/cns/unit-4.html", primary: false },
+            { label: "U5: AppSec/SSL", file: "subjects/cns/unit-5.html", primary: false },
             { label: "Complete Revision Summary", file: "subjects/cns/summary.html", primary: true }
           ]
         }
       };
 
-      function getUnitProgressSuffix(u) {
-        if (!u.progKey || !u.totalParts) return "";
-        try {
-          const map = JSON.parse(localStorage.getItem(u.progKey) || "{}") || {};
-          const done = Object.values(map).filter(Boolean).length;
-          if (done <= 0) return "";
-          const pct = Math.min(100, Math.round((done / u.totalParts) * 100));
-          return ` (${pct}%)`;
-        } catch (_) {
-          return "";
-        }
-      }
 
       const BRANCHES = [
         {
@@ -500,12 +444,6 @@
         }
       ];
 
-      const UPCOMING_BRANCHES = [
-        "ECE — Electronics & Communication",
-        "EEE — Electrical & Electronics",
-        "MECH — Mechanical Engineering",
-        "CIVIL — Civil Engineering"
-      ];
 
       const viewEl = document.getElementById("portalView");
 
@@ -532,21 +470,16 @@
         grid.className = "card-grid";
 
         BRANCHES.forEach((branch) => {
-          const count = branch.subjects.length;
           const card = document.createElement("div");
           card.className = "card clickable";
           card.setAttribute("role", "button");
           card.setAttribute("tabindex", "0");
 
-          const statusHtml = count > 0
-            ? `<span class="status-pill status-live">${count} Subject Live</span>`
-            : `<span class="status-pill">Coming Soon</span>`;
 
           card.innerHTML = `
             <div>
               <div class="card-top">
                 <span class="code-badge">${branch.code}</span>
-                ${statusHtml}
               </div>
               <h3>${branch.name}</h3>
               <p>${branch.desc}</p>
@@ -573,18 +506,6 @@
 
         viewEl.appendChild(grid);
 
-        const upcoming = document.createElement("div");
-        upcoming.className = "upcoming-strip";
-        upcoming.innerHTML = `
-          <div style="font-weight:800; font-size:0.95rem;">More Branches Coming Soon</div>
-          <p style="margin:0.25rem 0 0; font-size:0.88rem; color:var(--muted);">
-            Additional branches will be added here unit-wise as new syllabi are shared:
-          </p>
-          <div class="upcoming-list">
-            ${UPCOMING_BRANCHES.map((b) => `<span class="upcoming-chip">${b}</span>`).join("")}
-          </div>
-        `;
-        viewEl.appendChild(upcoming);
       }
 
       function renderSubjectsView(branch) {
@@ -607,20 +528,6 @@
         heading.textContent = `Subjects in ${branch.code} (${branch.name})`;
         viewEl.appendChild(heading);
 
-        if (branch.subjects.length === 0) {
-          const empty = document.createElement("div");
-          empty.className = "empty-box";
-          empty.innerHTML = `
-            <span class="code-badge">${branch.code}</span>
-            <h3 style="margin:0.85rem 0 0.4rem;">Subjects for ${branch.name} Coming Soon</h3>
-            <p style="max-width:52ch; margin:0 auto 1.15rem; color:var(--muted);">
-              No subjects have been published under ${branch.code} yet. Select <strong>IT</strong> or <strong>AIDS</strong> to study <strong>CNS (Cryptography &amp; Network Security)</strong> right now!
-            </p>
-            <a href="#branches" class="btn btn-primary">← Browse All Branches</a>
-          `;
-          viewEl.appendChild(empty);
-          return;
-        }
 
         const grid = document.createElement("div");
         grid.className = "card-grid";
@@ -633,14 +540,13 @@
           card.className = "card";
 
           const unitLinks = (sub.units && sub.units.length > 0)
-            ? sub.units.map((u) => `<a class="btn ${u.primary ? "btn-primary" : ""}" href="${u.file}?branch=${branch.id}">${u.label}${getUnitProgressSuffix(u)} →</a>`).join("")
+            ? sub.units.map((u) => `<a class="btn ${u.primary ? "btn-primary" : ""}" href="${u.file}?branch=${branch.id}">${u.label} →</a>`).join("")
             : `<a class="btn btn-primary" href="${sub.file}?branch=${branch.id}">Open Unit-Wise Notes &amp; Quiz →</a>`;
 
           card.innerHTML = `
             <div>
               <div class="card-top">
                 <span class="code-badge">${sub.code}</span>
-                <span class="status-pill status-live">${sub.status}</span>
               </div>
               <h3>${sub.name}</h3>
               <p>${sub.desc}</p>

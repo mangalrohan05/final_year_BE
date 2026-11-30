@@ -788,7 +788,6 @@
       </a>
     </div>
     <div class="top-actions">
-      <button class="btn" id="printBtn" type="button">🖨️ Print / PDF</button>
       <button class="btn" id="themeBtn" type="button">🌙 Dark</button>
     </div>
   </header>
@@ -3004,7 +3003,6 @@
         setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
 
-      document.getElementById("printBtn").addEventListener("click", () => window.print());
       menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
 
       sidebar.addEventListener("click", (e) => {

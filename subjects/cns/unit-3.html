@@ -715,20 +715,13 @@
       </a>
     </div>
     <div class="top-actions">
-      <button class="btn" id="printBtn" type="button">🖨️ Print / PDF</button>
       <button class="btn" id="themeBtn" type="button">☀️ Light</button>
     </div>
   </header>
 
   <div class="layout" id="top">
     <aside class="sidebar" id="sidebar" aria-label="Unit 3 Table of Contents">
-      <div class="prog-box">
-        <div class="prog-head">
-          <span>Unit 3 Progress</span>
-          <span id="u3ProgressText">0 / 12 parts</span>
-        </div>
-        <div class="prog-track"><div class="prog-fill" id="u3ProgressFill"></div></div>
-      </div>
+      
 
       <div class="nav-group-title">Unit 3 Study Map</div>
       <ul class="nav-list" id="sidebarNav">
@@ -741,8 +734,8 @@
         <li><a class="nav-link" href="#part-5">Part 5: DSS / DSA &amp; ECDSA</a></li>
         <li><a class="nav-link" href="#part-6">Part 6: Symmetric Key Mgmt &amp; Exchange</a></li>
         <li><a class="nav-link" href="#part-7">Part 7: Public-Key Mgmt &amp; X.509 PKI</a></li>
-        <li><a class="nav-link" href="#part-8">Part 8: Unit 3 Printable Cheat Sheet</a></li>
-        <li><a class="nav-link" href="#part-9">Part 9: Practice &amp; 6 Live Widgets</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: Unit 3 Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: Practice Problems</a></li>
         <li><a class="nav-link" href="#part-10">Part 10: 10-Mark Exam Bank (18 Qs)</a></li>
         <li><a class="nav-link" href="#part-11">Part 11: Unit 3 Quiz (33 Qs)</a></li>
       </ul>
@@ -788,7 +781,7 @@
               <a class="jump-chip" href="#part-6">P6: Key Mgmt</a>
               <a class="jump-chip" href="#part-7">P7: PKI/X.509</a>
               <a class="jump-chip" href="#part-8">P8: Cheat Sheet</a>
-              <a class="jump-chip" href="#part-9">P9: Labs</a>
+              <a class="jump-chip" href="#part-9">P9: Practice</a>
               <a class="jump-chip" href="#part-10">P10: Exam Bank</a>
               <a class="jump-chip" href="#part-11">P11: Quiz</a>
             </div>
@@ -825,7 +818,7 @@
                   <tr><td><strong>Part 5</strong></td><td>Digital Signature Standard (DSS / DSA &amp; ECDSA)</td><td><code>E13</code>, <code>E14</code>, <code>E15</code></td><td>Parameters, signing/verifying proof, <code>k</code>-reuse key recovery</td></tr>
                   <tr><td><strong>Part 6</strong></td><td>Key Management &amp; Key Exchange (Symmetric, KDC, NS, Kerberos, STS)</td><td><code>E16</code>, <code>E17</code></td><td><code>N(N-1)/2</code> vs. KDC, Needham-Schroeder replay, PFS &amp; STS</td></tr>
                   <tr><td><strong>Part 7</strong></td><td>Key Management (Public-Key Authority, Certificates, X.509, PKI)</td><td><code>E18</code>, <code>E19</code></td><td>X.509 fields, CA verification, CRL/OCSP, hybrid key transport</td></tr>
-                  <tr><td><strong>Parts 8–11</strong></td><td>Cheat Sheet, 5 Practice Problems, 6 Widgets, 18 Scaffolds, 33-Q Quiz</td><td><code>P1–P5</code>, <code>Q1–Q33</code></td><td>Rapid revision + exam numerical fluency</td></tr>
+                  <tr><td><strong>Parts 8–11</strong></td><td>Cheat Sheet, 5 Practice Problems, 18 Scaffolds, 33-Q Quiz</td><td><code>P1–P5</code>, <code>Q1–Q33</code></td><td>Rapid revision + exam numerical fluency</td></tr>
                 </tbody>
               </table>
             </div>
@@ -852,7 +845,6 @@
               <span>Part 0: Prerequisite Refresher (Links to Units 1 &amp; 2)</span>
               <div class="title-meta">
                 <span class="marks-note">Bridge + Subgroup Math (E0)</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-0" /> Mark as done</label>
               </div>
             </div>
 
@@ -968,7 +960,6 @@
               <span>Part 1: Message Authentication, MACs, HMAC &amp; CMAC</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: Message Authentication</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-1" /> Mark as done</label>
               </div>
             </div>
 
@@ -1247,7 +1238,6 @@
               <span>Part 2: Hash Functions &amp; Cryptographic Hash Functions</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: Hash &amp; Cryptographic Hash Function</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-2" /> Mark as done</label>
               </div>
             </div>
 
@@ -1435,7 +1425,6 @@
               <span>Part 3: Secure Hash Algorithm (SHA-1, SHA-256, SHA-512 &amp; SHA-3)</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: Secure Hash Algorithm</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-3" /> Mark as done</label>
               </div>
             </div>
 
@@ -1708,7 +1697,6 @@
               <span>Part 4: Digital Signatures (Properties, Arbitrated, RSA, ElGamal &amp; Schnorr)</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: Digital Signature</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-4" /> Mark as done</label>
               </div>
             </div>
 
@@ -1911,7 +1899,6 @@
               <span>Part 5: Digital Signature Standard (DSS / DSA &amp; ECDSA)</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: Digital Signature Standard</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-5" /> Mark as done</label>
               </div>
             </div>
 
@@ -2116,7 +2103,6 @@
               <span>Part 6: Symmetric Key Management, KDC, Needham-Schroeder &amp; Key Exchange</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: Key Management &amp; Key Exchange</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-6" /> Mark as done</label>
               </div>
             </div>
 
@@ -2284,7 +2270,6 @@
               <span>Part 7: Public-Key Distribution, Certificates &amp; X.509 PKI</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: Key Management &amp; Key Exchange</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-7" /> Mark as done</label>
               </div>
             </div>
 
@@ -2467,14 +2452,13 @@
           </article>
 
           <!-- ==============================================================
-               PART 8: UNIT 3 PRINTABLE CHEAT SHEET
+               PART 8: UNIT 3 CHEAT SHEET
                ============================================================== -->
           <article class="topic" id="part-8">
             <div class="topic-title">
-              <span>Part 8: Unit 3 Printable Revision Cheat Sheet</span>
+              <span>Part 8: Unit 3 Revision Cheat Sheet</span>
               <div class="title-meta">
                 <span class="marks-note">1-Page Rapid Formula Sheet</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-8" /> Mark as done</label>
               </div>
             </div>
 
@@ -2546,14 +2530,13 @@ console.log("HMAC('KEY','MSG'):", crypto.createHmac("sha256", "KEY").update("MSG
           </article>
 
           <!-- ==============================================================
-               PART 9: PRACTICE PROBLEMS & 6 INTERACTIVE CRYPTOGRAPHY LABS
+               PART 9: PRACTICE PROBLEMS
                ============================================================== -->
           <article class="topic" id="part-9">
             <div class="topic-title">
-              <span>Part 9: Practice Problems &amp; Interactive Cryptography Labs</span>
+              <span>Part 9: Practice Problems</span>
               <div class="title-meta">
-                <span class="marks-note">5 Problems + 6 Live Widgets</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-9" /> Mark as done</label>
+                <span class="marks-note">5 Problems</span>
               </div>
             </div>
 
@@ -2602,96 +2585,6 @@ console.log("HMAC('KEY','MSG'):", crypto.createHmac("sha256", "KEY").update("MSG
                 x = ((9 × 5) - 4) × 11 mod 17 = 41 × 11 mod 17 = 7 × 11 mod 17 = 77 mod 17 = <strong>9</strong>!
               </div>
             </div>
-
-            <h3>B. Six Interactive Cryptography Widgets (Verified Client-Side Logic)</h3>
-
-            <div class="lab-card">
-              <strong>1. Real SHA-256 Digest, Padding &amp; Avalanche Explorer (FIPS 180-4)</strong>
-              <div class="lab-row">
-                <div class="lab-field" style="flex:1; min-width:210px;"><label>Message M₁</label><input id="shaMsg1" type="text" value="abc" style="width:100%;" /></div>
-                <div class="lab-field" style="flex:1; min-width:210px;"><label>Compare Message M₂ (1-char flip)</label><input id="shaMsg2" type="text" value="abd" style="width:100%;" /></div>
-                <button class="btn btn-primary" id="shaRunBtn" type="button">Compute SHA-256</button>
-              </div>
-              <div class="lab-out" id="shaOut"></div>
-            </div>
-
-            <div class="lab-card">
-              <strong>2. HMAC-SHA256 Calculator (Step-by-Step ipad / opad Inspector)</strong>
-              <div class="lab-row">
-                <div class="lab-field" style="flex:1; min-width:160px;"><label>Secret Key K</label><input id="hmacKey" type="text" value="KEY" style="width:100%;" /></div>
-                <div class="lab-field" style="flex:1; min-width:190px;"><label>Message M</label><input id="hmacMsg" type="text" value="MSG" style="width:100%;" /></div>
-                <button class="btn btn-primary" id="hmacRunBtn" type="button">Compute HMAC</button>
-              </div>
-              <div class="lab-out" id="hmacOut"></div>
-            </div>
-
-            <div class="lab-card">
-              <strong>3. Birthday Attack &amp; Hash Collision Strength Calculator</strong>
-              <div class="lab-row">
-                <div class="lab-field"><label>Digest Size n (bits)</label>
-                  <select id="bdayBits">
-                    <option value="12">12-bit (Toy Practice P1)</option>
-                    <option value="32">32-bit CRC-size</option>
-                    <option value="64">64-bit Legacy</option>
-                    <option value="128" selected>128-bit (MD5)</option>
-                    <option value="160">160-bit (SHA-1)</option>
-                    <option value="256">256-bit (SHA-256)</option>
-                  </select>
-                </div>
-                <div class="lab-field"><label>Target Prob p (0–0.99)</label><input id="bdayProb" type="number" value="0.50" min="0.01" max="0.99" step="0.05" style="width:110px;" /></div>
-                <button class="btn btn-primary" id="bdayRunBtn" type="button">Estimate Effort</button>
-              </div>
-              <div class="lab-out" id="bdayOut"></div>
-            </div>
-
-            <div class="lab-card">
-              <strong>4. DSS / DSA KeyGen, Sign &amp; Verify Lab</strong>
-              <div class="lab-row">
-                <div class="lab-field"><label>Domain (p, q, g)</label>
-                  <select id="dsaDomain">
-                    <option value="23,11,4" selected>p=23, q=11, g=4 (E13)</option>
-                    <option value="103,17,8">p=103, q=17, g=8 (E14)</option>
-                  </select>
-                </div>
-                <div class="lab-field"><label>Private x</label><input id="dsaX" type="number" value="6" min="1" max="16" style="width:80px;" /></div>
-                <div class="lab-field"><label>Hash h</label><input id="dsaH" type="number" value="5" min="1" max="16" style="width:80px;" /></div>
-                <div class="lab-field"><label>Nonce k</label><input id="dsaK" type="number" value="3" min="1" max="16" style="width:80px;" /></div>
-                <button class="btn btn-primary" id="dsaRunBtn" type="button">Sign &amp; Verify</button>
-              </div>
-              <div class="lab-out" id="dsaOut"></div>
-            </div>
-
-            <div class="lab-card">
-              <strong>5. DSA <code>k</code>-Reuse Private Key Extractor</strong>
-              <div class="lab-row">
-                <div class="lab-field"><label>Mod q</label><input id="krQ" type="number" value="11" style="width:72px;" /></div>
-                <div class="lab-field"><label>Shared r</label><input id="krR" type="number" value="7" style="width:72px;" /></div>
-                <div class="lab-field"><label>h₁</label><input id="krH1" type="number" value="5" style="width:70px;" /></div>
-                <div class="lab-field"><label>s₁</label><input id="krS1" type="number" value="1" style="width:70px;" /></div>
-                <div class="lab-field"><label>h₂</label><input id="krH2" type="number" value="9" style="width:70px;" /></div>
-                <div class="lab-field"><label>s₂</label><input id="krS2" type="number" value="6" style="width:70px;" /></div>
-                <button class="btn btn-primary" id="krRunBtn" type="button">Extract k &amp; x</button>
-              </div>
-              <div class="lab-out" id="krOut"></div>
-            </div>
-
-            <div class="lab-card">
-              <strong>6. Key-Explosion Counter &amp; Protocol Step Animator (Needham-Schroeder vs. PK Authority)</strong>
-              <div class="lab-row">
-                <div class="lab-field"><label>Network Size N</label><input id="kmN" type="number" value="500" min="2" max="100000" style="width:110px;" /></div>
-                <button class="btn" id="kmCalcBtn" type="button">Compare Mesh vs. KDC</button>
-                <div class="lab-field"><label>Protocol Animator</label>
-                  <select id="protoSel">
-                    <option value="ns">Needham-Schroeder (5 Steps + Denning-Sacco T)</option>
-                    <option value="pka">Public-Key Authority (7 Steps)</option>
-                  </select>
-                </div>
-                <button class="btn btn-primary" id="protoStepBtn" type="button">Next Message →</button>
-                <button class="btn" id="protoResetBtn" type="button">Reset</button>
-              </div>
-              <div class="lab-out" id="kmOut" style="margin-bottom:0.55rem;"></div>
-              <div class="lab-out" id="protoOut"></div>
-            </div>
           </article>
 
           <!-- ==============================================================
@@ -2702,7 +2595,6 @@ console.log("HMAC('KEY','MSG'):", crypto.createHmac("sha256", "KEY").update("MSG
               <span>Part 10: Exam Question Bank (18 × 10-Mark Answer Scaffolds)</span>
               <div class="title-meta">
                 <span class="marks-note">18 Model Scaffolds</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-10" /> Mark as done</label>
               </div>
             </div>
 
@@ -2738,7 +2630,6 @@ console.log("HMAC('KEY','MSG'):", crypto.createHmac("sha256", "KEY").update("MSG
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-11" /> Mark as done</label>
                 <span class="score-badge" id="score-unit-3">Not Started</span>
               </div>
             </div>
@@ -2820,7 +2711,6 @@ console.log("HMAC('KEY','MSG'):", crypto.createHmac("sha256", "KEY").update("MSG
         setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
 
-      document.getElementById("printBtn").addEventListener("click", () => window.print());
       menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
       sidebar.addEventListener("click", (e) => {
         if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {

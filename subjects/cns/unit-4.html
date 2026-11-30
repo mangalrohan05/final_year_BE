@@ -581,20 +581,13 @@
       </a>
     </div>
     <div class="top-actions">
-      <button class="btn" id="printBtn" type="button">🖨️ Print / PDF</button>
       <button class="btn" id="themeBtn" type="button">☀️ Light</button>
     </div>
   </header>
 
   <div class="layout" id="top">
     <aside class="sidebar" id="sidebar" aria-label="Unit 4 Table of Contents">
-      <div class="prog-box">
-        <div class="prog-head">
-          <span>Unit 4 Progress</span>
-          <span id="u4ProgressText">0 / 12 parts</span>
-        </div>
-        <div class="prog-track"><div class="prog-fill" id="u4ProgressFill"></div></div>
-      </div>
+      
 
       <div class="nav-group-title">Unit 4 Study Map</div>
       <ul class="nav-list" id="sidebarNav">
@@ -607,8 +600,8 @@
         <li><a class="nav-link" href="#part-5">Part 5: CSRF &amp; SQL Injection (Defenses)</a></li>
         <li><a class="nav-link" href="#part-6">Part 6: Social Engineering &amp; Phishing</a></li>
         <li><a class="nav-link" href="#part-7">Part 7: Side-Channel Attacks</a></li>
-        <li><a class="nav-link" href="#part-8">Part 8: Unit 4 Printable Cheat Sheet</a></li>
-        <li><a class="nav-link" href="#part-9">Part 9: Practice &amp; 6 Defensive Labs</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: Unit 4 Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: Practice Problems</a></li>
         <li><a class="nav-link" href="#part-10">Part 10: 10-Mark Exam Bank (18 Qs)</a></li>
         <li><a class="nav-link" href="#part-11">Part 11: Unit 4 Quiz (33 Qs)</a></li>
       </ul>
@@ -654,7 +647,7 @@
               <a class="jump-chip" href="#part-6">P6: Social/Phishing</a>
               <a class="jump-chip" href="#part-7">P7: Side-Channel</a>
               <a class="jump-chip" href="#part-8">P8: Cheat Sheet</a>
-              <a class="jump-chip" href="#part-9">P9: Labs</a>
+              <a class="jump-chip" href="#part-9">P9: Practice</a>
               <a class="jump-chip" href="#part-10">P10: Exam Bank</a>
               <a class="jump-chip" href="#part-11">P11: Quiz</a>
             </div>
@@ -691,7 +684,7 @@
                   <tr><td><strong>Part 5</strong></td><td>CSRF Attacks &amp; SQL Injection</td><td>Browser Origin &amp; DB Query Boundary</td><td>CSRF Synchronizer Tokens, <code>SameSite</code>, Prepared Statements (<code>E9</code>–<code>E10</code>)</td></tr>
                   <tr><td><strong>Part 6</strong></td><td>Social Engineering &amp; Phishing</td><td>Human &amp; Email Layer</td><td>SPF, DKIM, DMARC, FIDO2/WebAuthn Phishing-Resistant MFA (<code>E11</code>–<code>E12</code>)</td></tr>
                   <tr><td><strong>Part 7</strong></td><td>Side-Channel Attacks (Timing, SPA/DPA, Cache, Fault)</td><td>Cryptographic Implementation</td><td>Constant-Time Code, Montgomery Ladder, RSA Blinding, Fault Verify (<code>E13</code>–<code>E15</code>)</td></tr>
-                  <tr><td><strong>Parts 8–11</strong></td><td>Cheat Sheet, 5 Practice Problems, 6 Labs, 18 Exam Scaffolds, 33-Q Quiz</td><td>Full Revision</td><td>Quantitative verification + defensive simulations</td></tr>
+                  <tr><td><strong>Parts 8–11</strong></td><td>Cheat Sheet, 5 Practice Problems, 18 Exam Scaffolds, 33-Q Quiz</td><td>Full Revision</td><td>Quantitative verification + defensive simulations</td></tr>
                 </tbody>
               </table>
             </div>
@@ -705,7 +698,6 @@
               <span>Part 0: Prerequisite Refresher &amp; Internet Trust Boundaries</span>
               <div class="title-meta">
                 <span class="marks-note">Cross-Layer Bridge (E0)</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-0" /> Mark as done</label>
               </div>
             </div>
 
@@ -790,7 +782,6 @@
               <span>Part 1: Sniffers, ARP Poisoning &amp; MAC Flooding</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: Sniffers, ARP Poisoning, MAC Flooding</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-1" /> Mark as done</label>
               </div>
             </div>
 
@@ -943,7 +934,6 @@
               <span>Part 2: Spoofing &amp; Denial of Service (DoS / DDoS)</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: Spoofing, Denial of Service</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-2" /> Mark as done</label>
               </div>
             </div>
 
@@ -1096,7 +1086,6 @@
               <span>Part 3: DNS Attacks (Cache Poisoning, Kaminsky, Hijacking &amp; DNSSEC)</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: DNS Attacks</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-3" /> Mark as done</label>
               </div>
             </div>
 
@@ -1235,7 +1224,6 @@
               <span>Part 4: Session Hijacking &amp; HTTP Attacks</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: Session Hijacking, HTTP Attacks</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-4" /> Mark as done</label>
               </div>
             </div>
 
@@ -1379,7 +1367,6 @@
               <span>Part 5: Cross-Site Request Forgery (CSRF) &amp; SQL Injection</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: CSRF Attacks, SQL Injection</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-5" /> Mark as done</label>
               </div>
             </div>
 
@@ -1517,7 +1504,6 @@
               <span>Part 6: Social Engineering &amp; Phishing</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: Social Engineering, Phishing</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-6" /> Mark as done</label>
               </div>
             </div>
 
@@ -1655,7 +1641,6 @@
               <span>Part 7: Side-Channel Attacks (Timing, Power, Cache, EM &amp; Fault Injection)</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: Side-channel attacks</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-7" /> Mark as done</label>
               </div>
             </div>
 
@@ -1802,14 +1787,13 @@
           </article>
 
           <!-- ==============================================================
-               PART 8: UNIT 4 PRINTABLE CHEAT SHEET
+               PART 8: UNIT 4 CHEAT SHEET
                ============================================================== -->
           <article class="topic" id="part-8">
             <div class="topic-title">
-              <span>Part 8: Unit 4 Printable Revision Cheat Sheet</span>
+              <span>Part 8: Unit 4 Revision Cheat Sheet</span>
               <div class="title-meta">
                 <span class="marks-note">1-Page Rapid Defense &amp; Formula Sheet</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-8" /> Mark as done</label>
               </div>
             </div>
 
@@ -1887,14 +1871,13 @@ console.log("Prepared:", JSON.stringify(buildSafeQuery("alice@example.edu")));</
           </article>
 
           <!-- ==============================================================
-               PART 9: PRACTICE PROBLEMS & 6 INTERACTIVE DEFENSIVE LABS
+               PART 9: PRACTICE PROBLEMS
                ============================================================== -->
           <article class="topic" id="part-9">
             <div class="topic-title">
-              <span>Part 9: Practice Problems &amp; Interactive Defensive Simulators</span>
+              <span>Part 9: Practice Problems</span>
               <div class="title-meta">
-                <span class="marks-note">5 Problems + 6 Defensive Labs</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-9" /> Mark as done</label>
+                <span class="marks-note">5 Problems</span>
               </div>
             </div>
 
@@ -1938,100 +1921,6 @@ console.log("Prepared:", JSON.stringify(buildSafeQuery("alice@example.edu")));</
                 Compute S<sub>fault</sub>^e mod n = 24<sup>3</sup> mod 55 = 13824 mod 55 = 19. Then gcd(|19 - 4|, 55) = gcd(15, 55) = <strong>5</strong> (recovering secret prime p = 5 and q = 11!).
               </div>
             </div>
-
-            <h3>B. Six Interactive Defensive Security Widgets</h3>
-
-            <div class="lab-card">
-              <strong>1. Layer-2 LAN Defense Simulator (CAM Flooding / ARP Cache vs. DAI + Port Security)</strong>
-              <div class="lab-row">
-                <div class="lab-field"><label>CAM Entries</label><input id="l2Cam" type="number" value="8192" style="width:95px;" /></div>
-                <div class="lab-field"><label>Frame Rate (fps)</label><input id="l2Rate" type="number" value="2000" style="width:95px;" /></div>
-                <div class="lab-field"><label>Defense State</label>
-                  <select id="l2Mode">
-                    <option value="unprotected">Unprotected Switch (No PortSec / No DAI)</option>
-                    <option value="hardened" selected>Hardened Switch (PortSec Max=2 + DAI Active)</option>
-                  </select>
-                </div>
-                <button class="btn btn-primary" id="l2RunBtn" type="button">Simulate LAN</button>
-              </div>
-              <div class="lab-out" id="l2Out"></div>
-            </div>
-
-            <div class="lab-card">
-              <strong>2. DDoS Amplification &amp; SYN Flood / SYN Cookie Calculator</strong>
-              <div class="lab-row">
-                <div class="lab-field"><label>SYN Backlog Q</label><input id="dosQ" type="number" value="1024" style="width:85px;" /></div>
-                <div class="lab-field"><label>Timeout (s)</label><input id="dosT" type="number" value="75" style="width:75px;" /></div>
-                <div class="lab-field"><label>Req Bytes</label><input id="dosReq" type="number" value="64" style="width:75px;" /></div>
-                <div class="lab-field"><label>Resp Bytes</label><input id="dosResp" type="number" value="3200" style="width:85px;" /></div>
-                <div class="lab-field"><label>Upload (Mbps)</label><input id="dosUp" type="number" value="20" style="width:85px;" /></div>
-                <button class="btn btn-primary" id="dosRunBtn" type="button">Compute DDoS Metrics</button>
-              </div>
-              <div class="lab-out" id="dosOut"></div>
-            </div>
-
-            <div class="lab-card">
-              <strong>3. DNS Poisoning Risk &amp; DNSSEC Trust-Chain Checker</strong>
-              <div class="lab-row">
-                <div class="lab-field"><label>Spoofed Replies k</label><input id="dnsK" type="number" value="500" style="width:105px;" /></div>
-                <div class="lab-field"><label>Resolver Mode</label>
-                  <select id="dnsMode">
-                    <option value="fixed">Legacy Fixed UDP Port (16b TXID)</option>
-                    <option value="rand">RFC 5452 Port Randomization</option>
-                    <option value="dnssec" selected>Port-Rand + DNSSEC Signed (RRSIG/DS)</option>
-                  </select>
-                </div>
-                <button class="btn btn-primary" id="dnsRunBtn" type="button">Evaluate DNS Security</button>
-              </div>
-              <div class="lab-out" id="dnsOut"></div>
-            </div>
-
-            <div class="lab-card">
-              <strong>4. SQL Prepared Statement AST Guard &amp; HTTP/CSRF Policy Checker</strong>
-              <div class="lab-row">
-                <div class="lab-field" style="flex:1; min-width:210px;"><label>Sample Input String (Safe Conceptual Test)</label><input id="sqliIn" type="text" value="alice@campus.edu" style="width:100%;" /></div>
-                <div class="lab-field"><label>Cookie SameSite</label>
-                  <select id="csrfSame"><option value="None">None</option><option value="Lax" selected>Lax</option><option value="Strict">Strict</option></select>
-                </div>
-                <div class="lab-field"><label>CSRF Token Check</label>
-                  <select id="csrfTok"><option value="absent">Missing / Disabled</option><option value="valid" selected>Verified Session Token</option></select>
-                </div>
-                <button class="btn btn-primary" id="webRunBtn" type="button">Inspect Boundaries</button>
-              </div>
-              <div class="lab-out" id="webOut"></div>
-            </div>
-
-            <div class="lab-card">
-              <strong>5. Email Auth (SPF/DKIM/DMARC) &amp; Session Entropy Evaluator</strong>
-              <div class="lab-row">
-                <div class="lab-field"><label>Token Entropy (bits)</label><input id="tokBits" type="number" value="128" min="8" max="256" style="width:95px;" /></div>
-                <div class="lab-field"><label>Guess Rate (/sec)</label><input id="tokRate" type="number" value="100000" style="width:105px;" /></div>
-                <div class="lab-field"><label>Email SPF+DKIM</label>
-                  <select id="mailAuth">
-                    <option value="fail">SPF Fail + DKIM Unverified (Lookalike)</option>
-                    <option value="pass" selected>SPF Pass + DKIM Valid + Aligned</option>
-                  </select>
-                </div>
-                <button class="btn btn-primary" id="mailRunBtn" type="button">Check Auth &amp; Entropy</button>
-              </div>
-              <div class="lab-out" id="mailOut"></div>
-            </div>
-
-            <div class="lab-card">
-              <strong>6. Side-Channel SPA Decoder, Constant-Time Timing &amp; Bellcore CRT Analyzer</strong>
-              <div class="lab-row">
-                <div class="lab-field" style="min-width:200px;"><label>SPA Operations Below MSB 1 (comma S/SM)</label><input id="spaSeq" type="text" value="SM,S,SM,SM" style="width:100%;" /></div>
-                <div class="lab-field"><label>Bellcore Preset</label>
-                  <select id="faultPreset">
-                    <option value="77,13,15,50" selected>E14: n=77, e=13, M=15, Sf=50</option>
-                    <option value="55,3,4,24">P5: n=55, e=3, M=4, Sf=24</option>
-                    <option value="143,7,5,15">QN8: n=143, e=7, M=5, Sf=15</option>
-                  </select>
-                </div>
-                <button class="btn btn-primary" id="scaRunBtn" type="button">Analyze Leakage</button>
-              </div>
-              <div class="lab-out" id="scaOut"></div>
-            </div>
           </article>
 
           <!-- ==============================================================
@@ -2042,7 +1931,6 @@ console.log("Prepared:", JSON.stringify(buildSafeQuery("alice@example.edu")));</
               <span>Part 10: Exam Question Bank (18 × 10-Mark Answer Scaffolds)</span>
               <div class="title-meta">
                 <span class="marks-note">18 Model Scaffolds</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-10" /> Mark as done</label>
               </div>
             </div>
 
@@ -2078,7 +1966,6 @@ console.log("Prepared:", JSON.stringify(buildSafeQuery("alice@example.edu")));</
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-11" /> Mark as done</label>
                 <span class="score-badge" id="score-unit-4">Not Started</span>
               </div>
             </div>
@@ -2160,7 +2047,6 @@ console.log("Prepared:", JSON.stringify(buildSafeQuery("alice@example.edu")));</
         setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
 
-      document.getElementById("printBtn").addEventListener("click", () => window.print());
       menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
       sidebar.addEventListener("click", (e) => {
         if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {

@@ -63,33 +63,6 @@
     }
   }
 
-  function initPrint() {
-    var fullBtns = [
-      document.getElementById("printSummaryBtn"),
-      document.getElementById("heroPrintBtn")
-    ];
-    var mastersBtn = document.getElementById("printMastersBtn");
-
-    fullBtns.forEach(function (btn) {
-      if (!btn) return;
-      btn.addEventListener("click", function () {
-        document.body.classList.remove("print-masters-only");
-        window.print();
-      });
-    });
-
-    if (mastersBtn) {
-      mastersBtn.addEventListener("click", function () {
-        document.body.classList.add("print-masters-only");
-        window.print();
-      });
-    }
-
-    window.addEventListener("afterprint", function () {
-      document.body.classList.remove("print-masters-only");
-    });
-  }
-
   function initNavigation() {
     var menuBtn = document.getElementById("menuBtn");
     var sidebar = document.getElementById("sidebar");
@@ -138,69 +111,6 @@
     }
   }
 
-  function initProgressChecks() {
-    var boxes = Array.prototype.slice.call(
-      document.querySelectorAll(".sum-unit-check")
-    );
-    var progText = document.getElementById("sumProgText");
-    var progFill = document.getElementById("sumProgFill");
-
-    var state = {};
-    try {
-      state = JSON.parse(safeGet("cns_summary_check_v1", "{}")) || {};
-    } catch (e) {
-      state = {};
-    }
-
-    function render() {
-      var done = 0;
-      boxes.forEach(function (cb) {
-        var id = cb.getAttribute("data-unit-id");
-        var checked = Boolean(state[id]);
-        cb.checked = checked;
-        if (checked) done += 1;
-        var wrap = cb.closest(".done-toggle");
-        if (wrap) wrap.classList.toggle("is-done", checked);
-      });
-      var total = boxes.length || 5;
-      var pct = Math.round((done / total) * 100);
-      if (progText) progText.textContent = done + " / " + total + " units (" + pct + "%)";
-      if (progFill) progFill.style.width = pct + "%";
-    }
-
-    boxes.forEach(function (cb) {
-      cb.addEventListener("change", function () {
-        var id = cb.getAttribute("data-unit-id");
-        state[id] = cb.checked;
-        safeSet("cns_summary_check_v1", JSON.stringify(state));
-        render();
-      });
-    });
-
-    render();
-  }
-
-  function initLastMinuteChecklist() {
-    var checks = Array.prototype.slice.call(
-      document.querySelectorAll(".lastmin-check")
-    );
-    var state = {};
-    try {
-      state = JSON.parse(safeGet("cns_summary_lastmin_v1", "{}")) || {};
-    } catch (e) {
-      state = {};
-    }
-
-    checks.forEach(function (cb) {
-      var id = cb.getAttribute("data-check-id");
-      cb.checked = Boolean(state[id]);
-      cb.addEventListener("change", function () {
-        state[id] = cb.checked;
-        safeSet("cns_summary_lastmin_v1", JSON.stringify(state));
-      });
-    });
-  }
-
   function initRecallCards() {
     var cards = Array.prototype.slice.call(document.querySelectorAll(".recall-card"));
     var revealAll = document.getElementById("revealAllBtn");
@@ -236,9 +146,6 @@
 
   initBranchLinks();
   initTheme();
-  initPrint();
   initNavigation();
-  initProgressChecks();
-  initLastMinuteChecklist();
   initRecallCards();
 })();

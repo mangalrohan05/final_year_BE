@@ -125,10 +125,10 @@
     </div>
 
     <section class="hero">
-      <span class="hero-kicker">B.E. COMPLETE SUBJECT PORTAL • UNITS 1–5 + REVISION SUMMARY</span>
+      <span class="hero-kicker">UNITS 1–5 + REVISION SUMMARY</span>
       <h1>Cryptography &amp; Network Security (CNS)</h1>
-      <p>Complete exam-ready chapters covering Classical/Block Ciphers &amp; Number Theory, AES &amp; Public-Key Cryptography, Hashes/SHA/Signatures/PKI, Internet &amp; Side-Channel Attacks, AppSec/SSO/OTP/OAuth/SSL/PGP, plus the one-sitting Complete Revision Summary.</p>
-      <a class="btn btn-primary" id="heroSummaryBtn" href="summary.html">Open Complete Revision Summary (Units 1–5) →</a>
+      <p>Five units and a short revision summary, explained step by step for beginners.</p>
+      <a class="btn btn-primary" id="heroSummaryBtn" href="summary.html">Open Revision Summary →</a>
     </section>
 
     <div class="grid" id="unitsGrid"></div>
@@ -162,41 +162,27 @@
       if (backBtn) backBtn.href = `../../index.html#branch/${safeKey}`;
       if (heroSum) heroSum.href = `summary.html?branch=${safeKey}`;
 
-      function readPct(key, total) {
-        if (!key || !total) return null;
-        try {
-          const map = JSON.parse(localStorage.getItem(key) || "{}") || {};
-          const done = Object.values(map).filter(Boolean).length;
-          return { done, total, pct: Math.min(100, Math.round((done / total) * 100)) };
-        } catch (_) { return null; }
-      }
 
       const UNITS = [
-        { code: "UNIT 1", title: "Symmetric Crypto, Classical, DES & Number Theory", desc: "Security goals, Euclid/Extended Euclid, Fermat/Euler theorems, Caesar/Playfair/Hill/Vigenère/OTP, Feistel, DES, 3DES, ECB–CTR Modes, LFSR, 15-Q Quiz.", file: "unit-1.html", badge: "10 Parts + Quiz" },
-        { code: "UNIT 2", title: "AES, Public-Key Crypto, RSA, ECC & Rabin", desc: "CRT/DLP/QR, AES (GF(2⁸), S-box, KeyGen), Diffie-Hellman & MITM, Knapsack, RSA + CRT, Miller-Rabin primality, ElGamal, ECC over R & GF(p), Rabin, 6 Labs, 33-Q Quiz.", file: "unit-2.html", badge: "14 Parts + 33-Q Quiz", progKey: "cns_u2_progress_v1", total: 13 },
-        { code: "UNIT 3", title: "Message Auth, Hash, SHA, Signatures & PKI", desc: "MAC/HMAC/CMAC, Birthday bound, Merkle-Damgård, SHA-256/512/SHA-3, Direct/Arbitrated Signatures, RSA/ElGamal/Schnorr, DSS/DSA & k-reuse, KDC/NS/STS, X.509, 6 Labs, 33-Q Quiz.", file: "unit-3.html", badge: "12 Parts + 33-Q Quiz", progKey: "cns_u3_progress_v1", total: 12 },
-        { code: "UNIT 4", title: "Security Attacks on Internet & Side-Channel Attacks", desc: "Sniffers, ARP poisoning & MAC flooding, Spoofing & SYN flood/DDoS amplification, DNS poisoning/DNSSEC, Session hijacking, HTTP smuggling, CSRF & SQLi defenses, Phishing/Social Eng., Timing/SPA/DPA/Bellcore Faults, 6 Labs, 33-Q Quiz.", file: "unit-4.html", badge: "12 Parts + 33-Q Quiz", progKey: "cns_u4_progress_v1", total: 12 },
-        { code: "UNIT 5", title: "AppSec, Pentesting, SSO, OTP, OAuth/OIDC, SSL & PGP", desc: "Secure SDLC & STRIDE, 5-Phase Pentest & RoE, AuthZ (DAC/MAC/RBAC/ABAC) & SAML 2.0 SSO, Biometrics (FAR/FRR/EER), HOTP/TOTP, OAuth 2.0 PKCE & OIDC JWT, SSL/TLS 1.3, PGP & Web of Trust, 6 Labs, 33-Q Quiz.", file: "unit-5.html", badge: "11 Parts + 33-Q Quiz", progKey: "cns_u5_progress_v1", total: 11 },
-        { code: "FINAL SUMMARY", title: "Complete Revision Summary (Units 1–5)", desc: "Bullet-first exam revision covering every syllabus topic, master formula & constants sheet, comparison tables, attack catalogue, A–Z glossary, diagram index, rapid recall cards, and last-minute checklist.", file: "summary.html", badge: "One-Sitting Exam Prep", highlight: true, progKey: "cns_summary_check_v1", total: 5 }
+        { code: "UNIT 1", title: "Basics, Classical Ciphers and DES", desc: "What cryptography is, the maths you need, old-style ciphers (Caesar, Playfair, Hill), block ciphers like DES, and stream ciphers.", file: "unit-1.html" },
+        { code: "UNIT 2", title: "AES, Public-Key Cryptography and RSA", desc: "AES, Diffie-Hellman, RSA, ElGamal, elliptic curves and Rabin, with step-by-step examples.", file: "unit-2.html" },
+        { code: "UNIT 3", title: "Hashing, Signatures and Key Management", desc: "Message authentication, hash functions, SHA, digital signatures, key exchange and certificates.", file: "unit-3.html" },
+        { code: "UNIT 4", title: "Internet Attacks and Defences", desc: "Sniffing, spoofing, DoS, DNS attacks, session hijacking, SQL injection, phishing and side-channel attacks.", file: "unit-4.html" },
+        { code: "UNIT 5", title: "Application Security, SSO and SSL/TLS", desc: "Secure software, penetration testing, single sign-on, biometrics, one-time passwords, OAuth, SSL/TLS and PGP.", file: "unit-5.html" },
+        { code: "SUMMARY", title: "Complete Revision Summary", desc: "A short revision of all five units: key points, formulas, comparison tables and quick questions.", file: "summary.html", highlight: true }
       ];
 
       const grid = document.getElementById("unitsGrid");
       UNITS.forEach((u) => {
-        const stat = readPct(u.progKey, u.total);
         const card = document.createElement("div");
         card.className = "card" + (u.highlight ? " highlight" : "");
-        const progHtml = stat
-          ? `<div style="margin-top:0.5rem; font-size:0.78rem; color:var(--muted); font-weight:700;">Reviewed: ${stat.done} / ${stat.total} (${stat.pct}%)</div><div class="prog-bar"><div class="prog-fill" style="width:${stat.pct}%"></div></div>`
-          : "";
         card.innerHTML = `
           <div>
             <div class="card-top">
               <span class="badge">${u.code}</span>
-              <span class="pill">${u.badge}</span>
             </div>
             <h2>${u.title}</h2>
             <p>${u.desc}</p>
-            ${progHtml}
           </div>
           <div>
             <a class="btn ${u.highlight ? "btn-primary" : ""}" href="${u.file}?branch=${safeKey}">${u.highlight ? "Open Revision Summary →" : "Study " + u.code + " →"}</a>

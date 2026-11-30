@@ -581,20 +581,13 @@
       </a>
     </div>
     <div class="top-actions">
-      <button class="btn" id="printBtn" type="button">🖨️ Print / PDF</button>
       <button class="btn" id="themeBtn" type="button">☀️ Light</button>
     </div>
   </header>
 
   <div class="layout" id="top">
     <aside class="sidebar" id="sidebar" aria-label="Unit 5 Table of Contents">
-      <div class="prog-box">
-        <div class="prog-head">
-          <span>Unit 5 Progress</span>
-          <span id="u5ProgressText">0 / 11 parts</span>
-        </div>
-        <div class="prog-track"><div class="prog-fill" id="u5ProgressFill"></div></div>
-      </div>
+      
 
       <div class="nav-group-title">Unit 5 Study Map</div>
       <ul class="nav-list" id="sidebarNav">
@@ -606,8 +599,8 @@
         <li><a class="nav-link" href="#part-4">Part 4: OAuth 2.0, PKCE &amp; OIDC</a></li>
         <li><a class="nav-link" href="#part-5">Part 5: Secure Sockets Layer (SSL / TLS)</a></li>
         <li><a class="nav-link" href="#part-6">Part 6: Pretty Good Privacy (PGP)</a></li>
-        <li><a class="nav-link" href="#part-7">Part 7: Unit 5 Printable Cheat Sheet</a></li>
-        <li><a class="nav-link" href="#part-8">Part 8: Practice &amp; 6 Protocol Labs</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Unit 5 Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: Practice Problems</a></li>
         <li><a class="nav-link" href="#part-9">Part 9: 10-Mark Exam Bank (18 Qs)</a></li>
         <li><a class="nav-link" href="#part-10">Part 10: Unit 5 Quiz (33 Qs)</a></li>
       </ul>
@@ -652,7 +645,7 @@
               <a class="jump-chip" href="#part-5">P5: SSL/TLS</a>
               <a class="jump-chip" href="#part-6">P6: PGP</a>
               <a class="jump-chip" href="#part-7">P7: Cheat Sheet</a>
-              <a class="jump-chip" href="#part-8">P8: Labs</a>
+              <a class="jump-chip" href="#part-8">P8: Practice</a>
               <a class="jump-chip" href="#part-9">P9: Exam Bank</a>
               <a class="jump-chip" href="#part-10">P10: Quiz</a>
             </div>
@@ -686,7 +679,7 @@
                   <tr><td><strong>Part 4</strong></td><td>Open Authentication Standards (OAuth 2.0 Roles, Auth Code + PKCE <code>S256</code>, OpenID Connect JWT ID Token)</td><td><code>E7</code>, <code>E8</code></td></tr>
                   <tr><td><strong>Part 5</strong></td><td>Overview of Secure Sockets Layer (SSL/TLS Record, Handshake, TLS 1.2 vs. TLS 1.3 PFS, Master Secret)</td><td><code>E9</code>, <code>E10</code></td></tr>
                   <tr><td><strong>Part 6</strong></td><td>Overview of Pretty Good Privacy (PGP 5 Services, Sign → Compress → Hybrid Encrypt → Radix-64, Key Rings, Web of Trust)</td><td><code>E11</code>, <code>E12</code></td></tr>
-                  <tr><td><strong>Parts 7–10</strong></td><td>Printable Cheat Sheet, 5 Practice Problems, 6 Live Protocol Labs, 18 Exam Scaffolds, 33-Q Quiz</td><td><code>P1–P5</code>, <code>Q1–Q33</code></td></tr>
+                  <tr><td><strong>Parts 7–10</strong></td><td>Cheat Sheet, 5 Practice Problems, 18 Exam Scaffolds, 33-Q Quiz</td><td><code>P1–P5</code>, <code>Q1–Q33</code></td></tr>
                 </tbody>
               </table>
             </div>
@@ -700,7 +693,6 @@
               <span>Part 0: Prerequisite Refresher (Crypto Building Blocks in Deployed Protocols)</span>
               <div class="title-meta">
                 <span class="marks-note">Capstone Bridge (E0)</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-0" /> Mark as done</label>
               </div>
             </div>
 
@@ -743,7 +735,6 @@
               <span>Part 1: Application Security &amp; Penetration Testing</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: AppSec &amp; Pentesting</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-1" /> Mark as done</label>
               </div>
             </div>
 
@@ -893,7 +884,6 @@
               <span>Part 2: Authorization, Access Control Models &amp; Single Sign-On (SSO)</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: Authorization &amp; SSO</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-2" /> Mark as done</label>
               </div>
             </div>
 
@@ -1003,7 +993,6 @@
               <span>Part 3: Biometrics &amp; One-Time Passwords (HOTP &amp; TOTP)</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: Biometrics, OTP</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-3" /> Mark as done</label>
               </div>
             </div>
 
@@ -1142,7 +1131,6 @@
               <span>Part 4: Open Authentication Standards (OAuth 2.0, PKCE &amp; OpenID Connect)</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: Open Authentication Standards</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-4" /> Mark as done</label>
               </div>
             </div>
 
@@ -1274,7 +1262,6 @@
               <span>Part 5: Overview of Secure Sockets Layer (SSL / TLS)</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: Overview of SSL</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-5" /> Mark as done</label>
               </div>
             </div>
 
@@ -1411,7 +1398,6 @@
               <span>Part 6: Overview of Pretty Good Privacy (PGP)</span>
               <div class="title-meta">
                 <span class="marks-note">Syllabus: Overview of PGP</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-6" /> Mark as done</label>
               </div>
             </div>
 
@@ -1542,14 +1528,13 @@
           </article>
 
           <!-- ==============================================================
-               PART 7: UNIT 5 PRINTABLE CHEAT SHEET
+               PART 7: UNIT 5 CHEAT SHEET
                ============================================================== -->
           <article class="topic" id="part-7">
             <div class="topic-title">
-              <span>Part 7: Unit 5 Printable Revision Cheat Sheet</span>
+              <span>Part 7: Unit 5 Revision Cheat Sheet</span>
               <div class="title-meta">
                 <span class="marks-note">1-Page Rapid Formula &amp; Protocol Sheet</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-7" /> Mark as done</label>
               </div>
             </div>
 
@@ -1615,14 +1600,13 @@ console.log("RFC 7636 PKCE S256:", pkce); // -> E9Melhoa2OwvFrEMTJguCHaoeK1t8URW
           </article>
 
           <!-- ==============================================================
-               PART 8: PRACTICE PROBLEMS & 6 INTERACTIVE PROTOCOL LABS
+               PART 8: PRACTICE PROBLEMS
                ============================================================== -->
           <article class="topic" id="part-8">
             <div class="topic-title">
-              <span>Part 8: Practice Problems &amp; Interactive Protocol Labs</span>
+              <span>Part 8: Practice Problems</span>
               <div class="title-meta">
-                <span class="marks-note">5 Problems + 6 Live Widgets</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-8" /> Mark as done</label>
+                <span class="marks-note">5 Problems</span>
               </div>
             </div>
 
@@ -1666,94 +1650,6 @@ console.log("RFC 7636 PKCE S256:", pkce); // -> E9Melhoa2OwvFrEMTJguCHaoeK1t8URW
                 Compressed = 90 × 0.60 = 54 KB. Radix-64 applies 4/3 inflation: 54 × 4 / 3 = <strong>72 KB</strong>.
               </div>
             </div>
-
-            <h3>B. Six Interactive Unit 5 Security &amp; Protocol Widgets</h3>
-
-            <div class="lab-card">
-              <strong>1. STRIDE Threat Prioritizer &amp; Pentest Scope Classifier</strong>
-              <div class="lab-row">
-                <div class="lab-field"><label>STRIDE Threat</label>
-                  <select id="stCat">
-                    <option value="S">S — Spoofing Identity</option>
-                    <option value="T">T — Data Tampering</option>
-                    <option value="R">R — Repudiation</option>
-                    <option value="I">I — Information Disclosure</option>
-                    <option value="D">D — Denial of Service</option>
-                    <option value="E" selected>E — Elevation of Privilege</option>
-                  </select>
-                </div>
-                <div class="lab-field"><label>Likelihood (1–5)</label><input id="stL" type="number" value="4" min="1" max="5" style="width:75px;" /></div>
-                <div class="lab-field"><label>Impact (1–5)</label><input id="stI" type="number" value="5" min="1" max="5" style="width:75px;" /></div>
-                <div class="lab-field"><label>Box Mode</label>
-                  <select id="stBox"><option value="Black">Black Box</option><option value="Gray" selected>Gray Box</option><option value="White">White Box (+SAST)</option></select>
-                </div>
-                <button class="btn btn-primary" id="stRunBtn" type="button">Assess Risk</button>
-              </div>
-              <div class="lab-out" id="stOut"></div>
-            </div>
-
-            <div class="lab-card">
-              <strong>2. Biometrics FAR / FRR / EER Benchmark Explorer</strong>
-              <div class="lab-row">
-                <div class="lab-field"><label>Genuine Trials</label><input id="bioG" type="number" value="1000" style="width:88px;" /></div>
-                <div class="lab-field"><label>False Rejects</label><input id="bioFR" type="number" value="25" style="width:80px;" /></div>
-                <div class="lab-field"><label>Imposter Trials</label><input id="bioI" type="number" value="1000" style="width:88px;" /></div>
-                <div class="lab-field"><label>False Accepts</label><input id="bioFA" type="number" value="12" style="width:80px;" /></div>
-                <button class="btn btn-primary" id="bioRunBtn" type="button">Compute FAR &amp; FRR</button>
-              </div>
-              <div class="lab-out" id="bioOut"></div>
-            </div>
-
-            <div class="lab-card">
-              <strong>3. Live RFC 4226 HOTP &amp; RFC 6238 TOTP Generator (Real HMAC-SHA1 Dynamic Truncation)</strong>
-              <div class="lab-row">
-                <div class="lab-field" style="flex:1; min-width:190px;"><label>Shared Secret K (ASCII)</label><input id="otpKey" type="text" value="12345678901234567890" style="width:100%;" /></div>
-                <div class="lab-field"><label>Counter / Epoch Mode</label>
-                  <select id="otpMode"><option value="hotp" selected>HOTP Counter C</option><option value="totp">TOTP Unix Time t (X=30s)</option></select>
-                </div>
-                <div class="lab-field"><label>Value (C or t)</label><input id="otpVal" type="number" value="0" style="width:130px;" /></div>
-                <button class="btn btn-primary" id="otpRunBtn" type="button">Generate OTP</button>
-              </div>
-              <div class="lab-out" id="otpOut"></div>
-            </div>
-
-            <div class="lab-card">
-              <strong>4. OAuth 2.0 PKCE <code>S256</code> Challenge Generator &amp; OIDC JWT Inspector</strong>
-              <div class="lab-row">
-                <div class="lab-field" style="flex:1; min-width:240px;"><label>PKCE code_verifier (43–128 chars)</label><input id="pkceIn" type="text" value="dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk" style="width:100%;" /></div>
-                <button class="btn btn-primary" id="pkceRunBtn" type="button">Compute S256 &amp; Sample JWT</button>
-              </div>
-              <div class="lab-out" id="pkceOut"></div>
-            </div>
-
-            <div class="lab-card">
-              <strong>5. SSL/TLS Record Padding &amp; Handshake Suite Inspector</strong>
-              <div class="lab-row">
-                <div class="lab-field"><label>App Data (B)</label><input id="tlsMsg" type="number" value="200" style="width:85px;" /></div>
-                <div class="lab-field"><label>MAC Size (B)</label>
-                  <select id="tlsMac"><option value="20" selected>20 B (HMAC-SHA1)</option><option value="32">32 B (HMAC-SHA256)</option><option value="16">16 B Tag (TLS 1.3 AEAD GCM)</option></select>
-                </div>
-                <div class="lab-field"><label>Protocol Mode</label>
-                  <select id="tlsVer"><option value="1.0">SSL/TLS 1.0 CBC</option><option value="1.2" selected>TLS 1.2 CBC (+16B Explicit IV)</option><option value="1.3">TLS 1.3 AEAD (0 CBC Pad!)</option></select>
-                </div>
-                <button class="btn btn-primary" id="tlsRunBtn" type="button">Compute TLS Record</button>
-              </div>
-              <div class="lab-out" id="tlsOut"></div>
-            </div>
-
-            <div class="lab-card">
-              <strong>6. PGP Radix-64 Encoder, ZIP Budget &amp; Web-of-Trust Checker</strong>
-              <div class="lab-row">
-                <div class="lab-field"><label>Sample Text</label><input id="pgpTxt" type="text" value="PGP" style="width:120px;" /></div>
-                <div class="lab-field"><label>Raw Mail (KB)</label><input id="pgpKB" type="number" value="120" style="width:85px;" /></div>
-                <div class="lab-field"><label>ZIP Ratio (%)</label><input id="pgpZip" type="number" value="50" min="10" max="100" style="width:80px;" /></div>
-                <div class="lab-field"><label>Peer Sigs (Complete / Marginal)</label>
-                  <select id="pgpWot"><option value="1c">1 Complete Trusted Signer</option><option value="2m" selected>2 Marginal Trusted Signers</option><option value="1m">Only 1 Marginal Signer</option></select>
-                </div>
-                <button class="btn btn-primary" id="pgpRunBtn" type="button">Run PGP Tools</button>
-              </div>
-              <div class="lab-out" id="pgpOut"></div>
-            </div>
           </article>
 
           <!-- ==============================================================
@@ -1764,7 +1660,6 @@ console.log("RFC 7636 PKCE S256:", pkce); // -> E9Melhoa2OwvFrEMTJguCHaoeK1t8URW
               <span>Part 9: Exam Question Bank (18 × 10-Mark Answer Scaffolds)</span>
               <div class="title-meta">
                 <span class="marks-note">18 Model Scaffolds</span>
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-9" /> Mark as done</label>
               </div>
             </div>
 
@@ -1800,7 +1695,6 @@ console.log("RFC 7636 PKCE S256:", pkce); // -> E9Melhoa2OwvFrEMTJguCHaoeK1t8URW
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
-                <label class="done-toggle"><input type="checkbox" class="part-done-check" data-part-id="part-10" /> Mark as done</label>
                 <span class="score-badge" id="score-unit-5">Not Started</span>
               </div>
             </div>
@@ -1875,7 +1769,6 @@ console.log("RFC 7636 PKCE S256:", pkce); // -> E9Melhoa2OwvFrEMTJguCHaoeK1t8URW
         setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
 
-      document.getElementById("printBtn").addEventListener("click", () => window.print());
       menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
       sidebar.addEventListener("click", (e) => {
         if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {

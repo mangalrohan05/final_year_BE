@@ -184,18 +184,13 @@
       <a href="#top" class="brand"><span class="brand-tag">CNS</span><span>Complete Revision Summary</span></a>
     </div>
     <div class="top-actions">
-      <button class="btn" id="printSummaryBtn" type="button">🖨️ Print Summary</button>
-      <button class="btn" id="printMastersBtn" type="button">📄 Print Master Sheets</button>
       <button class="btn" id="themeBtn" type="button">☀️ Light</button>
     </div>
   </header>
 
   <div class="layout" id="top">
     <aside class="sidebar" id="sidebar" aria-label="Revision Summary Map">
-      <div class="prog-box">
-        <div class="prog-head"><span>Summary Review</span><span id="sumProgText">0 / 5 units</span></div>
-        <div class="prog-track"><div class="prog-fill" id="sumProgFill"></div></div>
-      </div>
+      
 
       <div class="nav-group-title">Units (1 to 5)</div>
       <ul class="nav-list">
@@ -218,7 +213,6 @@
         <li><a class="nav-link" href="#master-glossary">Glossary A–Z &amp; Acronyms</a></li>
         <li><a class="nav-link" href="#master-diagrams">Diagram Index (56 Figures)</a></li>
         <li><a class="nav-link" href="#master-recall">Rapid-Fire Recall Cards</a></li>
-        <li><a class="nav-link" href="#master-checklist">Last-Minute Exam Checklist</a></li>
       </ul>
     </aside>
 
@@ -253,8 +247,6 @@
             <h1>CNS Complete Revision Summary</h1>
             <p>Beginner-clear, bullet-first exam notes distilled from Units 1–5 (~45–60 minute rapid read). Every concept starts in simple everyday English before giving the exact formulas, constants, examples, and diagrams needed for 10-mark answers.</p>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <button class="btn btn-primary" id="heroPrintBtn" type="button">🖨️ Print Full Revision Summary</button>
-              <a class="btn" href="#master-checklist" style="color:#fff; border-color:rgba(255,255,255,0.35); background:rgba(15,23,42,0.35);">Go to Last-Minute Checklist →</a>
             </div>
           </div>
 
@@ -278,7 +270,7 @@
             <ul>
               <li><strong>Pass 1 (30 min):</strong> Read Units 1–5 Topic Cards, lock the bold keywords and plain-English formula translations, then check off each unit.</li>
               <li><strong>Pass 2 (15 min):</strong> Review the 5 worked numericals per unit and skim the Master Formula &amp; Comparison tables.</li>
-              <li><strong>Pass 3 (10 min):</strong> Test instant recall with the 18 Rapid-Fire Cards and sign off the Last-Minute Checklist.</li>
+              <li><strong>Pass 3 (10 min):</strong> Test instant recall with the 18 Rapid-Fire Cards.</li>
             </ul>
             <div class="tile-grid">
               <a class="tile" href="#sum-u1"><strong>UNIT 1 (~10 min)</strong>Intro, Math, Classical, Feistel, DES, 3DES, Modes, LFSR</a>
@@ -297,7 +289,6 @@
         <section class="sec unit-only" id="sum-u1">
           <div class="sec-head">
             <h2>Unit 1: Symmetric Cryptography, Math Foundations &amp; Classical/Modern Ciphers</h2>
-            <label class="done-toggle"><input type="checkbox" class="sum-unit-check" data-unit-id="u1" /> Mark U1 Reviewed</label>
           </div>
 
           <div class="snapshot">
@@ -469,7 +460,6 @@
         <section class="sec unit-only" id="sum-u2">
           <div class="sec-head">
             <h2>Unit 2: AES, Public-Key Cryptography, DH, Knapsack, RSA, Primality, ElGamal, ECC &amp; Rabin</h2>
-            <label class="done-toggle"><input type="checkbox" class="sum-unit-check" data-unit-id="u2" /> Mark U2 Reviewed</label>
           </div>
 
           <div class="snapshot">
@@ -625,7 +615,6 @@
         <section class="sec unit-only" id="sum-u3">
           <div class="sec-head">
             <h2>Unit 3: Message Authentication, Hash Functions, SHA, Digital Signatures, DSS &amp; PKI</h2>
-            <label class="done-toggle"><input type="checkbox" class="sum-unit-check" data-unit-id="u3" /> Mark U3 Reviewed</label>
           </div>
 
           <div class="snapshot">
@@ -803,7 +792,6 @@
         <section class="sec unit-only" id="sum-u4">
           <div class="sec-head">
             <h2>Unit 4: Internet Security Attacks (L2–L7, Social Engineering &amp; Side-Channel)</h2>
-            <label class="done-toggle"><input type="checkbox" class="sum-unit-check" data-unit-id="u4" /> Mark U4 Reviewed</label>
           </div>
 
           <div class="snapshot">
@@ -981,7 +969,6 @@
         <section class="sec unit-only" id="sum-u5">
           <div class="sec-head">
             <h2>Unit 5: AppSec, Pentesting, AuthZ, SSO, Biometrics, OTP, OAuth/OIDC, SSL &amp; PGP</h2>
-            <label class="done-toggle"><input type="checkbox" class="sum-unit-check" data-unit-id="u5" /> Mark U5 Reviewed</label>
           </div>
 
           <div class="snapshot">
@@ -1584,24 +1571,7 @@
           </div>
         </section>
 
-        <section class="sec" id="master-checklist">
-          <div class="sec-head">
-            <h2>Last-Minute Exam Checklist (Saved Locally)</h2>
-            <span class="badge badge-green">Competency Sign-Off</span>
-          </div>
-          <p>Check every item before walking into the exam hall (saved automatically in browser storage):</p>
-
-          <label class="check-item"><input type="checkbox" class="lastmin-check" data-check-id="c1" /> <span><strong>Can compute (U1):</strong> Extended Euclid modular inverse (7-col table / back-sub), Fermat/Euler reductions, Hill <code>2×2</code> inverse, DES S1 lookup &amp; LFSR period <code>2<sup>n</sup>−1</code>.</span></label>
-          <label class="check-item"><input type="checkbox" class="lastmin-check" data-check-id="c2" /> <span><strong>Can draw &amp; derive (U1):</strong> Feistel decryption symmetry proof, DES <code>f(R,K)</code> + 28 key shifts, Double DES MITM (<code>2<sup>57</sup></code>), 3DES EDE, and 5 Modes table (ECB–CTR).</span></label>
-          <label class="check-item"><input type="checkbox" class="lastmin-check" data-check-id="c3" /> <span><strong>Can compute (U2):</strong> CRT system, AES <code>xtime</code> over <code>GF(2⁸)</code> mod <code>0x11B</code>, DH secret + MITM split, RSA keygen/encrypt/sign, Miller-Rabin on 561, EC add/double &amp; Rabin 4-root CRT.</span></label>
-          <label class="check-item"><input type="checkbox" class="lastmin-check" data-check-id="c4" /> <span><strong>Can compare &amp; explain (U2):</strong> AES vs. DES (SPN vs. Feistel, 10/12/14 rounds), why Knapsack LLL broke, RSA attacks + OAEP, ECC key-size advantage (256b ≈ 3072b RSA).</span></label>
-          <label class="check-item"><input type="checkbox" class="lastmin-check" data-check-id="c5" /> <span><strong>Can compute (U3):</strong> HMAC-SHA256 <code>ipad/opad</code> prep, MD boundary padding (<code>L=448/896</code>), Birthday work factor, ElGamal/DSA signing &amp; <code>k</code>-reuse private key recovery.</span></label>
-          <label class="check-item"><input type="checkbox" class="lastmin-check" data-check-id="c6" /> <span><strong>Can state &amp; draw (U3):</strong> Hash property hierarchy (Collision ⇒ 2nd Preimage, NOT Preimage), SHA-256 vs. SHA-512 vs. SHA-3 Sponge, Needham-Schroeder + Denning-Sacco, STS (PFS), X.509 v3 verify.</span></label>
-          <label class="check-item"><input type="checkbox" class="lastmin-check" data-check-id="c7" /> <span><strong>Can compute (U4):</strong> Switch CAM overflow time &amp; BW, SYN saturation rate, UDP amplification factor, DNS poisoning odds (fixed vs. RFC 5452), and Bellcore RSA-CRT <code>gcd</code> factoring.</span></label>
-          <label class="check-item"><input type="checkbox" class="lastmin-check" data-check-id="c8" /> <span><strong>Can architect defenses (U4):</strong> DAI + DHCP Snooping, SYN Cookies + BCP 38, DNSSEC vs. DoH/DoT, Cookie flags + HTTP/2, Prepared SQL ASTs, SPF/DKIM/DMARC + FIDO2 WebAuthn, Blinding + Montgomery Ladder.</span></label>
-          <label class="check-item"><input type="checkbox" class="lastmin-check" data-check-id="c9" /> <span><strong>Can compute &amp; trace (U5):</strong> Biometric FAR/FRR/EER shifts, RFC 4226 HOTP Dynamic Truncation &amp; TOTP counter, TLS 1.2 CBC wire padding, PGP Radix-64 (<code>+33.3%</code>), and SAML/OAuth+PKCE/OIDC/TLS 1.3 vs. 1.2 flows.</span></label>
-          <label class="check-item"><input type="checkbox" class="lastmin-check" data-check-id="c10" /> <span><strong>Can complete capstone (U1–U5):</strong> Connect number theory → block/PKC primitives → auth/PKI → cross-layer threats → AppSec, SSO, TLS 1.3 &amp; PGP into a 10-mark defense-in-depth blueprint.</span></label>
-        </section>
+        
 
       </div>
     </main>
