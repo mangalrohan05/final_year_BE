@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL &amp; DBMS — Deep Interview Prep Guide</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #1d4ed8;
+      --accent-bg: rgba(29, 78, 216, 0.06);
+      --accent-border: rgba(29, 78, 216, 0.25);
+
+      --hero: #0f172a;
+      --sidebar-w: 280px;
+      --topbar-h: 56px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+
+      --accent: #60a5fa;
+      --accent-bg: rgba(96, 165, 250, 0.08);
+      --accent-border: rgba(96, 165, 250, 0.28);
+
+      --hero: #020617;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 20px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 0.55rem; line-height: 1.32; color: var(--text); }
+    p { margin: 0 0 0.8rem; color: var(--text-soft); }
+    ul, ol { margin: 0.35rem 0 0.95rem; padding-left: 1.4rem; color: var(--text-soft); }
+    li { margin-bottom: 0.42rem; }
+    li strong { color: var(--text); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--subtle);
+      color: var(--text);
+      padding: 0.1rem 0.36rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .rule-box {
+      font-family: var(--sans);
+      font-size: 0.94rem;
+      background: var(--subtle);
+      color: var(--text-soft);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      padding: 0.85rem 1.05rem;
+      border-radius: 7px;
+      margin: 0.8rem 0 1.05rem;
+      line-height: 1.72;
+    }
+
+    .solved-card {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 1rem 1.15rem;
+      margin: 0.95rem 0 1.15rem;
+    }
+
+    .solved-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 0.55rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .solved-badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.2rem;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .table-scroll { overflow-x: auto; margin-bottom: 0.75rem; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      background: var(--subtle);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.82rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    [data-theme="dark"] .btn-primary { color: #0b1120; }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .menu-btn { display: none; }
+
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: var(--topbar-h);
+      bottom: 0;
+      left: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.9rem 2rem;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-group-title {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0.6rem 0.5rem 0.4rem;
+    }
+
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.4rem 0.62rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      margin-bottom: 0.14rem;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover { background: var(--subtle); color: var(--accent); }
+    .nav-link.active { background: var(--accent-bg); color: var(--accent); font-weight: 700; border-left-color: var(--accent); }
+    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.4rem; }
+
+    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.8rem 2rem 4.5rem; }
+    .container { max-width: 890px; margin: 0 auto; }
+
+    .crumb-bar {
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-super-heading {
+      background: var(--hero);
+      color: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.75rem 1.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .unit-label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .unit-super-heading h1 { color: #ffffff; font-size: clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom: 0.45rem; }
+    .unit-super-heading p { color: rgba(248, 250, 252, 0.88); margin-bottom: 1rem; font-size: 0.94rem; }
+
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .jump-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .jump-chip:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .topic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.65rem 1.8rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .topic-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      padding-bottom: 0.72rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .depth-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+    }
+
+    .topic h3 { font-size: 1.06rem; margin-top: 1.35rem; margin-bottom: 0.5rem; color: var(--text); }
+
+    .callout {
+      border-radius: 8px;
+      padding: 0.88rem 1.05rem;
+      margin: 0.85rem 0 1.05rem;
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      background: var(--subtle);
+    }
+
+    .callout-accent {
+      background: var(--accent-bg);
+      border-color: var(--accent-border);
+      border-left-color: var(--accent);
+    }
+
+    .callout-head {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.28rem;
+      color: var(--accent);
+    }
+
+    .callout-muted .callout-head { color: var(--text); }
+
+    .diagram {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      margin: 0.9rem 0 1.15rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram svg {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 0.35rem;
+    }
+
+    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.42rem; font-weight: 600; }
+
+    .code-wrap {
+      position: relative;
+      margin: 0.7rem 0 1rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.34rem 0.78rem;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      font-size: 0.76rem;
+      font-family: var(--mono);
+      color: #cbd5e1;
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      padding: 0.75rem 0.95rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.58;
+    }
+
+    details.qa-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 0.92rem 1.1rem;
+      margin-bottom: 0.72rem;
+      background: var(--bg);
+    }
+
+    details.qa-card summary {
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .qa-body {
+      margin-top: 0.55rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+
+    .quiz-card { background: var(--surface); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.6rem 1.75rem; margin-top: 1.8rem; }
+    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.8rem; margin-bottom: 1.15rem; border-bottom: 1px solid var(--border); }
+    .score-badge { font-family: var(--mono); font-weight: 800; font-size: 0.86rem; padding: 0.32rem 0.75rem; border-radius: 999px; background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+    .quiz-start-panel { text-align: center; padding: 1.85rem 1.2rem; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 10px; }
+    .is-hidden { display: none !important; }
+    .q-block { border: 1px solid var(--border); border-radius: 8px; padding: 0.95rem 1.05rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .q-block.is-right { border-left: 4px solid var(--accent); background: var(--accent-bg); }
+    .q-block.is-wrong { border-left: 4px solid #64748b; }
+    .q-text { font-weight: 700; margin-bottom: 0.6rem; color: var(--text); }
+    .q-opts { display: flex; flex-direction: column; gap: 0.38rem; }
+    .q-opt { display: flex; align-items: flex-start; gap: 0.52rem; padding: 0.45rem 0.68rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+    .q-opt:hover { border-color: var(--accent); }
+    .q-opt input { margin-top: 0.25rem; accent-color: var(--accent); }
+    .q-hint { margin-top: 0.48rem; padding: 0.48rem 0.72rem; border-radius: 6px; background: var(--subtle); border: 1px solid var(--border-strong); font-size: 0.86rem; display: none; }
+    .q-hint.show { display: block; }
+    .q-feedback { margin-top: 0.6rem; padding: 0.55rem 0.78rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 0.89rem; display: none; }
+    .q-feedback.show { display: block; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.1rem; }
+
+    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+
+    @media (max-width: 920px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
+      .content { margin-left: 0; padding: 1.2rem 1rem 4rem; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump, .crumb-bar, .quiz-start-panel { display: none !important; }
+      .content { margin-left: 0; padding: 0; }
+      .container { max-width: 100%; }
+      .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topic, .quiz-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.6rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">☰ Parts</button>
+      <a href="../index.html#branches" class="btn">← Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">INTERVIEW</span>
+        <span>SQL &amp; DBMS</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">☀️ Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="SQL and DBMS Interview Contents">
+      <div class="nav-group-title">Interview Playbook</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#overview">Overview &amp; Interview Weighting</a></li>
+        <li><a class="nav-link" href="#part-1">1. DBMS Architecture &amp; Keys</a></li>
+        <li><a class="nav-link" href="#part-2">2. Normalization (1NF–BCNF) &amp; FDs</a></li>
+        <li><a class="nav-link" href="#part-3">3. SQL Order, JOINs &amp; NULL Traps</a></li>
+        <li><a class="nav-link" href="#part-4">4. CTEs &amp; Window Functions</a></li>
+        <li><a class="nav-link" href="#part-5">5. B+ Tree Indexing &amp; Composite Keys</a></li>
+        <li><a class="nav-link" href="#part-6">6. Query Plans &amp; Join Algorithms</a></li>
+        <li><a class="nav-link" href="#part-7">7. ACID, MVCC &amp; Isolation Levels</a></li>
+        <li><a class="nav-link" href="#part-8">8. Storage Engine, WAL &amp; Recovery</a></li>
+        <li><a class="nav-link" href="#part-9">9. Replication, Sharding &amp; Pooling</a></li>
+        <li><a class="nav-link" href="#part-10">10. OLTP vs OLAP, NoSQL &amp; Schema</a></li>
+        <li><a class="nav-link" href="#part-11">11. 12 Tricky SQL Patterns</a></li>
+        <li><a class="nav-link" href="#part-12">12. 40 Tricky Interview Q&amp;As</a></li>
+        <li><a class="nav-link" href="#part-13">13. Interview Self-Test (40 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.42rem; flex-wrap:wrap;">
+            <a href="../index.html#branches" style="color:var(--accent); text-decoration:none; font-weight:600;">Home</a>
+            <span>›</span>
+            <a href="../index.html#branches" style="color:var(--accent); text-decoration:none; font-weight:600;">Interview</a>
+            <span>›</span>
+            <strong style="color:var(--text);">SQL &amp; DBMS</strong>
+          </div>
+          <a class="btn" href="../index.html#branches">← All Branches &amp; Interviews</a>
+        </div>
+
+        <section id="sqldbms-interview">
+          <div class="unit-super-heading">
+            <span class="unit-label">INTERVIEW PREPARATION • SQL CODING &amp; DATABASE ENGINE MASTERY</span>
+            <h1>SQL &amp; DBMS Deep Interview Playbook</h1>
+            <p>
+              Built cleanly for SDE, Backend &amp; Data Engineering interviews: simple plain-English mental models paired with step-by-step solved problems across Normalization, SQL Execution Order &amp; JOINs, Window Functions &amp; Recursive CTEs, B+ Tree Indexing, Query Plans, ACID/MVCC Locks, WAL Crash Recovery, Sharding &amp; Real Schema Design.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#overview">Weighting</a>
+              <a class="jump-chip" href="#part-1">P1: Keys/ER</a>
+              <a class="jump-chip" href="#part-2">P2: Normalization</a>
+              <a class="jump-chip" href="#part-3">P3: JOINs/NULL</a>
+              <a class="jump-chip" href="#part-4">P4: Windows/CTE</a>
+              <a class="jump-chip" href="#part-5">P5: B+ Trees</a>
+              <a class="jump-chip" href="#part-6">P6: EXPLAIN Plan</a>
+              <a class="jump-chip" href="#part-7">P7: ACID/MVCC</a>
+              <a class="jump-chip" href="#part-8">P8: WAL/Pages</a>
+              <a class="jump-chip" href="#part-9">P9: Sharding</a>
+              <a class="jump-chip" href="#part-10">P10: OLAP/Schema</a>
+              <a class="jump-chip" href="#part-11">P11: 12 Tricks</a>
+              <a class="jump-chip" href="#part-12">P12: 40 Q&amp;As</a>
+              <a class="jump-chip" href="#part-13">P13: Self-Test</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="overview">
+            <div class="topic-title">
+              <span>Overview: How Interviewers Test SQL &amp; DBMS</span>
+              <div class="title-meta"><span class="depth-tag">Read First</span></div>
+            </div>
+
+            <div class="callout callout-accent">
+              <span class="callout-head">SDE Database Interview Weighting Model</span>
+              Strong database interviews evaluate two distinct superpowers: <strong>writing bug-free analytical SQL</strong> and <strong>explaining what the engine actually does on disk and under concurrency</strong>:
+              <ul>
+                <li><strong>Tier 1 — Maximum Weight (Tested in almost every SDE / Backend round):</strong> SQL Logical Execution Order, JOINs &amp; <code>NULL</code> traps, CTEs &amp; Window Functions (<code>DENSE_RANK</code>, <code>LAG</code>, running sums), Normalization (1NF–BCNF) + deliberate Denormalization, B+ Tree Composite Index Leftmost Prefix, Reading <code>EXPLAIN ANALYZE</code>, and ACID / MVCC / Isolation Anomalies &amp; Locks.</li>
+                <li><strong>Tier 2 — Senior &amp; System Design Differentiators:</strong> Write-Ahead Logging (WAL) &amp; ARIES Recovery, PgBouncer Connection Pooling, Read Replicas &amp; Replication Lag, Horizontal Sharding &amp; Saga/Outbox, OLTP vs. OLAP Columnar engines, CAP/PACELC, and booking/feed schema design.</li>
+                <li><strong>Tier 3 — Fast Warmup Fundamentals:</strong> 3-Schema Architecture, ER Cardinalities, Candidate vs. Surrogate Keys, Relational Algebra symbols, and <code>DELETE</code> vs. <code>TRUNCATE</code> vs. <code>DROP</code>.</li>
+              </ul>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Section</th><th>Weight</th><th>Core Topics &amp; Solved Practice</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 1: Foundations &amp; Keys</strong></td><td>Tier 3</td><td>3-Schema Architecture, Key Hierarchy (Super/Candidate/PK/FK/UUIDv7), ER→Table Solved Problem</td></tr>
+                  <tr><td><strong>Part 2: Normalization</strong></td><td>Tier 1</td><td>Anomalies, Closures <code>X+</code>, 1NF→BCNF→4NF, Solved FD Decomposition Problems</td></tr>
+                  <tr><td><strong>Part 3: SQL Execution &amp; JOINs</strong></td><td>Tier 1</td><td>Logical Execution Order, JOIN Cardinality &amp; <code>NULL</code> 3-Valued Logic, Solved Query Traps</td></tr>
+                  <tr><td><strong>Part 4: CTEs &amp; Windows</strong></td><td>Tier 1</td><td>Correlated Subqueries, Recursive CTEs, Ranking/Frames, Solved Nth-Salary &amp; Streaks Problems</td></tr>
+                  <tr><td><strong>Part 5: B+ Tree Indexing</strong></td><td>Tier 1</td><td>B+ Tree Leaf Links, Clustered vs Secondary, Leftmost Prefix, Index Breakers, Solved Index Design</td></tr>
+                  <tr><td><strong>Part 6: Optimizer &amp; EXPLAIN</strong></td><td>Tier 1</td><td>Nested Loop vs Hash vs Merge Join, Reading <code>EXPLAIN ANALYZE</code>, Keyset Cursor Pagination</td></tr>
+                  <tr><td><strong>Part 7: ACID, MVCC &amp; Locks</strong></td><td>Tier 1</td><td>Serializability Graphs, Dirty/Phantom/Write Skew, 4 Isolation Levels, 2PL, Solved Concurrency Fix</td></tr>
+                  <tr><td><strong>Part 8: Storage &amp; Recovery</strong></td><td>Tier 2</td><td>8KB/16KB Slotted Pages, WAL Redo/Undo, Buffer Pool, ARIES Recovery, Postgres <code>VACUUM</code></td></tr>
+                  <tr><td><strong>Part 9: Scaling &amp; Sharding</strong></td><td>Tier 2</td><td>PgBouncer Pooling, Single/Multi/Leaderless Quorums, Partitioning vs Sharding, Solved Scale Plan</td></tr>
+                  <tr><td><strong>Part 10: OLAP, NoSQL &amp; Design</strong></td><td>Tier 2</td><td>Columnar OLAP, Star Schema, NoSQL Map, CAP/PACELC, Solved Ticket Booking Schema</td></tr>
+                  <tr><td><strong>Parts 11–13: Tricks, Q&amp;A &amp; Quiz</strong></td><td>Drill</td><td>12 SQL Patterns + 40 Tricky Verbal Q&amp;As + 40-Question Interactive Self-Test</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: DBMS FOUNDATIONS, ARCHITECTURE & KEYS
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: DBMS Architecture, Data Independence &amp; Keys</span>
+              <div class="title-meta"><span class="depth-tag">Foundation + Solved Problem</span></div>
+            </div>
+
+            <h3>1. Why DBMS Exists &amp; The ANSI/SPARC 3-Schema Architecture</h3>
+            <ul>
+              <li><strong>Plain-English Purpose:</strong> Storing user records in plain CSV or JSON files breaks down immediately when 100 users edit at once (race conditions), the power fails mid-save (corrupted half-written files), or an engineer renames one field and breaks 20 scripts. A DBMS solves concurrency, crash durability, security, and fast lookup together.</li>
+              <li><strong>Three Abstraction Levels (3-Schema Architecture):</strong>
+                <ul>
+                  <li><strong>External Level (User Views):</strong> Filtered virtual tables hiding sensitive columns per role (e.g., an HR intern sees employee names and departments without salaries).</li>
+                  <li><strong>Conceptual / Logical Level:</strong> Full blueprint of every table, column type, relationship, and integrity rule across the organization.</li>
+                  <li><strong>Internal / Physical Level:</strong> Exact bytes on SSD — B+ Tree files, 8KB pages, compression, and byte offsets.</li>
+                </ul>
+              </li>
+              <li><strong>Data Independence (High-Frequency Theory Question):</strong>
+                <ul>
+                  <li><strong>Logical Data Independence (Harder):</strong> Changing the logical schema (adding columns or splitting a table) without breaking application queries using external Views.</li>
+                  <li><strong>Physical Data Independence (Easier):</strong> Adding an index, moving SSDs, or switching compression without changing ANY SQL query or table definition!</li>
+                </ul>
+              </li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 740 165" width="720" height="160" role="img" aria-label="Three-Schema DBMS Architecture showing External Views, Conceptual Schema, and Physical Storage">
+                <rect x="8" y="8" width="724" height="148" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="370" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">ANSI/SPARC 3-Schema Architecture &amp; Data Independence</text>
+
+                <rect x="35" y="42" width="160" height="34" rx="5" fill="#ffffff" stroke="#64748b"/>
+                <text x="115" y="63" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">View 1: Billing App</text>
+                <rect x="290" y="42" width="160" height="34" rx="5" fill="#ffffff" stroke="#64748b"/>
+                <text x="370" y="63" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">View 2: Support Portal</text>
+                <rect x="545" y="42" width="160" height="34" rx="5" fill="#ffffff" stroke="#64748b"/>
+                <text x="625" y="63" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">View 3: BI Dashboard</text>
+
+                <path d="M115 76 L270 93" stroke="#334155" stroke-width="1.4" marker-end="url(#d1)"/>
+                <path d="M370 76 L370 93" stroke="#334155" stroke-width="1.4" marker-end="url(#d1)"/>
+                <path d="M625 76 L470 93" stroke="#334155" stroke-width="1.4" marker-end="url(#d1)"/>
+
+                <rect x="140" y="94" width="460" height="24" rx="5" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="370" y="110" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e40af">Conceptual Schema (Logical Tables, Constraints, Keys)</text>
+
+                <path d="M370 118 L370 127" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#d2)"/>
+
+                <rect x="90" y="128" width="560" height="22" rx="5" fill="#e2e8f0" stroke="#475569"/>
+                <text x="370" y="143" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">Internal Physical Storage (8KB Pages, B+ Trees, WAL Logs on SSD) — Physical Independence Boundary</text>
+
+                <defs>
+                  <marker id="d1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#334155"/></marker>
+                  <marker id="d2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 1.1 — Logical views isolate SQL apps from table tweaks; physical storage isolates schemas from disk/index tuning.</div>
+            </div>
+
+            <h3>2. Complete Hierarchy of Database Keys &amp; Surrogate Strategy</h3>
+            <ul>
+              <li><strong>Super Key:</strong> ANY column (or set of columns) that uniquely identifies every row (even with extra redundant attributes, e.g., <code>{email, name}</code>).</li>
+              <li><strong>Candidate Key:</strong> A <strong>minimal</strong> Super Key — removing any column breaks uniqueness (e.g., <code>{user_id}</code>, <code>{email}</code>, or <code>{phone}</code>).</li>
+              <li><strong>Primary Key (PK):</strong> The single Candidate Key chosen as the main row identifier (cannot be <code>NULL</code>, strictly unique).</li>
+              <li><strong>Alternate Key:</strong> All remaining Candidate Keys NOT chosen as the Primary Key (typically given a <code>UNIQUE</code> constraint).</li>
+              <li><strong>Foreign Key (FK):</strong> Column pointing to a Primary/Unique Key in another (or same) table to enforce <strong>Referential Integrity</strong>:
+                <ul>
+                  <li><code>ON DELETE RESTRICT</code> (default): Blocks deleting a parent Customer who still has active Orders.</li>
+                  <li><code>ON DELETE CASCADE</code>: Automatically deletes child Order Items if parent Order is removed.</li>
+                  <li><code>ON DELETE SET NULL</code>: Keeps child history row while wiping the parent reference.</li>
+                </ul>
+              </li>
+              <li><strong>Surrogate Key Design Choice (<code>BIGSERIAL</code> vs. <code>UUIDv4</code> vs. <code>UUIDv7</code>):</strong> Random <code>UUIDv4</code> PKs scatter inserts across random B+ Tree leaf pages, causing severe index fragmentation and cache misses! Time-ordered <code>BIGSERIAL</code> or <strong><code>UUIDv7</code></strong> preserves sequential append order at the right edge of the B+ Tree while still giving globally unique IDs.</li>
+            </ul>
+
+            <h3>3. SQL Command Families &amp; <code>DELETE</code> vs. <code>TRUNCATE</code> vs. <code>DROP</code></h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Operation</th><th>Family &amp; Scope</th><th>Rollback &amp; Speed</th><th>Triggers &amp; Auto-Increment</th></tr></thead>
+                <tbody>
+                  <tr><td><strong><code>DELETE FROM t WHERE ...</code></strong></td><td>DML (Row-by-row)</td><td>Logs every row in WAL/Undo; <strong>can rollback</strong>; slow on millions of rows</td><td>Fires <code>ON DELETE</code> triggers; keeps identity counter</td></tr>
+                  <tr><td><strong><code>TRUNCATE TABLE t</code></strong></td><td>DDL (Page deallocation)</td><td>Deallocates data pages quickly; minimal logs (rollback works in Postgres inside explicit TX, NOT in MySQL!)</td><td>Skips row triggers; resets sequence counter (with <code>RESTART IDENTITY</code>)</td></tr>
+                  <tr><td><strong><code>DROP TABLE t</code></strong></td><td>DDL (Schema + Data)</td><td>Destroys rows, indexes, constraints &amp; table metadata cleanly</td><td>Removes entire table object from database</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout callout-muted">
+              <span class="callout-head">Relational Algebra Mini-Map (Theory Bridge to SQL)</span>
+              <code>&sigma;</code> (Sigma = Select rows &rarr; <code>WHERE</code>) | <code>&pi;</code> (Pi = Project columns &rarr; <code>SELECT cols</code>) | <code>&bowtie;</code> (Join &rarr; <code>INNER JOIN</code>) | <code>&cup;, &minus;, &times;</code> (Union, Except/Minus, Cross Product) | <code>&divide;</code> (Division &rarr; "students enrolled in <strong>ALL</strong> courses", solved in SQL via double <code>NOT EXISTS</code> or <code>HAVING COUNT(DISTINCT course_id) = total</code>).
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head">
+                <span>Solved Problem 1.1 — Convert ER Requirements to Production SQL Schema</span>
+                <span class="solved-badge">Schema Modeling</span>
+              </div>
+              <p><strong>Problem:</strong> Model an E-Commerce checkout system where a Customer places many Orders, each Order holds multiple Products with historical purchase price &amp; quantity, and if a Product changes price later, past Order receipts MUST NOT change.</p>
+              <p><strong>Design Decisions:</strong></p>
+              <ul>
+                <li><strong>1:N Customer &rarr; Orders:</strong> Place <code>customer_id</code> FK on <code>orders</code> with <code>ON DELETE RESTRICT</code> so billing history is never orphaned or accidentally cascaded away.</li>
+                <li><strong>M:N Orders &harr; Products:</strong> Introduce associative junction table <code>order_items</code> with composite Primary Key <code>(order_id, product_id)</code>.</li>
+                <li><strong>Snapshot Price Column:</strong> Store <code>unit_price_cents INTEGER</code> inside <code>order_items</code> (NOT fetched dynamically from <code>products</code>!) so future catalog discounts leave old invoices intact. Use exact integer minor units (cents/paise) rather than lossy floating-point numbers!</li>
+              </ul>
+              <div class="code-wrap">
+                <div class="code-head"><span>SQL Schema — Normalized E-Commerce Tables</span></div>
+                <pre><code>CREATE TABLE customers (
+  id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  email      VARCHAR(255) NOT NULL UNIQUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE products (
+  id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  sku         VARCHAR(64) NOT NULL UNIQUE,
+  price_cents INT NOT NULL CHECK (price_cents &gt;= 0)
+);
+
+CREATE TABLE orders (
+  id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  customer_id BIGINT NOT NULL REFERENCES customers(id) ON DELETE RESTRICT,
+  status      VARCHAR(20) NOT NULL CHECK (status IN ('PENDING', 'PAID', 'CANCELLED')),
+  placed_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE order_items (
+  order_id         BIGINT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+  product_id       BIGINT NOT NULL REFERENCES products(id) ON DELETE RESTRICT,
+  qty              INT NOT NULL CHECK (qty &gt; 0),
+  unit_price_cents INT NOT NULL CHECK (unit_price_cents &gt;= 0),
+  PRIMARY KEY (order_id, product_id)
+);</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: RELATIONAL MODEL & NORMALIZATION (1NF -> BCNF -> 4NF)
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: Normalization (1NF–BCNF), Closures &amp; Solved Decompositions</span>
+              <div class="title-meta"><span class="depth-tag">Tier 1 Interview Core</span></div>
+            </div>
+
+            <h3>1. Why Normalize? The 3 Data Anomalies</h3>
+            <ul>
+              <li>Storing Student + Department + HOD Name inside ONE giant spreadsheet forces duplicating the HOD name 5,000 times, causing:
+                <ul>
+                  <li><strong>Insertion Anomaly:</strong> Impossible to register a brand-new Department before at least one Student enrolls.</li>
+                  <li><strong>Update Anomaly:</strong> When the HOD changes, updating only 4,999 out of 5,000 rows leaves contradictory data behind.</li>
+                  <li><strong>Deletion Anomaly:</strong> Deleting the last graduated Student accidentally wipes the Department record out of existence!</li>
+                </ul>
+              </li>
+            </ul>
+
+            <h3>2. Functional Dependencies (FD) &amp; Finding Attribute Closure <code>X+</code></h3>
+            <ul>
+              <li><strong>Functional Dependency (<code>X &rarr; Y</code>):</strong> Knowing value <code>X</code> uniquely guarantees only one value of <code>Y</code> (e.g., <code>emp_id &rarr; email</code>, NOT <code>first_name &rarr; email</code>).</li>
+              <li><strong>3-Step Method to Find Candidate Keys via Closure <code>X+</code>:</strong>
+                <ol>
+                  <li>List attributes that NEVER appear on any right-hand side (RHS) — every Candidate Key MUST contain them!</li>
+                  <li>Start with <code>closure = mandatory_set</code> and keep adding every RHS whose entire LHS already lives inside <code>closure</code>.</li>
+                  <li>If <code>closure</code> reaches ALL columns in the table minimally, that set is a Candidate Key! Attributes inside ANY Candidate Key are <strong>Prime</strong>; others are <strong>Non-Prime</strong>.</li>
+                </ol>
+              </li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 740 155" width="720" height="150" role="img" aria-label="Database Normalization Ladder from 1NF to 4NF showing rules eliminated at each step">
+                <rect x="8" y="8" width="724" height="138" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="370" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Normal Forms Ladder — Tighter Rules at Every Step</text>
+
+                <rect x="20" y="42" width="128" height="90" rx="6" fill="#ffffff" stroke="#64748b"/>
+                <text x="84" y="62" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">1NF</text>
+                <text x="84" y="81" text-anchor="middle" font-size="8" fill="#334155">Atomic single values</text>
+                <text x="84" y="96" text-anchor="middle" font-size="8" fill="#334155">No repeating arrays</text>
+                <text x="84" y="114" text-anchor="middle" font-size="7.5" fill="#64748b">Fixes multi-value</text>
+
+                <path d="M150 87 L166 87" stroke="#334155" stroke-width="1.6" marker-end="url(#nf1)"/>
+
+                <rect x="168" y="42" width="128" height="90" rx="6" fill="#ffffff" stroke="#64748b"/>
+                <text x="232" y="62" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">2NF</text>
+                <text x="232" y="81" text-anchor="middle" font-size="8" fill="#334155">1NF + Zero</text>
+                <text x="232" y="96" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Partial Dependency</text>
+                <text x="232" y="114" text-anchor="middle" font-size="7.5" fill="#64748b">Non-prime -&gt; full key</text>
+
+                <path d="M298 87 L314 87" stroke="#334155" stroke-width="1.6" marker-end="url(#nf1)"/>
+
+                <rect x="316" y="42" width="128" height="90" rx="6" fill="#ffffff" stroke="#64748b"/>
+                <text x="380" y="62" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">3NF</text>
+                <text x="380" y="81" text-anchor="middle" font-size="8" fill="#334155">2NF + Zero</text>
+                <text x="380" y="96" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Transitive Dep.</text>
+                <text x="380" y="114" text-anchor="middle" font-size="7.5" fill="#64748b">Non-key -&gt; Non-key</text>
+
+                <path d="M446 87 L462 87" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#nf2)"/>
+
+                <rect x="464" y="42" width="128" height="90" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="528" y="62" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e40af">BCNF (3.5NF)</text>
+                <text x="528" y="81" text-anchor="middle" font-size="8" fill="#0f172a">Every LHS in X -&gt; Y</text>
+                <text x="528" y="96" text-anchor="middle" font-size="8" font-weight="700" fill="#1e40af">MUST be Superkey!</text>
+                <text x="528" y="114" text-anchor="middle" font-size="7.5" fill="#1e40af">Zero FD redundancy</text>
+
+                <path d="M594 87 L610 87" stroke="#334155" stroke-width="1.6" marker-end="url(#nf1)"/>
+
+                <rect x="612" y="42" width="108" height="90" rx="6" fill="#ffffff" stroke="#64748b"/>
+                <text x="666" y="62" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">4NF</text>
+                <text x="666" y="81" text-anchor="middle" font-size="8" fill="#334155">BCNF + Zero</text>
+                <text x="666" y="96" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Multi-Valued Dep</text>
+                <text x="666" y="114" text-anchor="middle" font-size="7.5" fill="#64748b">A -&gt;&gt; B | C split</text>
+
+                <defs>
+                  <marker id="nf1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#334155"/></marker>
+                  <marker id="nf2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 2.1 — Every BCNF table is guaranteed in 3NF, 2NF, and 1NF; 3NF allows rare prime-attribute RHS overlaps when BCNF would lose dependency preservation.</div>
+            </div>
+
+            <h3>3. Exact Definitions + Lossless Join vs. Dependency Preservation</h3>
+            <ul>
+              <li><strong>Formal Shortcut Check for Every Normal Form (Given FD <code>X &rarr; Y</code> with <code>Y &nsubseteq; X</code>):</strong>
+                <ul>
+                  <li><strong>2NF violation:</strong> <code>X</code> is a <em>proper subset</em> of any Candidate Key AND <code>Y</code> is Non-Prime.</li>
+                  <li><strong>3NF condition:</strong> Valid ONLY if (1) <code>X</code> is a Superkey, OR (2) <code>Y</code> is a Prime Attribute.</li>
+                  <li><strong>BCNF condition:</strong> Valid ONLY if (1) <code>X</code> is a Superkey (strictly drops the prime exception!).</li>
+                  <li><strong>4NF condition:</strong> Eliminates independent <strong>Multivalued Dependencies (<code>A &rarr;&gt; B</code> and <code>A &rarr;&gt; C</code>)</strong> stored in one cross-product table (e.g., Teacher teaches Subjects AND owns Cars &rarr; split into 2 separate tables).</li>
+                </ul>
+              </li>
+              <li><strong>Lossless-Join Rule (Mandatory!):</strong> When splitting <code>R</code> into <code>R1</code> and <code>R2</code>, re-joining <code>R1 &bowtie; R2</code> must produce zero fake spurious tuples. Guaranteed whenever the common attribute <code>(R1 &cap; R2)</code> is a Superkey in either <code>R1</code> or <code>R2</code>!</li>
+              <li><strong>Intentional Denormalization (When to Break 3NF in Production):</strong> Avoid joining 7 huge tables on high-traffic feeds by caching calculated counts (<code>comment_count</code>), read-heavy dashboard snapshots, or immutable order prices. Accept small controlled redundancy in exchange for zero read joins!</li>
+            </ul>
+
+            <div class="solved-card">
+              <div class="solved-head">
+                <span>Solved Problem 2.1 — Find Candidate Key, Check Normal Form &amp; Normalize to 3NF</span>
+                <span class="solved-badge">FD Decomposition</span>
+              </div>
+              <p><strong>Given:</strong> Relation <code>R(A, B, C, D, E)</code> with FDs: <code>AB &rarr; C</code>, <code>C &rarr; D</code>, <code>B &rarr; E</code>.</p>
+              <ol>
+                <li><strong>Find Candidate Key:</strong> Columns <code>A</code> and <code>B</code> never appear on any RHS, so check <code>(AB)+</code>: starts with <code>{A, B}</code> &rarr; via <code>AB &rarr; C</code> adds <code>C</code> &rarr; via <code>C &rarr; D</code> adds <code>D</code> &rarr; via <code>B &rarr; E</code> adds <code>E</code>. Closure <code>(AB)+ = {A, B, C, D, E}</code>! Single Candidate Key = <code>AB</code> (Prime = <code>{A, B}</code>; Non-Prime = <code>{C, D, E}</code>).</li>
+                <li><strong>Determine Highest Normal Form:</strong>
+                  <ul>
+                    <li><code>B &rarr; E</code> has <code>B</code> (proper subset of Key <code>AB</code>) determining Non-Prime <code>E</code> &rarr; <strong>Partial Dependency! Fails 2NF</strong>. Thus highest form = <strong>1NF</strong>.</li>
+                  </ul>
+                </li>
+                <li><strong>Decompose Step-by-Step into 3NF (Lossless &amp; Dependency-Preserving):</strong>
+                  <ul>
+                    <li>Pull partial FD <code>B &rarr; E</code> out &rarr; <code>R1(B, E)</code> [Key: <code>B</code>] and <code>R_rem(A, B, C, D)</code> [Key: <code>AB</code>]. Now in 2NF!</li>
+                    <li>Notice <code>AB &rarr; C &rarr; D</code> in <code>R_rem</code> is a <strong>Transitive Dependency</strong> (neither <code>C</code> is superkey nor <code>D</code> is prime!). Split <code>C &rarr; D</code> out:</li>
+                    <li><strong>Final 3NF / BCNF Tables:</strong> <code>R1(B, E)</code>, <code>R2(C, D)</code>, <code>R3(A, B, C)</code>. Every LHS (<code>B</code>, <code>C</code>, <code>AB</code>) is a superkey of its own table, common attributes <code>B</code> and <code>C</code> preserve lossless joins, and ALL 3 FDs are preserved!</li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head">
+                <span>Solved Problem 2.2 — The 3NF vs. BCNF Trade-off Trap</span>
+                <span class="solved-badge">BCNF Interview Classic</span>
+              </div>
+              <p><strong>Given:</strong> <code>Enroll(Student, Course, Instructor)</code> with rules: (1) One <code>(Student, Course)</code> has one <code>Instructor</code>: <code>SC &rarr; I</code>. (2) Each <code>Instructor</code> teaches strictly one <code>Course</code>: <code>I &rarr; C</code>.</p>
+              <ol>
+                <li><strong>Candidate Keys:</strong> <code>(SC)+ = {S, C, I}</code> AND <code>(SI)+ = {S, I, C}</code>! So ALL three columns (<code>S, C, I</code>) are Prime Attributes!</li>
+                <li><strong>Is it in 3NF?</strong> <strong>YES!</strong> In <code>I &rarr; C</code>, RHS <code>C</code> is Prime — satisfying 3NF's prime-attribute exception. (Yet anomaly persists: inserting a new Instructor for a Course fails until a Student enrolls!)</li>
+                <li><strong>Is it in BCNF?</strong> <strong>NO!</strong> In <code>I &rarr; C</code>, LHS <code>I</code> is NOT a Superkey!</li>
+                <li><strong>Decompose Losslessly to BCNF:</strong> Split along violating FD <code>I &rarr; C</code> into <code>R1(I, C)</code> [PK: <code>I</code>] and <code>R2(S, I)</code> [PK: <code>(S, I)</code>]. Common column <code>I</code> is PK in <code>R1</code> (Lossless!), though verifying <code>SC &rarr; I</code> now requires joining <code>R1 &bowtie; R2</code> (demonstrating that BCNF ALWAYS preserves data losslessly yet is NOT always dependency-preserving!).</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: SQL EXECUTION ORDER, JOINS, NULL TRAPS & GROUPING
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: SQL Execution Order, JOINs, NULL 3VL &amp; Solved Traps</span>
+              <div class="title-meta"><span class="depth-tag">Tier 1 Interview Core</span></div>
+            </div>
+
+            <h3>1. SQL Logical Execution Order (Written Order &ne; Engine Order!)</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 740 118" width="720" height="114" role="img" aria-label="SQL Logical Execution Order from FROM and JOIN through WHERE, GROUP BY, HAVING, SELECT, ORDER BY, and LIMIT">
+                <rect x="8" y="8" width="724" height="102" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="370" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">True SQL Execution Pipeline (Why Aliases in WHERE Fail &amp; HAVING Sees Aggregates)</text>
+
+                <rect x="18" y="42" width="84" height="46" rx="5" fill="#ffffff" stroke="#475569"/>
+                <text x="60" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">1. FROM/JOIN</text>
+                <text x="60" y="76" text-anchor="middle" font-size="7.2" fill="#475569">Cartesian + ON</text>
+                <path d="M103 65 L114 65" stroke="#334155" stroke-width="1.4" marker-end="url(#sq1)"/>
+
+                <rect x="116" y="42" width="78" height="46" rx="5" fill="#ffffff" stroke="#475569"/>
+                <text x="155" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">2. WHERE</text>
+                <text x="155" y="76" text-anchor="middle" font-size="7.2" fill="#475569">Pre-group rows</text>
+                <path d="M195 65 L206 65" stroke="#334155" stroke-width="1.4" marker-end="url(#sq1)"/>
+
+                <rect x="208" y="42" width="82" height="46" rx="5" fill="#ffffff" stroke="#475569"/>
+                <text x="249" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">3. GROUP BY</text>
+                <text x="249" y="76" text-anchor="middle" font-size="7.2" fill="#475569">Bucket rows</text>
+                <path d="M291 65 L302 65" stroke="#334155" stroke-width="1.4" marker-end="url(#sq1)"/>
+
+                <rect x="304" y="42" width="80" height="46" rx="5" fill="#ffffff" stroke="#475569"/>
+                <text x="344" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">4. HAVING</text>
+                <text x="344" y="76" text-anchor="middle" font-size="7.2" fill="#475569">Filter groups</text>
+                <path d="M385 65 L396 65" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#sq2)"/>
+
+                <rect x="398" y="42" width="96" height="46" rx="5" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="446" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e40af">5. SELECT/WIN</text>
+                <text x="446" y="76" text-anchor="middle" font-size="7.2" fill="#1e40af">Expr + OVER()</text>
+                <path d="M495 65 L506 65" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#sq2)"/>
+
+                <rect x="508" y="42" width="76" height="46" rx="5" fill="#ffffff" stroke="#475569"/>
+                <text x="546" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">6. DISTINCT</text>
+                <text x="546" y="76" text-anchor="middle" font-size="7.2" fill="#475569">Deduplicate</text>
+                <path d="M585 65 L596 65" stroke="#334155" stroke-width="1.4" marker-end="url(#sq1)"/>
+
+                <rect x="598" y="42" width="124" height="46" rx="5" fill="#1d4ed8"/>
+                <text x="660" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">7. ORDER -&gt; 8. LIMIT</text>
+                <text x="660" y="76" text-anchor="middle" font-size="7.2" fill="#dbeafe">Sort &amp; slice top N</text>
+
+                <defs>
+                  <marker id="sq1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#334155"/></marker>
+                  <marker id="sq2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 3.1 — Memorizing steps 1→8 immediately answers why SELECT aliases work in ORDER BY yet fail inside WHERE or HAVING (Postgres/MySQL relax HAVING partially, standard SQL forbids it).</div>
+            </div>
+
+            <h3>2. Complete JOIN Reference &amp; Row-Count Cardinality Math</h3>
+            <ul>
+              <li><strong>Classic JOIN Trap #1 — Many-to-Many Row Explosion:</strong> If Table A has <code>3</code> rows with <code>id = 1</code> and Table B has <code>4</code> rows with <code>id = 1</code>:
+                <ul>
+                  <li><code>INNER JOIN</code> produces <strong><code>3 &times; 4 = 12</code> rows</strong>! Always check uniqueness before joining two transactional tables or totals double-count!</li>
+                  <li><strong>NULL Matching Rule:</strong> Two <code>NULL</code> keys DO NOT equal each other in an <code>INNER JOIN</code>! An <code>INNER JOIN</code> drops <code>NULL</code> rows; a <code>LEFT JOIN</code> preserves left rows with <code>NULL</code> on right; a <code>FULL OUTER JOIN</code> keeps unmatched <code>NULL</code>s from BOTH tables!</li>
+                </ul>
+              </li>
+              <li><strong>Classic JOIN Trap #2 — Filtering Right Table inside <code>WHERE</code> breaks <code>LEFT JOIN</code>:</strong>
+                <ul>
+                  <li>Writing <code>FROM users u LEFT JOIN orders o ON u.id = o.user_id WHERE o.status = 'PAID'</code> silently turns the query into an <code>INNER JOIN</code> because non-matching users have <code>o.status IS NULL</code>, which fails <code>WHERE</code>! Fix: put right-table filters inside the <strong><code>ON</code> clause</strong>!</li>
+                </ul>
+              </li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 740 112" width="720" height="108" role="img" aria-label="SQL Join Types Venn overview: INNER, LEFT, RIGHT, FULL OUTER, and Anti-Join">
+                <rect x="8" y="8" width="724" height="96" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <!-- INNER -->
+                <circle cx="62" cy="52" r="24" fill="#ffffff" stroke="#475569"/>
+                <circle cx="90" cy="52" r="24" fill="#ffffff" stroke="#475569" fill-opacity="0.7"/>
+                <path d="M76 32 A24 24 0 0 1 76 72 A24 24 0 0 1 76 32 Z" fill="#1d4ed8"/>
+                <text x="76" y="92" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">INNER JOIN</text>
+                <!-- LEFT -->
+                <circle cx="202" cy="52" r="24" fill="#93c5fd" stroke="#1d4ed8"/>
+                <circle cx="230" cy="52" r="24" fill="#ffffff" stroke="#475569" fill-opacity="0.5"/>
+                <text x="216" y="92" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">LEFT JOIN</text>
+                <!-- LEFT ANTI -->
+                <circle cx="342" cy="52" r="24" fill="#93c5fd" stroke="#1d4ed8"/>
+                <circle cx="370" cy="52" r="24" fill="#ffffff" stroke="#475569"/>
+                <text x="356" y="92" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e40af">LEFT ANTI (R IS NULL)</text>
+                <!-- FULL OUTER -->
+                <circle cx="492" cy="52" r="24" fill="#93c5fd" stroke="#1d4ed8"/>
+                <circle cx="520" cy="52" r="24" fill="#93c5fd" stroke="#1d4ed8" fill-opacity="0.8"/>
+                <text x="506" y="92" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">FULL OUTER</text>
+                <!-- CROSS -->
+                <rect x="615" y="30" width="76" height="42" rx="5" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="653" y="55" text-anchor="middle" font-size="9" font-weight="800" fill="#1e40af">A x B</text>
+                <text x="653" y="92" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">CROSS JOIN</text>
+              </svg>
+              <div class="diagram-caption">Fig 3.2 — Every table contains A (left) and B (right); Left Anti-Join isolates rows in A missing from B without NULL poison.</div>
+            </div>
+
+            <h3>3. NULL Three-Valued Logic (3VL) &amp; Aggregate Nuances</h3>
+            <ul>
+              <li><strong>Three Truth Values (<code>TRUE</code>, <code>FALSE</code>, <code>UNKNOWN</code>):</strong> Any comparison against <code>NULL</code> yields <code>UNKNOWN</code>, NOT false or true! In SQL, <code>WHERE</code> and <code>ON</code> keep ONLY rows evaluating to strictly <code>TRUE</code>. Therefore:
+                <ul>
+                  <li><code>WHERE manager_id != 5</code> silently drops ALL rows where <code>manager_id IS NULL</code>! Fix with <code>WHERE manager_id IS DISTINCT FROM 5</code> (Postgres/SQL:1999) or <code>WHERE manager_id != 5 OR manager_id IS NULL</code>.</li>
+                  <li><strong>The Fatal <code>NOT IN</code> NULL Trap:</strong> <code>WHERE id NOT IN (1, 2, NULL)</code> expands to <code>id != 1 AND id != 2 AND id != NULL</code> &rarr; <code>UNKNOWN</code> &rarr; returns <strong>ZERO rows!</strong> ALWAYS prefer <code>NOT EXISTS</code> or <code>LEFT JOIN ... WHERE r.id IS NULL</code>!</li>
+                </ul>
+              </li>
+              <li><strong>Aggregates &amp; <code>NULL</code>:</strong> <code>COUNT(*)</code> counts ALL rows including <code>NULL</code>s; <code>COUNT(col)</code>, <code>SUM(col)</code>, and <code>AVG(col)</code> ignore <code>NULL</code>s completely (so <code>AVG([10, 20, NULL]) = 15</code>, NOT <code>10</code>!). Use <code>COALESCE(val, 0)</code> when missing means zero, and <code>NULLIF(denom, 0)</code> to return <code>NULL</code> safely instead of crashing on divide-by-zero!</li>
+              <li><strong><code>UNION</code> vs. <code>UNION ALL</code>:</strong> <code>UNION</code> runs a costly sort/hash step across all result rows to strip duplicates; <code>UNION ALL</code> simply concatenates both result streams in <code>O(N)</code> (default to <code>UNION ALL</code> unless deduplication is explicitly required!).</li>
+            </ul>
+
+            <div class="solved-card">
+              <div class="solved-head">
+                <span>Solved Problem 3.1 — Customers With Zero 2026 Orders (Defeating Two Classic Traps!)</span>
+                <span class="solved-badge">Solved SQL</span>
+              </div>
+              <p><strong>Tables:</strong> <code>Customers(id, name)</code>, <code>Orders(id, customer_id, order_date)</code>. Return customers who placed ZERO orders during year 2026.</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>SQL — Right (NOT EXISTS / ON-filtered Anti-Join) vs Broken Traps</span></div>
+                <pre><code>-- BROKEN TRAP 1 (Turns LEFT JOIN into INNER JOIN!):
+SELECT c.id, c.name FROM Customers c
+LEFT JOIN Orders o ON c.id = o.customer_id
+WHERE YEAR(o.order_date) = 2026 AND o.id IS NULL; -- Contradiction: 0 rows!
+
+-- BROKEN TRAP 2 (Fails silently if ANY row in Orders has NULL customer_id!):
+SELECT name FROM Customers WHERE id NOT IN (SELECT customer_id FROM Orders WHERE order_date &gt;= '2026-01-01');
+
+-- OPTIMAL PRODUCTION SOLUTION 1 (Correlated NOT EXISTS — NULL-safe &amp; Short-circuits!):
+SELECT c.id, c.name
+FROM Customers c
+WHERE NOT EXISTS (
+  SELECT 1 FROM Orders o
+  WHERE o.customer_id = c.id
+    AND o.order_date &gt;= '2026-01-01' AND o.order_date &lt; '2027-01-01'
+);
+
+-- CLEAN SOLUTION 2 (Filter inside ON, test NULL in WHERE):
+SELECT c.id, c.name
+FROM Customers c
+LEFT JOIN Orders o
+  ON o.customer_id = c.id
+ AND o.order_date &gt;= '2026-01-01' AND o.order_date &lt; '2027-01-01'
+WHERE o.id IS NULL;</code></pre>
+              </div>
+              <p><em>Why range predicates instead of <code>YEAR(o.order_date) = 2026</code>?</em> Wrapping a column in a function breaks B+ Tree index usage cleanly! Using half-open <code>[2026-01-01, 2027-01-01)</code> keeps index range scans blazing fast (<strong>Sargable query</strong>!).</p>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: SUBQUERIES, CTEs, RECURSIVE CTEs & WINDOW FUNCTIONS
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: CTEs, Recursive Hierarchies &amp; Window Functions</span>
+              <div class="title-meta"><span class="depth-tag">Top SQL Coding Round Topic</span></div>
+            </div>
+
+            <h3>1. Subqueries vs. CTEs (<code>WITH</code>) vs. Views vs. Materialized Views</h3>
+            <ul>
+              <li><strong>Correlated Subquery:</strong> Inner query references outer row values (<code>WHERE o.user_id = u.id</code>) so logically runs per outer row (modern optimizers often unnest/decorrelate simple <code>EXISTS</code> into fast Hash Semi-Joins).</li>
+              <li><strong>CTE (<code>WITH tmp AS (...)</code>):</strong> Clean modular readable sub-blocks scoped strictly to a single statement. Note: Postgres 12+ auto-inlines non-materialized CTEs directly into the query plan; add <code>AS MATERIALIZED</code> only when deliberately caching an expensive intermediate scan reused multiple times.</li>
+              <li><strong>View vs. Materialized View:</strong> A regular <strong>View</strong> saves ONLY SQL query text (zero disk storage, recomputes fresh on read). A <strong>Materialized View</strong> physically stores computed result rows on disk (instant <code>O(1)</code> dashboard reads!) at the cost of becoming stale until refreshed (<code>REFRESH MATERIALIZED VIEW CONCURRENTLY mv_stats;</code>).</li>
+            </ul>
+
+            <h3>2. Window Functions Mastery (Never Collapses Rows!)</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 740 132" width="720" height="128" role="img" aria-label="Comparison of GROUP BY collapsing rows vs Window Function preserving rows">
+                <rect x="8" y="8" width="724" height="116" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="370" y="26" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">GROUP BY (Collapses 4 Rows into 2) vs. OVER (PARTITION BY) (Preserves All 4 Rows!)</text>
+
+                <rect x="24" y="40" width="210" height="72" rx="6" fill="#ffffff" stroke="#64748b"/>
+                <text x="129" y="56" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">Input Rows: Employees (4)</text>
+                <text x="129" y="72" text-anchor="middle" font-size="7.8" fill="#334155">Eng: Alice 100k | Eng: Bob 80k</text>
+                <text x="129" y="87" text-anchor="middle" font-size="7.8" fill="#334155">Sales: Carol 90k | Sales: Dan 70k</text>
+
+                <path d="M236 62 L276 62" stroke="#334155" stroke-width="1.5" marker-end="url(#w1)"/>
+                <path d="M236 90 L276 90" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#w2)"/>
+
+                <rect x="278" y="40" width="200" height="34" rx="5" fill="#e2e8f0" stroke="#64748b"/>
+                <text x="378" y="54" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">GROUP BY dept -&gt; 2 Rows Only!</text>
+                <text x="378" y="67" text-anchor="middle" font-size="7.5" fill="#334155">Eng: Avg 90k | Sales: Avg 80k</text>
+
+                <rect x="278" y="80" width="440" height="36" rx="5" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="498" y="95" text-anchor="middle" font-size="8" font-weight="800" fill="#1e40af">AVG(sal) OVER (PARTITION BY dept) -&gt; 4 Rows Intact with Group Avg!</text>
+                <text x="498" y="109" text-anchor="middle" font-size="7.5" fill="#0f172a">Alice 100k (Avg 90k) | Bob 80k (Avg 90k) | Carol 90k (Avg 80k) | Dan 70k (Avg 80k)</text>
+
+                <defs>
+                  <marker id="w1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#334155"/></marker>
+                  <marker id="w2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 4.1 — Window functions compute aggregates across peer groups after WHERE/GROUP BY yet leave every individual row available for comparison.</div>
+            </div>
+
+            <ul>
+              <li><strong>Three Essential Ranking Functions (Input values <code>[100, 100, 90]</code>):</strong>
+                <ul>
+                  <li><code>ROW_NUMBER()</code> &rarr; <code>1, 2, 3</code> (unique sequential integer per row — arbitrarily breaks ties unless secondary tie-breaker column sits in <code>ORDER BY</code>!).</li>
+                  <li><code>RANK()</code> &rarr; <code>1, 1, 3</code> (identical values get equal rank, then skips next gap number!).</li>
+                  <li><code>DENSE_RANK()</code> &rarr; <code>1, 1, 2</code> (equal ties, ZERO gaps! Almost always the right pick for "Top-N Salaries / Scores").</li>
+                </ul>
+              </li>
+              <li><strong>Offset Navigation Functions:</strong> <code>LAG(col, offset, default)</code> peeks backward cleanly without self-joins; <code>LEAD(col, 1)</code> peeks ahead.</li>
+              <li><strong>The Hidden Window Frame Default Trap (<code>ROWS</code> vs. <code>RANGE</code>):</strong>
+                <ul>
+                  <li>When <code>ORDER BY</code> appears inside <code>OVER(...)</code> WITHOUT an explicit frame clause, SQL defaults to <code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>!</li>
+                  <li>Two traps: (1) Duplicate dates share the same peer frame in <code>RANGE</code>, inflating cumulative sums simultaneously for tied rows unless <code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code> is explicitly specified! (2) <code>LAST_VALUE(x) OVER (ORDER BY ts)</code> returns the <em>current row's value</em> unless extending the frame end to <code>BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING</code>!</li>
+                </ul>
+              </li>
+            </ul>
+
+            <div class="solved-card">
+              <div class="solved-head">
+                <span>Solved Problem 4.1 — Top-3 Unique Salaries Per Department</span>
+                <span class="solved-badge">Window Ranking</span>
+              </div>
+              <p><strong>Problem:</strong> Given <code>Employee(id, name, salary, dept_id)</code> and <code>Department(id, name)</code>, return every employee earning one of the Top-3 distinct salaries in their department.</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>SQL — CTE + DENSE_RANK() Handles Ties Cleanly</span></div>
+                <pre><code>WITH RankedSalaries AS (
+  SELECT
+    d.name AS dept_name,
+    e.name AS emp_name,
+    e.salary,
+    DENSE_RANK() OVER (PARTITION BY e.dept_id ORDER BY e.salary DESC) AS rnk
+  FROM Employee e
+  JOIN Department d ON e.dept_id = d.id
+)
+SELECT dept_name, emp_name, salary
+FROM RankedSalaries
+WHERE rnk &lt;= 3;</code></pre>
+              </div>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head">
+                <span>Solved Problem 4.2 — Running Total, 7-Day Moving Avg &amp; MoM Growth %</span>
+                <span class="solved-badge">Frames + LAG</span>
+              </div>
+              <div class="code-wrap">
+                <div class="code-head"><span>SQL — Deterministic ROWS Frame + NULLIF Safe Growth %</span></div>
+                <pre><code>WITH MonthlyRev AS (
+  SELECT DATE_TRUNC('month', paid_at)::DATE AS mth, SUM(amount) AS rev
+  FROM Invoices GROUP BY 1
+)
+SELECT
+  mth,
+  rev,
+  SUM(rev) OVER (ORDER BY mth ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total,
+  ROUND(AVG(rev) OVER (ORDER BY mth ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS avg_3m,
+  ROUND(
+    100.0 * (rev - LAG(rev) OVER (ORDER BY mth))
+    / NULLIF(LAG(rev) OVER (ORDER BY mth), 0), 2
+  ) AS mom_pct
+FROM MonthlyRev
+ORDER BY mth;</code></pre>
+              </div>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head">
+                <span>Solved Problem 4.3 — Recursive CTE for Unlimited Org-Chart Hierarchy</span>
+                <span class="solved-badge">Recursive CTE</span>
+              </div>
+              <p><strong>Problem:</strong> List every employee starting from CEO (<code>manager_id IS NULL</code>) with their management depth and full reporting path.</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>SQL — Anchor + Recursive Step with Path String</span></div>
+                <pre><code>WITH RECURSIVE OrgTree AS (
+  -- Base Anchor: Root CEO
+  SELECT id, name, manager_id, 0 AS depth, name::TEXT AS chain
+  FROM Employees
+  WHERE manager_id IS NULL
+
+  UNION ALL
+
+  -- Recursive Member: Direct reports join onto previous depth
+  SELECT e.id, e.name, e.manager_id, o.depth + 1, o.chain || ' -&gt; ' || e.name
+  FROM Employees e
+  JOIN OrgTree o ON e.manager_id = o.id
+  WHERE o.depth &lt; 20  -- Safety guard against bad cyclic manager_id data!
+)
+SELECT id, name, depth, chain FROM OrgTree ORDER BY depth, name;</code></pre>
+              </div>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head">
+                <span>Solved Problem 4.4 — Gaps &amp; Islands: Find All 3+ Consecutive Login Streaks</span>
+                <span class="solved-badge">Senior SQL Pattern</span>
+              </div>
+              <p><strong>Intuition:</strong> Subtracting a dense sequential row counter <code>1, 2, 3...</code> from consecutive dates produces an IDENTICAL anchor constant across an uninterrupted island of consecutive days! A missed login day shifts the anchor constant cleanly into a new group.</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>SQL — Date Minus ROW_NUMBER() Island Grouping</span></div>
+                <pre><code>WITH DistinctLogins AS (
+  SELECT DISTINCT user_id, login_date::DATE AS d FROM UserLogins
+),
+Grouped AS (
+  SELECT
+    user_id,
+    d,
+    d - (ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY d))::INT AS island_key
+  FROM DistinctLogins
+)
+SELECT
+  user_id,
+  MIN(d) AS streak_start,
+  MAX(d) AS streak_end,
+  COUNT(*) AS streak_days
+FROM Grouped
+GROUP BY user_id, island_key
+HAVING COUNT(*) &gt;= 3;</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: INDEXING INTERNALS (B+ TREES, COMPOSITE & INDEX BREAKERS)
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: Indexing Internals — B+ Trees, Composite Keys &amp; Breakers</span>
+              <div class="title-meta"><span class="depth-tag">Tier 1 Interview Core</span></div>
+            </div>
+
+            <h3>1. Why Relational Engines Prefer B+ Trees Over Binary Trees or B-Trees</h3>
+            <ul>
+              <li><strong>Plain-English Analogy:</strong> Without an index, finding one phone number across a million records means reading all million lines one by one (<code>Seq Scan</code>, <code>O(N)</code>). An index maintains a separate sorted tree structure pointing directly to disk blocks (<code>O(log N)</code>).</li>
+              <li><strong>Why B+ Tree Beats Binary Search Tree &amp; Standard B-Tree:</strong>
+                <ul>
+                  <li><strong>Balanced Multi-Way Fanout (No tall disk trees):</strong> Each 8KB/16KB node packs ~400–500 sorted keys instead of just 2 children! Even <strong>100 million rows require ONLY 3 to 4 disk hops</strong>!</li>
+                  <li><strong>Keys Only in Internal Nodes (Why "+" matters!):</strong> Standard B-Trees store heavy row payloads/pointers inside upper internal nodes, shrinking branching factor. B+ Trees keep internal nodes tiny (routing keys only) and store ALL data/row pointers strictly in the <strong>bottom Leaf Level</strong>.</li>
+                  <li><strong>Doubly-Linked Leaf Chain:</strong> Leaf pages connect left &harr; right cleanly, making range scans (<code>WHERE age BETWEEN 22 AND 30</code> or <code>ORDER BY created_at DESC LIMIT 20</code>) jump straight to the start key once and walk sideways linearly without re-climbing the tree!</li>
+                </ul>
+              </li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 740 162" width="720" height="158" role="img" aria-label="B+ Tree Structure showing routing internal nodes and doubly-linked leaf nodes pointing to heap rows">
+                <rect x="8" y="8" width="724" height="146" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="370" y="26" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">B+ Tree Index: Pure Routing Upper Levels + Linked Leaf Pages</text>
+
+                <!-- Root -->
+                <rect x="290" y="36" width="160" height="24" rx="4" fill="#ffffff" stroke="#334155"/>
+                <text x="370" y="52" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">Root: [ 40 | 80 ] (Routing Only)</text>
+
+                <path d="M325 60 L140 78" stroke="#475569" stroke-width="1.3"/>
+                <path d="M370 60 L370 78" stroke="#475569" stroke-width="1.3"/>
+                <path d="M415 60 L600 78" stroke="#475569" stroke-width="1.3"/>
+
+                <!-- Internal -->
+                <rect x="70" y="78" width="140" height="22" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+                <text x="140" y="93" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">&lt; 40: [ 15 | 28 ]</text>
+
+                <rect x="300" y="78" width="140" height="22" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+                <text x="370" y="93" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">40..79: [ 55 | 68 ]</text>
+
+                <rect x="530" y="78" width="140" height="22" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+                <text x="600" y="93" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">&gt;= 80: [ 90 | 110 ]</text>
+
+                <path d="M140 100 L140 115" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#bp)"/>
+                <path d="M370 100 L370 115" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#bp)"/>
+                <path d="M600 100 L600 115" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#bp)"/>
+
+                <!-- Leaves -->
+                <rect x="45" y="117" width="190" height="26" rx="4" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="140" y="134" text-anchor="middle" font-size="8" font-weight="700" fill="#1e40af">Leaf [12, 15, 21, 28, 35] + Row Ptr</text>
+
+                <path d="M237 130 L273 130" stroke="#1d4ed8" stroke-width="1.8"/>
+
+                <rect x="275" y="117" width="190" height="26" rx="4" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="370" y="134" text-anchor="middle" font-size="8" font-weight="700" fill="#1e40af">Leaf [40, 55, 61, 68, 74] + Row Ptr</text>
+
+                <path d="M467 130 L503 130" stroke="#1d4ed8" stroke-width="1.8"/>
+
+                <rect x="505" y="117" width="190" height="26" rx="4" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="600" y="134" text-anchor="middle" font-size="8" font-weight="700" fill="#1e40af">Leaf [80, 90, 95, 110] + Row Ptr</text>
+
+                <defs>
+                  <marker id="bp" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 5.1 — Doubly-linked leaf pages enable instant sequential range queries without repeatedly traversing from the root.</div>
+            </div>
+
+            <h3>2. Clustered vs. Non-Clustered Indexes &amp; Engine Differences</h3>
+            <ul>
+              <li><strong>Clustered Index (At Most ONE Per Table):</strong> The table's actual physical data rows are sorted and stored directly INSIDE the Primary Key's B+ Tree leaf nodes! (Used natively by <strong>MySQL InnoDB</strong>). Zero extra hop on PK lookup, though secondary indexes hold the <em>PK value</em> (causing a double-lookup when fetching non-indexed columns!).</li>
+              <li><strong>Non-Clustered / Secondary Index (PostgreSQL Heap + Secondary Indexes):</strong> Table rows sit unsorted in an unordered Heap file; ALL indexes (including PK!) point to physical <code>(page, slot)</code> tuple IDs (<code>ctid</code>). Single hop from any index to Heap — yet updating one non-indexed row updates every secondary index pointer when row version shifts!</li>
+              <li><strong>Covering Index (<code>INCLUDE (col)</code>) &amp; Index-Only Scan:</strong> Storing extra frequently selected columns directly in the B+ Tree leaf (<code>CREATE INDEX idx_org_status ON tasks(org_id, status) INCLUDE (title)</code>) answers <code>SELECT title</code> cleanly straight from the index without touching disk table pages!</li>
+            </ul>
+
+            <h3>3. Composite Index Rules, Index Types &amp; What Breaks Indexes</h3>
+            <ul>
+              <li><strong>The Leftmost Prefix Rule &amp; Equality-Before-Range Ordering:</strong>
+                <ul>
+                  <li>Given <code>INDEX(org_id, status, created_at)</code>: accelerates queries on <code>(org_id)</code>, <code>(org_id, status)</code>, and <code>(org_id, status, created_at)</code> — FAILS completely if skipping leading <code>org_id</code> (e.g., querying only <code>status</code>)!</li>
+                  <li><strong>Range Stops Rightward Keys:</strong> Always place equality (<code>=</code>) columns FIRST and range/sort (<code>&gt;, &lt;, BETWEEN, ORDER BY</code>) columns LAST! In <code>INDEX(created_at, status)</code>, querying <code>created_at &gt; '2026-01-01' AND status = 'PAID'</code> stops using the index cleanly right after <code>created_at</code>!</li>
+                </ul>
+              </li>
+              <li><strong>Index Zoo Beyond B+ Trees:</strong> <strong>Hash</strong> (<code>O(1)</code> strict <code>=</code> only, zero sorting/ranges), <strong>GIN</strong> (JSONB keys, Postgres Arrays, Full-Text tokens), <strong>GiST</strong> (PostGIS Geo polygons &amp; <code>daterange</code> overlap checks), <strong>Partial Index</strong> (<code>CREATE INDEX ... ON jobs(created_at) WHERE status = 'PENDING'</code> — tiny 1% index staying 100% cached in RAM!).</li>
+              <li><strong>7 Silent Ways to Kill Index Usage + Write Cost:</strong>
+                <ol>
+                  <li>Applying functions/math on indexed columns: <code>WHERE LOWER(email) = ...</code> or <code>WHERE price * 1.1 &gt; 100</code> (fix: Expression Index or move math to RHS!).</li>
+                  <li>Leading wildcard string search: <code>LIKE '%gmail.com'</code> (only trailing <code>'ali%'</code> hits B+ Tree!).</li>
+                  <li>Implicit type mismatch: querying VARCHAR <code>phone = 9998887777</code> forces string-to-number cast on every row!</li>
+                  <li>Negative operators (<code>!=</code>, <code>NOT IN</code>) or wide <code>OR</code> across unindexed columns.</li>
+                  <li>Indexing tiny-cardinality booleans (<code>is_active</code> alone — scanning 50% of table via random index hops is SLOWER than Sequential Scan!).</li>
+                  <li><strong>Write Amplification Penalty:</strong> Every extra index makes <code>SELECT</code> faster while forcing EVERY <code>INSERT/UPDATE/DELETE</code> to mutate N separate B+ Trees on disk! Never over-index write-heavy logging tables.</li>
+                </ol>
+              </li>
+            </ul>
+
+            <div class="solved-card">
+              <div class="solved-head">
+                <span>Solved Problem 5.1 — Optimize Slow Feed Query &amp; Eliminate Filesort</span>
+                <span class="solved-badge">Index Engineering</span>
+              </div>
+              <p><strong>Slow Query (runs 5,000 req/min on 20M rows):</strong></p>
+              <div class="code-wrap">
+                <div class="code-head"><span>Query + Winning Covering Composite Partial Index</span></div>
+                <pre><code>SELECT id, title, created_at
+FROM notifications
+WHERE user_id = 8842 AND is_read = FALSE
+ORDER BY created_at DESC
+LIMIT 20;
+
+-- Optimal Partial + Covering Index (Sargable Equality + Presorted Sort!):
+CREATE INDEX idx_unread_notif_feed
+ON notifications (user_id, created_at DESC)
+INCLUDE (title)
+WHERE is_read = FALSE;</code></pre>
+              </div>
+              <p><strong>Why It Flies (&lt;0.3 ms):</strong> Partial filter <code>WHERE is_read = FALSE</code> keeps index size 95% smaller; <code>user_id</code> jumps directly to user 8842; <code>created_at DESC</code> already sits pre-sorted so Postgres stops reading after just <strong>20 entries</strong> (zero full-user sort!), and <code>INCLUDE (title)</code> skips the main table heap completely (<strong>Index-Only Scan</strong>!).</p>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: QUERY OPTIMIZER, EXPLAIN ANALYZE & JOIN ALGORITHMS
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: Query Optimizer, <code>EXPLAIN ANALYZE</code> &amp; Join Algorithms</span>
+              <div class="title-meta"><span class="depth-tag">Tier 1 Interview Core</span></div>
+            </div>
+
+            <h3>1. Inside the Cost-Based Optimizer (CBO)</h3>
+            <ul>
+              <li><strong>Execution Pipeline:</strong> SQL String &rarr; <strong>Parser</strong> (Syntax &amp; AST) &rarr; <strong>Planner / Cost-Based Optimizer</strong> (estimates I/O + CPU cost using table statistics histograms &amp; distinct value ratios stored by <code>ANALYZE</code>) &rarr; <strong>Executor</strong>.</li>
+              <li><strong>Why Fresh Statistics Matter:</strong> If a new table grows from 10 rows to 5M rows without running <code>ANALYZE</code>, the optimizer sees stale row counts (<code>rows=10</code>), chooses a Nested Loop instead of a Hash Join, and crashes latency by 1000&times;!</li>
+            </ul>
+
+            <h3>2. How Databases Actually Execute JOINs Physically</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 740 135" width="720" height="130" role="img" aria-label="Three Physical SQL Join Algorithms: Nested Loop Join, Hash Join, and Sort-Merge Join">
+                <rect x="8" y="8" width="724" height="118" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="370" y="26" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Three Physical JOIN Strategies Picked by the Query Optimizer</text>
+
+                <rect x="22" y="38" width="218" height="76" rx="6" fill="#ffffff" stroke="#475569"/>
+                <text x="131" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">1. Nested Loop Join</text>
+                <text x="131" y="71" text-anchor="middle" font-size="7.8" fill="#334155">For each outer row: probe</text>
+                <text x="131" y="84" text-anchor="middle" font-size="7.8" fill="#334155">inner B+ Tree index directly</text>
+                <text x="131" y="102" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1e40af">Best: Small outer + Indexed inner</text>
+
+                <rect x="261" y="38" width="218" height="76" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="370" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#1e40af">2. Hash Join</text>
+                <text x="370" y="71" text-anchor="middle" font-size="7.8" fill="#0f172a">Build RAM Hash Table of smaller</text>
+                <text x="370" y="84" text-anchor="middle" font-size="7.8" fill="#0f172a">table; stream probe bigger O(M+N)</text>
+                <text x="370" y="102" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1e40af">Best: Big unsorted = joins (no index)</text>
+
+                <rect x="500" y="38" width="218" height="76" rx="6" fill="#ffffff" stroke="#475569"/>
+                <text x="609" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">3. Sort-Merge Join</text>
+                <text x="609" y="71" text-anchor="middle" font-size="7.8" fill="#334155">Sort both sides (or read sorted</text>
+                <text x="609" y="84" text-anchor="middle" font-size="7.8" fill="#334155">indexes) &amp; merge two pointers</text>
+                <text x="609" y="102" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1e40af">Best: Pre-sorted streams / &lt;, &gt; joins</text>
+              </svg>
+              <div class="diagram-caption">Fig 6.1 — Nested Loop is fast for narrow OLTP lookups; Hash Join dominates large unindexed equi-joins if RAM (work_mem) suffices.</div>
+            </div>
+
+            <h3>3. Reading <code>EXPLAIN ANALYZE</code> &amp; Solving Pagination Bottlenecks</h3>
+            <ul>
+              <li><strong><code>EXPLAIN</code> vs. <code>EXPLAIN (ANALYZE, BUFFERS)</code>:</strong> Plain <code>EXPLAIN</code> only <em>guesses</em> without executing; <code>ANALYZE</code> runs the query cleanly (use inside <code>BEGIN; ... ROLLBACK;</code> for DML!) showing real milliseconds, actual row counts, and <code>loops</code>!</li>
+              <li><strong>4 Red Flags Inside <code>EXPLAIN ANALYZE</code>:</strong>
+                <ol>
+                  <li><code>Seq Scan</code> + high <code>Rows Removed by Filter</code> (scanning 2M rows just to keep 12 &rarr; missing index or non-sargable predicate!).</li>
+                  <li>Huge gap between <code>rows=10</code> (estimated) vs <code>actual rows=450000</code> (stale stats &rarr; run <code>ANALYZE</code>).</li>
+                  <li><code>Sort Method: external merge Disk: 82MB</code> (exceeded RAM <code>work_mem</code>, spilling sorts onto slow SSD!).</li>
+                  <li>Nested Loop with <code>loops=50000</code> (quadratic slowdown when outer side isn't small!).</li>
+                </ol>
+              </li>
+              <li><strong>Keyset (Cursor) Pagination vs. <code>OFFSET</code> Trap:</strong> <code>OFFSET 100000 LIMIT 20</code> forces the DB to fetch and discard <strong>100,020 rows</strong> first! Cursor pagination <code>WHERE (created_at, id) &lt; ('2026-04-01', 9012) ORDER BY created_at DESC, id DESC LIMIT 20</code> jumps directly via composite index in constant <code>O(log N)</code> regardless of page depth!</li>
+            </ul>
+
+            <div class="solved-card">
+              <div class="solved-head">
+                <span>Solved Problem 6.1 — Debugging a Slow Login Lookup via EXPLAIN ANALYZE</span>
+                <span class="solved-badge">Query Plan Triage</span>
+              </div>
+              <div class="code-wrap">
+                <div class="code-head"><span>Before (840ms Seq Scan) -&gt; After (0.11ms Expression Index)</span></div>
+                <pre><code>-- Query: SELECT id, pw_hash FROM users WHERE LOWER(email) = 'rohan@site.com';
+
+-- BEFORE EXPLAIN ANALYZE OUTPUT:
+-- Seq Scan on users  (cost=0.00..94210.00 rows=1 width=64) (actual time=839.4ms)
+--   Filter: (lower((email)::text) = 'rohan@site.com')
+--   Rows Removed by Filter: 2,499,999
+
+-- WHY: Standard UNIQUE INDEX(email) was ignored due to LOWER() function wrapper!
+-- FIX: Functional Expression Index + ANALYZE:
+CREATE UNIQUE INDEX idx_users_email_lower ON users (LOWER(email));
+
+-- AFTER EXPLAIN ANALYZE OUTPUT:
+-- Index Scan using idx_users_email_lower on users  (actual time=0.09..0.11ms rows=1)</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: ACID, MVCC, ISOLATION LEVELS & DEADLOCKS
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: ACID, MVCC, Isolation Levels, Locks &amp; Deadlocks</span>
+              <div class="title-meta"><span class="depth-tag">Tier 1 Critical Internals</span></div>
+            </div>
+
+            <h3>1. ACID Guarantees (Plain-English Meaning)</h3>
+            <ul>
+              <li><strong>Atomicity ("All or Nothing"):</strong> Transferring ₹500 between two accounts either commits BOTH debit and credit or rolls back completely via Undo/WAL logs on crash.</li>
+              <li><strong>Consistency ("Rules Never Break"):</strong> Valid triggers, foreign keys, <code>CHECK (balance &gt;= 0)</code>, and business invariants hold true before and after every committed transaction.</li>
+              <li><strong>Isolation ("Zero Interference"):</strong> Two simultaneous shoppers buying the last phone act cleanly as if running safely one after another.</li>
+              <li><strong>Durability ("Survives Power Pull"):</strong> Once the engine returns <code>COMMIT OK</code>, changes are safely flushed (<code>fsync</code>) to non-volatile disk WAL even if power dies 1ms later.</li>
+            </ul>
+
+            <h3>2. Schedule Theory &amp; Conflict Serializability</h3>
+            <ul>
+              <li>Two operations conflict ONLY when: (1) from different transactions, (2) touching the same data item <code>X</code>, and (3) at least one is a <strong>Write</strong> (<code>R-W</code>, <code>W-R</code>, <code>W-W</code>; <code>R-R</code> never conflicts!).</li>
+              <li><strong>Precedence Graph Test:</strong> Draw a directed edge <code>T_i &rarr; T_j</code> whenever an operation in <code>T_i</code> conflicts before an operation in <code>T_j</code> on the same item. If the graph has <strong>NO cycles</strong>, the schedule is <strong>Conflict Serializable</strong>!</li>
+              <li><strong>Cascadeless Schedules:</strong> Require every transaction to read ONLY committed data (preventing cascading rollbacks if an upstream transaction aborts!).</li>
+            </ul>
+
+            <h3>3. All 4 Concurrency Anomalies &amp; ANSI Isolation Matrix</h3>
+            <ul>
+              <li><strong>Dirty Read:</strong> <code>T2</code> reads uncommitted data modified by <code>T1</code>, which later rolls back (reading ghost data that never existed!).</li>
+              <li><strong>Non-Repeatable Read (Fuzzy Read):</strong> Inside <code>T1</code>, reading row <code>X</code> twice returns two different numbers because <code>T2</code> updated and committed <code>X</code> in between.</li>
+              <li><strong>Phantom Read:</strong> Inside <code>T1</code>, running <code>WHERE age &gt; 25</code> returns 5 rows first and 6 rows seconds later because <code>T2</code> <code>INSERT</code>ed a new matching row! (Prevented in MySQL InnoDB by Next-Key / Gap Locks; prevented in Postgres by MVCC Snapshot Isolation).</li>
+              <li><strong>Write Skew &amp; Lost Update:</strong> Two transactions read overlapping rows concurrently under Snapshot Isolation (e.g., two doctors checking "is at least 1 doctor still on call?" = Yes!) and simultaneously update <em>disjoint</em> rows (both take off call &rarr; zero doctors left!). Only <strong><code>SERIALIZABLE</code></strong> or explicit row/parent locking catches Write Skew!</li>
+            </ul>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Isolation Level</th><th>Dirty Read</th><th>Non-Repeatable Read</th><th>Phantom Read</th><th>Engine Default / Notes</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>READ UNCOMMITTED</strong></td><td>Possible</td><td>Possible</td><td>Possible</td><td>Fastest, unsafe; Postgres treats silently as Read Committed</td></tr>
+                  <tr><td><strong>READ COMMITTED</strong></td><td>Blocked</td><td>Possible</td><td>Possible</td><td><strong>PostgreSQL / Oracle Default</strong> (fresh snapshot per statement)</td></tr>
+                  <tr><td><strong>REPEATABLE READ</strong></td><td>Blocked</td><td>Blocked</td><td>Blocked in PG (Snapshot) / Blocked via Gap Locks in MySQL</td><td><strong>MySQL InnoDB Default</strong> (can suffer Write Skew under MVCC Snapshot)</td></tr>
+                  <tr><td><strong>SERIALIZABLE</strong></td><td>Blocked</td><td>Blocked</td><td>Blocked</td><td>Strict 2PL or Postgres Serializable Snapshot Isolation (SSI) aborts conflicting writers cleanly</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. How MVCC Works Without Readers Blocking Writers + Locks &amp; Deadlocks</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 740 135" width="720" height="130" role="img" aria-label="MVCC Snapshot Isolation showing version chains so readers never block writers">
+                <rect x="8" y="8" width="724" height="118" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="370" y="27" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">MVCC: Readers See Immutable Snapshot Versions While Writers Append New Versions</text>
+
+                <rect x="24" y="42" width="190" height="68" rx="6" fill="#ffffff" stroke="#475569"/>
+                <text x="119" y="59" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">Reader TX #100 (Snapshot=100)</text>
+                <text x="119" y="76" text-anchor="middle" font-size="7.8" fill="#334155">Reads Balance = ₹500 cleanly</text>
+                <text x="119" y="92" text-anchor="middle" font-size="7.5" fill="#1e40af">ZERO Read Locks Needed!</text>
+
+                <path d="M216 74 L268 74" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#mv1)"/>
+
+                <rect x="270" y="42" width="215" height="68" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="377" y="59" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1e40af">Tuple Versions (Row id=1)</text>
+                <text x="377" y="76" text-anchor="middle" font-size="7.8" fill="#0f172a">v1: Bal=₹500 (xmin=80, xmax=105)</text>
+                <text x="377" y="92" text-anchor="middle" font-size="7.8" fill="#1e40af">v2: Bal=₹800 (xmin=105, active)</text>
+
+                <path d="M530 74 L488 74" stroke="#334155" stroke-width="1.6" marker-end="url(#mv2)"/>
+
+                <rect x="532" y="42" width="184" height="68" rx="6" fill="#ffffff" stroke="#475569"/>
+                <text x="624" y="59" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">Writer TX #105 (UPDATE)</text>
+                <text x="624" y="76" text-anchor="middle" font-size="7.8" fill="#334155">Appends v2 rather than wiping v1</text>
+                <text x="624" y="92" text-anchor="middle" font-size="7.5" fill="#64748b">VACUUM cleans dead v1 later</text>
+
+                <defs>
+                  <marker id="mv1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                  <marker id="mv2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#334155"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 7.1 — Multi-Version Concurrency Control lets long analytical SELECTs run without stalling live payments.</div>
+            </div>
+
+            <ul>
+              <li><strong>Row Locking Mechanics:</strong>
+                <ul>
+                  <li><code>FOR UPDATE</code>: Acquires Exclusive lock on matched rows cleanly until commit/rollback.</li>
+                  <li><strong><code>FOR UPDATE SKIP LOCKED</code>:</strong> Gold standard for SQL job queues — multiple workers grab the next available job concurrently without blocking behind busy workers!</li>
+                  <li><strong>Two-Phase Locking (Strict 2PL):</strong> Hold all acquired Shared (<code>S</code>) and Exclusive (<code>X</code>) locks until commit/abort cleanly (eliminates dirty/cascading aborts, though writers still block writers!).</li>
+                </ul>
+              </li>
+              <li><strong>Optimistic (<code>version</code> column) vs. Pessimistic Locking:</strong> Pessimistic (<code>SELECT ... FOR UPDATE</code>) holds exclusive locks until commit—best for hot inventory/wallet rows. Optimistic checks <code>WHERE id = 7 AND version = 3</code> inside <code>UPDATE</code> without upfront blocking—ideal when collisions are rare (retry cleanly on 0 rows updated).</li>
+              <li><strong>Deadlocks (Wait-For Cycles &amp; Prevention):</strong> Occurs when <code>T1</code> holds Row A waiting for Row B while <code>T2</code> holds Row B waiting for Row A! DB engine runs periodic Wait-For cycle detection and forcibly aborts one victim transaction. <strong>Best Prevention Rule:</strong> Acquire multi-row locks strictly in sorted canonical ID order (<code>ORDER BY id ASC</code>)!</li>
+            </ul>
+
+            <div class="solved-card">
+              <div class="solved-head">
+                <span>Solved Problem 7.1 — Conflict Cycle Proof &amp; Fixing Bank Transfer Deadlock/Lost Update</span>
+                <span class="solved-badge">Concurrency Fix</span>
+              </div>
+              <p><strong>Part A (Schedule Cycle Check):</strong> Schedule <code>S = R1(X), R2(X), W1(X), W2(X)</code>. Edges: <code>R2(X) &rarr; W1(X)</code> creates edge <code>T2 &rarr; T1</code>; <code>R1(X) &rarr; W2(X)</code> creates edge <code>T1 &rarr; T2</code>. Wait graph has cycle <strong><code>T1 &harr; T2</code> &rarr; NOT Conflict Serializable</strong> (classic Lost Update!).<br/>
+              <strong>Part B (Concurrent Account Transfer Deadlock Prevention):</strong></p>
+              <div class="code-wrap">
+                <div class="code-head"><span>SQL — Consistent Lock Ordering + Atomic Balance Check</span></div>
+                <pre><code>-- Bad: Thread 1 locks (10 -&gt; 20) while Thread 2 locks (20 -&gt; 10) =&gt; DEADLOCK!
+-- Fix 1: Lock both rows in consistent sorted PK order (LEAST/GREATEST):
+BEGIN;
+SELECT id, balance FROM accounts
+WHERE id IN (10, 20)
+ORDER BY id ASC
+FOR UPDATE;
+
+UPDATE accounts SET balance = balance - 100 WHERE id = 10 AND balance &gt;= 100;
+UPDATE accounts SET balance = balance + 100 WHERE id = 20;
+COMMIT;
+
+-- Fix 2 (Single-Account Debit): Single atomic guarded UPDATE needs no manual read lock!
+UPDATE accounts SET balance = balance - 100 WHERE id = 10 AND balance &gt;= 100 RETURNING balance;</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: STORAGE ENGINE, WAL, BUFFER POOL & ARIES RECOVERY
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: Storage Engine Internals — Pages, WAL, Buffer Pool &amp; ARIES</span>
+              <div class="title-meta"><span class="depth-tag">Tier 2 Senior Internals</span></div>
+            </div>
+
+            <h3>1. How Disk Storage &amp; Buffer Pool RAM Actually Cooperate</h3>
+            <ul>
+              <li><strong>Slotted Pages (8KB Postgres / 16KB InnoDB):</strong> Every table file breaks into fixed-size pages. Inside a page, an array of small line-pointers sits at the top growing downward while variable-length row tuples grow upward from the bottom — letting engines delete or move rows locally without shifting global offsets!</li>
+              <li><strong>Buffer Pool &amp; Page Replacement (LRU / Clock-Sweep):</strong> Hot pages stay cached in RAM. A modified RAM page not yet written back to main table files is marked a <strong>Dirty Page</strong>.</li>
+              <li><strong>B+ Tree vs. LSM-Tree (Log-Structured Merge Tree):</strong> B+ Trees update fixed 8KB/16KB pages in place (optimal balanced reads/ranges in Postgres/MySQL). <strong>LSM-Trees</strong> (Cassandra, RocksDB, ScyllaDB) append every write into a RAM <code>MemTable</code> + sequential WAL, flushing immutable sorted <strong>SSTables</strong> merged periodically via background <strong>Compaction</strong> (using <strong>Bloom Filters</strong> to skip missing files)—dominating heavy write ingest workloads!</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 740 142" width="720" height="138" role="img" aria-label="Write-Ahead Logging WAL and Buffer Pool Recovery Pipeline">
+                <rect x="8" y="8" width="724" height="126" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="370" y="26" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Write-Ahead Logging (WAL): Why Commits Finish in Sub-Millisecond Sequential Writes</text>
+
+                <rect x="22" y="44" width="142" height="58" rx="6" fill="#ffffff" stroke="#475569"/>
+                <text x="93" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">Client COMMIT</text>
+                <text x="93" y="81" text-anchor="middle" font-size="7.8" fill="#334155">Modifies Page in RAM</text>
+
+                <path d="M166 64 L224 64" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#wl1)"/>
+                <path d="M166 86 L496 86" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#wl2)"/>
+
+                <rect x="226" y="40" width="225" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="338" y="56" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1e40af">1. Sequential WAL Append + fsync()</text>
+                <text x="338" y="69" text-anchor="middle" font-size="7.4" fill="#1e40af">ACK returned immediately once logged!</text>
+
+                <rect x="498" y="44" width="218" height="58" rx="6" fill="#ffffff" stroke="#475569"/>
+                <text x="607" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">2. Async Checkpointer</text>
+                <text x="607" y="80" text-anchor="middle" font-size="7.8" fill="#334155">Flushes Dirty Heap/B+ Pages</text>
+                <text x="607" y="94" text-anchor="middle" font-size="7.5" fill="#64748b">to random disk blocks later</text>
+
+                <text x="370" y="120" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">Rule: Log MUST hit durable disk BEFORE the dirty data page or COMMIT acknowledgement! (No-Force / Steal)</text>
+
+                <defs>
+                  <marker id="wl1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                  <marker id="wl2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#64748b"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 8.1 — Appending sequentially to WAL guarantees Durability without waiting on slow scattered random page writes.</div>
+            </div>
+
+            <h3>2. WAL, ARIES Crash Recovery &amp; Engine MVCC Maintenance</h3>
+            <ul>
+              <li><strong>No-Force / Steal Buffer Policy:</strong>
+                <ul>
+                  <li><strong>No-Force:</strong> Committed changes don't force immediate random table page flushes because WAL guarantees recovery.</li>
+                  <li><strong>Steal:</strong> If RAM fills up, the Buffer Pool can flush an uncommitted dirty page early as long as its WAL Undo record wrote first!</li>
+                </ul>
+              </li>
+              <li><strong>ARIES Crash Recovery (3 Exact Phases After Power Loss):</strong>
+                <ol>
+                  <li><strong>Analysis:</strong> Scan forward from last Checkpoint to identify dirty pages and active loser transactions alive at crash time.</li>
+                  <li><strong>Redo ("Repeating History"):</strong> Replay ALL logged changes forward so database reaches exact crash-instant state cleanly.</li>
+                  <li><strong>Undo:</strong> Walk backward rolling back all uncommitted loser transactions cleanly using Compensation Log Records (CLRs).</li>
+                </ol>
+              </li>
+              <li><strong>PostgreSQL Tuple Bloat &amp; <code>VACUUM</code> vs. MySQL Undo Tablespace:</strong>
+                <ul>
+                  <li>Because Postgres appends new physical row copies on every <code>UPDATE</code>, high-churn tables accumulate dead versions slowing Seq Scans. Background <strong><code>Autovacuum</code></strong> marks dead slots reusable (<code>VACUUM FULL</code> compacts disk yet locks table!) and freezes aging 32-bit transaction IDs to prevent fatal XID Wraparound!</li>
+                  <li>MySQL InnoDB overwrites rows in place cleanly while moving old snapshots to compact Undo Logs, avoiding heap bloat though huge transactions bloat Undo retention.</li>
+                </ul>
+              </li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: REPLICATION, CONNECTION POOLING & SHARDING
+               ============================================================== -->
+          <article class="topic" id="part-9">
+            <div class="topic-title">
+              <span>Part 9: Scaling Databases — Pooling, Replication, Partitioning &amp; Sharding</span>
+              <div class="title-meta"><span class="depth-tag">Tier 2 System Architecture</span></div>
+            </div>
+
+            <h3>1. Connection Pooling (Why Serverless Kills Unpooled Postgres)</h3>
+            <ul>
+              <li>PostgreSQL spawns one heavyweight OS backend process (~10 MB RAM + IPC overhead) per active TCP socket! Opening 3,000 serverless lambda connections exhausts RAM and CPU thrashing immediately.</li>
+              <li><strong><code>PgBouncer</code> / RDS Proxy Solution:</strong> Accepts thousands of lightweight app connections cleanly and multiplexes them across <code>~40</code> persistent active DB backend slots. <strong>Transaction Pooling</strong> releases the DB slot immediately after every <code>COMMIT</code> (highest scale, though disables session-level prepared statements/temp tables unless handled carefully).</li>
+            </ul>
+
+            <h3>2. Replication Topologies &amp; Quorum Math</h3>
+            <ul>
+              <li><strong>Single-Leader (Master &rarr; Read Replicas):</strong> All writes hit Primary; reads scale out across Replicas.
+                <ul>
+                  <li><strong>Async Replication Lag Trap:</strong> User updates profile on Primary, refreshes 50ms later hitting a lagging Replica, and thinks their edit disappeared! <strong>Fixes:</strong> Read-Your-Own-Writes routing (pin user reads to Primary for 5s post-write, or track replication LSN watermark).</li>
+                  <li><strong>Sync vs Async:</strong> Synchronous replication blocks ACK until replica confirms (zero data loss, higher write latency); Async acknowledges instantly (fast, tiny RPO lag window on crash).</li>
+                </ul>
+              </li>
+              <li><strong>Multi-Leader:</strong> Two global regions accept writes simultaneously (low write latency per continent, yet conflict resolution via LWW timestamps or CRDTs is hard!).</li>
+              <li><strong>Leaderless (Dynamo / Cassandra Quorum):</strong> Client writes to <code>W</code> of <code>N</code> nodes and reads from <code>R</code> of <code>N</code> nodes. Whenever <strong><code>W + R &gt; N</code></strong>, read &amp; write sets overlap at minimum one node carrying the newest timestamp!</li>
+            </ul>
+
+            <h3>3. Partitioning (Single Node) vs. Sharding (Multi-Node)</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 740 135" width="720" height="130" role="img" aria-label="Consistent Hashing Sharding Router splitting data horizontally across 3 database nodes">
+                <rect x="8" y="8" width="724" height="118" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="370" y="26" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Horizontal Sharding: Hash / Consistent-Hashing Router Across Independent Nodes</text>
+
+                <rect x="24" y="44" width="130" height="58" rx="6" fill="#ffffff" stroke="#475569"/>
+                <text x="89" y="66" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">App / Shard Router</text>
+                <text x="89" y="83" text-anchor="middle" font-size="7.6" fill="#1e40af">hash(tenant_id) % Ring</text>
+
+                <path d="M156 58 L250 48" stroke="#334155" stroke-width="1.5" marker-end="url(#sh1)"/>
+                <path d="M156 73 L250 73" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#sh2)"/>
+                <path d="M156 88 L250 98" stroke="#334155" stroke-width="1.5" marker-end="url(#sh1)"/>
+
+                <rect x="252" y="36" width="160" height="24" rx="4" fill="#ffffff" stroke="#64748b"/>
+                <text x="332" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Shard 1 (Tenants A–H)</text>
+
+                <rect x="252" y="63" width="160" height="24" rx="4" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="332" y="79" text-anchor="middle" font-size="8" font-weight="800" fill="#1e40af">Shard 2 (Tenants I–Q)</text>
+
+                <rect x="252" y="90" width="160" height="24" rx="4" fill="#ffffff" stroke="#64748b"/>
+                <text x="332" y="106" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Shard 3 (Tenants R–Z)</text>
+
+                <rect x="440" y="38" width="276" height="76" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+                <text x="578" y="56" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">Hard Cross-Shard Challenges</text>
+                <text x="578" y="73" text-anchor="middle" font-size="7.6" fill="#334155">1. Zero native cross-shard FK / JOINs</text>
+                <text x="578" y="88" text-anchor="middle" font-size="7.6" fill="#334155">2. Multi-shard TX needs 2PC or Saga+Outbox</text>
+                <text x="578" y="103" text-anchor="middle" font-size="7.6" fill="#1e40af">3. Resharding uses Virtual Nodes (vnodes)</text>
+
+                <defs>
+                  <marker id="sh1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#334155"/></marker>
+                  <marker id="sh2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 9.1 — Consistent hashing with virtual nodes ensures adding Shard 4 moves only ~1/N keys instead of reshuffling 75%+ of the cluster.</div>
+            </div>
+
+            <ul>
+              <li><strong>Partitioning (Single DB Server):</strong> Splitting one 500M-row table into monthly child tables (<code>orders_2026_01</code>) on the SAME machine — shrinks B+ Trees cleanly and makes purging old archives instant (<code>DROP TABLE orders_2023_01</code> in 1ms vs multi-hour <code>DELETE</code>!).</li>
+              <li><strong>Sharding (Separate Physical DB Servers):</strong> Needed ONLY when write TPS or storage exceeds the biggest single server + read replicas!
+                <ul>
+                  <li><strong>Choosing Shard Key:</strong> Pick high-cardinality access-aligned keys (e.g., <code>tenant_id</code> or <code>user_id</code>) so single-tenant queries touch 1 shard cleanly! Bad celebrity hotspots get fixed via <strong>Key Salting</strong> (<code>tenant_id + "_" + hash(order_id)%4</code>).</li>
+                  <li><strong>Cross-Shard Transactions:</strong> <strong>2PC (Two-Phase Commit)</strong> holds blocking coordinator locks and stalls if nodes crash; scalable systems pick the <strong>Saga Pattern</strong> (compensating undo steps) paired with a <strong>Transactional Outbox Table</strong> publishing reliable events via Debezium/CDC!</li>
+                </ul>
+              </li>
+            </ul>
+
+            <div class="solved-card">
+              <div class="solved-head">
+                <span>Solved Problem 9.1 — Scaling Order of Operations (Avoid Sharding Too Early!)</span>
+                <span class="solved-badge">System Evolution</span>
+              </div>
+              <p><strong>Interview Question:</strong> An app hits 10x traffic and SQL latency jumps from 10ms to 3s. Walk through the exact scaling ladder before jumping blindly to Sharding:</p>
+              <ol>
+                <li><strong>Fix Slow Queries + Composite/Covering Indexes:</strong> Solves 80% of incidents in hours (<code>EXPLAIN ANALYZE</code>, eliminate N+1 loops!).</li>
+                <li><strong>Add Connection Pooler (<code>PgBouncer</code>):</strong> Stops connection saturation RAM crashes cleanly.</li>
+                <li><strong>Offload Reads to Redis Cache + Read Replicas:</strong> Most apps are 90% reads; pair with Read-Your-Writes routing on mutations.</li>
+                <li><strong>Vertical Scale + Monthly Range Partitioning:</strong> Keeps hot working-set B+ Trees tightly pinned inside Buffer Pool RAM.</li>
+                <li><strong>Horizontal Sharding (Last Resort):</strong> Partition multi-TB write loads by <code>tenant_id</code> / Consistent Hashing once write IOPS saturate the primary node.</li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 10: OLTP vs OLAP, NoSQL, CAP/PACELC & SCHEMA DESIGN
+               ============================================================== -->
+          <article class="topic" id="part-10">
+            <div class="topic-title">
+              <span>Part 10: OLTP vs. OLAP, NoSQL Models, CAP &amp; Schema Design</span>
+              <div class="title-meta"><span class="depth-tag">Tier 2 System Design</span></div>
+            </div>
+
+            <h3>1. Row-Oriented OLTP vs. Columnar OLAP Warehouses</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 740 120" width="720" height="116" role="img" aria-label="Row-Oriented OLTP storage vs Columnar OLAP storage layout">
+                <rect x="8" y="8" width="724" height="104" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="370" y="25" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">Why OLAP Analytics Queries Fly on Columnar Engines (Parquet / ClickHouse / BigQuery)</text>
+
+                <rect x="26" y="38" width="320" height="62" rx="6" fill="#ffffff" stroke="#475569"/>
+                <text x="186" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">Row Store (OLTP: Postgres / MySQL)</text>
+                <text x="186" y="70" text-anchor="middle" font-size="7.8" fill="#334155">[1, Bob, IN, ₹500] [2, Eva, US, ₹800]</text>
+                <text x="186" y="86" text-anchor="middle" font-size="7.5" fill="#64748b">Fast single-row INSERT/UPDATE (Reads all cols together)</text>
+
+                <rect x="394" y="38" width="320" height="62" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="554" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#1e40af">Columnar Store (OLAP: Parquet / Snowflake)</text>
+                <text x="554" y="70" text-anchor="middle" font-size="7.8" fill="#0f172a">[₹500, ₹800, ...] | [IN, US, ...] | [Bob, Eva, ...]</text>
+                <text x="554" y="86" text-anchor="middle" font-size="7.5" fill="#1e40af">SUM(amt) reads ONLY 1 column + 10x RLE compression!</text>
+              </svg>
+              <div class="diagram-caption">Fig 10.1 — Star Schema Fact tables + Columnar projection let OLAP scan billions of sales skipping unused attribute columns cleanly.</div>
+            </div>
+
+            <ul>
+              <li><strong>Star Schema vs. Snowflake Schema (Data Warehousing):</strong> <strong>Star Schema</strong> puts numeric measurements inside one central <strong>Fact Table</strong> joined in 1 hop to denormalized <strong>Dimension Tables</strong> (<code>dim_date</code>, <code>dim_product</code>). <strong>Snowflake Schema</strong> normalizes dimensions cleanly into sub-dimensions (saves disk, adds join hops).</li>
+              <li><strong>NoSQL Taxonomy — Picking the Right Engine:</strong>
+                <ul>
+                  <li><strong>Document (MongoDB):</strong> Flexible nested per-item product catalogs or CMS configs (avoids complex schema migrations; weak across arbitrary multi-entity joins!).</li>
+                  <li><strong>Key-Value (Redis):</strong> Sub-ms in-memory caching, rate limiters, leaderboards (Sorted Sets), session tokens.</li>
+                  <li><strong>Wide-Column (Cassandra / ScyllaDB):</strong> LSM-Tree append throughput for massive write-heavy time-series logs or messaging inboxes (query-first partition key modeling!).</li>
+                  <li><strong>Graph (Neo4j):</strong> Multi-hop fraud rings &amp; friend-of-a-friend traversals (<code>O(1)</code> index-free adjacency pointers vs slow recursive SQL joins!).</li>
+                  <li><strong>Vector (<code>pgvector</code> / Pinecone):</strong> High-dimensional HNSW similarity search for RAG embeddings &amp; AI recommendations.</li>
+                </ul>
+              </li>
+              <li><strong>CAP Theorem &amp; PACELC:</strong> Network partitions (<strong>P</strong>) ALWAYS occur eventually across distributed systems, forcing a real choice between Consistency (<strong>CP</strong>: Spanner, Etcd, Zookeeper — refuse stale reads) or Availability (<strong>AP</strong>: Cassandra, Dynamo — serve latest known value). <strong>PACELC</strong> adds: <em>Else</em> during normal healthy operation, choose <strong>Latency (L)</strong> vs <strong>Consistency (C)</strong>!</li>
+            </ul>
+
+            <div class="solved-card">
+              <div class="solved-head">
+                <span>Solved Problem 10.1 — Double-Booking-Proof Ticket Reservation Schema</span>
+                <span class="solved-badge">System Schema Design</span>
+              </div>
+              <p><strong>Challenge:</strong> Design seats for 50,000 concert buyers clicking Seat A12 simultaneously: (1) allow temporary 10-minute checkout holds, (2) guarantee ZERO double-bookings even across 20 API containers.</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>SQL Schema — DB Constraint + SKIP LOCKED / Conditional Hold</span></div>
+                <pre><code>CREATE TABLE show_seats (
+  show_id    BIGINT NOT NULL,
+  seat_no    VARCHAR(10) NOT NULL,
+  status     VARCHAR(12) NOT NULL CHECK (status IN ('AVAILABLE', 'HELD', 'BOOKED')),
+  held_by    BIGINT NULL,
+  hold_until TIMESTAMPTZ NULL,
+  PRIMARY KEY (show_id, seat_no)
+);
+
+-- Atomic Race-Free Hold (Either succeeds for 1 winner or affects 0 rows for losers!):
+UPDATE show_seats
+SET status = 'HELD', held_by = 42, hold_until = NOW() + INTERVAL '10 minutes'
+WHERE show_id = 101 AND seat_no = 'A12'
+  AND (status = 'AVAILABLE' OR (status = 'HELD' AND hold_until &lt; NOW()))
+RETURNING seat_no;
+
+-- Immutable Double-Entry Wallet Ledger + Idempotency Key (Zero Float Loss!)
+CREATE TABLE ledger_entries (
+  id              BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  tx_group_id     UUID NOT NULL,
+  account_id      BIGINT NOT NULL,
+  delta_cents     BIGINT NOT NULL CHECK (delta_cents &lt;&gt; 0),
+  idempotency_key VARCHAR(128) NOT NULL,
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (account_id, idempotency_key)
+);</code></pre>
+              </div>
+              <p><strong>Why Application <code>if (seat.status === 'AVAILABLE')</code> Fails:</strong> Two containers both read <code>'AVAILABLE'</code> concurrently before either writes! Enforcing state checks directly inside the atomic SQL <code>UPDATE ... WHERE</code> row lock guarantees strictly <strong>one</strong> winning buyer receives <code>RETURNING seat_no</code>!</p>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 11: 12 TRICKY SQL PATTERNS CHEAT SHEET
+               ============================================================== -->
+          <article class="topic" id="part-11">
+            <div class="topic-title">
+              <span>Part 11: 12 High-Yield Tricky SQL Interview Patterns &amp; Solved Fixes</span>
+              <div class="title-meta"><span class="depth-tag">Rapid Problem Drill</span></div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Interview Problem</th><th>Winning Pattern / One-Liner Solution</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. Overlapping Date Ranges</strong></td><td>Two intervals <code>[s1, e1]</code> &amp; <code>[s2, e2]</code> overlap iff <code>s1 &lt;= e2 AND e1 &gt;= s2</code> (check booking conflicts in 1 line!).</td></tr>
+                  <tr><td><strong>2. Manual Median Salary</strong></td><td>Count rows <code>n</code>; assign <code>ROW_NUMBER()</code> asc &amp; desc: rows where <code>ABS(rn_asc - rn_desc) &lt;= 1</code>, then <code>AVG(sal)</code> (works for odd AND even <code>N</code>!).</td></tr>
+                  <tr><td><strong>3. Cumulative Bus Weight (&le;1000kg)</strong></td><td>Compute <code>SUM(weight) OVER (ORDER BY turn) AS total</code> inside CTE, then filter <code>WHERE total &lt;= 1000 ORDER BY turn DESC LIMIT 1</code>!</td></tr>
+                  <tr><td><strong>4. Swap Two Values ('M'/'F')</strong></td><td>Single atomic pass: <code>UPDATE t SET gender = CASE WHEN gender = 'M' THEN 'F' ELSE 'M' END;</code></td></tr>
+                  <tr><td><strong>5. Safe Ratio / % Share of Total</strong></td><td><code>ROUND(100.0 * amt / NULLIF(SUM(amt) OVER (), 0), 2)</code> — multiply <code>100.0</code> first to stop integer division truncating to zero!</td></tr>
+                  <tr><td><strong>6. Pivot Rows to Columns</strong></td><td>Portable conditional aggregation: <code>SUM(CASE WHEN month = 'Jan' THEN rev ELSE 0 END) AS jan_rev</code> grouped by <code>dept</code>.</td></tr>
+                  <tr><td><strong>7. Second-Order Retention Cohort</strong></td><td>Find user's <code>MIN(event_date) AS join_dt</code> via CTE, join back checking <code>event_date = join_dt + 1</code> &rarr; divide distinct retained by cohort size.</td></tr>
+                  <tr><td><strong>8. Rising Temperature vs Yesterday</strong></td><td><code>LAG(temp) OVER (ORDER BY recordDate)</code> alone FAILS if dates skip missing days! Also verify <code>recordDate = prev_date + INTERVAL '1 day'</code> (or self-join <code>t1.dt = t2.dt + 1</code>!).</td></tr>
+                  <tr><td><strong>9. Safe Top-K Per Group Tie-Break</strong></td><td><code>ROW_NUMBER() OVER (PARTITION BY dept ORDER BY score DESC, id ASC) = 1</code> keeps execution 100% deterministic.</td></tr>
+                  <tr><td><strong>10. Department With Zero Users</strong></td><td>Use <code>COUNT(u.id)</code> (ignores right-side <code>NULL</code>!) instead of <code>COUNT(*)</code> after <code>LEFT JOIN</code>, or empty dept reports <code>1</code> erroneously!</td></tr>
+                  <tr><td><strong>11. Generate Missing Dates Series</strong></td><td>Postgres <code>generate_series('2026-01-01'::date, '2026-01-31'::date, '1 day')</code> left-joined cleanly so zero-sales days show <code>0</code>!</td></tr>
+                  <tr><td><strong>12. Non-Blocking Unique Queue Worker</strong></td><td><code>SELECT id FROM jobs WHERE status = 'QUEUED' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED</code> pulls tasks cleanly across 50 workers.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Solved SQL Code — State Islands, Cohort Retention, Manual Median &amp; Top Interview Patterns</span><span class="solved-badge">Copyable Solutions</span></div>
+              <div class="code-wrap">
+                <div class="code-head"><span>Hard Solved SQL Patterns (PostgreSQL / Standard SQL)</span></div>
+                <pre><code>-- A. State Transitions Islands (Group uninterrupted UP/DOWN server spans)
+WITH Flagged AS (
+  SELECT ts, state,
+    CASE WHEN state = LAG(state) OVER (ORDER BY ts) THEN 0 ELSE 1 END AS is_new_span
+  FROM server_status
+),
+Islands AS (
+  SELECT ts, state, SUM(is_new_span) OVER (ORDER BY ts) AS span_id FROM Flagged
+)
+SELECT span_id, state, MIN(ts) AS started_at, MAX(ts) AS ended_at
+FROM Islands GROUP BY span_id, state ORDER BY span_id;
+
+-- B. Day-1 &amp; Day-7 User Cohort Retention %
+WITH Cohort AS (
+  SELECT user_id, MIN(activity_date::DATE) AS signup_day FROM user_events GROUP BY user_id
+)
+SELECT
+  c.signup_day,
+  COUNT(DISTINCT c.user_id) AS cohort_size,
+  ROUND(100.0 * COUNT(DISTINCT CASE WHEN e.activity_date = c.signup_day + 1 THEN c.user_id END) / COUNT(DISTINCT c.user_id), 1) AS d1_pct,
+  ROUND(100.0 * COUNT(DISTINCT CASE WHEN e.activity_date = c.signup_day + 7 THEN c.user_id END) / COUNT(DISTINCT c.user_id), 1) AS d7_pct
+FROM Cohort c
+LEFT JOIN user_events e ON c.user_id = e.user_id
+GROUP BY c.signup_day ORDER BY c.signup_day;
+
+-- C. Manual Median Salary Without PERCENTILE_CONT (Works for Odd &amp; Even Counts!)
+WITH Ranked AS (
+  SELECT dept_id, salary,
+    ROW_NUMBER() OVER (PARTITION BY dept_id ORDER BY salary ASC, id ASC)  AS ra,
+    ROW_NUMBER() OVER (PARTITION BY dept_id ORDER BY salary DESC, id DESC) AS rd
+  FROM employees
+)
+SELECT dept_id, AVG(salary) AS median_salary
+FROM Ranked WHERE ABS(ra - rd) &lt;= 1 GROUP BY dept_id;
+
+-- D. Last Person Fitting Cumulative 1000kg Elevator Limit
+WITH Boarded AS (
+  SELECT person_name, turn,
+    SUM(weight) OVER (ORDER BY turn ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS total_wt
+  FROM queue
+)
+SELECT person_name FROM Boarded WHERE total_wt &lt;= 1000 ORDER BY turn DESC LIMIT 1;
+
+-- E. Mutual Friend Suggestions (Users sharing &gt;=2 mutual friends, not yet connected!)
+SELECT f2.user_id AS suggested_friend, COUNT(*) AS mutual_count
+FROM friendships f1
+JOIN friendships f2 ON f1.friend_id = f2.friend_id AND f1.user_id != f2.user_id
+WHERE f1.user_id = 1
+  AND NOT EXISTS (SELECT 1 FROM friendships ex WHERE ex.user_id = 1 AND ex.friend_id = f2.user_id)
+GROUP BY f2.user_id HAVING COUNT(*) &gt;= 2 ORDER BY mutual_count DESC;</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 12: 40 TRICKY INTERVIEW Q&As
+               ============================================================== -->
+          <article class="topic" id="part-12">
+            <div class="topic-title">
+              <span>Part 12: 40 High-Frequency Tricky SQL &amp; DBMS Questions &amp; Crisp Answers</span>
+              <div class="title-meta"><span class="depth-tag">Rapid Verbal Revision</span></div>
+            </div>
+
+            <details class="qa-card"><summary>1. What is the logical SQL query execution order, and why does it matter?</summary><div class="qa-body">Engines logically evaluate <code>FROM/JOIN</code> &rarr; <code>WHERE</code> &rarr; <code>GROUP BY</code> &rarr; <code>HAVING</code> &rarr; <code>SELECT/WINDOW</code> &rarr; <code>DISTINCT</code> &rarr; <code>ORDER BY</code> &rarr; <code>LIMIT</code>. Therefore aliases declared in <code>SELECT</code> cannot be filtered inside <code>WHERE</code>, and window functions evaluate only after grouping completes.</div></details>
+            <details class="qa-card"><summary>2. Contrast WHERE vs. HAVING cleanly.</summary><div class="qa-body"><code>WHERE</code> filters raw individual rows <em>before</em> grouping (cannot contain aggregate functions like <code>SUM()</code>); <code>HAVING</code> filters aggregated groups <em>after</em> <code>GROUP BY</code> collapses buckets. Filtering non-aggregate predicates in <code>WHERE</code> first shrinks sorting cost dramatically.</div></details>
+            <details class="qa-card"><summary>3. Why can NOT IN (subquery) unexpectedly return ZERO rows when NOT EXISTS works cleanly?</summary><div class="qa-body">Under SQL 3-Valued Logic, if the subquery emits even ONE <code>NULL</code>, <code>id NOT IN (1, NULL)</code> expands to <code>id != 1 AND id != NULL</code>, evaluating to <code>UNKNOWN</code> for EVERY row! <code>NOT EXISTS</code> tests row existence cleanly and short-circuits safely regardless of <code>NULL</code>s.</div></details>
+            <details class="qa-card"><summary>4. What happens when filtering a right-table column in WHERE during a LEFT JOIN?</summary><div class="qa-body">Unmatched left rows carry <code>NULL</code> on all right columns; testing <code>WHERE right.status = 'PAID'</code> rejects those <code>NULL</code>s and silently converts the query into an <code>INNER JOIN</code>! Place optional right-table conditions directly inside the <code>ON</code> clause instead.</div></details>
+            <details class="qa-card"><summary>5. Contrast COUNT(*) vs. COUNT(column_name) vs. COUNT(1).</summary><div class="qa-body"><code>COUNT(*)</code> and <code>COUNT(1)</code> count ALL rows including completely <code>NULL</code> values with identical optimizer speed. <code>COUNT(column)</code> skips rows where that specific column is <code>NULL</code> — critical when counting matched child rows after a <code>LEFT JOIN</code>!</div></details>
+            <details class="qa-card"><summary>6. Contrast DELETE, TRUNCATE, and DROP.</summary><div class="qa-body"><code>DELETE</code> is DML: removes matching rows sequentially with per-row WAL logs (slow, rollbackable, triggers run). <code>TRUNCATE</code> is DDL: frees entire table data pages instantly while keeping structure. <code>DROP</code> destroys data, indexes, and table schema completely.</div></details>
+            <details class="qa-card"><summary>7. Contrast UNION vs. UNION ALL.</summary><div class="qa-body"><code>UNION</code> runs an expensive deduplicating sort/hash pass across all merged rows; <code>UNION ALL</code> streams both result sets straight out in <code>O(N)</code> without deduplication overhead.</div></details>
+            <details class="qa-card"><summary>8. Compare ROW_NUMBER(), RANK(), and DENSE_RANK() on ties [100, 100, 90].</summary><div class="qa-body"><code>ROW_NUMBER</code> emits unique sequential ints <code>1, 2, 3</code>; <code>RANK</code> outputs <code>1, 1, 3</code> (leaves gap after ties); <code>DENSE_RANK</code> outputs <code>1, 1, 2</code> (no gaps — standard pick for Nth highest salary problems!).</div></details>
+            <details class="qa-card"><summary>9. Why does LAST_VALUE(sal) OVER (ORDER BY dt) often return the WRONG (current) row?</summary><div class="qa-body">When <code>ORDER BY</code> appears without an explicit frame, SQL defaults to <code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>, stopping at the current row! Fix by explicitly declaring <code>ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING</code>.</div></details>
+            <details class="qa-card"><summary>10. Contrast CTEs (WITH) vs. Views vs. Materialized Views.</summary><div class="qa-body">CTEs scope strictly to one statement for modular clarity; Views save stored SQL definitions computing live on read; Materialized Views persist computed rows physically on disk for fast reads yet require periodic <code>REFRESH</code> to stay current.</div></details>
+            <details class="qa-card"><summary>11. Explain the Difference Between 2NF, 3NF, and BCNF in one crisp test.</summary><div class="qa-body">2NF bans non-prime attributes depending on only half of a composite key (Partial Dep); 3NF bans non-key columns depending transitively on other non-keys (unless RHS is prime); BCNF tightens 3NF cleanly so <em>every</em> non-trivial determinant LHS MUST be a Superkey.</div></details>
+            <details class="qa-card"><summary>12. Can EVERY relation decompose losslessly AND dependency-preservingly into BCNF?</summary><div class="qa-body">Lossless decomposition into BCNF is ALWAYS possible, yet preserving all FDs simultaneously is NOT always possible (e.g., overlapping Candidate Keys like <code>Enroll(Student, Course, Instructor)</code>). 3NF always guarantees BOTH lossless join and dependency preservation.</div></details>
+            <details class="qa-card"><summary>13. What condition guarantees a decomposition R1, R2 is a Lossless Join?</summary><div class="qa-body">Joining <code>R1 &bowtie; R2</code> recovers exact original rows with zero fake tuples if and only if their shared columns <code>(R1 &cap; R2)</code> form a Superkey of either <code>R1</code> OR <code>R2</code>.</div></details>
+            <details class="qa-card"><summary>14. Why would an engineer intentionally denormalize a cleanly normalized 3NF schema?</summary><div class="qa-body">To eliminate costly 6-way OLTP read joins on hot feeds/analytics, store immutable point-in-time invoice snapshots (<code>order_items.unit_price</code>), or power pre-aggregated Star Schema BI dashboards.</div></details>
+            <details class="qa-card"><summary>15. Contrast Primary Key, Candidate Key, Super Key, and Alternate Key.</summary><div class="qa-body">Any unique column set is a Super Key; minimal Super Keys are Candidate Keys; one chosen non-null Candidate Key becomes the Primary Key, while all remaining Candidate Keys act as Alternate Keys (<code>UNIQUE</code>).</div></details>
+            <details class="qa-card"><summary>16. Why do random UUIDv4 Primary Keys degrade MySQL InnoDB write speed vs. sequential IDs or UUIDv7?</summary><div class="qa-body">InnoDB clusters rows physically ordered inside the PK B+ Tree. Sequential keys append cleanly at the right edge; random UUIDv4 inserts scatter randomly across cold disk pages, thrashing the Buffer Pool and causing frequent 50% B+ Tree page splits!</div></details>
+            <details class="qa-card"><summary>17. Why do databases implement indexes using B+ Trees instead of Hash Tables or plain B-Trees?</summary><div class="qa-body">Hash tables handle only exact <code>=</code> (zero ranges/sorting). B+ Trees store only compact routing keys in upper nodes (high ~500 branching factor = 3–4 disk hops for 100M rows) and doubly-link leaves horizontally for fast <code>BETWEEN</code>/<code>ORDER BY</code> scans.</div></details>
+            <details class="qa-card"><summary>18. Contrast Clustered vs. Non-Clustered Index architecture.</summary><div class="qa-body">Clustered Index sorts actual table rows right inside the leaf level (max 1 per table, e.g., InnoDB PK). Non-Clustered Index stores a separate sorted key tree pointing either to PK (InnoDB) or physical Heap <code>ctid</code> (PostgreSQL).</div></details>
+            <details class="qa-card"><summary>19. Explain the Composite Index Leftmost Prefix Rule &amp; Equality-Before-Range.</summary><div class="qa-body"><code>INDEX(a, b, c)</code> speeds up <code>a</code>, <code>a+b</code>, and <code>a+b+c</code>, yet fails if <code>a</code> is omitted! Place equality (<code>=</code>) columns leftmost and range/sort columns (<code>&gt;, &lt;, ORDER BY</code>) last because B-Tree ordering splits immediately on the first range filter.</div></details>
+            <details class="qa-card"><summary>20. How does a Covering Index (INCLUDE) turn an Index Scan into an Index-Only Scan?</summary><div class="qa-body">Including small projected columns directly in leaf nodes lets the query satisfy <code>SELECT</code> fields from index pages alone without hopping out to main heap table pages (provided Postgres visibility map confirms pages are all-visible!).</div></details>
+            <details class="qa-card"><summary>21. Name 5 SQL patterns that silently break B+ Tree index usage.</summary><div class="qa-body">(1) Wrapping indexed column in functions (<code>LOWER(email)</code>), (2) leading wildcards (<code>LIKE '%xyz'</code>), (3) implicit string/int type mismatch casts, (4) arithmetic on indexed LHS (<code>col + 5 &gt; 10</code>), and (5) querying low-selectivity flags alone where Seq Scan wins.</div></details>
+            <details class="qa-card"><summary>22. What is a Partial Index, and when should production schemas create one?</summary><div class="qa-body">An index built with a <code>WHERE</code> filter (e.g., <code>WHERE status = 'PENDING'</code>). Keeps index size ~95% smaller so active jobs stay pinned cleanly inside RAM while skipping millions of historical completed rows!</div></details>
+            <details class="qa-card"><summary>23. When does the Optimizer pick Hash Join vs. Nested Loop vs. Sort-Merge Join?</summary><div class="qa-body">Nested Loop wins on small outer tables + indexed inner keys; Hash Join wins on large unindexed equi-joins (builds hash on smaller relation if RAM fits); Sort-Merge wins on large already-sorted index streams or inequality joins.</div></details>
+            <details class="qa-card"><summary>24. Why does deep OFFSET pagination crawl slowly, and how does Keyset Cursor Pagination fix it?</summary><div class="qa-body"><code>OFFSET 500000 LIMIT 20</code> still scans and discards 500k rows! Keyset pagination tracks last seen key (<code>WHERE (ts, id) &lt; (?, ?) ORDER BY ts DESC, id DESC LIMIT 20</code>) jumping straight via B+ Tree in <code>O(log N)</code>.</div></details>
+            <details class="qa-card"><summary>25. Distinguish Dirty Read, Non-Repeatable Read, Phantom Read, and Write Skew.</summary><div class="qa-body">Dirty reads see uncommitted rolled-back edits; Non-Repeatable sees committed updates changing an already-read row; Phantom sees newly inserted matching rows in range queries; Write Skew occurs when two concurrent snapshot readers both write disjoint rows breaking a shared invariant.</div></details>
+            <details class="qa-card"><summary>26. How do PostgreSQL Default Isolation (Read Committed) and MySQL InnoDB Default (Repeatable Read) differ?</summary><div class="qa-body">Postgres Read Committed pulls a fresh MVCC snapshot per SQL statement (preventing dirty reads; non-repeatable reads possible). MySQL Repeatable Read takes one TX snapshot AND uses InnoDB Next-Key Gap Locks during locking writes to stop phantoms cleanly.</div></details>
+            <details class="qa-card"><summary>27. How does MVCC let SELECT queries run smoothly alongside active INSERT/UPDATE transactions?</summary><div class="qa-body">Writers never overwrite old reader bytes destructively in place: Postgres appends new tuple versions (<code>xmin/xmax</code>) while InnoDB chains older versions into Undo Logs, letting readers read their clean consistent snapshot lock-free!</div></details>
+            <details class="qa-card"><summary>28. What triggers Write Skew under Snapshot Isolation, and how is it fixed cleanly?</summary><div class="qa-body">Both TXs snapshot the same initial truth, check invariant, and update DIFFERENT rows cleanly without colliding! Fix with <code>SERIALIZABLE</code> (SSI), locking a shared parent guard row via <code>FOR UPDATE</code>, or materializing constraint tables.</div></details>
+            <details class="qa-card"><summary>29. How does PostgreSQL prevent stale worker lockups in multi-pod job queues?</summary><div class="qa-body">Workers poll using <code>SELECT ... FROM jobs WHERE status='PENDING' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED</code>, instantly skipping rows already locked by busy sibling workers!</div></details>
+            <details class="qa-card"><summary>30. What causes a Deadlock, and how do backends eliminate them in application code?</summary><div class="qa-body">Circular lock wait chains (<code>T1</code> holds A needing B; <code>T2</code> holds B needing A). DB kills one victim via Wait-For Graph check; app code eliminates deadlocks permanently by always locking rows in sorted deterministic ID order (<code>ORDER BY id ASC</code>).</div></details>
+            <details class="qa-card"><summary>31. Why do databases rely on Write-Ahead Logging (WAL) instead of writing pages immediately on every COMMIT?</summary><div class="qa-body">Updating scattered table pages triggers slow random SSD I/O. Appending sequentially to WAL + calling <code>fsync()</code> persists durability in sub-milliseconds while dirty Buffer Pool pages flush safely in batches later!</div></details>
+            <details class="qa-card"><summary>32. Summarize the 3 ARIES Crash Recovery phases after power failure.</summary><div class="qa-body">(1) <strong>Analysis:</strong> Scan from last checkpoint to map active losers &amp; dirty pages; (2) <strong>Redo:</strong> Replay all WAL changes forward; (3) <strong>Undo:</strong> Roll back uncommitted losers backward using CLRs.</div></details>
+            <details class="qa-card"><summary>33. Why does PostgreSQL require Autovacuum, and what disaster occurs if it falls behind?</summary><div class="qa-body">Every Postgres UPDATE leaves behind dead old tuple copies on heap pages. Autovacuum reclaims dead tuple slots (stopping table bloat) AND freezes old transaction IDs to prevent catastrophic 32-bit XID Wraparound DB shutdown!</div></details>
+            <details class="qa-card"><summary>34. Contrast Horizontal Table Partitioning vs. Database Sharding cleanly.</summary><div class="qa-body">Partitioning splits one huge table into smaller child physical files on the SAME machine (fast drop/retention, smaller indexes). Sharding distributes disjoint subsets across SEPARATE physical servers to scale beyond single-node write IOPS.</div></details>
+            <details class="qa-card"><summary>35. Why does Consistent Hashing with Virtual Nodes beat naive hash(id) % N for Sharding?</summary><div class="qa-body"><code>id % 3 &rarr; id % 4</code> forces migrating ~75% of all data rows on scaling! Consistent Hashing rings paired with Virtual Nodes rebalance evenly and require moving only ~<code>1/N</code> keys when adding a new shard.</div></details>
+            <details class="qa-card"><summary>36. Why do Prepared Statements / Parameterized Queries neutralize SQL Injection completely?</summary><div class="qa-body">Engines compile and parse the fixed SQL AST structure BEFORE binding user parameters cleanly as pure scalar literals — injected quotes or <code>OR 1=1</code> payloads never alter SQL grammar!</div></details>
+            <details class="qa-card"><summary>37. Explain the Quorum formula W + R &gt; N in Leaderless distributed databases.</summary><div class="qa-body">Among <code>N</code> replicas storing a key, writing to <code>W</code> nodes and reading from <code>R</code> nodes guarantees that read &amp; write sets overlap at minimum 1 node carrying the freshest timestamp version whenever <code>W + R &gt; N</code>.</div></details>
+            <details class="qa-card"><summary>38. Contrast OLTP Row-Oriented Storage vs. OLAP Columnar Storage cleanly.</summary><div class="qa-body">OLTP stores full row attributes together for instant single-record updates; OLAP stores each column contiguously across rows so analytical <code>SUM/AVG</code> scans skip unused columns completely and achieve massive RLE/dictionary compression.</div></details>
+            <details class="qa-card"><summary>39. What locks does ALTER TABLE ADD COLUMN name VARCHAR NOT NULL DEFAULT 'x' trigger, and why be careful in production?</summary><div class="qa-body">Legacy versions rewrite the entire table under an <code>ACCESS EXCLUSIVE</code> lock blocking ALL production reads &amp; writes! Modern Postgres supports fast metadata-only constant defaults; still use <code>LOCK_TIMEOUT</code>, nullable 2-step backfill (Expand-Contract), and <code>CREATE INDEX CONCURRENTLY</code> in live pipelines.</div></details>
+            <details class="qa-card"><summary>40. Why does PgBouncer in Transaction Mode matter so much for Node.js/Serverless backends?</summary><div class="qa-body">Postgres forks ~10MB OS processes per raw socket connection. PgBouncer multiplexes thousands of short serverless connections cleanly onto ~40 reusable persistent worker backends across transaction boundaries, preventing RAM exhaustion.</div></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 13: INTERACTIVE SELF-TEST QUIZ (40 QUESTIONS)
+               ============================================================== -->
+          <section class="quiz-card" id="part-13">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 13: SQL &amp; DBMS Interview Self-Test (40 Questions)</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  40 scenario, query-output, optimization &amp; DBMS internals interview MCQs with hints and explanations (hidden until clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-sqldbms">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:56ch; margin:0 auto 1rem;">
+                Test interview readiness across SQL execution order, JOIN/NULL traps, Window Functions &amp; Recursive CTEs, Normalization (1NF–BCNF), B+ Tree Leftmost Prefix, Query Plans, ACID Isolation/Write Skew/Deadlocks, WAL/ARIES, and Sharding/OLAP!
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Interview Quiz (40 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">↑ Top</a>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. Theme Sync (Dark default if unset; shared cns_theme token) */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      const sidebar = document.getElementById("sidebar");
+      const menuBtn = document.getElementById("menuBtn");
+
+      function setTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        themeBtn.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
+        try { localStorage.setItem("cns_theme", mode); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem("cns_theme");
+        if (saved === "light" || saved === "dark") setTheme(saved);
+        else setTheme("dark");
+      } catch (_) {
+        setTheme("dark");
+      }
+
+      themeBtn.addEventListener("click", () => {
+        setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+      sidebar.addEventListener("click", (e) => {
+        if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
+          sidebar.classList.remove("open");
+        }
+      });
+
+      /* 2. Active Scroll-Spy */
+      const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+      const targets = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                const match = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
+                if (match) match.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script>
+  <script src="assets/sqldbms-interactive.js"></script>
+</body>
+</html>

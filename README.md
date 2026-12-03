@@ -14,8 +14,10 @@ final_year_BE/
 ├── README.md
 ├── interview/                        # Technical Interview Prep Guides
 │   ├── web-dev.html                  # Web Development SDE Interview Playbook (13 Parts, 40 Q&As)
+│   ├── sql-dbms.html                 # SQL & DBMS Interview Playbook (13 Parts, Solved SQL & 40 Q&As)
 │   └── assets/
-│       └── webdev-interactive.js     # 40-Q Interview Self-Test Quiz Engine
+│       ├── webdev-interactive.js     # 40-Q Web Dev Interview Self-Test Quiz Engine
+│       └── sqldbms-interactive.js    # 40-Q SQL & DBMS Interview Self-Test Quiz Engine
 └── subjects/
     ├── cns/
     │   ├── index.html                # CNS Subject Hub (Units 1–5 + Revision Summary)
@@ -65,7 +67,8 @@ Home (index.html)
   │     └── AIDS (Artificial Intelligence & Data Science)
   │           └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   └── Interview
-        └── Web Development (interview/web-dev.html) — Deep Architectural Interview Prep
+        ├── Web Development (interview/web-dev.html) — Deep Architectural Interview Prep
+        └── SQL & DBMS (interview/sql-dbms.html) — Deep DBMS Internals & Solved SQL Prep
 ```
 
 ---
@@ -93,6 +96,15 @@ Home (index.html)
 - **Part 10:** Testing Strategy, Multi-Stage Docker, Zero-Downtime CI/CD & Observability (Full-Stack Testing Pyramid + RTL/MSW/Testcontainers/Playwright, Multi-Stage Docker Slim Image SVG & Layer Caching, Rolling/Blue-Green/Canary, 3-Step Expand-and-Contract DB Migrations, Correlation IDs, `p99` Latency & OpenTelemetry)
 - **Part 11:** Full-Stack System Design Playbook (5-Step SDE Blueprint, Direct S3 Presigned Media Upload + Multi-Server Redis Pub/Sub Chat SVG, Cursor vs `OFFSET` Pagination, Hybrid Fan-Out on Write vs Read)
 - **Parts 12–13:** 40 High-Frequency Collapsible Interview Q&As + 40-Question Interactive Interview Self-Test Quiz (`WEBDEV_QUIZ`) behind `"Start Interview Quiz"`
+
+### Interview — SQL & DBMS (`interview/sql-dbms.html` + `interview/assets/sqldbms-interactive.js`)
+- **Minimal Low-Color SDE-Weighted Playbook** added alongside Web Development under the **Interview** section on `index.html`.
+- **Parts 1–2 (Foundations, Keys & Normalization):** 3-Schema Architecture SVG, Super/Candidate/PK/Alternate/FK hierarchy, `UUIDv7` vs `UUIDv4`, `DELETE`/`TRUNCATE`/`DROP`, Functional Dependencies, Attribute Closure `X+`, 1NF–BCNF–4NF Normalization Ladder SVG & Solved FD Decompositions.
+- **Parts 3–4 (SQL Execution Order, JOINs, CTEs & Window Functions):** 8-Stage Execution Pipeline SVG, All JOIN bounds, `LEFT JOIN ON` vs `WHERE` trap, `NULL` 3VL & `NOT IN` poison fix, `GROUP BY` vs `OVER()` SVG, `DENSE_RANK`/`LAG`/`ROWS vs RANGE`, Recursive Org-Chart CTE & Gaps-and-Islands Streaks Solved Problems.
+- **Parts 5–6 (Indexing & Query Plans):** B+ Tree Routing + Linked Leaves SVG, Clustered (InnoDB) vs Heap (Postgres), Composite Leftmost Prefix & Equality-Before-Range, Covering/Partial/Expression Indexes, Physical Joins (Nested Loop/Hash/Sort-Merge SVG), `EXPLAIN ANALYZE` Triage & Keyset Cursor Pagination.
+- **Parts 7–8 (ACID, MVCC & Storage Internals):** Schedule Conflict Cycle Graphs, 4 Anomalies + Write Skew, Postgres `Read Committed` vs MySQL `Repeatable Read`, MVCC `xmin/xmax` SVG, `FOR UPDATE SKIP LOCKED`, Deadlock Lock Ordering, 8KB Slotted Pages, WAL Sequential `fsync` & ARIES (`Analysis -> Redo -> Undo`) Recovery, Autovacuum & XID Wraparound.
+- **Parts 9–11 (Scaling, OLAP/NoSQL & Live SQL Coding Arsenal):** `PgBouncer` Transaction Pooling, Single/Multi/Leaderless (`W+R>N`) Replication, Consistent Hashing Shard Ring SVG, OLTP vs Columnar OLAP SVG, Star vs Snowflake Schema, CAP vs PACELC, Seat-Lock/Double-Entry Ledger Design + 12 Must-Know Solved Patterns (`Islands`, `Cohort Retention`, `Manual Median`, `Elevator Cap`, `Mutual Friends`).
+- **Parts 12–13:** 40 High-Frequency Collapsible Interview Q&As + 40-Question Interactive Interview Self-Test Quiz (`SQLDBMS_QUIZ`) behind `"Start Interview Quiz"`
 
 ### Data Science & Analytics — IT Branch (`subjects/dsa/`)
 - **Subject Hub (`subjects/dsa/index.html`):** Registered strictly under the **IT** branch in `index.html`.
