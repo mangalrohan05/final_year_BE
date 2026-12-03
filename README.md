@@ -10,8 +10,12 @@ A clean, distraction-free **Final Year B.E. Study Hub** designed for 10-mark uni
 
 ```text
 final_year_BE/
-├── index.html                        # Root Branch Portal (IT, CSE, AIDS → Subject Cards)
+├── index.html                        # Root Portal (Branches + Interview Section)
 ├── README.md
+├── interview/                        # Technical Interview Prep Guides
+│   ├── web-dev.html                  # Web Development Interview Playbook (JS, HTTP, React, Next.js, Express, JWT)
+│   └── assets/
+│       └── webdev-interactive.js     # 25-Q Interview Self-Test Quiz Engine
 └── subjects/
     ├── cns/
     │   ├── index.html                # CNS Subject Hub (Units 1–5 + Revision Summary)
@@ -51,26 +55,40 @@ final_year_BE/
 ```
 
 ```text
-Home (index.html) — Branches
-  ├── IT (Information Technology)
-  │     ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
-  │     └── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–5 Complete)
-  ├── CSE (Computer Science & Engineering)
-  │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
-  └── AIDS (Artificial Intelligence & Data Science)
-        └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
+Home (index.html)
+  ├── Branches
+  │     ├── IT (Information Technology)
+  │     │     ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
+  │     │     └── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–5 Complete)
+  │     ├── CSE (Computer Science & Engineering)
+  │     │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
+  │     └── AIDS (Artificial Intelligence & Data Science)
+  │           └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
+  └── Interview
+        └── Web Development (interview/web-dev.html) — Deep Architectural Interview Prep
 ```
 
 ---
 
 ## Tech Stack
 
-- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive reveal/copy/quiz engines powered by `subjects/cns/assets/*-interactive.js` and `subjects/dsa/assets/*-interactive.js`).
+- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive reveal/copy/quiz engines powered by `subjects/cns/assets/*-interactive.js`, `subjects/dsa/assets/*-interactive.js`, and `interview/assets/webdev-interactive.js`).
 - Shared Dark/Light theme preference via `localStorage` (`cns_theme`), accessible navigation, and Print/PDF-ready stylesheets.
 
 ---
 
 ## Current Subject Coverage
+
+### Interview — Web Development (`interview/web-dev.html` + `interview/assets/webdev-interactive.js`)
+- **Minimal Low-Color Bullet-First Playbook** added under the **Interview** section below Branches on `index.html`.
+- **Part 1:** Web Foundations (Compact Interview Essentials — Semantic HTML, `async` vs `defer`, CSS Box Model/Specificity/Flex vs Grid, Core JS TDZ & `===`)
+- **Part 2:** JS Runtime Internals & Async Concurrency (Execution Context, Closures, `this` 4-rule binding, Prototypes, Microtask vs Macrotask Event Loop Diagram, Event Delegation, Debounce/Throttle)
+- **Part 3:** Browser Internals, Client–Server & Web Performance (URL → Pixels DNS/TCP/TLS/CRP steps, HTTP/1.1 vs HTTP/2 vs HTTP/3, Caching `no-cache` vs `no-store`, CORS Preflight, Polling vs SSE vs WebSockets, Core Web Vitals `LCP`/`INP`/`CLS`)
+- **Part 4:** React Internals (Virtual DOM `O(n)` Diffing & Keys trap, React Fiber Interruptible Render vs Commit Phases Diagram, Hooks Linked List, `useEffect` vs `useLayoutEffect` & `AbortController`, Memoization pitfalls & Context scaling)
+- **Part 5:** Next.js Architecture (CSR/SSR/SSG/ISR/Streaming, Hydration Mismatch debugging, App Router Server Components vs `"use client"` boundary & Composition `children` pattern, Caching & Server Actions)
+- **Part 6:** Node.js, Express.js & Database Architecture (libuv I/O vs CPU thread starvation, Middleware chain & 4-arg Error Handler Diagram, HTTP Method Idempotency & `401` vs `403`, REST vs GraphQL vs gRPC, B-Tree Indexing, N+1 Query Problem & Rate Limiting)
+- **Part 7:** Authentication, JWT Step-by-Step Implementation & Web Security (7-Step Access + HttpOnly Refresh Rotation & Reuse Detection, Stateful Sessions vs Stateless JWT, 6-Step OAuth 2.0 + PKCE flow, XSS vs CSRF vs SQLi exact defenses)
+- **Parts 8–9:** 25 High-Frequency Collapsible Interview Q&As + 25-Question Interactive Interview Self-Test Quiz (`WEBDEV_QUIZ`) behind `"Start Interview Quiz"`
 
 ### Data Science & Analytics — IT Branch (`subjects/dsa/`)
 - **Subject Hub (`subjects/dsa/index.html`):** Registered strictly under the **IT** branch in `index.html`.
