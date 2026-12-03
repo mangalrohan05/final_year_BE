@@ -38,11 +38,13 @@ final_year_BE/
         ├── unit-2.html               # Unit 2: History, Taxonomy, Business Models, Analysis vs. Reporting, Sources, Variables & DoE
         ├── unit-3.html               # Unit 3: Data Operations, Anomalies, OGD & Kaggle Case Studies & Python Libraries
         ├── unit-4.html               # Unit 4: Analytics Methods, 17 Visualization Chart Types, Power BI & Tableau
+        ├── unit-5.html               # Unit 5: Data Engineering Architecture, ETL/ELT, Streams, CDC/SCD & Apache NiFi/Kafka/Spark/Airflow
         ├── assets/
         │   ├── unit1-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
         │   ├── unit2-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
         │   ├── unit3-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
-        │   └── unit4-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
+        │   ├── unit4-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
+        │   └── unit5-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
@@ -52,7 +54,7 @@ final_year_BE/
 Home (index.html) — Branches
   ├── IT (Information Technology)
   │     ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
-  │     └── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–4)
+  │     └── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–5 Complete)
   ├── CSE (Computer Science & Engineering)
   │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   └── AIDS (Artificial Intelligence & Data Science)
@@ -106,6 +108,14 @@ Home (index.html) — Branches
   - **Part 3:** Relationship, Distribution & Hierarchy Charts — Scatter & Bubble (`r ∝ √Z` vs radius lie), Box & Whisker (`5-number summary`), Tree Maps & Sunbursts (`E3.1`–`E3.2`)
   - **Part 4:** Specialized Business & Financial Charts — Waterfall (Bridge), Funnel Drop-Offs, Radar (Spider) & Stock OHLC Candlesticks + Complete 17-Chart Selection Matrix (`E4.1`–`E4.2`)
   - **Part 5:** Introduction to Power BI (Power Query M, Star Schema, VertiPaq Import vs. DirectQuery, Dynamic DAX Measures vs. Columns) & Tableau (Dimensions vs. Measures, Blue Discrete vs. Green Continuous Pills, Shelves/Marks, LOD `FIXED/INCLUDE/EXCLUDE`, `.hyper` Extracts, `E5.1`–`E5.2`)
+  - **Parts 6–9:** Printable Cheat Sheet + Verified Python Reference Code, 6 Reveal Practice Problems (`P1–P6`), 18 Ten-Mark Exam Scaffolds (`Q1–Q18`), and 33-Question Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Quiz"`
+- **Unit 5 (`subjects/dsa/unit-5.html` + `assets/unit5-interactive.js`):**
+  - **Part 0:** Prerequisite Refresher (linking Units 1 & 3 + Ingestion Throughput & Daily Storage Sizing, `E0`)
+  - **Part 1:** Overview of Data Engineering Architecture — OLTP vs. Data Warehouse vs. Data Lake vs. Lakehouse (Schema-on-Write vs. Schema-on-Read & Delta/Iceberg ACID), Lambda vs. Kappa, and Bronze/Silver/Gold Medallion Architecture (`E1.1`–`E1.2`)
+  - **Part 2:** Establishing Data Pipelines — ETL vs. ELT, Staging, Dependency Orchestration, Idempotency & SLA Bottleneck analysis (`E2.1`–`E2.2`)
+  - **Part 3:** Data Streams — Bounded vs. Unbounded, Event vs. Processing Time, Watermarks, Tumbling/Sliding/Session Windows, At-Most/At-Least/Exactly-Once Delivery, Backpressure & RF Storage Sizing (`E3.1`–`E3.2`)
+  - **Part 4:** Tracking Change — Change Data Capture (Query Polling, Triggers, WAL Log-Based CDC / Debezium) & Kimball Slowly Changing Dimensions (SCD Types 0–4 with Surrogate Keys, `E4.1`–`E4.2`)
+  - **Part 5:** Introduction to Apache Stack — Apache NiFi (`FlowFiles`, Backpressure, Data Provenance), Apache Kafka (Topics, Partitions, Consumer Groups, KRaft), Apache Spark (`RDD`/DataFrames, Catalyst RAM DAG, Lazy Evaluation) & Apache Airflow (Python DAGs, Operators, Orchestrator vs. Compute rule, `E5.1`–`E5.2`)
   - **Parts 6–9:** Printable Cheat Sheet + Verified Python Reference Code, 6 Reveal Practice Problems (`P1–P6`), 18 Ten-Mark Exam Scaffolds (`Q1–Q18`), and 33-Question Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Quiz"`
 
 ### Cryptography & Network Security — Subject Hub (`subjects/cns/index.html`)

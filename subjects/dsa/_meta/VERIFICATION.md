@@ -82,3 +82,21 @@ Verified via `verify_dsa_u4.py` and Python 3.13.15 using `numpy 2.5.5`, `pandas 
 | `E5.1` | Power BI DAX Measure vs Column | `Laptop (80k, 10k)`, `Mouse (20k, 15k)` | Naive col avg `43.75%` vs True `DIVIDE(SUM,SUM) = 25.0%` | PASS |
 | `P1–P6` | Practice Problems | `[1,2,3]/[2,3,7]`, `[50,25,15,10]`, `[120,60,20]`, `50k→450k`, Waterfall, OHLC | `P1 r=0.9449 ŷ(4)=9`; `P2 [50,75,90,100]%`; `P3 [216,108,36]°`; `P4 24px`; `P5 [200,280,230,200]`; `P6 (25,10,10)` | PASS |
 | `Q26–Q33` | Quiz Numericals | Fresh data per quiz question | `Cov=2.0`; `Pareto=80%`; `Angle=90°`; `r_B=20px`; `Funnel=4%`; `Waterfall=110`; `UpperWick=10`; `DAX=20%` | PASS |
+
+
+---
+
+# DSA Unit 5 — Numerical & Code Verification Log
+
+Verified via `verify_dsa_u5.py` and Python 3.13.15. All throughput, pipeline latency, stream windowing, cluster disk, CDC reduction, and Kafka partition calculations passed 100%.
+
+| ID | Topic | Inputs | Verified Output | Status |
+|---|---|---|---|---|
+| `E0` | Ingestion Rate & Daily Size | `5,000 events/s`, `400 B/event`, `86,400 s` | `2.00 MB/s`, `172.80 GB/day` | PASS |
+| `E2.1` | ETL SLA & Bottleneck Speed | `120,000 MB` across `100 / 50 / 200 MB/s` | `20m + 40m + 10m = 70.0 min`; Bottleneck `50 MB/s` | PASS |
+| `E3.1` | Sliding Window & Backpressure | `Size=10m, Slide=2m`; `(1200−900)/s` for `60s` | `5 windows/event`; `18,000` queued backlog msgs | PASS |
+| `E3.2` | 7-Day Kafka Storage + RF | `10k/s @ 500B` (`5 MB/s`), `604,800s`, `RF=3` | Raw `3,024 GB (3.024 TB)` → RF=3 `9,072 GB (9.072 TB)` | PASS |
+| `E4.2` | CDC Bandwidth Reduction | `100M` rows vs `50k` changed (`200 B/row`) | `20,000 MB` vs `10 MB` → `2,000× reduction` | PASS |
+| `E5.1` | Kafka Consumer Parallelism | `P = 4 partitions`; Group `2, 4, 6` consumers | Group C `(6c)`: `4` active, `2 IDLE` consumers | PASS |
+| `P1–P6` | Practice Problems | `2k/s×250B`, `60GB` ETL, `12m/3m`, SCD2, `40M/80k`, `6p/9c` | `P1 0.5 MB/s, 1.8 GB`; `P2 2000s`; `P3 4 / 6000`; `P4 1 vs 3`; `P5 500x`; `P6 6 / 3` | PASS |
+| `Q26–Q33` | Quiz Numericals | Fresh numbers per prompt | `2 MB/s`; `75 min`; `12` win; `3` overlap; `10000` queue; `500x` CDC; `4` SCD2 rows; `4` idle | PASS |

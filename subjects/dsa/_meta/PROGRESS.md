@@ -97,3 +97,28 @@
 | Part 8 | `#part-8` | 10-Mark Exam Question Bank (18 collapsible model scaffolds `Q1`–`Q18`) | verified |
 | Part 9 | `#part-9` | Unit 4 Quiz (25 MCQs + 8 fresh verified numericals behind `"Start Quiz"`) | verified |
 | Registry & Docs | `index.html`, `subjects/dsa/index.html`, `unit-1.html`, `unit-2.html`, `unit-3.html`, `README.md` | Unit 4 registered strictly under IT branch + unit cross-tabs updated | verified |
+
+
+---
+
+# DSA Unit 5 — Build Progress & Syllabus Mapping
+
+**Subject:** Data Science and Analytics (DSA) — **IT Branch Only**
+**Unit:** Unit 5 — Data Engineering Architecture, ETL/ELT Pipelines, Streams, Tracking Change & Apache Ecosystem
+**Syllabus:** Overview of Data Engineering - Architecture. Establishing Data pipelines – Extract-transform-load pipelines. Data streams. Tracking change. Introduction to Apache Nifi, Kafka, Spark and AirFlow.
+**Target Files:** `subjects/dsa/unit-5.html` + `subjects/dsa/assets/unit5-interactive.js`
+
+| Part | Anchor | Syllabus Topics Covered | Status |
+|---|---|---|---|
+| Overview | `#unit-overview` | Syllabus mapping, teaching order, notation box (`λ`, `B`, `RF`, `SCD`, `DAG`) | verified |
+| Part 0 | `#part-0` | Prerequisite Refresher: linking Units 1 & 3 + Throughput, Bandwidth & Storage Sizing (`E0`) | verified |
+| Part 1 | `#part-1` | Overview of Data Engineering Architecture: OLTP vs Warehouse vs Data Lake vs Lakehouse, Lambda vs Kappa, Medallion Bronze/Silver/Gold (`E1.1`–`E1.2`) | verified |
+| Part 2 | `#part-2` | Establishing Data Pipelines: ETL vs. ELT, Staging, Dependency Orchestration, Idempotency & Backfills (`E2.1`–`E2.2`) | verified |
+| Part 3 | `#part-3` | Data Streams: Bounded vs Unbounded, Event vs Processing Time, Watermarks, Tumbling/Sliding/Session Windows, Delivery Guarantees & Backpressure (`E3.1`–`E3.2`) | verified |
+| Part 4 | `#part-4` | Tracking Change: Change Data Capture (Timestamp Polling, Triggers, WAL Log-Based CDC) & Slowly Changing Dimensions (SCD Types 0–4) (`E4.1`–`E4.2`) | verified |
+| Part 5 | `#part-5` | Apache Big-Data Ecosystem: Apache NiFi (FlowFiles/Provenance), Apache Kafka (Topics/Partitions/Consumer Groups), Apache Spark (RDD/DAG/Lazy Eval) & Apache Airflow (Python DAGs/Operators) (`E5.1`–`E5.2`) | verified |
+| Part 6 | `#part-6` | Printable Unit 5 Cheat Sheet & Verified Runnable Python Script | verified |
+| Part 7 | `#part-7` | 6 Practice Problems (`P1`–`P6`, hidden behind Reveal) | verified |
+| Part 8 | `#part-8` | 10-Mark Exam Question Bank (18 collapsible model scaffolds `Q1`–`Q18`) | verified |
+| Part 9 | `#part-9` | Unit 5 Quiz (25 MCQs + 8 fresh verified numericals behind `"Start Quiz"`) | verified |
+| Registry & Docs | `index.html`, `subjects/dsa/index.html`, `unit-1..4.html`, `README.md` | Unit 5 registered strictly under IT branch + complete Units 1–5 cross-tabs | verified |

@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Unit 5 — Data Engineering Architecture, ETL, Streams, CDC/SCD &amp; Apache Tools</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
+
+      --hero: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      --sidebar-w: 288px;
+      --topbar-h: 56px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+
+      --blue: #60a5fa;
+      --blue-bg: rgba(37, 99, 235, 0.14);
+      --blue-border: rgba(96, 165, 250, 0.35);
+
+      --teal: #2dd4bf;
+      --teal-bg: rgba(20, 184, 166, 0.13);
+      --teal-border: rgba(45, 212, 191, 0.3);
+
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(251, 191, 36, 0.3);
+
+      --green: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(52, 211, 153, 0.32);
+
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(248, 113, 113, 0.32);
+
+      --purple: #a78bfa;
+      --purple-bg: rgba(139, 92, 246, 0.14);
+      --purple-border: rgba(167, 139, 250, 0.35);
+
+      --hero: linear-gradient(135deg, #020617 0%, #172554 55%, #1e40af 100%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 20px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 0.55rem; line-height: 1.32; color: var(--text); }
+    p { margin: 0 0 0.85rem; color: var(--text-soft); }
+    ul, ol { margin: 0.35rem 0 1rem; padding-left: 1.45rem; color: var(--text-soft); }
+    li { margin-bottom: 0.45rem; }
+
+    code, .math {
+      font-family: var(--mono);
+      font-size: 0.89em;
+      background: var(--subtle);
+      color: var(--blue);
+      padding: 0.1rem 0.38rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .formula {
+      font-family: var(--mono);
+      font-size: 0.93rem;
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--blue-border);
+      border-left: 4px solid var(--blue);
+      padding: 0.85rem 1.05rem;
+      border-radius: 7px;
+      margin: 0.75rem 0 1rem;
+      overflow-x: auto;
+      line-height: 1.78;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8rem 0 1.25rem;
+      font-size: 0.91rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.56rem 0.76rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .table-scroll { overflow-x: auto; margin-bottom: 0.7rem; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      background: var(--hero);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.82rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: var(--blue); }
+    .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-primary:hover { background: var(--blue); filter: brightness(1.08); }
+    .menu-btn { display: none; }
+
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: var(--topbar-h);
+      bottom: 0;
+      left: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.9rem 2rem;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-group-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0.6rem 0.5rem 0.4rem;
+    }
+
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.4rem 0.62rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      margin-bottom: 0.12rem;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover { background: var(--subtle); color: var(--blue); }
+    .nav-link.active { background: var(--blue-bg); color: var(--blue); font-weight: 700; border-left-color: var(--blue); }
+    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.38rem; }
+
+    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.8rem 2rem 4.5rem; }
+    .container { max-width: 890px; margin: 0 auto; }
+
+    .crumb-bar {
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .unit-super-heading {
+      background: var(--hero);
+      color: #fff;
+      border-radius: 14px;
+      padding: 1.85rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .unit-label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .unit-super-heading h1 { color: #fff; font-size: clamp(1.48rem, 2.6vw, 2rem); margin-bottom: 0.45rem; }
+    .unit-super-heading p { color: rgba(248, 250, 252, 0.92); margin-bottom: 1rem; font-size: 0.95rem; }
+
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+    .jump-chip {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .jump-chip:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .topic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.7rem 1.85rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .topic-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.05rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .marks-note {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+    }
+
+    .topic h3 { font-size: 1.08rem; margin-top: 1.45rem; margin-bottom: 0.5rem; color: var(--text); }
+    .topic h4 { font-size: 0.98rem; margin-top: 1rem; margin-bottom: 0.35rem; color: var(--blue); }
+
+    .callout {
+      border-radius: 8px;
+      padding: 0.92rem 1.1rem;
+      margin: 0.95rem 0 1.15rem;
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+    }
+
+    .callout-head {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.3rem;
+    }
+
+    .simple-box { background: var(--teal-bg); border-color: var(--teal-border); border-left-color: var(--teal); }
+    .simple-box .callout-head { color: var(--teal); }
+    .def-box, .remember-box { background: var(--purple-bg); border-color: var(--purple-border); border-left-color: var(--purple); }
+    .def-box .callout-head, .remember-box .callout-head { color: var(--purple); }
+    .exam-box { background: var(--amber-bg); border-color: var(--amber-border); border-left-color: var(--amber); }
+    .exam-box .callout-head { color: var(--amber); }
+    .mistake-box { background: var(--red-bg); border-color: var(--red-border); border-left-color: var(--red); }
+    .mistake-box .callout-head { color: var(--red); }
+    .check-box { background: var(--green-bg); border-color: var(--green-border); border-left-color: var(--green); }
+    .check-box .callout-head { color: var(--green); }
+
+    .diagram {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem;
+      margin: 0.95rem 0 1.2rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram svg {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 0.35rem;
+    }
+
+    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.45rem; font-weight: 600; }
+
+    details.solved-box {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 1.15rem 0;
+    }
+
+    details.solved-box summary.solved-head {
+      font-weight: 800;
+      color: var(--blue);
+      font-size: 0.98rem;
+      cursor: pointer;
+      list-style-position: inside;
+      margin-bottom: 0.55rem;
+    }
+
+    .solved-problem {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.78rem 0.98rem;
+      margin: 0.55rem 0 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .step {
+      margin-bottom: 0.75rem;
+      padding-left: 0.88rem;
+      border-left: 2px solid var(--blue-border);
+      line-height: 1.82;
+    }
+
+    .step-line { display: block; margin: 0.22rem 0; }
+
+    .final-ans {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.95rem;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: 7px;
+      font-weight: 700;
+      color: var(--green);
+      line-height: 1.8;
+    }
+
+    .code-wrap {
+      position: relative;
+      margin: 0.8rem 0 1.1rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.38rem 0.8rem;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      color: #93c5fd;
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+    .cheat-card { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.9rem 1.05rem; font-size: 0.89rem; }
+    .cheat-card h4 { margin-top: 0; font-size: 0.95rem; color: var(--blue); }
+
+    .practice-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 1rem 1.15rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .practice-ans { display: none; margin-top: 0.7rem; padding: 0.75rem 0.9rem; background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 7px; font-size: 0.92rem; }
+    .practice-ans.is-revealed { display: block; }
+
+    details.scaffold-card { border: 1px solid var(--border-strong); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.85rem; background: var(--bg); }
+    details.scaffold-card summary { font-weight: 800; color: var(--text); cursor: pointer; font-size: 0.98rem; }
+    .scaffold-list { margin: 0.6rem 0 0; padding-left: 1.35rem; font-size: 0.92rem; }
+
+    .quiz-card { background: var(--surface); border: 2px solid var(--blue-border); border-radius: 12px; padding: 1.65rem 1.8rem; margin-top: 2rem; }
+    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.85rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
+    .score-badge { font-family: var(--mono); font-weight: 800; font-size: 0.88rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .quiz-start-panel { text-align: center; padding: 2rem 1.25rem; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 10px; }
+    .is-hidden { display: none !important; }
+    .q-block { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.1rem; margin-bottom: 1rem; background: var(--bg); }
+    .q-block.is-right { background: var(--green-bg); border-color: var(--green-border); }
+    .q-block.is-wrong { background: var(--red-bg); border-color: var(--red-border); }
+    .q-text { font-weight: 700; margin-bottom: 0.65rem; color: var(--text); }
+    .q-opts { display: flex; flex-direction: column; gap: 0.4rem; }
+    .q-opt { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.48rem 0.7rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+    .q-opt:hover { border-color: var(--blue); }
+    .q-opt input { margin-top: 0.25rem; accent-color: var(--blue); }
+    .q-input { width: 230px; max-width: 100%; padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 0.95rem; }
+    .q-hint { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; background: var(--amber-bg); border: 1px solid var(--amber-border); font-size: 0.87rem; display: none; }
+    .q-hint.show { display: block; }
+    .q-feedback { margin-top: 0.65rem; padding: 0.6rem 0.8rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 0.9rem; display: none; }
+    .q-feedback.show { display: block; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+
+    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+    @media (max-width: 920px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
+      .content { margin-left: 0; padding: 1.2rem 1rem 4rem; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump, .crumb-bar, .quiz-start-panel { display: none !important; }
+      .content { margin-left: 0; padding: 0; }
+      .container { max-width: 100%; }
+      .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topic, details.solved-box, .quiz-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">☰ Parts</button>
+      <a href="../../index.html#branch/it" class="btn">← Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">DSA</span>
+        <span>Data Science &amp; Analytics (IT)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">☀️ Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 5 Table of Contents">
+      <div class="nav-group-title">Unit 5 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 5 Overview &amp; Roadmap</a></li>
+        <li><a class="nav-link" href="#part-0">Part 0: Prerequisite Refresher</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: Data Engineering Architecture</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: Data Pipelines (ETL vs. ELT)</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: Data Streams &amp; Windowing</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: Tracking Change (CDC &amp; SCD)</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: Apache NiFi, Kafka, Spark, Airflow</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: Unit 5 Cheat Sheet &amp; Code</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Practice Problems (P1–P6)</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: 10-Mark Exam Bank (18 Qs)</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: Unit 5 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>›</span>
+            <a href="../../index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>›</span>
+            <a href="index.html?branch=it" style="color:var(--blue); text-decoration:none; font-weight:600;">DSA</a>
+            <span>›</span>
+            <strong style="color:var(--text);">Unit 5</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" href="unit-1.html?branch=it">U1: Data &amp; Storage</a>
+            <a class="btn" href="unit-2.html?branch=it">U2: Business, Sources &amp; DoE</a>
+            <a class="btn" href="unit-3.html?branch=it">U3: Wrangling, Anomalies &amp; Python</a>
+            <a class="btn" href="unit-4.html?branch=it">U4: Visualization, Charts &amp; BI</a>
+            <a class="btn btn-primary" href="unit-5.html?branch=it">U5: Data Engg, Streams &amp; Apache Stack</a>
+            <a class="btn" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="unit-5">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 5 • DATA ENGINEERING ARCHITECTURE, PIPELINES, STREAMING, CDC/SCD &amp; APACHE ECOSYSTEM</span>
+            <h1>Data Engineering Architecture, ETL/ELT Pipelines, Streams, Tracking Change &amp; Apache NiFi, Kafka, Spark, Airflow</h1>
+            <p>
+              <strong>Unit 5 Syllabus:</strong> Overview of Data Engineering - Architecture. Establishing Data pipelines – Extract-transform-load pipelines. Data streams. Tracking change. Introduction to Apache Nifi, Kafka, Spark and AirFlow.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-0">P0: Sizing Bridge</a>
+              <a class="jump-chip" href="#part-1">P1: Architecture</a>
+              <a class="jump-chip" href="#part-2">P2: ETL / ELT</a>
+              <a class="jump-chip" href="#part-3">P3: Streams</a>
+              <a class="jump-chip" href="#part-4">P4: CDC &amp; SCD</a>
+              <a class="jump-chip" href="#part-5">P5: Apache 4-Stack</a>
+              <a class="jump-chip" href="#part-6">P6: Cheat Sheet</a>
+              <a class="jump-chip" href="#part-7">P7: Practice</a>
+              <a class="jump-chip" href="#part-8">P8: Exam Bank</a>
+              <a class="jump-chip" href="#part-9">P9: Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit Overview, Syllabus Mapping &amp; Consistent Notation</span>
+              <div class="title-meta">
+                <span class="marks-note">Architecture + Systems + Apache</span>
+              </div>
+            </div>
+
+            <div class="callout simple-box">
+              <span class="callout-head">How Unit 5 Fits Together (Simple Story)</span>
+              Units 1–4 taught how data files live on disks, how scientists run A/B tests, clean messy gaps, and build Power BI / Tableau dashboards. Imagine running a nationwide city water system behind a single tap: dashboards are the gleaming glass sink, whereas <strong>Data Engineering (Unit 5)</strong> is the giant automated underground infrastructure! First come storage reservoirs and blueprints (<strong>Part 1: Architecture — Warehouses, Lakes, Lakehouses, Lambda vs. Kappa</strong>); next come scheduled water-treatment trucks moving &amp; scrubbing tanks overnight (<strong>Part 2: ETL &amp; ELT Pipelines</strong>) alongside non-stop live rivers (<strong>Part 3: Real-Time Data Streams</strong>); then smart logbooks track every change without overwriting history (<strong>Part 4: CDC &amp; Slowly Changing Dimensions</strong>); and finally, four iconic open-source machines run the entire plant smoothly (<strong>Part 5: Apache NiFi, Kafka, Spark &amp; Airflow</strong>)!
+            </div>
+
+            <h3>Syllabus-to-Part Mapping &amp; Teaching Order</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Topic Covered</th><th>Syllabus Mapping</th><th>Examples</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 0</strong></td><td>Prerequisite Refresher (linking Units 1 &amp; 3 + Throughput &amp; Daily Ingestion Sizing)</td><td>Engineering capacity foundation</td><td><code>E0</code></td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>Data Engineering Architecture: OLTP vs Warehouse vs Lake vs Lakehouse, Lambda vs Kappa, Medallion Tiers</td><td>Overview of Data Engineering - Architecture</td><td><code>E1.1</code>, <code>E1.2</code></td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Establishing Data Pipelines: ETL vs. ELT, Staging, Dependency Orchestration &amp; Idempotency</td><td>Establishing Data pipelines - ETL</td><td><code>E2.1</code>, <code>E2.2</code></td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>Data Streams: Bounded vs Unbounded, Event vs Processing Time, Watermarks, Windows &amp; Delivery Semantics</td><td>Data streams</td><td><code>E3.1</code>, <code>E3.2</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Tracking Change: Change Data Capture (WAL Log-Based CDC) &amp; Slowly Changing Dimensions (SCD Types 0–4)</td><td>Tracking change</td><td><code>E4.1</code>, <code>E4.2</code></td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Introduction to Apache Ecosystem: NiFi, Kafka, Spark &amp; Airflow architectures &amp; comparisons</td><td>Apache Nifi, Kafka, Spark and AirFlow</td><td><code>E5.1</code>, <code>E5.2</code></td></tr>
+                  <tr><td><strong>Parts 6–9</strong></td><td>Cheat Sheet + Verified Python Code, 6 Practice Problems, 18 Exam Scaffolds &amp; 33-Q Quiz</td><td>Revision &amp; 10-Mark Exam Practice</td><td><code>P1–P6</code>, <code>Q1–Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout remember-box">
+              <span class="callout-head">Standard Symbols &amp; Engineering Units Used Throughout Unit 5</span>
+              <span class="step-line">• <strong>SI Transfer Units:</strong> <code>1 MB = 10⁶ Bytes</code> (1,000 KB), <code>1 GB = 10⁹ Bytes</code> (1,000 MB), <code>1 TB = 1,000 GB</code>; <code>1 Day = 86,400 seconds</code>; <code>1 Week (7d) = 604,800 seconds</code>.</span>
+              <span class="step-line">• <strong>Pipeline Speed &amp; Retention:</strong> Event Rate <code>λ</code> (events/sec), Size per record <code>B</code> (bytes), Throughput <code>λ × B</code> (MB/s), Replication Factor <code>RF</code>, Partition Count <code>P</code>.</span>
+              <span class="step-line">• <strong>Tracking Change:</strong> Source Natural Key <code>cust_id</code> vs. Warehouse <strong>Surrogate Key</strong> <code>SK</code>, Validity Window <code>[effective_from, effective_to]</code>, Active Flag <code>is_current</code>.</span>
+              <span class="step-line">• <strong>Orchestration Graph:</strong> Directed Acyclic Graph <code>DAG</code> where Task A <code>&gt;&gt;</code> Task B enforces one-way execution order with zero infinite loops.</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 0: PREREQUISITE REFRESHER
+               ============================================================== -->
+          <article class="topic" id="part-0">
+            <div class="topic-title">
+              <span>Part 0: Prerequisite Refresher (Linking Units 1–4 + Pipeline Sizing)</span>
+              <div class="title-meta">
+                <span class="marks-note">Capacity Math Bridge (E0)</span>
+              </div>
+            </div>
+
+            <div class="callout simple-box">
+              <span class="callout-head">Plain-English Bridge</span>
+              Before choosing expensive servers or cloud storage clusters, a Data Engineer checks basic plumbing size: how many liters per second pour in, and how big must the reservoir be to hold seven days without flooding? Two simple multiplications prevent catastrophic system crashes!
+            </div>
+
+            <div class="callout remember-box">
+              <span class="callout-head">Quick Links Back to Units 1, 3 &amp; 4</span>
+              <span class="step-line">• <a href="unit-1.html#part-6" style="color:var(--blue); font-weight:700;">Unit 1 Part 6 (Avro/Protobuf vs. Columnar Parquet):</a> Data pipelines stream compact Row records (Avro/JSON) into Kafka, then compact analytics tables into Columnar Parquet inside Data Lakes!</span>
+              <span class="step-line">• <a href="unit-3.html#part-1" style="color:var(--blue); font-weight:700;">Unit 3 Parts 1 &amp; 4 (Merge, Cleaning &amp; OGD/Kaggle):</a> Every Transform stage inside an ETL pipeline runs those exact Pandas/Spark cleaning operations at automated cloud scale!</span>
+            </div>
+
+            <div class="formula">
+              Stream Write Speed: &nbsp; Throughput (B/s) = Event Rate λ (events/sec) × Average Record Size B (bytes/event)<br />
+              Daily Storage Needed: &nbsp; Daily Bytes = Throughput × 86,400 seconds &nbsp;&nbsp;(convert ÷ 10⁹ for GB)<br /><br />
+              <strong>In Simple Words:</strong> Multiply events arriving every second by each event's byte weight to measure wire speed, then multiply by <code>86,400</code> seconds to budget one full 24-hour day!
+            </div>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E0 — Sizing Ingestion Throughput &amp; Daily Raw Storage</summary>
+              <div class="solved-problem"><strong>Given:</strong> A mobile ride-hailing app emits <code>5,000 GPS events/sec</code>, averaging <code>400 Bytes/event</code>. Compute (a) raw write speed in <code>MB/s</code> and (b) total uncompressed data accumulated in 1 full day (<code>86,400 seconds</code>) in <code>GB</code> (using SI decimal <code>1 MB = 10⁶ B</code>, <code>1 GB = 10⁹ B</code>).</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Byte Rate per Second:</strong> <code>5,000 events/s × 400 B = 2,000,000 Bytes/sec</code>.</span>
+                <span class="step-line">2. <strong>Write Speed (MB/s):</strong> <code>2,000,000 / 1,000,000 = <strong>2.00 MB/s</strong></code>.</span>
+                <span class="step-line">3. <strong>Daily Volume (Bytes → GB):</strong> <code>2,000,000 B/s × 86,400 s = 172,800,000,000 Bytes</code> → divide by <code>10⁹</code> = <code><strong>172.80 GB/day</strong></code>!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Ingestion Throughput = 2.00 MB/s | Daily Uncompressed Volume = 172.80 GB/day</div>
+                <div>Verification: Checked via verify_dsa_u5.py: rate=2.00 MB/s, daily=172.80 GB ✓</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: OVERVIEW OF DATA ENGINEERING — ARCHITECTURE
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: Overview of Data Engineering — Modern Storage &amp; Processing Architecture</span>
+              <div class="title-meta">
+                <span class="marks-note">Warehouse vs Lake vs Lakehouse</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Compare four places to keep kitchen food. An <strong>OLTP App Database</strong> is the active fridge during dinner rush—grabbing or updating one single bottle instantly without slowing waiters. A <strong>Data Warehouse</strong> is an organized grocery supermarket with neatly labeled, clean shelves strictly checked at the front door (Schema-on-Write). A <strong>Data Lake</strong> is a huge cheap warehouse basement storing everything—raw boxes, audio, images, CSVs—and organizing labels only when needed later (Schema-on-Read), risking chaos into a <strong>Data Swamp</strong> without rules! A modern <strong>Data Lakehouse</strong> brings clean warehouse supermarket rules right inside cheap Lake storage!
+            </div>
+
+            <h3>2. Formal Definitions — Core Architectures</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Data Engineering:</strong> Engineering discipline focused on designing, building, testing, and maintaining scalable, reliable, fault-tolerant infrastructure and automated pipelines that ingest, store, clean, and serve trustworthy data for BI analytics and Machine Learning.</span>
+              <span class="step-line">• <strong>Data Warehouse (OLAP):</strong> Central structured repository optimized for fast analytical SQL aggregations, enforcing strict predefined table columns upon entry (<strong>Schema-on-Write</strong>) and columnar compression (e.g., Snowflake, Google BigQuery, Amazon Redshift).</span>
+              <span class="step-line">• <strong>Data Lake:</strong> Low-cost distributed object/file repository storing structured, semi-structured (JSON), and unstructured (images, video, raw logs) data natively at massive scale using <strong>Schema-on-Read</strong> (e.g., Amazon S3, HDFS, Azure Data Lake). Uncataloged lakes degenerate into unusable <strong>Data Swamps</strong>.</span>
+              <span class="step-line">• <strong>Data Lakehouse:</strong> Hybrid architecture layering transactional <strong>ACID metadata</strong>, schema enforcement, and time-travel versioning (via open table formats like <strong>Delta Lake</strong> or <strong>Apache Iceberg</strong>) directly atop low-cost Data Lake Parquet files—uniting BI and AI without duplicate storage!</span>
+              <span class="step-line">• <strong>Lambda vs. Kappa Processing Architectures:</strong> <strong>Lambda Architecture</strong> maintains parallel <strong>Batch</strong> (complete high-accuracy history) + <strong>Speed</strong> (low-latency real-time approximation) paths merged in a Serving Layer. <strong>Kappa Architecture</strong> eliminates dual batch codebases completely by treating everything as one single replayable immutable event stream!</span>
+              <span class="step-line">• <strong>Medallion Architecture:</strong> Three progressive lake refinement zones: <strong>Bronze</strong> (exact raw copy), <strong>Silver</strong> (cleaned, deduplicated, typed, joined), and <strong>Gold</strong> (curated business aggregates feeding dashboards &amp; ML).</span>
+            </div>
+
+            <h3>3. Architecture Roles &amp; Schema Philosophy Table</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Architecture</th><th>Data Types Stored</th><th>Schema Strategy</th><th>ACID Transactions &amp; Cost</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>OLTP App DB</strong></td><td>Operational current rows</td><td>Strict Schema-on-Write</td><td>Full ACID; expensive for big analytical scans</td></tr>
+                  <tr><td><strong>Data Warehouse</strong></td><td>Structured / semi-structured tables</td><td>Schema-on-Write</td><td>Full ACID; higher proprietary storage/compute cost</td></tr>
+                  <tr><td><strong>Data Lake</strong></td><td>Structured + JSON + Images/Text/Audio</td><td>Schema-on-Read (flexible)</td><td>No native ACID (stale half-writes risk); very cheap disk</td></tr>
+                  <tr><td><strong>Data Lakehouse</strong></td><td>All types on Parquet + Transaction Log</td><td>Schema Enforcement + Evolution</td><td>Full ACID + Time Travel + cheap object storage!</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagram — End-to-End Lakehouse Medallion vs. Lambda/Kappa Topologies</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 230" width="740" height="225" role="img" aria-label="Modern Data Engineering Architecture: Medallion Lakehouse and Lambda vs Kappa">
+                <!-- Left/Top: Medallion Lakehouse -->
+                <rect x="10" y="10" width="740" height="106" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="380" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">A. End-to-End Modern Medallion Lakehouse Architecture</text>
+
+                <rect x="22" y="44" width="110" height="58" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="77" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a8a">Sources</text>
+                <text x="77" y="79" text-anchor="middle" font-size="7.8" fill="#334155">OLTP DBs, APIs,</text>
+                <text x="77" y="92" text-anchor="middle" font-size="7.8" fill="#334155">IoT, Clickstreams</text>
+
+                <path d="M134 73 L156 73" stroke="#1d4ed8" stroke-width="2" marker-end="url(#dearr)"/>
+                <rect x="158" y="44" width="118" height="58" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+                <text x="217" y="63" text-anchor="middle" font-size="9" font-weight="800" fill="#92400e">BRONZE (Raw)</text>
+                <text x="217" y="78" text-anchor="middle" font-size="7.8" fill="#334155">Append-only exact</text>
+                <text x="217" y="91" text-anchor="middle" font-size="7.8" fill="#334155">history &amp; replayable</text>
+
+                <path d="M278 73 L300 73" stroke="#64748b" stroke-width="2" marker-end="url(#dearr)"/>
+                <rect x="302" y="44" width="130" height="58" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+                <text x="367" y="63" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">SILVER (Clean)</text>
+                <text x="367" y="78" text-anchor="middle" font-size="7.8" fill="#334155">Deduped, nulls fixed,</text>
+                <text x="367" y="91" text-anchor="middle" font-size="7.8" fill="#334155">joined Parquet + ACID</text>
+
+                <path d="M434 73 L456 73" stroke="#d97706" stroke-width="2" marker-end="url(#dearr)"/>
+                <rect x="458" y="44" width="130" height="58" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+                <text x="523" y="63" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">GOLD (Curated)</text>
+                <text x="523" y="78" text-anchor="middle" font-size="7.8" fill="#334155">Star Schema KPIs,</text>
+                <text x="523" y="91" text-anchor="middle" font-size="7.8" fill="#334155">ML Feature Store</text>
+
+                <path d="M590 73 L612 73" stroke="#047857" stroke-width="2" marker-end="url(#dearr)"/>
+                <rect x="614" y="44" width="122" height="58" rx="6" fill="#047857"/>
+                <text x="675" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">Consumers</text>
+                <text x="675" y="79" text-anchor="middle" font-size="7.8" fill="#d1fae5">Power BI, Tableau,</text>
+                <text x="675" y="92" text-anchor="middle" font-size="7.8" fill="#d1fae5">ML Inference</text>
+
+                <!-- Bottom Panel: Lambda vs Kappa -->
+                <rect x="10" y="126" width="365" height="94" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+                <text x="192" y="144" text-anchor="middle" font-size="10.2" font-weight="800" fill="#991b1b">B. Lambda Architecture (2 Codebases)</text>
+                <rect x="24" y="156" width="88" height="24" rx="4" fill="#ffffff" stroke="#b91c1c"/>
+                <text x="68" y="171" text-anchor="middle" font-size="8" font-weight="700" fill="#991b1b">Batch Layer (Exact)</text>
+                <rect x="24" y="186" width="88" height="24" rx="4" fill="#ffffff" stroke="#b91c1c"/>
+                <text x="68" y="201" text-anchor="middle" font-size="8" font-weight="700" fill="#991b1b">Speed Layer (Live)</text>
+                <path d="M114 168 L145 182" stroke="#b91c1c" stroke-width="1.6"/>
+                <path d="M114 198 L145 186" stroke="#b91c1c" stroke-width="1.6"/>
+                <rect x="148" y="166" width="96" height="36" rx="5" fill="#ffffff" stroke="#b91c1c"/>
+                <text x="196" y="182" text-anchor="middle" font-size="8.2" font-weight="800" fill="#991b1b">Serving Merge</text>
+                <text x="196" y="195" text-anchor="middle" font-size="7.5" fill="#334155">Batch + Real-time</text>
+                <text x="308" y="178" text-anchor="middle" font-size="8" font-weight="700" fill="#b91c1c">Downside: Maintain</text>
+                <text x="308" y="191" text-anchor="middle" font-size="8" font-weight="700" fill="#b91c1c">2 separate engines!</text>
+
+                <rect x="385" y="126" width="365" height="94" rx="8" fill="#ecfdf5" stroke="#047857"/>
+                <text x="567" y="144" text-anchor="middle" font-size="10.2" font-weight="800" fill="#065f46">C. Kappa Architecture (1 Unified Stream)</text>
+                <rect x="400" y="164" width="110" height="38" rx="5" fill="#ffffff" stroke="#047857"/>
+                <text x="455" y="181" text-anchor="middle" font-size="8.2" font-weight="800" fill="#047857">Immutable Event Log</text>
+                <text x="455" y="194" text-anchor="middle" font-size="7.5" fill="#334155">(Kafka Long Retention)</text>
+                <path d="M512 183 L536 183" stroke="#047857" stroke-width="2" marker-end="url(#kaparr)"/>
+                <rect x="538" y="164" width="102" height="38" rx="5" fill="#ffffff" stroke="#047857"/>
+                <text x="589" y="181" text-anchor="middle" font-size="8.2" font-weight="800" fill="#047857">1 Stream Engine</text>
+                <text x="589" y="194" text-anchor="middle" font-size="7.5" fill="#334155">Replays history cleanly</text>
+                <text x="695" y="178" text-anchor="middle" font-size="8" font-weight="700" fill="#047857">1 codebase for</text>
+                <text x="695" y="191" text-anchor="middle" font-size="8" font-weight="700" fill="#047857">both live &amp; past!</text>
+
+                <defs>
+                  <marker id="dearr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                  <marker id="kaparr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#047857"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 1.1 — Bronze/Silver/Gold Medallion Lakehouse flow (top) and dual-path Lambda vs. single-stream Kappa processing topologies (bottom).</div>
+            </div>
+
+            <h3>5. Architectural Selection Rules</h3>
+            <ul>
+              <li><strong>Keep OLTP Separate from OLAP:</strong> NEVER run heavy <code>GROUP BY</code> year-end analytics directly on a customer checkout Postgres server—slow analytics queries lock shopping carts!</li>
+              <li><strong>Stop Data Swamps Early:</strong> Enforce a Data Catalog, clear partitioning (<code>year=/month=/day=</code>), and Bronze/Silver/Gold boundaries inside every Data Lake.</li>
+              <li><strong>Pick Kappa When Stream Replay Covers History:</strong> Use Kappa if a unified event log holds history comfortably; fall back to Lambda or Lakehouse Batch+Stream only when legacy systems emit strictly bulk batch files alongside separate fast sensors.</li>
+            </ul>
+
+            <h3>6. Highlighted Rule Block — OLTP vs. OLAP vs. Lakehouse Decision</h3>
+            <div class="formula">
+              OLTP = High-frequency small row R/W (ms) &nbsp;|&nbsp; Warehouse = Clean Schema-on-Write BI SQL (GB–TB)<br />
+              Data Lake = Raw cheap Multi-Format (PB) &nbsp;|&nbsp; Lakehouse = ACID Metadata + Open Parquet Lake<br /><br />
+              <strong>In Simple Words:</strong> Use OLTP to run apps fast, Warehouses to slice structured spreadsheets cleanly, Data Lakes to store cheap audio/video/raw dumps, and a <strong>Lakehouse</strong> whenever one unified platform must power both Power BI AND Python Machine Learning!
+            </div>
+
+            <h3>7. Solved Architectural Case Examples (E1.1 – E1.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E1.1 — Selecting the Right Storage Architecture Across Four Enterprise Scenarios</summary>
+              <div class="solved-problem"><strong>Scenario:</strong> Assign each organization to OLTP, Data Warehouse, Data Lake, or Lakehouse: (a) Banking ATM balance transfers needing millisecond locks; (b) Retail finance team running quarterly profit SQL pivots across clean sales tables; (c) Autonomous car lab dumping 50 TB/day of raw LiDAR point clouds and camera JPEGs; (d) Enterprise wanting ONE Parquet storage tier with ACID updates for both Tableau KPIs and PyTorch AI training.</div>
+              <div class="step">
+                <strong>Stepwise architectural mapping:</strong>
+                <span class="step-line">1. <strong>(a) ATM Balance Transfers → OLTP Relational DB (Postgres/Oracle):</strong> Row-level ACID locking prevents double-withdrawal under millisecond concurrency.</span>
+                <span class="step-line">2. <strong>(b) Quarterly Finance SQL → Data Warehouse:</strong> Pre-cleaned structured tables benefit from Schema-on-Write governance and fast OLAP aggregations.</span>
+                <span class="step-line">3. <strong>(c) Autonomous Car Video/LiDAR → Data Lake:</strong> Massive multi-format unstructured blobs require ultra-cheap object storage without rigid SQL table schemas upfront.</span>
+                <span class="step-line">4. <strong>(d) Unified Tableau BI + PyTorch AI → Data Lakehouse (Delta/Iceberg):</strong> Eliminates copying data out of the Lake into a costly duplicate Warehouse by adding ACID commits right atop Parquet!</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: (a) OLTP | (b) Data Warehouse | (c) Data Lake | (d) Data Lakehouse</div>
+                <div>Check: Matches Workload Latency, Schema Enforcement &amp; Data Format requirements ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E1.2 — Lambda vs. Kappa Bug-Fix Trade-off Case</summary>
+              <div class="solved-problem"><strong>Scenario:</strong> An ad-tech company runs a Lambda architecture counting real-time ad clicks in Apache Storm (Speed Layer) and recomputing yesterday's totals nightly in Hive SQL (Batch Layer). After discovering a timezone bug in click counting, engineers must patch and re-run 30 days of historical counts. Contrast Lambda vs. Kappa effort.</div>
+              <div class="step">
+                <strong>Stepwise reasoning:</strong>
+                <span class="step-line">1. <strong>Under Lambda:</strong> Engineers must rewrite the timezone logic <strong>TWICE</strong>—once in Java/Streaming Speed code and once in Hive Batch SQL—testing reconciliation mismatches between both outputs across all 30 days.</span>
+                <span class="step-line">2. <strong>Under Kappa:</strong> Engineers patch <strong>ONE codebase</strong>, reset the consumer offset back 30 days on the immutable event stream, and let the unified engine regenerate clean corrected counts automatically!</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: Lambda demands dual-codebase fixes &amp; sync checks; Kappa updates ONE streaming job and replays history!</div>
+                <div>Check: Directly illustrates Nathan Marz's Lambda dual-code pain vs Jay Kreps' Kappa motivation ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 1)</span>
+              Expect 10-mark questions comparing <strong>Data Warehouse vs. Data Lake vs. Data Lakehouse</strong> OR <strong>Lambda vs. Kappa Architecture</strong>! Draw <strong>Fig 1.1</strong> clearly labeling Bronze/Silver/Gold + Lambda Speed/Batch layers, contrast Schema-on-Write vs Schema-on-Read, and warn about Data Swamps!
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes</span>
+              <span class="step-line">• Describing a Data Lake as "better than a Warehouse at everything"—without catalogs and ACID Lakehouse formats, Lakes break BI queries via partial corrupt files!</span>
+              <span class="step-line">• Treating Medallion Bronze/Silver/Gold as separate cloud vendors instead of logical data refinement stages inside one platform.</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: ESTABLISHING DATA PIPELINES (ETL VS. ELT & RELIABILITY)
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: Establishing Data Pipelines — ETL vs. ELT &amp; Pipeline Idempotency</span>
+              <div class="title-meta">
+                <span class="marks-note">ETL/ELT + SLA Bottlenecks</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Imagine washing muddy vegetables bought from farms before dinner. In classic <strong>ETL (Extract → Transform → Load)</strong>, workers wash, peel, and dice every vegetable on an outdoor prep table <em>before</em> carrying clean bowls inside the expensive indoor kitchen. In modern cloud <strong>ELT (Extract → Load → Transform)</strong>, delivery trucks dump unwashed crates straight into a massive giant walk-in warehouse kitchen first, and speedy industrial kitchen robots wash and chop them right inside on demand! Either way, if a delivery truck crashes halfway and restarts tomorrow, a smart pipeline cleans out half-unloaded crates cleanly so guests NEVER get served double meals (<strong>Idempotency</strong>)!
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Data Pipeline:</strong> Automated, monitored, fault-tolerant sequence of software stages that ingests raw data from source systems, validates and reshapes it, and delivers dependable curated datasets to downstream warehouses, apps, or ML models.</span>
+              <span class="step-line">• <strong>ETL (Extract–Transform–Load):</strong> Traditional pipeline pattern where data is extracted from sources, cleaned/aggregated on a dedicated external staging server (Transform), and only then loaded as structured records into a target Data Warehouse. Ideal when PII privacy masking is mandatory before storage or warehouse compute is scarce.</span>
+              <span class="step-line">• <strong>ELT (Extract–Load–Transform):</strong> Cloud-native pattern where raw extracted data loads immediately into high-capacity Lake / Cloud Warehouse storage (Bronze), and all cleaning/joining/aggregation executes inside the destination's elastic compute engine using SQL or Spark (Silver/Gold).</span>
+              <span class="step-line">• <strong>Idempotency:</strong> Essential reliability property guaranteeing that running a pipeline job multiple times for the exact same input date/batch produces the exact same final state—zero duplicate rows and zero corrupted partial totals!</span>
+            </div>
+
+            <h3>3. Pipeline Engineering Pillars &amp; Failure Protections</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Concept</th><th>What It Prevents</th><th>How Data Engineers Implement It</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Staging Zone</strong></td><td>Half-written corrupt tables when crash strikes mid-load</td><td>Write output to temporary table first, then swap atomically!</td></tr>
+                  <tr><td><strong>Idempotent Write</strong></td><td>2× duplicated revenue if failed job re-runs twice</td><td>Use <code>DELETE WHERE dt = X; INSERT</code> or atomic <code>MERGE / UPSERT</code></td></tr>
+                  <tr><td><strong>DAG Orchestration</strong></td><td>Report running before upstream ingestion finished</td><td>Define explicit task dependencies (Airflow) with automated retries</td></tr>
+                  <tr><td><strong>Schema &amp; Quality Gates</strong></td><td>Silent <code>NULL</code> explosions crashing ML dashboards</td><td>Verify non-empty row counts, non-null keys &amp; range bounds mid-pipe</td></tr>
+                  <tr><td><strong>Backfilling</strong></td><td>Stale history after fixing a bug in last month's rule</td><td>Design parameterized date jobs (<code>--date 2026-06-01</code>) for clean replays</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagram — Classical ETL vs. Cloud-Native ELT</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 220" width="740" height="215" role="img" aria-label="Comparison between ETL intermediate server transform and ELT in-warehouse transform">
+                <!-- Top Track: ETL -->
+                <rect x="10" y="10" width="740" height="92" rx="8" fill="#fffbeb" stroke="#d97706"/>
+                <text x="380" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">A. Classic ETL (Transform BEFORE Loading Target — Good for PII Masking)</text>
+
+                <rect x="24" y="42" width="130" height="46" rx="5" fill="#ffffff" stroke="#b45309"/>
+                <text x="89" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">1. EXTRACT</text>
+                <text x="89" y="75" text-anchor="middle" font-size="8" fill="#334155">OLTP DBs, APIs, CSV</text>
+
+                <path d="M156 65 L186 65" stroke="#b45309" stroke-width="2" marker-end="url(#etlarr)"/>
+                <rect x="188" y="42" width="215" height="46" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+                <text x="295" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#92400e">2. TRANSFORM (Staging Server)</text>
+                <text x="295" y="75" text-anchor="middle" font-size="8" fill="#334155">Mask SSN/Aadhaar, Join, Drop Nulls</text>
+
+                <path d="M405 65 L435 65" stroke="#b45309" stroke-width="2" marker-end="url(#etlarr)"/>
+                <rect x="437" y="42" width="160" height="46" rx="5" fill="#ffffff" stroke="#b45309"/>
+                <text x="517" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">3. LOAD Clean Only</text>
+                <text x="517" y="75" text-anchor="middle" font-size="8" fill="#334155">Strict Target Warehouse</text>
+
+                <text x="676" y="61" text-anchor="middle" font-size="8" font-weight="700" fill="#b45309">Raw copy often</text>
+                <text x="676" y="74" text-anchor="middle" font-size="8" font-weight="700" fill="#b45309">discarded!</text>
+
+                <!-- Bottom Track: ELT -->
+                <rect x="10" y="114" width="740" height="96" rx="8" fill="#ecfdf5" stroke="#047857"/>
+                <text x="380" y="133" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">B. Modern ELT (Load Raw Fast First → Transform Elastic In-Place &amp; Replayable)</text>
+
+                <rect x="24" y="146" width="130" height="50" rx="5" fill="#ffffff" stroke="#047857"/>
+                <text x="89" y="164" text-anchor="middle" font-size="9" font-weight="800" fill="#047857">1. EXTRACT</text>
+                <text x="89" y="179" text-anchor="middle" font-size="8" fill="#334155">Raw Files &amp; CDC Logs</text>
+
+                <path d="M156 171 L186 171" stroke="#047857" stroke-width="2" marker-end="url(#eltarr)"/>
+                <rect x="188" y="146" width="175" height="50" rx="5" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/>
+                <text x="275" y="164" text-anchor="middle" font-size="9" font-weight="800" fill="#065f46">2. LOAD RAW (Bronze)</text>
+                <text x="275" y="179" text-anchor="middle" font-size="8" fill="#334155">Cheap Cloud S3 / BigQuery</text>
+
+                <path d="M365 171 L395 171" stroke="#047857" stroke-width="2" marker-end="url(#eltarr)"/>
+                <rect x="397" y="146" width="215" height="50" rx="5" fill="#ffffff" stroke="#047857"/>
+                <text x="504" y="164" text-anchor="middle" font-size="9" font-weight="800" fill="#047857">3. TRANSFORM IN-PLACE</text>
+                <text x="504" y="179" text-anchor="middle" font-size="8" fill="#334155">SQL / dbt / Spark → Silver &amp; Gold</text>
+
+                <text x="680" y="166" text-anchor="middle" font-size="8" font-weight="800" fill="#047857">Replay Raw History</text>
+                <text x="680" y="180" text-anchor="middle" font-size="8" font-weight="800" fill="#047857">Anytime! ✓</text>
+
+                <defs>
+                  <marker id="etlarr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#b45309"/></marker>
+                  <marker id="eltarr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#047857"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 2.1 — ETL transforms rows on intermediate servers before loading (top); ELT dumps raw files rapidly into elastic Cloud Lakes before SQL/Spark transforms (bottom).</div>
+            </div>
+
+            <h3>5. Step-by-Step Guide to Establishing an Idempotent Pipeline</h3>
+            <ol>
+              <li><strong>Define Clear Grain &amp; Schema Contract:</strong> Agree on exact primary keys, unit conventions, and non-null columns between source app teams and data engineers.</li>
+              <li><strong>Extract Incrementally:</strong> Pull only today's partition (or CDC changes from Part 4) rather than copying 10 years of rows nightly.</li>
+              <li><strong>Load Raw Snapshot Safely (Bronze):</strong> Preserve raw unaltered files partitioned by date (<code>/raw/dt=2026-12-03/</code>) for instant auditability and future bug replays.</li>
+              <li><strong>Run Idempotent Transforms:</strong> Write clean output using partition-overwrite (<code>REPLACE PARTITION dt=X</code>) or <code>MERGE INTO</code> so retries NEVER duplicate rows.</li>
+              <li><strong>Verify Quality Gates Before Serving:</strong> Block promotion to Gold BI tables if row count drops abruptly to <code>0</code> or duplicate keys appear!</li>
+            </ol>
+
+            <h3>6. Highlighted Formula Block — Pipeline Bottleneck &amp; SLA Rule</h3>
+            <div class="formula">
+              Stage Time: &nbsp; T_stage = Volume (MB) / Stage Speed (MB/s)<br />
+              Sequential Batch Time: &nbsp; T_total = T_extract + T_transform + T_load &nbsp;&nbsp;(Must finish inside SLA: T_total &lt; Schedule Interval)<br />
+              Overlapped Streaming Bottleneck Speed: &nbsp; Pipeline Speed = min(Speed_E, Speed_T, Speed_L)<br /><br />
+              <strong>In Simple Words:</strong> Adding three water pipes end-to-end means overall flow cannot exceed the <strong>narrowest bottleneck pipe</strong>! And in overnight sequential jobs, all three clocks add together—so a slow Transform stage eats up the morning SLA!
+            </div>
+
+            <h3>7. Solved Examples (E2.1 – E2.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E2.1 — ETL Stage Latency, Bottleneck Identification &amp; Throughput Numerical</summary>
+              <div class="solved-problem"><strong>Given:</strong> A nightly batch ETL processes <code>120 GB</code> (<code>120,000 MB</code>) sequentially through: Extract at <code>100 MB/s</code>, Transform at <code>50 MB/s</code>, and Load at <code>200 MB/s</code>. Compute each stage duration in minutes, total sequential completion time, and identify the pipeline bottleneck rate if all stages overlap in parallel.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Extract Duration:</strong> <code>120,000 MB / 100 MB/s = 1,200 s = <strong>20.0 minutes</strong></code>.</span>
+                <span class="step-line">2. <strong>Transform Duration:</strong> <code>120,000 MB / 50 MB/s = 2,400 s = <strong>40.0 minutes</strong></code> (Slowest step!).</span>
+                <span class="step-line">3. <strong>Load Duration:</strong> <code>120,000 MB / 200 MB/s = 600 s = <strong>10.0 minutes</strong></code>.</span>
+                <span class="step-line">4. <strong>Total Sequential ETL Time:</strong> <code>20 + 40 + 10 = <strong>70.0 minutes</strong></code>.</span>
+                <span class="step-line">5. <strong>Overlapped Pipeline Throughput:</strong> <code>min(100, 50, 200) = <strong>50 MB/s</strong></code>—doubling Load to 1,000 MB/s helps nothing until Transform speeds up!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Sequential Total = 70.0 min (20m + 40m + 10m) | Bottleneck = Transform Stage (50 MB/s)</div>
+                <div>Verification: Checked in verify_dsa_u5.py: 20.0 + 40.0 + 10.0 = 70.0 min ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E2.2 — Crash Recovery Trace: Naive Append vs. Idempotent Partition Overwrite</summary>
+              <div class="solved-problem"><strong>Scenario:</strong> A daily pipeline loads <code>100,000</code> orders for <code>dt = 2026-12-03</code>. Network drops after inserting <code>40,000</code> rows, and Airflow retries the task automatically. Compare outcome under: (a) Naive <code>INSERT INTO sales</code> vs. (b) Idempotent Staging + <code>DELETE WHERE dt = '2026-12-03'; INSERT</code>.</div>
+              <div class="step">
+                <strong>Stepwise trace:</strong>
+                <span class="step-line">1. <strong>(a) Naive Append Bug:</strong> First failed run committed <code>40,000</code> rows. Retry inserts all <code>100,000</code> rows again → Sales table ends with <code><strong>140,000 rows</strong></code> (inflating ₹ revenue falsely by 40%!).</span>
+                <span class="step-line">2. <strong>(b) Idempotent Recovery:</strong> Retry deletes any partial fragments for <code>dt = '2026-12-03'</code> inside one atomic transaction and writes clean <code>100,000</code> rows from staging → Final count = <code><strong>100,000 rows</strong></code> whether run 1 time or 10 times!</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: Naive Append = 140,000 corrupted duplicate rows | Idempotent Partition Overwrite = 100,000 exact rows ✓</div>
+                <div>Check: Matches atomic warehouse load invariant ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 2)</span>
+              University questions love asking: <em>"Compare ETL vs. ELT architectures with diagrams and real use-cases"</em> AND <em>"What makes a pipeline production-ready (Idempotency, Staging, Backfill)?"</em> Draw <strong>Fig 2.1</strong> cleanly, highlight PII masking as a genuine reason ETL still beats ELT in regulated healthcare/banking, and include the comparison matrix right below!
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes</span>
+              <span class="step-line">• Claiming "ETL is obsolete because of ELT"—banking and HIPAA/DPDP systems deliberately use ETL transforms to strip/hash PII BEFORE sensitive values ever land inside cloud analytics storage!</span>
+              <span class="step-line">• Writing non-idempotent <code>APPEND</code> scripts hooked to automated retries, silently multiplying revenue whenever transient cloud errors occur.</span>
+            </div>
+
+            <h3>8. ETL vs. ELT Head-to-Head Comparison</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Factor</th><th>ETL (Extract–Transform–Load)</th><th>ELT (Extract–Load–Transform)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Order of Operations</strong></td><td>Extract → Transform (staging) → Load target</td><td>Extract → Load raw lake/WH → Transform inside target</td></tr>
+                  <tr><td><strong>Load Latency</strong></td><td>Slower (must wait for full cleaning first)</td><td>Ultra-fast raw ingestion (schema applied later)</td></tr>
+                  <tr><td><strong>Raw Audit Replayability</strong></td><td>Limited (transformed subset often kept)</td><td>Full raw Bronze archive permits endless future re-models</td></tr>
+                  <tr><td><strong>PII / Compliance Masking</strong></td><td><strong>Strong</strong> (scrub sensitive fields BEFORE cloud storage)</td><td>Requires strict Bronze encryption &amp; role masking</td></tr>
+                  <tr><td><strong>Unstructured Data</strong></td><td>Poor fit (requires rigid schema early)</td><td>Excellent fit across JSON, click logs, text &amp; Parquet</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: DATA STREAMS — REAL-TIME EVENT PROCESSING
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: Data Streams — Event Time, Watermarks, Windowing &amp; Guarantees</span>
+              <div class="title-meta">
+                <span class="marks-note">Streaming Math + Delivery Guarantees</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Classic Batch ETL waits until midnight, sweeps up a whole day's invoices in a pile, and counts them at once—like counting coins inside a closed piggy bank. <strong>Data Streaming</strong> is like a busy tollbooth highway where cars never stop coming (<strong>unbounded flow</strong>) and fraud alerts MUST fire in under half a second! Because drivers sometimes enter a tunnel with zero mobile signal, a toll scan taken at <code>10:02 AM</code> (<strong>Event Time</strong>) might reach servers late at <code>10:19 AM</code> (<strong>Processing Time</strong>). So streaming systems wait briefly using a patient alarm clock (<strong>Watermark</strong>), group cars into time buckets (<strong>Windows</strong>), and handle traffic jams safely (<strong>Backpressure</strong>)!
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Data Stream:</strong> Continuous, unbounded sequence of immutable time-ordered event records emitted perpetually by sensors, user clicks, financial transactions, or logs—processed incrementally with low latency (milliseconds to seconds) instead of waiting for a fixed end-of-day batch boundary.</span>
+              <span class="step-line">• <strong>Event Time vs. Processing Time &amp; Watermark:</strong> <strong>Event Time</strong> is the timestamp stamped when the real action occurred on the source device; <strong>Processing Time</strong> is when the cloud server actually observes the record. A <strong>Watermark</strong> is a moving threshold declaring: <em>"No earlier events older than time <code>T</code> are expected; close window <code>[a, T]</code> cleanly now."</em></span>
+              <span class="step-line">• <strong>Stream Windowing Types:</strong> Grouping infinite streams into finite time chunks via:
+                <br />— <strong>Tumbling Window:</strong> Fixed-size, non-overlapping contiguous buckets (<code>[0–5m), [5–10m)</code>).
+                <br />— <strong>Sliding (Hopping) Window:</strong> Fixed size stepping forward by a smaller Hop/Slide interval (<code>Size = 10m, Slide = 2m</code> → windows overlap cleanly for moving averages!).
+                <br />— <strong>Session Window:</strong> Dynamic activity bursts grouped until an inactivity timeout gap <code>G</code> expires (e.g., 30 minutes idle on an e-commerce app).</span>
+              <span class="step-line">• <strong>Delivery Semantics &amp; Backpressure:</strong> <strong>At-Most-Once</strong> delivers <code>0</code> or <code>1</code> time (fast, may drop on crash); <strong>At-Least-Once</strong> retries until acknowledged (<code>≥ 1</code>, zero data loss, duplicates possible); <strong>Exactly-Once</strong> combines idempotent sinks/transactions with checkpoints so side effects apply once cleanly. <strong>Backpressure</strong> signals upstream producers to slow or buffer whenever consumers fall behind.</span>
+            </div>
+
+            <h3>3. Stream Concepts &amp; Delivery Semantics Comparison Table</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Guarantee Level</th><th>Behavior on Crash / Retry</th><th>Risk / Cost</th><th>Best Real-World Use Case</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>At-Most-Once</strong></td><td>Send &amp; forget (no retry)</td><td>Lost events if network hiccups; fastest speed</td><td>High-volume non-critical temperature ticks / telemetry</td></tr>
+                  <tr><td><strong>At-Least-Once</strong></td><td>Retry until ACK received</td><td>Duplicate alerts if ACK drops mid-flight</td><td>Click logging, ad impressions (deduplicate later)</td></tr>
+                  <tr><td><strong>Exactly-Once</strong></td><td>2-Phase Transaction / Idempotent Key + Offset</td><td>Higher coordination overhead &amp; latency</td><td>UPI bank debits, billing counters &amp; inventory stock!</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagram — Tumbling, Sliding &amp; Session Windows + Event vs. Processing Clock</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 220" width="740" height="215" role="img" aria-label="Tumbling vs Sliding vs Session Windows and Event Time Watermark">
+                <!-- Left Panel: 3 Windows -->
+                <rect x="10" y="10" width="440" height="200" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="230" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">A. Three Essential Stream Window Types</text>
+
+                <!-- Tumbling -->
+                <text x="24" y="57" font-size="8.8" font-weight="800" fill="#047857">1. Tumbling (No Overlap):</text>
+                <rect x="160" y="44" width="85" height="20" rx="3" fill="#10b981" opacity="0.7" stroke="#047857"/>
+                <text x="202" y="57" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">[0–5m)</text>
+                <rect x="245" y="44" width="85" height="20" rx="3" fill="#10b981" opacity="0.7" stroke="#047857"/>
+                <text x="287" y="57" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">[5–10m)</text>
+                <rect x="330" y="44" width="85" height="20" rx="3" fill="#10b981" opacity="0.7" stroke="#047857"/>
+                <text x="372" y="57" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">[10–15m)</text>
+
+                <!-- Sliding -->
+                <text x="24" y="103" font-size="8.8" font-weight="800" fill="#1d4ed8">2. Sliding (Size=10, Slide=5):</text>
+                <rect x="160" y="84" width="170" height="16" rx="3" fill="#3b82f6" opacity="0.55" stroke="#1d4ed8"/>
+                <text x="245" y="95" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">Window 1 [0–10m)</text>
+                <rect x="245" y="104" width="170" height="16" rx="3" fill="#6366f1" opacity="0.55" stroke="#4338ca"/>
+                <text x="330" y="115" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">Window 2 [5–15m)</text>
+
+                <!-- Session -->
+                <text x="24" y="152" font-size="8.8" font-weight="800" fill="#b45309">3. Session (Idle Gap Split):</text>
+                <rect x="160" y="138" width="95" height="22" rx="4" fill="#fbbf24" stroke="#b45309"/>
+                <text x="207" y="152" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0f172a">User Burst A</text>
+                <text x="285" y="152" text-anchor="middle" font-size="7.8" font-weight="800" fill="#b91c1c">← Gap G →</text>
+                <rect x="315" y="138" width="60" height="22" rx="4" fill="#fbbf24" stroke="#b45309"/>
+                <text x="345" y="152" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0f172a">Burst B</text>
+
+                <text x="230" y="192" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Tumbling = 1 bucket/event | Sliding = Size/Slide buckets/event | Session = Idle gap G</text>
+
+                <!-- Right Panel: Late Data + Watermark -->
+                <rect x="462" y="10" width="288" height="200" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+                <text x="606" y="29" text-anchor="middle" font-size="10.8" font-weight="800" fill="#991b1b">B. Event Time vs Processing Delay</text>
+                <line x1="484" y1="62" x2="730" y2="62" stroke="#047857" stroke-width="2"/>
+                <text x="606" y="55" text-anchor="middle" font-size="8.2" font-weight="700" fill="#047857">Event Time (When user actually tapped 10:02)</text>
+
+                <line x1="484" y1="138" x2="730" y2="138" stroke="#1d4ed8" stroke-width="2"/>
+                <text x="606" y="154" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1d4ed8">Processing Time (Tunnel cleared at 10:19!)</text>
+
+                <!-- Diagonal delayed arrival arrow -->
+                <circle cx="520" cy="62" r="5" fill="#047857"/>
+                <circle cx="672" cy="138" r="5" fill="#dc2626"/>
+                <path d="M524 67 L668 133" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#latarr)"/>
+                <text x="615" y="96" text-anchor="middle" font-size="8" font-weight="800" fill="#b91c1c">Network Lag (+17m)</text>
+                <text x="606" y="182" text-anchor="middle" font-size="8" font-weight="700" fill="#334155">Watermark waits up to grace limit L before sealing!</text>
+                <text x="606" y="197" text-anchor="middle" font-size="7.8" fill="#475569">Backpressure throttles bursts when Rate_in &gt; Rate_out</text>
+
+                <defs>
+                  <marker id="latarr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#b91c1c"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 3.1 — Stream Window families (A) and how delayed mobile signals decouple Event Time from Server Processing Time (B).</div>
+            </div>
+
+            <h3>5. Highlighted Formula Block — Sliding Overlap, Backpressure &amp; Stream Storage</h3>
+            <div class="formula">
+              Sliding Window Multiplier: &nbsp; Windows per Event = Window Size / Slide Step &nbsp;&nbsp;(when Size is divisible by Slide)<br />
+              Backpressure Queue Growth: &nbsp; Backlog(t) = (Producer Rate − Consumer Rate) × t &nbsp;&nbsp;(if Producer &gt; Consumer)<br />
+              Stream Cluster Storage (SI): &nbsp; Total = Rate (MB/s) × Retention_Seconds × Replication_Factor RF<br /><br />
+              <strong>In Simple Words:</strong> If a faucet pours <code>1,200 drops/s</code> into a sink draining <code>900 drops/s</code>, <code>300 drops</code> accumulate every second! Multiply by seconds to size buffer queues, and multiply retained stream volume by Replication Factor (<code>RF = 3</code>) for disk budgeting!
+            </div>
+
+            <h3>6. Solved Numericals (E3.1 – E3.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E3.1 — Sliding Window Overlap &amp; Consumer Backpressure Queue Sizing</summary>
+              <div class="solved-problem"><strong>Given:</strong> (a) A fraud stream tracks card transactions in a <strong>Sliding Window</strong> of <code>Size = 10 minutes</code> stepping every <code>Slide = 2 minutes</code>. How many separate windows include each single swipe? (b) During a flash sale, producers push <code>1,200 events/s</code> while consumers only drain <code>900 events/s</code> for a <code>60-second</code> burst. How many queued events pile up inside the broker buffer?</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Sliding Window Multiplier:</strong> <code>10 minutes / 2 minutes = <strong>5 windows</strong></code> capture every single transaction (for instance, minute <code>10:05</code> lies inside <code>[9:56–10:06), [9:58–10:08), [10:00–10:10), [10:02–10:12), [10:04–10:14)</code> → <strong>5 overlapping windows</strong>!).</span>
+                <span class="step-line">2. <strong>Net Backlog Arrival Rate:</strong> <code>1,200 − 900 = +300 events/sec</code> building up.</span>
+                <span class="step-line">3. <strong>60-Second Queued Pileup:</strong> <code>300 × 60 s = <strong>18,000 queued messages</strong></code> requiring buffer space or downstream autoscaling!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Sliding Window Overlap = 5 windows/event | 60s Backpressure Backlog = 18,000 events</div>
+                <div>Verification: Checked via verify_dsa_u5.py: 10//2=5, (1200-900)*60=18,000 ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E3.2 — Sizing 7-Day Fault-Tolerant Kafka Cluster Disk with Replication Factor RF = 3</summary>
+              <div class="solved-problem"><strong>Given:</strong> An IoT telemetry pipeline emits <code>10,000 events/sec</code> at <code>500 Bytes/event</code>. The stream cluster retains replayable history for <code>7 days</code> (<code>604,800 seconds</code>) with fault-tolerant Replication Factor <code>RF = 3</code>. Compute raw MB/s throughput, raw 7-day data volume, and total cluster disk needed across all replicas (use <code>1 MB = 10⁶ B</code>, <code>1 GB = 1,000 MB</code>, <code>1 TB = 1,000 GB</code>).</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Throughput Rate:</strong> <code>10,000 × 500 B = 5,000,000 B/s = <strong>5.0 MB/s</strong></code>.</span>
+                <span class="step-line">2. <strong>7-Day Raw Volume:</strong> <code>5.0 MB/s × 604,800 s = 3,024,000 MB = <strong>3,024.0 GB (3.024 TB)</strong></code>.</span>
+                <span class="step-line">3. <strong>Total Replicated Disk (<code>RF = 3</code>):</strong> <code>3,024.0 GB × 3 = <strong>9,072.0 GB (9.072 TB)</strong></code> across brokers!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: 5.0 MB/s | 7-Day Raw = 3,024 GB (3.024 TB) | Total RF=3 Disk = 9,072 GB (9.072 TB)</div>
+                <div>Verification: Checked via verify_dsa_u5.py: 3024.0 GB &amp; 9072.0 GB ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 3)</span>
+              Expect 10-mark questions asking: <em>"Explain Data Streams covering Event vs. Processing Time, Watermarks, Windowing Types (Tumbling/Sliding/Session), and Delivery Guarantees."</em> Draw <strong>Fig 3.1</strong> completely, define all 3 window modes, and contrast At-Most-Once / At-Least-Once / Exactly-Once!
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes</span>
+              <span class="step-line">• Forgetting Replication Factor (<code>RF</code>) when budgeting broker SSD capacity—storing 3 TB uncompressed with <code>RF = 3</code> requires 9 TB of cluster disk!</span>
+              <span class="step-line">• Grouping stream metrics by Server Processing Time instead of User Event Time—whenever Wi-Fi drops, 3 hours of old clicks falsely look like a sudden noon traffic spike!</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: TRACKING CHANGE — CDC & SLOWLY CHANGING DIMENSIONS (SCD)
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: Tracking Change — Change Data Capture (CDC) &amp; Slowly Changing Dimensions</span>
+              <div class="title-meta">
+                <span class="marks-note">Most Tested DE Design Topic</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Suppose a customer named Priya lived in <strong>Pune</strong> in 2024 (buying ₹10,000 of goods) and moved to <strong>Mumbai</strong> in 2026 (buying ₹15,000). Two big engineering questions arise! First, how does the warehouse find out Priya updated her address <em>without</em> copying the entire 100-million-row user database every midnight? Instead of re-photocopying every page of a giant bank ledger daily, a quiet clerk reads only new lines appended to the back-office receipt roll—that is <strong>Log-Based Change Data Capture (CDC)</strong>! Second, once the update arrives, should Mumbai simply erase Pune (<strong>SCD Type 1</strong>—making 2024's Pune sales disappear!), or close out Pune cleanly and start a second dated timeline row for Mumbai (<strong>SCD Type 2</strong>)?!
+            </div>
+
+            <h3>2. Formal Definitions — CDC &amp; Kimball SCD Taxonomy</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Change Data Capture (CDC):</strong> Design pattern identifying and streaming real-time or incremental row modifications (Inserts, Updates, Deletes) from operational source databases downstream:
+                <br />— <strong>Query/Timestamp Polling CDC:</strong> Runs periodic <code>SELECT * WHERE updated_at &gt; T</code> queries (adds load onto OLTP DB and completely MISSES hard <code>DELETE</code>s!).
+                <br />— <strong>Trigger-Based CDC:</strong> Database triggers write copies into shadow audit tables (catches deletes yet adds latency onto every app write).
+                <br />— <strong>Log-Based CDC (Best Practice — e.g. Debezium):</strong> Reads the database's internal Transaction Log (PostgreSQL WAL / MySQL Binlog) passively—zero production locks and captures every Insert, Update, and Delete chronologically!</span>
+              <span class="step-line">• <strong>Slowly Changing Dimensions (SCD Types 0–4):</strong> Ralph Kimball's warehouse rules governing how reference Dimension attributes update over time:
+                <br />— <strong>SCD Type 0 (Retain Original):</strong> Immutable field never updated (e.g., Date of Birth, Account Open Date).
+                <br />— <strong>SCD Type 1 (Overwrite):</strong> Replaces old value directly in-place (keeps zero history—past analytics silently shift!).
+                <br />— <strong>SCD Type 2 (Add New Row — History Standard):</strong> Marks old row expired (<code>effective_to</code>, <code>is_current = False</code>) and inserts a new active row with a unique integer <strong>Surrogate Key</strong> (preserving 100% point-in-time historical truth!).
+                <br />— <strong>SCD Type 3 (Add Previous Column):</strong> Adds a <code>prior_value</code> column beside <code>current_value</code> inside the same row (tracks at most 1–2 recent versions cleanly).
+                <br />— <strong>SCD Type 4 (History Table Split):</strong> Keeps only latest rows in main active table while logging full change history in a dedicated side table.</span>
+            </div>
+
+            <h3>3. Diagram — Log-Based CDC Pipeline &amp; SCD Type 1 vs. Type 2 Tables</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 225" width="740" height="220" role="img" aria-label="Log-based CDC via WAL/Debezium and SCD Type 1 vs Type 2 row history">
+                <!-- Top Track: Log-Based CDC -->
+                <rect x="10" y="10" width="740" height="84" rx="8" fill="#ecfdf5" stroke="#047857"/>
+                <text x="380" y="28" text-anchor="middle" font-size="10.8" font-weight="800" fill="#065f46">A. Zero-Lock Log-Based Change Data Capture (CDC)</text>
+
+                <rect x="26" y="40" width="130" height="42" rx="5" fill="#ffffff" stroke="#047857"/>
+                <text x="91" y="57" text-anchor="middle" font-size="9" font-weight="800" fill="#047857">OLTP Database</text>
+                <text x="91" y="71" text-anchor="middle" font-size="7.8" fill="#334155">Postgres / MySQL</text>
+
+                <path d="M158 61 L192 61" stroke="#047857" stroke-width="2" marker-end="url(#cdcarr)"/>
+                <rect x="194" y="40" width="150" height="42" rx="5" fill="#d1fae5" stroke="#047857"/>
+                <text x="269" y="57" text-anchor="middle" font-size="9" font-weight="800" fill="#065f46">WAL / Binlog Tail</text>
+                <text x="269" y="71" text-anchor="middle" font-size="7.8" fill="#334155">Records Ins / Upd / Del</text>
+
+                <path d="M346 61 L380 61" stroke="#047857" stroke-width="2" marker-end="url(#cdcarr)"/>
+                <rect x="382" y="40" width="142" height="42" rx="5" fill="#ffffff" stroke="#047857"/>
+                <text x="453" y="57" text-anchor="middle" font-size="9" font-weight="800" fill="#047857">Debezium Connector</text>
+                <text x="453" y="71" text-anchor="middle" font-size="7.8" fill="#334155">No SELECT table locks!</text>
+
+                <path d="M526 61 L560 61" stroke="#047857" stroke-width="2" marker-end="url(#cdcarr)"/>
+                <rect x="562" y="40" width="170" height="42" rx="5" fill="#047857"/>
+                <text x="647" y="57" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">Kafka / Lakehouse</text>
+                <text x="647" y="71" text-anchor="middle" font-size="7.8" fill="#d1fae5">Apply SCD2 Merge cleanly!</text>
+
+                <!-- Bottom Left: SCD Type 1 -->
+                <rect x="10" y="106" width="255" height="108" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+                <text x="137" y="125" text-anchor="middle" font-size="10.2" font-weight="800" fill="#991b1b">B. SCD Type 1 (Overwrite in Place)</text>
+                <rect x="24" y="138" width="227" height="44" rx="4" fill="#ffffff" stroke="#b91c1c"/>
+                <text x="137" y="155" text-anchor="middle" font-size="8.4" font-family="monospace" font-weight="700" fill="#0f172a">ID | Name  | City</text>
+                <text x="137" y="172" text-anchor="middle" font-size="8.4" font-family="monospace" fill="#b91c1c">C1 | Priya | Delhi  (Pune erased!)</text>
+                <text x="137" y="200" text-anchor="middle" font-size="8" font-weight="700" fill="#991b1b">1 row only → Historical Pune sales lost!</text>
+
+                <!-- Bottom Right: SCD Type 2 -->
+                <rect x="275" y="106" width="475" height="108" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="512" y="125" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e3a8a">C. SCD Type 2 (Add Versioned Row + Surrogate Key = History Saved!)</text>
+                <rect x="290" y="136" width="445" height="58" rx="4" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="512" y="151" text-anchor="middle" font-size="8.2" font-family="monospace" font-weight="800" fill="#1e3a8a">SK  | ID | City   | From       | To         | Curr</text>
+                <text x="512" y="165" text-anchor="middle" font-size="8.2" font-family="monospace" fill="#64748b">SK1 | C1 | Pune   | 2024-01-01 | 2025-05-09 | False</text>
+                <text x="512" y="178" text-anchor="middle" font-size="8.2" font-family="monospace" fill="#64748b">SK2 | C1 | Mumbai | 2025-05-10 | 2026-08-19 | False</text>
+                <text x="512" y="190" text-anchor="middle" font-size="8.2" font-family="monospace" font-weight="800" fill="#047857">SK3 | C1 | Delhi  | 2026-08-20 | 9999-12-31 | True</text>
+                <text x="512" y="208" text-anchor="middle" font-size="8" font-weight="700" fill="#1e3a8a">Fact Sales join via SK1/SK2/SK3 → Exact regional sales per era!</text>
+
+                <defs>
+                  <marker id="cdcarr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#047857"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 4.1 — Zero-lock WAL Log-Based CDC architecture (top) and SCD Type 1 destructive overwrite vs. SCD Type 2 full history (bottom).</div>
+            </div>
+
+            <h3>4. Highlighted Rule Block — CDC Bandwidth Factor &amp; SCD Key Rule</h3>
+            <div class="formula">
+              CDC Daily Bandwidth Reduction Factor = Total Source Rows / Changed Rows Per Day<br />
+              SCD Type 2 Active Lookup Key: &nbsp; SELECT * FROM dim_cust WHERE cust_id = 'C1' AND is_current = TRUE<br /><br />
+              <strong>In Simple Words:</strong> Full nightly dumps re-transfer 99.9% unchanged dead weight! Streaming only changed rows via WAL CDC slashes database &amp; network load by hundreds or thousands of times—while SCD Type 2 Surrogate Keys guarantee 2024 invoices stay credited to Pune forever!
+            </div>
+
+            <h3>5. Solved Examples (E4.1 – E4.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E4.1 — Tracing Customer Address History Across SCD Type 1, Type 2 &amp; Type 3</summary>
+              <div class="solved-problem"><strong>Given:</strong> Customer <code>C101 (Priya)</code> opens her account in <code>Pune</code> (2024-01-01), moves to <code>Mumbai</code> (2025-05-10), and moves again to <code>Delhi</code> (2026-08-20). State final warehouse row contents and counts under SCD Type 1, Type 2, and Type 3.</div>
+              <div class="step">
+                <strong>Stepwise trace:</strong>
+                <span class="step-line">1. <strong>SCD Type 1 (Overwrite):</strong> Keeps strictly <code><strong>1 row</strong></code>: <code>(C101, Delhi)</code>. Both Pune &amp; Mumbai disappear—2024 reports now falsely assign Pune purchases to Delhi!</span>
+                <span class="step-line">2. <strong>SCD Type 2 (Add Versioned Row):</strong> Expands to <code><strong>3 rows</strong></code> with unique Surrogate Keys:
+                  <br />• <code>SK1 | C101 | Pune | 2024-01-01 to 2025-05-09 | is_current=False</code>
+                  <br />• <code>SK2 | C101 | Mumbai | 2025-05-10 to 2026-08-19 | is_current=False</code>
+                  <br />• <code>SK3 | C101 | Delhi | 2026-08-20 to 9999-12-31 | is_current=True</code></span>
+                <span class="step-line">3. <strong>SCD Type 3 (Add Column):</strong> Keeps <code><strong>1 row</strong></code> with <code>current_city = "Delhi"</code> and <code>prev_city = "Mumbai"</code>—initial city <strong><code>"Pune"</code> is permanently lost!</strong></span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Type 1 = 1 row (no history) | Type 2 = 3 rows (complete history!) | Type 3 = 1 row (last move only!)</div>
+                <div>Check: Validates Kimball's Surrogate Key versioning invariant ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E4.2 — Network &amp; Compute Savings: Full Nightly Dump vs. Log-Based CDC</summary>
+              <div class="solved-problem"><strong>Given:</strong> An operational Orders table holds <code>100,000,000</code> rows averaging <code>200 Bytes/row</code>. Only <code>50,000</code> rows experience Insert/Update/Delete activity per day. Compute data transferred per day under: (a) Full Nightly Dump vs. (b) WAL Log-Based CDC, and calculate the reduction factor (using <code>1 MB = 10⁶ B</code>).</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Full Nightly Dump:</strong> <code>100,000,000 × 200 B = 20,000,000,000 B = <strong>20,000 MB (20 GB/day)</strong></code> hammering source disk reads!</span>
+                <span class="step-line">2. <strong>WAL Log-Based CDC:</strong> <code>50,000 × 200 B = 10,000,000 B = <strong>10 MB/day</strong></code> streamed with zero query locks!</span>
+                <span class="step-line">3. <strong>Reduction Multiplier:</strong> <code>20,000 MB / 10 MB = <strong>2,000× less data</strong></code>!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Full Dump = 20,000 MB vs. CDC = 10 MB → 2,000× Bandwidth &amp; I/O Reduction!</div>
+                <div>Verification: Checked via verify_dsa_u5.py: 20000.0 / 10.0 = 2000.0 ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 4)</span>
+              Expect 10-mark questions on <em>"Explain Change Data Capture (CDC) methods"</em> OR <em>"Compare Slowly Changing Dimension (SCD) Types 1, 2, and 3 with an example table."</em> Draw <strong>Fig 4.1</strong>, explain why Timestamp Polling misses hard Deletes while WAL/Binlog CDC catches them cleanly, and clearly show Surrogate Keys + <code>is_current</code> on SCD Type 2!
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes</span>
+              <span class="step-line">• Joining Fact tables to an SCD Type 2 Dimension using natural <code>cust_id</code> instead of the versioned Surrogate Key <code>SK</code>—causing Cartesian row explosion against all past versions!</span>
+              <span class="step-line">• Assuming SQL <code>WHERE updated_at &gt; T</code> polling catches deleted records (deleted rows vanish from the table, so polling misses them completely!).</span>
+            </div>
+
+            <h3>6. Quick Comparison — Kimball SCD Types 0 to 4</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>SCD Type</th><th>Storage Mechanism</th><th>History Preserved?</th><th>Primary Use Case</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Type 0</strong></td><td>Static read-only</td><td>Fixed original value</td><td>DOB, National Tax ID, Signup Date</td></tr>
+                  <tr><td><strong>Type 1</strong></td><td>Overwrite cell in place</td><td><strong>None</strong></td><td>Fixing typos ("Mumabi" → "Mumbai")</td></tr>
+                  <tr><td><strong>Type 2</strong></td><td>Add new row + Surrogate Key + Dates</td><td><strong>Full infinite history</strong></td><td>City moves, Salary grades, Pricing tiers</td></tr>
+                  <tr><td><strong>Type 3</strong></td><td>Add <code>prev_value</code> extra column</td><td>Only 1 prior step</td><td>Reassigned sales territory before/after</td></tr>
+                  <tr><td><strong>Type 4</strong></td><td>Split Active Table + History Audit Table</td><td>Full separate log</td><td>High-churn attributes checked millions of times daily</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: APACHE NIFI, KAFKA, SPARK & AIRFLOW
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: The Apache Ecosystem — NiFi, Kafka, Spark &amp; Airflow</span>
+              <div class="title-meta">
+                <span class="marks-note">Most Important 10M Essay + Trace</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Students often mix up these four Apache logos—think of a modern chocolate factory! <strong>Apache NiFi</strong> is the smart visual <em>mailroom &amp; delivery dispatcher</em> grabbing parcels from HTTP webhooks, IoT sensors, and FTP folders with full tracking receipts (Data Provenance). <strong>Apache Kafka</strong> is the super-fast partitioned <em>conveyor highway</em> keeping billions of stamped boxes safely lined up on disk so multiple teams can read them without losing a single piece. <strong>Apache Spark</strong> is the heavy <em>industrial mixer &amp; crusher</em> crunching terabytes in parallel across computer memory (RAM) instead of slow hard disks. And <strong>Apache Airflow</strong> is the factory <em>clock &amp; orchestra conductor</em> making sure Cleaning finishes BEFORE Mixing, and Sending runs ONLY when Mixing succeeds!
+            </div>
+
+            <h3>2. Formal Definitions of the Four Apache Frameworks</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Apache NiFi:</strong> Low-code, flow-based visual data routing &amp; ingestion platform built on three core pieces: <strong>FlowFiles</strong> (Key-Value Attributes + Content bytes), <strong>Processors</strong> (read/split/route steps), and queued <strong>Connections</strong> featuring configurable Backpressure thresholds and automatic byte-level <strong>Data Provenance</strong> lineage auditing.</span>
+              <span class="step-line">• <strong>Apache Kafka:</strong> Distributed, durable, partitioned <strong>Append-Only Event Log</strong> acting as a fault-tolerant publish-subscribe streaming bus (<code>Producers → Topics [Partitions P₀..Pₖ₋₁] → Consumer Groups</code> managed across <strong>Brokers</strong> using Replication Factor <code>RF</code> and Offsets; modern releases coordinate metadata via <strong>KRaft</strong>).</span>
+              <span class="step-line">• <strong>Apache Spark:</strong> Unified distributed in-memory compute engine replacing slow disk-heavy Hadoop MapReduce—executing parallel jobs via a <strong>Driver</strong> coordinating <strong>Executors</strong> over immutable <strong>RDDs</strong> and structured <strong>DataFrames</strong> optimized by the <strong>Catalyst Query Optimizer</strong> with <strong>Lazy Evaluation</strong> (plus <em>Spark Structured Streaming</em>).</span>
+              <span class="step-line">• <strong>Apache Airflow:</strong> Python-based workflow orchestration platform scheduling &amp; monitoring batch tasks authored as <strong>DAGs (Directed Acyclic Graphs)</strong> composed of <strong>Operators</strong> (<code>PythonOperator</code>, <code>SparkSubmitOperator</code>, <code>BashOperator</code>), managing dependencies, retries, SLA alerts, and date backfills.</span>
+            </div>
+
+            <h3>3. Diagram — How NiFi, Kafka, Spark &amp; Airflow Fit Together</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 225" width="740" height="220" role="img" aria-label="Unified Apache Ecosystem: NiFi routing, Kafka partitioned log, Spark RAM compute, Airflow DAG conductor">
+                <!-- Top Conductor Bar: Airflow -->
+                <rect x="10" y="10" width="740" height="52" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+                <text x="380" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">4. Apache Airflow ("The Orchestra Conductor" — Python DAG Scheduler &amp; Retries)</text>
+                <text x="380" y="49" text-anchor="middle" font-size="8.6" font-weight="700" fill="#4c1d95">extract_task &gt;&gt; spark_transform_job &gt;&gt; warehouse_load &gt;&gt; alert_bi (Directed Acyclic Graph — NO Loops!)</text>
+
+                <!-- Trigger dashed arrows downward -->
+                <line x1="250" y1="62" x2="555" y2="82" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,2"/>
+                <line x1="555" y1="62" x2="555" y2="82" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+                <!-- Box 1: NiFi -->
+                <rect x="10" y="84" width="215" height="130" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+                <text x="117" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">1. Apache NiFi (Router)</text>
+                <rect x="24" y="116" width="187" height="42" rx="5" fill="#ffffff" stroke="#10b981"/>
+                <text x="117" y="133" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">FlowFile = Attributes + Data</text>
+                <text x="117" y="147" text-anchor="middle" font-size="7.8" fill="#475569">Drag-drop Processors &amp; Queues</text>
+                <text x="117" y="178" text-anchor="middle" font-size="8" font-weight="700" fill="#065f46">• Auto Backpressure limits</text>
+                <text x="117" y="194" text-anchor="middle" font-size="8" font-weight="700" fill="#065f46">• Full Data Provenance log</text>
+
+                <!-- Arrow NiFi -> Kafka -->
+                <path d="M227 148 L250 148" stroke="#0f172a" stroke-width="2.2" marker-end="url(#aparr)"/>
+
+                <!-- Box 2: Kafka -->
+                <rect x="252" y="84" width="236" height="130" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+                <text x="370" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">2. Apache Kafka (Event Bus)</text>
+                <rect x="266" y="116" width="208" height="46" rx="5" fill="#ffffff" stroke="#f59e0b"/>
+                <text x="370" y="132" text-anchor="middle" font-size="8.5" font-weight="800" fill="#b45309">Topic: "orders" [Partitions]</text>
+                <text x="370" y="147" text-anchor="middle" font-size="8" font-family="monospace" fill="#334155">P0 [0,1,2..]  P1 [0,1..]  P2</text>
+                <text x="370" y="179" text-anchor="middle" font-size="8" font-weight="700" fill="#92400e">• Disk persistence + Offset replay</text>
+                <text x="370" y="195" text-anchor="middle" font-size="8" font-weight="700" fill="#92400e">• Max Active Consumers = #Partitions!</text>
+
+                <!-- Arrow Kafka -> Spark -->
+                <path d="M490 148 L513 148" stroke="#0f172a" stroke-width="2.2" marker-end="url(#aparr)"/>
+
+                <!-- Box 3: Spark -->
+                <rect x="515" y="84" width="235" height="130" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="632" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">3. Apache Spark (Engine)</text>
+                <rect x="529" y="116" width="207" height="46" rx="5" fill="#ffffff" stroke="#3b82f6"/>
+                <text x="632" y="132" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8">Driver → Parallel Executors</text>
+                <text x="632" y="147" text-anchor="middle" font-size="8" fill="#334155">In-RAM RDD / DataFrame / Catalyst</text>
+                <text x="632" y="179" text-anchor="middle" font-size="8" font-weight="700" fill="#1e3a8a">• 10–100× faster than MapReduce</text>
+                <text x="632" y="195" text-anchor="middle" font-size="8" font-weight="700" fill="#1e3a8a">• Lazy Evaluation until Action runs</text>
+
+                <defs>
+                  <marker id="aparr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f172a"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 5.1 — How the four Apache tools collaborate without overlapping roles: NiFi routes, Kafka buffers streams, Spark crunches data in RAM, and Airflow orchestrates DAG workflows.</div>
+            </div>
+
+            <h3>4. Highlighted Rule Block — Kafka Concurrency &amp; Spark Lazy Execution</h3>
+            <div class="formula">
+              Kafka Consumer Group Concurrency Rule: &nbsp; Active Consumers = min(Topic Partitions P, Consumers in Group C)<br />
+              Idle Consumers (Wasted Workers): &nbsp; Idle = max(0, C − P) &nbsp;&nbsp;(Add more Partitions to scale beyond P!)<br />
+              Spark Execution Law: &nbsp; Transformations (filter, map, select) = LAZY &nbsp;|&nbsp; Actions (count, show, write) = TRIGGER!<br /><br />
+              <strong>In Simple Words:</strong> Inside one checkout line team, two cashiers CANNOT ring up the exact same single queue lane (<code>Partition</code>) simultaneously! Having 6 consumers read a 4-partition Kafka topic leaves 2 consumers completely idle! And Spark skips running filter steps individually—combining them into one optimized sweep only when <code>.count()</code> or <code>.write()</code> arrives!
+            </div>
+
+            <h3>5. Solved Traces (E5.1 – E5.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E5.1 — Apache Kafka Consumer Group Partition Parallelism Trace</summary>
+              <div class="solved-problem"><strong>Given:</strong> A Kafka Topic <code>"clicks"</code> has <code>P = 4 partitions</code> (<code>P₀, P₁, P₂, P₃</code>). Compute partition assignments and identify any idle workers for three separate Consumer Groups: Group A (<code>2</code> consumers), Group B (<code>4</code> consumers), and Group C (<code>6</code> consumers).</div>
+              <div class="step">
+                <strong>Step-by-step trace:</strong>
+                <span class="step-line">1. <strong>Rule Reminder:</strong> Within ANY single Consumer Group, each Partition maps to at most <strong>ONE active consumer</strong> (preventing duplicate reads while preserving message order per partition). Multiple *separate* Consumer Groups still each receive all 4 partitions independently!</span>
+                <span class="step-line">2. <strong>Group A (<code>C = 2</code> consumers):</strong> Consumer 1 handles <code>{P₀, P₁}</code>, Consumer 2 handles <code>{P₂, P₃}</code> → <strong><code>2</code> active (2 partitions each), <code>0</code> idle</strong>.</span>
+                <span class="step-line">3. <strong>Group B (<code>C = 4</code> consumers):</strong> Balanced 1-to-1 ratio! Each consumer handles exactly <code>1</code> partition → <strong><code>4</code> active, <code>0</code> idle</strong> (peak throughput for P=4!).</span>
+                <span class="step-line">4. <strong>Group C (<code>C = 6</code> consumers):</strong> Active = <code>min(4, 6) = <strong>4 consumers</strong></code> (each taking 1 partition). Remaining <code>6 − 4 = <strong>2 consumers sit completely IDLE</strong></code> waiting purely as warm backups!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Group A → 2 parts/worker | Group B → 1 part/worker (Optimal) | Group C → 4 active, 2 IDLE!</div>
+                <div>Verification: Checked via min/max rules in verify_dsa_u5.py: idle=2 ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E5.2 — Apache Spark Lazy DAG Plan + Airflow DAG Dependency Trace</summary>
+              <div class="solved-problem"><strong>Scenario:</strong> Trace two workflows: (a) A PySpark script runs: Line 1 <code>df = spark.read.parquet("s3://logs")</code>, Line 2 <code>errs = df.filter("code == 500")</code>, Line 3 <code>cnt = errs.count()</code>. Identify which lines actually touch disk/CPU immediately. (b) An Airflow engineer writes <code>extract &gt;&gt; clean &gt;&gt; spark_agg &gt;&gt; notify</code>; if <code>spark_agg</code> fails after <code>clean</code> succeeds, explain what Airflow does next vs creating a cycle <code>notify &gt;&gt; extract</code>.</div>
+              <div class="step">
+                <strong>Stepwise trace:</strong>
+                <span class="step-line">1. <strong>(a) Spark Lazy Evaluation:</strong> Lines 1 &amp; 2 build ONLY a logical recipe (DAG lineage) in Driver memory—zero bytes read from S3 yet! Line 3 calls an <strong>Action</strong> (<code>.count()</code>), prompting Spark's <strong>Catalyst Optimizer</strong> to push the <code>code == 500</code> filter straight down into Parquet Row-Group metadata reads (Predicate Pushdown!) and run everything in a single fast pass across Executors!</span>
+                <span class="step-line">2. <strong>(b) Airflow DAG Orchestration:</strong> If <code>spark_agg</code> fails, Airflow marks <code>extract</code> &amp; <code>clean</code> as <code>SUCCESS</code>, skips downstream <code>notify</code> (<code>UPSTREAM_FAILED</code>), and retries ONLY <code>spark_agg</code> (or resumes cleanly from there once fixed!). Adding <code>notify &gt;&gt; extract</code> creates a forbidden circular cycle—Airflow immediately rejects the file with a <code>CycleDetected</code> error because DAGs must stay strictly <strong>Acyclic</strong>!</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: Spark executes ONLY on Action line 3 (.count()) | Airflow retries failed node cleanly &amp; blocks Cycles!</div>
+                <div>Check: Validates Spark Transformations vs Actions + DAG Acyclic rule ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 5)</span>
+              Expect 10-mark questions asking: <em>"Explain Apache NiFi, Kafka, Spark, and Airflow—architecture, use cases, and comparison."</em> Draw <strong>Fig 5.1</strong> clearly, contrast their roles (Route vs Buffer vs Compute vs Schedule), explain Spark's <strong>RAM DAG vs MapReduce disk</strong>, and include the 4-tool comparison matrix right below!
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes</span>
+              <span class="step-line">• Running heavy multi-gigabyte Pandas merges inside Airflow Python workers—Airflow is strictly a lightweight <strong>Scheduler/Trigger</strong>, whereas Spark handles massive data crunching!</span>
+              <span class="step-line">• Confusing Apache Kafka with Apache NiFi—Kafka is a high-throughput distributed event log (data bus), while NiFi is a visual flow router connecting endpoints with FlowFile provenance.</span>
+            </div>
+
+            <h3>6. Master Comparison Table — NiFi vs. Kafka vs. Spark vs. Airflow</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Tool</th><th>Primary Role ("What It Is")</th><th>Core Abstraction</th><th>When To Use</th><th>What NOT To Do</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Apache NiFi</strong></td><td>Visual Ingestion &amp; Flow Router</td><td><code>FlowFile</code>, Processor, Provenance</td><td>Collecting IoT/HTTP/FTP feeds &amp; routing securely</td><td>Don't run heavy distributed joins or ML training inside NiFi!</td></tr>
+                  <tr><td><strong>Apache Kafka</strong></td><td>Distributed Event Streaming Bus</td><td>Topics, Partitions, Offsets, Consumer Groups</td><td>Decoupling fast event producers &amp; replayable streams</td><td>Don't treat Kafka like an ad-hoc SQL reporting query DB!</td></tr>
+                  <tr><td><strong>Apache Spark</strong></td><td>Distributed Big-Data Compute Engine</td><td>Driver/Executors, <code>RDD</code>, DataFrames, Catalyst</td><td>TB-scale ETL cleaning, Joins, Streaming &amp; MLlib</td><td>Don't use Spark for sub-millisecond single-row user lookups!</td></tr>
+                  <tr><td><strong>Apache Airflow</strong></td><td>Batch Workflow Orchestrator</td><td>Python <code>DAGs</code>, Operators, Tasks</td><td>Scheduling order, retries, SLAs &amp; backfills</td><td>Don't pass 50 GB datasets through Airflow XCom or workers!</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: UNIT 5 PRINTABLE CHEAT SHEET + RUNNABLE CODE
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: Unit 5 Printable Revision Cheat Sheet &amp; Verified Code</span>
+              <div class="title-meta">
+                <span class="marks-note">One-Page Exam Snapshot</span>
+              </div>
+            </div>
+
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>1. Architecture &amp; Medallion</h4>
+                <span class="step-line"><strong>Warehouse:</strong> Schema-on-Write; <strong>Lake:</strong> Schema-on-Read (risk Swamp!).</span>
+                <span class="step-line"><strong>Lakehouse:</strong> Delta/Iceberg ACID atop Parquet Lake.</span>
+                <span class="step-line"><strong>Lambda:</strong> Batch+Speed (2 codebases); <strong>Kappa:</strong> 1 stream replay log.</span>
+              </div>
+              <div class="cheat-card">
+                <h4>2. ETL vs. ELT &amp; Reliability</h4>
+                <span class="step-line"><strong>ETL:</strong> Scrub before load (PII safety); <strong>ELT:</strong> Load raw → transform elastic.</span>
+                <span class="step-line">Sequential time = <code>T_E + T_T + T_L</code>; bottleneck = slowest rate.</span>
+                <span class="step-line"><strong>Idempotency:</strong> Retries never create duplicates (Partition overwrite/MERGE).</span>
+              </div>
+              <div class="cheat-card">
+                <h4>3. Streaming &amp; Windows</h4>
+                <span class="step-line"><strong>Event Time</strong> ≠ <strong>Processing Time</strong> → <strong>Watermarks</strong> wait for late data.</span>
+                <span class="step-line"><strong>Tumbling</strong> (fixed gap-free), <strong>Sliding</strong> (<code>Size/Slide</code> overlap), <strong>Session</strong> (idle gap).</span>
+                <span class="step-line">At-Most-Once / At-Least-Once / Exactly-Once + Backpressure queues.</span>
+              </div>
+              <div class="cheat-card">
+                <h4>4. Tracking Change (CDC &amp; SCD)</h4>
+                <span class="step-line"><strong>Log CDC (Debezium/WAL):</strong> Captures Ins/Upd/Del without table locks.</span>
+                <span class="step-line"><strong>SCD1:</strong> Overwrite (no history); <strong>SCD2:</strong> New row + Surrogate Key + <code>is_current</code>.</span>
+                <span class="step-line"><strong>SCD3:</strong> Extra <code>prev_col</code> (1 step); <strong>SCD0:</strong> Never update.</span>
+              </div>
+              <div class="cheat-card">
+                <h4>5. Apache NiFi &amp; Kafka</h4>
+                <span class="step-line"><strong>NiFi:</strong> Visual FlowFile routing, Backpressure, Provenance lineage.</span>
+                <span class="step-line"><strong>Kafka:</strong> Partitioned immutable log + replication <code>RF</code> + replayable Offsets.</span>
+                <span class="step-line">Max active consumers per group = <code>Topic Partitions P</code>!</span>
+              </div>
+              <div class="cheat-card">
+                <h4>6. Apache Spark &amp; Airflow</h4>
+                <span class="step-line"><strong>Spark:</strong> In-RAM DAG 10–100× &gt; MapReduce; Lazy Transformations until Action.</span>
+                <span class="step-line"><strong>Airflow:</strong> Python <code>DAG</code> Orchestrator ("Conductor, NOT Compute Engine!").</span>
+                <span class="step-line">Cluster disk = <code>MB/s × 604800s × RF</code> for 7-day replication.</span>
+              </div>
+            </div>
+
+            <h3>Verified Runnable Reference Check (Python 3 — Verified Matching Unit 5 Calculations)</h3>
+            <div class="code-wrap">
+              <div class="code-head">
+                <span>verify_dsa_unit5.py (Pipeline SLA, Kafka Disk, CDC Savings &amp; Partition Allocation)</span>
+                <button class="btn copy-code-btn" type="button" style="padding:0.2rem 0.55rem; font-size:0.75rem;">Copy Code</button>
+              </div>
+              <pre><code># E2.1: 120 GB (120,000 MB) Sequential ETL Duration &amp; Bottleneck
+vol_mb = 120_000
+t_min = sum(vol_mb / rate / 60 for rate in (100, 50, 200))
+print(f"E2.1 Total ETL Time={t_min:.1f} min | Bottleneck={min(100, 50, 200)} MB/s")
+
+# E3.2: 10,000 ev/s @ 500 B -> 7 days (604,800s) with Replication Factor RF=3
+mb_s = (10_000 * 500) / 1e6
+raw_tb = (mb_s * 604_800) / 1e6
+print(f"E3.2 Rate={mb_s} MB/s | 7d Raw={raw_tb:.3f} TB | RF=3 Disk={raw_tb*3:.3f} TB")
+
+# E4.2 &amp; E5.1: CDC bandwidth speedup &amp; Kafka Consumer Group Idle Count
+cdc_gain = (100_000_000 * 200) / (50_000 * 200)
+idle = max(0, 6 - 4)  # 6 consumers reading 4 partitions
+print(f"E4.2 CDC Reduction={cdc_gain:.0f}x | E5.1 Idle Consumers={idle}")</code></pre>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: PRACTICE PROBLEMS (HIDDEN ANSWERS)
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Practice Problems (Test Yourself Step by Step)</span>
+              <div class="title-meta">
+                <span class="marks-note">6 Quantitative &amp; Engineering Problems</span>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P1 (Stream Ingestion &amp; Hourly Sizing):</strong> A sensor fleet generates <code>2,000 events/sec</code> averaging <code>250 Bytes/event</code>. Compute write speed in <code>MB/s</code> and uncompressed storage accumulated in <code>1 hour (3,600 seconds)</code> in <code>GB</code> (<code>1 MB = 10⁶ B</code>, <code>1 GB = 10⁹ B</code>).<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau5-pa1" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau5-pa1">
+                Byte rate = <code>2,000 × 250 = 500,000 B/s = <strong>0.50 MB/s</strong></code>. In 1 hour: <code>500,000 × 3,600 = 1,800,000,000 B = <strong>1.80 GB/hour</strong></code>!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P2 (ETL Stage Timing &amp; Bottleneck):</strong> Processing <code>60 GB</code> (<code>60,000 MB</code>) sequentially runs Extract at <code>150 MB/s</code>, Transform at <code>60 MB/s</code>, and Load at <code>100 MB/s</code>. Compute each stage time in seconds, total sequential seconds, and name the bottleneck stage.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau5-pa2" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau5-pa2">
+                Extract = <code>60,000/150 = <strong>400 s</strong></code>; Transform = <code>60,000/60 = <strong>1,000 s (Bottleneck!)</strong></code>; Load = <code>60,000/100 = <strong>600 s</strong></code> → Total = <code><strong>2,000 seconds</strong></code>!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P3 (Sliding Window &amp; Backpressure Burst):</strong> A Sliding Window has <code>Size = 12 min</code> and <code>Slide = 3 min</code>. How many windows capture any given event? Also, if producer traffic outpaces consumer capacity by <code>+200 events/sec</code> for <code>30 seconds</code>, how many events wait inside the queue?<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau5-pa3" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau5-pa3">
+                Windows per event = <code>12 / 3 = <strong>4 windows</strong></code>. Backpressure backlog = <code>200 × 30 = <strong>6,000 queued messages</strong></code>!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P4 (SCD Type 1 vs. SCD Type 2 Row Growth):</strong> A single customer originally lives in <code>Delhi</code>, moves later to <code>Pune</code>, and moves again to <code>Bengaluru</code>. Compare total rows stored for that customer in the Dimension table under SCD Type 1 vs. SCD Type 2.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau5-pa4" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau5-pa4">
+                <strong>SCD Type 1:</strong> Overwrites in place → <strong><code>1 row</code></strong> (Bengaluru only). | <strong>SCD Type 2:</strong> Appends versioned rows → <strong><code>3 rows</code></strong> (Delhi inactive, Pune inactive, Bengaluru <code>is_current=True</code>)!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P5 (CDC Incremental Bandwidth Savings):</strong> A table has <code>40,000,000</code> total rows (same byte size per row), and <code>80,000</code> rows change each night. By what exact multiplier factor does Log-Based CDC cut daily transfer compared to a full reload?<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau5-pa5" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau5-pa5">
+                <code>40,000,000 / 80,000 = <strong>500× reduction</strong></code> (only 0.2% of the table moves over the network!).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P6 (Kafka Partitions &amp; Consumer Group Scaling):</strong> A Kafka Topic has <code>P = 6 partitions</code>. An engineer launches <code>9 consumers</code> inside a single Consumer Group hoping for faster reads. How many consumers actively read messages, and how many sit idle?<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau5-pa6" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau5-pa6">
+                Max parallel consumers = <code>min(6, 9) = <strong>6 active consumers</strong></code> (1 partition each), leaving <code>9 − 6 = <strong>3 completely IDLE consumers</strong></code>!
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: 10-MARK EXAM QUESTION BANK (18 COLLAPSIBLE SCAFFOLDS)
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: Exam Question Bank (18 × 10-Mark Answer Scaffolds)</span>
+              <div class="title-meta">
+                <span class="marks-note">18 Model Scaffolds</span>
+              </div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Compare OLTP Databases, Data Warehouses, Data Lakes, and Data Lakehouses covering Schema-on-Write vs. Schema-on-Read.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Definitions &amp; 4-tier Evolution (3M), Draw <strong>Fig 1.1A Medallion Lakehouse</strong> (3M), Storage Comparison Matrix + avoiding Data Swamps (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M): Distinguish Lambda Architecture and Kappa Architecture for big-data processing with diagrams and a trade-off case.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 1.1B &amp; C</strong> (Batch/Speed/Serving vs Immutable Replay Stream) (4M), Dual-codebase pain vs Single stream replay trace <code>E1.2</code> (4M), When Lambda still fits (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Explain the Bronze–Silver–Gold Medallion Architecture and its role inside modern Cloud Data Engineering.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Role of each zone (Raw Immutable Bronze → Clean Silver → Curated Gold) (4M), Draw <strong>Fig 1.1A</strong> (3M), Replayability, ACID Delta/Iceberg &amp; BI consumption (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M): Compare ETL vs. ELT pipelines thoroughly. Explain why Staging and PII Masking keep ETL relevant.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Step order definitions (2M), Draw <strong>Fig 2.1 ETL vs ELT</strong> (3M), 5-factor comparison table + Banking/DPDP PII compliance reason (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M — Numerical): Given stage volumes and bandwidths, compute Sequential ETL completion time, SLA bottleneck, and explain Idempotent recovery.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Formulas &amp; SLA rule (2M), Stage times <code>20m + 40m + 10m = 70m</code> &amp; bottleneck <code>50 MB/s</code> from <code>E2.1</code> (4M), Idempotency crash proof <code>E2.2</code> (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Compare Batch vs. Streaming processing. Explain Event Time, Processing Time, Watermarks, and Backpressure.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Bounded vs Unbounded definition (2M), Draw <strong>Fig 3.1B Late-Arrival Clock</strong> (3M), Subway/Mobile lag example + Watermark threshold + Backpressure queue check <code>E3.1</code> (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M — Numerical): Explain Tumbling, Sliding, and Session Windows alongside Delivery Guarantees (At-Most, At-Least, Exactly-Once).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 3.1A 3 Windows</strong> (3M), Overlap factor <code>Size / Slide = 5</code> numerical <code>E3.1</code> (3M), Delivery Guarantee table &amp; financial UPI choice (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M — Numerical): Size a 7-day Fault-Tolerant Streaming Cluster storage given event rate, record size, and Replication Factor RF = 3.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Throughput &amp; Retention formulas (3M), Full worked derivation from <code>E3.2</code> (<code>5 MB/s → 3.024 TB raw → 9.072 TB total</code>) (5M), Compression/Retention trade-offs (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): What is Change Data Capture (CDC)? Compare Timestamp Polling, Trigger-Based, and Log-Based (WAL/Binlog) CDC.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 4.1A WAL Debezium flow</strong> (3M), Compare all 3 methods (DB lock overhead + hard Delete capture) (4M), Quantify <code>2,000×</code> reduction via <code>E4.2</code> (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M — Applied Trace): Define Slowly Changing Dimensions (SCD Types 0–4) and trace a multi-city move across Types 1, 2, and 3.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> SCD 0–4 definitions &amp; comparison table (4M), Draw <strong>Fig 4.1B &amp; C</strong> (3M), Full 3-row Surrogate Key &amp; <code>is_current</code> trace from <code>E4.1</code> (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Explain Apache NiFi architecture—FlowFiles, Processors, Connections, Backpressure, and Data Provenance.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Visual routing philosophy &amp; Draw <strong>Fig 5.1 Panel 1</strong> (3M), FlowFile Anatomy (Attributes vs Content) + Processors &amp; Queues (4M), Data Provenance lineage &amp; when NOT to replace Spark (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M — Numerical): Explain Apache Kafka architecture (Producers, Topics, Partitions, Brokers, Offsets, RF) and trace Consumer Group Parallelism.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 5.1 Panel 2</strong> &amp; commit-log persistence vs traditional queues (4M), Work out Group A/B/C idle worker trace <code>E5.1</code> (4M), KRaft &amp; Offset replay advantage (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Why does Apache Spark outperform Hadoop MapReduce? Explain Driver/Executors, RDD/DataFrame, Catalyst, and Lazy Evaluation.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> RAM DAG vs disk-shuffle bottleneck (3M), Draw <strong>Fig 5.1 Panel 3</strong> (2M), Lazy Transformations vs Actions code trace <code>E5.2a</code> (3M), Spark Structured Streaming overview (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M): Introduce Apache Airflow—DAGs-as-code, Operators, Scheduler, Retries, Backfilling, and the "Conductor Not Engine" rule.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 5.1 Top Conductor Bar</strong> (3M), DAG Acyclic requirement + failure recovery trace <code>E5.2b</code> (4M), Operators &amp; avoiding Airflow memory overload (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M): Contrast Apache NiFi, Kafka, Spark, and Airflow across Role, Abstraction, Execution Model, and Anti-Patterns.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Factory analogy + Draw <strong>Fig 5.1 End-to-End Flow</strong> (4M), Complete 4-Tool Comparison Table (Part 5 Section 6) (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M): Explain how Log-Based CDC + Kafka + Spark + SCD Type 2 work together to prevent lost historical warehouse revenue.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Event stream capture via WAL/Debezium into Kafka (3M), Spark idempotent <code>MERGE</code> updating expired rows cleanly (4M), Fact table joining via Surrogate Keys (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q17 (10M — Numerical): Combined Pipeline Engineering Numerical covering Ingestion Volume, Bottleneck Speed, CDC Gain, and Partition Sizing.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Formulas (2M), Daily ingestion volume <code>E0</code> (<code>172.8 GB/day</code>) + ETL bottleneck <code>E2.1</code> (4M), Stream RF=3 retention <code>E3.2</code> + Kafka Consumer scaling <code>E5.1</code> (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q18 (10M — Architecture Design): Design a Scalable Real-Time E-Commerce Data Platform serving live Fraud Alerts and daily BI Executive Dashboards.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Ingestion (NiFi + Debezium CDC → Kafka Partitions) (3M), Compute (Spark Structured Streaming 5-min Sliding fraud + Nightly Medallion Silver/Gold Merge with SCD2) (4M), Orchestration &amp; Serving (Airflow DAG SLAs + Lakehouse + Power BI/Tableau from Unit 4) (3M).</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: COMPREHENSIVE UNIT 5 QUIZ (BEHIND START BUTTON)
+               ============================================================== -->
+          <section class="quiz-card" id="part-9">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 9: Unit 5 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 conceptual MCQs + 8 fresh verified numericals = 33 questions (hidden until clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-unit-5">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:56ch; margin:0 auto 1rem;">
+                Test complete Unit 5 readiness: Warehouse vs Lake vs Lakehouse, Lambda vs Kappa, ETL vs ELT &amp; Idempotency, Stream Windows &amp; Guarantees, CDC &amp; SCD Types 0–4, and Apache NiFi, Kafka, Spark &amp; Airflow!
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 5 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">↑ Top</a>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. Theme Sync (Dark default if unset; shared cns_theme token) */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      const sidebar = document.getElementById("sidebar");
+      const menuBtn = document.getElementById("menuBtn");
+
+      function setTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        themeBtn.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
+        try { localStorage.setItem("cns_theme", mode); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem("cns_theme");
+        if (saved === "light" || saved === "dark") setTheme(saved);
+        else setTheme("dark");
+      } catch (_) {
+        setTheme("dark");
+      }
+
+      themeBtn.addEventListener("click", () => {
+        setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+      sidebar.addEventListener("click", (e) => {
+        if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
+          sidebar.classList.remove("open");
+        }
+      });
+
+      /* 2. Active Scroll-Spy */
+      const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+      const targets = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                const match = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
+                if (match) match.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script>
+  <script src="assets/unit5-interactive.js"></script>
+</body>
+</html>
