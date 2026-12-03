@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Unit 4 — Analytics Methods, 17 Chart Types, Power BI &amp; Tableau</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
+
+      --hero: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      --sidebar-w: 288px;
+      --topbar-h: 56px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+
+      --blue: #60a5fa;
+      --blue-bg: rgba(37, 99, 235, 0.14);
+      --blue-border: rgba(96, 165, 250, 0.35);
+
+      --teal: #2dd4bf;
+      --teal-bg: rgba(20, 184, 166, 0.13);
+      --teal-border: rgba(45, 212, 191, 0.3);
+
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(251, 191, 36, 0.3);
+
+      --green: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(52, 211, 153, 0.32);
+
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(248, 113, 113, 0.32);
+
+      --purple: #a78bfa;
+      --purple-bg: rgba(139, 92, 246, 0.14);
+      --purple-border: rgba(167, 139, 250, 0.35);
+
+      --hero: linear-gradient(135deg, #020617 0%, #172554 55%, #1e40af 100%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 20px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 0.55rem; line-height: 1.32; color: var(--text); }
+    p { margin: 0 0 0.85rem; color: var(--text-soft); }
+    ul, ol { margin: 0.35rem 0 1rem; padding-left: 1.45rem; color: var(--text-soft); }
+    li { margin-bottom: 0.45rem; }
+
+    code, .math {
+      font-family: var(--mono);
+      font-size: 0.89em;
+      background: var(--subtle);
+      color: var(--blue);
+      padding: 0.1rem 0.38rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .formula {
+      font-family: var(--mono);
+      font-size: 0.93rem;
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--blue-border);
+      border-left: 4px solid var(--blue);
+      padding: 0.85rem 1.05rem;
+      border-radius: 7px;
+      margin: 0.75rem 0 1rem;
+      overflow-x: auto;
+      line-height: 1.78;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8rem 0 1.25rem;
+      font-size: 0.91rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.56rem 0.76rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .table-scroll { overflow-x: auto; margin-bottom: 0.7rem; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      background: var(--hero);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.82rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: var(--blue); }
+    .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-primary:hover { background: var(--blue); filter: brightness(1.08); }
+    .menu-btn { display: none; }
+
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: var(--topbar-h);
+      bottom: 0;
+      left: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.9rem 2rem;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-group-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0.6rem 0.5rem 0.4rem;
+    }
+
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.4rem 0.62rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      margin-bottom: 0.12rem;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover { background: var(--subtle); color: var(--blue); }
+    .nav-link.active { background: var(--blue-bg); color: var(--blue); font-weight: 700; border-left-color: var(--blue); }
+    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.38rem; }
+
+    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.8rem 2rem 4.5rem; }
+    .container { max-width: 890px; margin: 0 auto; }
+
+    .crumb-bar {
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .unit-super-heading {
+      background: var(--hero);
+      color: #fff;
+      border-radius: 14px;
+      padding: 1.85rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .unit-label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .unit-super-heading h1 { color: #fff; font-size: clamp(1.48rem, 2.6vw, 2rem); margin-bottom: 0.45rem; }
+    .unit-super-heading p { color: rgba(248, 250, 252, 0.92); margin-bottom: 1rem; font-size: 0.95rem; }
+
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+    .jump-chip {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .jump-chip:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .topic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.7rem 1.85rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .topic-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.05rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .marks-note {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+    }
+
+    .topic h3 { font-size: 1.08rem; margin-top: 1.45rem; margin-bottom: 0.5rem; color: var(--text); }
+    .topic h4 { font-size: 0.98rem; margin-top: 1rem; margin-bottom: 0.35rem; color: var(--blue); }
+
+    .callout {
+      border-radius: 8px;
+      padding: 0.92rem 1.1rem;
+      margin: 0.95rem 0 1.15rem;
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+    }
+
+    .callout-head {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.3rem;
+    }
+
+    .simple-box { background: var(--teal-bg); border-color: var(--teal-border); border-left-color: var(--teal); }
+    .simple-box .callout-head { color: var(--teal); }
+    .def-box, .remember-box { background: var(--purple-bg); border-color: var(--purple-border); border-left-color: var(--purple); }
+    .def-box .callout-head, .remember-box .callout-head { color: var(--purple); }
+    .exam-box { background: var(--amber-bg); border-color: var(--amber-border); border-left-color: var(--amber); }
+    .exam-box .callout-head { color: var(--amber); }
+    .mistake-box { background: var(--red-bg); border-color: var(--red-border); border-left-color: var(--red); }
+    .mistake-box .callout-head { color: var(--red); }
+    .check-box { background: var(--green-bg); border-color: var(--green-border); border-left-color: var(--green); }
+    .check-box .callout-head { color: var(--green); }
+
+    .diagram {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem;
+      margin: 0.95rem 0 1.2rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram svg {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 0.35rem;
+    }
+
+    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.45rem; font-weight: 600; }
+
+    details.solved-box {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 1.15rem 0;
+    }
+
+    details.solved-box summary.solved-head {
+      font-weight: 800;
+      color: var(--blue);
+      font-size: 0.98rem;
+      cursor: pointer;
+      list-style-position: inside;
+      margin-bottom: 0.55rem;
+    }
+
+    .solved-problem {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.78rem 0.98rem;
+      margin: 0.55rem 0 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .step {
+      margin-bottom: 0.75rem;
+      padding-left: 0.88rem;
+      border-left: 2px solid var(--blue-border);
+      line-height: 1.82;
+    }
+
+    .step-line { display: block; margin: 0.22rem 0; }
+
+    .final-ans {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.95rem;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: 7px;
+      font-weight: 700;
+      color: var(--green);
+      line-height: 1.8;
+    }
+
+    .code-wrap {
+      position: relative;
+      margin: 0.8rem 0 1.1rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.38rem 0.8rem;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      color: #93c5fd;
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+    .cheat-card { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.9rem 1.05rem; font-size: 0.89rem; }
+    .cheat-card h4 { margin-top: 0; font-size: 0.95rem; color: var(--blue); }
+
+    .practice-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 1rem 1.15rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .practice-ans { display: none; margin-top: 0.7rem; padding: 0.75rem 0.9rem; background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 7px; font-size: 0.92rem; }
+    .practice-ans.is-revealed { display: block; }
+
+    details.scaffold-card { border: 1px solid var(--border-strong); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.85rem; background: var(--bg); }
+    details.scaffold-card summary { font-weight: 800; color: var(--text); cursor: pointer; font-size: 0.98rem; }
+    .scaffold-list { margin: 0.6rem 0 0; padding-left: 1.35rem; font-size: 0.92rem; }
+
+    .quiz-card { background: var(--surface); border: 2px solid var(--blue-border); border-radius: 12px; padding: 1.65rem 1.8rem; margin-top: 2rem; }
+    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.85rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
+    .score-badge { font-family: var(--mono); font-weight: 800; font-size: 0.88rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .quiz-start-panel { text-align: center; padding: 2rem 1.25rem; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 10px; }
+    .is-hidden { display: none !important; }
+    .q-block { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.1rem; margin-bottom: 1rem; background: var(--bg); }
+    .q-block.is-right { background: var(--green-bg); border-color: var(--green-border); }
+    .q-block.is-wrong { background: var(--red-bg); border-color: var(--red-border); }
+    .q-text { font-weight: 700; margin-bottom: 0.65rem; color: var(--text); }
+    .q-opts { display: flex; flex-direction: column; gap: 0.4rem; }
+    .q-opt { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.48rem 0.7rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+    .q-opt:hover { border-color: var(--blue); }
+    .q-opt input { margin-top: 0.25rem; accent-color: var(--blue); }
+    .q-input { width: 230px; max-width: 100%; padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 0.95rem; }
+    .q-hint { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; background: var(--amber-bg); border: 1px solid var(--amber-border); font-size: 0.87rem; display: none; }
+    .q-hint.show { display: block; }
+    .q-feedback { margin-top: 0.65rem; padding: 0.6rem 0.8rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 0.9rem; display: none; }
+    .q-feedback.show { display: block; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+
+    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+    @media (max-width: 920px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
+      .content { margin-left: 0; padding: 1.2rem 1rem 4rem; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump, .crumb-bar, .quiz-start-panel { display: none !important; }
+      .content { margin-left: 0; padding: 0; }
+      .container { max-width: 100%; }
+      .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topic, details.solved-box, .quiz-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">☰ Parts</button>
+      <a href="../../index.html#branch/it" class="btn">← Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">DSA</span>
+        <span>Data Science &amp; Analytics (IT)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">☀️ Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 4 Table of Contents">
+      <div class="nav-group-title">Unit 4 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 4 Overview &amp; Roadmap</a></li>
+        <li><a class="nav-link" href="#part-0">Part 0: Prerequisite Refresher</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: Single &amp; Multi-Variate Analytics</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: Bar, Hist, Pareto, Line, Area, Pie</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: Scatter, Bubble, Box, Treemap, Sunburst</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: Waterfall, Funnel, Radar &amp; Stock</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: Power BI &amp; Tableau</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: Unit 4 Cheat Sheet &amp; Code</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Practice Problems (P1–P6)</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: 10-Mark Exam Bank (18 Qs)</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: Unit 4 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>›</span>
+            <a href="../../index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>›</span>
+            <a href="index.html?branch=it" style="color:var(--blue); text-decoration:none; font-weight:600;">DSA</a>
+            <span>›</span>
+            <strong style="color:var(--text);">Unit 4</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" href="unit-1.html?branch=it">U1: Data &amp; Storage</a>
+            <a class="btn" href="unit-2.html?branch=it">U2: Business, Sources &amp; DoE</a>
+            <a class="btn" href="unit-3.html?branch=it">U3: Wrangling, Anomalies &amp; Python</a>
+            <a class="btn btn-primary" href="unit-4.html?branch=it">U4: Visualization, Charts &amp; BI</a>
+            <a class="btn" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="unit-4">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 4 • DATA ANALYTICS, 17 VISUALIZATION CHARTS &amp; ENTERPRISE BI PLATFORMS</span>
+            <h1>Single &amp; Multi-Variate Analytics, Chart Families, Power BI &amp; Tableau</h1>
+            <p>
+              <strong>Unit 4 Syllabus:</strong> Data Analytics &amp; Visualization – Single and Multi-variate methods. Data Visualization: Bar &amp; Column charts, Histograms &amp; Pareto charts, Line charts &amp; trend lines, Area charts, Pies &amp; Donuts, Scatter plots &amp; Bubble charts, Box &amp; Whisker charts, Tree Maps &amp; Sunbursts, Waterfall &amp; Funnel charts, Radar &amp; Stock charts. Introduction to PowerBI and Tableau.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-0">P0: Visual Bridge</a>
+              <a class="jump-chip" href="#part-1">P1: Uni/Multi-Variate</a>
+              <a class="jump-chip" href="#part-2">P2: Basic Charts</a>
+              <a class="jump-chip" href="#part-3">P3: Scatter/Box/Tree</a>
+              <a class="jump-chip" href="#part-4">P4: Waterfall/Stock</a>
+              <a class="jump-chip" href="#part-5">P5: PowerBI/Tableau</a>
+              <a class="jump-chip" href="#part-6">P6: Cheat Sheet</a>
+              <a class="jump-chip" href="#part-7">P7: Practice</a>
+              <a class="jump-chip" href="#part-8">P8: Exam Bank</a>
+              <a class="jump-chip" href="#part-9">P9: Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit Overview, Syllabus Mapping &amp; Consistent Notation</span>
+              <div class="title-meta">
+                <span class="marks-note">Analytics + 17 Charts + BI</span>
+              </div>
+            </div>
+
+            <div class="callout simple-box">
+              <span class="callout-head">How Unit 4 Fits Together (Simple Story)</span>
+              Unit 3 turned raw messy downloads into spotless tables inside Python. Now comes the art and science of turning clean numbers into instant human insight! First comes choosing the mathematical lens: inspecting <strong>one column alone</strong>, <strong>two columns together</strong>, or <strong>many columns at once</strong> (<strong>Part 1</strong>). Next, every major visualization chart earns a plain-English rulebook so a single glance picks the right tool—from simple <strong>Bars, Histograms, Pareto, Line, Area &amp; Donut charts</strong> (<strong>Part 2</strong>), to <strong>Scatter, Bubble, Box &amp; Whisker, Treemap &amp; Sunburst</strong> (<strong>Part 3</strong>), to specialized <strong>Waterfall, Funnel, Radar &amp; Stock Candlesticks</strong> (<strong>Part 4</strong>). Finally, Part 5 explains how industry teams publish live interactive dashboards in <strong>Power BI</strong> and <strong>Tableau</strong>!
+            </div>
+
+            <h3>Syllabus-to-Part Mapping &amp; Teaching Order</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Topic Covered</th><th>Syllabus Mapping</th><th>Examples</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 0</strong></td><td>Prerequisite Refresher (linking Units 2–3 + Visual Channels &amp; Baseline Lie)</td><td>Visual foundation bridge</td><td><code>E0</code></td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>Single-Variate (Univariate), Bivariate &amp; Multi-Variate Methods (Skew, Covariance, Pearson <code>r</code>, OLS Trendline)</td><td>Single and Multi-variate methods</td><td><code>E1.1</code>, <code>E1.2</code></td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Bar &amp; Column, Histograms &amp; Pareto (80/20), Line &amp; Trend lines, Area, Pies &amp; Donuts</td><td>First 8 visualization chart types</td><td><code>E2.1</code>, <code>E2.2</code></td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>Scatter Plots &amp; Bubble Charts (<code>r ∝ √Z</code>), Box &amp; Whisker, Tree Maps &amp; Sunbursts</td><td>Relationship, Spread &amp; Hierarchy charts</td><td><code>E3.1</code>, <code>E3.2</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Waterfall, Funnel, Radar &amp; Stock OHLC/Candlestick Charts + 17-Chart Master Matrix</td><td>Specialized Financial &amp; Pipeline charts</td><td><code>E4.1</code>, <code>E4.2</code></td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Introduction to Power BI (Power Query, Star Schema, DAX) &amp; Tableau (Blue/Green Pills, Shelves, LOD)</td><td>Introduction to PowerBI &amp; Tableau</td><td><code>E5.1</code>, <code>E5.2</code></td></tr>
+                  <tr><td><strong>Parts 6–9</strong></td><td>Cheat Sheet + Verified Python Code, 6 Practice Problems, 18 Exam Scaffolds &amp; 33-Q Quiz</td><td>Revision &amp; 10-Mark Exam Practice</td><td><code>P1–P6</code>, <code>Q1–Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout remember-box">
+              <span class="callout-head">Standard Symbols Used Throughout Unit 4</span>
+              <span class="step-line">• <strong>Univariate Stats:</strong> Sample Mean <code>x̄</code>, Median <code>Q₂</code>, Quartiles <code>Q₁, Q₃</code>, Interquartile Range <code>IQR = Q₃ − Q₁</code>.</span>
+              <span class="step-line">• <strong>Bivariate Relationship:</strong> Sample Covariance <code>Cov(X, Y)</code>, Pearson Correlation <code>r ∈ [−1, +1]</code>, Coefficient of Determination <code>R²</code>, OLS Line <code>ŷ = m·x + c</code>.</span>
+              <span class="step-line">• <strong>Chart Geometry:</strong> Pie/Donut Slice Angle <code>θ = (Part / Total) × 360°</code>; Bubble Area Scaling <code>r ∝ √Z</code>; Stock Candle <code>OHLC</code> (Open, High, Low, Close).</span>
+              <span class="step-line">• <strong>BI Terminology:</strong> Power BI <code>DAX</code> Measure vs. Column; Tableau Blue <strong>Discrete</strong> Header vs. Green <strong>Continuous</strong> Axis &amp; <code>LOD</code> expressions.</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 0: PREREQUISITE REFRESHER
+               ============================================================== -->
+          <article class="topic" id="part-0">
+            <div class="topic-title">
+              <span>Part 0: Prerequisite Refresher (Visual Encoding &amp; Misleading Charts)</span>
+              <div class="title-meta">
+                <span class="marks-note">Visual Perception Bridge (E0)</span>
+              </div>
+            </div>
+
+            <div class="callout simple-box">
+              <span class="callout-head">Plain-English Bridge</span>
+              Human eyes are not calibrated calculators! Reading bar heights sitting on a shared zero floor (<code>Position</code>) is almost effortless and super accurate. Estimating slice angles in a pie or judging the area of giant bubbles is much fuzzier. Choosing charts wisely simply means giving the human brain the cleanest visual ruler for each Unit 2 variable type (NOIR)!
+            </div>
+
+            <div class="callout remember-box">
+              <span class="callout-head">Quick Links Back to Units 2 &amp; 3</span>
+              <span class="step-line">• <a href="unit-2.html#part-5" style="color:var(--blue); font-weight:700;">Unit 2 Part 5 (NOIR Variable Types):</a> Nominal labels fit Bars/Pies/Treemaps; Continuous Ratio numbers fit Histograms, Scatter plots &amp; Box plots.</span>
+              <span class="step-line">• <a href="unit-3.html#part-2" style="color:var(--blue); font-weight:700;">Unit 3 Parts 1–2 &amp; 5 (Binning, Box Plots &amp; Matplotlib):</a> Histograms come directly from Equal-Width Binning; Box &amp; Whisker plots draw Tukey IQR Fences using Matplotlib's <code>fig, ax = plt.subplots()</code>!</span>
+            </div>
+
+            <div class="formula">
+              Cleveland–McGill Accuracy Order: &nbsp; Position (Common Scale) &gt; Length &gt; Angle / Slope &gt; Circle Area &gt; Color Shade<br />
+              Truncated Y-Axis Lie Factor: &nbsp; Perceived Bar Ratio = (Val_B − Baseline) / (Val_A − Baseline) &nbsp;&nbsp;(Must use Baseline = 0 for Bars!)<br /><br />
+              <strong>In Simple Words:</strong> Whenever a Bar or Column chart starts its Y-axis above zero (say at <code>95</code> instead of <code>0</code>), tiny differences get blown up visually into fake skyscrapers! Line charts showing tiny stock wobbles may zoom Y-axes safely, whereas Bar/Area charts MUST touch zero!
+            </div>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E0 — Detecting a Truncated Y-Axis Distortion in a Bar Chart</summary>
+              <div class="solved-problem"><strong>Given:</strong> Store A earned <code>₹100 Lakhs</code> and Store B earned <code>₹105 Lakhs</code>. Calculate the TRUE percentage lead, and compute the exaggerated visual bar-height ratio if a misleading Y-axis starts at <code>₹95 Lakhs</code> instead of <code>₹0</code>.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>True Mathematical Ratio:</strong> <code>105 / 100 = <strong>1.05×</strong></code> (Store B earned strictly <strong>5% more</strong>).</span>
+                <span class="step-line">2. <strong>Truncated Bar Heights (Baseline = 95):</strong> Store A visible height = <code>100 − 95 = 5 units</code>; Store B visible height = <code>105 − 95 = 10 units</code>.</span>
+                <span class="step-line">3. <strong>Visual Distortion Ratio:</strong> <code>10 / 5 = <strong>2.0× (100% taller visually!)</strong></code> — tricking readers into seeing double revenue from a tiny 5% edge!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: True Ratio = 1.05× (+5%) | Truncated Baseline Ratio = 2.0× (Fake Double Height!)</div>
+                <div>Verification: Checked via verify_dsa_u4.py: 105/100=1.05 vs (105-95)/(100-95)=2.0 ✓</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: SINGLE, BIVARIATE & MULTI-VARIATE ANALYTICS METHODS
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: Single-Variate, Bivariate &amp; Multi-Variate Analytics Methods</span>
+              <div class="title-meta">
+                <span class="marks-note">Core Math + 10M Derivations</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Suppose a cricket analyst studies match scorecards at three zoom levels. Inspecting <em>only</em> Virat's scores to find his average, spread, and occasional huge centuries is <strong>Single-Variate (Univariate)</strong> analysis. Comparing two columns together—<em>Overs Bowled vs. Runs Conceded</em>—to see whether they move together is <strong>Bivariate</strong> analysis. Studying <em>Pitch Type + Humidity + Strike Rate + Match Pressure</em> all at the same time to predict victory is <strong>Multi-Variate</strong> analysis!
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Single-Variate (Univariate) Analysis:</strong> Statistical examination of one single variable in isolation—describing its central tendency (Mean, Median, Mode), dispersion (Range, Variance, Std Dev, IQR), and distribution shape (Skewness &amp; Kurtosis).</span>
+              <span class="step-line">• <strong>Bivariate Analysis:</strong> Simultaneous examination of two variables <code>(X, Y)</code> to measure association, covariance, linear correlation (Pearson <code>r</code>), rank association (Spearman <code>ρ</code>), or group differences (Cross-tab / Box plot comparison).</span>
+              <span class="step-line">• <strong>Multi-Variate Analysis:</strong> Simultaneous modeling and visualization of three or more interacting variables—including Correlation Heatmaps, Multiple Linear Regression, Principal Component Analysis (PCA), Clustering (K-Means), Small Multiples, Bubble charts, and Radar charts.</span>
+              <span class="step-line">• <strong>Skewness &amp; Kurtosis:</strong> <strong>Skewness</strong> measures distribution asymmetry (Right/Positive Skew has long high tail so <code>Mean &gt; Median</code>; Left/Negative Skew has long low tail so <code>Mean &lt; Median</code>). <strong>Kurtosis</strong> measures tail heaviness / peak sharpness relative to a normal Bell Curve.</span>
+            </div>
+
+            <h3>3. Key Analytics Terms &amp; Selection Matrix</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Variable Count &amp; Types</th><th>Numerical Summary Method</th><th>Best Matching Chart Family</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1 Numeric (Univariate)</strong></td><td>Mean, Median, SD, IQR, Skewness, Kurtosis</td><td>Histogram, Box &amp; Whisker, Density Curve</td></tr>
+                  <tr><td><strong>1 Categorical (Univariate)</strong></td><td>Frequency Table, Counts, Mode, Percentage %</td><td>Bar/Column Chart, Pareto, Donut/Pie (≤ 5 groups)</td></tr>
+                  <tr><td><strong>2 Numeric (Bivariate)</strong></td><td>Covariance, Pearson <code>r</code>, Spearman <code>ρ</code>, OLS Trendline</td><td>Scatter Plot + Regression Line, Area/Line over time</td></tr>
+                  <tr><td><strong>1 Cat + 1 Num (Bivariate)</strong></td><td>Grouped Mean/Median, GroupBy Aggregation</td><td>Grouped Bar, Side-by-Side Box Plots</td></tr>
+                  <tr><td><strong>2 Categorical (Bivariate)</strong></td><td>Contingency / Cross-Tab Table, Chi-Square Test</td><td>Stacked / Grouped Column Chart, Mosaic Plot</td></tr>
+                  <tr><td><strong>3+ Vars (Multivariate)</strong></td><td>Correlation Matrix, Multiple Regression, PCA, Clusters</td><td>Bubble Chart, Heatmap, Faceted Small Multiples, Radar</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagram — Univariate Skewness Shapes &amp; Pearson Correlation r</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 220" width="740" height="215" role="img" aria-label="Univariate skewness tails vs Pearson correlation scatter patterns">
+                <!-- Left Panel: Skewness -->
+                <rect x="10" y="10" width="355" height="200" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+                <text x="187" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">A. Univariate Shape: Skewness (Tail Pulls Mean!)</text>
+
+                <!-- Left skew -->
+                <path d="M26,115 Q70,115 92,88 Q106,56 122,115" fill="#ddd6fe" stroke="#6d28d9" stroke-width="1.8"/>
+                <text x="74" y="132" text-anchor="middle" font-size="8.5" font-weight="800" fill="#5b21b6">Left Skew (Neg)</text>
+                <text x="74" y="145" text-anchor="middle" font-size="8" fill="#334155">Mean &lt; Med &lt; Mode</text>
+
+                <!-- Symmetric -->
+                <path d="M142,115 Q165,52 188,52 Q211,52 234,115" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/>
+                <line x1="188" y1="53" x2="188" y2="115" stroke="#047857" stroke-dasharray="3,2"/>
+                <text x="188" y="132" text-anchor="middle" font-size="8.5" font-weight="800" fill="#047857">Symmetric (Normal)</text>
+                <text x="188" y="145" text-anchor="middle" font-size="8" fill="#334155">Mean = Med = Mode</text>
+
+                <!-- Right skew -->
+                <path d="M252,115 Q268,56 282,88 Q304,115 348,115" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+                <text x="300" y="132" text-anchor="middle" font-size="8.5" font-weight="800" fill="#b91c1c">Right Skew (Pos)</text>
+                <text x="300" y="145" text-anchor="middle" font-size="8" fill="#334155">Mean &gt; Med &gt; Mode</text>
+
+                <text x="187" y="176" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">Memory trick: Extreme tail drags the Mean toward the tail!</text>
+                <text x="187" y="193" text-anchor="middle" font-size="8.2" fill="#475569">Skewed income/prices → always report Median &amp; IQR!</text>
+
+                <!-- Right Panel: Correlation Patterns -->
+                <rect x="380" y="10" width="370" height="200" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="565" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">B. Bivariate Correlation r Patterns</text>
+
+                <!-- r=+1 -->
+                <rect x="394" y="45" width="78" height="75" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+                <line x1="406" y1="108" x2="460" y2="56" stroke="#047857" stroke-width="2"/>
+                <circle cx="412" cy="102" r="2.8" fill="#047857"/><circle cx="433" cy="82" r="2.8" fill="#047857"/><circle cx="454" cy="62" r="2.8" fill="#047857"/>
+                <text x="433" y="134" text-anchor="middle" font-size="8.5" font-weight="800" fill="#047857">r ≈ +1</text>
+                <text x="433" y="146" text-anchor="middle" font-size="7.8" fill="#475569">Strong Pos</text>
+
+                <!-- r=-1 -->
+                <rect x="482" y="45" width="78" height="75" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+                <line x1="494" y1="56" x2="548" y2="108" stroke="#b91c1c" stroke-width="2"/>
+                <circle cx="500" cy="62" r="2.8" fill="#b91c1c"/><circle cx="521" cy="82" r="2.8" fill="#b91c1c"/><circle cx="542" cy="102" r="2.8" fill="#b91c1c"/>
+                <text x="521" y="134" text-anchor="middle" font-size="8.5" font-weight="800" fill="#b91c1c">r ≈ −1</text>
+                <text x="521" y="146" text-anchor="middle" font-size="7.8" fill="#475569">Strong Neg</text>
+
+                <!-- r=0 random -->
+                <rect x="570" y="45" width="78" height="75" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+                <circle cx="590" cy="65" r="2.5" fill="#64748b"/><circle cx="628" cy="70" r="2.5" fill="#64748b"/><circle cx="605" cy="100" r="2.5" fill="#64748b"/><circle cx="630" cy="98" r="2.5" fill="#64748b"/><circle cx="592" cy="90" r="2.5" fill="#64748b"/>
+                <text x="609" y="134" text-anchor="middle" font-size="8.5" font-weight="800" fill="#64748b">r ≈ 0</text>
+                <text x="609" y="146" text-anchor="middle" font-size="7.8" fill="#475569">No Link</text>
+
+                <!-- U-curve trap -->
+                <rect x="658" y="45" width="78" height="75" rx="4" fill="#fffbeb" stroke="#f59e0b"/>
+                <path d="M670,62 Q697,118 724,62" fill="none" stroke="#b45309" stroke-width="2"/>
+                <text x="697" y="134" text-anchor="middle" font-size="8.5" font-weight="800" fill="#b45309">U-Curve r ≈ 0!</text>
+                <text x="697" y="146" text-anchor="middle" font-size="7.8" fill="#b45309">Plot catches it!</text>
+
+                <text x="565" y="182" text-anchor="middle" font-size="8.4" font-weight="700" fill="#1e3a8a">ALWAYS draw a Scatter Plot—Pearson r detects ONLY straight-line patterns!</text>
+              </svg>
+              <div class="diagram-caption">Fig 1.1 — Univariate skewness pulls Mean toward the long tail (left); Bivariate scatter patterns show why r = 0 does NOT prove zero relationship (right).</div>
+            </div>
+
+            <h3>5. Step-by-Step Bivariate Correlation &amp; Trendline Algorithm</h3>
+            <ol>
+              <li><strong>Compute Means:</strong> Calculate <code>x̄</code> and <code>ȳ</code> across all <code>N</code> pairs.</li>
+              <li><strong>Find Deviations:</strong> Subtract means <code>dxᵢ = (xᵢ − x̄)</code> and <code>dyᵢ = (yᵢ − ȳ)</code>.</li>
+              <li><strong>Calculate Covariance &amp; Sums of Squares:</strong> Compute <code>Σ(dxᵢ · dyᵢ)</code>, <code>Σ(dxᵢ²)</code>, and <code>Σ(dyᵢ²)</code>; divide <code>Σ(dxᵢ · dyᵢ)</code> by <code>(N − 1)</code> for Sample Covariance.</li>
+              <li><strong>Normalize to Unitless Pearson <code>r</code>:</strong> Divide <code>Σ(dxᵢ · dyᵢ)</code> by <code>√[ Σ(dxᵢ²) · Σ(dyᵢ²) ]</code> so units (cm vs kg vs ₹) vanish completely!</li>
+              <li><strong>Fit OLS Regression Trendline:</strong> Compute slope <code>m = Σ(dxᵢ · dyᵢ) / Σ(dxᵢ²)</code> and intercept <code>c = ȳ − m · x̄</code>.</li>
+            </ol>
+
+            <h3>6. Highlighted Formula Block — Covariance, Pearson r &amp; OLS Trendline</h3>
+            <div class="formula">
+              Sample Covariance: &nbsp; Cov(X, Y) = [ Σ(xᵢ − x̄)(yᵢ − ȳ) ] / (N − 1)<br />
+              Pearson Correlation r: &nbsp; r = Σ(xᵢ − x̄)(yᵢ − ȳ) / √[ Σ(xᵢ − x̄)² · Σ(yᵢ − ȳ)² ] &nbsp;&nbsp;(Always −1 ≤ r ≤ +1)<br />
+              OLS Trendline ŷ = m·x + c: &nbsp; m = Cov(X, Y) / s_X² = Σ(dx·dy) / Σ(dx²) &nbsp;|&nbsp; c = ȳ − m·x̄ &nbsp;|&nbsp; Variance Explained = R² = r²<br /><br />
+              <strong>In Simple Words:</strong> Covariance shows whether <code>X</code> and <code>Y</code> rise together (<code>+</code>) or oppose each other (<code>−</code>), yet its raw number shifts if rupees turn into paise! Dividing by both spreads creates <strong>Pearson <code>r</code></strong>—a clean universal score strictly between <code>−1</code> and <code>+1</code>!
+            </div>
+
+            <h3>7. Solved Examples (E1.1 – E1.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E1.1 — Computing Sample Covariance, Pearson r, OLS Trendline &amp; R² Step-by-Step</summary>
+              <div class="solved-problem"><strong>Given:</strong> Weekly study hours <code>X = [1, 2, 3, 4, 5]</code> and exam scores <code>Y = [50, 55, 65, 70, 85]</code> for <code>N = 5</code> students. Compute Sample Covariance, Pearson Correlation <code>r</code>, Coefficient of Determination <code>R²</code>, and the Linear Trendline <code>ŷ = m·x + c</code>.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Means:</strong> <code>x̄ = (1+2+3+4+5)/5 = <strong>3.0</strong></code>; <code>ȳ = (50+55+65+70+85)/5 = 325/5 = <strong>65.0</strong></code>.</span>
+                <span class="step-line">2. <strong>Deviations &amp; Products Table:</strong>
+                  <br />• <code>(1, 50)</code>: <code>dx = −2</code>, <code>dy = −15</code> → <code>dx²=4</code>, <code>dy²=225</code>, <code>dx·dy = +30</code>
+                  <br />• <code>(2, 55)</code>: <code>dx = −1</code>, <code>dy = −10</code> → <code>dx²=1</code>, <code>dy²=100</code>, <code>dx·dy = +10</code>
+                  <br />• <code>(3, 65)</code>: <code>dx = 0</code>, <code>dy = 0</code> → <code>dx²=0</code>, <code>dy²=0</code>, <code>dx·dy = 0</code>
+                  <br />• <code>(4, 70)</code>: <code>dx = +1</code>, <code>dy = +5</code> → <code>dx²=1</code>, <code>dy²=25</code>, <code>dx·dy = +5</code>
+                  <br />• <code>(5, 85)</code>: <code>dx = +2</code>, <code>dy = +20</code> → <code>dx²=4</code>, <code>dy²=400</code>, <code>dx·dy = +40</code>
+                </span>
+                <span class="step-line">3. <strong>Column Totals:</strong> <code>Σ(dx²) = 10</code>, <code>Σ(dy²) = 750</code>, <code>Σ(dx·dy) = 30+10+0+5+40 = <strong>85</strong></code>.</span>
+                <span class="step-line">4. <strong>Sample Covariance:</strong> <code>Cov(X, Y) = 85 / (5 − 1) = 85 / 4 = <strong>21.25</strong></code>.</span>
+                <span class="step-line">5. <strong>Pearson <code>r</code> &amp; <code>R²</code>:</strong> <code>r = 85 / √(10 × 750) = 85 / √7500 = 85 / 86.6025 ≈ <strong>+0.9815</strong></code> (very strong positive linear link!). <code>R² = 0.9815² = 7225 / 7500 ≈ <strong>0.9633</strong></code> (study hours explain 96.3% of score variance!).</span>
+                <span class="step-line">6. <strong>OLS Trendline (<code>ŷ = mx + c</code>):</strong> Slope <code>m = 85 / 10 = <strong>8.50</strong></code> marks per hour; Intercept <code>c = 65.0 − (8.50 × 3.0) = <strong>39.50</strong></code> → <code><strong>ŷ = 8.5x + 39.5</strong></code>.</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Cov = 21.25 | Pearson r = +0.9815 | R² = 0.9633 (96.3%) | Trendline ŷ = 8.5x + 39.5</div>
+                <div>Verification: Checked via np.cov(ddof=1), np.corrcoef, np.polyfit in verify_dsa_u4.py ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E1.2 — Univariate Skewness Comparison &amp; Multivariate Heatmap Reading</summary>
+              <div class="solved-problem"><strong>Scenario:</strong> Startup monthly pays (in thousands ₹) for <code>7</code> staff are <code>[20, 22, 24, 26, 28, 30, 200]</code>. Determine skew direction by comparing Mean vs. Median. Additionally, a Multivariate Correlation Matrix for Housing shows <code>r(Price, Area) = +0.88</code>, <code>r(Area, Rooms) = +0.92</code>. Diagnose the multivariate modeling risk.</div>
+              <div class="step">
+                <strong>Stepwise reasoning:</strong>
+                <span class="step-line">1. <strong>Univariate Check:</strong> Sum = <code>350</code> → <code>Mean = 350 / 7 = <strong>₹50k</strong></code>, while middle 4th element <code>Median = <strong>₹26k</strong></code>! Because <code>Mean (50) &gt; Median (26)</code>, the extreme executive salary pulls Mean right → <strong>Strong Positive (Right) Skew!</strong></span>
+                <span class="step-line">2. <strong>Multivariate Matrix Check:</strong> Having <code>r(Area, Rooms) = +0.92</code> reveals heavy <strong>Multicollinearity</strong> (two predictor features carry almost duplicate information, causing unstable regression weights unless one feature is dropped or PCA-compressed!).</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: Mean (50) &gt; Median (26) → Right-Skewed (report Median/IQR!) | Area vs Rooms r=+0.92 → Multicollinearity warning</div>
+                <div>Check: np.mean=50.0, np.median=26.0 verified in verify_dsa_u4.py ✓</div>
+              </div>
+            </details>
+
+            <h3>8. Failure Modes of Analytics Summaries</h3>
+            <ul>
+              <li><strong>Anscombe's Quartet &amp; U-Curves:</strong> Four wildly different scatter plots can share the exact same Mean, SD, and Pearson <code>r</code>! Never trust numeric summaries without plotting data first.</li>
+              <li><strong>Correlation ≠ Causation:</strong> Two variables moving together (<code>r = +0.95</code>) may simply share a hidden Unit 2 Confounder (e.g., Summer Heat driving both AC bills and ice cream sales).</li>
+            </ul>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 1)</span>
+              A standard 10-mark question asks: <em>"Distinguish Univariate, Bivariate, and Multivariate analysis with methods and diagrams; compute Pearson r and regression trendline."</em> Draw <strong>Fig 1.1</strong> (Skew curves + Correlation plots), show the tabular <code>dx, dy, dx², dy², dx·dy</code> breakdown cleanly, and remember to note that Correlation detects <em>linear</em> links only!
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes</span>
+              <span class="step-line">• Claiming <code>r = 0</code> means two variables have zero relationship—a clean U-curve parabola yields <code>r = 0</code>!</span>
+              <span class="step-line">• Dividing Sample Covariance by <code>N</code> instead of <code>N − 1</code> (though notice Pearson <code>r</code> stays identical regardless of <code>N</code> vs <code>N − 1</code>!).</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: COMPARISON, DISTRIBUTION & COMPOSITION CHARTS
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: Bar &amp; Column, Histogram &amp; Pareto, Line &amp; Trend, Area, Pie &amp; Donut Charts</span>
+              <div class="title-meta">
+                <span class="marks-note">8 Core Chart Families</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Imagine presenting monthly pocket-money habits to parents. Putting <em>Snacks, Movies, Books, Transport</em> side by side in separate columns uses a <strong>Bar / Column Chart</strong> (note spaces between unrelated items!). Grouping daily exam scores into touching score buckets shows how crowded the middle scores are—that is a <strong>Histogram</strong>, while sorting defects tallest-first with a running 80% curve finds the few big problems causing most grief (<strong>Pareto Chart</strong>). Tracking weight weekly shows growth direction with a <strong>Line Chart + Trend Line</strong> (or filled <strong>Area Chart</strong> for total volume), whereas slicing one monthly budget circle into ≤5 wedges creates a <strong>Pie or Donut Chart</strong>!
+            </div>
+
+            <h3>2. Formal Definitions &amp; Structural Rules</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Bar Chart vs. Column Chart:</strong> <strong>Column charts</strong> plot categories along the horizontal X-axis with vertical rectangular bars; <strong>Bar charts</strong> flip categories onto the vertical Y-axis with horizontal bars—strongly preferred whenever category labels are long (e.g., city names) or exceed ~8 items. Variants: <strong>Grouped</strong> (side-by-side comparison) and <strong>Stacked / 100%-Stacked</strong> (sub-part totals).</span>
+              <span class="step-line">• <strong>Histogram:</strong> A distribution plot of <strong>one continuous numeric variable</strong> binned into equal contiguous intervals along the X-axis with <strong>NO gaps</strong> between adjacent bars—bar height shows frequency count (or probability density).</span>
+              <span class="step-line">• <strong>Pareto Chart:</strong> A dual-axis combination chart rooted in Vilfredo Pareto's <strong>80/20 Principle</strong>—plotting discrete category frequencies as <strong>descending vertical bars</strong> (left Y-axis) paired with an ascending <strong>Cumulative Percentage Line (0% → 100%)</strong> (right Y-axis) to expose the "Vital Few" root causes behind ~80% of outcomes.</span>
+              <span class="step-line">• <strong>Line Chart, Trend Line &amp; Area Chart:</strong> <strong>Line charts</strong> connect sequential ordered observations (typically Time on X-axis) to expose direction and rate of change (Slope); <strong>Trend lines</strong> overlay a smoothed Linear OLS or Moving Average trajectory; <strong>Area charts</strong> shade the space beneath a line down to <code>0</code> to emphasize cumulative volume magnitude.</span>
+              <span class="step-line">• <strong>Pie Chart &amp; Donut Chart:</strong> Circular part-to-whole composition plots dividing <code>360°</code> proportionally across mutually exclusive slices summing to <code>100%</code>. A <strong>Donut chart</strong> hollows out the center—improving arc-length readability and creating a central badge for KPI totals.</span>
+            </div>
+
+            <h3>3. Bar vs. Histogram — The Classic Exam Distinction</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Feature</th><th>Bar / Column Chart</th><th>Histogram</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Variable Type</strong></td><td>Discrete Categories (Nominal / Ordinal)</td><td>One Continuous Numerical variable (binned via <code>pd.cut</code>)</td></tr>
+                  <tr><td><strong>Gaps Between Bars?</strong></td><td><strong>Yes — Visible Gaps</strong> separate distinct groups</td><td><strong>No — Touching Bars</strong> show unbroken continuous intervals</td></tr>
+                  <tr><td><strong>Can Categories Be Reordered?</strong></td><td><strong>Yes</strong> (alphabetical or sorted tallest → shortest)</td><td><strong>No</strong> (intervals MUST stay in strict numeric ascending order)</td></tr>
+                  <tr><td><strong>Skewness Visible?</strong></td><td>Not meaningful (categories have no left/right numeric tail)</td><td><strong>Yes</strong> (reveals Symmetric, Right/Left Skew &amp; Bimodal peaks)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagram — Column vs. Histogram, Pareto 80/20, Line+Trend vs. Area, and Donut</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 235" width="740" height="230" role="img" aria-label="Mini charts: Column vs Histogram, Pareto Dual-Axis, Line plus Trend and Area, Donut">
+                <!-- Panel A: Column vs Histogram -->
+                <rect x="10" y="10" width="180" height="215" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="100" y="29" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e3a8a">A. Column vs Histogram</text>
+                <!-- Top: Column with gaps -->
+                <text x="100" y="47" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">Column (Gaps = Categories)</text>
+                <line x1="28" y1="108" x2="172" y2="108" stroke="#64748b" stroke-width="1.4"/>
+                <rect x="36" y="68" width="24" height="40" fill="#3b82f6"/>
+                <rect x="74" y="54" width="24" height="54" fill="#3b82f6"/>
+                <rect x="112" y="80" width="24" height="28" fill="#3b82f6"/>
+                <text x="48" y="119" text-anchor="middle" font-size="7.8" fill="#334155">IT</text>
+                <text x="86" y="119" text-anchor="middle" font-size="7.8" fill="#334155">CSE</text>
+                <text x="124" y="119" text-anchor="middle" font-size="7.8" fill="#334155">EC</text>
+
+                <!-- Bottom: Histogram no gaps -->
+                <text x="100" y="140" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f766e">Histogram (Touching Bins)</text>
+                <line x1="28" y1="200" x2="172" y2="200" stroke="#64748b" stroke-width="1.4"/>
+                <rect x="36" y="182" width="26" height="18" fill="#14b8a6" stroke="#0f766e"/>
+                <rect x="62" y="158" width="26" height="42" fill="#14b8a6" stroke="#0f766e"/>
+                <rect x="88" y="150" width="26" height="50" fill="#14b8a6" stroke="#0f766e"/>
+                <rect x="114" y="168" width="26" height="32" fill="#14b8a6" stroke="#0f766e"/>
+                <rect x="140" y="188" width="24" height="12" fill="#14b8a6" stroke="#0f766e"/>
+                <text x="100" y="214" text-anchor="middle" font-size="7.8" fill="#334155">0  20  40  60  80  100</text>
+
+                <!-- Panel B: Pareto -->
+                <rect x="198" y="10" width="184" height="215" rx="8" fill="#fffbeb" stroke="#d97706"/>
+                <text x="290" y="29" text-anchor="middle" font-size="10.2" font-weight="800" fill="#92400e">B. Pareto Chart (80/20)</text>
+                <line x1="220" y1="185" x2="360" y2="185" stroke="#64748b" stroke-width="1.4"/>
+                <line x1="220" y1="52" x2="220" y2="185" stroke="#64748b" stroke-width="1.4"/>
+                <line x1="360" y1="52" x2="360" y2="185" stroke="#b91c1c" stroke-width="1.4"/>
+                <!-- Descending bars -->
+                <rect x="228" y="110" width="24" height="75" fill="#f59e0b"/>
+                <rect x="258" y="135" width="24" height="50" fill="#f59e0b"/>
+                <rect x="288" y="162" width="24" height="23" fill="#fbbf24"/>
+                <rect x="318" y="172" width="24" height="13" fill="#fde68a"/>
+                <!-- 80% ref line -->
+                <line x1="220" y1="78" x2="360" y2="78" stroke="#047857" stroke-dasharray="3,2"/>
+                <text x="366" y="81" font-size="7.5" font-weight="800" fill="#047857">80%</text>
+                <!-- Cum % line -->
+                <polyline points="240,124 270,84 300,66 330,56" fill="none" stroke="#b91c1c" stroke-width="2.2"/>
+                <circle cx="240" cy="124" r="3" fill="#b91c1c"/>
+                <circle cx="270" cy="84" r="3" fill="#b91c1c"/>
+                <circle cx="300" cy="66" r="3" fill="#b91c1c"/>
+                <circle cx="330" cy="56" r="3" fill="#b91c1c"/>
+                <text x="290" y="204" text-anchor="middle" font-size="8" font-weight="700" fill="#92400e">Bars ↓ (Counts) + Line ↑ (Cum %)</text>
+
+                <!-- Panel C: Line+Trend vs Area -->
+                <rect x="390" y="10" width="180" height="215" rx="8" fill="#ecfdf5" stroke="#047857"/>
+                <text x="480" y="29" text-anchor="middle" font-size="10.2" font-weight="800" fill="#065f46">C. Line, Trend &amp; Area</text>
+                <line x1="408" y1="185" x2="555" y2="185" stroke="#64748b" stroke-width="1.4"/>
+                <!-- Area polygon -->
+                <polygon points="415,185 415,160 448,142 480,152 512,110 546,85 546,185" fill="#10b981" opacity="0.28"/>
+                <polyline points="415,160 448,142 480,152 512,110 546,85" fill="none" stroke="#047857" stroke-width="2.2"/>
+                <!-- Trend line -->
+                <line x1="412" y1="168" x2="548" y2="92" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5,3"/>
+                <text x="480" y="65" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">Dashed = OLS Trendline ŷ=mx+c</text>
+                <text x="480" y="204" text-anchor="middle" font-size="8" font-weight="700" fill="#065f46">Shaded = Area (Baseline MUST = 0)</text>
+
+                <!-- Panel D: Donut Chart -->
+                <rect x="578" y="10" width="172" height="215" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+                <text x="664" y="29" text-anchor="middle" font-size="10.2" font-weight="800" fill="#5b21b6">D. Pie vs. Donut (≤5)</text>
+                <!-- Outer slices represented cleanly via stroke-dasharray -->
+                <circle cx="664" cy="116" r="46" fill="none" stroke="#ddd6fe" stroke-width="22"/>
+                <circle cx="664" cy="116" r="46" fill="none" stroke="#6d28d9" stroke-width="22" stroke-dasharray="145 290" transform="rotate(-90 664 116)"/>
+                <circle cx="664" cy="116" r="46" fill="none" stroke="#1d4ed8" stroke-width="22" stroke-dasharray="87 290" stroke-dashoffset="-145" transform="rotate(-90 664 116)"/>
+                <circle cx="664" cy="116" r="46" fill="none" stroke="#0f766e" stroke-width="22" stroke-dasharray="58 290" stroke-dashoffset="-232" transform="rotate(-90 664 116)"/>
+                <text x="664" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">₹100Cr</text>
+                <text x="664" y="126" text-anchor="middle" font-size="7.8" fill="#475569">Total KPI</text>
+                <text x="664" y="190" text-anchor="middle" font-size="8" font-weight="700" fill="#5b21b6">50% (180°) | 30% (108°) | 20% (72°)</text>
+                <text x="664" y="205" text-anchor="middle" font-size="7.8" fill="#b91c1c">Never use 3D tilt Pies!</text>
+              </svg>
+              <div class="diagram-caption">Fig 2.1 — Side-by-side anatomy of Column vs. Histogram, Pareto Dual-Axis, Line + Trendline + Area, and Donut Composition charts.</div>
+            </div>
+
+            <h3>5. Best-Practice Design Checklist Across These 8 Charts</h3>
+            <ol>
+              <li><strong>Bars &amp; Columns:</strong> Always anchor at zero; sort descending unless labels are naturally ordered (Mon, Tue, Wed). Use Horizontal Bars for 8+ items or long names.</li>
+              <li><strong>Histograms:</strong> Choose sensible bin width (Unit 3 Equal-Width bins) so true shape shows clearly—too few bins hide twin peaks, too many look like jagged comb teeth.</li>
+              <li><strong>Pareto Charts:</strong> Strictly sort causes from highest count to lowest left-to-right before tracing Cumulative <code>%</code> on the right axis.</li>
+              <li><strong>Lines, Trends &amp; Area:</strong> Reserve connected lines strictly for ordered continuous axes (Time, Temperature)—NEVER connect unrelated cities with a line! Do NOT stack multiple area series when comparing subtle growth slopes of middle bands.</li>
+              <li><strong>Pies &amp; Donuts:</strong> Limit strictly to ≤ 5 distinct categories summing cleanly to <code>100%</code>; place largest wedge starting at 12 o'clock clockwise; disable 3D tilt completely!</li>
+            </ol>
+
+            <h3>6. Highlighted Formula Block — Pareto % &amp; Pie/Donut Angles</h3>
+            <div class="formula">
+              Pareto Cumulative Share: &nbsp; Cum%(k) = [ Σ(Count₁…Count_k) / Total ] × 100%<br />
+              Pie / Donut Slice Angle: &nbsp; θᵢ = (Category_i / Total) × 360° &nbsp;&nbsp;(Sum of all θᵢ = 360°)<br />
+              Trendline Prediction: &nbsp; ŷ = m·x + c &nbsp;&nbsp;(Extrapolates time step x using OLS slope m)<br /><br />
+              <strong>In Simple Words:</strong> Adding bars left-to-right until Cumulative % hits ~80% finds the few problems responsible for most headaches (Pareto!). And multiplying any fraction of total by <code>360°</code> gives the exact protractor angle of that Pie/Donut wedge!
+            </div>
+
+            <h3>7. Solved Numericals (E2.1 – E2.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E2.1 — Constructing a Pareto 80/20 Table &amp; Identifying the "Vital Few" Defects</summary>
+              <div class="solved-problem"><strong>Given:</strong> A software QA team logs <code>100</code> support bugs last month (initially listed unsorted): <code>UI Glitch = 12</code>, <code>Login Error = 45</code>, <code>Typo = 5</code>, <code>API Timeout = 30</code>, <code>Payment Crash = 8</code>. Sort, build the full Pareto Cumulative Percentage table, and identify which causes fall inside the Vital Few (~80% rule).</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Sort Descending by Count:</strong> <code>Login Error (45)</code>, <code>API Timeout (30)</code>, <code>UI Glitch (12)</code>, <code>Payment Crash (8)</code>, <code>Typo (5)</code>. Total = <code>45+30+12+8+5 = 100</code>.</span>
+                <span class="step-line">2. <strong>Compute Running Cumulative Sums &amp; Percentages:</strong>
+                  <br />• Rank 1 — <code>Login Error</code>: Count <code>45</code> | Share <code>45%</code> | <strong>Cum = <code>45%</code></strong>
+                  <br />• Rank 2 — <code>API Timeout</code>: Count <code>30</code> | Share <code>30%</code> | Cum = <code>45 + 30 = <strong>75%</strong></code>
+                  <br />• Rank 3 — <code>UI Glitch</code>: Count <code>12</code> | Share <code>12%</code> | Cum = <code>75 + 12 = <strong>87%</strong></code>
+                  <br />• Rank 4 — <code>Payment Crash</code>: Count <code>8</code> | Share <code>8%</code> | Cum = <code>87 + 8 = <strong>95%</strong></code>
+                  <br />• Rank 5 — <code>Typo</code>: Count <code>5</code> | Share <code>5%</code> | Cum = <code>95 + 5 = <strong>100%</strong></code></span>
+                <span class="step-line">3. <strong>Apply 80/20 Decision Rule:</strong> Fixing just the top <code>2</code> defects (<code>Login Error + API Timeout</code>) already eliminates <strong><code>75%</code></strong> of customer pain (and top 3 eliminate <code>87%</code>!).</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Cum% = [45%, 75%, 87%, 95%, 100%] | Vital Few = Login Error &amp; API Timeout (75% of all bugs!)</div>
+                <div>Verification: Checked via Pandas cumsum() in verify_dsa_u4.py ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E2.2 — Pie/Donut Slice Angle Computation &amp; OLS Trendline Forecast</summary>
+              <div class="solved-problem"><strong>Given:</strong> Quarterly revenue across 3 streams is: <code>Cloud = ₹50 Cr</code>, <code>Mobile = ₹30 Cr</code>, <code>Hardware = ₹20 Cr</code>. Compute exact Pie/Donut angles in degrees. Additionally, using Part 1's fitted trendline <code>ŷ = 8.5x + 39.5</code>, compute predicted score at <code>x = 6</code> hours.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Total Revenue:</strong> <code>50 + 30 + 20 = ₹100 Cr</code>.</span>
+                <span class="step-line">2. <strong>Pie/Donut Angles (<code>Part / 100 × 360°</code>):</strong>
+                  <br />• <code>Cloud</code>: <code>(50 / 100) × 360° = 0.50 × 360° = <strong>180°</strong></code> (half circle)
+                  <br />• <code>Mobile</code>: <code>(30 / 100) × 360° = 0.30 × 360° = <strong>108°</strong></code>
+                  <br />• <code>Hardware</code>: <code>(20 / 100) × 360° = 0.20 × 360° = <strong>72°</strong></code>
+                  <br />Check sum: <code>180° + 108° + 72° = 360°</code> ✓.</span>
+                <span class="step-line">3. <strong>Trendline Forecast at <code>x = 6</code>:</strong> <code>ŷ(6) = 8.5(6) + 39.5 = 51.0 + 39.5 = <strong>90.5</strong></code>.</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Donut Angles = [180°, 108°, 72°] | Trendline Forecast at x=6 → 90.5</div>
+                <div>Verification: Verified via NumPy array math in verify_dsa_u4.py ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 2)</span>
+              Expect 10-mark questions comparing <strong>Bar Chart vs Histogram</strong> AND asking for a worked <strong>Pareto 80/20 Table + Dual-Axis Chart sketch</strong>! Draw <strong>Fig 2.1A &amp; B</strong> cleanly, label BOTH Y-axes on Pareto (Counts left, <code>0%–100%</code> right), and mention that Pie charts fail above 5–6 slices!
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes</span>
+              <span class="step-line">• Connecting unrelated Nominal categories (Delhi, Pune, Chennai) with a Line chart instead of Bars—implying fake intermediate points between cities!</span>
+              <span class="step-line">• Plotting Pie charts with 15 tiny slivers or non-exclusive overlapping percentages summing to <code>140%</code> instead of <code>100%</code>.</span>
+              <span class="step-line">• Leaving Bars unsorted in a Pareto diagram instead of strictly descending tallest-to-shortest!</span>
+            </div>
+
+            <h3>8. Quick Reference Matrix — Part 2 Charts</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Chart Type</th><th>Primary Purpose</th><th>Axes / Encoding</th><th>Golden Rule</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Bar / Column</strong></td><td>Compare discrete groups</td><td>Category axis + Length from 0</td><td>Start value axis at 0; use Horizontal for long names</td></tr>
+                  <tr><td><strong>Histogram</strong></td><td>Continuous value frequency shape</td><td>Touching numeric bins + Count</td><td>No gaps between bars; never reorder bins</td></tr>
+                  <tr><td><strong>Pareto</strong></td><td>Identify top vital causes (80/20)</td><td>Sorted Bars ↓ + Cum % Line ↑</td><td>Two Y-axes (Count left, 0–100% right)</td></tr>
+                  <tr><td><strong>Line &amp; Trend</strong></td><td>Rate of change over ordered time</td><td>Time X + Connected Slope + Fit</td><td>Safe to zoom Y-axis to inspect tight wobbles</td></tr>
+                  <tr><td><strong>Area / Stacked</strong></td><td>Total volume accumulated over time</td><td>Line + Filled area to baseline 0</td><td>Baseline MUST touch 0; avoid stacking &gt;4 noisy bands</td></tr>
+                  <tr><td><strong>Pie / Donut</strong></td><td>Part-to-whole % breakdown</td><td>Angle/Arc share of <code>360°</code></td><td>Strictly ≤ 5 slices summing to 100%; zero 3D tilt</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: SCATTER, BUBBLE, BOX & WHISKER, TREEMAP & SUNBURST
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: Scatter &amp; Bubble Charts, Box &amp; Whisker, Tree Maps &amp; Sunbursts</span>
+              <div class="title-meta">
+                <span class="marks-note">Relationship, Spread &amp; Hierarchy</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              To see if taller basketball players score more points, plot every player as one dot on graph paper—that dot cloud is a <strong>Scatter Plot</strong>; inflate each dot's area to also reveal player Salary and color-code Team—now 4 facts appear in one glance (<strong>Bubble Chart</strong>!). Next, comparing spread, medians, and freak outliers across five teams side by side uses compact five-line boxes (<strong>Box &amp; Whisker</strong>). Finally, exploring nested folders eating hard-disk space shows tiny boxes nested inside giant boxes (<strong>Treemap</strong>), or concentric pizza rings branching outward from center root to outer leaves (<strong>Sunburst</strong>)!
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Scatter Plot:</strong> Bivariate Cartesian graph encoding two continuous numeric variables along X and Y axes via individual plotted points—exposing linear/non-linear correlation, clusters, heteroscedasticity, and bivariate outliers.</span>
+              <span class="step-line">• <strong>Bubble Chart:</strong> Multivariate extension of a scatter plot plotting <strong>three to four variables</strong> simultaneously: X position, Y position, proportional <strong>Bubble Area</strong> (3rd continuous metric <code>Z</code>), and optionally Color/Hue (4th categorical variable).</span>
+              <span class="step-line">• <strong>Box &amp; Whisker Chart:</strong> Non-parametric distribution chart summarizing a dataset's five key quantiles cleanly (<code>Min/Lower Fence, Q₁, Median Q₂, Q₃, Max/Upper Fence</code>) alongside individually marked outliers, ideal for comparing shapes across multiple groups.</span>
+              <span class="step-line">• <strong>Treemap:</strong> Space-filling hierarchical visualization representing parent-to-child trees through nested rectangles whose area is strictly proportional to quantitative leaf values (with color often adding a second metric like profit margin).</span>
+              <span class="step-line">• <strong>Sunburst Chart (Multi-Level Pie):</strong> Radial hierarchical chart displaying multi-level trees using concentric rings—center circle represents the Root (Level 0), expanding outward by hierarchical depth where each child's arc spans within its parent slice.</span>
+            </div>
+
+            <h3>3. Hierarchy &amp; Distribution Charts Key Terms</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Concept / Chart</th><th>Variables Encoded</th><th>Major Strength</th><th>Known Limitation / Fix</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Scatter Plot</strong></td><td>2 Numeric (<code>X, Y</code>) + optional Color</td><td>Instant pattern/outlier sight without bin distortion</td><td><strong>Overplotting</strong> at 100k dots → fix with transparency (<code>alpha</code>) or Hexbin!</td></tr>
+                  <tr><td><strong>Bubble Chart</strong></td><td>3 Numeric (<code>X, Y, Area</code>) + Color</td><td>Gapminder-style story (GDP × Life Exp × Pop)</td><td><strong>Radius Scaling Lie</strong> (MUST set <code>r ∝ √Z</code>, never <code>r ∝ Z</code>)!</td></tr>
+                  <tr><td><strong>Box &amp; Whisker</strong></td><td>1 Cat × 1 Numeric (multi-group)</td><td>Immune to extreme Mean pulls; compares 10 groups easily</td><td>Hides <strong>Bimodal (two-humped)</strong> distributions inside the box!</td></tr>
+                  <tr><td><strong>Treemap</strong></td><td>Hierarchy Tree + Size + Color</td><td>Packs 50–100 nested items into zero wasted margin</td><td>Deep levels (&gt;3 tiers) turn skinny unreadable slivers!</td></tr>
+                  <tr><td><strong>Sunburst</strong></td><td>Hierarchy Tree + Radial Arcs</td><td>Parent → Child path lineage is crystal clear</td><td>Outer rings stretch wide arcs, biasing size perception vs rectangles</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagram — Bubble Area Trap, Multi-Group Box Plots &amp; Treemap vs. Sunburst</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 225" width="740" height="220" role="img" aria-label="Bubble sizing rule vs Side-by-Side Box Plots vs Treemap and Sunburst">
+                <!-- Panel A: Bubble Sizing Rule -->
+                <rect x="10" y="10" width="225" height="205" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+                <text x="122" y="29" text-anchor="middle" font-size="10.2" font-weight="800" fill="#991b1b">A. Bubble Rule (Z_B = 4 × Z_A)</text>
+                <circle cx="54" cy="92" r="12" fill="#3b82f6" opacity="0.7" stroke="#1d4ed8"/>
+                <text x="54" y="122" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1e3a8a">A (r=10)</text>
+
+                <circle cx="112" cy="92" r="24" fill="#10b981" opacity="0.65" stroke="#047857" stroke-width="1.8"/>
+                <text x="112" y="128" text-anchor="middle" font-size="8.2" font-weight="800" fill="#047857">TRUE B (r=20)</text>
+                <text x="112" y="140" text-anchor="middle" font-size="7.5" fill="#047857">Area = 4× ✓</text>
+
+                <circle cx="185" cy="92" r="42" fill="#ef4444" opacity="0.35" stroke="#b91c1c" stroke-dasharray="4,2"/>
+                <text x="185" y="146" text-anchor="middle" font-size="8.2" font-weight="800" fill="#b91c1c">LIE B (r=40!)</text>
+                <text x="185" y="158" text-anchor="middle" font-size="7.5" fill="#b91c1c">Area = 16× ✗</text>
+
+                <text x="122" y="185" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">Formula: r_new = r_old × √(Z_new / Z_old)</text>
+                <text x="122" y="201" text-anchor="middle" font-size="7.8" fill="#475569">Scale AREA proportional to Z, NEVER Radius!</text>
+
+                <!-- Panel B: Side-by-Side Box Plots -->
+                <rect x="245" y="10" width="235" height="205" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="362" y="29" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e3a8a">B. Side-by-Side Box &amp; Whisker</text>
+                <line x1="268" y1="185" x2="268" y2="50" stroke="#64748b" stroke-width="1.4"/>
+                <!-- Team Alpha (tight IQR=10, med=55) -->
+                <line x1="316" y1="138" x2="316" y2="104" stroke="#0f766e" stroke-width="1.8"/>
+                <rect x="294" y="114" width="44" height="14" fill="#99f6e4" stroke="#0f766e" stroke-width="1.8"/>
+                <line x1="294" y1="121" x2="338" y2="121" stroke="#b45309" stroke-width="2.2"/>
+                <text x="316" y="199" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f766e">Alpha (IQR=10)</text>
+
+                <!-- Team Beta (wide IQR=40, same Med=55, outlier dot at 150) -->
+                <line x1="416" y1="162" x2="416" y2="85" stroke="#1d4ed8" stroke-width="1.8"/>
+                <rect x="394" y="96" width="44" height="44" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.8"/>
+                <line x1="394" y1="121" x2="438" y2="121" stroke="#b45309" stroke-width="2.2"/>
+                <circle cx="416" cy="56" r="4.5" fill="#dc2626"/>
+                <text x="444" y="60" font-size="8" font-weight="800" fill="#dc2626">150</text>
+                <text x="416" y="199" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">Beta (IQR=40)</text>
+                <text x="362" y="176" text-anchor="middle" font-size="7.8" fill="#475569">Identical Medians (55), 4× different spread!</text>
+
+                <!-- Panel C: Treemap vs Sunburst -->
+                <rect x="490" y="10" width="260" height="205" rx="8" fill="#ecfdf5" stroke="#047857"/>
+                <text x="620" y="29" text-anchor="middle" font-size="10.2" font-weight="800" fill="#065f46">C. Hierarchy: Treemap vs Sunburst</text>
+                <!-- Treemap nested rect -->
+                <rect x="504" y="46" width="112" height="122" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+                <rect x="504" y="46" width="68" height="122" fill="#14b8a6" stroke="#ffffff" stroke-width="1.5"/>
+                <rect x="504" y="46" width="68" height="72" fill="#2dd4bf" stroke="#ffffff" stroke-width="1.2"/>
+                <text x="538" y="84" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">Cloud</text>
+                <text x="538" y="146" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">AI</text>
+                <text x="594" y="110" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">Ops 40%</text>
+                <text x="560" y="184" text-anchor="middle" font-size="8.5" font-weight="700" fill="#065f46">Treemap (Rects)</text>
+
+                <!-- Sunburst rings -->
+                <circle cx="688" cy="107" r="52" fill="none" stroke="#a78bfa" stroke-width="14"/>
+                <circle cx="688" cy="107" r="52" fill="none" stroke="#6d28d9" stroke-width="14" stroke-dasharray="180 326"/>
+                <circle cx="688" cy="107" r="34" fill="none" stroke="#3b82f6" stroke-width="16"/>
+                <circle cx="688" cy="107" r="18" fill="#1e3a8a"/>
+                <text x="688" y="110" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff">Root</text>
+                <text x="688" y="184" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5b21b6">Sunburst (Rings)</text>
+                <text x="620" y="203" text-anchor="middle" font-size="7.8" fill="#475569">Treemap saves space; Sunburst clarifies depth</text>
+              </svg>
+              <div class="diagram-caption">Fig 3.1 — Proper circle-area scaling r ∝ √Z prevents 16× visual exaggeration (A); Box Plots expose spread &amp; outliers across groups (B); Nested Treemap vs Radial Sunburst hierarchies (C).</div>
+            </div>
+
+            <h3>5. Highlighted Formula Block — Bubble Area &amp; Hierarchy Allocation</h3>
+            <div class="formula">
+              True Bubble Radius Scaling: &nbsp; Area = π·r² ∝ Z &nbsp;⟹&nbsp; r_B = r_A × √(Z_B / Z_A)<br />
+              Naive Radius Distortion: &nbsp; Setting r_B = r_A × (Z_B / Z_A) inflates visual Area by factor (Z_B / Z_A)²!<br />
+              Treemap Sub-Box Area: &nbsp; Box_Area = Total_Canvas_Area × (Category_Value / Total_Value)<br /><br />
+              <strong>In Simple Words:</strong> Circles live in 2D space—doubling the radius makes a pizza <code>2 × 2 = 4×</code> bigger! So whenever one city has <code>4×</code> the population of another, its Bubble radius should only <strong>double (<code>√4 = 2×</code>)</strong>!
+            </div>
+
+            <h3>6. Solved Numericals (E3.1 – E3.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E3.1 — Bubble Chart Visual Distortion Numerical (r ∝ √Z vs. Naive r ∝ Z)</summary>
+              <div class="solved-problem"><strong>Given:</strong> Product A sold <code>Z_A = 100 units</code> and is plotted on a Bubble chart with radius <code>r_A = 10 px</code>. Product B sold <code>Z_B = 400 units</code> (<code>4×</code> larger). Calculate: (a) the mathematically honest radius <code>r_B</code> using Area Scaling, and (b) the misleading visual area inflation if a developer naively sets <code>r_B = 4 × 10 = 40 px</code>.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Honest Bubble Area Rule (<code>r_B = r_A × √(Z_B / Z_A)</code>):</strong> <code>r_B = 10 × √(400 / 100) = 10 × √4 = 10 × 2 = <strong>20 px</strong></code>. Check areas: <code>π(20²) / π(10²) = 400π / 100π = 4×</code> ✓!</span>
+                <span class="step-line">2. <strong>Naive Linear Radius Bug (<code>r_B = 40 px</code>):</strong> Visual area becomes <code>π(40²) = 1,600π</code>. Ratio compared to Product A (<code>100π</code>) = <code>1,600π / 100π = <strong>16× visual bubble area</strong></code>—lying by a factor of <strong>4×</strong> over reality!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: True Area-Scaled Radius r_B = 20 px | Naive Radius r_B = 40 px creates deceptive 16× Bubble Area!</div>
+                <div>Verification: Checked via math.sqrt(400/100)*10=20.0 &amp; 40^2/10^2=16.0 in verify_dsa_u4.py ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E3.2 — Comparing Side-by-Side Box Plots &amp; Partitioning a Treemap Canvas</summary>
+              <div class="solved-problem"><strong>Given:</strong> Weekly bug resolution times (mins) across two teams: <code>Alpha = [40, 50, 50, 55, 60, 60, 70]</code> vs. <code>Beta = [20, 40, 40, 55, 80, 80, 150]</code>. Compare Medians, IQRs, and Tukey Upper Fences. Also split a <code>200 px × 100 px</code> Treemap canvas horizontally between <code>Tech (60% revenue)</code> and <code>Ops (40% revenue)</code>.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Team Alpha:</strong> <code>Median = <strong>55</strong></code>; <code>Q₁ = 50, Q₃ = 60</code> → <code>IQR = <strong>10</strong></code>; Upper Fence = <code>60 + 1.5(10) = 75</code> (no outliers since <code>70 ≤ 75</code>).</span>
+                <span class="step-line">2. <strong>Team Beta:</strong> <code>Median = <strong>55</strong></code> (identical center!); <code>Q₁ = 40, Q₃ = 80</code> → <code>IQR = <strong>40</strong></code> (4× wider spread!); Upper Fence = <code>80 + 1.5(40) = 140</code> → <code>150 &gt; 140</code> plots as an explicit <strong>outlier dot above upper whisker!</strong></span>
+                <span class="step-line">3. <strong>Treemap Split:</strong> Canvas height = <code>100 px</code> (constant). <code>Tech</code> gets <code>60% × 200 px = <strong>120 px</strong></code> width (<code>12,000 px²</code> area); <code>Ops</code> gets <code>40% × 200 px = <strong>80 px</strong></code> width (<code>8,000 px²</code> area).</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Both share Median=55, yet Beta has 4× IQR (40 vs 10) + outlier 150 | Treemap splits 120px vs 80px wide</div>
+                <div>Verification: Checked via np.percentile in verify_dsa_u4.py ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 3)</span>
+              Always mention two technical points for top marks: (1) Bubble charts require scaling <strong>Area <code>∝ Z</code> (so Radius <code>∝ √Z</code>)</strong>, and (2) Box &amp; Whisker charts outperform bar-charts-of-means because they reveal IQR spread, skew symmetry, and outliers—yet still hide <strong>bimodal two-peak distributions</strong> (which need a Histogram or Violin plot)!
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes</span>
+              <span class="step-line">• Comparing two groups solely by reporting identical Medians/Means (<code>55</code>) while overlooking a 4× jump in IQR dispersion!</span>
+              <span class="step-line">• Using Sunburst charts when 4+ outer levels contain dozens of tiny <code>&lt; 2%</code> categories—rectangular Treemaps pack small proportions cleanly.</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: WATERFALL, FUNNEL, RADAR & STOCK CHARTS + MASTER MATRIX
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: Waterfall &amp; Funnel Charts, Radar &amp; Stock Charts + 17-Chart Guide</span>
+              <div class="title-meta">
+                <span class="marks-note">Specialized + Selection Matrix</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Four specialized tools rule boardrooms and trading desks: first, explaining how January's bank balance of ₹50 Lakh grew by +₹40 Lakh sales, lost −₹30 Lakh bills, and landed at ₹60 Lakh uses floating bridge steps called a <strong>Waterfall Chart</strong>. Second, watching 10,000 website visitors shrink down to 400 paying buyers exposes exact stage leaks in a <strong>Funnel Chart</strong>. Third, rating two smartphones across five traits simultaneously draws overlapping webs on a <strong>Radar (Spider) Chart</strong>. Fourth, compressing an entire chaotic trading day into just four prices (<strong>Open, High, Low, Close</strong>) creates green/red candles on a <strong>Stock Chart</strong>!
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Waterfall Chart (Bridge Chart):</strong> Sequential cumulative chart displaying an anchored initial value, floating intermediate positive (increase) and negative (decrease) bars suspended at previous cumulative heights, and a grounded final net total bar.</span>
+              <span class="step-line">• <strong>Funnel Chart:</strong> Narrowing multi-stage pipeline diagram representing sequentially decreasing process steps (sales leads, signups, bug triage), measuring stage-to-stage conversion <code>%</code> and bottleneck drop-offs.</span>
+              <span class="step-line">• <strong>Radar Chart (Spider / Star Plot):</strong> Multivariate chart projecting three or more quantitative dimensions along equi-angular radial spokes starting from a common center <code>0</code>, connecting consecutive normalized scores per series into a closed polygon.</span>
+              <span class="step-line">• <strong>Stock Chart (OHLC / Candlestick):</strong> Financial time-series glyph summarizing price range within each interval via four values—<strong>Open</strong>, <strong>High</strong>, <strong>Low</strong>, and <strong>Close</strong>—where a thick rectangular <strong>Body</strong> spans Open↔Close (Green/Bullish when <code>Close &gt; Open</code>; Red/Bearish when <code>Close &lt; Open</code>) and thin vertical <strong>Wicks (Shadows)</strong> stretch to High and Low.</span>
+            </div>
+
+            <h3>3. Diagram — Waterfall Bridge, Funnel, Radar Polygon &amp; OHLC Candlestick</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 225" width="740" height="220" role="img" aria-label="Four specialized chart anatomies: Waterfall, Funnel, Radar, Candlestick">
+                <!-- Panel A: Waterfall -->
+                <rect x="10" y="10" width="180" height="205" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="100" y="29" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e3a8a">A. Waterfall Bridge</text>
+                <line x1="25" y1="175" x2="178" y2="175" stroke="#64748b" stroke-width="1.4"/>
+                <!-- Start=50 -->
+                <rect x="30" y="125" width="22" height="50" fill="#1d4ed8"/>
+                <!-- +30 -> top at 80 -->
+                <rect x="58" y="95" width="22" height="30" fill="#10b981"/>
+                <!-- +10 -> top at 90 -->
+                <rect x="86" y="85" width="22" height="10" fill="#10b981"/>
+                <!-- -30 total (-22,-8 simplified) -> drops back to 60 -->
+                <rect x="114" y="85" width="22" height="30" fill="#ef4444"/>
+                <!-- End=60 grounded -->
+                <rect x="142" y="115" width="22" height="60" fill="#1e3a8a"/>
+                <text x="41" y="190" text-anchor="middle" font-size="7.5" fill="#334155">Start</text>
+                <text x="69" y="91" text-anchor="middle" font-size="7.5" font-weight="800" fill="#047857">+30</text>
+                <text x="97" y="81" text-anchor="middle" font-size="7.5" font-weight="800" fill="#047857">+10</text>
+                <text x="125" y="126" text-anchor="middle" font-size="7.5" font-weight="800" fill="#b91c1c">−30</text>
+                <text x="153" y="190" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1e3a8a">End 60</text>
+                <text x="100" y="205" text-anchor="middle" font-size="7.6" fill="#475569">Middle bars float cleanly!</text>
+
+                <!-- Panel B: Funnel -->
+                <rect x="198" y="10" width="180" height="205" rx="8" fill="#ecfdf5" stroke="#047857"/>
+                <text x="288" y="29" text-anchor="middle" font-size="10.2" font-weight="800" fill="#065f46">B. Conversion Funnel</text>
+                <polygon points="215,52 361,52 340,86 236,86" fill="#0f766e"/>
+                <text x="288" y="73" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">10,000 Visits</text>
+                <polygon points="236,92 340,92 315,126 261,126" fill="#14b8a6"/>
+                <text x="288" y="113" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">5,000 Signups (50%)</text>
+                <polygon points="261,132 315,132 302,166 274,166" fill="#f59e0b"/>
+                <text x="288" y="153" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">1k Cart (80% drop!)</text>
+                <rect x="275" y="172" width="26" height="22" fill="#047857"/>
+                <text x="288" y="187" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">400</text>
+                <text x="288" y="207" text-anchor="middle" font-size="7.5" fill="#b91c1c">Spots widest leak fast!</text>
+
+                <!-- Panel C: Radar -->
+                <rect x="386" y="10" width="178" height="205" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+                <text x="475" y="29" text-anchor="middle" font-size="10.2" font-weight="800" fill="#5b21b6">C. Radar / Spider Web</text>
+                <!-- 5 radial spokes from (475, 118) -->
+                <polygon points="475,64 526,101 507,161 443,161 424,101" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+                <polygon points="475,90 502,110 492,141 458,141 448,110" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="475" y1="118" x2="475" y2="64" stroke="#94a3b8"/>
+                <line x1="475" y1="118" x2="526" y2="101" stroke="#94a3b8"/>
+                <line x1="475" y1="118" x2="507" y2="161" stroke="#94a3b8"/>
+                <line x1="475" y1="118" x2="443" y2="161" stroke="#94a3b8"/>
+                <line x1="475" y1="118" x2="424" y2="101" stroke="#94a3b8"/>
+                <!-- Data web polygon -->
+                <polygon points="475,72 518,104 495,148 448,154 442,107" fill="#8b5cf6" opacity="0.4" stroke="#6d28d9" stroke-width="2"/>
+                <text x="475" y="57" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">CPU</text>
+                <text x="537" y="103" text-anchor="start" font-size="7.5" font-weight="700" fill="#334155">Cam</text>
+                <text x="415" y="103" text-anchor="end" font-size="7.5" font-weight="700" fill="#334155">RAM</text>
+                <text x="475" y="192" text-anchor="middle" font-size="7.8" font-weight="700" fill="#5b21b6">All axes normalized [0..1]!</text>
+                <text x="475" y="205" text-anchor="middle" font-size="7.5" fill="#475569">Keep ≤2 entities per web</text>
+
+                <!-- Panel D: Stock Candlestick -->
+                <rect x="572" y="10" width="178" height="205" rx="8" fill="#fffbeb" stroke="#d97706"/>
+                <text x="661" y="29" text-anchor="middle" font-size="10.2" font-weight="800" fill="#92400e">D. Stock Candlestick</text>
+                <!-- Bullish green candle -->
+                <line x1="622" y1="54" x2="622" y2="162" stroke="#047857" stroke-width="2"/>
+                <rect x="607" y="82" width="30" height="52" fill="#10b981" stroke="#047857" stroke-width="1.5"/>
+                <text x="622" y="48" text-anchor="middle" font-size="7.5" font-weight="800" fill="#047857">High 115</text>
+                <text x="622" y="175" text-anchor="middle" font-size="7.5" font-weight="800" fill="#047857">Low 95</text>
+                <text x="622" y="190" text-anchor="middle" font-size="7.8" font-weight="800" fill="#047857">Bull (C &gt; O)</text>
+
+                <!-- Bearish red candle -->
+                <line x1="704" y1="62" x2="704" y2="168" stroke="#b91c1c" stroke-width="2"/>
+                <rect x="689" y="75" width="30" height="72" fill="#ef4444" stroke="#b91c1c" stroke-width="1.5"/>
+                <text x="704" y="55" text-anchor="middle" font-size="7.5" font-weight="800" fill="#b91c1c">High 112</text>
+                <text x="704" y="180" text-anchor="middle" font-size="7.5" font-weight="800" fill="#b91c1c">Low 88</text>
+                <text x="704" y="193" text-anchor="middle" font-size="7.8" font-weight="800" fill="#b91c1c">Bear (C &lt; O)</text>
+              </svg>
+              <div class="diagram-caption">Fig 4.1 — Anatomies of Waterfall floating steps (A), Funnel drop-offs (B), normalized Radar polygon (C), and Stock OHLC candlesticks (D).</div>
+            </div>
+
+            <h3>4. Highlighted Formula Block — Candlestick &amp; Funnel Math</h3>
+            <div class="formula">
+              Stock Candle Geometry: &nbsp; Body = |Close − Open| &nbsp;|&nbsp; Upper Wick = High − max(Open, Close) &nbsp;|&nbsp; Lower Wick = min(Open, Close) − Low<br />
+              Bullish vs. Bearish: &nbsp; Close &gt; Open ⟹ Bullish (Green) &nbsp;|&nbsp; Close &lt; Open ⟹ Bearish (Red)<br />
+              Funnel Stage Drop-Off %: &nbsp; Drop_i = [ (Users_prev − Users_curr) / Users_prev ] × 100%<br /><br />
+              <strong>In Simple Words:</strong> A Candle's fat rectangle strictly shows <strong>Open-to-Close</strong> profit/loss during the day; thin upper and lower sticks (wicks) mark how high buyers pushed and how low sellers dragged prices before closing!
+            </div>
+
+            <h3>5. Solved Numericals (E4.1 – E4.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E4.1 — Waterfall Cumulative Running Total &amp; Funnel Bottleneck Detection</summary>
+              <div class="solved-problem"><strong>Given:</strong> (a) A startup starts January with <code>₹50 Lakhs</code> cash. Changes: <code>+₹30L Product A</code>, <code>+₹10L Product B</code>, <code>−₹22L Payroll</code>, <code>−₹8L Rent</code>. Compute running bar positions for a Waterfall chart. (b) An e-commerce Funnel records <code>10,000 Visits → 5,000 Signups → 1,000 Add-to-Cart → 400 Purchases</code>. Find step drop-off percentages and the worst bottleneck!</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>(a) Waterfall Running Bars:</strong>
+                  <br />• Start (Grounded): <code>0 → <strong>50L</strong></code>
+                  <br />• +Product A (Floating): <code>50 → 50 + 30 = <strong>80L</strong></code>
+                  <br />• +Product B (Floating): <code>80 → 80 + 10 = <strong>90L</strong></code> (Peak cumulative height!)
+                  <br />• −Payroll (Floating down): <code>90 → 90 − 22 = <strong>68L</strong></code>
+                  <br />• −Rent (Floating down): <code>68 → 68 − 8 = <strong>60L</strong></code> → Final Total Bar grounded <code>0 → <strong>60L</strong></code>!</span>
+                <span class="step-line">2. <strong>(b) Funnel Retention &amp; Drop-Off Rates:</strong>
+                  <br />• Stage 1→2 (Visits → Signups): Retention <code>5,000 / 10,000 = 50%</code> → Drop = <code><strong>50%</strong></code>
+                  <br />• Stage 2→3 (Signups → Cart): Retention <code>1,000 / 5,000 = 20%</code> → Drop = <code><strong>80% (WORST BOTTLENECK!)</strong></code>
+                  <br />• Stage 3→4 (Cart → Purchase): Retention <code>400 / 1,000 = 40%</code> → Drop = <code><strong>60%</strong></code></span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Waterfall running totals = [50, 80, 90, 68, 60] | Worst Funnel Leak = Signups → Cart (80% lost!)</div>
+                <div>Verification: Checked via np.cumsum &amp; ratios in verify_dsa_u4.py ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E4.2 — Stock Candlestick OHLC Decomposition &amp; Radar Scale Check</summary>
+              <div class="solved-problem"><strong>Given:</strong> Two consecutive trading days for a stock report OHLC prices (₹): <code>Day 1: O=100, H=115, L=95, C=110</code> and <code>Day 2: O=110, H=112, L=88, C=92</code>. For each day determine Candle color (Bullish/Bearish), Body size, Upper Wick, and Lower Wick. Explain why Radar plots require normalizing <code>Battery (5000 mAh)</code> and <code>Rating (4.5/5)</code> to <code>[0, 1]</code> first.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Day 1 (<code>C=110 &gt; O=100</code> → Bullish Green):</strong>
+                  <br />• <code>Body = |110 − 100| = <strong>10</strong></code>
+                  <br />• <code>Upper Wick = 115 − max(100, 110) = 115 − 110 = <strong>5</strong></code>
+                  <br />• <code>Lower Wick = min(100, 110) − 95 = 100 − 95 = <strong>5</strong></code></span>
+                <span class="step-line">2. <strong>Day 2 (<code>C=92 &lt; O=110</code> → Bearish Red):</strong>
+                  <br />• <code>Body = |92 − 110| = <strong>18</strong></code>
+                  <br />• <code>Upper Wick = 112 − max(110, 92) = 112 − 110 = <strong>2</strong></code>
+                  <br />• <code>Lower Wick = min(110, 92) − 88 = 92 − 88 = <strong>4</strong></code></span>
+                <span class="step-line">3. <strong>Radar Scale Rule:</strong> Plotting unscaled <code>5,000</code> next to <code>4.5</code> collapses Rating onto the tiny center pinpoint, completely hiding Rating differences! Min-Max scaling each spoke to <code>[0, 1]</code> keeps every axis balanced.</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Day 1 Bullish (Body 10, Up 5, Low 5) | Day 2 Bearish (Body 18, Up 2, Low 4)</div>
+                <div>Verification: Checked via verify_dsa_u4.py: (10,5,5) &amp; (18,2,4) ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 4)</span>
+              Expect 10-mark questions on <em>"Draw and explain Waterfall, Funnel, Radar, and Stock OHLC charts"</em> OR <em>"Given a scenario, select the best chart among all 17 visualization options."</em> Draw <strong>Fig 4.1</strong>, clearly label Open/High/Low/Close on a candlestick, and memorize the master 17-chart matrix right below!
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes</span>
+              <span class="step-line">• Reading a Radar polygon's enclosed area as a valid total score—simply swapping two spokes around the circle changes the polygon area!</span>
+              <span class="step-line">• Drawing Funnel stages in arbitrary order instead of strict sequential pipeline steps.</span>
+            </div>
+
+            <h3>6. Master Comparison Matrix — All 17 Syllabus Visualization Charts</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Analytical Goal</th><th>Syllabus Chart Family (17 Total)</th><th>Key Input Type</th><th>Avoid When...</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Category Rank</strong></td><td><strong>1. Bar (Horizontal)</strong> &amp; <strong>2. Column (Vertical)</strong></td><td>1 Cat + 1 Num</td><td>Y-axis is truncated above zero!</td></tr>
+                  <tr><td><strong>Shape / Frequency</strong></td><td><strong>3. Histogram</strong></td><td>1 Continuous Num</td><td>Bars have gaps or unordered labels</td></tr>
+                  <tr><td><strong>80/20 Priority</strong></td><td><strong>4. Pareto Chart</strong></td><td>1 Cat (sorted ↓) + Cum %</td><td>Percentages don't start descending</td></tr>
+                  <tr><td><strong>Time &amp; Trajectory</strong></td><td><strong>5. Line</strong>, <strong>6. Trend Line</strong>, <strong>7. Area</strong></td><td>Time X + Num Y</td><td>Connecting unordered categories; baseline ≠ 0 in Area</td></tr>
+                  <tr><td><strong>Part-to-Whole</strong></td><td><strong>8. Pie</strong>, <strong>9. Donut</strong></td><td>1 Cat (≤ 5) summing to 100%</td><td>More than 5–6 slices or 3D tilt</td></tr>
+                  <tr><td><strong>2–4D Relationship</strong></td><td><strong>10. Scatter Plot</strong>, <strong>11. Bubble Chart</strong></td><td>2–3 Num (+ Color)</td><td>Scaling Bubble Radius linearly instead of <code>√Z</code></td></tr>
+                  <tr><td><strong>Group Distribution</strong></td><td><strong>12. Box &amp; Whisker</strong></td><td>Cat × Continuous Num</td><td>Hiding bimodal multi-peak shapes</td></tr>
+                  <tr><td><strong>Nested Hierarchy</strong></td><td><strong>13. Tree Map</strong>, <strong>14. Sunburst</strong></td><td>Tree paths + Positive Value</td><td>More than 4 deep thin levels</td></tr>
+                  <tr><td><strong>Bridge &amp; Bottleneck</strong></td><td><strong>15. Waterfall</strong>, <strong>16. Funnel</strong></td><td>Sequential deltas / Pipeline counts</td><td>Non-additive steps or broken pipeline sequence</td></tr>
+                  <tr><td><strong>Multi-Axis / Trading</strong></td><td><strong>17. Radar &amp; Stock (OHLC)</strong></td><td>Normalized <code>3+</code> metrics / Financial OHLC</td><td>Unscaled Radar spokes; &gt;2 dense Radar webs</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: INTRODUCTION TO POWER BI AND TABLEAU
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: Enterprise Business Intelligence — Power BI &amp; Tableau</span>
+              <div class="title-meta">
+                <span class="marks-note">Architecture + DAX + Pills/LOD</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Writing custom Python Matplotlib code for every boss request takes hours! Enterprise teams instead drag and drop fields onto interactive Business Intelligence (BI) canvases where clicking one slice filters every chart on screen simultaneously. Think of <strong>Microsoft Power BI</strong> like an Olympic Excel powerhouse integrated tightly with databases—scrubbing tables in <em>Power Query</em>, snapping tables together in a <em>Star Schema</em>, and computing live filter-aware ratios via <em>DAX</em>. Think of <strong>Tableau</strong> like a sleek visual artist's studio—classifying columns into Blue labels (<em>Dimensions</em>) and Green scales (<em>Measures</em>) dragged directly onto <em>Shelves</em> and <em>Marks</em> cards!
+            </div>
+
+            <h3>2. Formal Definitions &amp; Core Architecture</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Microsoft Power BI:</strong> Self-service &amp; enterprise BI suite combining <strong>Power Query (M language ETL)</strong> for extraction/cleaning, <strong>VertiPaq In-Memory Columnar Engine</strong> (Import mode) vs. live <strong>DirectQuery</strong>, <strong>Star Schema</strong> relational modeling (Fact &amp; Dimension tables), <strong>DAX (Data Analysis Expressions)</strong> analytics formulas, and Cloud sharing via <strong>Power BI Service</strong> with Row-Level Security (RLS).</span>
+              <span class="step-line">• <strong>DAX Calculated Column vs. DAX Measure:</strong> A <strong>Calculated Column</strong> computes row-by-row at data refresh and stores values permanently in RAM; a <strong>Measure</strong> computes dynamically on the fly based on whatever slicers/filters a viewer clicks!</span>
+              <span class="step-line">• <strong>Tableau (Dimensions vs. Measures &amp; Pills):</strong> <strong>Dimensions</strong> hold discrete qualitative context fields (Region, Category, Customer); <strong>Measures</strong> hold aggregatable quantitative metrics (Sales, Profit). Visually, <strong>Blue Pills (Discrete)</strong> create distinct headers/categories, whereas <strong>Green Pills (Continuous)</strong> create smooth unbroken numeric/date axes!</span>
+              <span class="step-line">• <strong>Tableau Level of Detail (LOD) &amp; Workspaces:</strong> LOD expressions (<code>FIXED</code>, <code>INCLUDE</code>, <code>EXCLUDE</code>) compute aggregations at custom granularities independent of screen filters; charts flow cleanly from <strong>Worksheets</strong> (single plot) → <strong>Dashboards</strong> (linked multi-plot grid) → <strong>Stories</strong> (stepwise slide narrative) powered by the high-speed <strong><code>.hyper</code> Extract Engine</strong>.</span>
+            </div>
+
+            <h3>3. Diagram — Power BI Star/DAX Pipeline vs. Tableau Visual Shelf Flow</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 220" width="740" height="215" role="img" aria-label="Power BI architecture vs Tableau visual canvas workflow">
+                <!-- Top Track: Power BI -->
+                <rect x="10" y="10" width="740" height="92" rx="8" fill="#fffbeb" stroke="#d97706"/>
+                <text x="380" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">A. Microsoft Power BI Workflow (ETL → Model → DAX → Service)</text>
+
+                <rect x="24" y="42" width="142" height="48" rx="5" fill="#ffffff" stroke="#b45309"/>
+                <text x="95" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">1. Power Query (M)</text>
+                <text x="95" y="75" text-anchor="middle" font-size="8" fill="#334155">Clean nulls, pivot, merge</text>
+
+                <path d="M168 66 L190 66" stroke="#b45309" stroke-width="2" marker-end="url(#pbiarr)"/>
+                <rect x="192" y="42" width="160" height="48" rx="5" fill="#ffffff" stroke="#b45309"/>
+                <text x="272" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">2. Star Schema Model</text>
+                <text x="272" y="75" text-anchor="middle" font-size="8" fill="#334155">Fact ↔ Dim + VertiPaq RAM</text>
+
+                <path d="M354 66 L376 66" stroke="#b45309" stroke-width="2" marker-end="url(#pbiarr)"/>
+                <rect x="378" y="42" width="160" height="48" rx="5" fill="#ffffff" stroke="#b45309"/>
+                <text x="458" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">3. DAX Measures</text>
+                <text x="458" y="75" text-anchor="middle" font-size="8" fill="#334155">Dynamic DIVIDE / CALCULATE</text>
+
+                <path d="M540 66 L562 66" stroke="#b45309" stroke-width="2" marker-end="url(#pbiarr)"/>
+                <rect x="564" y="42" width="172" height="48" rx="5" fill="#b45309"/>
+                <text x="650" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">4. Desktop → BI Service</text>
+                <text x="650" y="75" text-anchor="middle" font-size="8" fill="#fef3c7">Reports, RLS &amp; Gateways</text>
+
+                <!-- Bottom Track: Tableau -->
+                <rect x="10" y="114" width="740" height="96" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="380" y="133" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">B. Tableau Workflow (Data → Pills/Shelves → Sheet → Dashboard → Story)</text>
+
+                <rect x="24" y="146" width="138" height="50" rx="5" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="93" y="164" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">1. Connect / Extract</text>
+                <text x="93" y="179" text-anchor="middle" font-size="8" fill="#334155">Live SQL or .hyper RAM</text>
+
+                <path d="M164 171 L186 171" stroke="#1d4ed8" stroke-width="2" marker-end="url(#tabarr)"/>
+                <rect x="188" y="146" width="175" height="50" rx="5" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="275" y="164" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">2. Shelves &amp; Marks Card</text>
+                <text x="275" y="179" text-anchor="middle" font-size="8" fill="#334155">Blue=Discrete | Green=Continuous</text>
+
+                <path d="M365 171 L387 171" stroke="#1d4ed8" stroke-width="2" marker-end="url(#tabarr)"/>
+                <rect x="389" y="146" width="155" height="50" rx="5" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="466" y="164" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">3. Calc Fields &amp; LOD</text>
+                <text x="466" y="179" text-anchor="middle" font-size="8" fill="#334155">FIXED / INCLUDE / EXCLUDE</text>
+
+                <path d="M546 171 L568 171" stroke="#1d4ed8" stroke-width="2" marker-end="url(#tabarr)"/>
+                <rect x="570" y="146" width="166" height="50" rx="5" fill="#1e3a8a"/>
+                <text x="653" y="164" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">4. Sheet → Dash → Story</text>
+                <text x="653" y="179" text-anchor="middle" font-size="8" fill="#bfdbfe">Interactive Publish Server</text>
+
+                <defs>
+                  <marker id="pbiarr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#b45309"/></marker>
+                  <marker id="tabarr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 5.1 — Power BI's relational Star Schema / DAX workflow (top) vs. Tableau's visual Pill/Shelf/Story canvas workflow (bottom).</div>
+            </div>
+
+            <h3>4. Highlighted Formula Block — DAX Dynamic Ratio &amp; Tableau LOD Syntax</h3>
+            <div class="formula">
+              Power BI Dynamic Measure: &nbsp; Margin % = DIVIDE( SUM(Sales[Profit]), SUM(Sales[Revenue]), 0 )<br />
+              Tableau FIXED LOD Expression: &nbsp; { FIXED [Customer ID] : MIN([Order Date]) } &nbsp;&nbsp;(Finds First Purchase Date regardless of filters!)<br /><br />
+              <strong>In Simple Words:</strong> Calculating percentages per row inside Excel/Power BI columns and then averaging them causes huge weighted distortions (Unit 1 Mean-of-Means Trap!). Always compute totals FIRST inside a <strong>DAX Measure</strong> before dividing!
+            </div>
+
+            <h3>5. Solved BI Traces (E5.1 – E5.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E5.1 — Power BI DAX Measure vs. Calculated Column Distortion Numerical</summary>
+              <div class="solved-problem"><strong>Given:</strong> A <code>Sales</code> table holds 2 rows: <code>Laptop (Sales = ₹80,000, Profit = ₹10,000)</code> and <code>Mouse (Sales = ₹20,000, Profit = ₹15,000)</code>. Compare the card visual total returned by: (a) summing/averaging a row-level <strong>Calculated Column</strong> <code>Margin% = Profit / Sales</code> vs. (b) a dynamic <strong>DAX Measure</strong> <code>DIVIDE(SUM(Profit), SUM(Sales))</code>.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Row Margins in Calculated Column:</strong> Laptop = <code>10,000 / 80,000 = 12.5%</code>; Mouse = <code>15,000 / 20,000 = 75.0%</code>.</span>
+                <span class="step-line">2. <strong>(a) Naive Average of Calculated Column:</strong> Averaging both percentages gives <code>(12.5% + 75.0%) / 2 = <strong>43.75%</strong></code> (WRONG—treats ₹20k mouse volume equal to ₹80k laptop volume!).</span>
+                <span class="step-line">3. <strong>(b) True Dynamic DAX Measure:</strong> Sums first under filter context: Total Profit = <code>10,000 + 15,000 = ₹25,000</code>; Total Sales = <code>80,000 + 20,000 = ₹1,00,000</code>. Ratio = <code>25,000 / 1,00,000 = <strong>25.0%</strong></code> (Exact!).</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Naive Calc Column Avg = 43.75% (WRONG) | Dynamic DAX Measure = 25.0% (EXACT ✓)</div>
+                <div>Verification: Checked via Pandas in verify_dsa_u4.py: [12.5, 75.0] mean=43.75% vs sum/sum=25.0% ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E5.2 — Tableau Pill Semantics (Blue vs. Green) &amp; Shelf Mapping Trace</summary>
+              <div class="solved-problem"><strong>Scenario:</strong> An analyst builds a sales chart in Tableau: (a) Drops <code>Region</code> onto Columns and <code>SUM(Sales)</code> onto Rows; (b) Drops <code>Profit</code> onto Color inside the Marks Card; (c) Toggles <code>Order Year</code> between a Blue Discrete pill and a Green Continuous pill. Trace what visual renders at each step.</div>
+              <div class="step">
+                <strong>Stepwise trace:</strong>
+                <span class="step-line">1. <strong><code>Region</code> (Blue Discrete Dimension) + <code>SUM(Sales)</code> (Green Continuous Measure):</strong> Blue Pill generates discrete column headers (East, West, South) while Green Pill builds a vertical continuous Y-axis—rendering a standard <strong>Vertical Column Chart</strong>!</span>
+                <span class="step-line">2. <strong><code>Profit</code> (Continuous Measure) on Marks → Color:</strong> Colors each region bar along a sequential gradient (amber → deep blue) by Profit magnitude—turning 1 chart into a bivariate display.</span>
+                <span class="step-line">3. <strong>Blue Year vs. Green Year:</strong> As a <strong>Blue Discrete Pill</strong>, Tableau creates separate categorical columns (<code>2022, 2023, 2024</code>) allowing gaps/reordering; as a <strong>Green Continuous Pill</strong>, Tableau builds an unbroken linear time axis supporting trendlines &amp; date zooming!</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: Blue Pill → Discrete Headers/Panes | Green Pill → Continuous Axes/Gradients</div>
+                <div>Check: Matches Tableau Dimensions/Measures visual encoding spec ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 5)</span>
+              Expect an essay 10-mark question: <em>"Compare Power BI and Tableau covering architecture, data modeling, formulas, and connection modes."</em> Draw <strong>Fig 5.1</strong>, explain <strong>Power Query / Star Schema / DAX</strong> vs <strong>Blue-Discrete / Green-Continuous Pills / Shelves / LOD</strong>, and include the comparison table right below!
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes</span>
+              <span class="step-line">• Thinking Blue vs Green pills in Tableau strictly mean "Dimension vs Measure"—Dimensions can be turned Green (continuous dates) and Measures can be turned Blue (discrete integers)! Blue = Discrete, Green = Continuous.</span>
+              <span class="step-line">• Writing ratios inside Power BI Calculated Columns instead of Dynamic DAX Measures, failing whenever slicers filter regions or months!</span>
+            </div>
+
+            <h3>6. Head-to-Head Comparison — Power BI vs. Tableau</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Criterion</th><th>Microsoft Power BI</th><th>Tableau (Salesforce)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Developer &amp; Ecosystem</strong></td><td>Microsoft (deep Excel, Azure, Microsoft 365 integration)</td><td>Salesforce / Tableau (platform-agnostic cloud/enterprise)</td></tr>
+                  <tr><td><strong>ETL &amp; Modeling Engine</strong></td><td><strong>Power Query (M language)</strong> + built-in <strong>Star Schema</strong></td><td>Separate <strong>Tableau Prep</strong> tool; lighter joins inside Workbook</td></tr>
+                  <tr><td><strong>Formula Language</strong></td><td><strong>DAX</strong> (Excel-like syntax with Filter/Row context)</td><td>Calculated Fields + <strong>LOD</strong> (<code>FIXED</code>, <code>INCLUDE</code>, <code>EXCLUDE</code>)</td></tr>
+                  <tr><td><strong>Speed / Cache Modes</strong></td><td>Import (<strong>VertiPaq</strong> columnar RAM) vs. <strong>DirectQuery</strong></td><td>Extract (<strong><code>.hyper</code></strong> engine) vs. Live DB Connection</td></tr>
+                  <tr><td><strong>Visualization Philosophy</strong></td><td>Structured pre-built tiles &amp; Microsoft AppSource visuals</td><td>Grammar-of-Graphics freedom (Shelves, Marks, Dual Axis)</td></tr>
+                  <tr><td><strong>Datasets &amp; Scale</strong></td><td>Ultra-fast compression for complex multi-table relational models</td><td>Shines at exploratory high-volume ad-hoc visual slicing &amp; Maps</td></tr>
+                  <tr><td><strong>Cost &amp; Desktop OS</strong></td><td>Free Desktop (<strong>Windows only</strong>); lower Pro seat license cost</td><td>Desktop (Windows &amp; <strong>macOS</strong>) + free Tableau Public; higher license cost</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: UNIT 4 PRINTABLE CHEAT SHEET + RUNNABLE CODE
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: Unit 4 Printable Revision Cheat Sheet &amp; Verified Code</span>
+              <div class="title-meta">
+                <span class="marks-note">One-Page Exam Snapshot</span>
+              </div>
+            </div>
+
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>1. Uni/Bivariate Analytics</h4>
+                <span class="step-line">Right Skew: <code>Mean &gt; Median</code>; Left Skew: <code>Mean &lt; Median</code>.</span>
+                <span class="step-line"><code>r = Σ(dx·dy) / √[Σdx² · Σdy²]</code> ∈ <code>[-1, +1]</code>.</span>
+                <span class="step-line">OLS: <code>m = Σ(dx·dy)/Σdx²</code>, <code>c = ȳ − mx̄</code>, <code>R² = r²</code>.</span>
+              </div>
+              <div class="cheat-card">
+                <h4>2. Bar, Histogram, Pareto, Pie</h4>
+                <span class="step-line"><strong>Bar:</strong> Gaps + Categories; <strong>Histogram:</strong> Touching continuous bins.</span>
+                <span class="step-line"><strong>Pareto:</strong> Bars sorted ↓ + Cumulative % Line (80/20 rule).</span>
+                <span class="step-line"><strong>Pie/Donut:</strong> <code>θ = (Part/Total)×360°</code>, strictly ≤ 5 slices, zero 3D!</span>
+              </div>
+              <div class="cheat-card">
+                <h4>3. Scatter, Bubble, Box, Tree</h4>
+                <span class="step-line"><strong>Bubble:</strong> Size <strong>AREA</strong> ∝ Z → <code>r_new = r_old·√(Z₂/Z₁)</code>!</span>
+                <span class="step-line"><strong>Box &amp; Whisker:</strong> Shows Q₁, Med, Q₃, IQR + outliers (hides bimodal!).</span>
+                <span class="step-line"><strong>Treemap:</strong> Nested Rectangles; <strong>Sunburst:</strong> Concentric Rings.</span>
+              </div>
+              <div class="cheat-card">
+                <h4>4. Waterfall, Funnel, Radar, Stock</h4>
+                <span class="step-line"><strong>Waterfall:</strong> Grounded Start/End, floating <code>+/−</code> steps.</span>
+                <span class="step-line"><strong>Funnel:</strong> Progressive stage drops → leak detection.</span>
+                <span class="step-line"><strong>Stock OHLC:</strong> Body <code>|C−O|</code>; Green Bull <code>C&gt;O</code>, Red Bear <code>C&lt;O</code>.</span>
+              </div>
+              <div class="cheat-card">
+                <h4>5. Power BI Stack</h4>
+                <span class="step-line"><strong>Power Query (M)</strong> → <strong>Star Schema</strong> → <strong>DAX</strong> → <strong>Service</strong>.</span>
+                <span class="step-line"><strong>Import (VertiPaq RAM)</strong> vs <strong>DirectQuery (Live SQL)</strong>.</span>
+                <span class="step-line">Ratios MUST use Dynamic <code>Measure = DIVIDE(SUM,SUM)</code>!</span>
+              </div>
+              <div class="cheat-card">
+                <h4>6. Tableau Stack</h4>
+                <span class="step-line"><strong>Blue = Discrete</strong> (Headers); <strong>Green = Continuous</strong> (Axes).</span>
+                <span class="step-line"><strong>Shelves &amp; Marks</strong> + <strong>LOD</strong> (<code>FIXED, INCLUDE, EXCLUDE</code>).</span>
+                <span class="step-line">Worksheets → Dashboards → Stories + <code>.hyper</code> Extracts.</span>
+              </div>
+            </div>
+
+            <h3>Verified Runnable Reference Check (Python 3 — NumPy + Pandas Matching Unit 4 Examples)</h3>
+            <div class="code-wrap">
+              <div class="code-head">
+                <span>verify_dsa_unit4.py (Correlation, Pareto, Bubble &amp; Candlestick)</span>
+                <button class="btn copy-code-btn" type="button" style="padding:0.2rem 0.55rem; font-size:0.75rem;">Copy Code</button>
+              </div>
+              <pre><code>import math
+import numpy as np
+import pandas as pd
+
+# E1.1: Sample Covariance, Pearson r, OLS Trendline y = mx + c
+X = np.array([1, 2, 3, 4, 5], dtype=float)
+Y = np.array([50, 55, 65, 70, 85], dtype=float)
+cov = np.cov(X, Y, ddof=1)[0, 1]
+r = np.corrcoef(X, Y)[0, 1]
+m, c = np.polyfit(X, Y, 1)
+print(f"E1.1 Cov={cov:.2f}, r={r:.4f}, R2={r**2:.4f}, Line: {m:.2f}x + {c:.2f}")
+
+# E2.1: Pareto Cumulative % Table
+bugs = pd.Series([45, 30, 12, 8, 5], index=["Login", "Timeout", "UI", "Pay", "Typo"])
+print("E2.1 Pareto Cum%:", ((bugs.cumsum() / bugs.sum()) * 100).tolist())
+
+# E3.1 &amp; E4.2: Bubble Radius sqrt scaling &amp; Bearish Candlestick OHLC (O=110, H=112, L=88, C=92)
+r_b = 10 * math.sqrt(400 / 100)
+body, up, low = abs(92 - 110), 112 - max(110, 92), min(110, 92) - 88
+print(f"E3.1 Bubble r_B={r_b} | E4.2 Candle Body={body}, UpWick={up}, LowWick={low}")</code></pre>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: PRACTICE PROBLEMS (HIDDEN ANSWERS)
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Practice Problems (Test Yourself Step by Step)</span>
+              <div class="title-meta">
+                <span class="marks-note">6 Quantitative &amp; Visual Problems</span>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P1 (Pearson Correlation &amp; Trendline OLS):</strong> Given <code>X = [1, 2, 3]</code> and <code>Y = [2, 3, 7]</code>, calculate Pearson Correlation <code>r</code>, OLS slope <code>m</code>, intercept <code>c</code>, and predict <code>ŷ</code> at <code>x = 4</code>.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau4-pa1" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau4-pa1">
+                <code>x̄=2, ȳ=4</code>; <code>dx=[-1,0,1], dy=[-2,-1,3]</code> → <code>Σdx²=2, Σdy²=14, Σ(dx·dy)=5</code> → <code>r = 5 / √28 ≈ <strong>+0.9449</strong></code>; <code>m = 5/2 = <strong>2.50</strong></code>, <code>c = 4 − 2.5(2) = <strong>−1.00</strong></code> → <code>ŷ(4) = 2.5(4) − 1 = <strong>9.00</strong></code>!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P2 (Pareto Cumulative Percentage):</strong> Daily complaints break down as: <code>Late Delivery = 50</code>, <code>Wrong Item = 25</code>, <code>Broken Box = 15</code>, <code>App Crash = 10</code> (Total = <code>100</code>). Compute the Pareto cumulative percentage sequence.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau4-pa2" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau4-pa2">
+                Sorted cumulative sums: <code>50, 75, 90, 100</code> → Cumulative % = <code><strong>[50%, 75%, 90%, 100%]</strong></code>. Fixing the top 2 causes already solves <strong>75%</strong> of complaints!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P3 (Pie &amp; Donut Slice Angles):</strong> Campus club budgets total <code>₹200k</code> split across <code>Tech ₹120k</code>, <code>Sports ₹60k</code>, and <code>Arts ₹20k</code>. Find each slice's share percentage and degree angle out of <code>360°</code>.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau4-pa3" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau4-pa3">
+                Tech = <code>60% → <strong>216°</strong></code> | Sports = <code>30% → <strong>108°</strong></code> | Arts = <code>10% → <strong>36°</strong></code> (Check: <code>216 + 108 + 36 = 360°</code> ✓).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P4 (Bubble Chart Area Scaling):</strong> City X (population <code>50k</code>) has Bubble radius <code>r_X = 8 px</code>. City Y has population <code>450k</code> (<code>9×</code> larger). What exact pixel radius should City Y use so Bubble Areas stay honest?<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau4-pa4" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau4-pa4">
+                <code>r_Y = r_X × √(450 / 50) = 8 × √9 = 8 × 3 = <strong>24 px</strong></code>!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P5 (Waterfall Running Totals):</strong> A store opens April with <code>200 units</code> of stock. Weekly transactions: <code>+80 restock</code>, <code>−50 sold</code>, <code>−30 damaged</code>. List the cumulative Waterfall heights after each step and final ending inventory.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau4-pa5" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau4-pa5">
+                Start = <code>200</code> → after <code>+80</code> = <code><strong>280</strong></code> → after <code>−50</code> = <code><strong>230</strong></code> → Final = <code><strong>200</strong></code> (Sequence: <code>[200, 280, 230, 200]</code>).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P6 (Stock OHLC Candlestick Reading):</strong> A stock prints <code>Open = ₹250, High = ₹260, Low = ₹215, Close = ₹225</code>. Is the candle Bullish (Green) or Bearish (Red), and what are its Body size, Upper Wick, and Lower Wick lengths?<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau4-pa6" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau4-pa6">
+                Since <code>Close (225) &lt; Open (250)</code> → <strong>Bearish (Red)</strong>. Body = <code>|225 − 250| = <strong>25</strong></code>; Upper Wick = <code>260 − 250 = <strong>10</strong></code>; Lower Wick = <code>225 − 215 = <strong>10</strong></code>!
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: 10-MARK EXAM QUESTION BANK (18 COLLAPSIBLE SCAFFOLDS)
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: Exam Question Bank (18 × 10-Mark Answer Scaffolds)</span>
+              <div class="title-meta">
+                <span class="marks-note">18 Model Scaffolds</span>
+              </div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Explain Univariate, Bivariate, and Multivariate analysis methods with visual examples and skewness rules.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Definitions &amp; variable-count mapping table (3M), Draw <strong>Fig 1.1A Skew Curves</strong> (Mean vs Median relationship) (3M), <code>E1.2</code> Skewed Income + Multicollinearity trace (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M — Numerical): Compute Sample Covariance, Pearson Correlation r, R², and OLS Trendline for two given vectors.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Write Cov, Pearson <code>r</code>, <code>m</code>, <code>c</code> formulas with symbol definitions (3M), Tabular <code>dx, dy, dx², dy², dx·dy</code> breakdown as in <code>E1.1</code> (5M), Why <code>r = 0</code> misses U-curves (draw <strong>Fig 1.1B</strong>) (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Distinguish Bar vs. Column vs. Histogram charts. Explain zero-baseline distortion with a numerical example.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Category gap vs touching numeric bins table (4M), Draw <strong>Fig 2.1A</strong> (2M), Truncated Y-axis lie derivation <code>E0</code> (1.05× exaggerated to 2.0×) (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M — Numerical): Explain Pareto 80/20 charts and construct the Cumulative % table for 5 software defect counts.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Pareto 80/20 rule &amp; dual-axis layout (2M), Draw <strong>Fig 2.1B</strong> (3M), Full sorted table &amp; Vital Few analysis from <code>E2.1</code> (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Compare Line Charts, OLS Trend Lines, and Area / Stacked Area Charts with design rules and pitfalls.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Ordered continuous X-axis rule (2M), Draw <strong>Fig 2.1C</strong> (3M), OLS Trendline prediction trace <code>E2.2</code> (2M), Area baseline-0 rule &amp; stacked slope-hiding warning (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Explain Pie &amp; Donut Charts with angle math, strict slice limits, and why 3D tilt pies mislead.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Angle formula <code>(Part/Total)×360°</code> &amp; Donut KPI benefit (3M), Draw <strong>Fig 2.1D</strong> + worked angles <code>E2.2</code> (4M), Five-slice ceiling &amp; why Bars beat crowded Pies (Cleveland-McGill channels) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M — Numerical): Explain Scatter Plots &amp; Bubble Charts. Prove mathematically why Bubble Radius MUST scale as √Z rather than Z.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> 2D Scatter vs 4D Bubble encoding + overplotting fixes (<code>alpha</code>, hexbin) (3M), Draw <strong>Fig 3.1A</strong> (3M), Prove <code>4×</code> value becomes <code>16×</code> lie under naive radius scaling via <code>E3.1</code> (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M): Describe Box &amp; Whisker Charts with 5-number summary, outlier dots, and a multi-team spread comparison.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Min, Q₁, Median, Q₃, Max + Tukey fences (3M), Draw <strong>Fig 3.1B</strong> (3M), Alpha vs Beta comparison <code>E3.2</code> + warning on hiding bimodal curves (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): Compare Treemaps and Sunburst Charts for hierarchical data with geometry rules and pros/cons.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Rectangular nested area vs Concentric ring radial lineage (3M), Draw <strong>Fig 3.1C</strong> (3M), Canvas area allocation trace <code>E3.2</code> &amp; skinny outer arc limitation (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M — Numerical): Explain Waterfall (Bridge) and Funnel Charts, constructing cumulative floating heights and bottleneck drop rates.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 4.1A &amp; B</strong> (3M), Step-by-step floating bars <code>[50, 80, 90, 68, 60]</code> + worst Funnel stage leak <code>E4.1</code> (5M), Distinct business questions answered by each (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Explain Radar (Spider) Charts—normalization requirements, optimal spoke count, and axis-order distortion pitfalls.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Multi-spoke setup &amp; polygon comparison (3M), Draw <strong>Fig 4.1C</strong> (3M), Why disparate scales like <code>5000 mAh</code> vs <code>4.5★</code> fail without <code>[0,1]</code> normalization &amp; area-swap fallacy <code>E4.2</code> (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M — Numerical): Draw and explain Stock OHLC / Candlestick Charts and decompose Bullish vs. Bearish candles mathematically.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 4.1D</strong> marking Open, High, Low, Close, Body, Upper &amp; Lower Wicks (4M), Formulas &amp; Bullish vs Bearish colors (2M), Full 2-day trace <code>E4.2</code> (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Propose a Chart Selection Framework across all 17 visualization types given Comparison, Distribution, Relationship, Composition, Hierarchy, and Flow goals.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Cleveland–McGill encoding ranking (2M), Structured 6-goal decision matrix covering ALL 17 syllabus charts (Part 4 Section 6) (6M), Two real anti-patterns (truncated Bar, Line between cities) (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M): Introduce Microsoft Power BI architecture—Power Query (M), Star Schema, Import VertiPaq vs. DirectQuery, DAX &amp; Service.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 5.1A</strong> 4-stage pipeline (3M), Power Query ETL &amp; Star Schema Fact/Dimension design (3M), VertiPaq vs DirectQuery trade-offs &amp; DAX Measure vs Calc Column proof <code>E5.1</code> (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M): Introduce Tableau architecture—Connect/Hyper Extract, Dimensions vs. Measures, Blue/Green Pills, Shelves/Marks, LOD &amp; Stories.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 5.1B</strong> (3M), Blue Discrete vs Green Continuous pill semantics + <code>E5.2</code> trace (4M), <code>FIXED/INCLUDE/EXCLUDE</code> LOD + Worksheets → Dashboards → Stories (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M): Compare Power BI and Tableau across architecture, modeling, formula syntax, engine speed, OS support, and use cases.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Architecture contrast <strong>Fig 5.1</strong> (3M), 7-dimension Head-to-Head table (Part 5 Section 6) (5M), Recommendation by scenario (Microsoft enterprise vs exploratory mapping) (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q17 (10M — Numerical): Prove the "Weighted Ratio Distortion Trap" in Power BI Calculated Columns vs. DAX Measures.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Row Context vs Filter Context intuition (3M), Full <code>Laptop + Mouse</code> numeric proof <code>43.75%</code> vs <code>25.0%</code> (<code>E5.1</code>) (5M), Syntax for <code>DIVIDE(SUM(Profit), SUM(Sales))</code> (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q18 (10M — Case Study): Design an Executive BI Sales &amp; Product Health Dashboard combining 5 Unit 4 chart types cleanly.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Top KPI Donut + Waterfall Revenue Bridge (2M), Pareto Bug Fix + Funnel Signup Flow (3M), Scatter/Bubble + Box Plot SLA Spread (3M), Power BI RLS / Tableau Dashboard filter interactivity (2M).</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: COMPREHENSIVE UNIT 4 QUIZ (BEHIND START BUTTON)
+               ============================================================== -->
+          <section class="quiz-card" id="part-9">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 9: Unit 4 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 conceptual MCQs + 8 fresh verified numericals = 33 questions (hidden until clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-unit-4">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:56ch; margin:0 auto 1rem;">
+                Test mastery of every Unit 4 topic: Univariate/Multivariate Stats, Correlation &amp; Trendlines, all 17 Visualization Chart Types (Bar, Hist, Pareto, Line, Area, Pie/Donut, Scatter/Bubble, Box, Treemap/Sunburst, Waterfall/Funnel, Radar/Stock), plus Power BI &amp; Tableau!
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 4 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">↑ Top</a>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. Theme Sync (Dark default if unset; shared cns_theme token) */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      const sidebar = document.getElementById("sidebar");
+      const menuBtn = document.getElementById("menuBtn");
+
+      function setTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        themeBtn.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
+        try { localStorage.setItem("cns_theme", mode); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem("cns_theme");
+        if (saved === "light" || saved === "dark") setTheme(saved);
+        else setTheme("dark");
+      } catch (_) {
+        setTheme("dark");
+      }
+
+      themeBtn.addEventListener("click", () => {
+        setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+      sidebar.addEventListener("click", (e) => {
+        if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
+          sidebar.classList.remove("open");
+        }
+      });
+
+      /* 2. Active Scroll-Spy */
+      const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+      const targets = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                const match = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
+                if (match) match.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script>
+  <script src="assets/unit4-interactive.js"></script>
+</body>
+</html>

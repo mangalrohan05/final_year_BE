@@ -60,3 +60,25 @@ Verified via `verify_dsa_u3.py` and Python 3.13.15 using `numpy 2.5.5`, `pandas 
 | `E5.2` | Pandas `loc`/`iloc` + Matplotlib | `Series([10..40], idx=[100..103])`, `fig, ax = plt.subplots()` | `loc[100:101].sum()=30`, `iloc[1:3].sum()=50`; OO PNG `9,104` bytes | PASS |
 | `P1–P6` | Practice Problems | Join counts, `[5..20]`, `[10..45]`, `[10,14,NaN,16,100]`, `[15..35]+50`, `(2,3)` array | `P1` `2/3/4`; `P2` `[2,2,2]`; `P3` `22.0`; `P4` `35 vs 15`; `P5` `0.5/75/50`; `P6` `[5,7,9]/[4,10]` | PASS |
 | `Q26–Q33` | Quiz Numericals | Fresh parameters per quiz prompt | Width `15`; Fence `60`; MinMax `0.5`; `Z=3`; Robust `1`; Var `25`; Interp `16`; `iloc sum=50` | PASS |
+
+
+---
+
+# DSA Unit 4 — Numerical & Code Verification Log
+
+Verified via `verify_dsa_u4.py` and Python 3.13.15 using `numpy 2.5.5`, `pandas 3.1.1`, and `matplotlib 3.11.2`.
+
+| ID | Topic | Inputs | Verified Output | Status |
+|---|---|---|---|---|
+| `E0` | Truncated Y-Axis Lie Factor | `100` vs `105` (true) with baseline `95` | True ratio `1.05× (+5%)` vs Fake bar ratio `2.0× (100% taller!)` | PASS |
+| `E1.1` | Covariance, Pearson `r`, OLS & `R²` | `X=[1,2,3,4,5]`, `Y=[50,55,65,70,85]` | `x̄=3.0, ȳ=65.0`, `Cov=21.25`, `r=0.9815`, `R²=0.9633`, `ŷ=8.5x+39.5` | PASS |
+| `E1.2` | Right-Skewed Mean vs Median | `[20, 22, 24, 26, 28, 30, 200]` | `Mean=50.0` vs `Median=26.0` (Right Skew pulls Mean right!) | PASS |
+| `E2.1` | Pareto 80/20 Table | `[45, 30, 12, 8, 5]` (Total `100`) | Cumulative `[45%, 75%, 87%, 95%, 100%]` | PASS |
+| `E2.2` | Pie Angles & Trend Forecast | `[50, 30, 20]` (`Total=100`); `x=6` on `8.5x+39.5` | Angles `[180°, 108°, 72°]`; Forecast `ŷ(6)=90.5` | PASS |
+| `E3.1` | Bubble Area vs Radius Distortion | `Z_A=100 (r=10 px)`, `Z_B=400 (4×)` | Honest `r_B=20 px` vs Naive `r_B=40 px` → `16×` visual area distortion | PASS |
+| `E3.2` | Box Plot Spread & Treemap Split | Alpha `[40..70]` vs Beta `[20..150]`; `200×100` canvas `60/40` | Both `Med=55`, `IQR=10` vs `40` + outlier `150`; Treemap `120px vs 80px` | PASS |
+| `E4.1` | Waterfall Totals & Funnel Drops | `[50, +30, +10, -22, -8]`; `[10k → 5k → 1k → 400]` | Running `[50, 80, 90, 68, 60]`; Step drops `[50%, 80% bottleneck, 60%]` | PASS |
+| `E4.2` | Stock OHLC Candle Anatomy | Day 1 `O=100,H=115,L=95,C=110`; Day 2 `O=110,H=112,L=88,C=92` | Day 1 Bull `(10, 5, 5)`; Day 2 Bear `(18, 2, 4)` | PASS |
+| `E5.1` | Power BI DAX Measure vs Column | `Laptop (80k, 10k)`, `Mouse (20k, 15k)` | Naive col avg `43.75%` vs True `DIVIDE(SUM,SUM) = 25.0%` | PASS |
+| `P1–P6` | Practice Problems | `[1,2,3]/[2,3,7]`, `[50,25,15,10]`, `[120,60,20]`, `50k→450k`, Waterfall, OHLC | `P1 r=0.9449 ŷ(4)=9`; `P2 [50,75,90,100]%`; `P3 [216,108,36]°`; `P4 24px`; `P5 [200,280,230,200]`; `P6 (25,10,10)` | PASS |
+| `Q26–Q33` | Quiz Numericals | Fresh data per quiz question | `Cov=2.0`; `Pareto=80%`; `Angle=90°`; `r_B=20px`; `Funnel=4%`; `Waterfall=110`; `UpperWick=10`; `DAX=20%` | PASS |

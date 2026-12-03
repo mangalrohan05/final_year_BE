@@ -37,10 +37,12 @@ final_year_BE/
         ├── unit-1.html               # Unit 1: Representation, ASCII/UTF, Binary/Text, Hardware, File Formats, Encoding & Aggregation
         ├── unit-2.html               # Unit 2: History, Taxonomy, Business Models, Analysis vs. Reporting, Sources, Variables & DoE
         ├── unit-3.html               # Unit 3: Data Operations, Anomalies, OGD & Kaggle Case Studies & Python Libraries
+        ├── unit-4.html               # Unit 4: Analytics Methods, 17 Visualization Chart Types, Power BI & Tableau
         ├── assets/
         │   ├── unit1-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
         │   ├── unit2-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
-        │   └── unit3-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
+        │   ├── unit3-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
+        │   └── unit4-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
@@ -50,7 +52,7 @@ final_year_BE/
 Home (index.html) — Branches
   ├── IT (Information Technology)
   │     ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
-  │     └── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–3)
+  │     └── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–4)
   ├── CSE (Computer Science & Engineering)
   │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   └── AIDS (Artificial Intelligence & Data Science)
@@ -97,6 +99,14 @@ Home (index.html) — Branches
   - **Part 4:** Real-World Case Studies — Open Govt. Data (`data.gov.in` NDSAP OGD cleaning pipeline: spelling alignment, removing `"Total"` summary rows) & Kaggle Competitions (Public vs. Private Leaderboard, Leak-Free Train/Test Scaling & `np.log1p`, `E4.1`–`E4.2`)
   - **Part 5:** Introduction to Python Libraries — `NumPy` (`ndarray`, vectorization, broadcasting, `axis=0/1`), `Pandas` (`Series`, `DataFrame`, inclusive `loc` vs. exclusive `iloc`), and `Matplotlib` (`Figure`/`Axes` OO API plots, `E5.1`–`E5.2`)
   - **Parts 6–9:** Printable Cheat Sheet + Verified NumPy/Pandas Python Reference Code, 6 Reveal Practice Problems (`P1–P6`), 18 Ten-Mark Exam Scaffolds (`Q1–Q18`), and 33-Question Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Quiz"`
+- **Unit 4 (`subjects/dsa/unit-4.html` + `assets/unit4-interactive.js`):**
+  - **Part 0:** Prerequisite Refresher (linking Units 2–3 + Cleveland–McGill visual accuracy channels & Truncated Y-axis lie derivation, `E0`)
+  - **Part 1:** Data Analytics Methods — Single-Variate (Mean/Median Skewness & Kurtosis), Bivariate (Covariance, Pearson `r`, `R²`, OLS Trendlines), and Multi-Variate Analysis (Heatmaps/Multicollinearity, PCA, Small Multiples, `E1.1`–`E1.2`)
+  - **Part 2:** Comparison, Distribution & Composition Charts — Bar & Column, Histogram vs. Pareto (80/20 Cumulative %), Line & Trend lines, Area/Stacked Area, Pies & Donuts (`E2.1`–`E2.2`)
+  - **Part 3:** Relationship, Distribution & Hierarchy Charts — Scatter & Bubble (`r ∝ √Z` vs radius lie), Box & Whisker (`5-number summary`), Tree Maps & Sunbursts (`E3.1`–`E3.2`)
+  - **Part 4:** Specialized Business & Financial Charts — Waterfall (Bridge), Funnel Drop-Offs, Radar (Spider) & Stock OHLC Candlesticks + Complete 17-Chart Selection Matrix (`E4.1`–`E4.2`)
+  - **Part 5:** Introduction to Power BI (Power Query M, Star Schema, VertiPaq Import vs. DirectQuery, Dynamic DAX Measures vs. Columns) & Tableau (Dimensions vs. Measures, Blue Discrete vs. Green Continuous Pills, Shelves/Marks, LOD `FIXED/INCLUDE/EXCLUDE`, `.hyper` Extracts, `E5.1`–`E5.2`)
+  - **Parts 6–9:** Printable Cheat Sheet + Verified Python Reference Code, 6 Reveal Practice Problems (`P1–P6`), 18 Ten-Mark Exam Scaffolds (`Q1–Q18`), and 33-Question Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Quiz"`
 
 ### Cryptography & Network Security — Subject Hub (`subjects/cns/index.html`)
 - Live unit completion meters aggregated from browser `localStorage`, direct unit launchers preserving `?branch=`, and one-click access to the Complete Revision Summary.

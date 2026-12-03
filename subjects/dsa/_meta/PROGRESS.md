@@ -72,3 +72,28 @@
 | Part 8 | `#part-8` | 10-Mark Exam Question Bank (18 collapsible model scaffolds `Q1`–`Q18`) | verified |
 | Part 9 | `#part-9` | Unit 3 Quiz (25 MCQs + 8 fresh verified numericals behind `"Start Quiz"`) | verified |
 | Registry & Docs | `index.html`, `subjects/dsa/index.html`, `unit-1.html`, `unit-2.html`, `README.md` | Unit 3 registered strictly under IT branch + unit cross-tabs updated | verified |
+
+
+---
+
+# DSA Unit 4 — Build Progress & Syllabus Mapping
+
+**Subject:** Data Science and Analytics (DSA) — **IT Branch Only**
+**Unit:** Unit 4 — Data Analytics & Visualization, 17 Chart Types & BI Platforms (Power BI & Tableau)
+**Syllabus:** Data Analytics & Visualization – Single and Multi-variate methods. Data Visualization: Bar & Column charts, Histograms & Pareto charts, Line charts & trend lines, Area charts, Pies & Donuts, Scatter plots & Bubble charts, Box & Whisker charts, Tree Maps & Sunbursts, Waterfall & Funnel charts, Radar & Stock charts. Introduction to PowerBI and Tableau.
+**Target Files:** `subjects/dsa/unit-4.html` + `subjects/dsa/assets/unit4-interactive.js`
+
+| Part | Anchor | Syllabus Topics Covered | Status |
+|---|---|---|---|
+| Overview | `#unit-overview` | Syllabus mapping, teaching order, notation box (`Cov`, `r`, `R²`, `ŷ`, `θ`, `OHLC`) | verified |
+| Part 0 | `#part-0` | Prerequisite Refresher: linking Units 2–3 + Visual Encoding Channels & Truncated-Axis Lie (`E0`) | verified |
+| Part 1 | `#part-1` | Single-Variate (Univariate), Bivariate & Multi-Variate Analytics: Skewness, Covariance, Pearson `r`, OLS Trendline (`E1.1`–`E1.2`) | verified |
+| Part 2 | `#part-2` | Comparison, Distribution & Composition Charts: Bar & Column, Histogram & Pareto (80/20), Line & Trendline, Area, Pie & Donut (`E2.1`–`E2.2`) | verified |
+| Part 3 | `#part-3` | Relationship, Spread & Hierarchy Charts: Scatter & Bubble (`r ∝ √Z`), Box & Whisker, Treemap & Sunburst (`E3.1`–`E3.2`) | verified |
+| Part 4 | `#part-4` | Specialized Business & Financial Charts: Waterfall, Funnel, Radar (Spider) & Stock OHLC/Candlestick + 17-Chart Selection Matrix (`E4.1`–`E4.2`) | verified |
+| Part 5 | `#part-5` | Introduction to Power BI (Power Query, Star Schema, DAX Columns vs Measures, DirectQuery) & Tableau (Dimensions/Measures, Blue/Green Pills, Shelves, LOD) (`E5.1`–`E5.2`) | verified |
+| Part 6 | `#part-6` | Printable Unit 4 Cheat Sheet & Verified Runnable Python Script | verified |
+| Part 7 | `#part-7` | 6 Practice Problems (`P1`–`P6`, hidden behind Reveal) | verified |
+| Part 8 | `#part-8` | 10-Mark Exam Question Bank (18 collapsible model scaffolds `Q1`–`Q18`) | verified |
+| Part 9 | `#part-9` | Unit 4 Quiz (25 MCQs + 8 fresh verified numericals behind `"Start Quiz"`) | verified |
+| Registry & Docs | `index.html`, `subjects/dsa/index.html`, `unit-1.html`, `unit-2.html`, `unit-3.html`, `README.md` | Unit 4 registered strictly under IT branch + unit cross-tabs updated | verified |
