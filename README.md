@@ -13,9 +13,9 @@ final_year_BE/
 ├── index.html                        # Root Portal (Branches + Interview Section)
 ├── README.md
 ├── interview/                        # Technical Interview Prep Guides
-│   ├── web-dev.html                  # Web Development Interview Playbook (JS, HTTP, React, Next.js, Express, JWT)
+│   ├── web-dev.html                  # Web Development SDE Interview Playbook (13 Parts, 40 Q&As)
 │   └── assets/
-│       └── webdev-interactive.js     # 25-Q Interview Self-Test Quiz Engine
+│       └── webdev-interactive.js     # 40-Q Interview Self-Test Quiz Engine
 └── subjects/
     ├── cns/
     │   ├── index.html                # CNS Subject Hub (Units 1–5 + Revision Summary)
@@ -80,15 +80,19 @@ Home (index.html)
 ## Current Subject Coverage
 
 ### Interview — Web Development (`interview/web-dev.html` + `interview/assets/webdev-interactive.js`)
-- **Minimal Low-Color Bullet-First Playbook** added under the **Interview** section below Branches on `index.html`.
-- **Part 1:** Web Foundations (Compact Interview Essentials — Semantic HTML, `async` vs `defer`, CSS Box Model/Specificity/Flex vs Grid, Core JS TDZ & `===`)
-- **Part 2:** JS Runtime Internals & Async Concurrency (Execution Context, Closures, `this` 4-rule binding, Prototypes, Microtask vs Macrotask Event Loop Diagram, Event Delegation, Debounce/Throttle)
-- **Part 3:** Browser Internals, Client–Server & Web Performance (URL → Pixels DNS/TCP/TLS/CRP steps, HTTP/1.1 vs HTTP/2 vs HTTP/3, Caching `no-cache` vs `no-store`, CORS Preflight, Polling vs SSE vs WebSockets, Core Web Vitals `LCP`/`INP`/`CLS`)
-- **Part 4:** React Internals (Virtual DOM `O(n)` Diffing & Keys trap, React Fiber Interruptible Render vs Commit Phases Diagram, Hooks Linked List, `useEffect` vs `useLayoutEffect` & `AbortController`, Memoization pitfalls & Context scaling)
-- **Part 5:** Next.js Architecture (CSR/SSR/SSG/ISR/Streaming, Hydration Mismatch debugging, App Router Server Components vs `"use client"` boundary & Composition `children` pattern, Caching & Server Actions)
-- **Part 6:** Node.js, Express.js & Database Architecture (libuv I/O vs CPU thread starvation, Middleware chain & 4-arg Error Handler Diagram, HTTP Method Idempotency & `401` vs `403`, REST vs GraphQL vs gRPC, B-Tree Indexing, N+1 Query Problem & Rate Limiting)
-- **Part 7:** Authentication, JWT Step-by-Step Implementation & Web Security (7-Step Access + HttpOnly Refresh Rotation & Reuse Detection, Stateful Sessions vs Stateless JWT, 6-Step OAuth 2.0 + PKCE flow, XSS vs CSRF vs SQLi exact defenses)
-- **Parts 8–9:** 25 High-Frequency Collapsible Interview Q&As + 25-Question Interactive Interview Self-Test Quiz (`WEBDEV_QUIZ`) behind `"Start Interview Quiz"`
+- **Minimal Low-Color SDE-Weighted Playbook** added under the **Interview** section below Branches on `index.html`.
+- **Part 1:** Web Foundations (Compact Tier-3 Essentials — Semantic HTML, `async` vs `defer`, CSS Box Model/Specificity/Flex vs Grid, Core JS TDZ & `===`)
+- **Part 2:** JS Runtime Internals, GC & Async Concurrency (Execution Context, Closures, `this` 4-rule binding, Prototypes, Microtask vs Macrotask Event Loop Diagram, Promise Combinators, GC Mark-and-Sweep/Leaks/`WeakMap`, CJS vs ESM, `structuredClone`, Debounce/Throttle)
+- **Part 3:** Browser Internals, Client–Server, Sockets & Web Perf (URL → Pixels DNS/TCP/TLS/CRP steps, HTTP/1.1 vs HTTP/2 vs HTTP/3, Caching `no-cache` vs `no-store`, CORS Preflight, Polling vs SSE vs WebSockets + Redis Pub/Sub scaling, Resource Hints, Brotli vs Gzip, Core Web Vitals `LCP`/`INP`/`CLS`)
+- **Part 4:** React Internals, State Taxonomy & Server Queries (Virtual DOM `O(n)` Diffing & Keys, React Fiber Render vs Commit Diagram, Hooks Linked List, `useEffect` vs `useLayoutEffect` & `AbortController`, UI vs Global vs Server State `TanStack Query`/`SWR`, 4-Step Optimistic Rollback, Error Boundary Blind Spots, Portals, Controlled/Uncontrolled)
+- **Part 5:** Next.js Architecture, RSC & Edge (CSR/SSR/SSG/ISR/Streaming, Hydration Mismatch debugging, App Router Server Components vs `"use client"` boundary & `children` Composition, `generateStaticParams`, Parallel `@slot`/Intercepting `(.)` Routes, Server Actions security, Edge vs Node constraints, `next/image`/`next/font`)
+- **Part 6:** Node.js, Express.js & Database Architecture (libuv I/O vs CPU starvation, Middleware & 4-arg Error Handler Diagram, HTTP Idempotency & `401` vs `403`, REST vs GraphQL vs gRPC, B-Tree & Leftmost Prefix Rule, N+1/DataLoader, ACID & Optimistic vs Pessimistic Locks, PgBouncer Pooling, Read Replicas vs Sharding, Payment `Idempotency-Key`, Rate Limiting)
+- **Part 7:** Authentication, JWT Step-by-Step, OAuth & OWASP Security (7-Step Access + HttpOnly Refresh Rotation & Reuse Detection, Stateful Sessions vs Stateless JWT, 6-Step OAuth 2.0 + PKCE flow, IDOR/BOLA, Mass Assignment + Zod, SSRF, Helmet headers, RBAC vs ABAC, WebAuthn Passkeys, XSS vs CSRF vs SQLi)
+- **Part 8:** TypeScript Deep Type System & Bundler Pipeline (`any`/`unknown`/`never` Exhaustive Checks, Structural Typing, Discriminated Unions, Built-in Utilities, Compile-Time Erasure & Zod, Webpack vs Vite Dev Architecture SVG, Tree-Shaking, Code Splitting & Content-Hash Cache Busting)
+- **Part 9:** Multi-Tier Caching Architecture, Message Queues & Microfrontends (5-Tier Caching Hierarchy SVG, Cache-Aside vs Write-Through vs Write-Behind, Redis Stampede/Penetration/Avalanche, BullMQ/SQS Exponential Backoff & DLQs, Microfrontends Module Federation & CSS Isolation)
+- **Part 10:** Testing Strategy, Multi-Stage Docker, Zero-Downtime CI/CD & Observability (Full-Stack Testing Pyramid + RTL/MSW/Testcontainers/Playwright, Multi-Stage Docker Slim Image SVG & Layer Caching, Rolling/Blue-Green/Canary, 3-Step Expand-and-Contract DB Migrations, Correlation IDs, `p99` Latency & OpenTelemetry)
+- **Part 11:** Full-Stack System Design Playbook (5-Step SDE Blueprint, Direct S3 Presigned Media Upload + Multi-Server Redis Pub/Sub Chat SVG, Cursor vs `OFFSET` Pagination, Hybrid Fan-Out on Write vs Read)
+- **Parts 12–13:** 40 High-Frequency Collapsible Interview Q&As + 40-Question Interactive Interview Self-Test Quiz (`WEBDEV_QUIZ`) behind `"Start Interview Quiz"`
 
 ### Data Science & Analytics — IT Branch (`subjects/dsa/`)
 - **Subject Hub (`subjects/dsa/index.html`):** Registered strictly under the **IT** branch in `index.html`.

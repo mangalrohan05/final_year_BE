@@ -447,16 +447,20 @@
     <aside class="sidebar" id="sidebar" aria-label="Web Development Interview Contents">
       <div class="nav-group-title">Interview Playbook</div>
       <ul class="nav-list" id="sidebarNav">
-        <li><a class="nav-link nav-link-unit" href="#overview">Overview &amp; Interview Strategy</a></li>
+        <li><a class="nav-link nav-link-unit" href="#overview">Overview &amp; Interview Weighting</a></li>
         <li><a class="nav-link" href="#part-1">1. Basics: HTML, CSS &amp; Core JS</a></li>
-        <li><a class="nav-link" href="#part-2">2. JS Runtime &amp; Async Internals</a></li>
-        <li><a class="nav-link" href="#part-3">3. Browser, Client–Server &amp; Perf</a></li>
-        <li><a class="nav-link" href="#part-4">4. React Internals &amp; Architecture</a></li>
-        <li><a class="nav-link" href="#part-5">5. Next.js, SSR &amp; Server Components</a></li>
-        <li><a class="nav-link" href="#part-6">6. Node, Express &amp; API Architecture</a></li>
-        <li><a class="nav-link" href="#part-7">7. JWT Auth, OAuth &amp; Web Security</a></li>
-        <li><a class="nav-link" href="#part-8">8. 25 Tricky Interview Q&amp;As</a></li>
-        <li><a class="nav-link" href="#part-9">9. Interview Self-Test (25 Qs)</a></li>
+        <li><a class="nav-link" href="#part-2">2. JS Runtime, GC &amp; Async Internals</a></li>
+        <li><a class="nav-link" href="#part-3">3. Browser, Sockets &amp; Web Perf</a></li>
+        <li><a class="nav-link" href="#part-4">4. React, State &amp; Server Data</a></li>
+        <li><a class="nav-link" href="#part-5">5. Next.js, RSC, SSR &amp; Edge</a></li>
+        <li><a class="nav-link" href="#part-6">6. Node, Express &amp; DB Scaling</a></li>
+        <li><a class="nav-link" href="#part-7">7. JWT Auth, OAuth &amp; OWASP</a></li>
+        <li><a class="nav-link" href="#part-8">8. TypeScript &amp; Bundler Pipeline</a></li>
+        <li><a class="nav-link" href="#part-9">9. Caching, Queues &amp; Microfrontends</a></li>
+        <li><a class="nav-link" href="#part-10">10. Testing, Docker, CI/CD &amp; Logs</a></li>
+        <li><a class="nav-link" href="#part-11">11. Full-Stack System Design</a></li>
+        <li><a class="nav-link" href="#part-12">12. 40 Tricky Interview Q&amp;As</a></li>
+        <li><a class="nav-link" href="#part-13">13. Interview Self-Test (40 Qs)</a></li>
       </ul>
     </aside>
 
@@ -478,19 +482,23 @@
             <span class="unit-label">INTERVIEW PREPARATION • ARCHITECTURAL &amp; CONCEPTUAL MASTERY</span>
             <h1>Web Development Deep Interview Playbook</h1>
             <p>
-              Built for SDE / Full-Stack interviews: compact on basic HTML/CSS/JS syntax, deeply thorough on JS internals, Client–Server networking, Browser Rendering, React Fiber/Hooks, Next.js RSC/SSR/Hydration, Express/Node architecture, Databases, JWT step-by-step Auth, and Web Security.
+              Built cleanly for Full-Stack SDE &amp; Senior Frontend/Backend interviews: weighted by what interviewers actually test — shallow essentials on HTML/CSS/JS syntax, deep internals across V8 Event Loop/GC, Client–Server/WebSockets, React State &amp; Rendering, Next.js RSC/ISR, Node/SQL Transactions/Sharding, JWT/OWASP, TypeScript &amp; Bundlers, Redis Caching &amp; Queues, Testing/Docker/CI-CD, and Full-Stack System Design.
             </p>
             <div class="quick-jump">
-              <a class="jump-chip" href="#overview">Strategy</a>
+              <a class="jump-chip" href="#overview">Weighting</a>
               <a class="jump-chip" href="#part-1">P1: Basics</a>
               <a class="jump-chip" href="#part-2">P2: JS Runtime</a>
               <a class="jump-chip" href="#part-3">P3: Client–Server</a>
               <a class="jump-chip" href="#part-4">P4: React</a>
               <a class="jump-chip" href="#part-5">P5: Next.js</a>
               <a class="jump-chip" href="#part-6">P6: Express/DB</a>
-              <a class="jump-chip" href="#part-7">P7: JWT &amp; Sec</a>
-              <a class="jump-chip" href="#part-8">P8: 25 Q&amp;As</a>
-              <a class="jump-chip" href="#part-9">P9: Self-Test</a>
+              <a class="jump-chip" href="#part-7">P7: Auth/OWASP</a>
+              <a class="jump-chip" href="#part-8">P8: TS/Bundlers</a>
+              <a class="jump-chip" href="#part-9">P9: Cache/Queues</a>
+              <a class="jump-chip" href="#part-10">P10: DevOps/Test</a>
+              <a class="jump-chip" href="#part-11">P11: Sys Design</a>
+              <a class="jump-chip" href="#part-12">P12: 40 Q&amp;As</a>
+              <a class="jump-chip" href="#part-13">P13: Self-Test</a>
             </div>
           </div>
 
@@ -504,21 +512,31 @@
             </div>
 
             <div class="callout callout-accent">
-              <span class="callout-head">The Core Interview Shift</span>
-              Companies rarely reject candidates for forgetting a CSS property. Rejections happen when candidates cannot explain <strong>why</strong> a system behaves the way it does under the hood: why Promises run before <code>setTimeout</code>, why CORS happens only in browsers, what triggers React re-renders, how Next.js differs from plain SSR, why stateless JWT tokens use short-lived access + HttpOnly refresh rotation, or how Express handles errors without crashing Node's single Event Loop thread.
+              <span class="callout-head">SDE Interview Topic Weighting Model (What Matters Most)</span>
+              Real full-stack SDE interviews do NOT weight every web topic equally. This playbook intentionally allocates depth according to actual interview frequency:
+              <ul>
+                <li><strong>Tier 1 — Maximum Weight (80% of deep follow-ups):</strong> JS Runtime &amp; Async Event Loop, Client–Server &amp; CORS/HTTP, React Fiber/Hooks &amp; Server State (TanStack Query), Next.js SSR/RSC/Hydration, Node.js/Express Internals, SQL Indexing/Locks/N+1, Redis Caching &amp; Stampede/Penetration, JWT Rotation &amp; Security, and Full-Stack System Design.</li>
+                <li><strong>Tier 2 — Strong Differentiators (Senior / Product Rounds):</strong> TypeScript Type-Level Safety &amp; Narrowing, Webpack vs. Vite &amp; Tree-Shaking, WebSockets at Scale (Pub/Sub), Docker Multi-Stage Builds, Zero-Downtime CI/CD &amp; Expand-Contract Migrations, Testing Pyramid, and OpenTelemetry Observability (<code>p99</code>).</li>
+                <li><strong>Tier 3 — Compact Essentials (Fast Warmup Only):</strong> Semantic HTML, <code>async/defer</code>, CSS Box Model/Specificity/Flex vs. Grid, and basic JS variable scope. Memorizing 40 obscure CSS pseudo-classes rarely wins SDE offers—understanding system boundaries does!</li>
+              </ul>
             </div>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Section</th><th>Depth Focus</th><th>What Interviewers Probe Most</th></tr></thead>
+                <thead><tr><th>Section</th><th>Interview Weight</th><th>Core Topics Covered</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Part 1: Basics</strong></td><td>Shallow / Rapid Scan</td><td>Semantic HTML, <code>async</code> vs <code>defer</code>, CSS Specificity/Box Model/Flex vs Grid, <code>var/let/const</code> TDZ</td></tr>
-                  <tr><td><strong>Part 2: JS Internals</strong></td><td>Deep</td><td>Closures, <code>this</code> binding, Prototypes, Microtask vs Macrotask Event Loop, Delegation, Debounce/Throttle</td></tr>
-                  <tr><td><strong>Part 3: Browser &amp; Network</strong></td><td>Deep</td><td>URL→Pixels (DNS/TCP/TLS/HTTP2-3/CRP), Cookies vs Storage, CORS Preflight, Caching, WebSockets, CWV</td></tr>
-                  <tr><td><strong>Part 4: React</strong></td><td>Very Deep</td><td>VDOM/Fiber diffing, Keys trap, Hooks rules &amp; stale closures, <code>useEffect</code> vs <code>useLayoutEffect</code>, Memoization, Context</td></tr>
-                  <tr><td><strong>Part 5: Next.js</strong></td><td>Very Deep</td><td>CSR/SSR/SSG/ISR/Streaming, Hydration mismatch, Server vs Client Components (RSC), Cache layers, Server Actions</td></tr>
-                  <tr><td><strong>Part 6: Node, Express &amp; DB</strong></td><td>Very Deep</td><td>Node libuv I/O vs blocking CPU, Express Middleware chain &amp; 4-arg Error handling, REST/GraphQL/gRPC, Indexing &amp; N+1</td></tr>
-                  <tr><td><strong>Part 7: Auth, JWT &amp; Security</strong></td><td>Step-by-Step Deep</td><td>7-step JWT lifecycle &amp; rotation, Session vs JWT, OAuth 2.0 + PKCE steps, XSS vs CSRF vs SQLi exact defenses</td></tr>
+                  <tr><td><strong>Part 1: Foundations</strong></td><td>Compact (Tier 3)</td><td>Semantic HTML, <code>async/defer</code>, CSS Box Model/Specificity/Flex/Grid, <code>var/let/const</code> TDZ</td></tr>
+                  <tr><td><strong>Part 2: JS Internals</strong></td><td>Critical (Tier 1)</td><td>Closures, <code>this</code>, Prototypes, Microtask/Macrotask Loop, Promise Combinators, Memory Leaks, CJS vs ESM</td></tr>
+                  <tr><td><strong>Part 3: Browser &amp; Network</strong></td><td>Critical (Tier 1)</td><td>URL→Pixels (DNS/TLS/HTTP2-3/CRP), Storage, Caching, CORS, WebSockets Scaling, Resource Hints, CWV</td></tr>
+                  <tr><td><strong>Part 4: React Internals</strong></td><td>Critical (Tier 1)</td><td>VDOM/Fiber, Keys, Hooks/Effects traps, Memoization, Server State (TanStack Query), Optimistic UI, Portals</td></tr>
+                  <tr><td><strong>Part 5: Next.js</strong></td><td>Critical (Tier 1)</td><td>CSR/SSR/SSG/ISR/Streaming, Hydration bugs, Server vs Client Components (RSC), Cache layers, Server Actions, Edge</td></tr>
+                  <tr><td><strong>Part 6: Node, Express &amp; DB</strong></td><td>Critical (Tier 1)</td><td>libuv I/O vs CPU, Express Middleware/Error chain, REST/GraphQL/gRPC, Indexing, N+1, ACID Locks &amp; Replicas</td></tr>
+                  <tr><td><strong>Part 7: Auth, JWT &amp; OWASP</strong></td><td>Critical (Tier 1)</td><td>7-Step JWT + Refresh Rotation, Sessions vs JWT, OAuth 2.0 PKCE, IDOR, Mass Assignment, XSS/CSRF/SQLi</td></tr>
+                  <tr><td><strong>Part 8: TypeScript &amp; Bundlers</strong></td><td>High (Tier 2)</td><td><code>unknown/any/never</code>, Structural Typing, Generics, Utility/Mapped types, Zod, Vite vs Webpack &amp; Tree-Shaking</td></tr>
+                  <tr><td><strong>Part 9: Redis, Queues &amp; MFEs</strong></td><td>Critical (Tier 1–2)</td><td>Multi-tier Caching, Redis Stampede/Penetration/Avalanche, BullMQ/Kafka DLQ Workers, Microfrontends</td></tr>
+                  <tr><td><strong>Part 10: Testing, Docker, CI/CD &amp; Obs</strong></td><td>High (Tier 2)</td><td>Testing Pyramid + MSW, Multi-Stage Docker, Blue-Green/Canary, Expand-Contract DB Migrations, <code>p99</code> Traces</td></tr>
+                  <tr><td><strong>Part 11: Full-Stack System Design</strong></td><td>Critical (Tier 1)</td><td>5-Step Framework + Real-Time Chat (WS+Redis), S3 Presigned Uploads &amp; Global News Feed Walkthroughs</td></tr>
+                  <tr><td><strong>Parts 12–13: Bank &amp; Self-Test</strong></td><td>Verbal + Drill</td><td>40 Tricky Interview Q&amp;As + 40-Question Interactive Self-Test Quiz</td></tr>
                 </tbody>
               </table>
             </div>
@@ -723,6 +741,26 @@ console.log("5");                                      // Sync
                 </ul>
               </li>
             </ul>
+
+            <h3>5. Promise Combinators, Memory Leaks &amp; Module Systems (CJS vs. ESM)</h3>
+            <ul>
+              <li><strong>Four Essential Promise Combinators (Know Every Difference!):</strong>
+                <ul>
+                  <li><strong><code>Promise.all([...])</code>:</strong> Runs promises in parallel; resolves ONLY when ALL succeed; <strong>fails fast immediately</strong> upon the FIRST rejection (use for dependent fetches where partial results are useless).</li>
+                  <li><strong><code>Promise.allSettled([...])</code>:</strong> Waits cleanly until EVERY promise settles regardless of failures, returning <code>{ status: "fulfilled" | "rejected", value | reason }</code> (ideal for dashboard widgets or batch notifications!).</li>
+                  <li><strong><code>Promise.race([...])</code>:</strong> Settles as soon as the <strong>FIRST promise either resolves OR rejects</strong> (classic trick: race <code>fetch()</code> against a <code>setTimeout</code> reject timer for clean request timeouts!).</li>
+                  <li><strong><code>Promise.any([...])</code>:</strong> Resolves upon the <strong>FIRST fulfillment</strong>, ignoring individual rejections until ALL reject cleanly with an <code>AggregateError</code> (ideal when querying mirrored CDN endpoints!).</li>
+                </ul>
+              </li>
+              <li><strong>Garbage Collection &amp; 4 Classic JS Memory Leaks:</strong> V8 uses generational Mark-and-Sweep GC (collects unreachable objects detached from Root). Top production leaks: (1) Forgotten <code>setInterval</code> timers, (2) Event listeners never removed in SPA route transitions, (3) Detached DOM nodes kept referenced inside JS arrays/closures, and (4) Unbounded caches. Fix caches referencing objects via <strong><code>WeakMap</code> / <code>WeakSet</code></strong> (keys allow GC cleanly once DOM/object disappears!).</li>
+              <li><strong>CommonJS (<code>require</code>) vs. ES Modules (<code>import/export</code>):</strong>
+                <ul>
+                  <li><strong>CommonJS (Legacy Node):</strong> Dynamic synchronous value-copy loading; runs inside conditional <code>if</code> blocks; <strong>blocks static Tree-Shaking</strong>.</li>
+                  <li><strong>ESM (Browser &amp; Modern Node Standard):</strong> Static lexical graph analyzed at compile time; exports read-only <strong>live bindings</strong>; runs async top-level <code>await</code>; unlocks bundler <strong>Tree-Shaking</strong> dead-code elimination!</li>
+                </ul>
+              </li>
+              <li><strong>Cloning &amp; Polyfill Edge Cases:</strong> Spread syntax <code>{ ...obj }</code> performs strictly <em>shallow</em> copying. <code>JSON.parse(JSON.stringify(obj))</code> drops functions, converts <code>Date</code> objects to ISO strings, removes <code>undefined</code>, and crashes on circular references—prefer built-in <strong><code>structuredClone()</code></strong> in modern JS!</li>
+            </ul>
           </article>
 
           <!-- ==============================================================
@@ -861,8 +899,27 @@ console.log("5");                                      // Sync
               <li><strong>Core Web Vitals (Performance Metrics):</strong>
                 <ul>
                   <li><strong>LCP (Largest Contentful Paint ≤ 2.5s):</strong> Loading speed of largest hero image/heading (improve via SSR, preload hero assets, CDN WebP/AVIF, drop render-blocking JS).</li>
-                  <li><strong>INP (Interaction to Next Paint ≤ 200ms — replaced FID):</strong> Measures responsiveness latency across <em>all</em> clicks/keypresses on the page (fix by breaking up long >50ms main-thread JS tasks!).</li>
+                  <li><strong>INP (Interaction to Next Paint ≤ 200ms — replaced FID):</strong> Measures responsiveness latency across <em>all</em> clicks/keypresses on the page (fix by breaking up long &gt;50ms main-thread JS tasks!).</li>
                   <li><strong>CLS (Cumulative Layout Shift ≤ 0.1):</strong> Visual jump stability (fix by setting explicit <code>width/height</code> / <code>aspect-ratio</code> on images, videos, and async ad slots).</li>
+                </ul>
+              </li>
+            </ul>
+
+            <h3>5. WebSockets Scaling, Resource Hints &amp; Compression</h3>
+            <ul>
+              <li><strong>WebSocket Handshake &amp; Resilient Scaling:</strong>
+                <ol>
+                  <li>Client sends standard HTTP GET carrying <code>Upgrade: websocket</code> &amp; <code>Connection: Upgrade</code>; server responds <code>101 Switching Protocols</code> to keep one raw bidirectional TCP stream open.</li>
+                  <li>Send lightweight periodic <strong>Ping/Pong Heartbeat frames</strong> to clean up half-open mobile dead sockets quickly.</li>
+                  <li>Implement client auto-reconnect using <strong>Exponential Backoff + Random Jitter</strong> (preventing 100k dropped clients slamming servers simultaneously on reboot!).</li>
+                  <li><strong>Multi-Server Scaling Trap:</strong> User A connected to Server 1 cannot message User B on Server 2 locally—introduce a shared <strong>Redis Pub/Sub</strong> broker so any server publishes events to all sibling nodes!</li>
+                </ol>
+              </li>
+              <li><strong>Browser Resource Hints &amp; Compression:</strong>
+                <ul>
+                  <li><strong><code>dns-prefetch</code> / <code>preconnect</code>:</strong> Warm up third-party CDN/API DNS+TCP+TLS sockets early before JS calls them.</li>
+                  <li><strong><code>preload</code> vs. <code>prefetch</code>:</strong> <code>preload</code> grabs critical <em>current-page</em> hero fonts/images immediately at high priority; <code>prefetch</code> downloads likely <em>next-page</em> navigation chunks quietly during browser idle time!</li>
+                  <li><strong>Brotli (<code>br</code>) vs. Gzip:</strong> Brotli yields ~15–25% smaller text/JS/CSS bundles than Gzip over HTTPS—always compress text assets while skipping already-compressed JPEGs/WebP!</li>
                 </ul>
               </li>
             </ul>
@@ -967,6 +1024,33 @@ console.log("5");                                      // Sync
   return () => controller.abort(); // Cancels stale slower request before query updates!
 }, [query]);</code></pre>
             </div>
+
+            <h3>4. State Management Taxonomy: UI State vs. Global Store vs. Server State</h3>
+            <ul>
+              <li><strong>Why Putting API Data Inside Redux/Zustand Is Outdated:</strong> Mixing remote API caches into manual client stores forces engineers to hand-code loading booleans, error states, deduplication, retry backoff, and stale cache invalidation.</li>
+              <li><strong>Three Distinct State Categories:</strong>
+                <ul>
+                  <li><strong>Local UI State (<code>useState</code>/<code>useReducer</code>):</strong> Modal open flags, active tabs, form drafts—colocate directly inside the owning component.</li>
+                  <li><strong>Global Client State (Zustand / Redux Toolkit):</strong> Shared non-server UI state spanning many routes (theme, sidebar collapse, multi-step wizard, active notification queue). Keep atomic selectors so components subscribe ONLY to the tiny slice read!</li>
+                  <li><strong>Server Cache State (TanStack Query / SWR):</strong> Remote DB snapshots mirrored temporarily in client memory—handles automatic request deduplication, <code>staleTime</code> vs <code>gcTime</code> caching, background refetch on window focus, pagination, and Optimistic Updates!</li>
+                </ul>
+              </li>
+              <li><strong>Step-by-Step Optimistic UI Update (e.g., Instant "Like" Button):</strong>
+                <ol>
+                  <li>Cancel overlapping outgoing refetches on that query key (<code>onMutate</code>).</li>
+                  <li>Snapshot previous clean cache value (<code>previousData</code>) into context for emergency safety.</li>
+                  <li>Write the predicted updated count immediately to client cache (zero UI lag!).</li>
+                  <li>If server mutation fails inside <code>onError</code>, immediately restore <code>previousData</code> rollback snapshot + display toast alert; always trigger background <code>invalidateQueries</code> inside <code>onSettled</code> to sync true server state!</li>
+                </ol>
+              </li>
+              <li><strong>Advanced React Patterns:</strong>
+                <ul>
+                  <li><strong>Error Boundaries (<code>componentDidCatch</code> / <code>getDerivedStateFromError</code>):</strong> Catch unexpected crashes during rendering cleanly with fallback UI—yet note <strong>blind spots</strong>: they do NOT catch errors inside async event clicks (<code>onClick</code>), <code>setTimeout</code>, or SSR!</li>
+                  <li><strong>Portals (<code>createPortal</code>):</strong> Mount modals/tooltips physically directly under <code>&lt;body&gt;</code> in real DOM while preserving React event bubbling &amp; Context inheritance—escaping parent <code>overflow: hidden</code> or <code>z-index</code> traps!</li>
+                  <li><strong>Controlled vs. Uncontrolled Inputs:</strong> Controlled forms bind <code>value={state}</code> + <code>onChange</code> (instant per-keystroke validation, more re-renders); Uncontrolled forms read DOM via <code>useRef</code> / <code>FormData</code> cleanly on submit (used by React Hook Form for high-speed massive forms!).</li>
+                </ul>
+              </li>
+            </ul>
           </article>
 
           <!-- ==============================================================
@@ -1050,8 +1134,9 @@ console.log("5");                                      // Sync
                 <ul>
                   <li><strong><code>layout.tsx</code> vs. <code>template.tsx</code>:</strong> Layouts preserve mounted DOM &amp; React state across sibling route hops; Templates force fresh remounting (new state &amp; effects) on every navigation.</li>
                   <li><strong>Next.js Multi-Layer Caching:</strong> Request Memoization (dedupes identical <code>fetch</code> within one render pass) → Data Cache (persists across requests; busted via <code>revalidateTag</code>/<code>revalidatePath</code>) → Full Route Cache (cached HTML/RSC) → Router Cache (client-side back/forward memory).</li>
-                  <li><strong>Server Actions (<code>"use server"</code>):</strong> Asynchronous server functions invoked safely via encrypted POST endpoints from forms/buttons without manually writing REST boilerplate, pairing cleanly with <code>revalidatePath()</code>!</li>
-                  <li><strong>Edge Middleware (<code>middleware.ts</code>):</strong> Runs globally *before* cache hits/page rendering—best solely for lightweight JWT cookie gatekeeping, geo-redirects, and A/B header rewrites (avoid heavy DB calls inside Edge runtime!).</li>
+                  <li><strong>Server Actions (<code>"use server"</code>):</strong> Asynchronous server functions invoked safely via encrypted POST endpoints from forms/buttons without manually writing REST boilerplate, pairing cleanly with <code>revalidatePath()</code>! Note: treat every Server Action like a public POST API—ALWAYS verify auth &amp; validate input schema inside it!</li>
+                  <li><strong>Edge Middleware (<code>middleware.ts</code>):</strong> Runs globally *before* cache hits/page rendering—best solely for lightweight JWT cookie gatekeeping, geo-redirects, and A/B header rewrites. Note Edge runtime runs on lightweight V8 isolates (fast startup, no full Node C++ native <code>fs</code>/TCP modules, so avoid raw DB pools inside Edge middleware!).</li>
+                  <li><strong>Advanced App Router &amp; Asset Optimizations:</strong> <code>generateStaticParams()</code> pre-builds dynamic slugs at build time (SSG); <strong>Parallel Routes (<code>@slot</code>)</strong> &amp; <strong>Intercepting Routes (<code>(.)photo</code>)</strong> render Instagram-style shareable modals without leaving parent URL context; <code>next/image</code> auto-serves WebP/AVIF &amp; reserves dimensions against CLS; <code>next/font</code> self-hosts fonts with zero external layout flicker!</li>
                 </ul>
               </li>
             </ul>
@@ -1146,12 +1231,21 @@ console.log("5");                                      // Sync
               </li>
             </ul>
 
-            <h3>4. Databases, Indexing, Rate Limiting &amp; Scaling</h3>
+            <h3>4. Databases, Transactions, Concurrency Locks &amp; Scaling</h3>
             <ul>
               <li><strong>SQL (ACID) vs. NoSQL (BASE):</strong> Choose SQL (Postgres/MySQL) for strict relational joins, financial consistency, and schemas; choose NoSQL (MongoDB/DynamoDB/Redis) for unstructured flexible schemas, ultra-high horizontal sharding throughput, or ephemeral cache/session key lookups.</li>
-              <li><strong>B-Tree Database Indexing Trade-Off:</strong> Indexes speed up <code>WHERE</code> &amp; <code>JOIN</code> reads from full-table scan <code>O(N)</code> to tree lookup <code>O(log N)</code>—at the cost of extra RAM/disk storage AND slower <code>INSERT / UPDATE / DELETE</code> writes (because every index tree must rebalance on mutation!). Also avoid low-cardinality boolean columns cleanly.</li>
-              <li><strong>N+1 Query Problem:</strong> Fetching <code>50</code> blog posts in 1 query, then running <code>50</code> separate <code>SELECT * FROM users WHERE id = ?</code> queries inside a loop → <code>51</code> DB trips! Fix cleanly with SQL <code>JOIN</code>, batched <code>WHERE id IN (...)</code>, or Prisma <code>include</code>.</li>
-              <li><strong>Rate Limiting (Protecting <code>429</code>):</strong> <strong>Token Bucket</strong> allows smooth short traffic bursts while capping steady refill rate; <strong>Sliding Window Log/Counter</strong> tracks exact rolling counts in Redis without fixed-minute boundary burst spikes!</li>
+              <li><strong>Database Transactions &amp; Concurrency Locking (Huge Interview Topic!):</strong>
+                <ul>
+                  <li><strong>ACID:</strong> <strong>Atomicity</strong> (all-or-nothing rollback), <strong>Consistency</strong> (constraints valid), <strong>Isolation</strong> (concurrent transactions don't corrupt each other), <strong>Durability</strong> (WAL saved on disk).</li>
+                  <li><strong>Optimistic Locking vs. Pessimistic Locking:</strong>
+                    <br />— <strong>Pessimistic (<code>SELECT ... FOR UPDATE</code>):</strong> Locks the exact inventory row during checkout so nobody else touches it until commit (zero conflict retries, lower concurrency under high traffic).
+                    <br />— <strong>Optimistic (<code>WHERE id = X AND version = 5</code>):</strong> Reads freely without locks, incrementing <code>version = version + 1</code> on write—if <code>0 rows updated</code>, another user edited simultaneously so retry cleanly (high read concurrency!).</li>
+                </ul>
+              </li>
+              <li><strong>B-Tree Database Indexing Trade-Off:</strong> Indexes speed up <code>WHERE</code> &amp; <code>JOIN</code> reads from full-table scan <code>O(N)</code> to balanced tree lookup <code>O(log N)</code>—at the cost of extra RAM/disk storage AND slower <code>INSERT / UPDATE / DELETE</code> writes (every index rebalances on write!). Note composite index <strong>Leftmost Prefix Rule</strong>: index <code>(org_id, created_at)</code> speeds up <code>org_id</code> queries, yet fails if querying ONLY <code>created_at</code>!</li>
+              <li><strong>N+1 Query Problem &amp; Connection Pooling:</strong> Fetching <code>50</code> posts in 1 query, then running <code>50</code> child lookups inside a loop causes <code>51</code> DB trips—fix with SQL <code>JOIN</code>, batched <code>WHERE id IN (...)</code>, or GraphQL DataLoader. Serverless functions opening raw DB sockets exhaust Postgres connection caps fast—route through a <strong>Connection Pooler (PgBouncer / Prisma Accelerate)</strong>!</li>
+              <li><strong>Read Replicas vs. Horizontal Sharding:</strong> Replicate reads horizontally first (Primary handles writes + Read Replicas serve heavy SELECT dashboards, accepting tiny replication lag); split tables cleanly across multiple independent DB machines (<strong>Sharding</strong> by Tenant ID / Hash Key) ONLY once single-node write throughput or storage hits physical limits!</li>
+              <li><strong>Payment API Idempotency Keys &amp; Rate Limiting:</strong> Mobile retries on timeouts must pass an explicit client-generated <code>Idempotency-Key</code> UUID header cached atomically in Redis/DB so charging a card twice NEVER creates two bank debits. Pair APIs with Redis <strong>Token Bucket</strong> or <strong>Sliding Window</strong> limiters returning <code>429 Retry-After</code>!</li>
             </ul>
           </article>
 
@@ -1256,18 +1350,388 @@ console.log("5");                                      // Sync
                   <tr><td><strong>XSS (Cross-Site Scripting)</strong></td><td>Attacker injects malicious JS (stored DB comment, reflected URL, unsafe <code>dangerouslySetInnerHTML</code>) stealing DOM/localStorage tokens</td><td>Contextual HTML escaping (React default), sanitize HTML via DOMPurify, strict <strong>CSP</strong> headers, mark auth cookies <code>HttpOnly</code>!</td></tr>
                   <tr><td><strong>CSRF (Request Forgery)</strong></td><td>Evil third-party site triggers hidden form/POST causing victim's browser to auto-attach session cookies unknowingly!</td><td><strong><code>SameSite=Lax/Strict</code></strong> cookies, Anti-CSRF synchronizer token header, verify <code>Origin/Referer</code> on state mutations!</td></tr>
                   <tr><td><strong>SQL Injection (SQLi)</strong></td><td>Unsanitized string concatenation alters SQL AST structure (<code>' OR 1=1 --</code>)</td><td>Strict <strong>Parameterized / Prepared Statements</strong> (never string-concat queries) + least-privilege DB roles</td></tr>
-                  <tr><td><strong>Clickjacking / SSRF</strong></td><td>Hidden transparent iframe tricks clicks; server tricked into fetching internal metadata <code>169.254.169.254</code></td><td><code>X-Frame-Options: DENY</code> / CSP <code>frame-ancestors 'none'</code>; validate/allow-list outbound server URLs</td></tr>
+                  <tr><td><strong>BOLA / IDOR (OWASP #1!)</strong></td><td>Logged-in user changes URL <code>/api/orders/105</code> to read another customer's order because endpoint checked Login only, NOT ownership!</td><td>Enforce strict object ownership check inside every query (<code>WHERE order_id = $1 AND owner_id = req.user.id</code>)</td></tr>
+                  <tr><td><strong>Mass Assignment &amp; Clickjacking</strong></td><td>Blindly passing <code>req.body</code> into <code>User.create()</code> lets attacker inject <code>{ role: "admin" }</code>; transparent iframes hijack clicks</td><td>Strict runtime <strong>Zod</strong> allow-list schema stripping unknown fields; set <code>X-Frame-Options: DENY</code> / CSP <code>frame-ancestors 'none'</code></td></tr>
+                  <tr><td><strong>SSRF &amp; Missing Security Headers</strong></td><td>Server tricked into fetching internal cloud metadata <code>169.254.169.254</code></td><td>Allow-list outbound URLs &amp; block private IP ranges; configure <strong>Helmet</strong> headers (<code>HSTS</code>, <code>X-Content-Type-Options: nosniff</code>, <code>CSP</code>)</td></tr>
                 </tbody>
               </table>
             </div>
+
+            <ul>
+              <li><strong>RBAC vs. ABAC Authorization &amp; Passkeys (WebAuthn):</strong> <strong>RBAC</strong> checks coarse roles (<code>role === "editor"</code>); <strong>ABAC</strong> checks fine context rules (owner + department + time window). Modern <strong>WebAuthn / Passkeys</strong> eliminate phishable passwords completely by binding asymmetric public/private device keys cryptographically strictly to exact Origin domains!</li>
+            </ul>
           </article>
 
           <!-- ==============================================================
-               PART 8: 25 HIGH-FREQUENCY TRICKY INTERVIEW Q&As
+               PART 8: TYPESCRIPT TYPE SYSTEM & BUILD TOOLING (VITE VS WEBPACK)
                ============================================================== -->
           <article class="topic" id="part-8">
             <div class="topic-title">
-              <span>Part 8: 25 High-Frequency Tricky Interview Questions &amp; Crisp Model Answers</span>
+              <span>Part 8: TypeScript Internals &amp; Build Tooling (Webpack vs. Vite, Tree-Shaking)</span>
+              <div class="title-meta"><span class="depth-tag">High SDE Weight</span></div>
+            </div>
+
+            <h3>1. TypeScript Architecture &amp; Interview Type Puzzles</h3>
+            <ul>
+              <li><strong>Compile-Time Erasure (Critical Truth):</strong> TypeScript exists <strong>purely at build/compile time</strong>—all interfaces, generics, and type annotations disappear completely when compiled down to plain JavaScript! Therefore TypeScript alone does NOT protect against malformed external HTTP payloads; pair TS with a runtime parser like <strong>Zod</strong> at every API/Form boundary!</li>
+              <li><strong><code>any</code> vs. <code>unknown</code> vs. <code>never</code> (Always Asked!):</strong>
+                <ul>
+                  <li><strong><code>any</code>:</strong> Disables type-checking silently (contagious runtime bug generator—avoid in production).</li>
+                  <li><strong><code>unknown</code>:</strong> Type-safe top type representing unknown data (e.g., <code>JSON.parse</code> or catch error). Forbids property access until safely narrowed via <code>typeof</code>, <code>instanceof</code>, or custom Type Guard (<code>val is User</code>).</li>
+                  <li><strong><code>never</code>:</strong> Bottom type for impossible values that never occur (functions throwing unconditionally, or exhaustive <code>switch</code> checking ensuring zero forgotten enum cases!).</li>
+                </ul>
+              </li>
+              <li><strong>Structural Typing vs. Nominal Typing:</strong> TypeScript matches types by <strong>shape</strong> (two differently named interfaces holding identical fields are assignable seamlessly!), unlike Java/C# Nominal class-name checks. Use <code>interface</code> for extensible public object shapes (supports Declaration Merging) and <code>type</code> for unions, intersections, mapped/conditional types, and tuples.</li>
+              <li><strong>Discriminated Unions (Best React/Redux State Pattern):</strong> Combine a literal tag property (<code>status: "loading" | "success" | "error"</code>) so TypeScript guarantees narrowing cleanly inside <code>switch(state.status)</code> without optional <code>undefined</code> spaghetti flags!</li>
+              <li><strong>Core Built-in Utility Types:</strong> <code>Partial&lt;T&gt;</code>, <code>Required&lt;T&gt;</code>, <code>Pick&lt;T, K&gt;</code>, <code>Omit&lt;T, K&gt;</code>, <code>Record&lt;K, V&gt;</code>, <code>ReturnType&lt;Fn&gt;</code>, <code>Awaited&lt;Promise&lt;T&gt;&gt;</code>, plus Generic constraints (<code>&lt;T extends { id: string }&gt;</code>) and Mapped Types.</li>
+            </ul>
+
+            <div class="code-wrap">
+              <div class="code-head"><span>Discriminated Union + Exhaustive never Check (6-line Interview Model)</span></div>
+              <pre><code>type ApiState&lt;T&gt; = { kind: "loading" } | { kind: "ok"; data: T } | { kind: "err"; msg: string };
+function view(s: ApiState&lt;number&gt;) {
+  if (s.kind === "loading") return "Loading...";
+  if (s.kind === "ok") return `Val: ${s.data}`;
+  if (s.kind === "err") return s.msg;
+  const _exhaustive: never = s; return _exhaustive; // Compile error if a variant is forgotten!
+}</code></pre>
+            </div>
+
+            <h3>2. Build Tooling: Webpack vs. Vite, Tree-Shaking &amp; Code Splitting</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 740 165" width="720" height="160" role="img" aria-label="Webpack bundle-first dev server vs Vite Native ESM esbuild dev server">
+                <rect x="8" y="8" width="724" height="148" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="370" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Dev Server Speed Architecture: Webpack vs. Vite</text>
+
+                <!-- Webpack -->
+                <rect x="20" y="40" width="700" height="48" rx="6" fill="#ffffff" stroke="#64748b"/>
+                <text x="84" y="68" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">Webpack (JS):</text>
+                <rect x="148" y="50" width="145" height="28" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+                <text x="220" y="68" text-anchor="middle" font-size="7.8" fill="#0f172a">Crawl ENTIRE App Graph</text>
+                <path d="M295 64 L320 64" stroke="#334155" stroke-width="1.6" marker-end="url(#bd1)"/>
+                <rect x="322" y="50" width="155" height="28" rx="4" fill="#e2e8f0" stroke="#64748b"/>
+                <text x="399" y="68" text-anchor="middle" font-size="7.8" fill="#0f172a">Bundle 100% Modules First</text>
+                <path d="M479 64 L504 64" stroke="#334155" stroke-width="1.6" marker-end="url(#bd1)"/>
+                <rect x="506" y="50" width="200" height="28" rx="4" fill="#ffffff" stroke="#64748b" stroke-dasharray="3,2"/>
+                <text x="606" y="68" text-anchor="middle" font-size="7.8" fill="#334155">Slow Cold Start &amp; HMR at 5k files</text>
+
+                <!-- Vite -->
+                <rect x="20" y="98" width="700" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="84" y="126" text-anchor="middle" font-size="9" font-weight="800" fill="#1e40af">Vite (Go + ESM):</text>
+                <rect x="148" y="108" width="175" height="28" rx="4" fill="#1d4ed8"/>
+                <text x="235" y="126" text-anchor="middle" font-size="7.8" font-weight="700" fill="#ffffff">esbuild Pre-bundle deps (10–100×)</text>
+                <path d="M325 122 L350 122" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#bd2)"/>
+                <rect x="352" y="108" width="165" height="28" rx="4" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="434" y="126" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1e40af">Serve Native ESM On-Demand!</text>
+                <path d="M519 122 L544 122" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#bd2)"/>
+                <rect x="546" y="108" width="160" height="28" rx="4" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="626" y="126" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1e40af">Sub-second Start &amp; HMR ✓</text>
+
+                <defs>
+                  <marker id="bd1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#334155"/></marker>
+                  <marker id="bd2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 8.1 — Vite serves Native ES Modules directly in dev via Go-based esbuild and uses Rollup for optimized production bundles.</div>
+            </div>
+
+            <ul>
+              <li><strong>Tree-Shaking:</strong> Dead-code elimination stripping unused library exports from final production bundles. Strictly requires static <strong>ES Modules (<code>import { sum } from 'utils'</code>)</strong> AND pure <code>sideEffects: false</code> hints inside <code>package.json</code> (dynamic CommonJS <code>require()</code> breaks Tree-Shaking!).</li>
+              <li><strong>Code Splitting &amp; Cache Busting:</strong> Splits huge monolithic bundles into lazy route/modal chunks loaded on demand via dynamic <code>import('./Chart')</code> + <code>Suspense</code>. Emit hashed filenames (<code>app.9b4a.js</code>) paired with <code>Cache-Control: public, max-age=31536000, immutable</code> while keeping <code>index.html</code> un-cached (<code>no-cache</code>)!</li>
+              <li><strong>Transpilers vs. Bundlers:</strong> <strong>Babel / SWC (Rust)</strong> convert modern TS/JSX syntax cleanly into backwards-compatible JS; <strong>Webpack / Rollup / Turbopack</strong> traverse dependency graphs, split chunks, and optimize assets.</li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: CACHING ARCHITECTURE (REDIS), QUEUES & MICROFRONTENDS
+               ============================================================== -->
+          <article class="topic" id="part-9">
+            <div class="topic-title">
+              <span>Part 9: Distributed Caching (Redis), Background Queues &amp; Microfrontends</span>
+              <div class="title-meta"><span class="depth-tag">Critical Backend &amp; Scale</span></div>
+            </div>
+
+            <h3>1. Multi-Layer Caching Hierarchy &amp; Redis Failure Modes</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 740 160" width="720" height="156" role="img" aria-label="Multi-Layer Caching Architecture from Browser to CDN to API Redis to Postgres Database">
+                <rect x="8" y="8" width="724" height="144" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="370" y="27" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Five-Tier Caching Defense (Stop Requests Before They Hit Disk SQL!)</text>
+
+                <rect x="20" y="48" width="118" height="58" rx="5" fill="#ffffff" stroke="#64748b"/>
+                <text x="79" y="70" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">1. Browser Cache</text>
+                <text x="79" y="84" text-anchor="middle" font-size="7.4" fill="#475569">Memory / Disk</text>
+                <text x="79" y="96" text-anchor="middle" font-size="7.2" fill="#1d4ed8">TanStack / ETag</text>
+
+                <path d="M140 77 L160 77" stroke="#334155" stroke-width="1.8" marker-end="url(#ca1)"/>
+                <rect x="162" y="48" width="122" height="58" rx="5" fill="#ffffff" stroke="#64748b"/>
+                <text x="223" y="70" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">2. Edge CDN</text>
+                <text x="223" y="84" text-anchor="middle" font-size="7.4" fill="#475569">Static Assets, SSG/ISR</text>
+                <text x="223" y="96" text-anchor="middle" font-size="7.2" fill="#334155">&lt; 20ms regional PoP</text>
+
+                <path d="M286 77 L306 77" stroke="#334155" stroke-width="1.8" marker-end="url(#ca1)"/>
+                <rect x="308" y="48" width="122" height="58" rx="5" fill="#ffffff" stroke="#64748b"/>
+                <text x="369" y="70" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">3. API / Proxy</text>
+                <text x="369" y="84" text-anchor="middle" font-size="7.4" fill="#475569">Nginx / Rate Limit</text>
+                <text x="369" y="96" text-anchor="middle" font-size="7.2" fill="#334155">Request Dedupe</text>
+
+                <path d="M432 77 L452 77" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#ca2)"/>
+                <rect x="454" y="48" width="132" height="58" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+                <text x="520" y="70" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e40af">4. Redis Cluster</text>
+                <text x="520" y="84" text-anchor="middle" font-size="7.4" fill="#0f172a">Sub-ms In-RAM Key/Val</text>
+                <text x="520" y="96" text-anchor="middle" font-size="7.2" fill="#1d4ed8">Sessions, Hot JSON, ZSET</text>
+
+                <path d="M588 77 L608 77" stroke="#334155" stroke-width="1.8" marker-end="url(#ca1)"/>
+                <rect x="610" y="48" width="110" height="58" rx="5" fill="#1e293b"/>
+                <text x="665" y="70" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">5. Primary DB</text>
+                <text x="665" y="84" text-anchor="middle" font-size="7.4" fill="#cbd5e1">Disk B-Tree +</text>
+                <text x="665" y="96" text-anchor="middle" font-size="7.2" fill="#cbd5e1">Buffer Pool</text>
+
+                <text x="370" y="134" text-anchor="middle" font-size="8" font-weight="700" fill="#334155">Rule: Eviction policy (allkeys-lru) + Cache-Aside pattern keeps hot reads ~100× faster than SQL disk I/O!</text>
+
+                <defs>
+                  <marker id="ca1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#334155"/></marker>
+                  <marker id="ca2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 9.1 — Each outer caching tier catches repeat requests early, shielding transactional SQL servers from read exhaustion.</div>
+            </div>
+
+            <ul>
+              <li><strong>Three Core Caching Patterns:</strong>
+                <ul>
+                  <li><strong>Cache-Aside (Lazy Loading — Default):</strong> App checks Redis first → Hit returns fast → Miss queries DB, writes back into Redis with TTL, and returns data cleanly.</li>
+                  <li><strong>Write-Through:</strong> App updates Redis AND DB synchronously together (keeps reads consistently fresh at higher write latency).</li>
+                  <li><strong>Write-Behind (Write-Back):</strong> App updates ultra-fast Redis immediately while an async queue flushes batches to DB later (blistering writes, minor crash loss risk if RAM fails before flush!).</li>
+                </ul>
+              </li>
+              <li><strong>Three Classic Distributed Redis Failures &amp; Fixes (Senior Favorite!):</strong>
+                <ol>
+                  <li><strong>Cache Stampede (Thundering Herd):</strong> One hot key expires at exact second <code>T=0</code>, sending 10,000 concurrent threads rushing into Postgres simultaneously to rebuild it! <strong>Fix:</strong> Acquire a singleflight/mutex distributed lock so ONLY 1 worker queries DB while siblings wait cleanly, OR refresh probabilistically early!</li>
+                  <li><strong>Cache Penetration:</strong> Malicious bots query millions of nonexistent IDs (<code>/products/-999</code>); neither Cache nor DB stores them, so 100% miss traffic slams DB directly! <strong>Fix:</strong> Cache empty <code>NULL</code> responses with short TTL (e.g., 30s) OR guard lookups front-of-line with an in-memory <strong>Bloom Filter</strong>!</li>
+                  <li><strong>Cache Avalanche:</strong> Thousands of seeded keys receive identical <code>TTL = 3600s</code> and expire simultaneously at midnight! <strong>Fix:</strong> Add random TTL Jitter (<code>3600s + random(0..300s)</code>) so expirations spread smoothly over time!</li>
+                </ol>
+              </li>
+            </ul>
+
+            <h3>2. Asynchronous Message Queues &amp; Microfrontends</h3>
+            <ul>
+              <li><strong>Message Queues &amp; Background Workers (BullMQ / Redis / SQS / RabbitMQ / Kafka):</strong>
+                <ul>
+                  <li><strong>When Required:</strong> Never run slow multi-second chores (sending bulk emails, generating PDF invoices, transcoding uploaded MP4s, webhook retries) synchronously inside an Express API request!</li>
+                  <li><strong>Reliability Flow:</strong> API enqueues job payload safely → returns immediate <code>202 Accepted</code> to UI → dedicated Worker processes pull jobs independently, retry failures with <strong>Exponential Backoff</strong>, and route permanently poisoned messages onto a <strong>Dead Letter Queue (DLQ)</strong> for inspection!</li>
+                </ul>
+              </li>
+              <li><strong>Microfrontends Architecture (High-Level Trade-offs):</strong>
+                <ul>
+                  <li><strong>Why Organizations Adopt Them:</strong> Lets 5 autonomous frontend teams ship dashboards, checkout, and search on independent deploy schedules—NOT recommended for small startups (adds routing, styling, and bundle overhead!).</li>
+                  <li><strong>Integration Options:</strong> Build-time NPM (coupled redeploys) vs. <strong>Module Federation</strong> (Webpack/Vite runtime remote sharing of 1 singleton React library!) vs. Web Components / Iframes (strong isolation, clunkier UX). Isolate styles strictly via CSS Modules or Shadow DOM!</li>
+                </ul>
+              </li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PART 10: TESTING PYRAMID, DOCKER, CI/CD & OBSERVABILITY
+               ============================================================== -->
+          <article class="topic" id="part-10">
+            <div class="topic-title">
+              <span>Part 10: Testing Strategy, Multi-Stage Docker, CI/CD &amp; Observability</span>
+              <div class="title-meta"><span class="depth-tag">Production SDE Maturity</span></div>
+            </div>
+
+            <h3>1. The Web Testing Pyramid &amp; Tooling Philosophy</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 740 165" width="720" height="160" role="img" aria-label="Full-Stack Testing Pyramid vs Multi-Stage Docker Slim Image Pipeline">
+                <!-- Left: Testing Pyramid -->
+                <rect x="8" y="8" width="340" height="148" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="178" y="27" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">A. Full-Stack Testing Pyramid</text>
+
+                <polygon points="178,42 135,76 221,76" fill="#1d4ed8"/>
+                <text x="178" y="68" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff">E2E (Playwright)</text>
+                <polygon points="135,78 96,112 260,112 221,78" fill="#e2e8f0" stroke="#64748b"/>
+                <text x="178" y="99" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Integration (RTL + MSW + Supertest)</text>
+                <polygon points="96,114 58,144 298,144 260,114" fill="#ffffff" stroke="#1e293b"/>
+                <text x="178" y="133" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">Unit Tests (Vitest / Jest — Fast &amp; Pure)</text>
+
+                <!-- Right: Multi-Stage Docker -->
+                <rect x="360" y="8" width="372" height="148" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="546" y="27" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">B. Multi-Stage Docker (~1.2 GB → &lt; 150 MB)</text>
+
+                <rect x="376" y="46" width="150" height="72" rx="5" fill="#ffffff" stroke="#64748b"/>
+                <text x="451" y="64" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">Stage 1: AS builder</text>
+                <text x="451" y="80" text-anchor="middle" font-size="7.4" fill="#334155">1. COPY package*.json FIRST</text>
+                <text x="451" y="94" text-anchor="middle" font-size="7.4" fill="#334155">2. npm ci (cached layer!)</text>
+                <text x="451" y="108" text-anchor="middle" font-size="7.4" fill="#334155">3. tsc / next build</text>
+
+                <path d="M528 82 L566 82" stroke="#1d4ed8" stroke-width="2" marker-end="url(#dk1)"/>
+                <text x="547" y="74" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1e40af">COPY</text>
+
+                <rect x="568" y="46" width="150" height="72" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="643" y="64" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e40af">Stage 2: AS runner</text>
+                <text x="643" y="80" text-anchor="middle" font-size="7.4" fill="#0f172a">Slim node:20-alpine</text>
+                <text x="643" y="94" text-anchor="middle" font-size="7.4" fill="#0f172a">dist/ or .next/standalone</text>
+                <text x="643" y="108" text-anchor="middle" font-size="7.4" font-weight="700" fill="#1d4ed8">USER node (Non-Root ✓)</text>
+
+                <text x="546" y="140" text-anchor="middle" font-size="7.8" fill="#475569">Drops devDependencies &amp; build tools safely before prod deploy!</text>
+
+                <defs>
+                  <marker id="dk1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 10.1 — Keep fast tests at the base (left) and strip build-time dev dependencies cleanly via Docker Multi-Stage builds (right).</div>
+            </div>
+
+            <ul>
+              <li><strong>Testing Philosophy (Behavior Over Implementation Details):</strong> Never test private React state variable names or internal hook calls—<strong>React Testing Library (RTL)</strong> queries accessible UI roles (<code>getByRole("button", { name: /submit/i })</code>) and verifies rendered user behavior so refactoring internals never causes false test breaks!</li>
+              <li><strong>Mocking Strategy:</strong> Prefer <strong>MSW (Mock Service Worker)</strong> intercepting real <code>fetch</code> calls cleanly at the network boundary over mocking global libraries brittlely; test backend Express routes via <code>Supertest</code> against real ephemeral Postgres containers (<strong>Testcontainers</strong>). Keep slow Playwright E2E tests focused strictly on critical money/auth journeys using resilient locator waits (zero arbitrary <code>sleep(5000)</code>!).</li>
+            </ul>
+
+            <h3>2. Multi-Stage Docker, CI/CD Strategies &amp; Expand-Contract Migrations</h3>
+            <ul>
+              <li><strong>Docker Layer Caching Rule:</strong> Docker caches filesystem layers top-to-bottom until a step changes. Always copy <code>package.json</code> + <code>package-lock.json</code> and run <code>npm ci</code> <strong>BEFORE</strong> running <code>COPY . .</code>—editing a React file will then skip slow dependency reinstallation!</li>
+              <li><strong>CI/CD Pull-Request Pipeline Steps:</strong> Parallel Lint + Typecheck (<code>tsc --noEmit</code>) → Unit &amp; Integration Tests (with cached <code>node_modules</code>) → Production Multi-Stage Build + Secret/Vulnerability Scan → Push Immutable Digest Tag → Zero-Downtime Deploy!</li>
+              <li><strong>Deployment Strategies Compared:</strong>
+                <ul>
+                  <li><strong>Rolling Update:</strong> Replaces pods incrementally (zero extra server fleet cost, yet mixed old+new app versions serve users briefly during transition!).</li>
+                  <li><strong>Blue-Green Deployment:</strong> Spins up complete parallel "Green" fleet beside active "Blue" fleet → verifies smoke checks → flips Load Balancer instantly (zero mixed traffic &amp; instant 1-second rollback!).</li>
+                  <li><strong>Canary Release:</strong> Routes <code>5%</code> live traffic to new version first, watches automated error/<code>p99</code> metrics, then scales <code>25% → 100%</code> cleanly.</li>
+                </ul>
+              </li>
+              <li><strong>Expand-and-Contract Zero-Downtime DB Migrations (Critical Trap!):</strong> Never rename or <code>DROP COLUMN</code> in one deploy while older running containers still query that column!
+                <ol>
+                  <li><strong>Expand:</strong> Add new column safely (nullable) + run dual-writes + backfill historical rows.</li>
+                  <li><strong>Migrate App:</strong> Roll out updated application servers reading strictly from the new column.</li>
+                  <li><strong>Contract:</strong> Drop deprecated old column safely ONLY after every old container exits!</li>
+                </ol>
+              </li>
+            </ul>
+
+            <h3>3. Production Observability (The Three Pillars)</h3>
+            <ul>
+              <li><strong>1. Structured JSON Logs + Correlation ID:</strong> Emit single-line machine-parseable JSON logs (not messy strings) stamped with one shared <strong><code>requestId / traceId</code></strong> propagated across Next.js → Express → Worker queues so debugging any failing user session joins every log instantly!</li>
+              <li><strong>2. Metrics &amp; Tail Latency (Why <code>p99</code> Beats Mean!):</strong> Monitor <strong>RED</strong> metrics (Rate, Errors, Duration). Average latency hides disaster: if 99 requests finish in <code>10 ms</code> while 1 locks up for <code>10 seconds</code>, the Mean still looks fast (~<code>110 ms</code>) while <strong><code>p99 = 10,000 ms</code></strong> reveals users abandoning checkout!</li>
+              <li><strong>3. Distributed Tracing (OpenTelemetry):</strong> Traces break down one slow request into exact span timings (e.g., <code>Express Auth: 2ms | Redis: 1ms | Postgres N+1 Loop: 1,450ms</code>)—identifying bottlenecks visually in seconds.</li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PART 11: FULL-STACK SYSTEM DESIGN PLAYBOOK & 3 WALKTHROUGHS
+               ============================================================== -->
+          <article class="topic" id="part-11">
+            <div class="topic-title">
+              <span>Part 11: Full-Stack Web System Design Blueprint &amp; 3 Walkthroughs</span>
+              <div class="title-meta"><span class="depth-tag">Critical SDE Round</span></div>
+            </div>
+
+            <h3>1. Step-by-Step 5-Step Framework for Any Web System Design Round</h3>
+            <ol>
+              <li><strong>Clarify Scope &amp; Constraints (3 min):</strong> Confirm core functional features, target DAU/QPS, read-heavy vs. write-heavy ratio, consistency vs. availability needs, and real-time latency SLA.</li>
+              <li><strong>Define Core APIs &amp; Data Model (5 min):</strong> Draft primary REST/GraphQL endpoints cleanly alongside Cursor Pagination contracts and SQL/NoSQL tables + composite B-Tree indexes.</li>
+              <li><strong>Draw High-Level Architecture (10 min):</strong> Client/SSR Edge → CDN → Load Balancer → Stateless API Fleet → Redis Cache/Queue → Primary DB + Read Replicas / S3 Object Store.</li>
+              <li><strong>Deep-Dive Core Bottlenecks (15 min):</strong> Solve real engineering challenges (Cursor vs Offset pagination, Redis Stampede locks, Presigned URLs, Multi-server WebSockets via Pub/Sub, Worker DLQs).</li>
+              <li><strong>Reliability, Security &amp; Observability Wrap (5 min):</strong> Auth/IDOR guards, Rate Limiting, Idempotency keys, Multi-region failover, and <code>p99</code> Trace alerts.</li>
+            </ol>
+
+            <div class="diagram">
+              <svg viewBox="0 0 740 190" width="720" height="185" role="img" aria-label="Walkthrough Diagrams: Direct S3 Presigned Uploads and Multi-Server WebSocket Redis Pub/Sub">
+                <!-- Top: Presigned Upload -->
+                <rect x="8" y="8" width="724" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="370" y="25" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">Walkthrough A: Scalable Media Upload (Bypass Express API RAM Completely!)</text>
+
+                <rect x="20" y="38" width="110" height="42" rx="5" fill="#ffffff" stroke="#1e293b"/>
+                <text x="75" y="56" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">Browser App</text>
+                <text x="75" y="70" text-anchor="middle" font-size="7.4" fill="#475569">500MB Video</text>
+
+                <path d="M132 52 L212 52" stroke="#334155" stroke-width="1.6" marker-end="url(#sd1)"/>
+                <text x="172" y="46" text-anchor="middle" font-size="7" fill="#334155">1. Req Presigned URL</text>
+                <rect x="214" y="38" width="115" height="42" rx="5" fill="#ffffff" stroke="#64748b"/>
+                <text x="271" y="56" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">Express Auth API</text>
+                <text x="271" y="70" text-anchor="middle" font-size="7.3" fill="#475569">Signs 5m S3 Put URL</text>
+
+                <path d="M132 72 L366 72" stroke="#1d4ed8" stroke-width="2" marker-end="url(#sd2)"/>
+                <text x="250" y="84" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1e40af">2. Direct Browser PUT Chunked Multipart Upload →</text>
+
+                <rect x="368" y="38" width="108" height="42" rx="5" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="422" y="56" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e40af">S3 Bucket</text>
+                <text x="422" y="70" text-anchor="middle" font-size="7.3" fill="#334155">Emits Upload Event</text>
+
+                <path d="M478 59 L504 59" stroke="#334155" stroke-width="1.6" marker-end="url(#sd1)"/>
+                <rect x="506" y="38" width="102" height="42" rx="5" fill="#ffffff" stroke="#64748b"/>
+                <text x="557" y="56" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">Queue Worker</text>
+                <text x="557" y="70" text-anchor="middle" font-size="7.3" fill="#475569">Thumb / Transcode</text>
+
+                <path d="M610 59 L632 59" stroke="#334155" stroke-width="1.6" marker-end="url(#sd1)"/>
+                <rect x="634" y="38" width="84" height="42" rx="5" fill="#1e293b"/>
+                <text x="676" y="56" text-anchor="middle" font-size="8.2" font-weight="800" fill="#ffffff">Edge CDN</text>
+                <text x="676" y="70" text-anchor="middle" font-size="7.2" fill="#cbd5e1">Global Playback</text>
+
+                <!-- Bottom: Distributed WebSocket Chat -->
+                <rect x="8" y="100" width="724" height="82" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="370" y="117" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">Walkthrough B: Multi-Server Real-Time Chat (Cross-Node Delivery via Redis Pub/Sub)</text>
+
+                <rect x="22" y="130" width="95" height="40" rx="5" fill="#ffffff" stroke="#1e293b"/>
+                <text x="69" y="148" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">User A (WS)</text>
+                <text x="69" y="161" text-anchor="middle" font-size="7.2" fill="#475569">Sends msg</text>
+
+                <path d="M119 150 L152 150" stroke="#334155" stroke-width="1.6" marker-end="url(#sd1)"/>
+                <rect x="154" y="130" width="115" height="40" rx="5" fill="#ffffff" stroke="#64748b"/>
+                <text x="211" y="148" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">WS Gateway 1</text>
+                <text x="211" y="161" text-anchor="middle" font-size="7.2" fill="#475569">Publishes room:42</text>
+
+                <path d="M271 150 L306 150" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#sd2)"/>
+                <rect x="308" y="130" width="124" height="40" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="370" y="148" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e40af">Redis Pub/Sub</text>
+                <text x="370" y="161" text-anchor="middle" font-size="7.2" fill="#334155">Broadcasts Across Nodes</text>
+
+                <path d="M434 150 L468 150" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#sd2)"/>
+                <rect x="470" y="130" width="115" height="40" rx="5" fill="#ffffff" stroke="#64748b"/>
+                <text x="527" y="148" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">WS Gateway 2</text>
+                <text x="527" y="161" text-anchor="middle" font-size="7.2" fill="#475569">Pushes User B socket</text>
+
+                <path d="M587 150 L618 150" stroke="#334155" stroke-width="1.6" marker-end="url(#sd1)"/>
+                <rect x="620" y="130" width="98" height="40" rx="5" fill="#ffffff" stroke="#1e293b"/>
+                <text x="669" y="148" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">User B (WS)</text>
+                <text x="669" y="161" text-anchor="middle" font-size="7.2" fill="#475569">Instant update ✓</text>
+
+                <defs>
+                  <marker id="sd1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#334155"/></marker>
+                  <marker id="sd2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 11.1 — Never buffer large binary streams through Express API nodes (top); connect scaled WebSocket gateways via Redis Pub/Sub (bottom).</div>
+            </div>
+
+            <h3>2. Three High-Yield System Design Scenarios (Compact Deep Steps)</h3>
+            <ul>
+              <li><strong>Scenario A — Large File / Video Upload Pipeline:</strong>
+                <ol>
+                  <li>User requests upload permission from Express/Next API (validates file type + user quota + JWT).</li>
+                  <li>Server mints a 5-minute <strong>S3 Presigned PUT URL</strong> (or Multipart upload IDs for &gt;100 MB chunks with resume).</li>
+                  <li>Browser streams chunks <strong>directly to S3</strong> (zero API server bandwidth/RAM spent!).</li>
+                  <li>S3 upload-complete event pushes a job onto SQS/BullMQ → Worker transcodes thumbnails/HLS streams → updates DB status &amp; notifies client via SSE/WebSocket → Served worldwide via CloudFront/Cloudflare CDN!</li>
+                </ol>
+              </li>
+              <li><strong>Scenario B — Multi-Server Real-Time Chat / Live Collaboration:</strong>
+                <ul>
+                  <li>Keep chat messages persistent inside partitioned DB (e.g., keyed by <code>(channel_id, message_id)</code> / Snowflake time-sortable IDs for chronological scans).</li>
+                  <li>Connect active sockets onto distributed WebSocket Gateway machines joined via <strong>Redis Pub/Sub</strong> (or Kafka) channels per room; use Heartbeat ping/pong + Client ACK IDs + Exponential Backoff reconnect; sync missed messages cleanly using cursor <code>since_message_id</code> upon reconnect!</li>
+                </ul>
+              </li>
+              <li><strong>Scenario C — High-Read Global Social Feed &amp; Cursor Pagination:</strong>
+                <ul>
+                  <li><strong>Why <code>OFFSET</code> Pagination Fails at Scale:</strong> <code>SELECT * FROM posts OFFSET 500000 LIMIT 20</code> forces Postgres to read and discard half a million rows slowly AND skips/duplicates posts whenever new posts arrive live! Fix strictly via <strong>Cursor / Keyset Pagination</strong> (<code>WHERE created_at &lt; last_seen_ts ORDER BY created_at DESC LIMIT 20</code> — constant <code>O(log N)</code> index jump!).</li>
+                  <li><strong>Hybrid Fan-Out Model:</strong> For regular users (&lt;10k followers), use <strong>Fan-out on Write</strong> (push post ID directly into followers' Redis feed caches). For massive celebrities (50M followers!), pushing 50M Redis writes stalls queues—switch those accounts to <strong>Fan-out on Read</strong> (merge celebrity tweets dynamically during reader load!).</li>
+                </ul>
+              </li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PART 12: 40 HIGH-FREQUENCY TRICKY INTERVIEW Q&As
+               ============================================================== -->
+          <article class="topic" id="part-12">
+            <div class="topic-title">
+              <span>Part 12: 40 High-Frequency Tricky Interview Questions &amp; Crisp Model Answers</span>
               <div class="title-meta"><span class="depth-tag">Rapid Verbal Revision</span></div>
             </div>
 
@@ -1296,17 +1760,32 @@ console.log("5");                                      // Sync
             <details class="qa-card"><summary>23. Why are JWT tokens NOT safe for storing sensitive secrets inside their Payload?</summary><div class="qa-body">Standard JWS JWT Payloads use simple Base64URL encoding—NOT encryption! Anyone capturing the token can decode Header &amp; Payload instantly without the secret key. Signature prevents only <em>tampering</em>; keep passwords/PII strictly out of JWT claims.</div></details>
             <details class="qa-card"><summary>24. How can systems immediately log out or revoke a compromised "stateless" JWT before expiry?</summary><div class="qa-body">Pure stateless JWTs cannot be killed early without checking state! Production systems combine: (1) very short Access TTL (5–15 min) + stateful DB Refresh Rotation, and (2) an ultra-fast Redis TTL <code>jti</code> Denylist or user <code>tokenVersion</code> counter for emergency instant revocation.</div></details>
             <details class="qa-card"><summary>25. Contrast XSS vs. CSRF—and explain why HttpOnly stops XSS theft yet does NOT stop CSRF!</summary><div class="qa-body">XSS runs attacker JS inside a target site (mitigated by escaping/CSP/<code>HttpOnly</code>). CSRF exploits a victim's browser automatically sending valid cookies from a malicious third-party form/page—so <code>HttpOnly</code> cookies STILL get attached silently! Stop CSRF via <code>SameSite=Lax/Strict</code>, CSRF tokens, and Origin checks.</div></details>
+            <details class="qa-card"><summary>26. Contrast TypeScript any vs. unknown vs. never—and why place never inside switch defaults?</summary><div class="qa-body"><code>any</code> disables type-checking completely (escape hatch). <code>unknown</code> is the type-safe top type: assignments succeed, yet callers MUST narrow type via <code>typeof</code>/<code>in</code> checks before use. <code>never</code> represents impossible paths—assigning default switch values to <code>never</code> guarantees a compile error whenever someone adds a new union variant without handling it.</div></details>
+            <details class="qa-card"><summary>27. If TypeScript checks pass 100%, why can external JSON responses STILL crash a React/Node app at runtime?</summary><div class="qa-body">TypeScript interfaces exist strictly at compile time and erase completely to zero JS runtime instructions! If a third-party API renames a nested key or returns <code>null</code> unexpectedly, TS cannot intercept it live—bridge this gap at API boundaries with runtime schema validators like <code>Zod</code> or <code>Valibot</code>.</div></details>
+            <details class="qa-card"><summary>28. Why does Vite boot dev servers in milliseconds while Webpack takes 20+ seconds on large codebases?</summary><div class="qa-body">Webpack must traverse and bundle the entire dependency graph before serving the first page. Vite pre-bundles third-party packages once using ultra-fast Go-based <code>esbuild</code>, then serves project files natively as raw browser ES Modules—compiling individual routes lazily on demand only when requested.</div></details>
+            <details class="qa-card"><summary>29. How does Tree-Shaking drop dead exports, and why can CommonJS require() break it?</summary><div class="qa-body">Tree-shaking relies on ES Modules' static <code>import</code>/<code>export</code> syntax so bundlers trace reachable code edges cleanly via AST analysis before execution. CommonJS <code>require()</code> can run conditionally inside <code>if</code> statements or dynamically mutate <code>module.exports</code> at runtime, forcing bundlers to keep entire modules (alongside marking <code>"sideEffects": false</code> in <code>package.json</code>).</div></details>
+            <details class="qa-card"><summary>30. Why should Server State (API fetches) live in TanStack Query/SWR instead of Redux or Zustand?</summary><div class="qa-body">Server data is asynchronous, shared, and goes stale the millisecond it arrives. Query managers solve request deduplication, <code>staleTime</code> caching, focus/reconnect refetches, exponential retries, and optimistic rollbacks automatically; Redux/Zustand should manage true client-only state (modals, multi-step wizard forms, layout preferences).</div></details>
+            <details class="qa-card"><summary>31. Walk through safely implementing Optimistic UI Updates with Rollback on error.</summary><div class="qa-body">(1) Cancel conflicting in-flight queries on that key inside <code>onMutate</code>, (2) capture a clean cache snapshot, (3) write the predicted item straight into local cache so UI updates in 0ms, (4) restore the exact snapshot if the network call rejects (<code>onError</code>), and (5) invalidate queries in <code>onSettled</code> to sync true server state.</div></details>
+            <details class="qa-card"><summary>32. Which three failure categories escape React Error Boundaries cleanly, and how are they tracked?</summary><div class="qa-body">Error Boundaries catch only errors thrown synchronously during render, lifecycle methods, or child constructors. They miss: (1) event handler clicks, (2) async Promises / <code>setTimeout</code> throws, and (3) Server-Side Rendering errors—catch those explicitly using <code>try/catch</code>, global <code>unhandledrejection</code> listeners, and APM error trackers (Sentry/OpenTelemetry).</div></details>
+            <details class="qa-card"><summary>33. Contrast SQL Optimistic Locking vs. Pessimistic Locking for wallet balances or seat reservations.</summary><div class="qa-body"><strong>Pessimistic Locking</strong> (<code>SELECT ... FOR UPDATE</code>) blocks concurrent transactions upfront inside an ACID block—safest under heavy hotspot contention (limited concert seats, wallets). <strong>Optimistic Locking</strong> reads a <code>version</code> integer without blocking, then executes <code>UPDATE ... SET version = version + 1 WHERE id = ? AND version = ?</code>—retrying safely if 0 rows matched (best for low-conflict profile edits).</div></details>
+            <details class="qa-card"><summary>34. Given composite index INDEX(tenant_id, created_at), why does querying ONLY created_at ignore the index?</summary><div class="qa-body">Under the <strong>Leftmost Prefix Rule</strong>, multi-column B-Trees sort records primarily by <code>tenant_id</code>, and sort <code>created_at</code> monotonically only within identical <code>tenant_id</code> groups. Filtering without the leading column scatters matching dates randomly across every leaf page, forcing a sequential full table scan.</div></details>
+            <details class="qa-card"><summary>35. Contrast Cache Stampede, Cache Penetration, and Cache Avalanche in Redis—plus one production fix each.</summary><div class="qa-body"><strong>Stampede:</strong> viral key expires and thousands of requests flood the DB together (fix via singleflight/distributed lock or early probabilistic refresh). <strong>Penetration:</strong> repeated queries for non-existent IDs bypass empty caches to hammer SQL (fix via Bloom Filter + short-TTL null sentinel). <strong>Avalanche:</strong> thousands of keys expire identically, knocking out origin (fix via random TTL jitter +/- 15% + circuit breaker).</div></details>
+            <details class="qa-card"><summary>36. How do real-time apps scale WebSockets beyond one single Node.js container cleanly?</summary><div class="qa-body">Each pod keeps local memory maps of its active sockets only. When Pod A receives a message meant for a client sitting on Pod B, Pod A publishes the payload into a shared <strong>Redis Pub/Sub</strong> (or Kafka) room channel; every subscribed pod checks locally and delivers to its matching connected sockets, paired with ping/pong heartbeats and jittered exponential backoff reconnects.</div></details>
+            <details class="qa-card"><summary>37. What makes IDOR/BOLA the top API vulnerability, and why does valid JWT auth NOT block it?</summary><div class="qa-body">JWT middleware checks Authentication ("is this caller a logged-in user?"), NOT object-level Authorization ("does user 12 own invoice 994?"). IDOR occurs when handlers accept client-supplied IDs blindly without enforcing ownership scoping (e.g., <code>WHERE id = ? AND owner_id = req.user.id</code>).</div></details>
+            <details class="qa-card"><summary>38. Explain the 3-step Expand-and-Contract pattern for zero-downtime database migrations in CI/CD.</summary><div class="qa-body">Never rename or drop a column directly during live rolling updates while old containers still read it! Instead: (1) <strong>Expand:</strong> add the new nullable column and dual-write both columns; (2) <strong>Migrate:</strong> backfill historical data, switch application reads cleanly, verify health; (3) <strong>Contract:</strong> drop legacy columns only after old pods terminate.</div></details>
+            <details class="qa-card"><summary>39. Why do SRE teams optimize p99 Tail Latency instead of Average latency, and how do Correlation IDs speed debugging?</summary><div class="qa-body">Average latency masks catastrophic outliers (if 99 requests finish in 10ms and 1 hangs at 5,000ms, mean looks fine at ~60ms while VIP users abandon checkout!). Injecting one shared <code>X-Correlation-ID</code> header propagates across gateway, Express pods, queues, and SQL logs so structured logs trace a slow trace instantly.</div></details>
+            <details class="qa-card"><summary>40. Why stream large file uploads straight to S3 via Presigned URLs instead of uploading through Express/Next.js?</summary><div class="qa-body">Routing 50MB mobile videos through API servers wastes Node event-loop buffers, container RAM, ingress bandwidth, and serverless function timeouts. Instead, the backend verifies auth/MIME/size limits, issues a short-lived cryptographic S3 <strong>Presigned PUT URL</strong>, and the browser uploads directly to Object Storage while S3 webhooks confirm completion.</div></details>
           </article>
 
           <!-- ==============================================================
-               PART 9: INTERVIEW SELF-TEST QUIZ (BEHIND START BUTTON)
+               PART 13: INTERVIEW SELF-TEST QUIZ (BEHIND START BUTTON)
                ============================================================== -->
-          <section class="quiz-card" id="part-9">
+          <section class="quiz-card" id="part-13">
             <div class="quiz-top">
               <div>
-                <h2 style="margin:0;">Part 9: Web Development Interview Self-Test (25 Questions)</h2>
+                <h2 style="margin:0;">Part 13: Web Development Interview Self-Test (40 Questions)</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  25 scenario &amp; architecture interview MCQs with hints and explanations (hidden until clicked).
+                  40 scenario &amp; architecture interview MCQs with hints and explanations (hidden until clicked).
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -1316,10 +1795,10 @@ console.log("5");                                      // Sync
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:56ch; margin:0 auto 1rem;">
-                Test interview readiness across Event Loop order, Browser Rendering &amp; CORS, React Fiber &amp; Hooks, Next.js RSC/SSR/Hydration, Node/Express internals, HTTP &amp; API design, and JWT/Security!
+                Test full-stack SDE interview readiness across Event Loop/GC, Browser Rendering/WebSockets, React State &amp; Server Queries, Next.js RSC/SSR/Edge, Node/SQL Transactions/Sharding, JWT/OWASP, TypeScript &amp; Bundlers, Redis Caching &amp; Queues, Docker/CI-CD, and System Design!
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
-                Start Interview Quiz (25 Questions)
+                Start Interview Quiz (40 Questions)
               </button>
             </div>
 
