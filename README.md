@@ -36,9 +36,11 @@ final_year_BE/
         ├── index.html                # DSA Subject Hub
         ├── unit-1.html               # Unit 1: Representation, ASCII/UTF, Binary/Text, Hardware, File Formats, Encoding & Aggregation
         ├── unit-2.html               # Unit 2: History, Taxonomy, Business Models, Analysis vs. Reporting, Sources, Variables & DoE
+        ├── unit-3.html               # Unit 3: Data Operations, Anomalies, OGD & Kaggle Case Studies & Python Libraries
         ├── assets/
         │   ├── unit1-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
-        │   └── unit2-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
+        │   ├── unit2-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
+        │   └── unit3-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
@@ -48,7 +50,7 @@ final_year_BE/
 Home (index.html) — Branches
   ├── IT (Information Technology)
   │     ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
-  │     └── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–2)
+  │     └── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–3)
   ├── CSE (Computer Science & Engineering)
   │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   └── AIDS (Artificial Intelligence & Data Science)
@@ -87,6 +89,14 @@ Home (index.html) — Branches
   - **Part 5:** Types of Variables — Qualitative vs. Quantitative (Discrete/Continuous), Stevens' 4 NOIR Measurement Scales (Nominal, Ordinal, Interval, Ratio), Modeling Roles (Predictor `X`, Target `Y`, Control, Confounder) & Simpson's Paradox (`E5.1`–`E5.2`)
   - **Part 6:** Design of Experiments (DoE) — 3 Pillars (Randomization, Replication, Blocking), CRD vs. RCBD vs. `2^k` Factorial, A/B Testing (`H₀`/`H₁`, Type I `α`, Type II `β`, Power `1−β`, MDE `Δ`, Sample Size Formula `n = 2·((Zα/2 + Zβ)·σ/Δ)²`, Two-Proportion Z-Test & Failure Modes, `E6.1`–`E6.2`)
   - **Parts 7–10:** Printable Cheat Sheet + Verified Python Reference Code, 6 Reveal Practice Problems (`P1–P6`), 18 Ten-Mark Exam Scaffolds (`Q1–Q18`), and 33-Question Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Quiz"`
+- **Unit 3 (`subjects/dsa/unit-3.html` + `assets/unit3-interactive.js`):**
+  - **Part 0:** Prerequisite Refresher (linking Units 1–2 + Mean, Median, Quartiles `Q₁/Q₃`, `IQR`, Variance & SD, `E0`)
+  - **Part 1:** Data Operations — Relational Merge Joins (Inner/Left/Right/Outer), Reshape (`melt`/`stack`), Pivot vs. `pivot_table()`, Aggregation, Mapping (`map`/`replace`), Feature & Training Augmentation (SMOTE/Leakage rule), and Binning (Equal-Width vs. Equal-Frequency Quantiles vs. Domain Cutoffs, `E1.1`–`E1.2`)
+  - **Part 2:** Dealing with Anomalies I — Curse of Dimensionality (Feature Selection vs. PCA), Zero/Near-Zero Variance Thresholding, and Outlier Detection/Handling (Tukey IQR Fences, Standard Z-Score Masking Trap, Modified Z-Score/MAD, Winsorization, `E2.1`–`E2.2`)
+  - **Part 3:** Dealing with Anomalies II — Missing Value Mechanisms (`MCAR`/`MAR`/`MNAR`, Median/Mean/Interpolation/KNN Imputation), Feature Scaling (Min-Max, Z-Score, Robust, MaxAbs) & Translation (`x' = x + c`, Variance invariance & Positive Log-Offset Shift, `E3.1`–`E3.2`)
+  - **Part 4:** Real-World Case Studies — Open Govt. Data (`data.gov.in` NDSAP OGD cleaning pipeline: spelling alignment, removing `"Total"` summary rows) & Kaggle Competitions (Public vs. Private Leaderboard, Leak-Free Train/Test Scaling & `np.log1p`, `E4.1`–`E4.2`)
+  - **Part 5:** Introduction to Python Libraries — `NumPy` (`ndarray`, vectorization, broadcasting, `axis=0/1`), `Pandas` (`Series`, `DataFrame`, inclusive `loc` vs. exclusive `iloc`), and `Matplotlib` (`Figure`/`Axes` OO API plots, `E5.1`–`E5.2`)
+  - **Parts 6–9:** Printable Cheat Sheet + Verified NumPy/Pandas Python Reference Code, 6 Reveal Practice Problems (`P1–P6`), 18 Ten-Mark Exam Scaffolds (`Q1–Q18`), and 33-Question Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Quiz"`
 
 ### Cryptography & Network Security — Subject Hub (`subjects/cns/index.html`)
 - Live unit completion meters aggregated from browser `localStorage`, direct unit launchers preserving `?branch=`, and one-click access to the Complete Revision Summary.

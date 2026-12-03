@@ -37,3 +37,26 @@ Verified via `verify_dsa_u2.js` using Node.js v24.20.0 and Python 3.
 | `E6.2` | A/B Two-Proportion Z-Test | Control `100/1000` (`10%`) vs Treatment `130/1000` (`13%`) | `+3%` abs / `+30%` rel, `p_pool=0.115`, `SE=0.01427`, `Z=2.1027 (> 1.96 → Reject H₀)` | PASS |
 | `P1–P6` | Practice Problems | NOIR, TF-IDF `N=100`, `σ=15 Δ=5`, `160/2000 vs 200/2000`, `2⁴` | TF-IDF `0.25`; Sample size `142/grp`; `Z=2.21 (>1.96)`; Factorial `16` runs | PASS |
 | `Q26–Q33` | Quiz Numericals | Fresh data per quiz prompt | ROI `300%`; Conv `5%`; TF-IDF `0.6`; Median `2`; `2⁵=32`; `n=1568/grp`; Pooled `0.20`; Rel lift `25%` | PASS |
+
+
+---
+
+# DSA Unit 3 — Numerical & Code Verification Log
+
+Verified via `verify_dsa_u3.py` and Python 3.13.15 using `numpy 2.5.5`, `pandas 3.1.1`, and `matplotlib 3.11.2`.
+
+| ID | Topic | Inputs | Verified Output | Status |
+|---|---|---|---|---|
+| `E0` | Stats & Quartile Refresher | `[45, 65, 65, 70, 75, 75, 95]` | `x̄=70.0`, `Median=70.0`, `Q₁=65.0`, `Q₃=75.0`, `IQR=10.0`, `s²=225.0`, `s=15.0` | PASS |
+| `E1.1` | Merge, Map & Pivot Table | `Orders` (5 rows) × `Customers` (3 rows) on `cust_id` | Inner `4` rows, Left `5` rows (`1 NaN`), Pivot `Mumbai(0, 1200)`, `Pune(400, 800)` | PASS |
+| `E1.2` | Equal-Width vs Quantile Binning | `[12, 15, 18, 22, 24, 29, 31, 40]`, `k=4` + outlier `100` | Equal-width `[3,2,2,1]` vs Quantile `[2,2,2,2]`; with `100`: `[7,0,0,1]` | PASS |
+| `E2.1` | IQR vs Z vs Modified Z Masking | `[20, 24, 24, 25, 26, 28, 30, 30, 200]` | Upper fence `39.0` flags `200`; `Std Z=2.8242 (<3, missed!)`; `Mod Z=58.6815 (MAD=2)` | PASS |
+| `E2.2` | Variance Threshold & Winsorize | `f_const`, `f_low=[0..0,1]`, `f_rich=[10..60]`, `τ=0.20` | Pop vars `0.0`, `0.1389`, `291.6667` → keep ONLY `f_rich`; Winsorize `200→39.0` | PASS |
+| `E3.1` | Missing Imputation & Interp | `[24, 26, NaN, 28, 30, 180]`; `[10, NaN, NaN, 25]` | Mean `57.6` vs Median `28.0`; `ffill=[10,10,10,25]` vs Interp `[10,15,20,25]` | PASS |
+| `E3.2` | Scaling & Translation Variance | `[10..50]`, shift `+10`; `[-3,-1,0,5]` shift `+4` | MinMax `[0,.25,.5,.75,1]`, `Z [-1.4142..1.4142]`, Robust `[-1,-.5,0,.5,1]`, `Var(X+10)=200` | PASS |
+| `E4.1` | OGD India Crop + Rain Pipeline | `Orissa/Odisha`, `"Total"` row, missing Karnataka rain | `Karnataka` rain imputed `1250.0`, clean Yields `2.5, 2.0, 2.0 t/ha` | PASS |
+| `E4.2` | Kaggle Leak-Free & `log1p` | `Train=[200,300,400]`, `Test=[500]`; `y=99` | Train-fit scaled `Test = 1.50`; `math.log1p(99) = 4.6052` | PASS |
+| `E5.1` | NumPy Axes & Broadcasting | `[[10,100],[20,200],[30,300]]` | `axis=0 mean=[20,200]`, `axis=1 sum=[110,220,330]`, centered row0 `[-10,-100]` | PASS |
+| `E5.2` | Pandas `loc`/`iloc` + Matplotlib | `Series([10..40], idx=[100..103])`, `fig, ax = plt.subplots()` | `loc[100:101].sum()=30`, `iloc[1:3].sum()=50`; OO PNG `9,104` bytes | PASS |
+| `P1–P6` | Practice Problems | Join counts, `[5..20]`, `[10..45]`, `[10,14,NaN,16,100]`, `[15..35]+50`, `(2,3)` array | `P1` `2/3/4`; `P2` `[2,2,2]`; `P3` `22.0`; `P4` `35 vs 15`; `P5` `0.5/75/50`; `P6` `[5,7,9]/[4,10]` | PASS |
+| `Q26–Q33` | Quiz Numericals | Fresh parameters per quiz prompt | Width `15`; Fence `60`; MinMax `0.5`; `Z=3`; Robust `1`; Var `25`; Interp `16`; `iloc sum=50` | PASS |

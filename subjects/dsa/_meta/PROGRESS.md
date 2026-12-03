@@ -47,3 +47,28 @@
 | Part 8 | `#part-8` | 6 Practice Problems (`P1`–`P6`, answers hidden behind Reveal) | verified |
 | Part 9 | `#part-9` | 10-Mark Exam Question Bank (18 collapsible model scaffolds) | verified |
 | Part 10 | `#part-10` | Unit 2 Quiz (25 MCQs + 8 fresh verified numericals behind `"Start Quiz"`) | verified |
+
+
+---
+
+# DSA Unit 3 — Build Progress & Syllabus Mapping
+
+**Subject:** Data Science and Analytics (DSA) — **IT Branch Only**
+**Unit:** Unit 3 — Data Operations, Dealing with Anomalies, OGD/Kaggle Case Studies & Python Libraries
+**Syllabus:** Data Operations – Merge, Reshape, Pivot, Aggregation, Mapping, Augmentation, Binning. Dealing with Anomalies - Dimensionality, Variance, Outliers, Missing Values, Scaling and Translation. Case studies on datasets from Open Govt. Data (OGD) and Kaggle platforms. Introduction to Python libraries – numpy, pandas, matplotlib.
+**Target Files:** `subjects/dsa/unit-3.html` + `subjects/dsa/assets/unit3-interactive.js`
+
+| Part | Anchor | Syllabus Topics Covered | Status |
+|---|---|---|---|
+| Overview | `#unit-overview` | Syllabus mapping, teaching order, notation box (`μ`, `σ`, `IQR`, `Z`, `X'`, shapes) | verified |
+| Part 0 | `#part-0` | Prerequisite Refresher: linking Unit 1/2 + Mean, Median, Quartiles, IQR, Variance & SD (`E0`) | verified |
+| Part 1 | `#part-1` | Data Operations: Merge (Joins), Reshape (`melt`/`stack`), Pivot & `pivot_table`, Aggregation, Mapping, Augmentation & Binning (`E1.1`–`E1.2`) | verified |
+| Part 2 | `#part-2` | Dealing with Anomalies I: Curse of Dimensionality, Variance Thresholding & Outliers (IQR, Z-Score, Modified Z, Winsorization) (`E2.1`–`E2.2`) | verified |
+| Part 3 | `#part-3` | Dealing with Anomalies II: Missing Values (`MCAR`/`MAR`/`MNAR`, Imputation), Scaling (Min-Max, Z-Score, Robust, MaxAbs) & Translation (`E3.1`–`E3.2`) | verified |
+| Part 4 | `#part-4` | Case Studies: Open Govt. Data (`data.gov.in` OGD) & Kaggle Platforms — Messiness, Leakage Prevention & Pipelines (`E4.1`–`E4.2`) | verified |
+| Part 5 | `#part-5` | Introduction to Python Libraries: `NumPy` (`ndarray`, vectorization, broadcasting), `Pandas` (`Series`, `DataFrame`), `Matplotlib` (OO API plots) (`E5.1`–`E5.2`) | verified |
+| Part 6 | `#part-6` | Printable Unit 3 Cheat Sheet & Verified Runnable Python Script | verified |
+| Part 7 | `#part-7` | 6 Practice Problems (`P1`–`P6`, hidden behind Reveal) | verified |
+| Part 8 | `#part-8` | 10-Mark Exam Question Bank (18 collapsible model scaffolds `Q1`–`Q18`) | verified |
+| Part 9 | `#part-9` | Unit 3 Quiz (25 MCQs + 8 fresh verified numericals behind `"Start Quiz"`) | verified |
+| Registry & Docs | `index.html`, `subjects/dsa/index.html`, `unit-1.html`, `unit-2.html`, `README.md` | Unit 3 registered strictly under IT branch + unit cross-tabs updated | verified |

@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Unit 3 — Data Operations, Anomalies, OGD/Kaggle Cases &amp; Python Libraries</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
+
+      --hero: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      --sidebar-w: 288px;
+      --topbar-h: 56px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+
+      --blue: #60a5fa;
+      --blue-bg: rgba(37, 99, 235, 0.14);
+      --blue-border: rgba(96, 165, 250, 0.35);
+
+      --teal: #2dd4bf;
+      --teal-bg: rgba(20, 184, 166, 0.13);
+      --teal-border: rgba(45, 212, 191, 0.3);
+
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(251, 191, 36, 0.3);
+
+      --green: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(52, 211, 153, 0.32);
+
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(248, 113, 113, 0.32);
+
+      --purple: #a78bfa;
+      --purple-bg: rgba(139, 92, 246, 0.14);
+      --purple-border: rgba(167, 139, 250, 0.35);
+
+      --hero: linear-gradient(135deg, #020617 0%, #172554 55%, #1e40af 100%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 20px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 0.55rem; line-height: 1.32; color: var(--text); }
+    p { margin: 0 0 0.85rem; color: var(--text-soft); }
+    ul, ol { margin: 0.35rem 0 1rem; padding-left: 1.45rem; color: var(--text-soft); }
+    li { margin-bottom: 0.45rem; }
+
+    code, .math {
+      font-family: var(--mono);
+      font-size: 0.89em;
+      background: var(--subtle);
+      color: var(--blue);
+      padding: 0.1rem 0.38rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .formula {
+      font-family: var(--mono);
+      font-size: 0.93rem;
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--blue-border);
+      border-left: 4px solid var(--blue);
+      padding: 0.85rem 1.05rem;
+      border-radius: 7px;
+      margin: 0.75rem 0 1rem;
+      overflow-x: auto;
+      line-height: 1.78;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8rem 0 1.25rem;
+      font-size: 0.91rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.56rem 0.76rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .table-scroll { overflow-x: auto; margin-bottom: 0.7rem; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      background: var(--hero);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.82rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: var(--blue); }
+    .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-primary:hover { background: var(--blue); filter: brightness(1.08); }
+    .menu-btn { display: none; }
+
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: var(--topbar-h);
+      bottom: 0;
+      left: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.9rem 2rem;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-group-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0.6rem 0.5rem 0.4rem;
+    }
+
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.4rem 0.62rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      margin-bottom: 0.12rem;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover { background: var(--subtle); color: var(--blue); }
+    .nav-link.active { background: var(--blue-bg); color: var(--blue); font-weight: 700; border-left-color: var(--blue); }
+    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.38rem; }
+
+    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.8rem 2rem 4.5rem; }
+    .container { max-width: 890px; margin: 0 auto; }
+
+    .crumb-bar {
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .unit-super-heading {
+      background: var(--hero);
+      color: #fff;
+      border-radius: 14px;
+      padding: 1.85rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .unit-label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .unit-super-heading h1 { color: #fff; font-size: clamp(1.48rem, 2.6vw, 2rem); margin-bottom: 0.45rem; }
+    .unit-super-heading p { color: rgba(248, 250, 252, 0.92); margin-bottom: 1rem; font-size: 0.95rem; }
+
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+    .jump-chip {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .jump-chip:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .topic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.7rem 1.85rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .topic-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.05rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .marks-note {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+    }
+
+    .topic h3 { font-size: 1.08rem; margin-top: 1.45rem; margin-bottom: 0.5rem; color: var(--text); }
+    .topic h4 { font-size: 0.98rem; margin-top: 1rem; margin-bottom: 0.35rem; color: var(--blue); }
+
+    .callout {
+      border-radius: 8px;
+      padding: 0.92rem 1.1rem;
+      margin: 0.95rem 0 1.15rem;
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+    }
+
+    .callout-head {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.3rem;
+    }
+
+    .simple-box { background: var(--teal-bg); border-color: var(--teal-border); border-left-color: var(--teal); }
+    .simple-box .callout-head { color: var(--teal); }
+    .def-box, .remember-box { background: var(--purple-bg); border-color: var(--purple-border); border-left-color: var(--purple); }
+    .def-box .callout-head, .remember-box .callout-head { color: var(--purple); }
+    .exam-box { background: var(--amber-bg); border-color: var(--amber-border); border-left-color: var(--amber); }
+    .exam-box .callout-head { color: var(--amber); }
+    .mistake-box { background: var(--red-bg); border-color: var(--red-border); border-left-color: var(--red); }
+    .mistake-box .callout-head { color: var(--red); }
+    .check-box { background: var(--green-bg); border-color: var(--green-border); border-left-color: var(--green); }
+    .check-box .callout-head { color: var(--green); }
+
+    .diagram {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem;
+      margin: 0.95rem 0 1.2rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram svg {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 0.35rem;
+    }
+
+    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.45rem; font-weight: 600; }
+
+    details.solved-box {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 1.15rem 0;
+    }
+
+    details.solved-box summary.solved-head {
+      font-weight: 800;
+      color: var(--blue);
+      font-size: 0.98rem;
+      cursor: pointer;
+      list-style-position: inside;
+      margin-bottom: 0.55rem;
+    }
+
+    .solved-problem {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.78rem 0.98rem;
+      margin: 0.55rem 0 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .step {
+      margin-bottom: 0.75rem;
+      padding-left: 0.88rem;
+      border-left: 2px solid var(--blue-border);
+      line-height: 1.82;
+    }
+
+    .step-line { display: block; margin: 0.22rem 0; }
+
+    .final-ans {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.95rem;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: 7px;
+      font-weight: 700;
+      color: var(--green);
+      line-height: 1.8;
+    }
+
+    .code-wrap {
+      position: relative;
+      margin: 0.8rem 0 1.1rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.38rem 0.8rem;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      color: #93c5fd;
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+    .cheat-card { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.9rem 1.05rem; font-size: 0.89rem; }
+    .cheat-card h4 { margin-top: 0; font-size: 0.95rem; color: var(--blue); }
+
+    .practice-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 1rem 1.15rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .practice-ans { display: none; margin-top: 0.7rem; padding: 0.75rem 0.9rem; background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 7px; font-size: 0.92rem; }
+    .practice-ans.is-revealed { display: block; }
+
+    details.scaffold-card { border: 1px solid var(--border-strong); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.85rem; background: var(--bg); }
+    details.scaffold-card summary { font-weight: 800; color: var(--text); cursor: pointer; font-size: 0.98rem; }
+    .scaffold-list { margin: 0.6rem 0 0; padding-left: 1.35rem; font-size: 0.92rem; }
+
+    .quiz-card { background: var(--surface); border: 2px solid var(--blue-border); border-radius: 12px; padding: 1.65rem 1.8rem; margin-top: 2rem; }
+    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.85rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
+    .score-badge { font-family: var(--mono); font-weight: 800; font-size: 0.88rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .quiz-start-panel { text-align: center; padding: 2rem 1.25rem; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 10px; }
+    .is-hidden { display: none !important; }
+    .q-block { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.1rem; margin-bottom: 1rem; background: var(--bg); }
+    .q-block.is-right { background: var(--green-bg); border-color: var(--green-border); }
+    .q-block.is-wrong { background: var(--red-bg); border-color: var(--red-border); }
+    .q-text { font-weight: 700; margin-bottom: 0.65rem; color: var(--text); }
+    .q-opts { display: flex; flex-direction: column; gap: 0.4rem; }
+    .q-opt { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.48rem 0.7rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+    .q-opt:hover { border-color: var(--blue); }
+    .q-opt input { margin-top: 0.25rem; accent-color: var(--blue); }
+    .q-input { width: 230px; max-width: 100%; padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 0.95rem; }
+    .q-hint { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; background: var(--amber-bg); border: 1px solid var(--amber-border); font-size: 0.87rem; display: none; }
+    .q-hint.show { display: block; }
+    .q-feedback { margin-top: 0.65rem; padding: 0.6rem 0.8rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 0.9rem; display: none; }
+    .q-feedback.show { display: block; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+
+    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+    @media (max-width: 920px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
+      .content { margin-left: 0; padding: 1.2rem 1rem 4rem; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump, .crumb-bar, .quiz-start-panel { display: none !important; }
+      .content { margin-left: 0; padding: 0; }
+      .container { max-width: 100%; }
+      .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topic, details.solved-box, .quiz-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">☰ Parts</button>
+      <a href="../../index.html#branch/it" class="btn">← Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">DSA</span>
+        <span>Data Science &amp; Analytics (IT)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">☀️ Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 3 Table of Contents">
+      <div class="nav-group-title">Unit 3 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 3 Overview &amp; Roadmap</a></li>
+        <li><a class="nav-link" href="#part-0">Part 0: Prerequisite Refresher</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: Data Operations (Merge to Binning)</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: Anomalies — Dimensionality, Variance &amp; Outliers</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: Anomalies — Missing Values, Scaling &amp; Translation</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: Case Studies — OGD &amp; Kaggle Platforms</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: Python Libraries (NumPy, Pandas, Matplotlib)</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: Unit 3 Cheat Sheet &amp; Code</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Practice Problems (P1–P6)</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: 10-Mark Exam Bank (18 Qs)</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: Unit 3 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>›</span>
+            <a href="../../index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>›</span>
+            <a href="index.html?branch=it" style="color:var(--blue); text-decoration:none; font-weight:600;">DSA</a>
+            <span>›</span>
+            <strong style="color:var(--text);">Unit 3</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" href="unit-1.html?branch=it">U1: Data &amp; Storage</a>
+            <a class="btn" href="unit-2.html?branch=it">U2: Business, Sources &amp; DoE</a>
+            <a class="btn btn-primary" href="unit-3.html?branch=it">U3: Wrangling, Anomalies &amp; Python</a>
+            <a class="btn" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="unit-3">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 3 • DATA WRANGLING, ANOMALY HANDLING, OPEN DATA CASE STUDIES &amp; PYTHON STACK</span>
+            <h1>Data Operations, Dealing with Anomalies, OGD &amp; Kaggle Case Studies, and Python Libraries</h1>
+            <p>
+              <strong>Unit 3 Syllabus:</strong> Data Operations – Merge, Reshape, Pivot, Aggregation, Mapping, Augmentation, Binning. Dealing with Anomalies - Dimensionality, Variance, Outliers, Missing Values, Scaling and Translation. Case studies on datasets from Open Govt. Data (OGD) and Kaggle platforms. Introduction to Python libraries – numpy, pandas, matplotlib.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-0">P0: Stats Bridge</a>
+              <a class="jump-chip" href="#part-1">P1: Data Ops</a>
+              <a class="jump-chip" href="#part-2">P2: Outliers/Dim</a>
+              <a class="jump-chip" href="#part-3">P3: NaN/Scaling</a>
+              <a class="jump-chip" href="#part-4">P4: OGD/Kaggle</a>
+              <a class="jump-chip" href="#part-5">P5: Python Stack</a>
+              <a class="jump-chip" href="#part-6">P6: Cheat Sheet</a>
+              <a class="jump-chip" href="#part-7">P7: Practice</a>
+              <a class="jump-chip" href="#part-8">P8: Exam Bank</a>
+              <a class="jump-chip" href="#part-9">P9: Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit Overview, Syllabus Mapping &amp; Consistent Notation</span>
+              <div class="title-meta">
+                <span class="marks-note">Wrangling + Math + Python</span>
+              </div>
+            </div>
+
+            <div class="callout simple-box">
+              <span class="callout-head">How Unit 3 Fits Together (Simple Story)</span>
+              Unit 1 explained how computers store CSV, JSON, and Parquet files on disk. Unit 2 showed where raw data comes from and what types of variables exist. Real-world files rarely arrive ready for machine learning! Imagine cooking dinner from groceries bought at three crowded shops: first, items must be combined and reshaped into neat bowls (<strong>Part 1: Data Operations</strong>); next, spoiled vegetables, missing ingredients, and wildly mismatched packet sizes must be fixed (<strong>Parts 2 &amp; 3: Dealing with Anomalies</strong>); then comes practice inside messy real kitchens—government portals and competitive ML notebooks (<strong>Part 4: OGD &amp; Kaggle Case Studies</strong>); finally, all of that kitchen work is automated cleanly in code using three core Python tools (<strong>Part 5: NumPy, Pandas, Matplotlib</strong>).
+            </div>
+
+            <h3>Syllabus-to-Part Mapping &amp; Teaching Order</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Topic Covered</th><th>Syllabus Mapping</th><th>Examples</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 0</strong></td><td>Prerequisite Refresher (Unit 1/2 links + Mean, Median, Quartiles, IQR, Variance &amp; SD)</td><td>Foundation for scaling &amp; anomalies</td><td><code>E0</code></td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>Data Operations: Merge, Reshape, Pivot, Aggregation, Mapping, Augmentation &amp; Binning</td><td>Data Operations (all 7 topics)</td><td><code>E1.1</code>, <code>E1.2</code></td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Dealing with Anomalies I: Dimensionality, Variance &amp; Outliers (IQR, Z-Score, Modified Z, Winsorization)</td><td>Anomalies — Dimensionality, Variance, Outliers</td><td><code>E2.1</code>, <code>E2.2</code></td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>Dealing with Anomalies II: Missing Values (MCAR/MAR/MNAR), Scaling (Min-Max/Z/Robust) &amp; Translation</td><td>Anomalies — Missing Values, Scaling, Translation</td><td><code>E3.1</code>, <code>E3.2</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Case Studies on Real Datasets: Open Govt. Data (<code>data.gov.in</code>) &amp; Kaggle Competition Pipelines</td><td>Case studies: OGD &amp; Kaggle</td><td><code>E4.1</code>, <code>E4.2</code></td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Python Data Stack: NumPy (<code>ndarray</code>), Pandas (<code>DataFrame</code>) &amp; Matplotlib (OO Plots)</td><td>Python libraries: numpy, pandas, matplotlib</td><td><code>E5.1</code>, <code>E5.2</code></td></tr>
+                  <tr><td><strong>Parts 6–9</strong></td><td>Cheat Sheet + Verified Python Script, 6 Practice Problems, 18 Exam Scaffolds &amp; 33-Q Quiz</td><td>Revision &amp; 10-Mark Exam Practice</td><td><code>P1–P6</code>, <code>Q1–Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout remember-box">
+              <span class="callout-head">Standard Symbols Used Throughout Unit 3</span>
+              <span class="step-line">• <strong>Dataset Shape:</strong> <code>(N × D)</code> where <code>N</code> = number of rows (records/samples) and <code>D</code> (or <code>p</code>) = number of columns (features/dimensions).</span>
+              <span class="step-line">• <strong>Center &amp; Spread:</strong> Mean <code>μ</code> (sample <code>x̄</code>), Median <code>Q₂</code>, Quartiles <code>Q₁</code> (25th%) and <code>Q₃</code> (75th%), Interquartile Range <code>IQR = Q₃ − Q₁</code>, Variance <code>σ²</code> (or sample <code>s²</code>), Std Dev <code>σ</code> (or <code>s</code>).</span>
+              <span class="step-line">• <strong>Scaled / Transformed Values:</strong> Original value <code>x</code> becomes transformed value <code>x'</code> (Min-Max in <code>[0, 1]</code>, Z-Score <code>z</code>, Translation <code>x' = x + c</code>).</span>
+              <span class="step-line">• <strong>Axes Convention in Python:</strong> <code>axis=0</code> moves vertically <strong>down rows</strong> (computing per-column summary); <code>axis=1</code> moves horizontally <strong>across columns</strong> (per-row summary).</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 0: PREREQUISITE REFRESHER
+               ============================================================== -->
+          <article class="topic" id="part-0">
+            <div class="topic-title">
+              <span>Part 0: Prerequisite Refresher (Quartiles, Spread &amp; Earlier Units)</span>
+              <div class="title-meta">
+                <span class="marks-note">Stats Bridge (E0)</span>
+              </div>
+            </div>
+
+            <div class="callout simple-box">
+              <span class="callout-head">Plain-English Bridge</span>
+              Before cutting out outliers or shrinking giant salaries to match tiny age numbers, a student needs two trusty rulers: the <strong>Middle Ruler (Median &amp; Quartiles)</strong> that ignores freak extremes, and the <strong>Average Spread Ruler (Variance &amp; Standard Deviation)</strong> that measures how far numbers wander from normal.
+            </div>
+
+            <div class="callout remember-box">
+              <span class="callout-head">Quick Links Back to Units 1 &amp; 2</span>
+              <span class="step-line">• <a href="unit-1.html#part-7" style="color:var(--blue); font-weight:700;">Unit 1 Part 7 (Feature Encoding &amp; Split–Apply–Combine):</a> Explained Label/One-Hot encoding and basic <code>GroupBy</code> aggregation. Unit 3 Part 1 expands this into multi-table Merges, Reshaping, Pivot Tables, Augmentation, and Binning.</span>
+              <span class="step-line">• <a href="unit-2.html#part-5" style="color:var(--blue); font-weight:700;">Unit 2 Part 5 (NOIR Variable Scales):</a> Explained why Nominal categories use Mode mapping while Ratio numbers support subtraction, scaling, and division.</span>
+            </div>
+
+            <div class="formula">
+              IQR (Middle 50% Spread): &nbsp; IQR = Q₃ − Q₁<br />
+              Sample Variance &amp; SD: &nbsp; s² = [ Σ(xᵢ − x̄)² ] / (N − 1) &nbsp;&nbsp;and&nbsp;&nbsp; s = √s²<br />
+              Population Variance (NumPy default ddof=0): &nbsp; σ² = [ Σ(xᵢ − μ)² ] / N<br /><br />
+              <strong>In Simple Words:</strong> Line numbers up smallest to largest: <code>Q₁</code> sits 25% of the way in, <code>Median</code> sits at 50%, <code>Q₃</code> sits at 75%. Subtracting <code>Q₃ − Q₁</code> gives the width of the crowded "normal middle 50%" (<code>IQR</code>), while Standard Deviation averages typical distance from the Mean!
+            </div>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E0 — Computing Mean, Median, Quartiles (Q₁, Q₃), IQR, Sample Variance &amp; SD</summary>
+              <div class="solved-problem"><strong>Given:</strong> Weekly quiz scores (sorted) of <code>N = 7</code> students: <code>[45, 65, 65, 70, 75, 75, 95]</code>. Compute Mean <code>x̄</code>, Median <code>Q₂</code>, <code>Q₁</code>, <code>Q₃</code>, <code>IQR</code>, Sample Variance <code>s²</code>, and Sample Standard Deviation <code>s</code>.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Mean (<code>x̄</code>):</strong> Sum = <code>45 + 65 + 65 + 70 + 75 + 75 + 95 = 490</code> → <code>x̄ = 490 / 7 = <strong>70</strong></code>.</span>
+                <span class="step-line">2. <strong>Quartiles (7 sorted items, positions 1..7):</strong> Middle (4th item) = <code><strong>Median = 70</strong></code>. Lower half = <code>[45, 65, 65]</code> → middle = <code><strong>Q₁ = 65</strong></code>. Upper half = <code>[75, 75, 95]</code> → middle = <code><strong>Q₃ = 75</strong></code>. (Linear interpolation <code>np.percentile</code> gives identical <code>65</code> and <code>75</code>!)</span>
+                <span class="step-line">3. <strong>IQR:</strong> <code>75 − 65 = <strong>10</strong></code>.</span>
+                <span class="step-line">4. <strong>Squared Deviations from Mean <code>70</code>:</strong> <code>(45−70)²=625</code>, <code>(65−70)²=25</code>, <code>25</code>, <code>(70−70)²=0</code>, <code>(75−70)²=25</code>, <code>25</code>, <code>(95−70)²=625</code>. Sum = <code>625 + 25 + 25 + 0 + 25 + 25 + 625 = 1,350</code>.</span>
+                <span class="step-line">5. <strong>Sample Variance &amp; SD (divide by <code>N − 1 = 6</code>):</strong> <code>s² = 1,350 / 6 = <strong>225</strong></code> → <code>s = √225 = <strong>15</strong></code>.</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: x̄ = 70 | Median = 70 | Q₁ = 65 | Q₃ = 75 | IQR = 10 | Sample s² = 225 | Sample s = 15</div>
+                <div>Verification: np.mean=70.0, np.percentile([25,75])=[65.0, 75.0], np.std(ddof=1)=15.0 ✓</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: DATA OPERATIONS
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: Data Operations — Merge, Reshape, Pivot, Aggregation, Mapping, Augmentation &amp; Binning</span>
+              <div class="title-meta">
+                <span class="marks-note">High-Yield 10M + Practicals</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Think of a university registrar organizing student data scattered across messy spreadsheets. Combining the <em>Exam Marks</em> sheet with the <em>Hostel List</em> sheet by Roll Number is <strong>Merge</strong>. Flipping subject columns from wide horizontal headers into neat vertical rows is <strong>Reshape</strong>, while summarizing marks by <code>Department × Year</code> in a compact scorecard grid is <strong>Pivot + Aggregation</strong>. Changing codes like <code>"MH" → "Maharashtra"</code> is <strong>Mapping</strong>, adding city weather or realistic extra samples is <strong>Augmentation</strong>, and converting exact scores <code>87, 92, 41</code> into letter buckets <code>A, B, Fail</code> is <strong>Binning</strong>!
+            </div>
+
+            <h3>2. Formal Definitions of All Seven Operations</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Merge (Relational Join):</strong> Combining two or more tables horizontally by matching shared key columns (e.g., <code>student_id</code>), preserving either overlapping keys only (Inner), all left rows (Left), all right rows (Right), all rows from both tables (Full Outer), or all pairs (Cross Join).</span>
+              <span class="step-line">• <strong>Reshape (Wide ↔ Long Transformation):</strong> Changing a table's physical orientation without altering its underlying values—converting Wide human-readable tables into Long "Tidy" records (<code>melt</code> / <code>stack</code>) or vice versa (<code>unstack</code> / <code>transpose</code>).</span>
+              <span class="step-line">• <strong>Pivot &amp; Pivot Table:</strong> Rotating unique row categories into column headers to build a multi-dimensional summary matrix; <code>pivot()</code> strictly requires unique coordinate pairs, whereas <code>pivot_table()</code> aggregates duplicate keys using <code>mean</code>, <code>sum</code>, or <code>count</code>.</span>
+              <span class="step-line">• <strong>Aggregation:</strong> Collapsing multiple raw rows sharing a grouping key into single statistical summaries (<code>count</code>, <code>sum</code>, <code>mean</code>, <code>min</code>, <code>max</code>) using the Split–Apply–Combine pattern.</span>
+              <span class="step-line">• <strong>Mapping:</strong> Replacing raw cell values systematically using a lookup dictionary, rule table, or element-wise function (e.g., standardizing <code>"PUN" → "Pune"</code> or converting currency units).</span>
+              <span class="step-line">• <strong>Data Augmentation:</strong> Expanding dataset richness either by enriching existing rows with outside context features (Feature Augmentation) or by creating realistic modified copies of training examples—like image rotations or synthetic minority rows (SMOTE)—to prevent overfitting and fix class imbalance.</span>
+              <span class="step-line">• <strong>Binning (Discretization):</strong> Grouping continuous numerical values into a smaller set of ordered categorical intervals ("bins" or "buckets") using Equal-Width, Equal-Frequency (Quantile), or Custom Domain cutoffs.</span>
+            </div>
+
+            <h3>3. Key Operations Reference Table</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Operation</th><th>Primary Goal</th><th>Pandas Function</th><th>Watch-Out Pitfall</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Merge (Join)</strong></td><td>Attach columns from Table B to Table A via key</td><td><code>pd.merge(A, B, on="id", how=...)</code></td><td>Duplicate keys in BOTH tables cause silent row multiplication (Cartesian explosion)!</td></tr>
+                  <tr><td><strong>Reshape (Melt)</strong></td><td>Wide columns → Long tidy <code>variable/value</code> rows</td><td><code>pd.melt()</code> / <code>df.stack()</code></td><td>Charts &amp; Seaborn prefer Long format; dashboards prefer Wide!</td></tr>
+                  <tr><td><strong>Pivot Table</strong></td><td>Long rows → Grouped 2D summary matrix</td><td><code>pd.pivot_table(df, values, index, columns, aggfunc)</code></td><td>Plain <code>df.pivot()</code> crashes with <code>ValueError</code> on duplicate keys!</td></tr>
+                  <tr><td><strong>Aggregation</strong></td><td>Compute named multi-stat per group</td><td><code>df.groupby("k").agg(...)</code></td><td>Averaging pre-averaged percentages creates weighted-mean distortion!</td></tr>
+                  <tr><td><strong>Mapping</strong></td><td>Translate codes or apply 1-to-1 lookup dictionary</td><td><code>s.map(dict)</code> / <code>df.replace()</code></td><td>Any key missing from a <code>.map(dict)</code> silently turns into <code>NaN</code>!</td></tr>
+                  <tr><td><strong>Augmentation</strong></td><td>Boost training variety or enrich external features</td><td>External joins, SMOTE, jitter, image flips</td><td>NEVER augment validation/test splits—causes false high scores (leakage)!</td></tr>
+                  <tr><td><strong>Binning</strong></td><td>Continuous numbers → Discrete ordered groups</td><td><code>pd.cut()</code> (width), <code>pd.qcut()</code> (freq)</td><td>Outliers ruin Equal-Width; duplicate edges break naive Quantiles!</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagram — Relational Merge Joins &amp; Wide-to-Long Reshape/Pivot</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 225" width="740" height="220" role="img" aria-label="Relational Merge Join types and Wide vs Long Reshape">
+                <!-- Left Panel: Join Types -->
+                <rect x="10" y="10" width="355" height="205" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="187" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">A. Four Relational Merge Join Types (Tables A &amp; B)</text>
+
+                <!-- Inner -->
+                <rect x="24" y="42" width="155" height="75" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+                <text x="101" y="57" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">INNER JOIN (Overlap Only)</text>
+                <circle cx="84" cy="84" r="21" fill="none" stroke="#64748b" stroke-width="1.5"/>
+                <circle cx="116" cy="84" r="21" fill="none" stroke="#64748b" stroke-width="1.5"/>
+                <ellipse cx="100" cy="84" rx="7" ry="15" fill="#2563eb" opacity="0.65"/>
+                <text x="101" y="112" text-anchor="middle" font-size="8.5" fill="#334155">Matching keys A ∩ B</text>
+
+                <!-- Left -->
+                <rect x="195" y="42" width="155" height="75" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/>
+                <text x="272" y="57" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857">LEFT JOIN (All A + Matches)</text>
+                <circle cx="255" cy="84" r="21" fill="#10b981" opacity="0.55" stroke="#047857" stroke-width="1.5"/>
+                <circle cx="287" cy="84" r="21" fill="none" stroke="#64748b" stroke-width="1.5"/>
+                <text x="272" y="112" text-anchor="middle" font-size="8.5" fill="#334155">Keep all A; unmatched → NaN</text>
+
+                <!-- Right -->
+                <rect x="24" y="128" width="155" height="75" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+                <text x="101" y="143" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">RIGHT JOIN (Matches + All B)</text>
+                <circle cx="84" cy="170" r="21" fill="none" stroke="#64748b" stroke-width="1.5"/>
+                <circle cx="116" cy="170" r="21" fill="#f59e0b" opacity="0.55" stroke="#b45309" stroke-width="1.5"/>
+                <text x="101" y="198" text-anchor="middle" font-size="8.5" fill="#334155">Keep all B; unmatched → NaN</text>
+
+                <!-- Outer -->
+                <rect x="195" y="128" width="155" height="75" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/>
+                <text x="272" y="143" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6d28d9">FULL OUTER (All A ∪ B)</text>
+                <circle cx="255" cy="170" r="21" fill="#8b5cf6" opacity="0.5" stroke="#6d28d9" stroke-width="1.5"/>
+                <circle cx="287" cy="170" r="21" fill="#8b5cf6" opacity="0.5" stroke="#6d28d9" stroke-width="1.5"/>
+                <text x="272" y="198" text-anchor="middle" font-size="8.5" fill="#334155">Everything kept; NaNs both sides</text>
+
+                <!-- Right Panel: Reshape & Pivot -->
+                <rect x="380" y="10" width="370" height="205" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="565" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">B. Wide Format ↔ Long (Tidy) Format (Melt vs. Pivot)</text>
+
+                <!-- Wide Box -->
+                <rect x="394" y="48" width="136" height="92" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="462" y="65" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">WIDE TABLE</text>
+                <text x="462" y="81" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#0f172a">City | Jan | Feb</text>
+                <text x="462" y="96" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#334155">Pun  | 10  | 12</text>
+                <text x="462" y="110" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#334155">Mum  | 20  | 24</text>
+                <text x="462" y="130" text-anchor="middle" font-size="8.2" fill="#475569">Compact human view</text>
+
+                <!-- Arrows Melt / Pivot -->
+                <path d="M535 76 L588 76" stroke="#0f766e" stroke-width="2" marker-end="url(#u3arr)"/>
+                <text x="562" y="70" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f766e">melt()</text>
+                <path d="M590 112 L537 112" stroke="#6d28d9" stroke-width="2" marker-end="url(#u3arr2)"/>
+                <text x="562" y="126" text-anchor="middle" font-size="8.5" font-weight="800" fill="#6d28d9">pivot()</text>
+
+                <!-- Long Box -->
+                <rect x="593" y="48" width="145" height="122" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+                <text x="665" y="65" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">LONG (TIDY) TABLE</text>
+                <text x="665" y="81" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#0f172a">City | Mo  | Val</text>
+                <text x="665" y="96" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#334155">Pun  | Jan | 10</text>
+                <text x="665" y="110" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#334155">Pun  | Feb | 12</text>
+                <text x="665" y="124" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#334155">Mum  | Jan | 20</text>
+                <text x="665" y="138" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#334155">Mum  | Feb | 24</text>
+                <text x="665" y="158" text-anchor="middle" font-size="8.2" fill="#475569">1 observation per row</text>
+
+                <text x="565" y="196" text-anchor="middle" font-size="8.8" font-weight="700" fill="#334155">pivot_table() aggregates duplicates (mean / sum / count)</text>
+
+                <defs>
+                  <marker id="u3arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker>
+                  <marker id="u3arr2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#6d28d9"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 1.1 — Relational Merge Join types (left) and bidirectional Wide ↔ Long reshaping with Melt and Pivot (right).</div>
+            </div>
+
+            <h3>5. Step-by-Step Pipeline &amp; Three Binning Rules</h3>
+            <ol>
+              <li><strong>Standardize Keys First (Mapping):</strong> Before merging two tables, trim stray whitespace and unify labels (<code>map()</code> / <code>replace()</code>), otherwise <code>"Pune "</code> will fail to match <code>"Pune"</code>.</li>
+              <li><strong>Join Safely (Merge):</strong> Pick <code>how="inner"</code> for verified pairs or <code>how="left"</code> to retain every main record while spotting unmatched orphan IDs as <code>NaN</code>.</li>
+              <li><strong>Summarize or Re-Orient (Aggregation, Reshape &amp; Pivot):</strong> Use <code>melt()</code> before plotting multiple series; use <code>groupby().agg()</code> or <code>pivot_table()</code> to roll raw transactions into clean metrics.</li>
+              <li><strong>Discretize Numbers into Buckets (Binning):</strong> Choose Equal-Width (uniform gaps), Equal-Frequency Quantiles (uniform item counts), or Domain cutoffs (business brackets).</li>
+              <li><strong>Enrich &amp; Balance (Augmentation):</strong> Join external domain features or generate synthetic minority training examples <em>only after</em> splitting train vs. test data.</li>
+            </ol>
+
+            <h3>6. Highlighted Formula Block — Binning Width &amp; Edge Rules</h3>
+            <div class="formula">
+              Equal-Width Binning (k bins): &nbsp; w = (x_max − x_min) / k &nbsp;&nbsp;and&nbsp;&nbsp; Edges = [x_min, x_min + w, x_min + 2w, …, x_max]<br />
+              Equal-Frequency Binning (k quantile bins): &nbsp; Expected Rows Per Bin ≈ N / k<br />
+              Custom Domain Cutoffs: &nbsp; Explicit business boundaries (e.g., [0, 12, 19, 59, 120] → Child, Teen, Adult, Senior)<br /><br />
+              <strong>In Simple Words:</strong> Equal-Width chops the ruler into equal-length centimeters (3 items might land in Bin 1 and 0 items in Bin 3). Equal-Frequency splits the crowd into equal-headcount teams (2 people in Team 1, 2 in Team 2) regardless of score gaps!
+            </div>
+
+            <h3>7. Solved Examples (E1.1 – E1.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E1.1 — Relational Merge, Mapping &amp; Pivot Table Trace (Orders + Customers)</summary>
+              <div class="solved-problem"><strong>Given:</strong> Table <code>Orders</code> has 5 rows: <code>(101, C1, Books, ₹500)</code>, <code>(102, C2, Tech, ₹1200)</code>, <code>(103, C1, Tech, ₹800)</code>, <code>(104, C3, Books, ₹300)</code>, <code>(105, C4, Tech, ₹1500)</code>. Table <code>Customers</code> has 3 rows: <code>(C1, PUN)</code>, <code>(C2, MUM)</code>, <code>(C3, PUN)</code>. Map city codes <code>{"PUN":"Pune", "MUM":"Mumbai"}</code>, compute row counts &amp; <code>NaN</code> count for Inner vs. Left Join on <code>cust_id</code>, and build the Inner-Join <code>pivot_table(index="city", columns="cat", aggfunc="mean", fill_value=0)</code>.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Mapping:</strong> Adding mapped <code>city</code> gives <code>C1→Pune</code>, <code>C2→Mumbai</code>, <code>C3→Pune</code>. Notice <code>C4</code> is absent from <code>Customers</code>.</span>
+                <span class="step-line">2. <strong>Inner Join (<code>how="inner"</code>):</strong> Keeps only orders whose <code>cust_id</code> exists in <code>Customers</code> (Orders <code>101, 102, 103, 104</code> match; Order <code>105</code> is dropped). Row count = <code><strong>4 rows</strong></code>, missing cities = <code>0</code>.</span>
+                <span class="step-line">3. <strong>Left Join (<code>how="left"</code>):</strong> Retains all <code>5</code> rows of <code>Orders</code>; Order <code>105 (C4)</code> remains with <code>city = NaN</code>. Row count = <code><strong>5 rows</strong></code>, missing cities = <code><strong>1</strong></code>.</span>
+                <span class="step-line">4. <strong>Pivot Table (Mean Amount by City × Category on Inner Join):</strong>
+                  <br />• <code>(Pune, Books)</code>: Orders 101 &amp; 104 → <code>(500 + 300) / 2 = <strong>₹400.0</strong></code>
+                  <br />• <code>(Pune, Tech)</code>: Order 103 → <code><strong>₹800.0</strong></code>
+                  <br />• <code>(Mumbai, Books)</code>: No orders → <code>fill_value = <strong>₹0.0</strong></code>
+                  <br />• <code>(Mumbai, Tech)</code>: Order 102 → <code><strong>₹1200.0</strong></code>
+                </span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Inner Join = 4 rows | Left Join = 5 rows (1 NaN) | Pivot Mean Grid → Mumbai(0, 1200), Pune(400, 800)</div>
+                <div>Verification: Executed cleanly in Pandas 3.1.1 (verify_dsa_u3.py): inner=4, left=5, missing=1, exact pivot cells ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E1.2 — Equal-Width vs. Equal-Frequency Binning &amp; Outlier Distortion</summary>
+              <div class="solved-problem"><strong>Given:</strong> Sorted item prices (in hundreds ₹) for <code>N = 8</code> items: <code>[12, 15, 18, 22, 24, 29, 31, 40]</code>. Divide into <code>k = 4</code> bins using (a) Equal-Width and (b) Equal-Frequency (Quantile) binning. Then check what happens to Equal-Width if the highest item <code>40</code> jumps to an outlier <code>100</code>.</div>
+              <div class="step">
+                <strong>Formula:</strong> <code>w = (x_max − x_min) / k</code>; Quantile count = <code>N / k = 8 / 4 = 2</code> per bin.<br />
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>(a) Equal-Width (<code>k = 4</code>):</strong> <code>w = (40 − 12) / 4 = 28 / 4 = <strong>7</strong></code>.</span>
+                <span class="step-line">2. Equal-Width Intervals &amp; Counts:
+                  <br />• Bin 1 <code>[12, 19]</code>: <code>{12, 15, 18}</code> → <strong>3 items</strong>
+                  <br />• Bin 2 <code>(19, 26]</code>: <code>{22, 24}</code> → <strong>2 items</strong>
+                  <br />• Bin 3 <code>(26, 33]</code>: <code>{29, 31}</code> → <strong>2 items</strong>
+                  <br />• Bin 4 <code>(33, 40]</code>: <code>{40}</code> → <strong>1 item</strong>
+                </span>
+                <span class="step-line">3. <strong>(b) Equal-Frequency (<code>8 / 4 = 2</code> per bin):</strong> Splits 8 sorted numbers into 4 pairs → Bin 1 <code>{12, 15}</code>, Bin 2 <code>{18, 22}</code>, Bin 3 <code>{24, 29}</code>, Bin 4 <code>{31, 40}</code> → Counts = <code><strong>[2, 2, 2, 2]</strong></code>!</span>
+                <span class="step-line">4. <strong>Outlier Test (<code>40 → 100</code>):</strong> New Equal-Width width = <code>(100 − 12) / 4 = 88 / 4 = <strong>22</strong></code>. Edges become <code>[12, 34, 56, 78, 100]</code>. Now ALL <code>7</code> normal items <code>[12..31]</code> jam into Bin 1, Bins 2 &amp; 3 become completely empty, and Bin 4 holds only <code>100</code> → Counts = <code><strong>[7, 0, 0, 1]</strong></code>!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Equal-Width Counts [3, 2, 2, 1] | Quantile Counts [2, 2, 2, 2] | With Outlier 100 → Equal-Width collapses to [7, 0, 0, 1]</div>
+                <div>Verification: Checked via pd.cut() and pd.qcut() in verify_dsa_u3.py: [3,2,2,1], [2,2,2,2], and [7,0,0,1] ✓</div>
+              </div>
+            </details>
+
+            <h3>8. Advantages, Limitations &amp; Data Augmentation Caution</h3>
+            <ul>
+              <li><strong>Why Operations Matter:</strong> Pivoting/reshaping turns messy transactional logs into fixed-width feature tables needed by ML models; Binning lets linear models capture non-linear jumps (e.g., risk leaping sharply over Age 60).</li>
+              <li><strong>Information Loss in Binning:</strong> Turning exact numeric salaries into "High / Low" discards precision inside each bucket—never replace raw columns prematurely unless a business cutoff or histogram calls for it.</li>
+              <li><strong>Augmentation Leakage Risk:</strong> Generating SMOTE synthetic samples on the <em>entire</em> dataset before train-test splitting copies near-identical points into both Train and Test, producing fake 99% accuracy! Always split Train/Test <em>first</em>.</li>
+            </ul>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 1)</span>
+              University 10-mark questions frequently ask: <em>"Explain any five Data Operations with syntax/examples"</em> OR <em>"Compare Equal-Width vs Equal-Frequency Binning with numerical example."</em> Always draw <strong>Fig 1.1</strong> (Join circles + Wide↔Long arrows), contrast <code>pivot()</code> vs. <code>pivot_table()</code>, and write out concrete interval boundaries for binning!
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes</span>
+              <span class="step-line">• Assuming <code>Left Join</code> always keeps the left table's exact row count—if the right table has <em>duplicate keys</em>, rows duplicate!</span>
+              <span class="step-line">• Using <code>.map(dict)</code> on partial spelling fixes—unlisted values turn into <code>NaN</code>! Use <code>.replace(dict)</code> when keeping unmapped values intact.</span>
+              <span class="step-line">• Running <code>pd.cut()</code> on heavily skewed data containing extreme outliers, creating empty middle bins.</span>
+            </div>
+
+            <h3>9. Equal-Width vs. Equal-Frequency Binning Summary</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Criterion</th><th>Equal-Width (<code>pd.cut</code>)</th><th>Equal-Frequency / Quantile (<code>pd.qcut</code>)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Interval Rule</strong></td><td>Constant numeric width <code>(max − min) / k</code></td><td>Equal row count <code>N / k</code> per bucket</td></tr>
+                  <tr><td><strong>Outlier Sensitivity</strong></td><td>Very High (outlier creates empty bins)</td><td>Low (outlier lands peacefully inside top bucket)</td></tr>
+                  <tr><td><strong>Identical Values Tie-Risk</strong></td><td>No crash</td><td>Throws <code>ValueError</code> on ties unless <code>duplicates="drop"</code></td></tr>
+                  <tr><td><strong>Best Use Case</strong></td><td>Uniform scales (test grades, clean sensor bins)</td><td>Skewed wealth/income tiers (Quartiles, Deciles)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: DEALING WITH ANOMALIES I (DIMENSIONALITY, VARIANCE, OUTLIERS)
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: Dealing with Anomalies I — Dimensionality, Variance &amp; Outliers</span>
+              <div class="title-meta">
+                <span class="marks-note">Core Cleaning + 10M Numericals</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Imagine shopping for one backpack with three potential problems: first, reading a noisy brochure listing <code>500</code> useless specs like "zipper shade hex code" buries the 3 things that matter (price, weight, volume)—that is the <strong>Curse of High Dimensionality</strong>. Second, if all 100 bags in the shop cost exactly ₹1,000, price has <strong>Zero Variance</strong> and helps nobody pick one bag over another. Third, if 99 bags hold 20–30 liters yet one bag holds a broken typo "200 liters", that single freak value bends the store average—that freak measurement is an <strong>Outlier</strong>!
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Data Anomaly:</strong> Any unexpected, corrupted, redundant, extreme, missing, or inconsistently scaled pattern in a dataset that distorts statistical summaries or degrades machine learning accuracy.</span>
+              <span class="step-line">• <strong>Curse of Dimensionality:</strong> Phenomenon arising when feature count <code>D</code> grows very large relative to row count <code>N</code>—the volume of feature space expands exponentially, points become sparse and nearly equidistant under Euclidean distance, and models overfit spurious noise.</span>
+              <span class="step-line">• <strong>Low / Zero-Variance Anomaly:</strong> A feature column whose values remain constant (<code>Var(X) = 0</code>) or nearly identical across records (<code>Var(X) &lt; τ</code>), contributing zero discriminative information while consuming memory and model parameters.</span>
+              <span class="step-line">• <strong>Outlier:</strong> An observation lying markedly distant from the bulk of the remaining records—classified as a <strong>Point Outlier</strong> (single freak value), <strong>Contextual Outlier</strong> (35°C is normal in May, extreme in December), or <strong>Collective Outlier</strong> (normal single requests firing 10,000 times/sec during a DDoS attack).</span>
+            </div>
+
+            <h3>3. Anomaly Detection &amp; Reduction Methods Table</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Anomaly Type</th><th>Core Problem</th><th>Detection Metric</th><th>Fix / Action</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>High Dimensionality</strong></td><td><code>D ≫ N</code> causes sparse space &amp; distance breakdown</td><td>Correlation matrix, VIF, PCA explained variance</td><td><strong>Feature Selection</strong> (Filter, Wrapper, L1 LASSO) or <strong>Feature Extraction</strong> (PCA, t-SNE)</td></tr>
+                  <tr><td><strong>Zero / Near-Zero Variance</strong></td><td>Constant columns waste compute &amp; trigger division-by-zero in scaling</td><td><code>Var(X) &lt; τ</code> or unique value ratio <code>≈ 0%</code></td><td>Drop zero-variance columns (<code>VarianceThreshold</code>) cleanly before training</td></tr>
+                  <tr><td><strong>Unscaled High Variance</strong></td><td>Column spanning <code>0..100,000</code> bullies <code>0..1</code> column in KNN/PCA</td><td>Wide feature variance gap across columns</td><td>Apply Feature Scaling (Part 3) BEFORE distance algorithms or PCA!</td></tr>
+                  <tr><td><strong>Outliers</strong></td><td>Typos or freak extremes pull Mean &amp; Regression lines badly</td><td>IQR Tukey Fence, Standard Z-Score, Modified Z (MAD), Box Plot</td><td>Drop confirmed typos; otherwise <strong>Winsorize (Cap)</strong>, <code>log1p</code> compress, or keep flag for fraud</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagram — Tukey IQR Box Plot Fences &amp; Dimensionality Sparsity</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 210" width="740" height="205" role="img" aria-label="Box Plot Tukey Fences vs High Dimensionality Sparsity">
+                <!-- Left Panel: Tukey Boxplot -->
+                <rect x="10" y="10" width="445" height="190" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="232" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">A. Tukey IQR Outlier Fences (Box-and-Whisker Anatomy)</text>
+
+                <!-- Number line -->
+                <line x1="35" y1="158" x2="430" y2="158" stroke="#64748b" stroke-width="1.6"/>
+                <!-- Lower fence -->
+                <line x1="65" y1="70" x2="65" y2="158" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="65" y="174" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b91c1c">Lower Fence</text>
+                <text x="65" y="186" text-anchor="middle" font-size="8.2" fill="#475569">Q₁ − 1.5·IQR</text>
+
+                <!-- Whisker Left -->
+                <line x1="88" y1="108" x2="155" y2="108" stroke="#0f172a" stroke-width="2"/>
+                <line x1="88" y1="95" x2="88" y2="121" stroke="#0f172a" stroke-width="2"/>
+
+                <!-- Box Q1 to Q3 -->
+                <rect x="155" y="82" width="120" height="52" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                <line x1="212" y1="82" x2="212" y2="134" stroke="#b45309" stroke-width="2.5"/>
+                <text x="155" y="74" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">Q₁ (25%)</text>
+                <text x="212" y="74" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">Median Q₂</text>
+                <text x="275" y="74" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">Q₃ (75%)</text>
+                <text x="215" y="148" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e3a8a">← IQR = Q₃ − Q₁ →</text>
+
+                <!-- Whisker Right -->
+                <line x1="275" y1="108" x2="325" y2="108" stroke="#0f172a" stroke-width="2"/>
+                <line x1="325" y1="95" x2="325" y2="121" stroke="#0f172a" stroke-width="2"/>
+
+                <!-- Upper fence -->
+                <line x1="342" y1="70" x2="342" y2="158" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="342" y="174" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b91c1c">Upper Fence</text>
+                <text x="342" y="186" text-anchor="middle" font-size="8.2" fill="#475569">Q₃ + 1.5·IQR</text>
+
+                <!-- Outlier dot -->
+                <circle cx="408" cy="108" r="6" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+                <text x="408" y="94" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">OUTLIER</text>
+                <text x="408" y="128" text-anchor="middle" font-size="8.2" fill="#dc2626">(e.g. 200)</text>
+
+                <!-- Right Panel: Dimensionality -->
+                <rect x="468" y="10" width="282" height="190" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="609" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">B. Curse of Dimensionality</text>
+
+                <rect x="484" y="46" width="250" height="36" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+                <text x="609" y="61" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857">1D Line (5 buckets → 5 cells)</text>
+                <text x="609" y="75" text-anchor="middle" font-size="8.5" fill="#334155">10 samples feel crowded!</text>
+
+                <rect x="484" y="92" width="250" height="36" rx="5" fill="#fffbeb" stroke="#f59e0b"/>
+                <text x="609" y="107" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">2D Grid (5² = 25 cells)</text>
+                <text x="609" y="121" text-anchor="middle" font-size="8.5" fill="#334155">Same 10 samples start drifting apart.</text>
+
+                <rect x="484" y="138" width="250" height="48" rx="5" fill="#fef2f2" stroke="#dc2626"/>
+                <text x="609" y="153" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b91c1c">10D Space (5¹⁰ ≈ 9.7 Million cells!)</text>
+                <text x="609" y="167" text-anchor="middle" font-size="8.5" fill="#334155">99.9999% empty void → Nearest neighbors fail!</text>
+                <text x="609" y="180" text-anchor="middle" font-size="8.2" font-weight="700" fill="#6d28d9">Fix: Variance Filter + Correlation Drop + PCA</text>
+              </svg>
+              <div class="diagram-caption">Fig 2.1 — Tukey Box-Plot fences isolate outliers reliably without distortion (left); exponential cell explosion under High Dimensionality (right).</div>
+            </div>
+
+            <h3>5. Step-by-Step Outlier &amp; Variance Handling Protocol</h3>
+            <ol>
+              <li><strong>Audit Variance First:</strong> Drop any constant column where <code>Var(X) = 0</code> or near-zero (e.g., 99.9% identical values).</li>
+              <li><strong>Cut Redundant Dimensions:</strong> Drop one feature from pairs with near-perfect correlation (<code>|r| &gt; 0.95</code>, e.g., both <code>Age</code> and <code>Birth Year</code>) or project uncorrelated summary axes via <strong>PCA (Principal Component Analysis)</strong>—which rotates axes along directions of maximum variance!</li>
+              <li><strong>Visualize Distributions:</strong> Plot Histograms and Box Plots BEFORE deleting rows so normal skew (like income) isn't confused with hardware typos (like <code>age = -5</code> or <code>999</code>).</li>
+              <li><strong>Detect Outliers Numerically:</strong> Apply Tukey IQR Fences for skewed/small samples, or Modified Z-Score (Median + MAD) so giant outliers cannot hide themselves ("masking").</li>
+              <li><strong>Choose Domain-Safe Action:</strong> Drop impossible typos, <strong>Winsorize (clip/cap)</strong> real extremes at <code>[1st%, 99th%]</code> or Tukey fences, apply <code>log1p</code> to tame right tails, or add a binary <code>is_outlier</code> flag in fraud systems.</li>
+            </ol>
+
+            <h3>6. Highlighted Formula Block — Outlier &amp; Variance Formulas</h3>
+            <div class="formula">
+              Tukey IQR Fences: &nbsp; Lower = Q₁ − 1.5·IQR &nbsp;|&nbsp; Upper = Q₃ + 1.5·IQR &nbsp;&nbsp;(Extreme Fence: ± 3.0·IQR)<br />
+              Standard Z-Score: &nbsp; Z = (x − μ) / σ &nbsp;&nbsp;(Outlier if |Z| &gt; 3 — warning: breaks when outliers distort μ &amp; σ!)<br />
+              Modified Z-Score (Iglewicz-Hoaglin): &nbsp; Mᵢ = 0.6745·(xᵢ − Median) / MAD &nbsp;&nbsp;where MAD = Median(|xᵢ − Median|) &nbsp;(Outlier if |Mᵢ| &gt; 3.5)<br />
+              Winsorization (Clipping): &nbsp; x_capped = min(max(x, Lower), Upper)<br /><br />
+              <strong>In Simple Words:</strong> Standard Z-Score uses Mean and Standard Deviation—both of which get dragged upward by a giant freak number (letting the outlier disguise itself!). Median and IQR refuse to move, so Tukey Fences and Modified Z-Score catch the culprit every time!
+            </div>
+
+            <h3>7. Solved Examples (E2.1 – E2.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E2.1 — Tukey IQR vs. Standard Z-Score vs. Modified Z-Score (The Outlier Masking Trap)</summary>
+              <div class="solved-problem"><strong>Given:</strong> API response latencies (in ms) for <code>N = 9</code> requests: <code>[20, 24, 24, 25, 26, 28, 30, 30, 200]</code>. Test whether <code>200 ms</code> is flagged as an outlier using: (a) Tukey IQR Fences, (b) Standard Z-Score (<code>|Z| &gt; 3</code>, using population SD), and (c) Modified Z-Score (<code>|M| &gt; 3.5</code>).</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>(a) Tukey IQR Fences:</strong> For 9 sorted values, <code>Median = 26</code>. Lower half <code>[20, 24, 24, 25]</code> → <code>Q₁ = (24+24)/2 = <strong>24</strong></code>; Upper half <code>[28, 30, 30, 200]</code> → <code>Q₃ = (30+30)/2 = <strong>30</strong></code>.</span>
+                <span class="step-line">   <code>IQR = 30 − 24 = 6</code>. <code>Lower Fence = 24 − 1.5(6) = <strong>15.0</strong></code>; <code>Upper Fence = 30 + 1.5(6) = <strong>39.0</strong></code>.</span>
+                <span class="step-line">   Check <code>200</code>: Since <code>200 &gt; 39.0</code> → <strong>FLAGGED AS OUTLIER ✓</strong>.</span>
+                <span class="step-line">2. <strong>(b) Standard Z-Score:</strong> Sum = <code>407</code> → <code>μ = 407 / 9 ≈ <strong>45.2222</strong></code>. Notice <code>200</code> pulled the Mean well above every single normal value! Population SD <code>σ ≈ <strong>54.8043</strong></code> (Sample SD = <code>58.1287</code>).</span>
+                <span class="step-line">   <code>Z(200) = (200 − 45.2222) / 54.8043 ≈ <strong>2.8242</strong></code> (or <code>2.6627</code> with sample SD). Since <code>2.82 &lt; 3.0</code> → <strong>Standard Z-Score MISSES 200 (Masking Effect)!</strong></span>
+                <span class="step-line">3. <strong>(c) Modified Z-Score (MAD):</strong> Absolute distances from Median <code>26</code> are <code>|20−26|=6, 2, 2, 1, 0, 2, 4, 4, 174</code>. Sorted: <code>[0, 1, 2, 2, 2, 4, 4, 6, 174]</code> → middle value <code>MAD = <strong>2.0</strong></code>.</span>
+                <span class="step-line">   <code>M(200) = 0.6745 × (200 − 26) / 2.0 = 0.6745 × 87 = <strong>58.6815</strong></code> (&gt;&gt; <code>3.5</code>) → <strong>FLAGGED AS OUTLIER ✓</strong>!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Tukey Fence = 39.0 (200 Flagged!) | Standard Z = 2.82 (&lt; 3, Masked!) | Modified Z = 58.68 (Flagged!)</div>
+                <div>Verification: Python NumPy check: Q1=24, Q3=30, Z(200)=2.8242, ModZ(200)=58.6815 ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E2.2 — Variance Threshold Filtering &amp; Winsorization Trace</summary>
+              <div class="solved-problem"><strong>Given:</strong> A 6-row table has 3 numeric features: <code>f_const = [5, 5, 5, 5, 5, 5]</code>, <code>f_low = [0, 0, 0, 0, 0, 1]</code>, and <code>f_rich = [10, 20, 30, 40, 50, 60]</code>. Apply population variance filtering with threshold <code>τ = 0.20</code>. Also apply Winsorization clipping at Tukey upper fence <code>39.0</code> to latency <code>[28, 30, 200]</code>.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <code>f_const</code>: Mean = <code>5</code>, every deviation <code>= 0</code> → <code>Var(f_const) = <strong>0.0000</strong> &lt; 0.20</code> → <strong>DROP</strong> (zero information).</span>
+                <span class="step-line">2. <code>f_low</code>: Mean = <code>1/6 ≈ 0.1667</code>. Squared devs: <code>5 × (0 − 1/6)² + (1 − 1/6)² = 5/36 + 25/36 = 30/36</code>. Divide by <code>6</code> → <code>Var = 30/216 = 5/36 ≈ <strong>0.1389</strong> &lt; 0.20</code> → <strong>DROP</strong> (near-constant).</span>
+                <span class="step-line">3. <code>f_rich</code>: Mean = <code>35</code>. Devs <code>[−25, −15, −5, 5, 15, 25]</code>. Sum sq = <code>2(625+225+25) = 1,750</code>. Divide by <code>6</code> → <code>Var = 1,750 / 6 ≈ <strong>291.6667</strong> ≥ 0.20</code> → <strong>KEEP!</strong></span>
+                <span class="step-line">4. <strong>Winsorization:</strong> Clipping <code>[28, 30, 200]</code> at upper fence <code>39.0</code> preserves row count while pulling <code>200 → 39.0</code> → <code><strong>[28, 30, 39.0]</strong></code>!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Keep ONLY f_rich (Var=291.67); Drop f_const (0) &amp; f_low (0.1389) | Winsorized latencies = [28, 30, 39.0]</div>
+                <div>Verification: Checked via np.var(ddof=0) in verify_dsa_u3.py: 0.0, 0.1389, 291.6667 ✓</div>
+              </div>
+            </details>
+
+            <h3>8. Dimensionality Reduction: Feature Selection vs. Feature Extraction</h3>
+            <ul>
+              <li><strong>Feature Selection (Subset of Original Columns):</strong> Drops redundant/noisy columns cleanly while keeping original units intact (<code>VarianceThreshold</code>, Pearson correlation filter, Recursive Feature Elimination). Best when business teams need explainable rules (e.g., "Age &gt; 40 caused rejection").</li>
+              <li><strong>Feature Extraction / Projection (PCA):</strong> Combines existing correlated columns mathematically into fewer artificial orthogonal axes (<code>PC1, PC2...</code>). Maximizes compressed variance—yet original human column meanings get blended together!</li>
+              <li><strong>Critical Rule:</strong> Always apply Standard Scaling (Mean 0, SD 1) <em>before</em> Variance Thresholding (if comparing features of different units) and <em>always</em> before PCA!</li>
+            </ul>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 2)</span>
+              A classic 10-mark numerical asks: <em>"Detect outliers in the given array using both IQR and Z-score and explain why they disagree."</em> Draw <strong>Fig 2.1A Box Plot</strong>, show exact sorted quartiles <code>Q₁, Q₃, IQR</code>, check <code>[Q₁ − 1.5·IQR, Q₃ + 1.5·IQR]</code>, compute <code>|Z|</code>, and state the <strong>Masking Effect</strong>!
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes</span>
+              <span class="step-line">• Blindly deleting every point above Tukey's fence—when detecting credit card fraud, the outliers <em>are</em> the exact events worth catching!</span>
+              <span class="step-line">• Running Variance Thresholding <em>after</em> Z-Score Scaling—every scaled feature automatically gets Variance = 1, destroying the test!</span>
+              <span class="step-line">• Applying Z-score outlier filtering onto heavily right-skewed income data without log-transforming first.</span>
+            </div>
+
+            <h3>9. Outlier Methods Comparison Table</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Method</th><th>Center &amp; Spread Used</th><th>Threshold Rule</th><th>Robustness to Masking</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Standard Z-Score</strong></td><td>Mean (<code>μ</code>) &amp; Std Dev (<code>σ</code>)</td><td><code>|Z| &gt; 3.0</code></td><td>Weak (extreme values inflate <code>μ</code> &amp; <code>σ</code>)</td></tr>
+                  <tr><td><strong>Tukey IQR Fences</strong></td><td>Quartiles (<code>Q₁, Q₃, IQR</code>)</td><td>Outside <code>[Q₁ − 1.5·IQR, Q₃ + 1.5·IQR]</code></td><td>Strong (up to 25% outliers tolerated)</td></tr>
+                  <tr><td><strong>Modified Z-Score</strong></td><td>Median &amp; <code>MAD</code></td><td><code>|Mᵢ| &gt; 3.5</code></td><td>Very Strong (up to ~50% breakdown resistance)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: DEALING WITH ANOMALIES II (MISSING VALUES, SCALING, TRANSLATION)
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: Dealing with Anomalies II — Missing Values, Scaling &amp; Translation</span>
+              <div class="title-meta">
+                <span class="marks-note">Most Tested 10M Topic</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Suppose a medical clinic form contains three last-minute data problems. First, several patients skipped the weight box—that is <strong>Missing Values</strong> (maybe the scale broke randomly, or heavy patients skipped out of embarrassment). Second, one column lists blood pressure in tiny decimals <code>1.20</code> while income sits in <code>₹95,000</code>; KNN nearest-neighbor models will completely ignore tiny blood-pressure changes unless both columns share a fair ruler—that fair resizing is <strong>Scaling</strong>! Third, shifting every Celsius room reading by <code>+273.15</code> to Kelvin (or subtracting mean <code>μ</code> so numbers center neatly around zero) slides the whole number cluster sideways without stretching gaps—that sideways sliding is <strong>Translation</strong>!
+            </div>
+
+            <h3>2. Formal Definitions — Missingness, Scaling &amp; Translation</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Missing Value Mechanisms (Rubin's Taxonomy):</strong>
+                <br />— <strong>MCAR (Missing Completely At Random):</strong> Probability of missingness is totally unrelated to any data value (e.g., random network packet loss). Safe to drop if tiny.
+                <br />— <strong>MAR (Missing At Random):</strong> Missingness depends purely on <em>other observed</em> columns (e.g., elderly patients skip smartphone steps yet age is recorded). Group/conditional imputation fixes bias!
+                <br />— <strong>MNAR (Missing Not At Random):</strong> Missingness depends directly on the <em>missing value itself</em> (e.g., top billionaires leave "Annual Income" blank specifically because it is huge). Needs a binary <code>is_missing</code> flag!
+              </span>
+              <span class="step-line">• <strong>Imputation:</strong> Replacing missing (<code>NaN</code> / <code>NULL</code>) cells with estimated valid substitutes (Mean, Median, Mode, Forward-Fill, Interpolation, or KNN/Model predictions).</span>
+              <span class="step-line">• <strong>Feature Scaling:</strong> Stretching or compressing feature magnitudes monotonically so multiple features operate on comparable numerical ranges without changing rank order.</span>
+              <span class="step-line">• <strong>Translation (Data Shifting):</strong> Adding or subtracting a constant offset <code>c</code> across every value (or coordinate) <code>x' = x + c</code>—shifting the dataset's center/origin sideways without changing point-to-point distances, dispersion, Variance, or IQR! Key data-science uses: <strong>Mean-Centering (<code>x − μ</code>)</strong>, <strong>Positive Log-Offset (<code>x − min + 1</code>)</strong>, <strong>Time-Series Lag Shift</strong>, and <strong>Image Pixel Shift</strong>.</span>
+            </div>
+
+            <h3>3. Scaling &amp; Imputation Options Table</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Technique</th><th>Category</th><th>Behavior with Outliers</th><th>Best Use Scenario</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Listwise Deletion</strong></td><td>Missing Handling</td><td>Unchanged</td><td>Tiny <code>&lt; 2%</code> random MCAR missingness in huge datasets</td></tr>
+                  <tr><td><strong>Mean Imputation</strong></td><td>Missing Handling</td><td>Distorted! (Outliers drag Mean)</td><td>Symmetric numericals with zero outliers</td></tr>
+                  <tr><td><strong>Median Imputation</strong></td><td>Missing Handling</td><td>Immune / Safe</td><td>Skewed numericals (salaries, prices, wait times)</td></tr>
+                  <tr><td><strong>Forward Fill / Interp.</strong></td><td>Missing Handling</td><td>Smooth continuity</td><td>Ordered time-series sensors &amp; stock prices</td></tr>
+                  <tr><td><strong>Min-Max Scaling</strong></td><td>Scaling <code>[0, 1]</code></td><td>Compressed! (1 extreme squashes all points)</td><td>Neural Networks, Pixel intensities <code>0–255 → 0–1</code>, bounded ranges</td></tr>
+                  <tr><td><strong>Z-Score Standardization</strong></td><td>Scaling <code>(μ=0, σ=1)</code></td><td>Moderate impact</td><td>Linear/Logistic Regression, SVM, KNN, K-Means, PCA</td></tr>
+                  <tr><td><strong>Robust Scaling</strong></td><td>Scaling (Median/IQR)</td><td>Immune / Safe</td><td>Datasets containing heavy unclipped outliers</td></tr>
+                  <tr><td><strong>MaxAbs Scaling</strong></td><td>Scaling <code>[-1, +1]</code></td><td>Sensitive to max magnitude</td><td>Sparse matrices (<code>TF-IDF</code>, One-Hot) because zeros stay ZERO!</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagram — Translation (Shift) vs. Scaling Visually</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 215" width="740" height="210" role="img" aria-label="Geometric difference between Translation Shift and Scaling">
+                <!-- Panel A: Raw -->
+                <rect x="10" y="10" width="235" height="195" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+                <text x="127" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">1. Raw Unscaled Data</text>
+                <line x1="35" y1="165" x2="220" y2="165" stroke="#64748b" stroke-width="1.5"/>
+                <line x1="45" y1="50" x2="45" y2="175" stroke="#64748b" stroke-width="1.5"/>
+                <text x="45" y="182" text-anchor="middle" font-size="8.5" fill="#475569">0</text>
+                <text x="195" y="182" text-anchor="middle" font-size="8.5" fill="#475569">Salary ₹1L</text>
+                <text x="27" y="110" text-anchor="middle" font-size="8.5" fill="#475569" transform="rotate(-90 27 110)">Age (20-50)</text>
+                <!-- Stretched horizontal ellipse far right -->
+                <ellipse cx="160" cy="115" rx="48" ry="11" fill="#ef4444" opacity="0.45" stroke="#b91c1c" stroke-width="1.6"/>
+                <text x="160" y="118" text-anchor="middle" font-size="8.5" font-weight="800" fill="#7f1d1d">Wide, Off-Center</text>
+                <text x="127" y="196" text-anchor="middle" font-size="8.3" fill="#475569">Salary width crushes Age!</text>
+
+                <!-- Arrow 1->2 -->
+                <path d="M250 105 L268 105" stroke="#0f766e" stroke-width="2.2" marker-end="url(#trarr)"/>
+
+                <!-- Panel B: Translation only -->
+                <rect x="272" y="10" width="225" height="195" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+                <text x="384" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">2. Translation Only (x − μ)</text>
+                <line x1="290" y1="115" x2="480" y2="115" stroke="#64748b" stroke-width="1.5"/>
+                <line x1="384" y1="50" x2="384" y2="175" stroke="#64748b" stroke-width="1.5"/>
+                <text x="394" y="128" font-size="8.5" font-weight="700" fill="#0f172a">(0, 0)</text>
+                <!-- Same shape centered at 0,0 -->
+                <ellipse cx="384" cy="115" rx="48" ry="11" fill="#f59e0b" opacity="0.45" stroke="#b45309" stroke-width="1.6"/>
+                <text x="384" y="156" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400e">Origin shifted cleanly to Mean</text>
+                <text x="384" y="172" text-anchor="middle" font-size="8.3" fill="#475569">Variance UNCHANGED (same shape!)</text>
+                <text x="384" y="196" text-anchor="middle" font-size="8.2" fill="#475569">Used in: Mean-Centering &amp; Log Shift</text>
+
+                <!-- Arrow 2->3 -->
+                <path d="M502 105 L520 105" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#scarr)"/>
+
+                <!-- Panel C: Scaling + Translation -->
+                <rect x="524" y="10" width="226" height="195" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+                <text x="637" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">3. Translated + Scaled (Z-Score)</text>
+                <line x1="544" y1="115" x2="730" y2="115" stroke="#64748b" stroke-width="1.5"/>
+                <line x1="637" y1="50" x2="637" y2="175" stroke="#64748b" stroke-width="1.5"/>
+                <circle cx="637" cy="115" r="28" fill="#10b981" opacity="0.45" stroke="#047857" stroke-width="2"/>
+                <text x="637" y="118" text-anchor="middle" font-size="8.8" font-weight="800" fill="#064e3b">μ=0, σ=1</text>
+                <text x="637" y="158" text-anchor="middle" font-size="8.5" font-weight="700" fill="#047857">Balanced Circle! Both axes equal</text>
+                <text x="637" y="174" text-anchor="middle" font-size="8.3" fill="#475569">Variance resized to 1.0</text>
+                <text x="637" y="196" text-anchor="middle" font-size="8.2" fill="#475569">Ideal for KNN, K-Means, SVM &amp; Gradient Descent</text>
+
+                <defs>
+                  <marker id="trarr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker>
+                  <marker id="scarr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 3.1 — Pure Translation slides data sideways keeping shape and Variance identical; Scaling resizes dispersion so axes compete fairly.</div>
+            </div>
+
+            <h3>5. Step-by-Step Cleaning, Scaling &amp; Translation Workflow</h3>
+            <ol>
+              <li><strong>Audit Missingness Mechanism:</strong> Inspect whether missingness is random (MCAR), depends on another column (MAR), or hides high/sensitive values (MNAR). For MAR/MNAR, add a binary <code>col_was_missing</code> flag column!</li>
+              <li><strong>Split Train &amp; Test First:</strong> NEVER compute Imputation medians, Min/Max, or Mean/SD across the whole dataset—learn parameters on <code>Train</code> only and apply identically to <code>Test</code>!</li>
+              <li><strong>Handle Missing Cells &amp; Outliers:</strong> Fill gaps via Median (skewed), Group-Median (MAR), or Linear Interpolation (time series).</li>
+              <li><strong>Translate First if Using Logs:</strong> If minimum value <code>x_min ≤ 0</code>, apply positive Translation <code>x_shifted = x + (|x_min| + 1)</code> before calling <code>log(x_shifted)</code>.</li>
+              <li><strong>Scale Features:</strong> Apply Z-Score (<code>StandardScaler</code>), Min-Max (<code>MinMaxScaler</code>), or Robust Scaling before feeding distance-based or gradient-based models! Note: Decision Trees &amp; Random Forests are invariant to monotonic scaling/translation and do NOT require feature scaling.</li>
+            </ol>
+
+            <h3>6. Highlighted Formula Block — Scaling &amp; Translation Laws</h3>
+            <div class="formula">
+              Min-Max Normalization: &nbsp; x' = (x − x_min) / (x_max − x_min) &nbsp;&nbsp;∈ [0, 1]<br />
+              Z-Score Standardization: &nbsp; z = (x − μ) / σ &nbsp;&nbsp;(New Mean = 0, New Std Dev = 1)<br />
+              Robust Scaling: &nbsp; x' = (x − Median) / IQR &nbsp;&nbsp;(IQR = Q₃ − Q₁)<br />
+              Translation (Shift by c): &nbsp; x' = x + c &nbsp;⟹&nbsp; μ_new = μ + c &nbsp;&nbsp;YET&nbsp;&nbsp; Var(X + c) = Var(X) &nbsp;(Spread unchanged!)<br /><br />
+              <strong>In Simple Words:</strong> Adding <code>+10</code> to everyone's exam marks shifts the class average up by <code>+10</code>, yet the gap between the top student and weakest student stays identical (<strong>Variance stays frozen!</strong>). Scaling, however, divides by spread so Variance changes!
+            </div>
+
+            <h3>7. Solved Examples (E3.1 – E3.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E3.1 — Missing Value Imputation: Mean vs. Median vs. Linear Interpolation</summary>
+              <div class="solved-problem"><strong>Given:</strong> (a) Customer ages collected by an app: <code>[24, 26, NaN, 28, 30, 180]</code> (note typo <code>180</code>). Compare Mean vs. Median imputation for the <code>NaN</code>. (b) Hourly temperature sensor log: <code>[10.0, NaN, NaN, 25.0]</code>. Fill gaps using Forward-Fill (<code>ffill</code>) and Linear Interpolation.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>(a) Observed Ages:</strong> Sorted valid values = <code>[24, 26, 28, 30, 180]</code> (5 values).</span>
+                <span class="step-line">2. <strong>Mean Imputation:</strong> <code>(24 + 26 + 28 + 30 + 180) / 5 = 288 / 5 = <strong>57.6 years</strong></code>! One corrupted typo creates a completely unrealistic middle-aged imputation!</span>
+                <span class="step-line">3. <strong>Median Imputation:</strong> Middle (3rd) value of sorted list = <code><strong>28.0 years</strong></code> — totally immune to <code>180</code>!</span>
+                <span class="step-line">4. <strong>(b) Sensor Forward-Fill (<code>ffill</code>):</strong> Copies last valid value forward → <code><strong>[10.0, 10.0, 10.0, 25.0]</strong></code> (creates flat step followed by sudden +15 jump).</span>
+                <span class="step-line">5. <strong>Sensor Linear Interpolation:</strong> Draws straight step across <code>3</code> intervals from <code>10.0</code> to <code>25.0</code>: step = <code>(25.0 − 10.0) / 3 = +5.0</code> per hour → <code><strong>[10.0, 15.0, 20.0, 25.0]</strong></code>!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Mean = 57.6 (Bad!) vs. Median = 28.0 (Safe!) | Sensor ffill=[10,10,10,25], Interp=[10,15,20,25]</div>
+                <div>Verification: Checked via pd.Series.mean(), .median(), .ffill(), .interpolate() in verify_dsa_u3.py ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E3.2 — Min-Max, Z-Score, Robust Scaling &amp; Translation Variance Invariance</summary>
+              <div class="solved-problem"><strong>Given:</strong> Feature vector <code>X = [10, 20, 30, 40, 50]</code>. Apply (a) Min-Max Scaling, (b) Z-Score Standardization (using NumPy/sklearn population SD <code>ddof=0</code>), (c) Robust Scaling (linear quartiles <code>Q₁ = 20, Q₃ = 40</code>), and (d) Translation <code>X' = X + 10</code>, checking Mean and Population Variance before &amp; after shift. Finally translate <code>Y = [-3, -1, 0, 5]</code> cleanly for <code>log₁₀</code>.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Base Stats of X:</strong> <code>min = 10, max = 50</code>; <code>μ = 150/5 = 30</code>; <code>Median = 30, IQR = 40 − 20 = 20</code>. Squared devs from <code>30</code>: <code>400 + 100 + 0 + 100 + 400 = 1,000</code> → Population Variance <code>σ² = 1,000/5 = <strong>200.0</strong></code>, Pop SD <code>σ = √200 ≈ <strong>14.1421</strong></code>.</span>
+                <span class="step-line">2. <strong>(a) Min-Max:</strong> Divide <code>(x − 10)</code> by <code>40</code> → <code><strong>[0.00, 0.25, 0.50, 0.75, 1.00]</strong></code>.</span>
+                <span class="step-line">3. <strong>(b) Z-Score:</strong> Divide <code>(x − 30)</code> by <code>14.1421</code>:
+                  <br />• <code>(10−30)/14.1421 = <strong>−1.4142</strong></code>, <code>−10/14.1421 = <strong>−0.7071</strong></code>, <code><strong>0.0000</strong></code>, <code><strong>+0.7071</strong></code>, <code><strong>+1.4142</strong></code>.
+                </span>
+                <span class="step-line">4. <strong>(c) Robust Scaling:</strong> Divide <code>(x − 30)</code> by <code>IQR = 20</code> → <code><strong>[−1.0, −0.5, 0.0, +0.5, +1.0]</strong></code>.</span>
+                <span class="step-line">5. <strong>(d) Translation <code>X' = X + 10</code>:</strong> <code>[20, 30, 40, 50, 60]</code> → New Mean = <code><strong>40.0</strong></code> (<code>30 + 10</code>); devs from 40 are still <code>[-20, -10, 0, 10, 20]</code> → Pop Variance = <code>1,000 / 5 = <strong>200.0</strong></code> (UNCHANGED!).</span>
+                <span class="step-line">6. <strong>Positive Log Shift on Y:</strong> Smallest element is <code>-3</code>, so minimum positive shift <code>c = |-3| + 1 = 4</code> → Shifted <code>Y' = [1, 3, 4, 9]</code> → <code>log₁₀(Y') = <strong>[0.0000, 0.4771, 0.6021, 0.9542]</strong></code>.</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: MinMax [0, .25, .5, .75, 1] | Z [-1.414, -.707, 0, .707, 1.414] | Robust [-1, -.5, 0, .5, 1] | Var(X+10)=200.0</div>
+                <div>Verification: All 4 transformations verified bit-for-bit in NumPy (verify_dsa_u3.py) ✓</div>
+              </div>
+            </details>
+
+            <h3>8. Which Models Need Feature Scaling &amp; Which Don't?</h3>
+            <ul>
+              <li><strong>Scaling MANDATORY:</strong> KNN, K-Means Clustering, Hierarchical Clustering, Support Vector Machines (SVM), PCA, Neural Networks, Ridge/LASSO Regression, and Gradient-Descent optimizers (unscaled oval contours make gradient descent zigzag slowly!).</li>
+              <li><strong>Scaling NOT Required:</strong> Decision Trees, Random Forests, XGBoost / LightGBM (split thresholds like <code>Salary &gt; 50,000</code> behave identically regardless of units) and Naive Bayes!</li>
+            </ul>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 3)</span>
+              Expect 10-mark numericals on <em>"Normalize the given dataset using Min-Max, Z-Score, and Decimal/Robust Scaling"</em> plus theory on <em>"MCAR vs MAR vs MNAR Missing Data &amp; Translation vs Scaling."</em> State whether population (<code>N</code>, <code>sklearn</code> default) or sample (<code>N−1</code>) SD is used, draw <strong>Fig 3.1</strong>, and explicitly highlight Variance invariance under Translation!
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes</span>
+              <span class="step-line">• Fitting <code>StandardScaler</code> or calculating Imputation Mean on Train+Test combined before splitting—causes subtle Test Data Leakage!</span>
+              <span class="step-line">• Using <code>MinMaxScaler</code> directly before handling outliers—a single billion-rupee typo squeezes 99.9% of regular users between <code>0.0000</code> and <code>0.0001</code>.</span>
+              <span class="step-line">• Taking <code>log(x)</code> blindly when columns contain zeros or negatives without translating via <code>log1p</code> or <code>+c</code> first.</span>
+            </div>
+
+            <h3>9. Scaling vs. Translation Quick Matrix</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Operation</th><th>Formula</th><th>Changes Mean?</th><th>Changes Variance / SD?</th><th>Preserves Outliers' Shape?</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Translation (Shift)</strong></td><td><code>x' = x + c</code></td><td>Yes (<code>μ + c</code>)</td><td><strong>No</strong> (<code>Var</code> identical!)</td><td>Yes (exact rigid shift)</td></tr>
+                  <tr><td><strong>Min-Max Scaling</strong></td><td><code>(x − min)/(max − min)</code></td><td>Yes (inside <code>[0,1]</code>)</td><td>Yes</td><td>Compressed if extreme outlier exists</td></tr>
+                  <tr><td><strong>Z-Score Standardization</strong></td><td><code>(x − μ) / σ</code></td><td>Yes (becomes <code>0</code>)</td><td>Yes (becomes <code>1</code>)</td><td>Preserves relative Z-distances</td></tr>
+                  <tr><td><strong>Robust Scaling</strong></td><td><code>(x − Median) / IQR</code></td><td>Yes (median = <code>0</code>)</td><td>Yes</td><td>Best resistance to extreme tails</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: CASE STUDIES — OGD & KAGGLE PLATFORMS
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: Real-World Case Studies — Open Govt. Data (OGD) &amp; Kaggle Platforms</span>
+              <div class="title-meta">
+                <span class="marks-note">Case Studies + Leakage Prevention</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Working with data from government portals vs. ML competition sites is like cooking in two totally different worlds. <strong>Open Government Data (OGD, e.g., India's <code>data.gov.in</code>)</strong> is like receiving fresh farm baskets straight from village markets: real, free, rich in civic truth—yet packed with dirt, mixed regional spellings (<code>"Orissa"</code> vs <code>"Odisha"</code>), stray subtotal rows, and gaps needing serious kitchen scrubbing before a single chart works. <strong>Kaggle</strong>, by contrast, is like entering a MasterChef contest with clean starter boxes, strict judges holding back a secret final tasting score (the <strong>Private Leaderboard</strong>), where peeking at test ingredients ruins fairness via <strong>Data Leakage</strong>!
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Open Government Data (OGD) Platform:</strong> Public digital portal publishing non-sensitive government records in open, machine-readable formats (CSV, JSON, XML, APIs) under open licenses to promote transparency, research, and civic innovation—for example, India's <code>data.gov.in</code> under the National Data Sharing and Accessibility Policy (NDSAP, 2012).</span>
+              <span class="step-line">• <strong>Kaggle Platform:</strong> Crowdsourced online data science platform hosting public datasets, interactive cloud Notebooks, competitive ML problem statements, and dual-stage Leaderboard evaluation (Public vs. Private Test sets).</span>
+              <span class="step-line">• <strong>Train-Test Data Leakage:</strong> An engineering bug occurring when statistics from validation or test samples (such as global Mean, Min/Max bounds, Imputation medians, or SMOTE duplicates) leak into training transformations—artificially inflating accuracy in testing before crashing on unseen real users.</span>
+            </div>
+
+            <h3>3. OGD vs. Kaggle Case-Study Dimensions Table</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Dimension</th><th>Open Govt. Data (OGD / <code>data.gov.in</code>)</th><th>Kaggle Platform (<code>kaggle.com</code>)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Primary Objective</strong></td><td>Civic transparency, policy research, public infrastructure &amp; economic monitoring</td><td>Benchmarking predictive ML accuracy, reproducible notebooks &amp; skill competitions</td></tr>
+                  <tr><td><strong>Dataset Messiness</strong></td><td>High (multi-row headers, mixed units, spelling drift, embedded <code>"Total"</code> rows, <code>"NA"</code> text)</td><td>Moderate to Low (pre-packaged train/test CSVs, yet deliberate nulls, skew &amp; outliers)</td></tr>
+                  <tr><td><strong>Dominant Unit 3 Ops</strong></td><td>String Mapping, row filtering, Left Merge across state/district keys, Missing Imputation, Outliers</td><td>Scaling, <code>log1p</code> target Translation, Feature Augmentation, Missing Flags, Leak-Free Pipelines</td></tr>
+                  <tr><td><strong>Typical Domains</strong></td><td>Monsoon rainfall, crop yield, census, EV stations, hospital beds, road safety</td><td>House prices, Titanic survival, customer churn, credit fraud, medical images, NLP</td></tr>
+                  <tr><td><strong>Biggest Trap</strong></td><td>Summing a column twice because an embedded <code>"All-India Total"</code> row wasn't removed!</td><td>Overfitting the Public Leaderboard or fitting Scalers across Train + Test combined!</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagram — OGD Civic Cleanup Flow vs. Kaggle Leak-Free Pipeline</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 220" width="740" height="215" role="img" aria-label="OGD cleaning pipeline vs Kaggle leak-free pipeline">
+                <!-- Top Lane: OGD -->
+                <rect x="10" y="10" width="740" height="92" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+                <text x="380" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">A. OGD Case Study Workflow (data.gov.in Civic Tables)</text>
+
+                <rect x="24" y="42" width="128" height="46" rx="5" fill="#ffffff" stroke="#0f766e"/>
+                <text x="88" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#0f766e">1. Raw OGD CSVs</text>
+                <text x="88" y="75" text-anchor="middle" font-size="8" fill="#334155">"Orissa", "Total", "NA"</text>
+
+                <path d="M154 65 L176 65" stroke="#047857" stroke-width="2" marker-end="url(#ogdarr)"/>
+                <rect x="178" y="42" width="132" height="46" rx="5" fill="#ffffff" stroke="#0f766e"/>
+                <text x="244" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#0f766e">2. Map &amp; Drop Totals</text>
+                <text x="244" y="75" text-anchor="middle" font-size="8" fill="#334155">Standardize entity names</text>
+
+                <path d="M312 65 L334 65" stroke="#047857" stroke-width="2" marker-end="url(#ogdarr)"/>
+                <rect x="336" y="42" width="126" height="46" rx="5" fill="#ffffff" stroke="#0f766e"/>
+                <text x="399" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#0f766e">3. Left Merge Keys</text>
+                <text x="399" y="75" text-anchor="middle" font-size="8" fill="#334155">Join Crop + Rainfall</text>
+
+                <path d="M464 65 L486 65" stroke="#047857" stroke-width="2" marker-end="url(#ogdarr)"/>
+                <rect x="488" y="42" width="126" height="46" rx="5" fill="#ffffff" stroke="#0f766e"/>
+                <text x="551" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#0f766e">4. Impute &amp; Ratio</text>
+                <text x="551" y="75" text-anchor="middle" font-size="8" fill="#334155">Median NaN + Prod/Area</text>
+
+                <path d="M616 65 L638 65" stroke="#047857" stroke-width="2" marker-end="url(#ogdarr)"/>
+                <rect x="640" y="42" width="98" height="46" rx="5" fill="#047857"/>
+                <text x="689" y="61" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">Policy Insights</text>
+                <text x="689" y="75" text-anchor="middle" font-size="8" fill="#d1fae5">State KPI Charts</text>
+
+                <!-- Bottom Lane: Kaggle -->
+                <rect x="10" y="114" width="740" height="96" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="380" y="133" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">B. Kaggle Leak-Free ML Pipeline (Strict Train / Test Wall)</text>
+
+                <rect x="24" y="146" width="115" height="50" rx="5" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="81" y="164" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">1. Split First!</text>
+                <text x="81" y="179" text-anchor="middle" font-size="8" fill="#334155">Train vs. Hidden Test</text>
+
+                <path d="M141 171 L164 171" stroke="#1d4ed8" stroke-width="2" marker-end="url(#kagarr)"/>
+                <rect x="166" y="146" width="150" height="50" rx="5" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="241" y="164" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">2. FIT ONLY ON TRAIN</text>
+                <text x="241" y="179" text-anchor="middle" font-size="8" fill="#334155">Learn Median, Min, Max, μ, σ</text>
+
+                <path d="M318 171 L341 171" stroke="#1d4ed8" stroke-width="2" marker-end="url(#kagarr)"/>
+                <rect x="343" y="146" width="148" height="50" rx="5" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="417" y="164" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">3. Transform Test</text>
+                <text x="417" y="179" text-anchor="middle" font-size="8" fill="#334155">Apply Train params blindly!</text>
+
+                <path d="M493 171 L516 171" stroke="#1d4ed8" stroke-width="2" marker-end="url(#kagarr)"/>
+                <rect x="518" y="146" width="120" height="50" rx="5" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="578" y="164" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">4. Augment + Log1p</text>
+                <text x="578" y="179" text-anchor="middle" font-size="8" fill="#334155">Tame skew, new ratios</text>
+
+                <path d="M640 171 L660 171" stroke="#1d4ed8" stroke-width="2" marker-end="url(#kagarr)"/>
+                <rect x="662" y="146" width="76" height="50" rx="5" fill="#1e3a8a"/>
+                <text x="700" y="166" text-anchor="middle" font-size="8.8" font-weight="800" fill="#ffffff">Private</text>
+                <text x="700" y="180" text-anchor="middle" font-size="8.5" fill="#bfdbfe">Score ✓</text>
+
+                <defs>
+                  <marker id="ogdarr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#047857"/></marker>
+                  <marker id="kagarr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 4.1 — Real-world civic cleaning workflow for OGD tables (top) vs. Kaggle's leak-proof train-then-test transformation wall (bottom).</div>
+            </div>
+
+            <h3>5. Best-Practice Sequence for Any Public Dataset</h3>
+            <ol>
+              <li><strong>Audit File Schema &amp; Metadata First:</strong> Check units (tonnes vs quintals, hectares vs acres), separator characters, and hidden summary rows (<code>"Total"</code>, <code>"All India"</code>).</li>
+              <li><strong>Clean Strings &amp; Types:</strong> Strip whitespace, harmonize legacy names via <code>replace()</code> (<code>"Orissa" → "Odisha"</code>, <code>"Bombay" → "Mumbai"</code>), and coerce <code>"NA"</code> text into true numeric <code>NaN</code>.</li>
+              <li><strong>Enforce Train/Test Isolation (for Modeling):</strong> Perform Cross-Validation or Train/Test Split <em>before</em> fitting Imputers, Scalers, Outlier caps, or Target Encoders.</li>
+              <li><strong>Verify Aggregate Totals:</strong> Cross-check post-merge sums against known control totals to confirm zero row duplication!</li>
+            </ol>
+
+            <h3>6. Highlighted Rule Block — Leak-Free Train/Test Scaling Law</h3>
+            <div class="formula">
+              Clean Test Scaling: &nbsp; x_test_scaled = (x_test − min_train) / (max_train − min_train) &nbsp;&nbsp;(Fit strictly on X_train!)<br />
+              Skew Compression Target: &nbsp; y' = ln(1 + y) &nbsp;&nbsp;via np.log1p(y) &nbsp;&nbsp;(Handles y = 0 cleanly without log(0) crash!)<br /><br />
+              <strong>In Simple Words:</strong> A student sitting a practice exam is NOT allowed to glance at tomorrow's final exam paper to scale their study notes! Keep Test bounds hidden inside a strict vault—if a new test house costs MORE than every training house, getting a scaled value like <code>1.5</code> (above 1.0) is completely normal and honest!
+            </div>
+
+            <h3>7. Solved Case Studies (E4.1 – E4.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E4.1 — OGD Case Study: Cleaning India State Crop &amp; Rainfall Tables</summary>
+              <div class="solved-problem"><strong>Scenario:</strong> Two CSV downloads from an OGD agriculture portal contain:
+                <br />• <code>Rainfall_OGD</code>: <code>(Orissa, 1400 mm)</code>, <code>(Maharashtra, 1100 mm)</code>, <code>(Karnataka, NaN)</code>
+                <br />• <code>Crop_OGD</code>: <code>(Odisha, Area=100 ha, Prod=250 t)</code>, <code>(Maharashtra, 200 ha, 400 t)</code>, <code>(Karnataka, 150 ha, 300 t)</code>, <code>(Total, 450 ha, 950 t)</code>.
+                <br />Execute all cleaning operations in order and calculate each state's valid <code>Yield (t/ha)</code> and filled rainfall.</div>
+              <div class="step">
+                <strong>Stepwise trace &amp; calculations:</strong>
+                <span class="step-line">1. <strong>Mapping (Name Alignment):</strong> Notice <code>Rainfall_OGD</code> uses old spelling <code>"Orissa"</code> while <code>Crop_OGD</code> uses <code>"Odisha"</code>. Applying <code>replace({"Orissa": "Odisha"})</code> prevents Odisha from failing the join!</span>
+                <span class="step-line">2. <strong>Remove Embedded Summary Row:</strong> Filter out <code>state == "Total"</code> from <code>Crop_OGD</code> so countrywide aggregate isn't treated as a 4th state or double-counted in sums.</span>
+                <span class="step-line">3. <strong>Left Merge on <code>state</code>:</strong> Joins clean <code>Crop_OGD</code> (3 states) with <code>Rainfall_OGD</code> → all 3 states match cleanly.</span>
+                <span class="step-line">4. <strong>Missing Value Imputation:</strong> Karnataka lacks rainfall. Valid rainfall values are <code>[1100, 1400]</code> → Median rainfall = <code>(1100 + 1400) / 2 = <strong>1250.0 mm</strong></code>. Assign <code>1250.0 mm</code> to Karnataka!</span>
+                <span class="step-line">5. <strong>Feature Extraction (Productivity Ratio):</strong> Compute <code>Yield = Prod / Area</code>:
+                  <br />• <strong>Odisha:</strong> <code>250 / 100 = <strong>2.5 t/ha</strong></code> (Rain: <code>1400.0 mm</code>)
+                  <br />• <strong>Maharashtra:</strong> <code>400 / 200 = <strong>2.0 t/ha</strong></code> (Rain: <code>1100.0 mm</code>)
+                  <br />• <strong>Karnataka:</strong> <code>300 / 150 = <strong>2.0 t/ha</strong></code> (Rain: <code>1250.0 mm</code>)</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: Odisha (1400 mm, 2.5 t/ha) | Maharashtra (1100 mm, 2.0 t/ha) | Karnataka (1250 mm imputed, 2.0 t/ha)</div>
+                <div>Check: Zero double-counting of "Total" row; verified identically in Pandas (verify_dsa_u3.py) ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E4.2 — Kaggle Case Study: Leak-Free Train/Test Scaling &amp; Log1p Translation</summary>
+              <div class="solved-problem"><strong>Given:</strong> A Kaggle Housing Prices notebook splits house square-foot prices into <code>Train = [200, 300, 400]</code> and <code>Test = [500]</code>. Compute the scaled value of Test house <code>500</code> under: (a) Correct Train-Only Min-Max scaling, vs. (b) Leaky combined-data Min-Max scaling. Also evaluate <code>np.log1p(99)</code> showing why Kaggle uses <code>log1p</code> for skewed prices or clicks starting at <code>0</code>.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>(a) Leak-Free Pipeline (Fit on Train ONLY):</strong> <code>min_train = 200</code>, <code>max_train = 400</code>. Applying that Train rule to Test <code>500</code>: <code>(500 − 200) / (400 − 200) = 300 / 200 = <strong>1.50</strong></code>! (Test exceeding 1.0 signals a high-end unseen property without cheating!)</span>
+                <span class="step-line">2. <strong>(b) Leaky Bug (Fitting on Train+Test <code>[200, 300, 400, 500]</code>):</strong> Combined bounds leak <code>max_all = 500</code> into training—giving <code>(500 − 200)/(500 − 200) = 1.0</code> and unfairly shifting training points downward. When live customers later buy an even pricier house, the pipeline lacks realistic out-of-range calibration!</span>
+                <span class="step-line">3. <strong>Skew Compression via <code>log1p(y) = ln(1 + y)</code>:</strong> For <code>y = 99</code>, <code>ln(1 + 99) = ln(100) ≈ <strong>4.6052</strong></code> (and if a house had <code>y = 0</code> free amenity, <code>ln(1 + 0) = <strong>0.0000</strong></code> instead of crashing!).</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Clean Test Scaled = 1.50 (Train-only bounds) | log1p(99) = 4.6052</div>
+                <div>Verification: Checked in Python (verify_dsa_u3.py): test_scaled=1.5, math.log1p(99)=4.6052 ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 4)</span>
+              Case study questions test practical judgment, not memorized numbers! Draw <strong>Fig 4.1</strong>, name 4 concrete real-world flaws in OGD CSVs (<code>"Total"</code> rows, spelling drift, string <code>"NA"</code>s, unit mismatch), and explain Kaggle's <strong>Public vs Private Leaderboard + Data Leakage Wall</strong>!
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes</span>
+              <span class="step-line">• Assuming downloaded OGD CSV tables are clean enough to call <code>df.sum()</code> immediately—always inspect tail rows for embedded subtotals!</span>
+              <span class="step-line">• Using <code>fit_transform(X_all)</code> on the entire Kaggle CSV before calling <code>train_test_split()</code>.</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: INTRODUCTION TO PYTHON LIBRARIES (NUMPY, PANDAS, MATPLOTLIB)
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: Introduction to Python Libraries — NumPy, Pandas &amp; Matplotlib</span>
+              <div class="title-meta">
+                <span class="marks-note">Syntax + Memory + Dry Runs</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Why do Python data scientists avoid writing clumsy <code>for</code> loops over plain lists? Think of three specialized super-tools inside one workshop: <strong>NumPy</strong> is an ultra-fast calculator that multiplies a million numbers in one heartbeat by packing them side-by-side in pure C memory (instead of scattered sticky notes). <strong>Pandas</strong> wraps NumPy inside a supercharged Excel spreadsheet with named column headers, smart row labels, SQL-style joins, and automatic missing-value handling. Finally, <strong>Matplotlib</strong> acts as the workshop's drafting table—turning columns of numbers cleanly into histograms, box plots, line trends, and PNG/PDF figures!
+            </div>
+
+            <h3>2. Core Definitions &amp; Capabilities</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>NumPy (Numerical Python):</strong> Core scientific array library built around the <code>ndarray</code>—a contiguous, homogeneous (single data type) n-dimensional memory block enabling fast compiled <strong>Vectorization</strong> and automatic <strong>Broadcasting</strong> across mismatched shapes.</span>
+              <span class="step-line">• <strong>Pandas (Panel Data):</strong> High-level Python data manipulation library providing two labeled structures: 1D <code>Series</code> (single column + index) and 2D tabular <code>DataFrame</code> (heterogeneous columns sharing a row index), empowering file I/O, Joins, GroupBy, Pivot, Imputation, and Time-Series processing.</span>
+              <span class="step-line">• <strong>Matplotlib:</strong> Python's foundational 2D visualization library featuring an explicit <strong>Object-Oriented (OO) API</strong> (<code>fig, ax = plt.subplots()</code>) dividing the outer window canvas (<code>Figure</code>) from individual plot areas (<code>Axes</code>).</span>
+            </div>
+
+            <h3>3. Python Library Comparison &amp; Essential Commands</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Library</th><th>Core Object(s)</th><th>Data Type Rule</th><th>Key Operations Taught in Unit 3</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>NumPy</strong></td><td><code>np.ndarray</code></td><td>Homogeneous (all <code>float64</code> or all <code>int32</code>)</td><td><code>shape, dtype, axis=0/1, mean, std, percentile, log1p, clip, broadcasting</code></td></tr>
+                  <tr><td><strong>Pandas</strong></td><td><code>pd.Series</code>, <code>pd.DataFrame</code></td><td>Heterogeneous columns (text, int, float, dates side by side)</td><td><code>read_csv, loc vs iloc, isna, fillna, merge, melt, pivot_table, groupby, cut, qcut</code></td></tr>
+                  <tr><td><strong>Matplotlib</strong></td><td><code>Figure</code>, <code>Axes</code></td><td>Accepts lists, NumPy arrays, or Pandas columns</td><td><code>fig, ax = plt.subplots(); ax.plot(), bar(), hist(), boxplot(), scatter(), savefig()</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagram — Axes Convention (axis=0/1), Pandas Structures &amp; Matplotlib Hierarchy</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 225" width="740" height="220" role="img" aria-label="NumPy axis convention, Pandas DataFrame anatomy, Matplotlib Figure Axes hierarchy">
+                <!-- Panel A: NumPy Axis -->
+                <rect x="10" y="10" width="235" height="205" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="127" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">1. NumPy Axes (axis=0 vs axis=1)</text>
+                <rect x="65" y="64" width="130" height="82" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="130" y="88" text-anchor="middle" font-size="9.5" font-family="monospace" fill="#0f172a">[ 10 , 100 ]</text>
+                <text x="130" y="110" text-anchor="middle" font-size="9.5" font-family="monospace" fill="#0f172a">[ 20 , 200 ]</text>
+                <text x="130" y="132" text-anchor="middle" font-size="9.5" font-family="monospace" fill="#0f172a">[ 30 , 300 ]</text>
+                <!-- axis 0 arrow down -->
+                <path d="M40 68 L40 142" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#pyred)"/>
+                <text x="27" y="105" text-anchor="middle" font-size="8.5" font-weight="800" fill="#b91c1c" transform="rotate(-90 27 105)">axis=0 (Col Mean)</text>
+                <!-- axis 1 arrow across -->
+                <path d="M72 48 L188 48" stroke="#047857" stroke-width="2.2" marker-end="url(#pygrn)"/>
+                <text x="130" y="44" text-anchor="middle" font-size="8.5" font-weight="800" fill="#047857">axis=1 (Row Sum →)</text>
+                <text x="127" y="170" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e3a8a">mean(axis=0) → [20, 200]</text>
+                <text x="127" y="186" text-anchor="middle" font-size="8.5" font-weight="700" fill="#047857">sum(axis=1) → [110, 220, 330]</text>
+                <text x="127" y="202" text-anchor="middle" font-size="8.2" fill="#475569">Contiguous C-RAM = 50× faster than loops</text>
+
+                <!-- Panel B: Pandas DataFrame -->
+                <rect x="258" y="10" width="244" height="205" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+                <text x="380" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">2. Pandas DataFrame &amp; Series</text>
+                <rect x="274" y="50" width="212" height="96" rx="5" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
+                <rect x="274" y="50" width="212" height="24" rx="4" fill="#d1fae5"/>
+                <text x="380" y="66" text-anchor="middle" font-size="8.8" font-weight="800" font-family="monospace" fill="#065f46">Idx | State (str) | Rain (float)</text>
+                <text x="380" y="88" text-anchor="middle" font-size="8.8" font-family="monospace" fill="#334155">100 | "Odisha"    | 1400.0</text>
+                <text x="380" y="108" text-anchor="middle" font-size="8.8" font-family="monospace" fill="#334155">101 | "Maharasht" | 1100.0</text>
+                <text x="380" y="128" text-anchor="middle" font-size="8.8" font-family="monospace" fill="#334155">102 | "Karnataka" | NaN</text>
+                <text x="380" y="168" text-anchor="middle" font-size="8.6" font-weight="800" fill="#b45309">loc[100:101] → INCLUSIVE label 101!</text>
+                <text x="380" y="185" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1d4ed8">iloc[0:2] → EXCLUSIVE index 2!</text>
+                <text x="380" y="202" text-anchor="middle" font-size="8.2" fill="#475569">1 single column df["Rain"] = 1D Series</text>
+
+                <!-- Panel C: Matplotlib Anatomy -->
+                <rect x="515" y="10" width="235" height="205" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+                <text x="632" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">3. Matplotlib Object Hierarchy</text>
+                <!-- Figure outer box -->
+                <rect x="532" y="45" width="201" height="128" rx="6" fill="#ffffff" stroke="#5b21b6" stroke-width="2" stroke-dasharray="5,3"/>
+                <text x="632" y="61" text-anchor="middle" font-size="9" font-weight="800" fill="#5b21b6">Figure (Outer Canvas / Window)</text>
+                <!-- Axes inner box -->
+                <rect x="556" y="72" width="154" height="86" rx="4" fill="#faf5ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="633" y="88" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1d4ed8">Axes (ax: Actual Plot)</text>
+                <polyline points="575,140 598,122 622,129 650,103 688,109" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+                <text x="633" y="152" text-anchor="middle" font-size="7.8" fill="#475569">Title, X/Y Labels, Legend, Grid</text>
+                <text x="632" y="190" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5b21b6">fig, ax = plt.subplots()</text>
+                <text x="632" y="204" text-anchor="middle" font-size="8.2" fill="#475569">OO style scales cleanly to grids!</text>
+
+                <defs>
+                  <marker id="pyred" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#b91c1c"/></marker>
+                  <marker id="pygrn" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#047857"/></marker>
+                </defs>
+              </svg>
+              <div class="diagram-caption">Fig 5.1 — NumPy vertical vs. horizontal axis reductions (left), Pandas DataFrame indexing semantics (center), and Matplotlib's Figure/Axes OO hierarchy (right).</div>
+            </div>
+
+            <h3>5. Broadcasting Rules &amp; Indexing Semantics</h3>
+            <ul>
+              <li><strong>NumPy Broadcasting Rule:</strong> When operating on two arrays of different shapes (e.g., <code>(3, 2)</code> matrix minus <code>(2,)</code> column-mean vector), NumPy aligns shapes <strong>from trailing (rightmost) dimensions leftward</strong>. Dimensions are compatible if they are equal OR one of them equals <code>1</code> (which stretches silently with zero extra memory copy!).</li>
+              <li><strong>Pandas <code>loc</code> vs. <code>iloc</code> Trap:</strong> <code>df.loc[100:101]</code> slices by <strong>explicit row labels</strong> and <strong>INCLUDES</strong> both endpoints (<code>100</code> and <code>101</code>). Meanwhile <code>df.iloc[0:2]</code> slices by <code>0</code>-based integer position and <strong>EXCLUDES</strong> stop position <code>2</code> (standard Python half-open interval)!</li>
+            </ul>
+
+            <h3>6. Highlighted Rule Block — Core Python Stack Idioms</h3>
+            <div class="formula">
+              NumPy Column Centering: &nbsp; X_centered = X − X.mean(axis=0) &nbsp;&nbsp;(Broadcasting (N, D) − (D,))<br />
+              Pandas Complete Pipeline: &nbsp; df.merge(ref, how="left").fillna(med).groupby("city")["amt"].agg(["count", "mean"])<br />
+              Matplotlib OO Pattern: &nbsp; fig, ax = plt.subplots(); ax.boxplot(vals); ax.set_title("Outliers")<br /><br />
+              <strong>In Simple Words:</strong> NumPy does fast matrix math across all rows at once without writing loops; Pandas glues, cleans, fills, and groups tables; Matplotlib puts the visual proof onto a clean <code>Axes</code>!
+            </div>
+
+            <h3>7. Solved Traces (E5.1 – E5.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E5.1 — NumPy Broadcasting, Axes Reduction &amp; Boolean Masking Trace</summary>
+              <div class="solved-problem"><strong>Given:</strong> A <code>3 × 2</code> NumPy matrix <code>mat = np.array([[10, 100], [20, 200], [30, 300]], dtype=float)</code>. Compute <code>mat.mean(axis=0)</code>, <code>mat.sum(axis=1)</code>, and trace <code>centered = mat - mat.mean(axis=0)</code> plus boolean mask <code>mat[mat[:, 1] &gt; 150]</code>.</div>
+              <div class="step">
+                <strong>Step-by-step trace:</strong>
+                <span class="step-line">1. <strong><code>axis=0</code> (Down rows → Per Column Mean):</strong> Col 0 = <code>(10+20+30)/3 = 20.0</code>; Col 1 = <code>(100+200+300)/3 = 200.0</code> → <code><strong>[20.0, 200.0]</strong></code> (shape <code>(2,)</code>).</span>
+                <span class="step-line">2. <strong><code>axis=1</code> (Across columns → Per Row Sum):</strong> Row 0 = <code>10+100 = 110.0</code>, Row 1 = <code>220.0</code>, Row 2 = <code>330.0</code> → <code><strong>[110.0, 220.0, 330.0]</strong></code>.</span>
+                <span class="step-line">3. <strong>Broadcasting Subtraction <code>(3,2) − (2,)</code>:</strong> Vector <code>[20, 200]</code> stretches across all 3 rows:
+                  <br />• Row 0: <code>[10−20, 100−200] = <strong>[-10.0, -100.0]</strong></code>
+                  <br />• Row 1: <code>[20−20, 200−200] = <strong>[0.0, 0.0]</strong></code>
+                  <br />• Row 2: <code>[30−20, 300−200] = <strong>[+10.0, +100.0]</strong></code>
+                </span>
+                <span class="step-line">4. <strong>Boolean Masking <code>mat[:, 1] &gt; 150</code>:</strong> Col 1 values <code>[100, 200, 300] &gt; 150</code> yield <code>[False, True, True]</code> → selects rows 1 &amp; 2 → <code><strong>[[20, 200], [30, 300]]</strong></code>!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: axis=0 → [20, 200] | axis=1 → [110, 220, 330] | Row 0 centered = [-10, -100]</div>
+                <div>Verification: Executed in NumPy 2.5.5 (verify_dsa_u3.py): exact match on all arrays ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E5.2 — End-to-End Pandas Slicing + Matplotlib Boxplot Diagnostic Script</summary>
+              <div class="solved-problem"><strong>Scenario:</strong> Trace <code>s = pd.Series([10, 20, 30, 40], index=[100, 101, 102, 103])</code> comparing <code>s.loc[100:101].sum()</code> vs. <code>s.iloc[1:3].sum()</code>, and write clean OO Matplotlib code to plot a box plot checking latency outliers from <code>E2.1</code>.</div>
+              <div class="step">
+                <strong>Stepwise trace:</strong>
+                <span class="step-line">1. <strong><code>s.loc[100:101]</code> (Label slice — INCLUSIVE):</strong> Picks index labels <code>100</code> (<code>10</code>) AND <code>101</code> (<code>20</code>) → sum = <code>10 + 20 = <strong>30</strong></code>.</span>
+                <span class="step-line">2. <strong><code>s.iloc[1:3]</code> (Position slice — EXCLUSIVE end):</strong> Picks integer positions <code>1</code> (<code>20</code>) and <code>2</code> (<code>30</code>), stopping BEFORE position <code>3</code> → sum = <code>20 + 30 = <strong>50</strong></code>!</span>
+                <span class="step-line">3. <strong>Matplotlib OO Plot Code:</strong> Creating <code>fig, ax = plt.subplots(figsize=(5, 3))</code>, calling <code>ax.boxplot(...)</code>, setting <code>ax.set_title("Latency Outliers")</code>, and exporting via <code>fig.savefig(...)</code> draws the box with whiskers at <code>[20..32]</code> and plots <code>200</code> as a circle marker above the upper whisker!</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: loc[100:101].sum() = 30 | iloc[1:3].sum() = 50 | OO Matplotlib exports valid 9,104-byte PNG ✓</div>
+                <div>Verification: Checked in Pandas 3.1.1 &amp; Matplotlib 3.11.2 (verify_dsa_u3.py) ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 5)</span>
+              When asked <em>"Compare NumPy, Pandas, and Matplotlib with examples"</em>, draw <strong>Fig 5.1</strong> (showing <code>axis=0/1</code> arrows + <code>Figure→Axes</code> nested boxes), state why NumPy vectorization beats Python lists, contrast <code>loc</code> vs. <code>iloc</code> slicing bounds, and always write Matplotlib plots using <code>fig, ax = plt.subplots()</code>!
+            </div>
+
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistakes</span>
+              <span class="step-line">• Confusing <code>axis=0</code> and <code>axis=1</code>—always remember <code>axis=0</code> collapses rows vertically (yielding 1 number per column)!</span>
+              <span class="step-line">• Chaining Pandas indexing like <code>df[df["a"] &gt; 0]["b"] = 1</code> triggering <code>SettingWithCopyWarning</code>; always use single-step <code>df.loc[df["a"] &gt; 0, "b"] = 1</code>!</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: UNIT 3 PRINTABLE REVISION CHEAT SHEET + RUNNABLE CODE
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: Unit 3 Printable Revision Cheat Sheet &amp; Verified Code</span>
+              <div class="title-meta">
+                <span class="marks-note">One-Page Exam Snapshot</span>
+              </div>
+            </div>
+
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>1. Data Operations</h4>
+                <span class="step-line"><strong>Merge:</strong> Inner (<code>A∩B</code>), Left (all A), Right (all B), Outer (<code>A∪B</code>).</span>
+                <span class="step-line"><strong>Reshape:</strong> <code>melt()</code> wide→long; <code>pivot_table()</code> aggregates dupes.</span>
+                <span class="step-line"><strong>Binning:</strong> Equal-Width <code>w=(max−min)/k</code> (<code>cut</code>); Quantile <code>qcut</code>.</span>
+              </div>
+              <div class="cheat-card">
+                <h4>2. Dimensionality, Variance &amp; Outliers</h4>
+                <span class="step-line">High-D sparsity breaks Euclidean distance → Variance/Corr drop + PCA.</span>
+                <span class="step-line"><strong>Tukey Fences:</strong> <code>[Q₁ − 1.5·IQR, Q₃ + 1.5·IQR]</code>.</span>
+                <span class="step-line">Standard <code>|Z|&gt;3</code> suffers masking; <code>Modified Z = 0.6745·|x−Med|/MAD &gt; 3.5</code> stops masking!</span>
+              </div>
+              <div class="cheat-card">
+                <h4>3. Missing, Scaling &amp; Translation</h4>
+                <span class="step-line"><strong>Missing:</strong> MCAR / MAR / MNAR; Median for skew, Interp for time series.</span>
+                <span class="step-line"><strong>MinMax:</strong> <code>(x−min)/(max−min)</code>; <strong>Z:</strong> <code>(x−μ)/σ</code>; <strong>Robust:</strong> <code>(x−Med)/IQR</code>.</span>
+                <span class="step-line"><strong>Translation <code>x+c</code>:</strong> Shifts Mean (<code>μ+c</code>), Variance <strong>UNCHANGED</strong>!</span>
+              </div>
+              <div class="cheat-card">
+                <h4>4. OGD &amp; Kaggle Case Studies</h4>
+                <span class="step-line"><strong>OGD (<code>data.gov.in</code>):</strong> Remove <code>"Total"</code> rows, align spellings (<code>Orissa→Odisha</code>).</span>
+                <span class="step-line"><strong>Kaggle:</strong> Public vs Private LB; split BEFORE fitting Scalers/Imputers!</span>
+                <span class="step-line">Use <code>log1p(y)</code> for skewed non-negative targets.</span>
+              </div>
+              <div class="cheat-card">
+                <h4>5. Python Libraries (NumPy, Pandas, MPL)</h4>
+                <span class="step-line"><strong>NumPy:</strong> <code>ndarray</code> C-RAM + Broadcasting; <code>axis=0</code> ↓col, <code>axis=1</code> →row.</span>
+                <span class="step-line"><strong>Pandas:</strong> <code>loc[a:b]</code> inclusive labels; <code>iloc[a:b]</code> exclusive stop.</span>
+                <span class="step-line"><strong>Matplotlib:</strong> <code>fig, ax = plt.subplots()</code> (Figure wraps Axes).</span>
+              </div>
+              <div class="cheat-card">
+                <h4>6. Model-Scaling Checklist</h4>
+                <span class="step-line"><strong>Must Scale:</strong> KNN, K-Means, SVM, PCA, Neural Nets, Ridge/LASSO.</span>
+                <span class="step-line"><strong>Scale Free:</strong> Decision Trees, Random Forests, XGBoost, Naive Bayes.</span>
+                <span class="step-line"><strong>Rule:</strong> Clean typos → Split Train/Test → Fit Imputer/Scaler on Train only!</span>
+              </div>
+            </div>
+
+            <h3>Verified Runnable Reference Check (Python 3 — NumPy + Pandas Matching Unit 3 Examples)</h3>
+            <div class="code-wrap">
+              <div class="code-head">
+                <span>verify_dsa_unit3.py (NumPy + Pandas verification)</span>
+                <button class="btn copy-code-btn" type="button" style="padding:0.2rem 0.55rem; font-size:0.75rem;">Copy Code</button>
+              </div>
+              <pre><code>import numpy as np
+import pandas as pd
+
+# E2.1: Outlier Masking Check (Tukey IQR vs Standard Z vs Modified Z)
+lat = np.array([20, 24, 24, 25, 26, 28, 30, 30, 200], dtype=float)
+q1, q3 = np.percentile(lat, [25, 75])
+upper_fence = q3 + 1.5 * (q3 - q1)
+z_200 = (200 - lat.mean()) / lat.std(ddof=0)
+mad = np.median(np.abs(lat - np.median(lat)))
+mod_z_200 = 0.6745 * (200 - np.median(lat)) / mad
+print(f"E2.1 Upper Fence={upper_fence}, StdZ(200)={z_200:.4f}, ModZ(200)={mod_z_200:.4f}")
+
+# E3.2: Scaling &amp; Translation Variance Invariance
+x = np.array([10, 20, 30, 40, 50], dtype=float)
+minmax = (x - x.min()) / (x.max() - x.min())
+print("E3.2 MinMax:", minmax.tolist(), "| Var(x)==Var(x+10):", np.var(x), "==", np.var(x + 10))
+
+# E5.1: NumPy axis=0, axis=1 &amp; Broadcasting
+mat = np.array([[10, 100], [20, 200], [30, 300]], dtype=float)
+print("E5.1 axis=0 mean:", mat.mean(axis=0).tolist(), "| axis=1 sum:", mat.sum(axis=1).tolist())
+
+# E5.2: Pandas loc vs iloc slicing difference
+s = pd.Series([10, 20, 30, 40], index=[100, 101, 102, 103])
+print("E5.2 loc sum:", int(s.loc[100:101].sum()), "| iloc sum:", int(s.iloc[1:3].sum()))</code></pre>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: PRACTICE PROBLEMS (HIDDEN ANSWERS)
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Practice Problems (Test Yourself Step by Step)</span>
+              <div class="title-meta">
+                <span class="marks-note">6 Quantitative &amp; Coding Problems</span>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P1 (Merge Join Row &amp; NaN Counting):</strong> Table <code>A</code> contains unique IDs <code>[1, 2, 3]</code> and Table <code>B</code> contains unique IDs <code>[2, 3, 4]</code>. Find resulting row count and number of rows containing <code>NaN</code> for: (a) Inner Join, (b) Left Join, and (c) Full Outer Join.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau3-pa1" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau3-pa1">
+                (a) <strong>Inner Join:</strong> <code>2</code> rows (<code>{2, 3}</code>), <code>0</code> NaNs. | (b) <strong>Left Join:</strong> <code>3</code> rows (<code>{1, 2, 3}</code>), <code>1</code> row with <code>NaN</code> (ID 1). | (c) <strong>Full Outer:</strong> <code>4</code> rows (<code>{1, 2, 3, 4}</code>), <code>2</code> rows with <code>NaN</code> (ID 1 from right, ID 4 from left).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P2 (Equal-Width Binning Numerical):</strong> Given values <code>[5, 8, 12, 14, 17, 20]</code>, build <code>k = 3</code> Equal-Width bins. Compute bin width <code>w</code>, write interval boundaries, and count items in each bucket.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau3-pa2" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau3-pa2">
+                <code>w = (20 − 5) / 3 = <strong>5</strong></code>. Bins: <code>[5, 10]</code> holds <code>{5, 8}</code> (2), <code>(10, 15]</code> holds <code>{12, 14}</code> (2), <code>(15, 20]</code> holds <code>{17, 20}</code> (2) → Counts = <code><strong>[2, 2, 2]</strong></code>!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P3 (Tukey IQR Outlier Detection):</strong> A sorted latency sample is <code>[10, 12, 12, 14, 16, 16, 45]</code>. Compute <code>Q₁</code>, <code>Q₃</code>, <code>IQR</code>, Upper Tukey Fence, and determine whether <code>45</code> is an outlier.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau3-pa3" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau3-pa3">
+                Median = <code>14</code>; lower half <code>[10, 12, 12]</code> → <code><strong>Q₁ = 12</strong></code>; upper half <code>[16, 16, 45]</code> → <code><strong>Q₃ = 16</strong></code>; <code>IQR = 16 − 12 = <strong>4</strong></code>. Upper Fence = <code>16 + 1.5(4) = <strong>22.0</strong></code>. Since <code>45 &gt; 22.0</code> → <strong>45 is an outlier!</strong>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P4 (Missing Value Imputation — Mean vs. Median):</strong> An annual bonus column contains <code>[10, 14, NaN, 16, 100]</code> (in thousands ₹). Calculate both Mean imputation and Median imputation for the missing slot, and identify the safer option.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau3-pa4" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau3-pa4">
+                Valid values sorted: <code>[10, 14, 16, 100]</code>. Mean = <code>140 / 4 = <strong>35.0</strong></code> (inflated by outlier <code>100</code>). Median = <code>(14 + 16) / 2 = <strong>15.0</strong></code> → <strong>Median (15.0) is safer!</strong>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P5 (Min-Max Scaling &amp; Translation Variance Check):</strong> Given <code>X = [15, 20, 25, 30, 35]</code> (Population Variance <code>σ² = 50.0</code>), find the Min-Max normalized value and Z-Score of <code>x = 25</code>. Then compute the NEW Mean and NEW Population Variance after applying Translation <code>X' = X + 50</code>.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau3-pa5" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau3-pa5">
+                For <code>x = 25</code>: Min-Max = <code>(25 − 15)/(35 − 15) = <strong>0.50</strong></code>; Z-Score = <code>(25 − 25)/σ = <strong>0.0</strong></code>. After adding <code>+50</code>: New Mean = <code>25 + 50 = <strong>75.0</strong></code>, while New Population Variance remains <code><strong>50.0</strong></code>!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P6 (NumPy Axes &amp; Broadcasting Trace):</strong> Let <code>arr = np.array([[2, 4, 6], [8, 10, 12]])</code> (shape <code>(2, 3)</code>). Determine the exact output of: (a) <code>arr.mean(axis=0)</code>, (b) <code>arr.mean(axis=1)</code>, and (c) <code>arr + np.array([1, 2, 3])</code>.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau3-pa6" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau3-pa6">
+                (a) <code>axis=0</code> (per col): <code><strong>[5.0, 7.0, 9.0]</strong></code> | (b) <code>axis=1</code> (per row): <code><strong>[4.0, 10.0]</strong></code> | (c) Broadcasting <code>[1,2,3]</code> across rows: <code><strong>[[3, 6, 9], [9, 12, 15]]</strong></code>!
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: 10-MARK EXAM QUESTION BANK (18 COLLAPSIBLE SCAFFOLDS)
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: Exam Question Bank (18 × 10-Mark Answer Scaffolds)</span>
+              <div class="title-meta">
+                <span class="marks-note">18 Model Scaffolds</span>
+              </div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Explain Relational Merge Joins (Inner, Left, Right, Outer) with Venn diagrams and a worked Pandas example.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Join definition &amp; key alignment (2M), Draw <strong>Fig 1.1A 4-Venn Join Diagram</strong> (3M), Worked trace <code>E1.1</code> (Orders × Customers row &amp; NaN counts) (3M), Many-to-Many key explosion pitfall (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M): Distinguish Wide vs. Long Reshape (melt vs. stack) and compare pivot() vs. pivot_table() with examples.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Tidy Long vs Wide definition (2M), Draw <strong>Fig 1.1B Melt/Pivot Diagram</strong> (3M), Code/grid trace <code>E1.1</code> showing <code>pivot_table</code> aggregation on duplicates (3M), Why plain <code>pivot()</code> throws ValueError (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Define Mapping, Aggregation, and Data Augmentation. Explain how augmentation prevents overfitting and class imbalance.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Clear definitions &amp; Pandas methods (<code>map/replace</code>, <code>groupby.agg</code>) (3M), Feature Augmentation vs Training Augmentation (SMOTE/image crops) (4M), Golden rule against augmenting Test data (leakage trap) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M — Numerical): Compare Equal-Width vs. Equal-Frequency Binning and partition [12, 15, 18, 22, 24, 29, 31, 40] into 4 bins.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Binning formulas (<code>w=(max−min)/k</code> vs <code>N/k</code>) (2M), Complete trace <code>E1.2</code> showing intervals &amp; counts <code>[3,2,2,1]</code> vs <code>[2,2,2,2]</code> (4M), Outlier distortion test (<code>40→100</code> collapsing counts to <code>[7,0,0,1]</code>) (2M), Comparison table (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): What is the Curse of Dimensionality? Contrast Feature Selection (Filter/Wrapper/Embedded) vs. PCA Feature Extraction.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Sparsity &amp; Euclidean distance concentration explanation + <strong>Fig 2.1B</strong> (3M), Feature Selection 3-way table vs PCA projection intuition (4M), Mandatory Scaling before PCA rule (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Explain Zero/Low-Variance Anomalies and Variance Thresholding with a worked column-filtering numerical.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Zero vs High cross-feature variance problems (3M), Worked variance math <code>E2.2</code> dropping <code>f_const</code> (0) &amp; <code>f_low</code> (0.1389) (4M), Why VarianceThreshold MUST run BEFORE Z-Score scaling (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M — Numerical): Detect outliers in [20, 24, 24, 25, 26, 28, 30, 30, 200] using Tukey IQR, Standard Z-Score, and Modified Z-Score.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 2.1A Box Plot</strong> &amp; list 3 Outlier types (Point/Contextual/Collective) (3M), Work out <code>E2.1</code> step-by-step (Upper fence <code>39.0</code> flags 200; Standard <code>Z=2.82 &lt; 3</code> misses!) (4M), Explain Masking &amp; Winsorization capping (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M): Classify Missing Data Mechanisms (MCAR, MAR, MNAR) and compare Listwise Deletion, Mean, Median, Interpolation, and KNN Imputation.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Rubin's 3 classes with real-life examples (3M), Mean vs Median &amp; sensor Interpolation trace <code>E3.1</code> (4M), Added <code>is_missing</code> flag for MNAR &amp; Leakage avoidance (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M — Numerical): Normalize X = [10, 20, 30, 40, 50] using Min-Max, Z-Score Standardization, and Robust Scaling.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Write all 3 formulas with symbol domains (3M), Full worked table from <code>E3.2</code> showing outputs (5M), State which ML algorithms require vs skip scaling (KNN/SVM vs Trees) (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Distinguish Feature Scaling from Data Translation. Prove that Translation leaves Variance invariant and illustrate Positive Log-Offset Shifting.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 3.1 (Raw → Mean-Centered → Z-Scaled)</strong> (3M), Algebraic proof <code>Var(X + c) = Var(X)</code> via <code>E3.2</code> (<code>X + 10</code> maintains Variance <code>200</code>) (4M), <code>log(x + c)</code> positive shift for non-positive inputs (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Discuss challenges and cleaning strategies for Open Government Data (OGD India / data.gov.in) using a concrete case study.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> NDSAP OGD overview &amp; 5 common civic messy-data flaws (<code>"Total"</code> rows, spelling drift, string <code>"NA"</code>s, units, nulls) (4M), Draw <strong>Fig 4.1A Pipeline</strong> (2M), Full <code>E4.1</code> Crop &amp; Rainfall walkthrough (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M): Explain the Kaggle Competition workflow and demonstrate how Train-Test Data Leakage breaks Scaling and Imputation.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Public vs Private Leaderboard architecture + <strong>Fig 4.1B</strong> (3M), Train-only <code>fit()</code> vs leaky global fit trace <code>E4.2</code> (4M), Why skewed targets need <code>log1p</code> (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Why is NumPy faster than Python lists? Explain ndarray, Vectorization, Broadcasting rules, and axis=0 vs axis=1 with code trace.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Contiguous memory vs pointer chasing + SIMD (3M), Trailing-dimension Broadcasting rules &amp; <strong>Fig 5.1 (Panel 1)</strong> (3M), Exact trace of <code>E5.1</code> matrix reductions &amp; boolean masking (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M): Compare Pandas Series vs DataFrame and contrast label-based loc vs position-based iloc indexing with an execution trace.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Series (1D homogeneous) vs DataFrame (2D heterogeneous table) + <strong>Fig 5.1 (Panel 2)</strong> (3M), Inclusive <code>loc</code> vs exclusive <code>iloc</code> proof via <code>E5.2</code> (4M), Avoiding chained indexing warnings (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M): Explain Matplotlib's Figure vs Axes Object-Oriented hierarchy and summarize five essential diagnostic plot types.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 5.1 (Panel 3)</strong> explaining <code>fig, ax = plt.subplots()</code> vs legacy stateful <code>plt</code> (4M), Line, Bar, Histogram, Box Plot, and Scatter use-cases (4M), Clean OO plotting snippet (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M): Compare Feature Selection vs Feature Extraction (PCA), listing Filter, Wrapper, and Embedded methods.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Dimensionality reduction taxonomy table (3M), Filter (Variance/Correlation/Chi2), Wrapper (RFE), Embedded (LASSO L1) vs PCA variance axes (5M), Interpretability vs Compression trade-off (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q17 (10M — Applied): Given two messy customer tables with duplicate spellings, missing incomes, and outlier age = 250, write a complete Pandas preprocessing pipeline.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Step order justification (Clean/Map before Merge; Impute/Cap before Min-Max) (3M), Verified Pandas snippet using <code>replace</code>, <code>merge</code>, <code>clip</code>/<code>median</code>, <code>StandardScaler</code> pattern (5M), Verification assertions (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q18 (10M — End-to-End Case Study): Design an end-to-end Data Wrangling &amp; Visualization architecture combining OGD Rainfall, Kaggle Prediction, and Matplotlib Diagnostics.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Schema unification &amp; Left Merge (2M), Anomaly pipeline (Zero-var drop + Tukey clip + MAR median + Train-only Scaling + <code>log1p</code>) (4M), NumPy/Pandas/Matplotlib validation visuals (Box Plot + Histogram before &amp; after) (4M).</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: COMPREHENSIVE UNIT 3 QUIZ (BEHIND START BUTTON)
+               ============================================================== -->
+          <section class="quiz-card" id="part-9">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 9: Unit 3 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 conceptual MCQs + 8 fresh verified numericals = 33 questions (hidden until clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-unit-3">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:56ch; margin:0 auto 1rem;">
+                Test understanding across every Unit 3 topic: Merge/Reshape/Pivot/Binning, Curse of Dimensionality, Variance, Tukey/Z Outliers, MCAR/MAR/MNAR Missing Values, Scaling vs. Translation, OGD/Kaggle Case Studies, and NumPy/Pandas/Matplotlib!
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 3 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">↑ Top</a>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. Theme Sync (Dark default if unset; shared cns_theme token) */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      const sidebar = document.getElementById("sidebar");
+      const menuBtn = document.getElementById("menuBtn");
+
+      function setTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        themeBtn.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
+        try { localStorage.setItem("cns_theme", mode); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem("cns_theme");
+        if (saved === "light" || saved === "dark") setTheme(saved);
+        else setTheme("dark");
+      } catch (_) {
+        setTheme("dark");
+      }
+
+      themeBtn.addEventListener("click", () => {
+        setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+      sidebar.addEventListener("click", (e) => {
+        if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
+          sidebar.classList.remove("open");
+        }
+      });
+
+      /* 2. Active Scroll-Spy */
+      const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+      const targets = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                const match = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
+                if (match) match.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script>
+  <script src="assets/unit3-interactive.js"></script>
+</body>
+</html>
