@@ -23,3 +23,27 @@
 | Part 10 | `#part-10` | 10-Mark Exam Question Bank (18 collapsible model scaffolds) | verified |
 | Part 11 | `#part-11` | Unit 1 Quiz (25 MCQs + 8 fresh numericals behind `"Start Quiz"`) | verified |
 | Registry & Docs | `index.html`, `subjects/dsa/index.html`, `README.md` | Registered strictly under IT branch (`subjects: ["cns", "dsa"]`) | verified |
+
+---
+
+# DSA Unit 2 — Build Progress & Syllabus Mapping
+
+**Subject:** Data Science and Analytics (DSA) — **IT Branch Only**
+**Unit:** Unit 2 — History, Taxonomy, Business Models, Reporting vs. Analysis, Collection, Variables & Design of Experiments
+**Syllabus:** History & Evolution of Data Science, Taxonomy. Objectives & Applications of Data Analytics. Data Driven Business Models and Challenges. Analysis vs Reporting. Data sources, data collection and feature extraction. Types of Variables, Design of experiments.
+**Target Files:** `subjects/dsa/unit-2.html` + `subjects/dsa/assets/unit2-interactive.js`
+
+| Part | Anchor | Syllabus Topics Covered | Status |
+|---|---|---|---|
+| Overview | `#unit-overview` | Syllabus mapping, teaching order, notation (NOIR, Z, TF-IDF) | verified |
+| Part 0 | `#part-0` | Prerequisite Refresher: Population vs Sample, Null/Alt Hypotheses (`E0`) | verified |
+| Part 1 | `#part-1` | History & Evolution (1962 Tukey → KDD → Cleveland → AI) + 4-Tier Taxonomy & Venn (`E1.1`–`E1.2`) | verified |
+| Part 2 | `#part-2` | Objectives, Domain Apps, 5 Data-Driven Business Models, Value Flywheel, GIGO/Bias/GDPR/DPDP (`E2.1`–`E2.2`) | verified |
+| Part 3 | `#part-3` | Reporting vs Analysis (Push vs Pull, Vanity Metric Trap, Segmented Funnel Diagnosis) (`E3.1`–`E3.2`) | verified |
+| Part 4 | `#part-4` | Data Sources (Internal/External, Primary/Secondary), Collection & Feature Extraction + TF-IDF (`E4.1`–`E4.2`) | verified |
+| Part 5 | `#part-5` | Types of Variables (Discrete/Continuous, NOIR Scales, Roles & Confounding / Simpson Paradox) (`E5.1`–`E5.2`) | verified |
+| Part 6 | `#part-6` | Design of Experiments (Fisher's 3 Pillars, CRD/RCBD/2ᵏ Factorial, α/β Power, Sample Size & Two-Prop Z-Test) (`E6.1`–`E6.2`) | verified |
+| Part 7 | `#part-7` | Printable Unit 2 Cheat Sheet & Verified Runnable Python Code | verified |
+| Part 8 | `#part-8` | 6 Practice Problems (`P1`–`P6`, answers hidden behind Reveal) | verified |
+| Part 9 | `#part-9` | 10-Mark Exam Question Bank (18 collapsible model scaffolds) | verified |
+| Part 10 | `#part-10` | Unit 2 Quiz (25 MCQs + 8 fresh verified numericals behind `"Start Quiz"`) | verified |

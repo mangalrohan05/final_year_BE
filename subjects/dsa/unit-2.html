@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Unit 2 — History, Taxonomy, Business Models, Reporting vs. Analysis, Collection, Variables &amp; DoE</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
+
+      --hero: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      --sidebar-w: 288px;
+      --topbar-h: 56px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+
+      --blue: #60a5fa;
+      --blue-bg: rgba(37, 99, 235, 0.14);
+      --blue-border: rgba(96, 165, 250, 0.35);
+
+      --teal: #2dd4bf;
+      --teal-bg: rgba(20, 184, 166, 0.13);
+      --teal-border: rgba(45, 212, 191, 0.3);
+
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(251, 191, 36, 0.3);
+
+      --green: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(52, 211, 153, 0.32);
+
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(248, 113, 113, 0.32);
+
+      --purple: #a78bfa;
+      --purple-bg: rgba(139, 92, 246, 0.14);
+      --purple-border: rgba(167, 139, 250, 0.35);
+
+      --hero: linear-gradient(135deg, #020617 0%, #172554 55%, #1e40af 100%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 20px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 0.55rem; line-height: 1.32; color: var(--text); }
+    p { margin: 0 0 0.85rem; color: var(--text-soft); }
+    ul, ol { margin: 0.35rem 0 1rem; padding-left: 1.45rem; color: var(--text-soft); }
+    li { margin-bottom: 0.45rem; }
+
+    code, .math {
+      font-family: var(--mono);
+      font-size: 0.89em;
+      background: var(--subtle);
+      color: var(--blue);
+      padding: 0.1rem 0.38rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .formula {
+      font-family: var(--mono);
+      font-size: 0.93rem;
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--blue-border);
+      border-left: 4px solid var(--blue);
+      padding: 0.85rem 1.05rem;
+      border-radius: 7px;
+      margin: 0.75rem 0 1rem;
+      overflow-x: auto;
+      line-height: 1.78;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8rem 0 1.25rem;
+      font-size: 0.91rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.56rem 0.76rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .table-scroll { overflow-x: auto; margin-bottom: 0.7rem; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      background: var(--hero);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.82rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: var(--blue); }
+    .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-primary:hover { background: var(--blue); filter: brightness(1.08); }
+    .menu-btn { display: none; }
+
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: var(--topbar-h);
+      bottom: 0;
+      left: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.9rem 2rem;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-group-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0.6rem 0.5rem 0.4rem;
+    }
+
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.4rem 0.62rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      margin-bottom: 0.12rem;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover { background: var(--subtle); color: var(--blue); }
+    .nav-link.active { background: var(--blue-bg); color: var(--blue); font-weight: 700; border-left-color: var(--blue); }
+    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.38rem; }
+
+    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.8rem 2rem 4.5rem; }
+    .container { max-width: 890px; margin: 0 auto; }
+
+    .crumb-bar {
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .unit-super-heading {
+      background: var(--hero);
+      color: #fff;
+      border-radius: 14px;
+      padding: 1.85rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .unit-label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .unit-super-heading h1 { color: #fff; font-size: clamp(1.48rem, 2.6vw, 2rem); margin-bottom: 0.45rem; }
+    .unit-super-heading p { color: rgba(248, 250, 252, 0.92); margin-bottom: 1rem; font-size: 0.95rem; }
+
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+    .jump-chip {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .jump-chip:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .topic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.7rem 1.85rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .topic-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.05rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .marks-note {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+    }
+
+    .topic h3 { font-size: 1.08rem; margin-top: 1.45rem; margin-bottom: 0.5rem; color: var(--text); }
+    .topic h4 { font-size: 0.98rem; margin-top: 1rem; margin-bottom: 0.35rem; color: var(--blue); }
+
+    .callout {
+      border-radius: 8px;
+      padding: 0.92rem 1.1rem;
+      margin: 0.95rem 0 1.15rem;
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+    }
+
+    .callout-head {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.3rem;
+    }
+
+    .simple-box { background: var(--teal-bg); border-color: var(--teal-border); border-left-color: var(--teal); }
+    .simple-box .callout-head { color: var(--teal); }
+    .def-box, .remember-box { background: var(--purple-bg); border-color: var(--purple-border); border-left-color: var(--purple); }
+    .def-box .callout-head, .remember-box .callout-head { color: var(--purple); }
+    .exam-box { background: var(--amber-bg); border-color: var(--amber-border); border-left-color: var(--amber); }
+    .exam-box .callout-head { color: var(--amber); }
+    .mistake-box { background: var(--red-bg); border-color: var(--red-border); border-left-color: var(--red); }
+    .mistake-box .callout-head { color: var(--red); }
+    .check-box { background: var(--green-bg); border-color: var(--green-border); border-left-color: var(--green); }
+    .check-box .callout-head { color: var(--green); }
+
+    .diagram {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem;
+      margin: 0.95rem 0 1.2rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram svg {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 0.35rem;
+    }
+
+    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.45rem; font-weight: 600; }
+
+    details.solved-box {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 1.15rem 0;
+    }
+
+    details.solved-box summary.solved-head {
+      font-weight: 800;
+      color: var(--blue);
+      font-size: 0.98rem;
+      cursor: pointer;
+      list-style-position: inside;
+      margin-bottom: 0.55rem;
+    }
+
+    .solved-problem {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.78rem 0.98rem;
+      margin: 0.55rem 0 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .step {
+      margin-bottom: 0.75rem;
+      padding-left: 0.88rem;
+      border-left: 2px solid var(--blue-border);
+      line-height: 1.82;
+    }
+
+    .step-line { display: block; margin: 0.22rem 0; }
+
+    .final-ans {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.95rem;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: 7px;
+      font-weight: 700;
+      color: var(--green);
+      line-height: 1.8;
+    }
+
+    .code-wrap {
+      position: relative;
+      margin: 0.8rem 0 1.1rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.38rem 0.8rem;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      color: #93c5fd;
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+    .cheat-card { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.9rem 1.05rem; font-size: 0.89rem; }
+    .cheat-card h4 { margin-top: 0; font-size: 0.95rem; color: var(--blue); }
+
+    .practice-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 1rem 1.15rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .practice-ans { display: none; margin-top: 0.7rem; padding: 0.75rem 0.9rem; background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 7px; font-size: 0.92rem; }
+    .practice-ans.is-revealed { display: block; }
+
+    details.scaffold-card { border: 1px solid var(--border-strong); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.85rem; background: var(--bg); }
+    details.scaffold-card summary { font-weight: 800; color: var(--text); cursor: pointer; font-size: 0.98rem; }
+    .scaffold-list { margin: 0.6rem 0 0; padding-left: 1.35rem; font-size: 0.92rem; }
+
+    .quiz-card { background: var(--surface); border: 2px solid var(--blue-border); border-radius: 12px; padding: 1.65rem 1.8rem; margin-top: 2rem; }
+    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.85rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
+    .score-badge { font-family: var(--mono); font-weight: 800; font-size: 0.88rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .quiz-start-panel { text-align: center; padding: 2rem 1.25rem; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 10px; }
+    .is-hidden { display: none !important; }
+    .q-block { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.1rem; margin-bottom: 1rem; background: var(--bg); }
+    .q-block.is-right { background: var(--green-bg); border-color: var(--green-border); }
+    .q-block.is-wrong { background: var(--red-bg); border-color: var(--red-border); }
+    .q-text { font-weight: 700; margin-bottom: 0.65rem; color: var(--text); }
+    .q-opts { display: flex; flex-direction: column; gap: 0.4rem; }
+    .q-opt { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.48rem 0.7rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+    .q-opt:hover { border-color: var(--blue); }
+    .q-opt input { margin-top: 0.25rem; accent-color: var(--blue); }
+    .q-input { width: 230px; max-width: 100%; padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 0.95rem; }
+    .q-hint { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; background: var(--amber-bg); border: 1px solid var(--amber-border); font-size: 0.87rem; display: none; }
+    .q-hint.show { display: block; }
+    .q-feedback { margin-top: 0.65rem; padding: 0.6rem 0.8rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 0.9rem; display: none; }
+    .q-feedback.show { display: block; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+
+    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+    @media (max-width: 920px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
+      .content { margin-left: 0; padding: 1.2rem 1rem 4rem; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump, .crumb-bar, .quiz-start-panel { display: none !important; }
+      .content { margin-left: 0; padding: 0; }
+      .container { max-width: 100%; }
+      .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topic, details.solved-box, .quiz-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">☰ Parts</button>
+      <a href="../../index.html#branch/it" class="btn">← Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">DSA</span>
+        <span>Data Science &amp; Analytics (IT)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">☀️ Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 2 Table of Contents">
+      <div class="nav-group-title">Unit 2 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 2 Overview &amp; Roadmap</a></li>
+        <li><a class="nav-link" href="#part-0">Part 0: Prerequisite Refresher</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: History, Evolution &amp; Taxonomy</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: Business Models &amp; Challenges</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: Reporting vs. Analysis</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: Sources, Collection &amp; Features</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: Types of Variables (NOIR)</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: Design of Experiments (A/B &amp; DoE)</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Unit 2 Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: Practice Problems</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: 10-Mark Exam Bank (18 Qs)</a></li>
+        <li><a class="nav-link" href="#part-10">Part 10: Unit 2 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>›</span>
+            <a href="../../index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>›</span>
+            <a href="index.html?branch=it" style="color:var(--blue); text-decoration:none; font-weight:600;">DSA</a>
+            <span>›</span>
+            <strong style="color:var(--text);">Unit 2</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" href="unit-1.html?branch=it">U1: Data &amp; Storage</a>
+            <a class="btn btn-primary" href="unit-2.html?branch=it">U2: Business, Sources &amp; DoE</a>
+            <a class="btn" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="unit-2">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 2 • DATA SCIENCE FOUNDATIONS, BUSINESS VALUE, DATA COLLECTION, VARIABLES &amp; EXPERIMENTS</span>
+            <h1>History, Taxonomy, Business Models, Analysis vs. Reporting, Sources, Feature Extraction, Variables &amp; Design of Experiments</h1>
+            <p>
+              <strong>Unit 2 Syllabus:</strong> History &amp; Evolution of Data Science, Taxonomy. Objectives &amp; Applications of Data Analytics. Data Driven Business Models and Challenges. Analysis vs Reporting. Data sources, data collection and feature extraction. Types of Variables, Design of experiments.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-0">P0: Bridge</a>
+              <a class="jump-chip" href="#part-1">P1: History/Taxonomy</a>
+              <a class="jump-chip" href="#part-2">P2: Business/Risks</a>
+              <a class="jump-chip" href="#part-3">P3: Report vs Analysis</a>
+              <a class="jump-chip" href="#part-4">P4: Sources/Features</a>
+              <a class="jump-chip" href="#part-5">P5: Variables</a>
+              <a class="jump-chip" href="#part-6">P6: Experiments</a>
+              <a class="jump-chip" href="#part-7">P7: Cheat Sheet</a>
+              <a class="jump-chip" href="#part-8">P8: Practice</a>
+              <a class="jump-chip" href="#part-9">P9: Exam Bank</a>
+              <a class="jump-chip" href="#part-10">P10: Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit Overview, Syllabus Mapping &amp; Consistent Notation</span>
+              <div class="title-meta">
+                <span class="marks-note">Concept + Statistical Experiments</span>
+              </div>
+            </div>
+
+            <div class="callout simple-box">
+              <span class="callout-head">How Unit 2 Fits Together (Simple Story)</span>
+              Unit 1 covered how computers save bytes, numbers, and files onto disks. Now Unit 2 tackles the human and business questions: <strong>How did the field of Data Science grow up</strong> (Part 1), <strong>why do companies spend millions building data teams</strong> (Part 2), <strong>what separates printing a daily report from solving a mystery with analysis</strong> (Part 3), <strong>where raw data comes from and how messy text/timestamps turn into clean model inputs called features</strong> (Part 4), <strong>what types of columns/variables exist so math doesn't break</strong> (Part 5), and finally, <strong>how companies run fair scientific tests—like A/B tests—to prove whether a new idea truly caused a win</strong> (Part 6).
+            </div>
+
+            <h3>Syllabus-to-Part Mapping &amp; Teaching Order</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Topic Covered</th><th>Syllabus Mapping</th><th>Examples</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 0</strong></td><td>Prerequisite Refresher (linking Unit 1 encoding/stats + Population vs. Sample + Hypotheses)</td><td>Foundation bridge</td><td><code>E0</code></td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>History &amp; Evolution (Tukey → KDD → Cleveland → Big Data/AI) + Taxonomy (4 Analytics Levels &amp; Venn Roles)</td><td>History &amp; Evolution of DS, Taxonomy</td><td><code>E1.1</code>, <code>E1.2</code></td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Objectives, Industry Applications, 5 Data-Driven Business Models, Data Monetization &amp; Ethical/Quality Challenges</td><td>Objectives, Applications, Data-Driven Business Models &amp; Challenges</td><td><code>E2.1</code>, <code>E2.2</code></td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>Reporting vs. Analysis (Speedometer vs. Mechanic analogy, Dashboards, KPI traps, Funnel diagnosis)</td><td>Analysis vs Reporting</td><td><code>E3.1</code>, <code>E3.2</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Internal/External/Primary/Secondary Sources, APIs/Scraping/Sensors/Surveys &amp; Feature Extraction (Temporal, Ratio, BoW, TF-IDF)</td><td>Data sources, collection &amp; feature extraction</td><td><code>E4.1</code>, <code>E4.2</code></td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Quantitative/Qualitative, Discrete/Continuous, Stevens' 4 NOIR Scales, Predictor/Target/Confounding Variables &amp; Simpson Trap</td><td>Types of Variables</td><td><code>E5.1</code>, <code>E5.2</code></td></tr>
+                  <tr><td><strong>Part 6</strong></td><td>Design of Experiments: Randomization, Replication, Blocking, A/B Testing, Hypotheses, α/β Power, Sample Size &amp; 2ᵏ Factorial</td><td>Design of experiments</td><td><code>E6.1</code>, <code>E6.2</code></td></tr>
+                  <tr><td><strong>Parts 7–10</strong></td><td>Cheat Sheet, Verified Python Reference, 6 Practice Problems, 18 Exam Scaffolds &amp; 33-Q Quiz</td><td>Revision &amp; 10-Mark Exam Practice</td><td><code>P1–P6</code>, <code>Q1–Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout remember-box">
+              <span class="callout-head">Standard Symbols Used Throughout Unit 2</span>
+              <span class="step-line">• <strong>NOIR Scales:</strong> Nominal, Ordinal, Interval, Ratio (Stevens' 4 measurement levels).</span>
+              <span class="step-line">• <strong>Population vs. Sample:</strong> Whole group Mean <code>μ</code> &amp; Std Dev <code>σ</code> vs. tested sample Mean <code>x̄</code>, proportion <code>p̂</code>, and sample size <code>n</code>.</span>
+              <span class="step-line">• <strong>Experiment Testing:</strong> Null hypothesis <code>H₀</code> ("no effect"), Alternative <code>H₁</code> ("real change"), Type I false-alarm limit <code>α = 0.05</code> (critical <code>Z = 1.96</code>), Type II miss rate <code>β = 0.20</code> (Power <code>1−β = 80%</code>, <code>Z = 0.84</code>), Minimum Detectable Effect <code>Δ</code>.</span>
+              <span class="step-line">• <strong>TF-IDF Text Score:</strong> <code>TF(t, d) × log₁₀(N / df(t))</code> where <code>N</code> = total documents and <code>df(t)</code> = documents containing word <code>t</code>.</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 0: PREREQUISITE REFRESHER
+               ============================================================== -->
+          <article class="topic" id="part-0">
+            <div class="topic-title">
+              <span>Part 0: Prerequisite Refresher (Connecting Unit 1 Storage to Unit 2 Decisions)</span>
+              <div class="title-meta">
+                <span class="marks-note">Bridge From Unit 1 (E0)</span>
+              </div>
+            </div>
+
+            <div class="callout simple-box">
+              <span class="callout-head">Plain-English Bridge</span>
+              Suppose a college has 10,000 students, and a survey asks just <code>200</code> randomly picked students about cafeteria food. Those <code>10,000</code> students are the whole <strong>Population</strong>; the <code>200</code> surveyed students are the <strong>Sample</strong>. Before running fancy machine learning or claiming a new menu worked, Unit 2 relies on Unit 1's clean aggregations (<code>Mean</code>, <code>Median</code>, <code>Variance</code>) and categorical encodings (One-Hot vs. Ordinal) while testing whether differences in a small sample represent real truth or just lucky coin flips!
+            </div>
+
+            <div class="callout remember-box">
+              <span class="callout-head">Quick Links Back to Unit 1</span>
+              <span class="step-line">• <a href="unit-1.html#part-6" style="color:var(--blue); font-weight:700;">Unit 1 Part 6 (CSV, JSON &amp; Parquet):</a> Internal company logs (JSON/CSV) and external Open Government data arrive in these exact formats during Unit 2 Data Collection.</span>
+              <span class="step-line">• <a href="unit-1.html#part-7" style="color:var(--blue); font-weight:700;">Unit 1 Part 7 (Feature Encoding &amp; GroupBy Aggregation):</a> Unit 2's Variable Types (NOIR) explain <em>why</em> a Mean works on Ratio numbers whereas Nominal names strictly require Mode counting or One-Hot encoding!</span>
+            </div>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E0 — Separating Population Truth, Sample Clues, and Random Luck</summary>
+              <div class="solved-problem">
+                <strong>Scenario:</strong> An app team flips a fair digital coin 10 times for Version A vs Version B and sees Version B get 6 heads out of 10 (60%) vs Version A getting 4 heads out of 10 (40%). Should the CEO declare Version B a 50% winner immediately?
+              </div>
+              <div class="step">
+                <strong>Concepts Applied:</strong> Population vs Sample, Sampling Variability, and Null Hypothesis <code>H₀</code>.<br />
+                <strong>Stepwise Reasoning:</strong>
+                <span class="step-line">1. With only <code>n = 10</code> trials, flipping 6 heads out of 10 on a completely fair 50/50 coin happens over 20% of the time purely by luck!</span>
+                <span class="step-line">2. <strong>Null Hypothesis (<code>H₀</code>):</strong> Starts skeptical—"Both Version A and Version B perform identically; the 60% vs 40% difference is just random noise."</span>
+                <span class="step-line">3. To beat luck reliably before spending engineering money, Part 6 teaches how to calculate the proper <strong>Sample Size</strong> (usually hundreds or thousands of visitors) and test statistical significance!</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: NEVER launch business changes on tiny unverified samples—use Design of Experiments to beat random noise!</div>
+                <div>Check: Links directly to Part 6 Hypothesis Testing &amp; Sample Size ✓</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: HISTORY, EVOLUTION & TAXONOMY OF DATA SCIENCE
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: History, Evolution &amp; Taxonomy of Data Science</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: History, Evolution &amp; Taxonomy</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Think about how navigation evolved: centuries ago, sailors marked sightings on paper maps (<strong>Statistics &amp; Early Data</strong>); later, cars got odometers showing current speed (<strong>Business Intelligence / Descriptive</strong>); then mechanics diagnosed engine check-lights (<strong>Diagnostic</strong>); modern GPS predicts traffic jams 20 minutes ahead (<strong>Predictive</strong>); and finally suggests "Take Exit 4 now to save 12 minutes!" (<strong>Prescriptive</strong>). <strong>Data Science</strong> didn't appear overnight—it was born when classic Statistics teamed up with Computer Science and Domain Expertise!
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Data Science:</strong> An interdisciplinary field combining mathematics/statistics, computer programming, and real-world domain knowledge to extract meaningful patterns, forecasts, and actionable decisions from structured and unstructured data.</span>
+              <span class="step-line">• <strong>Taxonomy of Data Analytics (4 Maturity Levels):</strong> Classifying analytics by difficulty and business value into four stages: <strong>Descriptive</strong> (past facts), <strong>Diagnostic</strong> (root causes), <strong>Predictive</strong> (future probabilities), and <strong>Prescriptive</strong> (best recommended action).</span>
+              <span class="step-line">• <strong>Knowledge Discovery in Databases (KDD / Data Mining):</strong> 1990s milestone focused on using computer algorithms to automatically uncover hidden patterns inside huge corporate databases.</span>
+            </div>
+
+            <h3>3. Timeline Milestones &amp; Analytics Maturity Taxonomy Table</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Era / Milestone</th><th>Key Person / Technology</th><th>What Changed in History</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1962 — Data Analysis</strong></td><td>John Tukey (<em>"The Future of Data Analysis"</em>)</td><td>Urged statisticians to leave pure ivory-tower proofs and explore real messy datasets with computers &amp; charts (coined Box Plot!).</td></tr>
+                  <tr><td><strong>1974–1989 — Databases &amp; KDD</strong></td><td>Peter Naur / Gregory Piatetsky-Shapiro</td><td>Naur coined "Data Science" in 1974; 1989 saw KDD workshops launching automated <strong>Data Mining</strong> over SQL tables.</td></tr>
+                  <tr><td><strong>2001 — Modern Field Named</strong></td><td>William S. Cleveland</td><td>Published an action plan formally defining <strong>Data Science</strong> as blending Computer Science computing power with classic Statistics.</td></tr>
+                  <tr><td><strong>2006–2012 — Big Data Era</strong></td><td>Hadoop, Spark, Drew Conway Venn, <em>HBR "Sexiest Job"</em></td><td>Cheap web/smartphone logs flooded companies with <strong>3Vs (Volume, Velocity, Variety)</strong>; companies needed hybrid coders+statisticians.</td></tr>
+                  <tr><td><strong>2015–Present — Cloud, DL &amp; GenAI</strong></td><td>GPUs, TensorFlow/PyTorch, LLMs &amp; Lakehouses</td><td>Shift from counting clicks to deep neural vision/language models and real-time cloud streaming analytics.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Analytics Stage</th><th>Core Question Answered</th><th>Common Tools / Methods</th><th>Everyday Example</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. Descriptive</strong></td><td><em>What happened?</em></td><td>Means, sums, pie/bar charts, SQL dashboards</td><td>"Monthly sales fell by 15% in June."</td></tr>
+                  <tr><td><strong>2. Diagnostic</strong></td><td><em>Why did it happen?</em></td><td>Drill-downs, correlation, A/B root-cause analysis</td><td>"Sales fell only on mobile checkout after a buggy app update."</td></tr>
+                  <tr><td><strong>3. Predictive</strong></td><td><em>What will happen next?</em></td><td>Regression, classification, time-series forecasting</td><td>"These 800 customers have an 85% risk of canceling next month."</td></tr>
+                  <tr><td><strong>4. Prescriptive</strong></td><td><em>What action should be taken?</em></td><td>Optimization, simulation, reinforcement learning, business rules</td><td>"Send a 15% discount coupon ONLY to medium-risk users to save max profit!"</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagrams: Data Science Venn Pillars &amp; Four-Stage Maturity Staircase</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 210" width="760" height="210" role="img" aria-label="Data Science Venn Diagram and 4-Stage Analytics Taxonomy Staircase" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left: Data Science 3 Pillars -->
+                <rect x="14" y="14" width="330" height="182" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="179" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">A. Data Science Taxonomy (Three Pillars)</text>
+                <circle cx="145" cy="95" r="48" fill="rgba(29,78,216,0.16)" stroke="#1d4ed8" stroke-width="1.8"/>
+                <circle cx="215" cy="95" r="48" fill="rgba(15,118,110,0.16)" stroke="#0f766e" stroke-width="1.8"/>
+                <circle cx="180" cy="142" r="48" fill="rgba(180,83,9,0.16)" stroke="#b45309" stroke-width="1.8"/>
+                <text x="115" y="80" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">Hacking / CS</text>
+                <text x="115" y="93" text-anchor="middle" font-size="8.8" fill="#334155">(Code, SQL, Pipelines)</text>
+                <text x="245" y="80" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">Math &amp; Stats</text>
+                <text x="245" y="93" text-anchor="middle" font-size="8.8" fill="#334155">(Probability, Models)</text>
+                <text x="180" y="168" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Domain Expertise</text>
+                <text x="180" y="180" text-anchor="middle" font-size="8.8" fill="#334155">(Business / Medical context)</text>
+                <text x="180" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">DATA</text>
+                <text x="180" y="126" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">SCIENCE</text>
+
+                <!-- Right: 4-Stage Staircase -->
+                <rect x="360" y="14" width="386" height="182" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="553" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">B. Four-Level Analytics Staircase (Value ↑ / Complexity ↑)</text>
+                <rect x="376" y="146" width="120" height="36" rx="5" fill="#ffffff" stroke="#64748b"/><text x="436" y="163" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">1. Descriptive</text><text x="436" y="176" text-anchor="middle" font-size="8.8" fill="#475569">What happened?</text>
+                <rect x="446" y="114" width="124" height="36" rx="5" fill="#fef3c7" stroke="#b45309"/><text x="508" y="131" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">2. Diagnostic</text><text x="508" y="144" text-anchor="middle" font-size="8.8" fill="#475569">Why did it happen?</text>
+                <rect x="520" y="80" width="126" height="36" rx="5" fill="#ccfbf1" stroke="#0f766e"/><text x="583" y="97" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">3. Predictive</text><text x="583" y="110" text-anchor="middle" font-size="8.8" fill="#475569">What happens next?</text>
+                <rect x="596" y="46" width="136" height="38" rx="5" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/><text x="664" y="63" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">4. Prescriptive</text><text x="664" y="76" text-anchor="middle" font-size="8.8" fill="#047857">What action to take?</text>
+              </svg>
+              <div class="diagram-caption">Fig 1.1 — Drew Conway's Three Pillars of Data Science (left) and the 4-Tier Analytics Maturity Taxonomy staircase (right).</div>
+            </div>
+
+            <h3>5. Comparing Sister Fields Inside the Taxonomy</h3>
+            <ol>
+              <li><strong>Business Intelligence (BI):</strong> Focuses mostly on <em>past and present</em> KPIs (Descriptive/Diagnostic dashboards using SQL).</li>
+              <li><strong>Data Analytics:</strong> Queries historical and live data to answer focused business questions and build visual/statistical insights.</li>
+              <li><strong>Machine Learning (ML) &amp; AI:</strong> Subset focused on writing algorithms (Regression, Trees, Neural Nets) that learn predictive rules straight from examples without hard-coded <code>if/else</code> rules.</li>
+              <li><strong>Data Engineering (Unit 5 preview):</strong> Builds the plumbing pipelines so data arrives clean, fast, and reliable for Analysts &amp; Data Scientists.</li>
+            </ol>
+
+            <h3>6. Rule &amp; Formula Block</h3>
+            <div class="formula">
+              Data Science = Computer Science (Scale &amp; Code) + Statistics (Uncertainty) + Domain Context (Meaning)<br />
+              Analytics Progression: Descriptive (Past) → Diagnostic (Why) → Predictive (Future Prob.) → Prescriptive (Optimal Action)<br /><br />
+              <strong>In Simple Words:</strong> Coding without Statistics creates buggy, fooled charts ("Danger Zone" in Conway's Venn); Statistics without Business Context solves irrelevant problems. All 3 pillars together produce trustworthy impact!
+            </div>
+
+            <h3>7. Solved Examples (E1.1 – E1.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E1.1 — Classifying Four Real Hospital Questions Into the 4-Stage Analytics Taxonomy</summary>
+              <div class="solved-problem"><strong>Scenario:</strong> A hospital analytics team asks four questions. Classify each into Descriptive, Diagnostic, Predictive, or Prescriptive analytics: (a) "How many ER patients arrived last Friday?" (b) "Why did ER wait times jump by 40 minutes in Ward B?" (c) "Which diabetic patients face high readmission risk within 30 days?" (d) "Exactly how many extra nurses should we schedule per shift on rainy Fridays to keep waits under 15 minutes?"</div>
+              <div class="step">
+                <strong>Stepwise Reasoning:</strong>
+                <span class="step-line">• <strong>(a) Patient count last Friday → <code>Descriptive</code>:</strong> Simply summarizes what already happened using counts.</span>
+                <span class="step-line">• <strong>(b) Why Ward B wait time spiked → <code>Diagnostic</code>:</strong> Hunts for root causes (e.g., an understaffed X-ray lab bottleneck).</span>
+                <span class="step-line">• <strong>(c) 30-day readmission risk → <code>Predictive</code>:</strong> Uses historical medical patterns to estimate future probability per patient.</span>
+                <span class="step-line">• <strong>(d) Optimal nurse shift roster → <code>Prescriptive</code>:</strong> Optimizes staffing constraints automatically to recommend the best concrete decision!</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: (a) Descriptive | (b) Diagnostic | (c) Predictive | (d) Prescriptive</div>
+                <div>Verification: Escalates cleanly from Past fact → Root Cause → Future Forecast → Optimal Action ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E1.2 — Why Statistics Alone Needed Computer Science (Evolution Case)</summary>
+              <div class="solved-problem"><strong>Scenario:</strong> Compare how a 1960s bank assessed loan risk on 500 local customers versus how a 2025 fintech app scores 5 million mobile loan requests daily in under 200 milliseconds.</div>
+              <div class="step">
+                <strong>Stepwise Reasoning:</strong>
+                <span class="step-line">1. <strong>Classical Statistics Era (Pre-1990s):</strong> Clean 500-row sample spreadsheets analyzed manually via hand calculators or SAS batch jobs—focused on tight probability assumptions.</span>
+                <span class="step-line">2. <strong>KDD / Big Data Transition:</strong> Millions of unstructured app taps, merchant logs, and GPS time series broke single-machine spreadsheets (Volume &amp; Velocity).</span>
+                <span class="step-line">3. <strong>Modern Data Science Synthesis:</strong> Combines automated distributed pipelines (CS) + calibrated statistical scoring (Math) + fraud regulations (Domain) running live!</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: Modern Data Science exists because volume, speed, and unstructured text/sensors require software automation alongside statistical rigor</div>
+                <div>Check: Illustrates Tukey → KDD → Cleveland → Big Data evolution ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 1)</span>
+              Expect 10 marks split between: (1) Evolution timeline (Tukey 1962, KDD 1990s, Cleveland 2001, Big Data 3Vs), and (2) Drawing <strong>Fig 1.1 (Venn + 4-Tier Analytics Staircase)</strong> with one consistent industry scenario (e.g., Retail or Healthcare) traced across all 4 stages!
+            </div>
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistake</span>
+              Mixing up <strong>Predictive</strong> vs. <strong>Prescriptive</strong>: forecasting *"Customer A has a 70% chance of leaving"* is only <strong>Predictive</strong>; turning that forecast into *"Give Customer A a ₹200 retention voucher (cost-effective), NOT Customer B (already loyal)"* is <strong>Prescriptive</strong>!
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: OBJECTIVES, APPLICATIONS, BUSINESS MODELS & CHALLENGES
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: Objectives, Applications, Data-Driven Business Models &amp; Challenges</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Business Models &amp; Challenges</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Collecting gigabytes of data without a business goal is like hoarding thousands of receipts in a basement—expensive and useless! Smart companies flip data into money in clever ways: some sell weather insights straight to airlines (<strong>Data-as-a-Service</strong>), others give away free email or maps to learn shopping tastes (<strong>Freemium/Ads</strong>), and ride-sharing apps get better for riders AND drivers simultaneously (<strong>Data Network Effect</strong>). Yet chasing data blindly hits serious speed bumps: messy broken spreadsheets, unfair AI bias, and strict privacy laws!
+            </div>
+
+            <h3>2. Formal Definitions &amp; Five Core Business Models</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Core Objectives of Data Analytics:</strong> Using empirical evidence to (1) reduce operational cost/waste, (2) accelerate smarter decisions, (3) grow revenue via personalization/pricing, (4) detect fraud &amp; risk early, and (5) automate repetitive decisions.</span>
+              <span class="step-line">• <strong>Data-Driven Business Model (DDBM):</strong> A business strategy where collecting, analyzing, and acting upon data forms the primary engine creating customer value and revenue—not merely an afterthought.</span>
+              <span class="step-line">• <strong>Data Network Effect (Flywheel):</strong> Self-reinforcing loop where more active users generate richer training data, improving model predictions, which attracts even more users!</span>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Data-Driven Business Model</th><th>How Data Generates Revenue</th><th>Real-World Examples</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. Direct Data Monetization (DaaS)</strong></td><td>Packaging cleaned, anonymized insights/feeds and selling API subscriptions directly.</td><td>Weather feeds, Bloomberg financial terminals, Dun &amp; Bradstreet</td></tr>
+                  <tr><td><strong>2. Freemium &amp; Ad-Targeting</strong></td><td>Free software attracts millions; user click/interest profiles power ultra-targeted ad auctions.</td><td>Google Search, YouTube, Meta / Instagram</td></tr>
+                  <tr><td><strong>3. Hyper-Personalized Subscription</strong></td><td>Recommendation models keep monthly subscribers hooked (cutting churn dramatically).</td><td>Netflix movie rankings, Spotify Discover Weekly</td></tr>
+                  <tr><td><strong>4. Two-Sided Platform + Dynamic Pricing</strong></td><td>Real-time supply/demand ML matches buyers &amp; sellers and adjusts surge pricing dynamically.</td><td>Uber, Swiggy/Zomato, Amazon Marketplace</td></tr>
+                  <tr><td><strong>5. Smart Products / Predictive Maintenance</strong></td><td>Embedded IoT sensors predict part failure before breakdown, selling "uptime guarantees" instead of just hardware.</td><td>Rolls-Royce jet engines ("Power-by-the-Hour"), John Deere smart tractors</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>3. Major Applications &amp; Key Challenges Table</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Domain Application</th><th>What Analytics Solves</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Healthcare &amp; Pharma</strong></td><td>Predicting ICU sepsis hours early, flagging anomalies on X-rays, accelerating drug trials.</td></tr>
+                  <tr><td><strong>Banking &amp; FinTech</strong></td><td>Catching stolen-card swipes in &lt;50 ms, automated credit-scoring for thin-file borrowers.</td></tr>
+                  <tr><td><strong>E-Commerce &amp; Retail</strong></td><td>Market-basket bundling ("bread + butter"), inventory warehouse routing, churn prevention.</td></tr>
+                  <tr><td><strong>Manufacturing &amp; Energy</strong></td><td>Grid load forecasting, predicting wind turbine gearbox failure weeks before breakdown.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Challenge Area</th><th>What Goes Wrong in Real Projects</th><th>Practical Mitigation</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Data Quality (GIGO)</strong></td><td><em>Garbage-In, Garbage-Out</em>: duplicates, missing dates, mismatched currencies poison predictions.</td><td>Automated schema validation &amp; data cleaning pipelines (Unit 3)</td></tr>
+                  <tr><td><strong>Data Silos &amp; Legacy Tech</strong></td><td>Sales CSVs, factory sensors, and HR databases sit isolated in incompatible departments.</td><td>Unified cloud Data Lakehouse &amp; ETL governance (Unit 5)</td></tr>
+                  <tr><td><strong>Privacy &amp; Legal Compliance</strong></td><td>Unauthorized tracking or data leaks violate <strong>GDPR (EU)</strong> and <strong>DPDP Act (India 2023)</strong>, bringing massive fines.</td><td>Consent banners, data minimization, PII masking/encryption (CNS)</td></tr>
+                  <tr><td><strong>Algorithmic Bias &amp; Black-Box Ethics</strong></td><td>Training on biased past hiring/loan data repeats unfair discrimination automatically at scale!</td><td>Fairness audits, diverse training checks, Explainable AI (SHAP/LIME)</td></tr>
+                  <tr><td><strong>ROI Uncertainty &amp; Talent Gap</strong></td><td>Building an expensive ML model nobody in business actually trusts or deploys into workflow.</td><td>Start small with clear ROI metrics &amp; cross-functional domain teams</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagram: Data-Driven Value Flywheel vs. Key Challenges</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 190" width="760" height="190" role="img" aria-label="Data-Driven Value Flywheel and Governance Guardrails" xmlns="http://www.w3.org/2000/svg">
+                <defs><marker id="arrFly" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/></marker></defs>
+                <rect x="14" y="14" width="732" height="162" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="380" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">The Data Network Effect Flywheel &amp; Governance Guardrails</text>
+
+                <rect x="34" y="54" width="142" height="52" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/><text x="105" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">1. More Users</text><text x="105" y="93" text-anchor="middle" font-size="9.5" fill="#334155">Clicks, orders, sensors</text>
+                <line x1="176" y1="80" x2="210" y2="80" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrFly)"/>
+
+                <rect x="214" y="54" width="146" height="52" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/><text x="287" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">2. Richer Data</text><text x="287" y="93" text-anchor="middle" font-size="9.5" fill="#334155">Cleaned &amp; curated</text>
+                <line x1="360" y1="80" x2="394" y2="80" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrFly)"/>
+
+                <rect x="398" y="54" width="150" height="52" rx="7" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/><text x="473" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">3. Smarter Models</text><text x="473" y="93" text-anchor="middle" font-size="9.5" fill="#334155">Accurate predictions</text>
+                <line x1="548" y1="80" x2="582" y2="80" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrFly)"/>
+
+                <rect x="586" y="54" width="142" height="52" rx="7" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/><text x="657" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">4. Better Value</text><text x="657" y="93" text-anchor="middle" font-size="9.5" fill="#065f46">Drives revenue &amp; loyalty</text>
+
+                <rect x="34" y="124" width="694" height="38" rx="6" fill="#fef2f2" stroke="#b91c1c"/>
+                <text x="380" y="147" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c">Guardrails Blocking Collapse: Quality Checks (Anti-GIGO)  •  Break Silos  •  Audit Bias  •  Privacy Laws (GDPR / India DPDP)</text>
+              </svg>
+              <div class="diagram-caption">Fig 2.1 — How Data Network Effects compound business value alongside the 4 governance barriers teams must actively manage.</div>
+            </div>
+
+            <h3>6. Business Value Formula Block</h3>
+            <div class="formula">
+              Net Annual Benefit = Annual Savings / Extra Profit − (Infrastructure + Engineering + Ops Cost)<br />
+              Analytics ROI (%) = (Net Annual Benefit / Total Project Cost) × 100%<br /><br />
+              <strong>In Simple Words:</strong> Data projects are investments, not art projects—if a model costs USD 24,000/yr to run and brings back USD 72,000/yr by saving 500 subscribers each month, Net Profit = USD 48,000 and ROI = <strong>200%</strong>!
+            </div>
+
+            <h3>7. Solved Examples (E2.1 – E2.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E2.1 — Business Value Numerical: Measuring Churn-Analytics ROI</summary>
+              <div class="solved-problem"><strong>Given:</strong> A music app has <code>50,000</code> paid subscribers (average gross profit <code>USD 12/month</code> per subscriber). Deploying a predictive churn-warning model lowers monthly churn from <code>5%</code> down to <code>4%</code> (a 1 percentage point improvement), while costing <code>USD 24,000/year</code> for cloud servers, engineers, and retention vouchers. Calculate annual Net Benefit and ROI%.</div>
+              <div class="step">
+                <strong>Formula:</strong> <code>ROI = (Net Gain / Total Cost) × 100%</code>.<br />
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. Monthly saved subscribers: <code>50,000 × (0.05 − 0.04) = 50,000 × 0.01 = <strong>500 subscribers/month</strong></code>.</span>
+                <span class="step-line">2. Gross profit saved per month: <code>500 × USD 12 = USD 6,000/month</code>.</span>
+                <span class="step-line">3. Gross profit saved per year (12 months): <code>USD 6,000 × 12 = <strong>USD 72,000/year</strong></code>.</span>
+                <span class="step-line">4. Subtract total annual project cost: <code>Net Gain = USD 72,000 − USD 24,000 = <strong>USD 48,000/year</strong></code>.</span>
+                <span class="step-line">5. Calculate ROI: <code>(USD 48,000 / USD 24,000) × 100% = <strong>200%</strong></code> (every USD 1 spent returns USD 2 in net profit!).</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Saved 500 subs/mo | Gross Benefit USD 72,000/yr | Net Gain USD 48,000/yr | ROI = 200%</div>
+                <div>Verification: (72000 - 24000) / 24000 * 100 = 200.0% ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E2.2 — Diagnosing Business Model &amp; Ethical Challenges in Smart Health Insurance</summary>
+              <div class="solved-problem"><strong>Scenario:</strong> An insurer gives customers free fitness smartwatches ("Step &amp; Heart-Rate Tracker") and offers lower premiums to users hitting 8,000 daily steps—while selling aggregated city walking trends to sneaker advertisers. Identify the Data-Driven Business Models used AND two serious challenges/risks.</div>
+              <div class="step">
+                <strong>Stepwise Reasoning:</strong>
+                <span class="step-line">1. <strong>Business Models Combined:</strong> (a) <strong>Smart Product / Outcome Pricing</strong> (IoT step logs dynamically personalize risk pricing); (b) <strong>Direct Data Monetization (DaaS)</strong> (packaging city trends for sneaker brands).</span>
+                <span class="step-line">2. <strong>Challenge 1 — Privacy &amp; Consent Compliance (DPDP / GDPR):</strong> Raw heart-rate and GPS logs are sensitive personal health data! Selling user-level data without explicit opt-in or failing strict aggregation/anonymization breaks privacy law.</span>
+                <span class="step-line">3. <strong>Challenge 2 — Algorithmic / Socioeconomic Bias:</strong> Charging disabled workers, night-shift caretakers, or people without safe sidewalks higher premiums unfairly penalizes protected groups instead of actual medical risk!</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: Combines Smart IoT Pricing + DaaS monetization; requires strict anonymized consent + fairness guardrails</div>
+                <div>Check: Connects business value directly with privacy &amp; ethics governance ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 2)</span>
+              Expect an essay-style 10-mark question on <strong>"Data-Driven Business Models and Key Challenges"</strong>. Draw <strong>Fig 2.1 (Data Value Flywheel)</strong>, list all <strong>5 Business Models</strong> with concrete real-world companies, and highlight at least <strong>4 distinct Challenges</strong> (GIGO Quality, Silos, Bias, Privacy/DPDP-GDPR)!
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: REPORTING VS. ANALYSIS
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: Reporting vs. Analysis (Dashboards, Diagnosis &amp; Decisions)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Analysis vs Reporting</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              <strong>Reporting</strong> is the speedometer and fuel gauge on a car dashboard: it accurately flashes <em>"Speed: 80 km/h, Fuel: 10% left"</em> so drivers stay informed—yet a fuel gauge NEVER tells <em>why</em> fuel disappeared twice as fast today! <strong>Analysis</strong> is opening the hood like a mechanic, comparing pressure and leaks, and discovering <em>"A punctured fuel line caused a leak; fix Pipe B right now!"</em> Reporting pushes raw facts and totals; Analysis asks <em>why</em> and drives smarter action!
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Reporting:</strong> Automated, recurring process of organizing raw operational data into standardized tables, metrics (KPIs), charts, and scheduled summaries that show <em>what</em> is happening across the business.</span>
+              <span class="step-line">• <strong>Analysis:</strong> Deep, exploratory, hypothesis-driven investigation examining relationships, segments, trends, and experiments to explain <em>why</em> an outcome occurred and recommend <em>what</em> should change next.</span>
+              <span class="step-line">• <strong>Vanity Metric Trap:</strong> A headline number inside a report (like "Total Cumulative App Downloads = 1 Million") that always goes up and looks impressive yet hides whether active users or revenue actually fell!</span>
+            </div>
+
+            <h3>3. Diagram: Scheduled Reporting Push vs. Investigative Analysis Cycle</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 195" width="760" height="195" role="img" aria-label="Reporting linear push flow versus Investigative Analysis question loop" xmlns="http://www.w3.org/2000/svg">
+                <defs><marker id="arrRep" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/></marker></defs>
+                <!-- Top: Reporting -->
+                <rect x="14" y="14" width="732" height="78" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="28" y="34" font-size="11" font-weight="800" fill="#1e3a8a">A. Reporting (Push): Raw DB → SQL Totals → Scheduled Dashboard / PDF → Executive reads KPIs ("What changed?")</text>
+                <rect x="30" y="46" width="140" height="32" rx="5" fill="#ffffff" stroke="#1d4ed8"/><text x="100" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Operational DB</text>
+                <line x1="170" y1="62" x2="210" y2="62" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrRep)"/>
+                <rect x="214" y="46" width="165" height="32" rx="5" fill="#ffffff" stroke="#1d4ed8"/><text x="296" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Fixed Totals &amp; Charts</text>
+                <line x1="379" y1="62" x2="419" y2="62" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrRep)"/>
+                <rect x="423" y="46" width="145" height="32" rx="5" fill="#dbeafe" stroke="#1d4ed8"/><text x="495" y="66" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">Weekly KPI Email</text>
+                <line x1="568" y1="62" x2="606" y2="62" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrRep)"/>
+                <rect x="610" y="46" width="120" height="32" rx="5" fill="#fffbeb" stroke="#b45309"/><text x="670" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Alerts Only</text>
+
+                <!-- Bottom: Analysis -->
+                <rect x="14" y="104" width="732" height="78" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+                <text x="28" y="124" font-size="11" font-weight="800" fill="#047857">B. Analysis (Pull / Investigate): Anomaly Found → Slice Segments → Test Why → Actionable Decision!</text>
+                <rect x="30" y="136" width="140" height="32" rx="5" fill="#ffffff" stroke="#047857"/><text x="100" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Ask "Why?"</text>
+                <line x1="170" y1="152" x2="210" y2="152" stroke="#047857" stroke-width="1.8" marker-end="url(#arrRep)"/>
+                <rect x="214" y="136" width="165" height="32" rx="5" fill="#ffffff" stroke="#047857"/><text x="296" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Segment &amp; Test H₀/H₁</text>
+                <line x1="379" y1="152" x2="419" y2="152" stroke="#047857" stroke-width="1.8" marker-end="url(#arrRep)"/>
+                <rect x="423" y="136" width="145" height="32" rx="5" fill="#d1fae5" stroke="#047857"/><text x="495" y="156" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">Find Root Cause</text>
+                <line x1="568" y1="152" x2="606" y2="152" stroke="#047857" stroke-width="1.8" marker-end="url(#arrRep)"/>
+                <rect x="610" y="136" width="120" height="32" rx="5" fill="#d1fae5" stroke="#047857"/><text x="670" y="156" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">Fix Product!</text>
+              </svg>
+              <div class="diagram-caption">Fig 3.1 — Linear Reporting pipeline (top) vs. Investigative Analysis decision loop (bottom).</div>
+            </div>
+
+            <h3>5. Seven-Axis Comparison: Reporting vs. Analysis</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Dimension</th><th>Reporting</th><th>Analysis</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Core Goal</strong></td><td>Inform — track status accurately</td><td>Explain &amp; Recommend — uncover root cause and solutions</td></tr>
+                  <tr><td><strong>Information Flow</strong></td><td><strong>Push</strong> (delivered automatically every Monday)</td><td><strong>Pull</strong> (triggered when someone asks a question)</td></tr>
+                  <tr><td><strong>Analytics Stage</strong></td><td>Mainly <strong>Descriptive</strong> ("What happened?")</td><td><strong>Diagnostic, Predictive &amp; Prescriptive</strong> ("Why? Next? Action?")</td></tr>
+                  <tr><td><strong>Deliverable Output</strong></td><td>Standard tables, PDFs, live BI KPI dashboards</td><td>Written insight memos, statistical tests, forecasts, A/B takeaways</td></tr>
+                  <tr><td><strong>Cadence &amp; Structure</strong></td><td>Fixed &amp; repetitive (daily/monthly metrics)</td><td>Non-repetitive, exploratory, deep-dive investigations</td></tr>
+                  <tr><td><strong>Common Tools</strong></td><td>SQL Views, Power BI, Tableau, Excel Pivots</td><td>Python (Pandas/SciPy/Statsmodels), R, Jupyter, SQL, Experiment tools</td></tr>
+                  <tr><td><strong>Dependency Rule</strong></td><td>Provides raw visibility; weak alone for root causes</td><td>Depends on trusted reports/logs first to spot where to dig!</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>6. Diagnostic Funnel Metric Rule</h3>
+            <div class="formula">
+              Step Conversion % = (Users Completing Step B / Users Reaching Step A) × 100%<br />
+              Actionable Insight = Overall Report Metric Split by Segment (Device / Channel / Region) to Reveal Hidden Failures<br /><br />
+              <strong>In Simple Words:</strong> Reports show one blurry grand average (e.g., 5% checkout rate). Analysis breaks that average apart by subgroup (Mobile vs Desktop, New vs Returning) until the broken pipe jumps straight off the screen!
+            </div>
+
+            <h3>7. Solved Examples (E3.1 – E3.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E3.1 — Funnel Report vs. Segmented Root-Cause Analysis (Numerical)</summary>
+              <div class="solved-problem"><strong>Given:</strong> A weekly E-commerce dashboard reports: <code>20,000</code> product visitors → <code>4,000</code> add-to-carts → <code>1,000</code> completed purchases. Breaking the numbers down by device shows: <strong>Mobile</strong> = <code>12,000 visitors → 400 buys</code>; <strong>Desktop</strong> = <code>8,000 visitors → 600 buys</code>. Calculate overall conversion metrics AND extract the actionable analysis!</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Reporting Layer (Headline Totals):</strong></span>
+                <span class="step-line">&nbsp;&nbsp;Add-to-Cart Rate = <code>4,000 / 20,000 = <strong>20.00%</strong></code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Cart-to-Purchase = <code>1,000 / 4,000 = <strong>25.00%</strong></code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Overall Purchase Conversion = <code>1,000 / 20,000 = <strong>5.00%</strong></code>. (Looks steady on an executive chart!)</span>
+                <span class="step-line">2. <strong>Analysis Layer (Slice by Device Segment):</strong></span>
+                <span class="step-line">&nbsp;&nbsp;Mobile Conversion = <code>400 / 12,000 = <strong>3.33%</strong></code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Desktop Conversion = <code>600 / 8,000 = <strong>7.50%</strong></code>!</span>
+                <span class="step-line">3. <strong>Diagnostic Discovery &amp; Prescription:</strong> Even though 60% of traffic comes from Mobile (12,000/20,000), Desktop converts <code>2.25×</code> better than Mobile! Inspecting mobile checkout shows the UPI payment button shifts off small screens—fixing it creates instant revenue!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Report shows 20% cart / 25% checkout / 5.00% overall; Analysis proves Mobile (3.33%) lags Desktop (7.50%) badly</div>
+                <div>Verification: 400 + 600 = 1,000 purchases; 12,000 + 8,000 = 20,000 visitors ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E3.2 — Turning a Vanity Report Into Decision-Ready Analysis (Case Study)</summary>
+              <div class="solved-problem"><strong>Scenario:</strong> A gaming app's Monday Report celebrates <em>"100,000 new installs this month (+40% jump!)"</em>, yet cash flow is falling. Explain why the report misled management and write 3 analytical questions that fix it.</div>
+              <div class="step">
+                <strong>Stepwise Reasoning:</strong>
+                <span class="step-line">1. <strong>Why the Report Misled (Vanity Metric):</strong> Total installs counts people who opened the app once and deleted it 5 minutes later!</span>
+                <span class="step-line">2. <strong>Analytical Questions to Ask Next:</strong> (a) What % of new installs stay active by Day 7 (Cohort Retention)? (b) Did cheap paid ads flood fake/low-intent installs whose Customer Acquisition Cost exceeds lifetime profit (<code>CAC &gt; LTV</code>)? (c) Which country or device crashes right after Tutorial Level 1?</span>
+                <span class="step-line">3. <strong>Decision Outcome:</strong> Shift KPI reports to Cohort Net Revenue and Day-7 Retention per ad channel—stopping money-losing ad campaigns!</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: Replaces vanity install totals with Cohort Retention and LTV/CAC profitability analysis</div>
+                <div>Check: Demonstrates exact gap between Reporting ("what looks up") and Analysis ("what drives profit") ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 3)</span>
+              Expect an 8-to-10 mark question: *"Distinguish between Reporting and Analysis."* Draw <strong>Fig 3.1 (Push vs Pull)</strong>, include the complete <strong>7-row Comparison Table</strong>, and give a crisp numerical example like <code>E3.1</code> showing how a blurred 5% average hides a 3.33% vs 7.50% device bug!
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: DATA SOURCES, COLLECTION & FEATURE EXTRACTION
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: Data Sources, Data Collection Methods &amp; Feature Extraction</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Sources, Collection &amp; Feature Extraction</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Imagine a chef preparing smart nutritious snacks: first, ingredients come from different places—the restaurant's own pantry (<strong>Internal Data Sources</strong>) or public farmer markets (<strong>External Data Sources</strong>). Next, the kitchen picks fresh, clean tomatoes without rotten ones (<strong>Data Collection &amp; Sampling</strong>). Finally, a cook never tosses whole unwashed potatoes or raw reviews into a mathematical oven—instead the kitchen chops, peels, and extracts tidy numerical measurements like "grams of sugar" or "important keyword scores" (<strong>Feature Extraction</strong>)!
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Internal vs. External Data Sources:</strong> <strong>Internal</strong> sources sit inside company control (ERP finance tables, CRM customer records, POS sales scanners, app clickstreams). <strong>External</strong> sources live outside (Open Government Data like <code>data.gov.in</code>, weather APIs, census datasets, social feeds).</span>
+              <span class="step-line">• <strong>Primary vs. Secondary Data:</strong> <strong>Primary Data</strong> is gathered fresh for the exact problem at hand (user surveys, A/B experiments, live IoT sensors). <strong>Secondary Data</strong> reuses data already collected earlier for another reason (Kaggle benchmarks, census tables, old public logs).</span>
+              <span class="step-line">• <strong>Data Collection Methods:</strong> Technical processes gathering raw inputs: SQL database exports, REST API calls (JSON), Ethical Web Scraping (respecting <code>robots.txt</code> &amp; terms), IoT hardware telemetry, and human Surveys.</span>
+              <span class="step-line">• <strong>Feature Extraction:</strong> Transforming raw, unstructured, or high-dimensional inputs (timestamps, long customer reviews, raw images) into compact, meaningful <strong>numerical variables (features)</strong> ready for analytics and machine learning models!</span>
+            </div>
+
+            <h3>3. Data Collection Methods &amp; Feature Extraction Matrix</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Collection Method</th><th>Source Type</th><th>Strength vs. Risk / Bias</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Transactional DBs (SQL/ERP)</strong></td><td>Primary / Internal</td><td>High accuracy for orders &amp; money; siloed schemas need joining</td></tr>
+                  <tr><td><strong>REST APIs &amp; Webhooks</strong></td><td>Secondary / Live External</td><td>Clean JSON schema; rate limits &amp; paid API tiers</td></tr>
+                  <tr><td><strong>Web Scraping</strong></td><td>Secondary External</td><td>Gets un-API'd public prices; fragile HTML changes + legal/<code>robots.txt</code> limits</td></tr>
+                  <tr><td><strong>IoT Sensors &amp; App Telemetry</strong></td><td>Primary Live Stream</td><td>High precision time-series; sensor dropout, clock drift, battery gaps</td></tr>
+                  <tr><td><strong>Surveys &amp; Questionnaires</strong></td><td>Primary Human</td><td>Captures "why" motivations; <strong>Selection Bias</strong> &amp; dishonest answers</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Raw Messy Input</th><th>Extracted Numeric Features</th><th>Why It Helps Models</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Timestamp <code>2026-06-14 23:40</code></strong></td><td><code>hour=23</code>, <code>is_weekend=1</code>, <code>is_night=1</code>, <code>days_since_signup</code></td><td>Fraud spikes at midnight; delivery slows on weekends!</td></tr>
+                  <tr><td><strong>Domain Numeric Columns</strong></td><td><code>BMI = wt / ht²</code>, <code>Debt_to_Income = Debt / Salary</code></td><td>Combines two weak columns into one super predictive ratio!</td></tr>
+                  <tr><td><strong>Raw Customer Review Text</strong></td><td><strong>Bag-of-Words (BoW)</strong> word counts, <strong>TF-IDF</strong> scores, review length</td><td>Highlights meaningful words ("broken") while silencing filler words ("the")!</td></tr>
+                  <tr><td><strong>Raw Image (Height×Width×3)</strong></td><td>Edge histograms (HOG), color averages, CNN feature embeddings</td><td>Turns 100,000 raw pixels into 128 compact semantic numbers!</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagram: Data Acquisition to Feature Extraction Pipeline</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 185" width="760" height="185" role="img" aria-label="Data sources, collection channels, and feature extraction pipeline" xmlns="http://www.w3.org/2000/svg">
+                <defs><marker id="arrFeat" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/></marker></defs>
+                <rect x="14" y="14" width="732" height="156" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="380" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">End-to-End Ingestion: Sources → Collection → Feature Extraction Vector</text>
+
+                <rect x="28" y="48" width="160" height="106" rx="7" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="108" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">1. Sources</text>
+                <text x="108" y="88" text-anchor="middle" font-size="9.5" fill="#0f172a">Internal: CRM/ERP/Logs</text>
+                <text x="108" y="106" text-anchor="middle" font-size="9.5" fill="#0f172a">External: OGD / Weather</text>
+                <text x="108" y="124" text-anchor="middle" font-size="9.5" fill="#0f766e">Primary (Surveys/IoT)</text>
+                <text x="108" y="142" text-anchor="middle" font-size="9.5" fill="#0f766e">Secondary (Kaggle/Gov)</text>
+
+                <line x1="188" y1="101" x2="220" y2="101" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrFeat)"/>
+
+                <rect x="224" y="48" width="150" height="106" rx="7" fill="#fffbeb" stroke="#b45309"/>
+                <text x="299" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">2. Raw Collected</text>
+                <text x="299" y="88" text-anchor="middle" font-size="9.5" fill="#0f172a">"2026-06-14 23:40"</text>
+                <text x="299" y="106" text-anchor="middle" font-size="9.5" fill="#0f172a">"app crashed cloud..."</text>
+                <text x="299" y="124" text-anchor="middle" font-size="9.5" fill="#0f172a">wt=70kg, ht=1.75m</text>
+                <text x="299" y="142" text-anchor="middle" font-size="9" fill="#b91c1c">(Bias &amp; Noise Guard!)</text>
+
+                <line x1="374" y1="101" x2="406" y2="101" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrFeat)"/>
+
+                <rect x="410" y="48" width="152" height="106" rx="7" fill="#f5f3ff" stroke="#6d28d9"/>
+                <text x="486" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">3. Extract Features</text>
+                <text x="486" y="88" text-anchor="middle" font-size="9.5" fill="#0f172a">Date Split: hr, weekend</text>
+                <text x="486" y="106" text-anchor="middle" font-size="9.5" fill="#0f172a">Text: BoW / TF-IDF</text>
+                <text x="486" y="124" text-anchor="middle" font-size="9.5" fill="#0f172a">Ratios: wt / ht²</text>
+                <text x="486" y="142" text-anchor="middle" font-size="9.5" fill="#0f172a">Image: Pixel / Edges</text>
+
+                <line x1="562" y1="101" x2="594" y2="101" stroke="#047857" stroke-width="2" marker-end="url(#arrFeat)"/>
+
+                <rect x="598" y="48" width="134" height="106" rx="7" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+                <text x="665" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">4. Model Table</text>
+                <text x="665" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">[23, 1, 0.40, 22.8]</text>
+                <text x="665" y="114" text-anchor="middle" font-size="9.5" fill="#065f46">Clean numeric vector</text>
+                <text x="665" y="132" text-anchor="middle" font-size="9.5" fill="#065f46">Ready for ML &amp; Stats!</text>
+              </svg>
+              <div class="diagram-caption">Fig 4.1 — Turning raw internal/external sources into clean numeric feature vectors via Date splits, Ratios, and TF-IDF text extraction.</div>
+            </div>
+
+            <h3>5. How TF-IDF Extracts Key Words From Text (Step-by-Step)</h3>
+            <ol>
+              <li><strong>Term Frequency (<code>TF</code>):</strong> Counts how important a word <code>t</code> is <em>inside one single document</em> <code>d</code>: <code>TF(t, d) = (Count of t in d) / (Total words in d)</code>.</li>
+              <li><strong>Inverse Document Frequency (<code>IDF</code>):</strong> Measures how <em>rare and special</em> that word is across all <code>N</code> documents: <code>IDF(t) = log₁₀(N / df(t))</code>. Words appearing in EVERY document (like <code>"the"</code> or <code>"data"</code>) have <code>df = N</code>, giving <code>log₁₀(1) = 0</code>—silencing boring noise automatically!</li>
+              <li><strong>Multiply Both (<code>TF × IDF</code>):</strong> Words occurring frequently in THIS document yet rarely in OTHER documents get the highest score!</li>
+            </ol>
+
+            <h3>6. Formula Block (TF-IDF Text Feature Extraction)</h3>
+            <div class="formula">
+              TF(t, d) = count(t in d) / total_words(d) &nbsp;&nbsp;|&nbsp;&nbsp; IDF(t) = log₁₀( N / df(t) )<br />
+              TF-IDF(t, d) = TF(t, d) × IDF(t)<br /><br />
+              <strong>In Simple Words:</strong> <code>TF</code> asks *"Does this review repeat the word?"* and <code>IDF</code> asks *"Is this word special compared to all other reviews?"* Multiplying them turns messy English sentences into clean importance numbers!
+            </div>
+
+            <h3>7. Solved Examples (E4.1 – E4.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E4.1 — Calculate Exact TF-IDF Text Feature Scores Across 10 Documents</summary>
+              <div class="solved-problem"><strong>Given:</strong> A collection has <code>N = 10</code> tech articles. Document 1 has <code>5 words</code> total, where word <code>"data"</code> appears <code>1</code> time, <code>"python"</code> appears <code>1</code> time, and <code>"cloud"</code> appears <code>2</code> times. Across all 10 articles: <code>df("data") = 10</code>, <code>df("python") = 5</code>, and <code>df("cloud") = 1</code>. Compute TF-IDF scores for all three words in Document 1.</div>
+              <div class="step">
+                <strong>Formula:</strong> <code>TF = count / 5</code>; <code>IDF = log₁₀(10 / df)</code>; <code>TF-IDF = TF × IDF</code>.<br />
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Word <code>"data"</code>:</strong> <code>TF = 1 / 5 = 0.20</code>. <code>IDF = log₁₀(10 / 10) = log₁₀(1) = 0.0000</code>. Score = <code>0.20 × 0 = <strong>0.0000</strong></code> (silenced because ALL 10 articles say "data"!).</span>
+                <span class="step-line">2. <strong>Word <code>"python"</code>:</strong> <code>TF = 1 / 5 = 0.20</code>. <code>IDF = log₁₀(10 / 5) = log₁₀(2) = 0.3010</code>. Score = <code>0.20 × 0.3010 = <strong>0.0602</strong></code>.</span>
+                <span class="step-line">3. <strong>Word <code>"cloud"</code>:</strong> <code>TF = 2 / 5 = 0.40</code>. <code>IDF = log₁₀(10 / 1) = log₁₀(10) = 1.0000</code>. Score = <code>0.40 × 1.0 = <strong>0.4000</strong></code> (highest weight!).</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: TF-IDF("data") = 0.0000 | TF-IDF("python") = 0.0602 | TF-IDF("cloud") = 0.4000</div>
+                <div>Verification: Node Math.log10 checks give 0, 0.0602, and 0.4000 ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E4.2 — Selecting Data Sources &amp; Extracting Features for a Food-Delivery ETA App</summary>
+              <div class="solved-problem"><strong>Scenario:</strong> Build a feature set to predict exact food delivery time (in minutes) using Internal order tables and External data. Pick appropriate sources and design 4 extracted features.</div>
+              <div class="step">
+                <strong>Stepwise Reasoning:</strong>
+                <span class="step-line">1. <strong>Sources Needed:</strong> Internal Primary logs (Restaurant prep times, Rider GPS stream, Order timestamps) + External APIs (Open Traffic Speed API, Live Rain/Weather API).</span>
+                <span class="step-line">2. <strong>Raw Timestamp Problem:</strong> A raw string <code>"2026-12-03 20:15:00"</code> means nothing numerically! Extract: <code>is_dinner_rush = 1</code> (between 7–10 PM) and <code>is_weekend</code>.</span>
+                <span class="step-line">3. <strong>Domain Ratios &amp; Interactions:</strong> Compute <code>Haversine Distance (km)</code> between restaurant GPS and customer GPS, plus <code>estimated_drive_min = Distance / Live_Traffic_Speed</code> and <code>kitchen_queue_load = active_orders / kitchen_staff</code>.</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: Combines Internal GPS/ERP + External Weather/Traffic APIs → [is_dinner_rush, is_weekend, Distance_km, kitchen_load]</div>
+                <div>Check: Raw dates &amp; GPS pairs turned into clear mathematical predictors ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 4)</span>
+              Expect clear distinctions between <strong>Primary vs. Secondary</strong> and <strong>Internal vs. External</strong> data sources, plus concrete examples of <strong>Feature Extraction</strong> (Temporal splits, Ratios, Bag-of-Words, TF-IDF). Including the quick TF-IDF calculation (<code>E4.1</code>) separates a 9/10 answer from a generic list!
+            </div>
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistake</span>
+              Confusing <strong>Feature Extraction</strong> (creating new informative numeric measurements out of raw text/dates/pixels) with <strong>Feature Selection</strong> (merely throwing away weak existing columns). Also watch <strong>Selection Bias</strong> in surveys—only asking 5-star app users creates fake optimism!
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: TYPES OF VARIABLES (NOIR & EXPERIMENTAL ROLES)
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: Types of Variables (Discrete/Continuous, NOIR Scales &amp; Confounders)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Types of Variables</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Even if two columns both look like numbers inside Excel—say, Phone Pin Code <code>400001</code> and Bank Balance <code>₹40,000</code>—averaging two phone pin codes gives meaningless garbage! That is why Statistician Stanley Stevens created the <strong>4 Measurement Scales (NOIR: Nominal, Ordinal, Interval, Ratio)</strong>: from plain name tags (<strong>Nominal</strong>) up to ranked trophies (<strong>Ordinal</strong>), calendar/Celsius clocks with an arbitrary zero (<strong>Interval</strong>), and true rulers where <code>0</code> literally means "nothing at all" (<strong>Ratio</strong>).
+            </div>
+
+            <h3>2. Formal Definitions &amp; Hierarchy (NOIR)</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Qualitative (Categorical) vs. Quantitative (Numerical):</strong> <strong>Qualitative</strong> variables hold names, categories, or labels (e.g., Blood Group, T-Shirt Size). <strong>Quantitative</strong> variables measure countable quantities or real magnitudes—either <strong>Discrete</strong> (whole counts: <code>0, 1, 2, 3</code> children—gaps exist between values) or <strong>Continuous</strong> (infinite decimals on a scale: height <code>172.45 cm</code>, wait time).</span>
+              <span class="step-line">• <strong>Nominal Scale (Names Only):</strong> Purely named buckets with NO order (<code>Eye Color</code>, <code>City</code>, <code>Pin Code</code>). Only equality (<code>==</code>) and Mode apply.</span>
+              <span class="step-line">• <strong>Ordinal Scale (Ordered Ranks):</strong> Categories with a meaningful order, yet uneven unknown gaps between levels (<code>Low &lt; Medium &lt; High</code>, <code>1st/2nd/3rd place</code>, <code>1–5 Star Rating</code>). Mode + Median work; subtraction/mean are mathematically sketchy!</span>
+              <span class="step-line">• <strong>Interval Scale (Equal Steps, Arbitrary Zero):</strong> Numerical differences are meaningful, yet <code>0</code> does NOT mean "absence of quantity"—so ratios fail (<code>Temperature °C/°F</code>, <code>Calendar Year</code>). Notice <code>20°C</code> is 10° warmer than <code>10°C</code>, yet is NOT "twice as hot"!</span>
+              <span class="step-line">• <strong>Ratio Scale (Equal Steps + True Zero):</strong> Highest scale where <code>0</code> means complete absence (<code>Salary ₹0</code>, <code>Weight 0 kg</code>, <code>Age</code>, <code>Time</code>, <code>Kelvin Temperature</code>). ALL math operations (addition, multiplication, ratios: <code>₹100 is 2× ₹50</code>) are 100% valid!</span>
+            </div>
+
+            <h3>3. Complete NOIR &amp; Modeling Variable Role Matrix</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>NOIR Scale</th><th>Order?</th><th>Equal Gaps?</th><th>True Zero?</th><th>Valid Average &amp; Encoding (Unit 1 Link)</th><th>Examples</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Nominal</strong></td><td>No</td><td>No</td><td>No</td><td>Mode | <strong>One-Hot Encoding</strong></td><td>Gender, City, UPI App, Pincode</td></tr>
+                  <tr><td><strong>Ordinal</strong></td><td><strong>Yes</strong></td><td>No</td><td>No</td><td>Mode, Median | <strong>Ordinal Integer Map</strong></td><td>Grades (A/B/C), Risk (Low/Med/High)</td></tr>
+                  <tr><td><strong>Interval</strong></td><td>Yes</td><td><strong>Yes</strong></td><td>No</td><td>Mode, Median, <strong>Mean</strong> (+/− OK, ×/÷ NO)</td><td>Celsius °C, Year (2026), IQ Score</td></tr>
+                  <tr><td><strong>Ratio</strong></td><td>Yes</td><td>Yes</td><td><strong>Yes</strong></td><td>All Stats (+ Geometric Mean, Ratios) | Direct Scale</td><td>Height, Weight, Income, Latency ms</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Experimental / ML Variable Role</th><th>What It Does in a Study</th><th>Example</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Independent Variable (Feature <code>X</code>)</strong></td><td>Input factor controlled by experimenter or used to predict</td><td>Ad version (A vs B), Study hours, House size</td></tr>
+                  <tr><td><strong>Dependent Variable (Target <code>Y</code>)</strong></td><td>Outcome being measured or predicted</td><td>Conversion %, Exam score, House price</td></tr>
+                  <tr><td><strong>Control Variable</strong></td><td>Kept fixed across groups so comparisons remain fair</td><td>Same browser, same server speed, same exam duration</td></tr>
+                  <tr><td><strong>Confounding (Lurking) Variable</strong></td><td>Hidden third factor distorting BOTH <code>X</code> and <code>Y</code>—creating fake correlation!</td><td>Hot Summer weather driving BOTH ice-cream sales AND drowning rates!</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagram: Stevens' NOIR Staircase &amp; Confounding Triangle</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 205" width="760" height="205" role="img" aria-label="Stevens NOIR Measurement Scales Ladder and Confounding Variable Triangle" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left: NOIR Pyramid/Ladder -->
+                <rect x="14" y="14" width="420" height="176" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="224" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">A. Cumulative Power of Stevens' NOIR Scales</text>
+
+                <rect x="30" y="46" width="388" height="28" rx="4" fill="#ffffff" stroke="#64748b"/><text x="224" y="64" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f172a">1. NOMINAL (Names only: ==, ≠ | Mode | e.g. City, Color)</text>
+                <rect x="30" y="80" width="388" height="28" rx="4" fill="#fef3c7" stroke="#b45309"/><text x="224" y="98" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400e">2. ORDINAL (+ Rank Order: &lt;, &gt; | Median | e.g. 1–5 Stars)</text>
+                <rect x="30" y="114" width="388" height="28" rx="4" fill="#ccfbf1" stroke="#0f766e"/><text x="224" y="132" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f766e">3. INTERVAL (+ Equal Gaps: +, − | Mean | e.g. 20°C vs 10°C)</text>
+                <rect x="30" y="148" width="388" height="28" rx="4" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/><text x="224" y="166" text-anchor="middle" font-size="10.2" font-weight="800" fill="#065f46">4. RATIO (+ True Zero: ×, ÷ Ratios | All Stats | e.g. ₹, kg, Age)</text>
+
+                <!-- Right: Confounding Triangle -->
+                <rect x="450" y="14" width="296" height="176" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+                <text x="598" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">B. Confounder Trap (Why X ≈ Y Misleads!)</text>
+                <rect x="520" y="50" width="156" height="36" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+                <text x="598" y="66" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Hidden Confounder (Z)</text>
+                <text x="598" y="79" text-anchor="middle" font-size="9" fill="#334155">e.g. Hot Summer Weather</text>
+
+                <line x1="560" y1="86" x2="510" y2="128" stroke="#b91c1c" stroke-width="2"/>
+                <line x1="636" y1="86" x2="686" y2="128" stroke="#b91c1c" stroke-width="2"/>
+                <line x1="555" y1="146" x2="640" y2="146" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+                <rect x="466" y="128" width="90" height="36" rx="5" fill="#ffffff" stroke="#1d4ed8"/><text x="511" y="144" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">Ice Cream (X)</text><text x="511" y="157" text-anchor="middle" font-size="8.5" fill="#475569">Rises in July</text>
+                <rect x="640" y="128" width="90" height="36" rx="5" fill="#ffffff" stroke="#1d4ed8"/><text x="685" y="144" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">Swimmers (Y)</text><text x="685" y="157" text-anchor="middle" font-size="8.5" fill="#475569">Rises in July</text>
+                <text x="598" y="178" text-anchor="middle" font-size="9" font-weight="700" fill="#b91c1c">Fake Link: "Ice Cream causes drowning?" NO!</text>
+              </svg>
+              <div class="diagram-caption">Fig 5.1 — Stevens' cumulative NOIR scales (left) and how a hidden Confounder creates fake correlation between two unrelated variables (right).</div>
+            </div>
+
+            <h3>6. Quick Identification Rule Block</h3>
+            <div class="formula">
+              Decision Flow: Words/Groups → Order? (No = Nominal, Yes = Ordinal) | Numbers → True Zero? (No = Interval, Yes = Ratio)<br />
+              Math Safety: Sum / Mean requires Interval or Ratio | Ratios ("twice as big") require STRICTLY Ratio scale!<br /><br />
+              <strong>In Simple Words:</strong> Apply three quick questions in order: <strong>(1) Can categories be ranked? (2) Are numeric steps equal? (3) Does zero literally mean NONE?</strong> Those 3 answers immediately classify any variable into Nominal, Ordinal, Interval, or Ratio!
+            </div>
+
+            <h3>7. Solved Examples (E5.1 – E5.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E5.1 — Classify Six Dataset Attributes by Discrete/Continuous &amp; NOIR Scale</summary>
+              <div class="solved-problem"><strong>Given:</strong> Classify each column in a college dataset: (a) Roll Number <code>2026IT04</code>; (b) Shirt Size (<code>S, M, L, XL</code>); (c) Daily Temperature (<code>28°C</code>); (d) Number of Absent Days (<code>3</code>); (e) Exact Laptop Weight (<code>1.42 kg</code>); (f) Birth Year (<code>2004</code>).</div>
+              <div class="step">
+                <strong>Stepwise Reasoning:</strong>
+                <span class="step-line">• <strong>(a) Roll Number:</strong> Qualitative, <strong>Nominal</strong> (pure ID label; averaging two Roll Numbers makes zero sense!).</span>
+                <span class="step-line">• <strong>(b) Shirt Size (<code>S &lt; M &lt; L &lt; XL</code>):</strong> Qualitative, <strong>Ordinal</strong> (clear rank order, uneven inch jumps).</span>
+                <span class="step-line">• <strong>(c) Celsius Temperature:</strong> Quantitative Continuous, <strong>Interval</strong> (<code>30°−20° = 20°−10°</code>, yet <code>0°C</code> is arbitrary freezing point, NOT zero heat!).</span>
+                <span class="step-line">• <strong>(d) Number of Absent Days:</strong> Quantitative <strong>Discrete</strong>, <strong>Ratio</strong> (whole counts, <code>0</code> absences = truly none, 6 days is twice 3 days!).</span>
+                <span class="step-line">• <strong>(e) Exact Weight (1.42 kg):</strong> Quantitative <strong>Continuous</strong>, <strong>Ratio</strong> (<code>0 kg</code> = weightless, true ratios valid).</span>
+                <span class="step-line">• <strong>(f) Birth Year (2004):</strong> Quantitative Discrete, <strong>Interval</strong> (Year 0 AD is an arbitrary calendar point—year 2000 isn't "twice as old" as year 1000!).</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: (a) Nominal | (b) Ordinal | (c) Continuous Interval | (d) Discrete Ratio | (e) Continuous Ratio | (f) Discrete Interval</div>
+                <div>Check: Tested rank, equal steps, and true zero cleanly on every variable ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E5.2 — Spotting a Confounding Variable Reversing Overall Results (Simpson's Paradox)</summary>
+              <div class="solved-problem"><strong>Given:</strong> A hospital compares two treatments without randomization: <strong>Treatment X</strong> cures <code>80/90</code> Mild patients and <code>20/50</code> Severe patients. <strong>Treatment Y</strong> cures <code>9/10</code> Mild patients and <code>42/100</code> Severe patients. Show why overall totals deceive the analyst!</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Inside Mild Group:</strong> Treatment X = <code>80/90 = 88.9%</code> vs. Treatment Y = <code>9/10 = <strong>90.0%</strong></code> (Y wins!).</span>
+                <span class="step-line">2. <strong>Inside Severe Group:</strong> Treatment X = <code>20/50 = 40.0%</code> vs. Treatment Y = <code>42/100 = <strong>42.0%</strong></code> (Y wins AGAIN!).</span>
+                <span class="step-line">3. <strong>Look at Unsplit Combined Totals:</strong></span>
+                <span class="step-line">&nbsp;&nbsp;Treatment X Total = <code>(80+20) / (90+50) = 100/140 = <strong>71.4%</strong></code>!</span>
+                <span class="step-line">&nbsp;&nbsp;Treatment Y Total = <code>(9+42) / (10+100) = 51/110 = <strong>46.4%</strong></code>!</span>
+                <span class="step-line">4. <strong>Why Reversal Happened:</strong> Doctors gave Treatment Y mostly to hard <em>Severe</em> cases (100 of 110!) and gave Treatment X mostly to easy <em>Mild</em> cases! <strong>Case Severity</strong> was a hidden <strong>Confounding Variable</strong>!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Y beats X inside BOTH Mild (90% &gt; 88.9%) and Severe (42% &gt; 40%), yet loses overall (46.4% &lt; 71.4%) due to Confounding!</div>
+                <div>Lesson: Only Randomized Design of Experiments (Part 6) kills confounders by flipping a coin so Mild &amp; Severe split 50/50! ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 5)</span>
+              Expect 10 marks on <strong>NOIR Measurement Scales</strong> plus <strong>Confounding Variables</strong>. Draw <strong>Fig 5.1</strong>, give the cumulative 4-row table (Order, Equal Gaps, True Zero, Allowed Average &amp; Encoding), and cite Celsius/Year (Interval) vs Weight/Salary (Ratio)!
+            </div>
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistake</span>
+              Treating zip codes, jersey numbers, or survey IDs (1=IT, 2=CSE) as Numerical Ratio numbers because they use digits—and computing their "average"! Digits used purely as labels are ALWAYS <strong>Nominal</strong>.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: DESIGN OF EXPERIMENTS (DOE, A/B TESTING, SAMPLE SIZE)
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: Design of Experiments (Principles, A/B Testing, Hypotheses, Sample Size &amp; Factorial Designs)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Design of Experiments</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Looking at old spreadsheets shows <em>correlation</em> (things moving together), NOT <em>cause and effect</em>—because hidden confounders sneak in (Part 5!). Suppose an online store wants to know if a green "Buy Now" button truly beats the old blue button. Instead of switching every user on Tuesday (when Friday payday or rain might explain sales!), a fair experiment flips an invisible coin for each visitor: half see Blue (<strong>Control A</strong>) and half see Green (<strong>Treatment B</strong>) <em>at the exact same time</em>. Because both groups get equal mixes of night owls, Android phones, and big spenders, any winning gap above random coin-flip noise proves the button itself caused the lift!
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Observational Study vs. Controlled Experiment:</strong> In an <strong>Observational Study</strong>, the analyst watches real-world events passively without deciding who gets what (vulnerable to confounders!). In a <strong>Controlled Experiment (DoE)</strong>, the researcher actively assigns subjects randomly into <strong>Control</strong> (baseline) and <strong>Treatment</strong> (changed factor) groups to prove cause and effect.</span>
+              <span class="step-line">• <strong>Fisher's Three Principles of Experimental Design:</strong> (1) <strong>Randomization</strong> (random assignment balances unknown confounders evenly across groups), (2) <strong>Replication</strong> (repeating across many subjects shrinks random noise), and (3) <strong>Local Control / Blocking</strong> (grouping similar units—e.g., Android vs iOS or crop strips—before randomizing inside each block to slash variance!).</span>
+              <span class="step-line">• <strong>Null (<code>H₀</code>) vs. Alternative (<code>H₁</code>) Hypothesis:</strong> <code>H₀</code> assumes zero real difference between Control and Treatment (<code>p_A = p_B</code>). <code>H₁</code> states the treatment creates a real effect (<code>p_A ≠ p_B</code>).</span>
+              <span class="step-line">• <strong>Type I Error (<code>α</code>) &amp; Type II Error (<code>β</code>):</strong> <strong>Type I (False Positive, usually <code>α = 0.05</code>)</strong> rejects a true <code>H₀</code>—claiming a useless change "won" when it didn't! <strong>Type II (False Negative, usually <code>β = 0.20</code>)</strong> fails to spot a genuinely winning change (<strong>Statistical Power = <code>1 − β = 80%</code></strong>).</span>
+              <span class="step-line">• <strong>Full Factorial Design (<code>2ᵏ</code>):</strong> Tests <code>k</code> binary factors together across all <code>2ᵏ</code> combinations simultaneously so analysts spot <strong>Interaction Effects</strong> (when Factor 1 + Factor 2 together behave differently than separately!).</span>
+            </div>
+
+            <h3>3. Experimental Designs &amp; Hypothesis Outcomes Table</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Design Type</th><th>How Subjects Are Split</th><th>When to Use &amp; Run Count</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>CRD (Completely Randomized / Simple A/B)</strong></td><td>Pure coin flip assigns users straight to Control A or Treatment B.</td><td>Homogeneous users; simplest online A/B tests (2 variants)</td></tr>
+                  <tr><td><strong>RCBD (Randomized Complete Block)</strong></td><td>Group users into similar <strong>Blocks</strong> first (e.g., Mobile vs Desktop), then randomize A/B <em>inside</em> every block!</td><td>Strong known nuisance factor (device type, country, soil strip)</td></tr>
+                  <tr><td><strong>Factorial Design (<code>2ᵏ</code>)</strong></td><td>Tests <code>k</code> two-level factors at once (e.g., Button Color × Headline = <code>2² = 4</code> cells).</td><td>Measures both main effects AND factor interactions (needs <code>2ᵏ</code> cells)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Reality ↓ \ Test Decision →</th><th>Keep <code>H₀</code> ("No Real Change")</th><th>Reject <code>H₀</code> ("Launch Treatment!")</th></tr></thead>
+                <tbody>
+                  <tr><td><strong><code>H₀</code> is TRUE (Treatment is useless)</strong></td><td><strong>✓ Correct Decision</strong> (<code>1 − α = 95%</code>)</td><td><strong>✗ Type I Error (<code>α = 5%</code>)</strong> — False Alarm (shipped useless code!)</td></tr>
+                  <tr><td><strong><code>H₁</code> is TRUE (Treatment genuinely helps)</strong></td><td><strong>✗ Type II Error (<code>β = 20%</code>)</strong> — Missed Winner!</td><td><strong>✓ Statistical Power (<code>1 − β = 80%</code>)</strong> — Caught Real Win!</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagrams: Controlled A/B Flow &amp; Factorial Interaction Grid</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 205" width="760" height="205" role="img" aria-label="Randomized Controlled A/B Experiment pipeline and 2x2 Factorial Matrix" xmlns="http://www.w3.org/2000/svg">
+                <defs><marker id="arrExp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/></marker></defs>
+                <!-- Left: A/B Test Split -->
+                <rect x="14" y="14" width="414" height="176" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="221" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">A. Randomized Controlled A/B Test (Eliminates Confounders)</text>
+
+                <rect x="28" y="84" width="90" height="44" rx="6" fill="#ffffff" stroke="#1d4ed8"/><text x="73" y="103" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">2n Users</text><text x="73" y="117" text-anchor="middle" font-size="9" fill="#475569">(50/50 Coin Flip)</text>
+                <line x1="118" y1="98" x2="152" y2="72" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrExp)"/>
+                <line x1="118" y1="114" x2="152" y2="140" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrExp)"/>
+
+                <rect x="156" y="48" width="132" height="44" rx="6" fill="#dbeafe" stroke="#1d4ed8"/><text x="222" y="67" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">Control A (n)</text><text x="222" y="81" text-anchor="middle" font-size="9" fill="#334155">Old Blue Button → p₁</text>
+                <rect x="156" y="122" width="132" height="44" rx="6" fill="#ccfbf1" stroke="#0f766e"/><text x="222" y="141" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">Treatment B (n)</text><text x="222" y="155" text-anchor="middle" font-size="9" fill="#334155">New Green → p₂</text>
+
+                <line x1="288" y1="70" x2="314" y2="96" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrExp)"/>
+                <line x1="288" y1="144" x2="314" y2="118" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrExp)"/>
+
+                <rect x="316" y="72" width="100" height="70" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+                <text x="366" y="94" text-anchor="middle" font-size="10" font-weight="800" fill="#047857">Z-Test Check</text>
+                <text x="366" y="111" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">|Z| &gt; 1.96 ?</text>
+                <text x="366" y="128" text-anchor="middle" font-size="8.8" fill="#065f46">Yes → True Lift!</text>
+
+                <!-- Right: 2^2 Factorial Grid -->
+                <rect x="444" y="14" width="302" height="176" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+                <text x="595" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">B. 2² Full Factorial Design (4 Combos)</text>
+                <rect x="460" y="54" width="130" height="44" rx="5" fill="#ffffff" stroke="#b45309"/><text x="525" y="74" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Cell 1: Old Text + Blue</text><text x="525" y="88" text-anchor="middle" font-size="9" fill="#475569">(Baseline Control)</text>
+                <rect x="600" y="54" width="130" height="44" rx="5" fill="#ffffff" stroke="#b45309"/><text x="665" y="74" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Cell 2: Old Text + Green</text><text x="665" y="88" text-anchor="middle" font-size="9" fill="#475569">(Color Main Effect)</text>
+                <rect x="460" y="106" width="130" height="44" rx="5" fill="#ffffff" stroke="#b45309"/><text x="525" y="126" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Cell 3: New Text + Blue</text><text x="525" y="140" text-anchor="middle" font-size="9" fill="#475569">(Text Main Effect)</text>
+                <rect x="600" y="106" width="130" height="44" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><text x="665" y="126" text-anchor="middle" font-size="9.8" font-weight="800" fill="#92400e">Cell 4: New Text + Green</text><text x="665" y="140" text-anchor="middle" font-size="9" fill="#b91c1c">(Tests Interaction!)</text>
+                <text x="595" y="172" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">Total Runs for k Binary Factors = 2ᵏ</text>
+              </svg>
+              <div class="diagram-caption">Fig 6.1 — Random 50/50 Controlled A/B Testing workflow (left) and a <code>2² = 4</code> Full Factorial Design capturing interactions (right).</div>
+            </div>
+
+            <h3>5. Step-by-Step Experiment Checklist (Six Stages)</h3>
+            <ol>
+              <li><strong>State Clear Goal &amp; Hypotheses:</strong> Write <code>H₀</code> ("no metric change") and pick ONE primary decision metric (OEC — e.g., Checkout Conversion %) before touching code.</li>
+              <li><strong>Pick Sample Size Ahead of Time:</strong> Decide desired Confidence (<code>95% → Z<sub>α/2</sub> = 1.96</code>), Power (<code>80% → Z<sub>β</sub> = 0.84</code>), expected variance <code>σ²</code>, and Minimum Detectable Effect <code>Δ</code>—compute required <code>n</code> per group!</li>
+              <li><strong>Randomize &amp; Block Fairly:</strong> Split incoming users randomly (hash of User ID so returning visitors always see the same version!). Use Blocking (RCBD) if device/region variance is huge.</li>
+              <li><strong>Wait Until Full Sample Finishes (NEVER Peek Early!):</strong> Checking results every 2 hours and stopping the instant <code>p &lt; 0.05</code> spikes False Positive Type I error from 5% up to ~30%!</li>
+              <li><strong>Run Statistical Z-Test &amp; Check Guardrails:</strong> Test <code>|Z| &gt; 1.96</code> alongside guardrail checks (did page latency crash? did refunds spike?).</li>
+              <li><strong>Decide &amp; Document:</strong> Ship if both statistically significant AND practically worthwhile above engineering cost.</li>
+            </ol>
+
+            <h3>6. Formula Block (Sample Size &amp; A/B Z-Test)</h3>
+            <div class="formula">
+              Sample Size Per Variant (Continuous Metric): &nbsp; n = 2 · (Z<sub>α/2</sub> + Z<sub>β</sub>)² · σ² / Δ² &nbsp;&nbsp;(for α=0.05, 80% power: Z<sub>α/2</sub>+Z<sub>β</sub> = 1.96 + 0.84 = 2.80)<br />
+              Pooled A/B Proportion: &nbsp; p<sub>pool</sub> = (x₁ + x₂) / (n₁ + n₂) &nbsp;&nbsp;|&nbsp;&nbsp; SE = √[ p<sub>pool</sub>·(1 − p<sub>pool</sub>)·(1/n₁ + 1/n₂) ]<br />
+              Two-Proportion Z-Statistic: &nbsp; Z = (p₂ − p₁) / SE &nbsp;&nbsp;(Reject H₀ at 95% confidence iff |Z| &gt; 1.96)<br />
+              Full Factorial Test Cells: &nbsp; Runs = 2ᵏ &nbsp;(for k binary factors)<br /><br />
+              <strong>In Simple Words:</strong> Notice <code>Δ²</code> sits in the <strong>bottom</strong> of the sample size formula—that means trying to spot an effect 2× smaller (say <code>USD 2</code> instead of <code>USD 4</code>) requires <strong>4×</strong> as many users! And in the Z-test, divide conversion lift <code>(p₂ − p₁)</code> by random noise standard error <code>SE</code>: if signal beats noise by over <code>1.96×</code>, it isn't a fluke!
+            </div>
+
+            <h3>7. Solved Examples (E6.1 – E6.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E6.1 — Required A/B Sample Size Numerical (Confidence 95%, Power 80%)</summary>
+              <div class="solved-problem"><strong>Given:</strong> An e-commerce site measures order spend per customer with standard deviation <code>σ = USD 20</code>. Management wants to detect at least a <code>Δ = USD 4</code> lift (Minimum Detectable Effect) with <code>95%</code> confidence (<code>Z<sub>α/2</sub> = 1.96</code>) and <code>80%</code> power (<code>Z<sub>β</sub> = 0.84</code>). Calculate how many customers are needed in EACH group and in total.</div>
+              <div class="step">
+                <strong>Formula:</strong> <code>n = 2 · (Z<sub>α/2</sub> + Z<sub>β</sub>)² · σ² / Δ²</code>.<br />
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. Add critical Z scores: <code>Z<sub>α/2</sub> + Z<sub>β</sub> = 1.96 + 0.84 = 2.80</code>.</span>
+                <span class="step-line">2. Square the Z sum: <code>(2.80)² = <strong>7.84</strong></code>.</span>
+                <span class="step-line">3. Square σ and Δ: <code>σ² = 20² = 400</code>; &nbsp; <code>Δ² = 4² = 16</code>.</span>
+                <span class="step-line">4. Plug into numerator &amp; denominator: <code>n = (2 × 7.84 × 400) / 16 = (15.68 × 400) / 16 = 6,272 / 16 = <strong>392</strong></code> customers per group!</span>
+                <span class="step-line">5. Total users needed across Control + Treatment = <code>2 × 392 = <strong>784 users</strong></code>.</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: 392 customers per variant | 784 customers total</div>
+                <div>Verification: (2 * 2.8^2 * 20^2) / 4^2 = 6272 / 16 = 392.0 exact ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E6.2 — Two-Proportion A/B Conversion Test &amp; Statistical Significance Check</summary>
+              <div class="solved-problem"><strong>Given:</strong> During a controlled checkout experiment: <strong>Control A</strong> had <code>n₁ = 1,000</code> visitors with <code>x₁ = 100</code> orders (<code>10.0%</code>); <strong>Treatment B</strong> had <code>n₂ = 1,000</code> visitors with <code>x₂ = 130</code> orders (<code>13.0%</code>). Calculate absolute lift, relative lift, pooled proportion, standard error <code>SE</code>, and Z-score—then conclude at <code>α = 0.05</code> (<code>|Z| &gt; 1.96</code>).</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. Sample proportions &amp; lifts: <code>p₁ = 0.10</code>, <code>p₂ = 0.13</code>. Absolute lift = <code>13% − 10% = <strong>+3.0 percentage points</strong></code>. Relative lift = <code>(0.13 − 0.10) / 0.10 = <strong>+30.0%</strong></code>.</span>
+                <span class="step-line">2. Pooled baseline rate (assuming H₀ is true): <code>p<sub>pool</sub> = (100 + 130) / (1,000 + 1,000) = 230 / 2,000 = <strong>0.115</strong></code>.</span>
+                <span class="step-line">3. Standard Error: <code>SE = √[ 0.115 × (1 − 0.115) × (1/1000 + 1/1000) ] = √[ 0.115 × 0.885 × 0.002 ] = √[ 0.00020355 ] ≈ <strong>0.01427</strong></code>.</span>
+                <span class="step-line">4. Test Statistic: <code>Z = (0.13 − 0.10) / 0.01427 = 0.03 / 0.01427 ≈ <strong>+2.1027</strong></code>.</span>
+                <span class="step-line">5. Compare against critical threshold: Since <code>2.1027 &gt; 1.96</code>, the test <strong>REJECTS Null Hypothesis H₀</strong>! Treatment B achieved a statistically significant win (p &lt; 0.05)!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: +3% abs (+30% rel) lift | p_pool = 0.115 | SE = 0.01427 | Z = 2.1027 (&gt; 1.96) → Reject H₀ (Significant Win!)</div>
+                <div>Verification: Node exact sqrt confirms SE = 0.014267, Z = 2.1027 ✓</div>
+              </div>
+            </details>
+
+            <h3>8. Real-World Experiment Traps (Avoid These Pitfalls!)</h3>
+            <ul>
+              <li><strong>Early Peeking Trap:</strong> Checking p-values every hour and stopping early creates fake wins. Fix sample size <code>n</code> BEFORE starting!</li>
+              <li><strong>Novelty &amp; Primacy Effects:</strong> Regular users briefly click a bright new feature just from curiosity (Novelty)—wait 1–2 full weeks so behavior settles!</li>
+              <li><strong>Network Interference (SUTVA Violation):</strong> On two-sided marketplaces (like Uber drivers sharing streets or social networks), giving discounts to Half A steals limited drivers from Half B—requiring City/Cluster Randomization instead of user coin flips.</li>
+            </ul>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 6)</span>
+              Expect 10 marks combining <strong>Fisher's 3 Principles</strong> (Randomization, Replication, Blocking), <strong>Type I (α) vs Type II (β) Errors Table</strong>, <strong>Fig 6.1</strong>, AND a Sample Size or Z-test numerical (<code>E6.1</code> / <code>E6.2</code>). Memorize <code>Z<sub>0.025</sub> = 1.96</code> and <code>1.96 + 0.84 = 2.80</code>!
+            </div>
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistake</span>
+              Forgetting the factor of <code><strong>2</strong></code> in the two-group sample size formula (<code>2 × 7.84 × σ² / Δ²</code>)—that 2 gives sample size <em>per variant</em> (so total test users = <code>2 × n</code>!).
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: UNIT 2 PRINTABLE REVISION CHEAT SHEET + RUNNABLE CODE
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Unit 2 Printable Revision Cheat Sheet &amp; Verified Code</span>
+              <div class="title-meta">
+                <span class="marks-note">One-Page Exam Snapshot</span>
+              </div>
+            </div>
+
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>1. History &amp; Analytics Taxonomy</h4>
+                <span class="step-line">1962 Tukey → 1990s KDD/Mining → 2001 Cleveland → Big Data/AI.</span>
+                <span class="step-line">Venn: <code>CS + Math/Stats + Domain</code>.</span>
+                <span class="step-line"><strong>4 Stages:</strong> Descriptive → Diagnostic → Predictive → Prescriptive.</span>
+              </div>
+              <div class="cheat-card">
+                <h4>2. Business Models &amp; Challenges</h4>
+                <span class="step-line">Models: DaaS, Freemium/Ads, Subscriptions, 2-Sided Platforms, Smart IoT.</span>
+                <span class="step-line"><code>ROI = (Net Benefit / Cost) × 100%</code>.</span>
+                <span class="step-line">Risks: GIGO, Silos, Bias, Privacy (<strong>GDPR / India DPDP Act</strong>).</span>
+              </div>
+              <div class="cheat-card">
+                <h4>3. Reporting vs. Analysis</h4>
+                <span class="step-line">Reporting = Push status (SQL dashboards, "what", descriptive).</span>
+                <span class="step-line">Analysis = Pull investigation ("why", segments, experiments, action).</span>
+                <span class="step-line">Watch Vanity Metrics &amp; unsplit averages (<code>E3.1</code>).</span>
+              </div>
+              <div class="cheat-card">
+                <h4>4. Sources &amp; Feature Extraction</h4>
+                <span class="step-line">Primary vs Secondary; Internal (ERP/CRM) vs External (OGD/APIs).</span>
+                <span class="step-line">Features: Date parts, Domain ratios, BoW, <code>TF-IDF = TF·log₁₀(N/df)</code>.</span>
+                <span class="step-line">Respect API limits, <code>robots.txt</code>, and sampling bias!</span>
+              </div>
+              <div class="cheat-card">
+                <h4>5. Types of Variables (NOIR)</h4>
+                <span class="step-line"><strong>Nominal</strong> (names, Mode) → <strong>Ordinal</strong> (+order, Median) → <strong>Interval</strong> (+gaps, Mean, °C) → <strong>Ratio</strong> (+true 0, ×/÷).</span>
+                <span class="step-line">Watch hidden <strong>Confounders</strong> (Simpson's Paradox).</span>
+              </div>
+              <div class="cheat-card">
+                <h4>6. Design of Experiments (DoE)</h4>
+                <span class="step-line">Fisher: Randomization, Replication, Blocking (RCBD); Factorial <code>2ᵏ</code>.</span>
+                <span class="step-line"><code>n = 2·(Z<sub>α/2</sub>+Z<sub>β</sub>)²·σ² / Δ²</code> (use <code>2.80²=7.84</code>).</span>
+                <span class="step-line"><code>Z = (p₂−p₁)/SE</code>; Reject <code>H₀</code> if <code>|Z| &gt; 1.96</code> (<code>α=0.05</code>).</span>
+              </div>
+            </div>
+
+            <h3>Verified Runnable Reference Check (Python 3 — Verified Matching Unit 2 Examples)</h3>
+            <div class="code-wrap">
+              <div class="code-head">
+                <span>verify_dsa_unit2.py (Python math library)</span>
+                <button class="btn copy-code-btn" type="button" style="padding:0.2rem 0.55rem; font-size:0.75rem;">Copy Code</button>
+              </div>
+              <pre><code>import math
+
+# E4.1: TF-IDF for N=10 docs, word "python" (tf=1/5, df=5) and "cloud" (tf=2/5, df=1)
+print("E4.1 TF-IDF('python'):", round((1/5) * math.log10(10/5), 4))  # 0.0602
+print("E4.1 TF-IDF('cloud'):",  round((2/5) * math.log10(10/1), 4))  # 0.4000
+
+# E6.1: Sample Size per group (95% conf -> 1.96, 80% power -> 0.84, sigma=20, delta=4)
+n_per_group = 2 * ((1.96 + 0.84) ** 2) * (20 ** 2) / (4 ** 2)
+print("E6.1 Sample Size/Group:", math.ceil(n_per_group))  # 392 (784 total)
+
+# E6.2: A/B Two-Proportion Z-test (100/1000 vs 130/1000)
+p1, p2, p_pool = 100/1000, 130/1000, (100+130)/(1000+1000)
+se = math.sqrt(p_pool * (1 - p_pool) * (1/1000 + 1/1000))
+z = (p2 - p1) / se
+print(f"E6.2 Z-stat = {z:.4f} (Significant: {abs(z) > 1.96})")  # 2.1027 -> True</code></pre>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: PRACTICE PROBLEMS (HIDDEN ANSWERS)
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: Practice Problems (Test Yourself Step by Step)</span>
+              <div class="title-meta">
+                <span class="marks-note">6 Quantitative &amp; Analytical Problems</span>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P1 (4-Level Taxonomy Mapping):</strong> Match these statements to Descriptive, Diagnostic, Predictive, or Prescriptive: (a) "Likely loan default risk next quarter = 12%"; (b) "Offer instant autopay cashback strictly to at-risk tier-B customers"; (c) "Last week saw 320 support tickets"; (d) "Ticket spikes came from broken OTP SMS delivery on Telecom Carrier X."<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau2-pa1" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau2-pa1">
+                (a) <strong>Predictive</strong> | (b) <strong>Prescriptive</strong> | (c) <strong>Descriptive</strong> | (d) <strong>Diagnostic</strong>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P2 (NOIR Measurement Scales):</strong> Classify: (1) Blood Type (<code>A, B, AB, O</code>); (2) Exam Rank (<code>1st, 2nd, 3rd</code>); (3) Body Fever (<code>98.6°F</code>); (4) Monthly Electricity Usage (<code>240 kWh</code>). Which one allows computing valid multiplicative ratios ("twice as much")?<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau2-pa2" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau2-pa2">
+                (1) <strong>Nominal</strong>; (2) <strong>Ordinal</strong>; (3) <strong>Interval</strong> (arbitrary zero °F); (4) <strong>Ratio</strong> (true zero 0 kWh = zero power). Only <strong>#4 (Ratio)</strong> supports true ratios like "2× energy"!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P3 (TF-IDF Feature Extraction):</strong> Out of <code>N = 100</code> support emails, the word <code>"refund"</code> appears in <code>df = 10</code> emails. Inside Email #7 (which contains <code>8 words</code> total), <code>"refund"</code> appears <code>2</code> times. Compute <code>TF</code>, <code>IDF</code> (<code>log₁₀</code>), and <code>TF-IDF</code>.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau2-pa3" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau2-pa3">
+                <code>TF = 2 / 8 = <strong>0.25</strong></code>; <code>IDF = log₁₀(100 / 10) = log₁₀(10) = <strong>1.0</strong></code>; <code>TF-IDF = 0.25 × 1.0 = <strong>0.25</strong></code>!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P4 (A/B Experiment Sample Size):</strong> Standard deviation of cart spend is <code>σ = USD 15</code>. The team targets <code>MDE Δ = USD 5</code> with <code>95%</code> confidence and <code>80%</code> power (<code>Z<sub>α/2</sub> + Z<sub>β</sub> = 2.80</code>). Find required users per group (round up!) and total experiment users.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau2-pa4" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau2-pa4">
+                <code>n = (2 × 2.80² × 15²) / 5² = (2 × 7.84 × 225) / 25 = 2 × 7.84 × 9 = 141.12</code> → round UP = <strong><code>142 users/group</code></strong> (<strong><code>284 total</code></strong>)!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P5 (Two-Proportion Z-Test):</strong> A test runs <code>n₁ = 2,000</code> (<code>160</code> conversions → <code>8%</code>) vs. <code>n₂ = 2,000</code> (<code>200</code> conversions → <code>10%</code>). Compute pooled <code>p<sub>pool</sub></code>, <code>SE</code>, and <code>Z</code>. Is it significant at 95% confidence?<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau2-pa5" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau2-pa5">
+                <code>p<sub>pool</sub> = (160+200)/4,000 = <strong>0.09</strong></code>; <code>SE = √(0.09 × 0.91 × 2/2000) = √0.0000819 ≈ <strong>0.00905</strong></code>; <code>Z = (0.10 − 0.08) / 0.00905 ≈ <strong>2.21</strong></code> (&gt; <code>1.96</code> → <strong>Yes, significant!</strong>).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P6 (Full Factorial Combinations):</strong> An ML engineer wants to test <code>4</code> independent binary toggles (Dark Theme, Push Alerts, Express Checkout, Promo Banner) in a Full Factorial <code>2ᵏ</code> experiment. How many distinct combinations are needed, and why not vary one at a time?<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsau2-pa6" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsau2-pa6">
+                <code>2⁴ = <strong>16</strong></code> distinct combinations. Changing one factor at a time misses <strong>Interaction Effects</strong> (e.g., Promo Banner only lifts clicks on Light Theme!).
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: 10-MARK EXAM QUESTION BANK (18 COLLAPSIBLE SCAFFOLDS)
+               ============================================================== -->
+          <article class="topic" id="part-9">
+            <div class="topic-title">
+              <span>Part 9: Exam Question Bank (18 × 10-Mark Answer Scaffolds)</span>
+              <div class="title-meta">
+                <span class="marks-note">18 Model Scaffolds</span>
+              </div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Trace the History and Evolution of Data Science from Tukey (1962) and KDD to Modern Big Data &amp; AI.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Classical Statistics limitations (2M), Chronological Timeline Table: 1962 Tukey → 1974 Naur/1989 KDD → 2001 Cleveland → Big Data 3Vs/Deep Learning (5M), Why CS + Math + Domain converged (<strong>Fig 1.1A</strong>) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M): Explain the Taxonomy of Data Analytics (Descriptive, Diagnostic, Predictive, Prescriptive) and Data Science vs. BI vs. ML.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 1.1B 4-Tier Maturity Staircase</strong> (3M), Complete 4-Stage Table with core question, tools, and example <code>E1.1</code> (5M), Contrast BI vs. Data Analytics vs. ML (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Discuss core Objectives and major Real-World Applications of Data Analytics across Healthcare, Finance, Retail, and Manufacturing.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> 5 Core Business Objectives (cost, decisions, revenue, fraud/risk, automation) (4M), 4 Domain Applications Table with concrete use cases (4M), ROI business-value justification citing <code>E2.1</code> (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M): What are Data-Driven Business Models? Explain 5 models with real-world companies and the Data Network Effect Flywheel.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Definition + Draw <strong>Fig 2.1 Value Flywheel</strong> (3M), 5-Model Table (Direct DaaS, Freemium/Ads, Personalized Subscriptions, Dynamic Platforms, Smart Predictive Products) (5M), Numerical ROI example <code>E2.1</code> (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Describe the major Technical, Organizational, Privacy, and Ethical Challenges in Data Science projects.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> GIGO Data Quality &amp; Silos (3M), Privacy Regulations (GDPR, India DPDP Act 2023) &amp; Consent (3M), Algorithmic Bias &amp; Black-Box Explainability + case <code>E2.2</code> (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Compare Reporting vs. Analysis in depth with an operational dashboard example and vanity metric trap.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Speedometer vs. Mechanic analogy + Definitions (2M), Draw <strong>Fig 3.1 Push vs Pull Loops</strong> + 7-row Comparison Table (5M), Quantitative segmented funnel diagnosis <code>E3.1</code> + Vanity metric example <code>E3.2</code> (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Classify Data Sources (Internal vs. External, Primary vs. Secondary) and compare Data Collection Methods (SQL, APIs, Scraping, IoT, Surveys).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> 2×2 Data Source Matrix with examples (3M), Collection Methods Table covering accuracy, ethical/<code>robots.txt</code> limits, and Survey Selection Bias (5M), Delivery app collection design <code>E4.2</code> (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M): What is Feature Extraction? Explain Temporal splits, Domain Ratios, Bag-of-Words, and TF-IDF with a worked numerical.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Definition &amp; Feature Extraction vs. Selection note + Draw <strong>Fig 4.1 Pipeline</strong> (3M), Multi-modal extraction table (Dates, Numbers, Text, Images) (3M), Complete TF-IDF formula &amp; <code>E4.1</code> solved numerical (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): Explain Qualitative vs. Quantitative and Discrete vs. Continuous variables, plus all four Stevens' NOIR Measurement Scales.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Variable type taxonomy tree (2M), Draw <strong>Fig 5.1A NOIR Ladder</strong> + 4-row Table specifying order, gaps, true zero, valid averages, and encoding links (6M), Classify 6 sample attributes like <code>E5.1</code> (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Distinguish Independent, Dependent, Control, and Confounding Variables. Explain Simpson's Paradox with a numerical example.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Variable Role Matrix (<code>X</code>, <code>Y</code>, Control, Confounder) (3M), Draw <strong>Fig 5.1B Confounder Triangle</strong> (3M), Numerical proof <code>E5.2</code> (Mild + Severe treatment reversal) &amp; why Randomization fixes it (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Contrast Observational Studies against Controlled Experiments and explain Fisher's Three Principles of Experimental Design.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Correlation vs. Causation gap in observational logs (3M), Fisher's 3 Pillars in detail: Randomization, Replication, Local Control/Blocking (5M), Real example showing why coin-flip A/B wins over Tuesday-vs-Monday comparison (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M): Explain the A/B Testing workflow, Hypothesis formulation (H₀ vs. H₁), Type I (α) &amp; Type II (β) Errors, and Statistical Power.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 6.1A A/B Architecture</strong> + 6-step protocol (4M), 2×2 Decision Confusion Matrix (α False Alarm vs. β Missed Win vs. Power <code>1−β</code>) (4M), Guardrail metrics &amp; Early-Peeking warning (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M — Numerical): Derive/state Sample Size formula for A/B experiments and compute users needed given σ, MDE Δ, α, and Power.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Explain sensitivity to MDE <code>1/Δ²</code> (2M), State <code>n = 2(Z<sub>α/2</sub>+Z<sub>β</sub>)²σ²/Δ²</code> with symbol meanings (3M), Full worked numerical like <code>E6.1</code> showing <code>392/group = 784 total</code> (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M — Numerical): Given Control and Treatment conversion counts, perform a Two-Proportion Z-Test at 95% confidence (α=0.05) and interpret business lift.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> State absolute vs relative lift (2M), Pooled <code>p<sub>pool</sub></code>, Standard Error <code>SE</code>, and Z-score equations (3M), Complete numerical <code>E6.2</code> proving <code>Z=2.1027 &gt; 1.96</code> rejects <code>H₀</code> (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M): Compare Completely Randomized Design (CRD), Randomized Complete Block Design (RCBD), and Full Factorial (2ᵏ) Designs.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Definitions &amp; comparison table (4M), Why RCBD blocks reduce nuisance error (Android vs iOS) (3M), Draw <strong>Fig 6.1B <code>2²</code> Factorial Grid</strong> explaining main vs interaction effects (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M): Describe common real-world Experimentation Failure Modes (Early Peeking, Novelty Effect, SUTVA Interference, Sample Ratio Mismatch).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> P-hacking via Early Peeking (3M), Novelty/Primacy duration decay (2M), Network Interference in Uber/marketplace rides &amp; cluster-randomization fix (3M), Practical ethics &amp; guardrails (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q17 (10M — Numerical): Compute Business Analytics ROI for a churn intervention AND diagnose a Mobile vs. Desktop conversion funnel drop.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Compute Net Savings &amp; <code>ROI = 200%</code> (<code>E2.1</code>) (5M), Compute segmented conversion rates <code>3.33% vs 7.50%</code> (<code>E3.1</code>) linking Reporting to Diagnostic Analysis (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q18 (10M — End-to-End Case Study): Design an experiment and analytics pipeline for launching a new personalized recommendation model on a subscription streaming platform.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Subscription Business Model + DPDP privacy check (2M), Data Sources &amp; Feature Extraction (Watch-time ratio + TF-IDF genre tags) (3M), Classify NOIR metrics (2M), RCBD/A-B test setup with Sample Size &amp; OEC/Guardrail metrics (3M).</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 10: COMPREHENSIVE UNIT 2 QUIZ (BEHIND START BUTTON)
+               ============================================================== -->
+          <section class="quiz-card" id="part-10">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 10: Unit 2 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 conceptual MCQs + 8 fresh verified numericals = 33 questions (hidden until clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-unit-2">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:56ch; margin:0 auto 1rem;">
+                Test yourself across every Unit 2 topic: Data Science History &amp; Taxonomy, Business Models &amp; Challenges, Analysis vs. Reporting, Sources &amp; TF-IDF Feature Extraction, NOIR Variables &amp; Confounders, and Experimental Design (A/B, Sample Size, Z-Test &amp; Factorial).
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 2 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">↑ Top</a>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. Theme Sync (Dark default if unset; shared cns_theme token) */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      const sidebar = document.getElementById("sidebar");
+      const menuBtn = document.getElementById("menuBtn");
+
+      function setTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        themeBtn.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
+        try { localStorage.setItem("cns_theme", mode); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem("cns_theme");
+        if (saved === "light" || saved === "dark") setTheme(saved);
+        else setTheme("dark");
+      } catch (_) {
+        setTheme("dark");
+      }
+
+      themeBtn.addEventListener("click", () => {
+        setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+      sidebar.addEventListener("click", (e) => {
+        if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
+          sidebar.classList.remove("open");
+        }
+      });
+
+      /* 2. Active Scroll-Spy */
+      const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+      const targets = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                const match = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
+                if (match) match.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script>
+  <script src="assets/unit2-interactive.js"></script>
+</body>
+</html>

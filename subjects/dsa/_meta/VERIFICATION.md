@@ -20,3 +20,20 @@ Verified via `verify_dsa_u1.js` using Node.js v24.20.0. All examples, practice p
 | `E7.2` | GroupBy & Global Mean Trap | Dept A `[40,50,60]`, Dept B `[80,90,90,100,100,80,90]` | `meanA=50`, `meanB=90`, naive avg `70` (WRONG); true mean `78`, median `85`, pop var `396`, pop SD `19.8997` | PASS |
 | `P1–P6` | Practice Problems | `-37`, `13.375`, `0xC19A0000`, `"Hi€"`, `10k RPM`, `5M rows`, `XXXXXYYYYYYZZ`, `"IT1"` | P1 `11011011`/`0xDB`; P2 `0x41560000`/`-19.25`; P3 `48 69 E2 82 AC` (5B); P4 `8.64 ms`; P5 `600 vs 15 MB (40x)`; P6 `5X6Y2Z` / `"SVQx"` | PASS |
 | `Q26–Q33` | Quiz Numericals | Fresh parameters | `-54 -> 11001010`; `75+65 -> -116`; `0x41C80000 -> 25`; `-6.5 -> Exp 129`; `"Data₹1🔥" -> 12B`; `5400 RPM -> 5.56 ms`; `90B Base64 -> 120 chars`; `(60*4+90*6)/10 -> 78` | PASS |
+
+---
+
+# DSA Unit 2 — Numerical & Code Verification Log
+
+Verified via `verify_dsa_u2.js` using Node.js v24.20.0 and Python 3.
+
+| ID | Topic | Inputs | Verified Output | Status |
+|---|---|---|---|---|
+| `E2.1` | Churn Analytics ROI | `50,000` subs, churn `5%→4%`, `$12/mo`, cost `$24k/yr` | Saved `500/mo`, gross benefit `$72,000/yr`, Net `$48,000/yr`, **ROI = `200%`** | PASS |
+| `E3.1` | Segmented Funnel Analysis | `20,000→4,000→1,000`; Mobile `400/12k`, Desktop `600/8k` | Overall `20% / 25% / 5.00%`; Mobile `3.33%` vs Desktop `7.50%` | PASS |
+| `E4.1` | TF-IDF Extraction | `N=10` docs, 5-word Doc1 (`data` df=10, `python` df=5, `cloud` df=1) | `"data" = 0.0000`, `"python" = 0.0602`, `"cloud" = 0.4000` | PASS |
+| `E5.2` | Confounder / Simpson Paradox | X (`80/90` Mild, `20/50` Sev) vs Y (`9/10` Mild, `42/100` Sev) | Y wins both Mild (`90% > 88.9%`) & Severe (`42% > 40%`) yet loses aggregate (`46.4% < 71.4%`) | PASS |
+| `E6.1` | Sample Size Per Group | `σ = $20`, `Δ = $4`, `Z_α/2=1.96`, `Z_β=0.84` | `n = 392` per group (`784` total) | PASS |
+| `E6.2` | A/B Two-Proportion Z-Test | Control `100/1000` (`10%`) vs Treatment `130/1000` (`13%`) | `+3%` abs / `+30%` rel, `p_pool=0.115`, `SE=0.01427`, `Z=2.1027 (> 1.96 → Reject H₀)` | PASS |
+| `P1–P6` | Practice Problems | NOIR, TF-IDF `N=100`, `σ=15 Δ=5`, `160/2000 vs 200/2000`, `2⁴` | TF-IDF `0.25`; Sample size `142/grp`; `Z=2.21 (>1.96)`; Factorial `16` runs | PASS |
+| `Q26–Q33` | Quiz Numericals | Fresh data per quiz prompt | ROI `300%`; Conv `5%`; TF-IDF `0.6`; Median `2`; `2⁵=32`; `n=1568/grp`; Pooled `0.20`; Rel lift `25%` | PASS |

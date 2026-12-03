@@ -35,8 +35,10 @@ final_year_BE/
     └── dsa/                          # Data Science & Analytics (IT Branch Only)
         ├── index.html                # DSA Subject Hub
         ├── unit-1.html               # Unit 1: Representation, ASCII/UTF, Binary/Text, Hardware, File Formats, Encoding & Aggregation
+        ├── unit-2.html               # Unit 2: History, Taxonomy, Business Models, Analysis vs. Reporting, Sources, Variables & DoE
         ├── assets/
-        │   └── unit1-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
+        │   ├── unit1-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
+        │   └── unit2-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
@@ -46,7 +48,7 @@ final_year_BE/
 Home (index.html) — Branches
   ├── IT (Information Technology)
   │     ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
-  │     └── DSA (subjects/dsa/index.html) — Data Science & Analytics (Unit 1)
+  │     └── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–2)
   ├── CSE (Computer Science & Engineering)
   │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   └── AIDS (Artificial Intelligence & Data Science)
@@ -57,7 +59,7 @@ Home (index.html) — Branches
 
 ## Tech Stack
 
-- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive reveal/copy/quiz engines powered by `subjects/cns/assets/*-interactive.js` and `subjects/dsa/assets/unit1-interactive.js`).
+- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive reveal/copy/quiz engines powered by `subjects/cns/assets/*-interactive.js` and `subjects/dsa/assets/*-interactive.js`).
 - Shared Dark/Light theme preference via `localStorage` (`cns_theme`), accessible navigation, and Print/PDF-ready stylesheets.
 
 ---
@@ -76,6 +78,15 @@ Home (index.html) — Branches
   - **Part 6:** File Formats — CSV/TSV, JSON/JSONL, XML, Avro/Protobuf vs. Columnar Parquet/ORC (Column Pruning + Predicate Pushdown) &amp; HDF5 (`E6.1`–`E6.2`)
   - **Part 7:** Data Encoding (RLE, Dictionary, Delta, Base64 + Label/One-Hot/Target Feature Encoding) &amp; Data Aggregation (Split–Apply–Combine, Distributive/Algebraic/Holistic aggregates, Rolling Windows, Mean-of-Means Trap) (`E7.1`–`E7.2`)
   - **Parts 8–11:** Printable Cheat Sheet + Verified Python Reference Code, 6 Reveal Practice Problems (`P1–P6`), 18 Ten-Mark Exam Scaffolds (`Q1–Q18`), and 33-Question Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Quiz"`
+- **Unit 2 (`subjects/dsa/unit-2.html` + `assets/unit2-interactive.js`):**
+  - **Part 0:** Prerequisite Refresher (linking Unit 1 formats/encodings/aggregations to Population vs. Sample & Hypotheses, `E0`)
+  - **Part 1:** History & Evolution of Data Science (Tukey 1962 → KDD 1989 → Cleveland 2001 → Conway 2010 → Big Data/Deep Learning/GenAI) & Taxonomy (4 Analytics Maturity Levels + DS vs. DA vs. DE vs. MLE Venn Roles, `E1.1`–`E1.2`)
+  - **Part 2:** Objectives & Industry Applications, 5 Data-Driven Business Models (Data-as-a-Service, Insights-as-a-Service, Analytics-Enabled Platform, AI Product, Free-for-Data/Ads), Data Monetization (Direct/Indirect) & 6 Core Challenges (Garbage-In/Garbage-Out, Silos, Leakage, Cold Start, Drift, GDPR/DPDP Privacy), Analytics ROI (`E2.1`–`E2.2`)
+  - **Part 3:** Analysis vs. Reporting (Car Dashboard Speedometer vs. Mechanic Engine Check, Funnel Conversion & Diagnostic Drill-Downs, KPI & Vanity Metric Traps, `E3.1`–`E3.2`)
+  - **Part 4:** Data Sources (Internal/External/Primary/Secondary), Data Collection (APIs, Web Scraping, IoT Sensors, Logs, Surveys & Sampling Bias) & Feature Extraction (Temporal/Cyclical, Domain Ratios, Bag of Words & TF-IDF, `E4.1`–`E4.2`)
+  - **Part 5:** Types of Variables — Qualitative vs. Quantitative (Discrete/Continuous), Stevens' 4 NOIR Measurement Scales (Nominal, Ordinal, Interval, Ratio), Modeling Roles (Predictor `X`, Target `Y`, Control, Confounder) & Simpson's Paradox (`E5.1`–`E5.2`)
+  - **Part 6:** Design of Experiments (DoE) — 3 Pillars (Randomization, Replication, Blocking), CRD vs. RCBD vs. `2^k` Factorial, A/B Testing (`H₀`/`H₁`, Type I `α`, Type II `β`, Power `1−β`, MDE `Δ`, Sample Size Formula `n = 2·((Zα/2 + Zβ)·σ/Δ)²`, Two-Proportion Z-Test & Failure Modes, `E6.1`–`E6.2`)
+  - **Parts 7–10:** Printable Cheat Sheet + Verified Python Reference Code, 6 Reveal Practice Problems (`P1–P6`), 18 Ten-Mark Exam Scaffolds (`Q1–Q18`), and 33-Question Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Quiz"`
 
 ### Cryptography & Network Security — Subject Hub (`subjects/cns/index.html`)
 - Live unit completion meters aggregated from browser `localStorage`, direct unit launchers preserving `?branch=`, and one-click access to the Complete Revision Summary.

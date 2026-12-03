@@ -123,10 +123,13 @@
     </div>
 
     <section class="hero">
-      <span class="hero-kicker">B.E. IT BRANCH • DATA SCIENCE &amp; ANALYTICS</span>
+      <span class="hero-kicker">B.E. IT BRANCH • DATA SCIENCE &amp; ANALYTICS (UNITS 1–2 LIVE)</span>
       <h1>Data Science &amp; Analytics (DSA)</h1>
       <p>Clear, beginner-friendly study notes written from scratch—explaining every topic step by step with everyday analogies, simple diagrams, worked numericals, exam answer scaffolds, and practice quizzes.</p>
-      <a class="btn btn-primary" href="unit-1.html?branch=it">Start Unit 1: Data Representation &amp; Storage →</a>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <a class="btn btn-primary" href="unit-2.html?branch=it">Latest: Unit 2 (Business, Sources &amp; DoE) →</a>
+        <a class="btn" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.35);" href="unit-1.html?branch=it">Unit 1: Data &amp; Storage</a>
+      </div>
     </section>
 
     <div class="grid" id="unitsGrid"></div>
@@ -158,6 +161,14 @@
           title: "Representation of Data, Storage, Hardware, Formats & Aggregation",
           desc: "Learn bits and bytes, signed integers (Two's complement), decimals (IEEE 754 floating point), text encoding (ASCII & UTF-8/16/32), binary vs. text storage, hard disks/DVDs/SSDs, CSV/JSON/Parquet formats, and data encoding & group aggregation.",
           file: "unit-1.html",
+          highlight: false
+        },
+        {
+          code: "UNIT 2",
+          pill: "Live • 11 Parts + 33-Q Quiz",
+          title: "History, Taxonomy, Business Models, Sources, Variables & Design of Experiments",
+          desc: "Learn Data Science evolution & 4 analytics maturity stages, business value & privacy challenges, Reporting vs. Analysis, sources & TF-IDF feature extraction, NOIR measurement scales, confounders, A/B testing, sample size & factorial DoE.",
+          file: "unit-2.html",
           highlight: true
         }
       ];
