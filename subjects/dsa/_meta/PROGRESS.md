@@ -1,0 +1,25 @@
+# DSA Unit 1 — Build Progress & Syllabus Mapping
+
+**Subject:** Data Science and Analytics (DSA) — **IT Branch Only**
+**Unit:** Unit 1 — Representation of Data & Storage Foundations
+**Syllabus:** Representation of Data: Integers and Floating Point Representation, Character Encoding & Character Sets (ASCII & UTF variants). Introduction to Data Storage – Types (Binary/Text), Hardware - Magnetic, Optical and Flash Disks, File Formats. Data Encoding & Aggregation.
+**Target Files:** `subjects/dsa/unit-1.html` + `subjects/dsa/assets/unit1-interactive.js`
+
+## Syllabus-to-Part Mapping & Teaching Order
+
+| Part | Anchor | Syllabus Topics Covered | Status |
+|---|---|---|---|
+| Overview | `#unit-overview` | Syllabus mapping, teaching order, study plan, notation box (KB vs KiB) | verified |
+| Part 0 | `#part-0` | Prerequisite Refresher: Bits, Bytes, Binary, Octal & Hexadecimal Conversions (`E0.1`, `E0.2`) | verified |
+| Part 1 | `#part-1` | Integer Representation: Unsigned, Sign-Magnitude, 1's & 2's Complement, Overflow & Endianness (`E1.1`, `E1.2`) | verified |
+| Part 2 | `#part-2` | Floating-Point Representation: Fixed-Point limits, IEEE 754 Single/Double Precision, Special Values & Precision Bugs (`E2.1`, `E2.2`) | verified |
+| Part 3 | `#part-3` | Character Sets & Character Encoding: ASCII, Extended ASCII / Mojibake, Unicode & UTF-8 / UTF-16 / UTF-32 (`E3.1`, `E3.2`) | verified |
+| Part 4 | `#part-4` | Introduction to Data Storage Types: Binary vs. Text Storage, Memory Hierarchy & Precision/Size Trade-offs (`E4.1`, `E4.2`) | verified |
+| Part 5 | `#part-5` | Storage Hardware: Magnetic (HDD/Tape), Optical (CD/DVD/Blu-ray) & Flash SSD (NAND SLC–QLC, TRIM, Wear Leveling) (`E5.1`, `E5.2`) | verified |
+| Part 6 | `#part-6` | File Formats: CSV/TSV, JSON/JSONL, XML vs. Avro/Protobuf & Columnar Parquet/ORC/HDF5 (`E6.1`, `E6.2`) | verified |
+| Part 7 | `#part-7` | Data Encoding (RLE, Dictionary, Delta, Base64 + Label/One-Hot/Target Feature Encoding) & Data Aggregation (Mean/Median/Var, Split-Apply-Combine, Rolling, Holistic vs. Distributive, Simpson/Avg-of-Avg Trap) (`E7.1`, `E7.2`) | verified |
+| Part 8 | `#part-8` | Printable Unit 1 Cheat Sheet & Verified Runnable Reference Code | verified |
+| Part 9 | `#part-9` | 6 Practice Problems (`P1`–`P6`, answers hidden behind Reveal) | verified |
+| Part 10 | `#part-10` | 10-Mark Exam Question Bank (18 collapsible model scaffolds) | verified |
+| Part 11 | `#part-11` | Unit 1 Quiz (25 MCQs + 8 fresh numericals behind `"Start Quiz"`) | verified |
+| Registry & Docs | `index.html`, `subjects/dsa/index.html`, `README.md` | Registered strictly under IT branch (`subjects: ["cns", "dsa"]`) | verified |

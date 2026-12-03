@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Unit 1 — Representation of Data, Storage, Hardware, Formats &amp; Aggregation</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
+
+      --hero: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      --sidebar-w: 288px;
+      --topbar-h: 56px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+
+      --blue: #60a5fa;
+      --blue-bg: rgba(37, 99, 235, 0.14);
+      --blue-border: rgba(96, 165, 250, 0.35);
+
+      --teal: #2dd4bf;
+      --teal-bg: rgba(20, 184, 166, 0.13);
+      --teal-border: rgba(45, 212, 191, 0.3);
+
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(251, 191, 36, 0.3);
+
+      --green: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(52, 211, 153, 0.32);
+
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(248, 113, 113, 0.32);
+
+      --purple: #a78bfa;
+      --purple-bg: rgba(139, 92, 246, 0.14);
+      --purple-border: rgba(167, 139, 250, 0.35);
+
+      --hero: linear-gradient(135deg, #020617 0%, #172554 55%, #1e40af 100%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 20px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 0.55rem; line-height: 1.32; color: var(--text); }
+    p { margin: 0 0 0.85rem; color: var(--text-soft); }
+    ul, ol { margin: 0.35rem 0 1rem; padding-left: 1.45rem; color: var(--text-soft); }
+    li { margin-bottom: 0.45rem; }
+
+    code, .math {
+      font-family: var(--mono);
+      font-size: 0.89em;
+      background: var(--subtle);
+      color: var(--blue);
+      padding: 0.1rem 0.38rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .formula {
+      font-family: var(--mono);
+      font-size: 0.93rem;
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--blue-border);
+      border-left: 4px solid var(--blue);
+      padding: 0.85rem 1.05rem;
+      border-radius: 7px;
+      margin: 0.75rem 0 1rem;
+      overflow-x: auto;
+      line-height: 1.78;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8rem 0 1.25rem;
+      font-size: 0.91rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.56rem 0.76rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .table-scroll { overflow-x: auto; margin-bottom: 0.7rem; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      background: var(--hero);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.82rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: var(--blue); }
+    .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-primary:hover { background: var(--blue); filter: brightness(1.08); }
+    .menu-btn { display: none; }
+
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: var(--topbar-h);
+      bottom: 0;
+      left: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.9rem 2rem;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-group-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0.6rem 0.5rem 0.4rem;
+    }
+
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.4rem 0.62rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      margin-bottom: 0.12rem;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover { background: var(--subtle); color: var(--blue); }
+    .nav-link.active { background: var(--blue-bg); color: var(--blue); font-weight: 700; border-left-color: var(--blue); }
+    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.38rem; }
+
+    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.8rem 2rem 4.5rem; }
+    .container { max-width: 890px; margin: 0 auto; }
+
+    .crumb-bar {
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .unit-super-heading {
+      background: var(--hero);
+      color: #fff;
+      border-radius: 14px;
+      padding: 1.85rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .unit-label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .unit-super-heading h1 { color: #fff; font-size: clamp(1.48rem, 2.6vw, 2rem); margin-bottom: 0.45rem; }
+    .unit-super-heading p { color: rgba(248, 250, 252, 0.92); margin-bottom: 1rem; font-size: 0.95rem; }
+
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+    .jump-chip {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .jump-chip:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .topic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.7rem 1.85rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .topic-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.05rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .marks-note {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+    }
+
+    .topic h3 { font-size: 1.08rem; margin-top: 1.45rem; margin-bottom: 0.5rem; color: var(--text); }
+    .topic h4 { font-size: 0.98rem; margin-top: 1rem; margin-bottom: 0.35rem; color: var(--blue); }
+
+    .callout {
+      border-radius: 8px;
+      padding: 0.92rem 1.1rem;
+      margin: 0.95rem 0 1.15rem;
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+    }
+
+    .callout-head {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.3rem;
+    }
+
+    .simple-box { background: var(--teal-bg); border-color: var(--teal-border); border-left-color: var(--teal); }
+    .simple-box .callout-head { color: var(--teal); }
+    .def-box, .remember-box { background: var(--purple-bg); border-color: var(--purple-border); border-left-color: var(--purple); }
+    .def-box .callout-head, .remember-box .callout-head { color: var(--purple); }
+    .exam-box { background: var(--amber-bg); border-color: var(--amber-border); border-left-color: var(--amber); }
+    .exam-box .callout-head { color: var(--amber); }
+    .mistake-box { background: var(--red-bg); border-color: var(--red-border); border-left-color: var(--red); }
+    .mistake-box .callout-head { color: var(--red); }
+    .check-box { background: var(--green-bg); border-color: var(--green-border); border-left-color: var(--green); }
+    .check-box .callout-head { color: var(--green); }
+
+    .diagram {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem;
+      margin: 0.95rem 0 1.2rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram svg {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 0.35rem;
+    }
+
+    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.45rem; font-weight: 600; }
+
+    details.solved-box {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 1.15rem 0;
+    }
+
+    details.solved-box summary.solved-head {
+      font-weight: 800;
+      color: var(--blue);
+      font-size: 0.98rem;
+      cursor: pointer;
+      list-style-position: inside;
+      margin-bottom: 0.55rem;
+    }
+
+    .solved-problem {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.78rem 0.98rem;
+      margin: 0.55rem 0 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .step {
+      margin-bottom: 0.75rem;
+      padding-left: 0.88rem;
+      border-left: 2px solid var(--blue-border);
+      line-height: 1.82;
+    }
+
+    .step-line { display: block; margin: 0.22rem 0; }
+
+    .final-ans {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.95rem;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: 7px;
+      font-weight: 700;
+      color: var(--green);
+      line-height: 1.8;
+    }
+
+    .code-wrap {
+      position: relative;
+      margin: 0.8rem 0 1.1rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.38rem 0.8rem;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      color: #93c5fd;
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+    .cheat-card { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.9rem 1.05rem; font-size: 0.89rem; }
+    .cheat-card h4 { margin-top: 0; font-size: 0.95rem; color: var(--blue); }
+
+    .practice-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 1rem 1.15rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .practice-ans { display: none; margin-top: 0.7rem; padding: 0.75rem 0.9rem; background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 7px; font-size: 0.92rem; }
+    .practice-ans.is-revealed { display: block; }
+
+    details.scaffold-card { border: 1px solid var(--border-strong); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.85rem; background: var(--bg); }
+    details.scaffold-card summary { font-weight: 800; color: var(--text); cursor: pointer; font-size: 0.98rem; }
+    .scaffold-list { margin: 0.6rem 0 0; padding-left: 1.35rem; font-size: 0.92rem; }
+
+    .quiz-card { background: var(--surface); border: 2px solid var(--blue-border); border-radius: 12px; padding: 1.65rem 1.8rem; margin-top: 2rem; }
+    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.85rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
+    .score-badge { font-family: var(--mono); font-weight: 800; font-size: 0.88rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .quiz-start-panel { text-align: center; padding: 2rem 1.25rem; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 10px; }
+    .is-hidden { display: none !important; }
+    .q-block { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.1rem; margin-bottom: 1rem; background: var(--bg); }
+    .q-block.is-right { background: var(--green-bg); border-color: var(--green-border); }
+    .q-block.is-wrong { background: var(--red-bg); border-color: var(--red-border); }
+    .q-text { font-weight: 700; margin-bottom: 0.65rem; color: var(--text); }
+    .q-opts { display: flex; flex-direction: column; gap: 0.4rem; }
+    .q-opt { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.48rem 0.7rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+    .q-opt:hover { border-color: var(--blue); }
+    .q-opt input { margin-top: 0.25rem; accent-color: var(--blue); }
+    .q-input { width: 230px; max-width: 100%; padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 0.95rem; }
+    .q-hint { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; background: var(--amber-bg); border: 1px solid var(--amber-border); font-size: 0.87rem; display: none; }
+    .q-hint.show { display: block; }
+    .q-feedback { margin-top: 0.65rem; padding: 0.6rem 0.8rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 0.9rem; display: none; }
+    .q-feedback.show { display: block; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+
+    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+    @media (max-width: 920px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
+      .content { margin-left: 0; padding: 1.2rem 1rem 4rem; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump, .crumb-bar, .quiz-start-panel { display: none !important; }
+      .content { margin-left: 0; padding: 0; }
+      .container { max-width: 100%; }
+      .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topic, details.solved-box, .quiz-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">☰ Parts</button>
+      <a href="../../index.html#branch/it" class="btn">← Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">DSA</span>
+        <span>Data Science &amp; Analytics (IT)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">☀️ Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 1 Table of Contents">
+      <div class="nav-group-title">Unit 1 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 1 Overview &amp; Roadmap</a></li>
+        <li><a class="nav-link" href="#part-0">Part 0: Bits, Bytes &amp; Number Systems</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: Integer Representation</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: Floating-Point (IEEE 754)</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: ASCII &amp; UTF Encodings</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: Binary vs. Text Storage</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: Disk Hardware (HDD/Optical/SSD)</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: File Formats (CSV–Parquet)</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Data Encoding &amp; Aggregation</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: Unit 1 Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: Practice Problems</a></li>
+        <li><a class="nav-link" href="#part-10">Part 10: 10-Mark Exam Bank (18 Qs)</a></li>
+        <li><a class="nav-link" href="#part-11">Part 11: Unit 1 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>›</span>
+            <a href="../../index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>›</span>
+            <a href="index.html?branch=it" style="color:var(--blue); text-decoration:none; font-weight:600;">DSA</a>
+            <span>›</span>
+            <strong style="color:var(--text);">Unit 1</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn btn-primary" href="unit-1.html?branch=it">U1: Data Representation &amp; Storage</a>
+            <a class="btn" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="unit-1">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 1 • REPRESENTATION OF DATA, HARDWARE, FILE FORMATS, ENCODING &amp; AGGREGATION</span>
+            <h1>Data Representation, Character Sets, Storage Hardware, File Formats &amp; Aggregation</h1>
+            <p>
+              <strong>Unit 1 Syllabus:</strong> Representation of Data: Integers and Floating Point Representation, Character Encoding &amp; Character Sets (ASCII &amp; UTF variants). Introduction to Data Storage – Types (Binary/Text), Hardware - Magnetic, Optical and Flash Disks, File Formats. Data Encoding &amp; Aggregation.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-0">P0: Bits/Bases</a>
+              <a class="jump-chip" href="#part-1">P1: Integers</a>
+              <a class="jump-chip" href="#part-2">P2: Floats</a>
+              <a class="jump-chip" href="#part-3">P3: ASCII/UTF</a>
+              <a class="jump-chip" href="#part-4">P4: Binary/Text</a>
+              <a class="jump-chip" href="#part-5">P5: Disk Hardware</a>
+              <a class="jump-chip" href="#part-6">P6: File Formats</a>
+              <a class="jump-chip" href="#part-7">P7: Encode/Aggregate</a>
+              <a class="jump-chip" href="#part-8">P8: Cheat Sheet</a>
+              <a class="jump-chip" href="#part-9">P9: Practice</a>
+              <a class="jump-chip" href="#part-10">P10: Exam Bank</a>
+              <a class="jump-chip" href="#part-11">P11: Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit Overview, Syllabus Mapping &amp; Consistent Notation</span>
+              <div class="title-meta">
+                <span class="marks-note">Bottom-Up Data Pipeline</span>
+              </div>
+            </div>
+
+            <div class="callout simple-box">
+              <span class="callout-head">How This Unit Connects Together (Simple Story)</span>
+              Every spreadsheet, sensor reading, photo, or social-media post inside a data science pipeline ends up as tiny electrical switches (<code>0</code> and <code>1</code>). This chapter starts at the bottom and builds upward step by step: first, how computers turn whole numbers (<strong>Integers</strong>), decimal numbers (<strong>Floating Point</strong>), and human letters/emojis (<strong>ASCII &amp; Unicode/UTF</strong>) into <code>0</code>s and <code>1</code>s; next, how those bytes sit inside files (<strong>Binary vs. Text</strong>) and get saved onto physical <strong>Magnetic, Optical, and Flash</strong> drives using smart <strong>File Formats</strong>; and finally, how analysts compress, translate categories into numbers (<strong>Data Encoding</strong>), and roll up millions of rows into clear totals and averages (<strong>Data Aggregation</strong>).
+            </div>
+
+            <h3>Syllabus-to-Part Mapping &amp; Teaching Order</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Topic &amp; Why It Sits Here</th><th>Syllabus Coverage</th><th>Examples</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 0</strong></td><td>Bits, Bytes &amp; Base Conversions (teaches <code>0/1</code> and Hex needed everywhere later)</td><td>Foundation prerequisite</td><td><code>E0.1</code>, <code>E0.2</code></td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>Unsigned &amp; Signed Integers, Two's Complement, Overflow &amp; Endianness</td><td>Integers Representation</td><td><code>E1.1</code>, <code>E1.2</code></td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Scientific Binary, IEEE 754 Single/Double Precision, Special Values &amp; Precision Errors</td><td>Floating Point Representation</td><td><code>E2.1</code>, <code>E2.2</code></td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>ASCII, Extended ASCII, Unicode Code Points, UTF-8 / UTF-16 / UTF-32</td><td>Character Encoding &amp; Character Sets (ASCII &amp; UTF)</td><td><code>E3.1</code>, <code>E3.2</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Binary vs. Text Data Storage + CPU Memory Hierarchy Pyramid</td><td>Intro to Data Storage – Types (Binary/Text)</td><td><code>E4.1</code>, <code>E4.2</code></td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Magnetic HDD/Tape, Optical CD/DVD/Blu-ray &amp; Flash NAND SSD Mechanics</td><td>Hardware – Magnetic, Optical &amp; Flash Disks</td><td><code>E5.1</code>, <code>E5.2</code></td></tr>
+                  <tr><td><strong>Part 6</strong></td><td>Row Text Formats (CSV, JSON, XML) vs. Binary &amp; Columnar Formats (Avro, Parquet, ORC, HDF5)</td><td>File Formats</td><td><code>E6.1</code>, <code>E6.2</code></td></tr>
+                  <tr><td><strong>Part 7</strong></td><td>Compression &amp; ML Feature Encoding + Split-Apply-Combine Aggregation</td><td>Data Encoding &amp; Aggregation</td><td><code>E7.1</code>, <code>E7.2</code></td></tr>
+                  <tr><td><strong>Parts 8–11</strong></td><td>Cheat Sheet, Verified Code, 6 Practice Problems, 18 Exam Scaffolds &amp; 33-Q Quiz</td><td>Revision &amp; 10-Mark Exam Practice</td><td><code>P1–P6</code>, <code>Q1–Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout remember-box">
+              <span class="callout-head">Standard Units &amp; Notation Used Throughout Unit 1</span>
+              <span class="step-line">• <strong>Bit (b) vs. Byte (B):</strong> Lowercase <code>b</code> = single <code>0</code> or <code>1</code> switch. Uppercase <code>B</code> = 1 Byte = <code>8 bits</code> (values <code>0..255</code>). Network/transfer speeds often use bits/sec (Mbps), while file sizes use Bytes (MB).</span>
+              <span class="step-line">• <strong>Decimal Storage Units (SI, used by disk makers):</strong> <code>1 KB = 1,000 B</code>, <code>1 MB = 10⁶ B</code>, <code>1 GB = 10⁹ B</code>, <code>1 TB = 10¹² B</code>.</span>
+              <span class="step-line">• <strong>Binary Memory Units (IEC, used inside RAM/OS):</strong> <code>1 KiB = 1,024 B</code> (<code>2¹⁰</code>), <code>1 MiB = 1,048,576 B</code> (<code>2²⁰</code>), <code>1 GiB = 2³⁰ B</code>. (Note: exams commonly write <code>KB = 1,024 B</code> or state whether base-2 or base-10 applies; always write the assumption clearly!).</span>
+              <span class="step-line">• <strong>Number Subscripts:</strong> Subscript shows the counting base: <code>13₁₀</code> (base-10 decimal), <code>1101₂</code> (base-2 binary), <code>15₈</code> (base-8 octal), <code>0x0D</code> or <code>D₁₆</code> (base-16 hex).</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 0: PREREQUISITE REFRESHER
+               ============================================================== -->
+          <article class="topic" id="part-0">
+            <div class="topic-title">
+              <span>Part 0: Prerequisite Refresher — Bits, Bytes &amp; Number Systems</span>
+              <div class="title-meta">
+                <span class="marks-note">Zero-to-Hero Foundation (E0.1 – E0.2)</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Humans normally count with 10 fingers (base-10: digits <code>0–9</code>). A computer chip does not have 10 voltage fingers—inside silicon wires, electricity is easiest to read as simply <strong>OFF (0)</strong> or <strong>ON (1)</strong>, like a row of wall light switches. Packing 8 switches together makes 1 <strong>Byte</strong>, and grouping every 4 switches into one shorthand letter (<code>0–9, A–F</code>) gives <strong>Hexadecimal</strong> so engineers do not have to stare at 32 ones and zeros!
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Bit (Binary Digit):</strong> The smallest unit of computer information, taking one of two states: <code>0</code> or <code>1</code>.</span>
+              <span class="step-line">• <strong>Nibble &amp; Byte:</strong> A <strong>Nibble</strong> is <code>4 bits</code> (stores values <code>0..15</code>, equal to 1 hex digit). A <strong>Byte</strong> is <code>8 bits</code> (stores <code>2⁸ = 256</code> distinct patterns).</span>
+              <span class="step-line">• <strong>Positional Number System (Base r):</strong> Any counting system where each digit's worth depends on its slot multiplied by <code>rᵖᵒˢ</code> (power of radix <code>r</code>): Base-2 (Binary, digits <code>0–1</code>), Base-8 (Octal, <code>0–7</code>), Base-10 (Decimal, <code>0–9</code>), Base-16 (Hexadecimal, <code>0–9, A–F</code> where <code>A=10..F=15</code>).</span>
+            </div>
+
+            <h3>3. Key Terms Table (Place Values &amp; Hex Shorthand)</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Base System</th><th>Digits Used</th><th>Why Data Engineers Care</th><th>Example for 13</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Decimal (Base 10)</strong></td><td><code>0–9</code></td><td>Everyday human counting &amp; business reports</td><td><code>13₁₀</code></td></tr>
+                  <tr><td><strong>Binary (Base 2)</strong></td><td><code>0, 1</code></td><td>How RAM, CPUs, flags &amp; raw disks physically store values</td><td><code>1101₂</code></td></tr>
+                  <tr><td><strong>Octal (Base 8)</strong></td><td><code>0–7</code></td><td>Compact 3-bit grouping (Unix file permissions like <code>755</code>)</td><td><code>15₈</code></td></tr>
+                  <tr><td><strong>Hexadecimal (Base 16)</strong></td><td><code>0–9, A–F</code></td><td>Compact 4-bit grouping: <code>1 byte = 2 hex chars</code> (memory dumps, UTF-8, IEEE-754)</td><td><code>0x0D</code> (<code>D₁₆</code>)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagram: Positional Place Values &amp; 4-Bit Hex Grouping</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 165" width="760" height="165" role="img" aria-label="Binary place values and nibble to hex grouping" xmlns="http://www.w3.org/2000/svg">
+                <rect x="16" y="14" width="728" height="136" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="380" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">One Byte = 8 Bits = Two 4-Bit Nibbles = Two Hex Digits</text>
+                <!-- Left nibble 1001 -->
+                <rect x="46" y="48" width="74" height="44" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="83" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">128 (2⁷)</text><text x="83" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">1</text>
+                <rect x="124" y="48" width="74" height="44" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="161" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">64 (2⁶)</text><text x="161" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">0</text>
+                <rect x="202" y="48" width="74" height="44" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="239" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">32 (2⁵)</text><text x="239" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">0</text>
+                <rect x="280" y="48" width="74" height="44" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="317" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">16 (2⁴)</text><text x="317" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">1</text>
+                <!-- Right nibble 1100 -->
+                <rect x="406" y="48" width="74" height="44" rx="5" fill="#f0fdfa" stroke="#0f766e"/><text x="443" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">8 (2³)</text><text x="443" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">1</text>
+                <rect x="484" y="48" width="74" height="44" rx="5" fill="#f0fdfa" stroke="#0f766e"/><text x="521" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">4 (2²)</text><text x="521" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">1</text>
+                <rect x="562" y="48" width="74" height="44" rx="5" fill="#f0fdfa" stroke="#0f766e"/><text x="599" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">2 (2¹)</text><text x="599" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">0</text>
+                <rect x="640" y="48" width="74" height="44" rx="5" fill="#f0fdfa" stroke="#0f766e"/><text x="677" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">1 (2⁰)</text><text x="677" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">0</text>
+
+                <rect x="46" y="102" width="308" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8"/><text x="200" y="123" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">Left Nibble 1001 = 8+1 = 9 → Hex '9'</text>
+                <rect x="406" y="102" width="308" height="34" rx="6" fill="#ccfbf1" stroke="#0f766e"/><text x="560" y="123" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">Right Nibble 1100 = 8+4 = 12 → Hex 'C'</text>
+              </svg>
+              <div class="diagram-caption">Fig 0.1 — Binary place weights (128 down to 1) inside 1 byte (10011100₂ = 156₁₀) and why 8 bits pack cleanly into 2 hex digits (0x9C).</div>
+            </div>
+
+            <h3>5. Step-by-Step Conversion Rules</h3>
+            <ol>
+              <li><strong>Whole Decimal → Base r:</strong> Repeatedly divide the integer by <code>r</code> (2 for binary, 8 for octal, 16 for hex) and record each remainder until quotient is 0. Read the remainders <strong>from bottom to top</strong>.</li>
+              <li><strong>Fraction Decimal → Binary (used later in Floating Point!):</strong> Repeatedly multiply only the fractional part by <code>2</code>. Whenever a <code>1</code> pops out before the decimal point, record that <code>1</code> (and keep subtracting integers to stay &lt; 1); otherwise record <code>0</code>. Read top to bottom.</li>
+              <li><strong>Binary ↔ Hex Shortcut:</strong> Split binary bits into groups of 4 from the decimal point outward (add leading/trailing zeros to make whole groups of 4), then replace each 4-bit group using <code>0–9, A–F</code>.</li>
+            </ol>
+
+            <h3>6. Formula Block</h3>
+            <div class="formula">
+              Value of Base-r Number dₖ..d₁d₀.d₋₁d₋₂ = Σ dᵢ × rⁱ<br />
+              Binary Fraction Example: 0.1₂ = 1/2 = 0.5, &nbsp; 0.01₂ = 1/4 = 0.25, &nbsp; 0.001₂ = 1/8 = 0.125<br /><br />
+              <strong>In Simple Words:</strong> Bits to the LEFT of the dot worth doubles (<code>1, 2, 4, 8, 16...</code>); bits to the RIGHT of the dot worth halves (<code>0.5, 0.25, 0.125, 0.0625...</code>).
+            </div>
+
+            <h3>7. Solved Examples (E0.1 – E0.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E0.1 — Convert Decimal 156₁₀ into Binary (8-bit), Octal, and Hexadecimal</summary>
+              <div class="solved-problem"><strong>Given:</strong> Decimal whole number <code>156₁₀</code>. Convert to Binary, Octal, and Hexadecimal.</div>
+              <div class="step">
+                <strong>Method:</strong> Repeated integer division by 2 (and grouping bits for Octal/Hex).<br />
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. Repeatedly divide <code>156</code> by <code>2</code>:</span>
+                <span class="step-line">&nbsp;&nbsp;<code>156 ÷ 2 = 78</code> rem <strong>0</strong> (LSB — rightmost bit)</span>
+                <span class="step-line">&nbsp;&nbsp;<code>78 ÷ 2 = 39</code> rem <strong>0</strong></span>
+                <span class="step-line">&nbsp;&nbsp;<code>39 ÷ 2 = 19</code> rem <strong>1</strong></span>
+                <span class="step-line">&nbsp;&nbsp;<code>19 ÷ 2 = 9</code> rem <strong>1</strong></span>
+                <span class="step-line">&nbsp;&nbsp;<code>9 ÷ 2 = 4</code> rem <strong>1</strong></span>
+                <span class="step-line">&nbsp;&nbsp;<code>4 ÷ 2 = 2</code> rem <strong>0</strong></span>
+                <span class="step-line">&nbsp;&nbsp;<code>2 ÷ 2 = 1</code> rem <strong>0</strong></span>
+                <span class="step-line">&nbsp;&nbsp;<code>1 ÷ 2 = 0</code> rem <strong>1</strong> (MSB — leftmost bit)</span>
+                <span class="step-line">2. Read remainders upward: <code>10011100₂</code>.</span>
+                <span class="step-line">3. Group into 3 bits from right (add leading zero) for Octal: <code>(010)(011)(100) → 2 3 4₈</code>.</span>
+                <span class="step-line">4. Group into 4 bits for Hex: <code>(1001)(1100) → 9 and 12 (C) → 0x9C</code>.</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: 156₁₀ = 10011100₂ = 234₈ = 0x9C</div>
+                <div>Verification: 128 + 16 + 8 + 4 = 156 | 2×64 + 3×8 + 4 = 156 | 9×16 + 12 = 156 ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E0.2 — Convert Binary and Hex Numbers With Fractions to Decimal</summary>
+              <div class="solved-problem"><strong>Given:</strong> (a) Binary <code>110101.101₂</code> and (b) Hexadecimal <code>2F.4₁₆</code>. Convert both to exact Decimal.</div>
+              <div class="step">
+                <strong>Formula:</strong> Multiply each digit by its base power <code>rⁱ</code>.<br />
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. Part (a) <code>110101.101₂</code>:</span>
+                <span class="step-line">&nbsp;&nbsp;Whole part: <code>1×2⁵ + 1×2⁴ + 0×2³ + 1×2² + 0×2¹ + 1×2⁰ = 32 + 16 + 0 + 4 + 0 + 1 = 53</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Fraction part: <code>1×2⁻¹ + 0×2⁻² + 1×2⁻³ = 0.5 + 0 + 0.125 = 0.625</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Combine: <code>53 + 0.625 = <strong>53.625</strong></code>.</span>
+                <span class="step-line">2. Part (b) <code>2F.4₁₆</code> (recall <code>F = 15</code>):</span>
+                <span class="step-line">&nbsp;&nbsp;<code>2×16¹ + 15×16⁰ + 4×16⁻¹ = 32 + 15 + 4/16 = 47 + 0.25 = <strong>47.25</strong></code>.</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: (a) 53.625 | (b) 47.25</div>
+                <div>Verification: Node parseInt('110101',2)+0.625 = 53.625 and 32+15+0.25 = 47.25 ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 0)</span>
+              Never guess hex values above 9—write a tiny side table <code>A=10, B=11, C=12, D=13, E=14, F=15</code> at the top of your rough sheet! That eliminates arithmetic slips throughout Integer, Floating-Point, and UTF-8 problems.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: INTEGER REPRESENTATION
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: Integer Representation (Unsigned, Sign-Magnitude, 1's &amp; 2's Complement, Overflow &amp; Endianness)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Integers Representation</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Think of a car's old mechanical mile counter (odometer) with only 4 wheels: once it hits <code>9999</code>, rolling 1 step forward flips it back to <code>0000</code>—and rolling 1 step backward from <code>0000</code> flips it to <code>9999</code>! Computers also store whole numbers inside fixed boxes (usually 8, 16, 32, or 64 bits wide). To handle negative numbers cleanly without building separate subtraction wiring, modern computers use <strong>Two's Complement</strong>—so rolling 1 backward from <code>0</code> wraps to all <code>1</code>s (<code>−1</code>), letting addition handle both positive and negative math!
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Unsigned Integer:</strong> Fixed <code>n</code>-bit pattern representing only non-negative numbers from <code>0</code> to <code>2ⁿ − 1</code> (e.g., <code>0..255</code> in 8 bits).</span>
+              <span class="step-line">• <strong>Sign-Magnitude Representation:</strong> Uses the leftmost bit (MSB — Most Significant Bit) strictly as a sign flag (<code>0 = +</code>, <code>1 = −</code>) and the remaining <code>n − 1</code> bits as size. (Creates two zeros: <code>+0</code> and <code>−0</code>.)</span>
+              <span class="step-line">• <strong>One's (1's) Complement:</strong> Represents negative numbers by flipping every bit (<code>0 ↔ 1</code>) of the positive number. Still leaves two zeros (<code>00000000</code> and <code>11111111</code>).</span>
+              <span class="step-line">• <strong>Two's (2's) Complement:</strong> Standard modern signed integer format formed by flipping all bits of <code>+x</code> and adding <code>1</code> (<code>~x + 1</code>). Has <strong>one unique zero</strong> and range <code>−2ⁿ⁻¹</code> to <code>2ⁿ⁻¹ − 1</code> (<code>−128..+127</code> in 8 bits).</span>
+              <span class="step-line">• <strong>Arithmetic Overflow:</strong> Error where the true result of adding two fixed-width integers falls outside the allowed range, silently wrapping into the wrong value/sign.</span>
+              <span class="step-line">• <strong>Endianness (Byte Order):</strong> Memory rule deciding whether a multi-byte integer stores its biggest (most significant) byte at the lowest address first (<strong>Big-Endian</strong>) or its smallest byte first (<strong>Little-Endian</strong>).</span>
+            </div>
+
+            <h3>3. Key Terms &amp; Range Comparison Table (8-Bit Box)</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Format (n bits)</th><th>Exact Range (n = 8)</th><th>How Negative Is Built</th><th>Zero Count</th><th>Used Today?</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Unsigned</strong></td><td><code>0</code> to <code>255</code></td><td>No negative numbers allowed</td><td>1 (<code>00000000</code>)</td><td>Yes (byte counts, RAM sizes, pixel RGB)</td></tr>
+                  <tr><td><strong>Sign-Magnitude</strong></td><td><code>−127</code> to <code>+127</code></td><td>Flip MSB sign bit from <code>0</code> to <code>1</code></td><td><strong>2</strong> (<code>00000000</code>, <code>10000000</code>)</td><td>Only inside IEEE-754 float Sign bit!</td></tr>
+                  <tr><td><strong>1's Complement</strong></td><td><code>−127</code> to <code>+127</code></td><td>Invert every bit (<code>NOT</code>)</td><td><strong>2</strong> (<code>00000000</code>, <code>11111111</code>)</td><td>Historic (checksums only, awkward carry)</td></tr>
+                  <tr><td><strong>2's Complement</strong></td><td><code>−128</code> to <code>+127</code></td><td>Flip all bits, then add <code>1</code> (<code>~x + 1</code>)</td><td><strong>1</strong> (<code>00000000</code>)</td><td><strong>Universal standard</strong> in CPUs, Python C-types, SQL, Parquet</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagrams: Two's Complement Ring &amp; Big/Little-Endian Memory</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 205" width="760" height="205" role="img" aria-label="4-bit Two's Complement number wheel and Big vs Little Endian byte ordering" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left: 4-bit wrap concept -->
+                <rect x="14" y="14" width="352" height="176" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="190" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">A. How Two's Complement Wraps (e.g. 4-bit: −8..+7)</text>
+                <text x="190" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">0000 = 0 &nbsp;|&nbsp; 0001 = +1 &nbsp;...&nbsp; 0111 = +7 (Max)</text>
+                <text x="190" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">Step past +7 (+1): 0111 + 1 = 1000 = −8 (OVERFLOW!)</text>
+                <text x="190" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">1111 = −1 &nbsp;|&nbsp; 1110 = −2 &nbsp;...&nbsp; 1000 = −8 (Min)</text>
+                <rect x="34" y="126" width="312" height="48" rx="6" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="190" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Fast Two's Complement Shortcut:</text>
+                <text x="190" y="164" text-anchor="middle" font-size="10.2" fill="#334155">1. Flip bits (~x) + 1  OR  Copy right bits up to first '1', flip rest</text>
+
+                <!-- Right: Endianness -->
+                <rect x="384" y="14" width="362" height="176" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+                <text x="565" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">B. Storing 32-bit Integer 0x12345678 in RAM</text>
+                <text x="565" y="55" text-anchor="middle" font-size="10" fill="#334155">Address order: 100 → 101 → 102 → 103</text>
+
+                <text x="410" y="84" font-size="10.5" font-weight="800" fill="#1e3a8a">Big-Endian:</text>
+                <rect x="492" y="68" width="54" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="519" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">12</text>
+                <rect x="550" y="68" width="54" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="577" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">34</text>
+                <rect x="608" y="68" width="54" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="635" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">56</text>
+                <rect x="666" y="68" width="54" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="693" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">78</text>
+                <text x="595" y="106" text-anchor="middle" font-size="9.5" fill="#475569">Big end (0x12) written first — network byte order</text>
+
+                <text x="404" y="140" font-size="10.5" font-weight="800" fill="#b45309">Little-Endian:</text>
+                <rect x="492" y="124" width="54" height="24" rx="4" fill="#fef3c7" stroke="#b45309"/><text x="519" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">78</text>
+                <rect x="550" y="124" width="54" height="24" rx="4" fill="#fef3c7" stroke="#b45309"/><text x="577" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">56</text>
+                <rect x="608" y="124" width="54" height="24" rx="4" fill="#fef3c7" stroke="#b45309"/><text x="635" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">34</text>
+                <rect x="666" y="124" width="54" height="24" rx="4" fill="#fef3c7" stroke="#b45309"/><text x="693" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">12</text>
+                <text x="595" y="166" text-anchor="middle" font-size="9.5" fill="#475569">Little end (0x78) written first — x86/ARM CPUs, Parquet</text>
+              </svg>
+              <div class="diagram-caption">Fig 1.1 — Two's complement wrap-around &amp; overflow (left) and Big-Endian vs. Little-Endian byte ordering in memory/files (right).</div>
+            </div>
+
+            <h3>5. Step-by-Step Working (Building Negatives, Subtracting &amp; Spot Checking Overflow)</h3>
+            <ol>
+              <li><strong>Building Two's Complement of <code>−x</code> (in n bits):</strong>
+                First write <code>+x</code> padded to all <code>n</code> bits (e.g., 8 bits). Second, flip every bit (<code>0→1, 1→0</code>) to get 1's Complement. Third, add <code>1</code>. Shortcut: start from the right side, copy all zeros AND the very first <code>1</code> unchanged, then flip every remaining bit to its left!</li>
+              <li><strong>How Subtraction Becomes Addition:</strong> To compute <code>A − B</code>, form <code>−B</code> using Two's Complement and simply compute <code>A + (−B)</code>, throwing away any extra carry bit past the <code>n</code>-th column!</li>
+              <li><strong>Simple Overflow Check Rule:</strong> Signed overflow happens <strong>only</strong> when two numbers with the <strong>same sign</strong> are added and the answer comes out with the <strong>opposite sign</strong> (e.g. <code>+plus + +plus = −negative</code>, or <code>−minus + −minus = +plus</code>). Adding a positive and negative number can NEVER overflow!</li>
+              <li><strong>Reading Value Straight From 2's Complement Bits:</strong> Every bit keeps its normal positive weight EXCEPT the leftmost sign bit (MSB), which carries weight <code>−2ⁿ⁻¹</code>! (In 8 bits, leftmost bit = <code>−128</code>).</li>
+            </ol>
+
+            <h3>6. Formula Block</h3>
+            <div class="formula">
+              Unsigned Range (n bits): [0, 2ⁿ − 1] &nbsp;&nbsp;|&nbsp;&nbsp; 2's Complement Range: [−2ⁿ⁻¹, 2ⁿ⁻¹ − 1]<br />
+              2's Complement Value = −bₙ₋₁·2ⁿ⁻¹ + Σᵢ₌₀ⁿ⁻² bᵢ·2ⁱ &nbsp;&nbsp;|&nbsp;&nbsp; Negate: −x = (~x) + 1<br /><br />
+              <strong>In Simple Words:</strong> Make a number negative in 2 steps: <strong>flip every bit, then add 1</strong>. Its leftmost bit simply counts as <strong>minus 128</strong> (for 8 bits) instead of plus 128, so negative math works automatically!
+            </div>
+
+            <h3>7. Solved Examples (E1.1 – E1.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E1.1 — Represent +45 and −45 in Three Signed Formats &amp; Compute 29 − 45</summary>
+              <div class="solved-problem">
+                <strong>Given:</strong> Use 8-bit registers. (a) Write <code>−45</code> in Sign-Magnitude, 1's Complement, and 2's Complement. (b) Compute <code>29 − 45</code> using 2's Complement addition.
+              </div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. First convert <code>+45</code> to 8 bits: <code>32 + 8 + 4 + 1 = 00101101₂</code>.</span>
+                <span class="step-line">2. <strong>Sign-Magnitude (−45):</strong> Flip ONLY leftmost bit to <code>1</code> → <strong><code>10101101</code></strong>.</span>
+                <span class="step-line">3. <strong>1's Complement (−45):</strong> Flip every bit of <code>00101101</code> → <strong><code>11010010</code></strong>.</span>
+                <span class="step-line">4. <strong>2's Complement (−45):</strong> Add 1 to 1's complement: <code>11010010 + 1 = <strong>11010011</strong></code>.</span>
+                <span class="step-line">5. Now compute <code>29 − 45</code> as <code>29 + (−45)</code>:</span>
+                <span class="step-line">&nbsp;&nbsp;Convert <code>+29</code>: <code>16 + 8 + 4 + 1 = 00011101₂</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Add bit by bit: <code>00011101 + 11010011</code>:</span>
+                <span class="step-line">&nbsp;&nbsp;Right to left: <code>1+1=10 (0 c1), 0+1+1=10 (0 c1), 1+0+1=10 (0 c1), 1+0+1=10 (0 c1), 1+1+1=11 (1 c1), 0+0+1=1, 0+1=1, 0+1=1</code> → <code>11110000₂</code> (MSB=1, negative).</span>
+                <span class="step-line">6. Decode <code>11110000</code> by flipping + adding 1 to find magnitude: <code>~11110000 = 00001111</code>, <code>+ 1 = 00010000₂ = 16</code> → Value is <strong><code>−16</code></strong>!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: −45 is 10101101 (Sign-Mag) | 11010010 (1's) | 11010011 (2's); 29 − 45 = 11110000₂ = −16</div>
+                <div>Verification: Weight check (−128 + 64 + 32 + 16 = −16); normal arithmetic 29 − 45 = −16 ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E1.2 — 8-Bit Overflow Wraps &amp; 32-Bit Byte Ordering (Endianness)</summary>
+              <div class="solved-problem">
+                <strong>Given:</strong> Using 8-bit 2's complement (<code>−128..+127</code>): (a) What happens when computing <code>95 + 60</code> and <code>−70 + (−80)</code>? (b) How is integer <code>0x2A4F9C01</code> laid out across bytes <code>0..3</code> in Big-Endian vs. Little-Endian?
+              </div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <code>95 + 60 = 155</code> (exceeds +127 limit!): <code>95 = 01011111</code>, <code>60 = 00111100</code>. Sum = <code>10011011₂</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Two positive numbers produced MSB = <code>1</code>! Signed decode: <code>−128 + 16 + 8 + 2 + 1 = <strong>−101</strong></code> (Overflow!).</span>
+                <span class="step-line">2. <code>−70 + (−80) = −150</code> (below −128 limit!): <code>−70 = 10111010</code>, <code>−80 = 10110000</code>. Sum = <code>(1)01101010₂</code> (drop carry).</span>
+                <span class="step-line">&nbsp;&nbsp;Two negative numbers produced MSB = <code>0</code>! Signed decode: <code>64 + 32 + 8 + 2 = <strong>+106</strong></code> (Overflow!).</span>
+                <span class="step-line">3. Endianness of 4-byte hex word <code>0x2A4F9C01</code> (MSB = <code>2A</code>, LSB = <code>01</code>):</span>
+                <span class="step-line">&nbsp;&nbsp;• <strong>Big-Endian:</strong> <code>[2A] [4F] [9C] [01]</code></span>
+                <span class="step-line">&nbsp;&nbsp;• <strong>Little-Endian:</strong> <code>[01] [9C] [4F] [2A]</code></span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: 95+60 overflows to −101 (10011011); −70−80 overflows to +106 (01101010); BE: 2A 4F 9C 01 | LE: 01 9C 4F 2A</div>
+                <div>Real-world note: Infamous 32-bit counters (max +2,147,483,647) overflow if dataset IDs exceed 2.14 billion—always use 64-bit integers (int64) for large analytics tables ✓</div>
+              </div>
+            </details>
+
+            <h3>8. Advantages, Limitations &amp; Data Science Pitfalls</h3>
+            <ul>
+              <li><strong>Why 2's Complement Wins:</strong> Zero has only 1 bit pattern, comparisons (<code>&lt;</code>, <code>&gt;</code>) work quickly, and addition/subtraction share the exact same hardware adder circuit.</li>
+              <li><strong>Fixed-Width Data Risk (Overflow &amp; Truncation):</strong> Using <code>int8</code> or <code>int32</code> for revenue totals or Unix timestamps (Year 2038 bug!) causes silent wrap-around bugs where positive totals suddenly turn negative! Always pick <code>int64</code> (range up to <code>±9.22 × 10¹⁸</code>) or Python arbitrary-precision <code>int</code>.</li>
+            </ul>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 1)</span>
+              Expect either a conversion/subtraction numerical (<code>~5 marks</code>) or a comparison table of Unsigned vs. Sign-Magnitude vs. 1's Complement vs. 2's Complement (<code>~5 marks</code>). Draw <strong>Fig 1.1</strong> clearly, explain why Two's Complement removes the double-zero problem, and check MSB sign changes for overflow.
+            </div>
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistake</span>
+              Mixing up <strong>bits vs. bytes</strong> when reversing Endianness! Little-Endian flips the order of whole <strong>bytes</strong> (groups of 2 hex chars, so <code>2A 4F</code> becomes <code>4F 2A</code>), NEVER reversing bits inside a byte (<code>2A</code> does NOT become <code>A2</code>).
+            </div>
+
+            <h3>11. Mini Summary: Signed Integer Rules</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Question Asked</th><th>Quick Rule / Formula</th><th>8-Bit Example</th></tr></thead>
+                <tbody>
+                  <tr><td>How many values fit in <code>n</code> bits?</td><td><code>2ⁿ</code> values</td><td><code>2⁸ = 256</code> values</td></tr>
+                  <tr><td>Max positive in signed <code>n</code>-bit?</td><td><code>2ⁿ⁻¹ − 1</code></td><td><code>2⁷ − 1 = +127</code></td></tr>
+                  <tr><td>Most negative in 2's complement?</td><td><code>−2ⁿ⁻¹</code></td><td><code>−2⁷ = −128</code> (<code>10000000₂</code>)</td></tr>
+                  <tr><td>How to verify <code>A + B</code> didn't overflow?</td><td>Same signs in must NOT yield opposite sign out</td><td><code>+95 + +60 → −101</code> = Overflow</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: FLOATING-POINT REPRESENTATION (IEEE 754)
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: Floating-Point Representation (Fixed-Point Limits &amp; IEEE 754)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Floating Point Representation</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Imagine trying to write both the weight of an ant (<code>0.000003</code> kg) and the weight of the Sun (<code>1989000000...</code> kg) on a form with only 6 digit boxes. A fixed decimal point fails completely! Instead, science lets the decimal point <strong>"float"</strong> using scientific notation—writing the significant digits once and using a power multiplier (<code>× 10ᴱ</code> or, inside computers, <code>× 2ᴱ</code>). The global rulebook that packs that sign, power, and digits neatly into 32 or 64 bits is called <strong>IEEE 754</strong>.
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Fixed-Point Representation:</strong> Stores fractions by fixing the binary point at one permanent slot (e.g., always 4 bits after the dot). Fast and exact for currency, yet has very tiny range.</span>
+              <span class="step-line">• <strong>Floating-Point Representation (IEEE 754):</strong> Standard format storing real numbers in binary scientific notation <code>(−1)ˢ × (1.M) × 2^(E − Bias)</code> across three bit fields: <strong>Sign (S)</strong>, <strong>Biased Exponent (E)</strong>, and <strong>Fraction / Mantissa (M)</strong>.</span>
+              <span class="step-line">• <strong>Implicit / Hidden Leading Bit:</strong> Because every non-zero normalized binary number starts with <code>1.something</code> (like <code>1.0101₂</code>), IEEE 754 skips storing that leading <code>1.</code> to earn 1 free bit of extra accuracy!</span>
+              <span class="step-line">• <strong>Biased Exponent:</strong> Adds a fixed offset (<code>127</code> for 32-bit, <code>1023</code> for 64-bit) to the true exponent so exponents store cleanly as positive unsigned numbers (making sorting floats super fast).</span>
+            </div>
+
+            <h3>3. IEEE 754 Sizes &amp; Special Values Table</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Precision Mode</th><th>Total Bits</th><th>Sign (S)</th><th>Exponent (E)</th><th>Fraction (M)</th><th>Exponent Bias</th><th>Decimal Accuracy</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Single (<code>float32</code>)</strong></td><td>32 bits (4B)</td><td>1 bit</td><td>8 bits</td><td>23 bits (+1 hidden)</td><td><code>127</code></td><td>~7 decimal digits</td></tr>
+                  <tr><td><strong>Double (<code>float64</code>)</strong></td><td>64 bits (8B)</td><td>1 bit</td><td>11 bits</td><td>52 bits (+1 hidden)</td><td><code>1023</code></td><td>~15–17 decimal digits (Python/Pandas default!)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Special Value</th><th>Exponent Bits (32b)</th><th>Mantissa Bits (M)</th><th>Plain Meaning / Cause</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Zero (<code>+0</code> or <code>−0</code>)</strong></td><td>All zeros (<code>00000000</code>)</td><td>All zeros</td><td>True zero (Sign bit differentiates <code>+0</code> vs <code>−0</code>)</td></tr>
+                  <tr><td><strong>Subnormal (Denormal)</strong></td><td>All zeros (<code>00000000</code>)</td><td>Non-zero</td><td>Ultra-tiny numbers near 0 (drops hidden <code>1.</code> to <code>0.M</code> for gradual underflow)</td></tr>
+                  <tr><td><strong>Normal Numbers</strong></td><td><code>1..254</code></td><td>Any bits</td><td>Standard normalized numbers <code>(−1)ˢ × 1.M × 2^(E − 127)</code></td></tr>
+                  <tr><td><strong>Infinity (<code>+∞</code> / <code>−∞</code>)</strong></td><td>All ones (<code>11111111</code>)</td><td>All zeros</td><td>Result overflowed max float OR division like <code>1.0 / 0.0</code></td></tr>
+                  <tr><td><strong><code>NaN</code> (Not a Number)</strong></td><td>All ones (<code>11111111</code>)</td><td>Non-zero</td><td>Missing data in Pandas / undefined math like <code>0.0 / 0.0</code> or <code>√−1</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagram: IEEE 754 32-Bit &amp; 64-Bit Bit Fields</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 190" width="760" height="190" role="img" aria-label="IEEE 754 Single and Double Precision bit layout diagrams" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="14" width="732" height="162" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <!-- Single 32-bit -->
+                <text x="38" y="40" font-size="11.5" font-weight="800" fill="#1e3a8a">IEEE 754 Single Precision (32 bits total — Bias = 127):</text>
+                <rect x="38" y="50" width="60" height="38" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
+                <text x="68" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">S (1b)</text>
+                <text x="68" y="82" text-anchor="middle" font-size="9.5" fill="#334155">Bit 31</text>
+
+                <rect x="102" y="50" width="180" height="38" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+                <text x="192" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">Exponent E (8 bits)</text>
+                <text x="192" y="82" text-anchor="middle" font-size="9.5" fill="#334155">Bits 30..23 (True Exp + 127)</text>
+
+                <rect x="286" y="50" width="436" height="38" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="504" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">Fraction / Mantissa M (23 bits after implicit "1.")</text>
+                <text x="504" y="82" text-anchor="middle" font-size="9.5" fill="#334155">Bits 22..0 (Pad trailing zeros on right to fill 23 bits)</text>
+
+                <!-- Double 64-bit -->
+                <text x="38" y="116" font-size="11.5" font-weight="800" fill="#0f766e">IEEE 754 Double Precision (64 bits total — Bias = 1023):</text>
+                <rect x="38" y="126" width="60" height="38" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
+                <text x="68" y="144" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">S (1b)</text>
+                <text x="68" y="158" text-anchor="middle" font-size="9.5" fill="#334155">Bit 63</text>
+
+                <rect x="102" y="126" width="210" height="38" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+                <text x="207" y="144" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">Exponent E (11 bits)</text>
+                <text x="207" y="158" text-anchor="middle" font-size="9.5" fill="#334155">Bits 62..52 (True Exp + 1023)</text>
+
+                <rect x="316" y="126" width="406" height="38" rx="4" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+                <text x="519" y="144" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">Fraction / Mantissa M (52 bits after implicit "1.")</text>
+                <text x="519" y="158" text-anchor="middle" font-size="9.5" fill="#334155">Bits 51..0 (~15–17 decimal digits precision)</text>
+              </svg>
+              <div class="diagram-caption">Fig 2.1 — Exact bit layouts of IEEE 754 Single Precision (32-bit, Bias 127) and Double Precision (64-bit, Bias 1023).</div>
+            </div>
+
+            <h3>5. Step-by-Step IEEE 754 Encoding Algorithm (32-Bit)</h3>
+            <ol>
+              <li><strong>Step 1 — Sign Bit (S):</strong> Write <code>0</code> if number is positive (or zero), <code>1</code> if negative. Ignore the minus sign for steps 2–5.</li>
+              <li><strong>Step 2 — Convert Magnitude to Binary:</strong> Turn whole part and fractional part separately into binary (<code>e.g., 18.625 → 10010.101₂</code>).</li>
+              <li><strong>Step 3 — Normalize (Slide Dot to Form <code>1.xxx × 2ᵉ</code>):</strong> Move the binary point until just ONE <code>1</code> sits to its left. Count steps moved left (<code>+e</code>) or right (<code>−e</code>).</li>
+              <li><strong>Step 4 — Bias the Exponent (E):</strong> Add <code>127</code> to true exponent <code>e</code> (<code>E = e + 127</code>), then convert <code>E</code> into 8 binary bits.</li>
+              <li><strong>Step 5 — Pack the Mantissa (M):</strong> Drop the leading <code>1.</code> before the dot; copy the remaining digits right after the dot, and pad zeros on the right to make 23 bits total. Group all 32 bits in 4s for Hex!</li>
+            </ol>
+
+            <h3>6. Formula Block</h3>
+            <div class="formula">
+              Normalized IEEE 754 Value = (−1)ˢ × (1 + M) × 2^(E − Bias)<br />
+              Single Precision (32b): Bias = 127, M = Σ bᵢ·2⁻ⁱ &nbsp;|&nbsp; Double Precision (64b): Bias = 1023<br /><br />
+              <strong>In Simple Words:</strong> <code>S</code> flips positive/negative; <code>E − 127</code> tells how many places to slide the binary dot; and <code>1.M</code> holds the actual binary digits!
+            </div>
+
+            <h3>7. Solved Examples (E2.1 – E2.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E2.1 — Encode −18.625 into IEEE 754 Single Precision (32-Bit Binary &amp; Hex)</summary>
+              <div class="solved-problem"><strong>Given:</strong> Decimal number <code>−18.625</code>. Convert into IEEE 754 32-bit binary and hex.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Sign bit:</strong> Number is negative → <code><strong>S = 1</strong></code>.</span>
+                <span class="step-line">2. <strong>Binary of 18.625:</strong></span>
+                <span class="step-line">&nbsp;&nbsp;Whole <code>18 = 16 + 2 = 10010₂</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Fraction <code>0.625</code>: <code>0.625×2 = 1.25</code> (bit <code>1</code>), <code>0.25×2 = 0.50</code> (bit <code>0</code>), <code>0.50×2 = 1.00</code> (bit <code>1</code>) → <code>0.101₂</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Combined: <code>10010.101₂</code>.</span>
+                <span class="step-line">3. <strong>Normalize:</strong> Slide dot <code>4</code> places left so one <code>1</code> remains in front: <code>1.0010101₂ × 2⁴</code> → true exponent <code>e = 4</code>.</span>
+                <span class="step-line">4. <strong>Biased Exponent:</strong> <code>E = 4 + 127 = 131</code>. Convert <code>131 = 128 + 2 + 1 = <strong>10000011₂</strong></code> (8 bits).</span>
+                <span class="step-line">5. <strong>Mantissa (23 bits):</strong> Drop leading <code>1.</code>, keep <code>0010101</code>, pad 16 zeros on right → <code><strong>00101010000000000000000</strong></code>.</span>
+                <span class="step-line">6. Join <code>S | E | M</code> and split by 4 bits for Hex:</span>
+                <span class="step-line">&nbsp;&nbsp;<code>1100 0001 1001 0101 0000 0000 0000 0000</code> → <code><strong>0xC1950000</strong></code>.</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Binary = 1 10000011 00101010000000000000000 | Hex = 0xC1950000</div>
+                <div>Verification: (−1)¹ × (1 + 2⁻³ + 2⁻⁵ + 2⁻⁷) × 2⁴ = −(1 + 0.125 + 0.03125 + 0.0078125) × 16 = −1.1640625 × 16 = −18.625 ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E2.2 — Decode IEEE 754 Hex 0x42288000 Back to Decimal</summary>
+              <div class="solved-problem"><strong>Given:</strong> 32-bit IEEE 754 hex value <code>0x42288000</code>. Find its exact decimal number.</div>
+              <div class="step">
+                <strong>Formula:</strong> Value = <code>(−1)ˢ × (1.M) × 2^(E − 127)</code>.<br />
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. Convert hex digits to 4-bit binary:</span>
+                <span class="step-line">&nbsp;&nbsp;<code>4=0100, 2=0010, 2=0010, 8=1000, 8=1000, 0=0000, 0=0000, 0=0000</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;32-bit string: <code>01000010 00101000 10000000 00000000</code>.</span>
+                <span class="step-line">2. Slice <code>1 | 8 | 23</code> bits:</span>
+                <span class="step-line">&nbsp;&nbsp;<code>S = 0</code> (Positive).</span>
+                <span class="step-line">&nbsp;&nbsp;<code>E = 10000100₂ = 128 + 4 = 132</code> → True exponent <code>e = 132 − 127 = 5</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;<code>M = 01010001000000000000000</code>.</span>
+                <span class="step-line">3. Re-attach hidden <code>1.</code> and multiply by <code>2⁵</code> (shift dot 5 places right):</span>
+                <span class="step-line">&nbsp;&nbsp;<code>1.01010001₂ × 2⁵ = 101010.001₂</code>.</span>
+                <span class="step-line">4. Convert binary: Whole <code>101010 = 32 + 8 + 2 = 42</code>; Fraction <code>0.001 = 1/8 = 0.125</code>.</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: +42.125</div>
+                <div>Verification: (1 + 2⁻² + 2⁻⁴ + 2⁻⁸) × 32 = (1 + 0.25 + 0.0625 + 0.00390625) × 32 = 42.125 ✓</div>
+              </div>
+            </details>
+
+            <h3>8. Precision Pitfalls in Data Science (Why <code>0.1 + 0.2 ≠ 0.3</code>!)</h3>
+            <ul>
+              <li><strong>Non-Terminating Binary Fractions:</strong> Just as <code>1/3 = 0.3333...</code> repeats forever in base-10, clean base-10 decimals like <code>0.1</code> (<code>1/10</code>) and <code>0.2</code> repeat forever in binary (<code>0.0001100110011...₂</code>). Rounding cuts off the tail, so in Python/JS <code>0.1 + 0.2</code> outputs <code>0.30000000000000004</code>!</li>
+              <li><strong>Where Float Fails vs. Decimal/Int:</strong> Never use binary <code>float</code> for banking/currency cents or strict <code>==</code> equality checks—store integer paise/cents, Python <code>decimal.Decimal</code>, or compare within a tolerance <code>abs(a − b) &lt; 1e-9</code>.</li>
+              <li><strong>Single vs. Double Memory Tradeoff:</strong> Machine Learning GPUs often use <code>float32</code> (or <code>float16</code>) to cut RAM usage in half, while Pandas and scientific stats default to <code>float64</code> to avoid rounding drift during sums and variance.</li>
+            </ul>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 2)</span>
+              Expect an IEEE 754 Single Precision conversion numerical (worth <code>6–10 marks</code>)! Always draw the <code>1 | 8 | 23</code> bit box (<strong>Fig 2.1</strong>), explicitly show "add bias 127" and "drop hidden leading 1", and never forget to pad trailing zeros on the RIGHT of the mantissa (not the left!).
+            </div>
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistake</span>
+              Padding zeros on the <strong>left</strong> instead of the <strong>right</strong> of the Mantissa! Putting zeros before <code>0010101</code> changes <code>0.00101₂</code> into a tiny fraction near zero—always pad zeros to the <strong>right edge</strong> of fractions.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: CHARACTER SETS & CHARACTER ENCODING (ASCII & UTF)
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: Character Sets &amp; Character Encoding (ASCII, ISO, Unicode &amp; UTF-8/16/32)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Character Encoding &amp; Sets</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Computers only store numbers, NOT shapes like <code>'A'</code>, <code>'अ'</code>, or <code>'😀'</code>. So everyone had to agree on a shared phonebook: <strong>Character Set = the phonebook</strong> giving every symbol a permanent ID number (for example, <code>'A'</code> is always ID 65, <code>'₹'</code> is ID 8,377), while <strong>Character Encoding = the packing rule</strong> deciding how to chop that ID number into 8-bit bytes for files and wires. Back in the 1960s, <strong>ASCII</strong> only had room for 128 English symbols; today, <strong>Unicode + UTF-8</strong> lets every world language and emoji live together inside one file without turning text into garbled junk!
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Character Set (Coded Character Set):</strong> An official table mapping characters and symbols to unique abstract ID numbers called <strong>Code Points</strong> (e.g., Unicode assigns <code>U+0041</code> to <code>'A'</code> and <code>U+1F600</code> to <code>'😀'</code>).</span>
+              <span class="step-line">• <strong>Character Encoding:</strong> The exact step-by-step byte rule converting abstract Code Points into concrete sequences of 8-bit bytes for storage in RAM, files, and networks (e.g., UTF-8, UTF-16, UTF-32).</span>
+              <span class="step-line">• <strong>ASCII (American Standard Code for Information Interchange):</strong> Classic <code>7-bit</code> character standard (<code>128</code> slots: codes <code>0..127</code>) covering English letters, digits <code>0–9</code>, punctuation, and invisible control signals (like newline <code>LF=10</code>). Stored inside an 8-bit byte with the top bit set to <code>0</code>.</span>
+              <span class="step-line">• <strong>Extended ASCII / Code Pages (ISO-8859-1, Windows-1252):</strong> Regional <code>8-bit</code> hacks (codes <code>128..255</code>) assigning different foreign letters to the same byte number—causing corrupted text (<em>Mojibake</em>) whenever opened under the wrong code page!</span>
+              <span class="step-line">• <strong>Unicode:</strong> Universal character set defining over 1.1 million possible code points (<code>U+0000</code> to <code>U+10FFFF</code>) split across 17 planes (Plane 0 = Basic Multilingual Plane <code>BMP</code> holding everyday global scripts).</span>
+              <span class="step-line">• <strong>UTF (Unicode Transformation Format — UTF-8, UTF-16, UTF-32):</strong> Standardized rules turning any Unicode code point into bytes. <strong>UTF-8</strong> uses variable <code>1–4 bytes</code> (100% backwards-compatible with ASCII); <strong>UTF-16</strong> uses <code>2 or 4 bytes</code>; <strong>UTF-32</strong> uses a fixed <code>4 bytes</code> per symbol.</span>
+            </div>
+
+            <h3>3. Key Terms &amp; Must-Know ASCII / UTF Codes</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Range / Standard</th><th>Decimal / Hex Code</th><th>Symbols Covered &amp; Key Fact</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>ASCII Control Chars</strong></td><td><code>0–31</code> &amp; <code>127</code></td><td>Non-printable actions: <code>NUL (0)</code>, <code>TAB (9)</code>, <code>LF \n (10)</code>, <code>CR \r (13)</code>, <code>ESC (27)</code>, <code>DEL (127)</code></td></tr>
+                  <tr><td><strong>ASCII Digits &amp; Space</strong></td><td><code>Space = 32</code>; <code>'0'–'9' = 48–57</code></td><td>Digit text byte <code>'5'</code> (<code>53 = 0x35</code>) differs completely from integer number <code>5</code>!</td></tr>
+                  <tr><td><strong>ASCII Letters</strong></td><td><code>'A'–'Z' = 65–90</code>; <code>'a'–'z' = 97–122</code></td><td>Lowercase is always uppercase + <code>32</code> (one single bit flip at bit 5: <code>0x20</code>!)</td></tr>
+                  <tr><td><strong>Unicode BMP vs Astral</strong></td><td><code>U+0000..U+FFFF</code> vs <code>U+10000+</code></td><td>BMP holds English, Devanagari, CJK; Astral holds emojis &amp; ancient scripts</td></tr>
+                  <tr><td><strong>BOM (Byte Order Mark)</strong></td><td><code>U+FEFF</code></td><td>Marker header distinguishing Big-Endian (<code>FE FF</code>) vs Little-Endian (<code>FF FE</code>) UTF-16 files</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagrams: Code-Point-to-Byte Pipeline &amp; UTF-8 Variable Bit Templates</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="UTF-8 variable 1 to 4 byte encoding bit prefix templates" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="14" width="732" height="192" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="380" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">How UTF-8 Packs Any Unicode Code Point into 1 to 4 Bytes (Prefix Tags Tell Decoder Length!)</text>
+
+                <!-- Row 1: 1 byte -->
+                <rect x="30" y="50" width="215" height="28" rx="5" fill="#ecfdf5" stroke="#047857"/><text x="137" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">U+0000 .. U+007F (7 data bits)</text>
+                <rect x="260" y="50" width="466" height="28" rx="5" fill="#d1fae5" stroke="#047857"/><text x="493" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">1 Byte (ASCII Safe):   0xxxxxxx</text>
+
+                <!-- Row 2: 2 bytes -->
+                <rect x="30" y="88" width="215" height="28" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="137" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">U+0080 .. U+07FF (11 data bits)</text>
+                <rect x="260" y="88" width="466" height="28" rx="5" fill="#dbeafe" stroke="#1d4ed8"/><text x="493" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">2 Bytes:   110xxxxx   10xxxxxx</text>
+
+                <!-- Row 3: 3 bytes -->
+                <rect x="30" y="126" width="215" height="28" rx="5" fill="#f5f3ff" stroke="#6d28d9"/><text x="137" y="144" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">U+0800 .. U+FFFF (16 data bits)</text>
+                <rect x="260" y="126" width="466" height="28" rx="5" fill="#ede9fe" stroke="#6d28d9"/><text x="493" y="144" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">3 Bytes (e.g. ₹, अ):   1110xxxx   10xxxxxx   10xxxxxx</text>
+
+                <!-- Row 4: 4 bytes -->
+                <rect x="30" y="164" width="215" height="28" rx="5" fill="#fffbeb" stroke="#b45309"/><text x="137" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">U+10000 .. U+10FFFF (21 data bits)</text>
+                <rect x="260" y="164" width="466" height="28" rx="5" fill="#fef3c7" stroke="#b45309"/><text x="493" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">4 Bytes (e.g. 😀, 🔥):   11110xxx   10xxxxxx   10xxxxxx   10xxxxxx</text>
+              </svg>
+              <div class="diagram-caption">Fig 3.1 — UTF-8 byte-packing rule: leading 1 bits on Byte 1 count total bytes, and every follow-up byte starts with <code>10</code> (self-synchronizing!).</div>
+            </div>
+
+            <h3>5. Step-by-Step UTF-8 Packing Algorithm</h3>
+            <ol>
+              <li><strong>Look Up Code Point &amp; Range:</strong> Find the symbol's Unicode hex number (e.g., <code>U+20B9</code>) and pick the right 1, 2, 3, or 4-byte template from Fig 3.1.</li>
+              <li><strong>Convert Code Point to Raw Binary:</strong> Turn the hex digits into binary (4 bits per hex digit) and pad leading zeros on the left to match the template's total <code>x</code> slots (7, 11, 16, or 21 bits).</li>
+              <li><strong>Drop Bits Into <code>x</code> Slots Left-to-Right:</strong> Fill the <code>x</code> placeholders in the first byte and follow-up <code>10xxxxxx</code> continuation bytes from left to right.</li>
+              <li><strong>Write Final Bytes in Hex:</strong> Read each 8-bit group as 2 hex digits!</li>
+            </ol>
+
+            <h3>6. Formula / Comparison Rule Block (UTF Variants)</h3>
+            <div class="formula">
+              UTF-8 Byte Length Rules: U+0000..007F (1B) | U+0080..07FF (2B) | U+0800..FFFF (3B) | U+10000+ (4B)<br />
+              ASCII Match Rule: Every valid 7-bit ASCII file is ALREADY a 100% valid UTF-8 file.<br /><br />
+              <strong>In Simple Words:</strong> Count the leading <code>1</code>s in UTF-8's first byte: <strong>zero</strong> leading 1s (<code>0...</code>) = 1 ASCII byte; <strong>two</strong> 1s (<code>110...</code>) = 2 bytes; <strong>three</strong> 1s (<code>1110...</code>) = 3 bytes; <strong>four</strong> 1s (<code>11110...</code>) = 4 bytes; and continuation bytes ALWAYS start with <code>10</code> so parsers never lose their place even after a corrupted byte!
+            </div>
+
+            <h3>7. Solved Examples (E3.1 – E3.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E3.1 — Encode 'A' (U+0041), '₹' (U+20B9), and '😀' (U+1F600) into UTF-8 Bytes</summary>
+              <div class="solved-problem"><strong>Given:</strong> Three Unicode characters: <code>'A' (U+0041)</code>, Indian Rupee <code>'₹' (U+20B9)</code>, and emoji <code>'😀' (U+1F600)</code>. Encode all three into exact UTF-8 binary and hex bytes.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong><code>'A' (U+0041)</code>:</strong> Falls inside <code>U+0000..U+007F</code> → <strong>1 byte</strong> (<code>0xxxxxxx</code>). Decimal <code>65 = 1000001₂</code> → <code><strong>01000001</strong></code> = <strong><code>0x41</code></strong> (matches ASCII!).</span>
+                <span class="step-line">2. <strong><code>'₹' (U+20B9)</code>:</strong> Between <code>U+0800..U+FFFF</code> → <strong>3-byte template</strong> <code>1110xxxx 10xxxxxx 10xxxxxx</code> (16 <code>x</code> bits).</span>
+                <span class="step-line">&nbsp;&nbsp;Expand <code>20B9₁₆</code> to 16 bits: <code>2=0010, 0=0000, B(11)=1011, 9=1001</code> → <code>0010 000010 111001</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Fill slots: Byte 1 = <code>1110 <strong>0010</strong></code> (<code>0xE2</code>), Byte 2 = <code>10 <strong>000010</strong></code> (<code>0x82</code>), Byte 3 = <code>10 <strong>111001</strong></code> (<code>0xB9</code>).</span>
+                <span class="step-line">&nbsp;&nbsp;Result: <strong><code>E2 82 B9</code></strong> (3 bytes).</span>
+                <span class="step-line">3. <strong><code>'😀' (U+1F600)</code>:</strong> Above <code>U+FFFF</code> → <strong>4-byte template</strong> <code>11110xxx 10xxxxxx 10xxxxxx 10xxxxxx</code> (21 <code>x</code> bits).</span>
+                <span class="step-line">&nbsp;&nbsp;Convert <code>1F600₁₆</code> to 21 bits: <code>1=00001, F=1111, 6=0110, 0=0000, 0=0000</code> → padded 21 bits = <code>000 011111 011000 000000</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Fill slots: <code>11110<strong>000</strong></code> (<code>F0</code>), <code>10<strong>011111</strong></code> (<code>9F</code>), <code>10<strong>011000</strong></code> (<code>98</code>), <code>10<strong>000000</strong></code> (<code>80</code>).</span>
+                <span class="step-line">&nbsp;&nbsp;Result: <strong><code>F0 9F 98 80</code></strong> (4 bytes).</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: 'A' → 41 (1B) | '₹' → E2 82 B9 (3B) | '😀' → F0 9F 98 80 (4B)</div>
+                <div>Verification: Node Buffer.from('A₹😀','utf8').toString('hex') returns 41 e282b9 f09f9880 ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E3.2 — Decode UTF-8 Sequence E0 A4 85 &amp; Compare Storage Size of 1 Million Mixed Characters</summary>
+              <div class="solved-problem">
+                <strong>Given:</strong> (a) Decode raw UTF-8 hex bytes <code>E0 A4 85</code> back to its Unicode code point. (b) A CSV file contains 1,000,000 characters: <code>800,000</code> ASCII chars, <code>150,000</code> Devanagari chars (BMP <code>U+09xx</code>), and <code>50,000</code> emojis (<code>U+1Fxxx</code>). Compare file sizes under UTF-8, UTF-16, and UTF-32.
+              </div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. Part (a) <code>E0 A4 85</code> in binary: <code>E0 = 1110 0000</code>, <code>A4 = 10 100100</code>, <code>85 = 10 000101</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;First byte starts with <code>1110</code> → 3-byte char. Strip prefix tags (<code>1110</code>, <code>10</code>, <code>10</code>) and concatenate data bits:</span>
+                <span class="step-line">&nbsp;&nbsp;<code>0000 1001 0000 0101₂</code> → in hex 4-bit groups: <code>0, 9, 0, 5</code> → <strong><code>U+0905</code></strong> (Devanagari letter <strong><code>'अ'</code></strong>!).</span>
+                <span class="step-line">2. Part (b) Storage size calculations:</span>
+                <span class="step-line">&nbsp;&nbsp;• <strong>UTF-8:</strong> ASCII = 1B, Devanagari = 3B, Emoji = 4B → <code>(800,000×1) + (150,000×3) + (50,000×4) = 800,000 + 450,000 + 200,000 = <strong>1,450,000 bytes (1.45 MB)</strong></code>.</span>
+                <span class="step-line">&nbsp;&nbsp;• <strong>UTF-16:</strong> BMP (ASCII &amp; Devanagari) = 2B each, Emoji (Surrogate pair) = 4B → <code>(950,000×2) + (50,000×4) = 1,900,000 + 200,000 = <strong>2,100,000 bytes (2.10 MB)</strong></code>.</span>
+                <span class="step-line">&nbsp;&nbsp;• <strong>UTF-32:</strong> Fixed 4B per char → <code>1,000,000 × 4 = <strong>4,000,000 bytes (4.00 MB)</strong></code>.</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: E0 A4 85 = U+0905 ('अ') | Sizes: UTF-8 = 1.45 MB (smallest!) &lt; UTF-16 = 2.10 MB &lt; UTF-32 = 4.00 MB</div>
+                <div>Verification: Node Buffer decode matches U+0905 ('अ'); 800k+450k+200k = 1,450,000 B ✓</div>
+              </div>
+            </details>
+
+            <h3>8. Trade-offs Comparison Table: UTF-8 vs. UTF-16 vs. UTF-32</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Feature</th><th>UTF-8</th><th>UTF-16 (BE / LE)</th><th>UTF-32</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Bytes per character</strong></td><td>Variable: 1, 2, 3, or 4 bytes</td><td>Variable: 2 or 4 bytes (Surrogate Pair)</td><td>Fixed: always 4 bytes</td></tr>
+                  <tr><td><strong>ASCII compatible?</strong></td><td><strong>Yes (100%)</strong></td><td>No (inserts null <code>0x00</code> bytes)</td><td>No (3 null bytes per English char)</td></tr>
+                  <tr><td><strong>Needs Byte Order Mark (BOM)?</strong></td><td>No (endianness-free byte stream)</td><td>Yes (UTF-16LE vs UTF-16BE)</td><td>Yes</td></tr>
+                  <tr><td><strong>Index <code>N</code>-th char speed</strong></td><td><code>O(N)</code> scan needed</td><td><code>O(N)</code> (surrogates break fixed 2B!)</td><td><code>O(1)</code> instant jump</td></tr>
+                  <tr><td><strong>Best Real-World Use</strong></td><td>Web, CSV, JSON, APIs, Linux, Python files</td><td>Java / JavaScript strings in RAM, Windows APIs</td><td>Internal OS compiler string tables</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 3)</span>
+              Expect 2 high-yield questions here: (1) Distinguishing <strong>Character Set vs. Character Encoding</strong> (and ASCII vs. Unicode); (2) Comparing <strong>UTF-8 vs. UTF-16 vs. UTF-32</strong> + a manual UTF-8 bit-packing problem (<code>E3.1</code>). Always draw <strong>Fig 3.1</strong> showing the <code>0... / 110... / 1110... / 11110...</code> prefixes!
+            </div>
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistake</span>
+              Opening a UTF-8 dataset in Excel or Pandas with <code>latin1 / cp1252</code> encoding (causing garbled text like <code>Ã©</code> instead of <code>é</code> — called <strong>Mojibake</strong>), OR thinking <code>len(string)</code> in UTF-8 bytes equals the character count when emojis take 4 bytes each!
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: INTRODUCTION TO DATA STORAGE — BINARY VS TEXT
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: Introduction to Data Storage — Binary vs. Text &amp; Storage Hierarchy</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Intro to Data Storage (Binary/Text)</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Every file on a hard drive is saved using the exact same tiny building blocks: bytes (<code>0</code>s and <code>1</code>s). The real difference between a <strong>Text file</strong> and a <strong>Binary file</strong> is like writing down a phone number on paper as readable English words (<code>"one two three..."</code> — anyone can open and read it in Notepad, yet it takes way more ink) versus storing raw computer numbers directly in compact machine bytes (tiny, fast for CPUs to compute on, yet looks like gibberish symbols if opened in a plain text editor!).
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Text Storage (Plain-Text Format):</strong> Saves data strictly as sequences of human-readable encoded characters (ASCII / UTF-8), separated by visible delimiters like commas or newlines (<code>\n</code>). Numbers like <code>1234567</code> take 1 byte per digit character!</span>
+              <span class="step-line">• <strong>Binary Storage:</strong> Saves raw memory bit patterns (2's complement integers, IEEE-754 floats, packed pointers, pixel arrays) directly onto disk without translating them into readable character digits first.</span>
+              <span class="step-line">• <strong>Storage / Memory Hierarchy:</strong> Tiered layout balancing speed, cost per gigabyte, and persistence (whether data survives power-off): fast volatile CPU Registers → Cache → RAM at the top, down to slower persistent Secondary Flash/Magnetic Disks and Cold Archive at the bottom.</span>
+            </div>
+
+            <h3>3. Diagram: Text vs. Binary Byte Footprint &amp; Memory Hierarchy</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 205" width="760" height="205" role="img" aria-label="Text vs Binary storage comparison for 1234567 and Memory Hierarchy" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left: 1234567 Text vs Binary -->
+                <rect x="14" y="14" width="382" height="176" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="205" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">A. Storing Number 1,234,567: Text vs Binary</text>
+                <text x="30" y="64" font-size="10.5" font-weight="700" fill="#b45309">Text File (7 ASCII Bytes = 56 bits):</text>
+                <rect x="30" y="72" width="348" height="32" rx="5" fill="#fffbeb" stroke="#b45309"/>
+                <text x="204" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">'1'(31) '2'(32) '3'(33) '4'(34) '5'(35) '6'(36) '7'(37)</text>
+
+                <text x="30" y="128" font-size="10.5" font-weight="700" fill="#047857">Binary File (4 Fixed Int32 Bytes = 32 bits):</text>
+                <rect x="30" y="136" width="210" height="32" rx="5" fill="#ecfdf5" stroke="#047857"/>
+                <text x="135" y="156" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">0x00   0x12   0xD6   0x87</text>
+                <text x="260" y="156" font-size="10" font-weight="700" fill="#047857">43% Smaller + 0 Parsing!</text>
+
+                <!-- Right: Hierarchy -->
+                <rect x="412" y="14" width="334" height="176" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+                <text x="579" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">B. Computer Memory &amp; Storage Pyramid</text>
+                <rect x="520" y="48" width="118" height="24" rx="4" fill="#fef2f2" stroke="#b91c1c"/><text x="579" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">Registers &amp; Cache (ns, Volatile)</text>
+                <rect x="492" y="76" width="174" height="24" rx="4" fill="#fffbeb" stroke="#b45309"/><text x="579" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">RAM / Main Memory (GBs, Volatile)</text>
+                <rect x="462" y="104" width="234" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8"/><text x="579" y="121" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">NVMe / SSD Flash Storage (TBs, Fast Persist)</text>
+                <rect x="434" y="134" width="290" height="26" rx="4" fill="#ecfdf5" stroke="#047857"/><text x="579" y="151" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">Magnetic HDD / Optical / Tape Archive (PBs, Cheap)</text>
+                <text x="579" y="178" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Downward: Cheaper, Larger Capacity, Slower, Survives Power Off</text>
+              </svg>
+              <div class="diagram-caption">Fig 4.1 — Why Binary storage beats Text on size/speed for large numeric arrays (left) and the Persistent vs. Volatile Storage Pyramid (right).</div>
+            </div>
+
+            <h3>5. Working: Text Parsing Cost vs. Zero-Copy Binary Loads</h3>
+            <ol>
+              <li><strong>What Happens Reading a Text CSV File:</strong> The CPU reads characters byte by byte, hunts for commas and newlines (<code>\n</code>), checks quotes, runs slow string-to-float/int parsers on every single cell, and finally fills binary RAM arrays.</li>
+              <li><strong>What Happens Reading a Binary File:</strong> The file bytes on disk ALREADY match the CPU's RAM layout (two's complement / IEEE 754)—the OS simply copies a block directly from disk into RAM with nearly zero conversion cost!</li>
+              <li><strong>Line-Ending Quirk Across OSes (<code>\n</code> vs <code>\r\n</code>):</strong> Unix/Linux/macOS end text lines with 1 byte (<code>LF = 0x0A</code>), while Windows uses 2 bytes (<code>CRLF = 0x0D 0x0A</code>). Binary files NEVER touch bytes, whereas poorly transferred text files can miscount bytes or break scripts!</li>
+            </ol>
+
+            <h3>6. Comparison &amp; Rule Formula Block</h3>
+            <div class="formula">
+              Text Digit Storage Cost (int/float d chars): Size = (d + separator) bytes (parsed each read)<br />
+              Binary Fixed Storage Cost: Int32 = 4 B, Int64 = 8 B, Float32 = 4 B, Float64 = 8 B (direct RAM copy)<br /><br />
+              <strong>In Simple Words:</strong> Text files are great for humans (open cleanly in Notepad/Excel), while Binary files are built for machines (far smaller, exact IEEE-754 precision, instant loading—especially for millions of rows!).
+            </div>
+
+            <h3>7. Solved Examples (E4.1 – E4.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E4.1 — Compare Storage Size: 1,000,000 Sensor Floats in Plain Text vs. IEEE-754 Binary</summary>
+              <div class="solved-problem"><strong>Given:</strong> A dataset holds <code>1,000,000</code> double-precision sensor readings formatted in CSV text averaging <code>18</code> ASCII characters per number plus <code>1</code> newline/comma (<code>19 bytes/value</code>) versus raw IEEE-754 <code>float64</code> binary. Compare total file size and explain parsing overhead.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Text File Size:</strong> <code>1,000,000 × 19 bytes = <strong>19,000,000 bytes (19.00 MB)</strong></code>. Furthermore, every single value requires CPU character parsing from ASCII digits back to binary <code>float64</code>!</span>
+                <span class="step-line">2. <strong>Binary File Size:</strong> Each IEEE-754 <code>float64</code> uses exactly <code>8 bytes</code>: <code>1,000,000 × 8 = <strong>8,000,000 bytes (8.00 MB)</strong></code>.</span>
+                <span class="step-line">3. <strong>Size Ratio:</strong> <code>19.00 / 8.00 = <strong>2.375×</strong></code> bigger in text (even BEFORE applying binary compression!).</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Text = 19.00 MB | Binary (float64) = 8.00 MB (2.375× larger in text, plus heavy parsing overhead)</div>
+                <div>Single-integer bonus check: Integer 1,234,567 uses 7 ASCII bytes ("1234567" = 0x31..37) vs 4 Binary bytes (0x0012D687) ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E4.2 — Diagnosing Text Precision Loss &amp; Binary Endianness Bugs</summary>
+              <div class="solved-problem"><strong>Scenario:</strong> Team A exports high-precision GPS floats into CSV rounded to 4 decimals (<code>72.8777</code>), while Team B writes raw 32-bit binary integers from a Little-Endian x86 laptop and reads them blindly on a Big-Endian network system. Explain both failures and how to fix them.</div>
+              <div class="step">
+                <strong>Stepwise Reasoning:</strong>
+                <span class="step-line">1. <strong>Text Conversion Bug (Precision Loss &amp; Type Confusion):</strong> Saving floats as shortened text permanently chops off exact bits (<code>float64</code> gives 15–17 digits, 4 decimal text corrupts centimeter GPS accuracy!). Also, text ZIP codes like <code>"00501"</code> lose leading zeros when CSV readers guess they are integers!</span>
+                <span class="step-line">2. <strong>Raw Binary Bug (Lack of Self-Description):</strong> Without metadata saying "I am Little-Endian 32-bit int", reading bytes <code>[01 9C 4F 2A]</code> on Big-Endian reads completely wrong number <code>0x019C4F2A</code> instead of <code>0x2A4F9C01</code>!</span>
+                <span class="step-line">3. <strong>Modern Analytics Solution:</strong> Use <strong>self-describing binary formats</strong> like <strong>Parquet / Avro</strong> that store binary values WITH an embedded schema and strict byte-order rule!</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: Pure text loses types/size; pure raw binary lacks self-describing schemas; self-describing binary formats (Parquet/Avro) solve both!</div>
+                <div>Verification: Matches industry data engineering best practices ✓</div>
+              </div>
+            </details>
+
+            <h3>11. Side-by-Side Comparison: Text Storage vs. Binary Storage</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Criteria</th><th>Text Storage (CSV, TXT, JSON)</th><th>Binary Storage (Raw Binary, Parquet, PNG)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Human Readable?</strong></td><td>Yes — inspect cleanly in any text editor</td><td>No — unreadable byte codes without a parser</td></tr>
+                  <tr><td><strong>Disk &amp; RAM Size</strong></td><td>Larger (1 byte per printed digit + commas)</td><td>Much smaller (exact bit packing + easy compression)</td></tr>
+                  <tr><td><strong>Speed to Load / Process</strong></td><td>Slower (needs CPU character parsing)</td><td>Very fast (direct byte loading, SIMD friendly)</td></tr>
+                  <tr><td><strong>Numeric Precision</strong></td><td>May lose fractional digits if rounded in text</td><td>Exact bit-for-bit IEEE 754 preservation</td></tr>
+                  <tr><td><strong>Platform Portability</strong></td><td>High (just watch UTF-8 &amp; <code>\n / \r\n</code>)</td><td>Needs documented endianness &amp; format spec</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 4)</span>
+              A classic 6-to-10 mark question asks to compare **Binary vs. Text Data Storage** with examples. Draw <strong>Fig 4.1</strong> showing <code>1234567</code> in 7 text bytes vs 4 binary bytes, mention <strong>RAM vs Persistent Storage</strong>, and give the 5-row comparison table above!
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: STORAGE HARDWARE — MAGNETIC, OPTICAL & FLASH DISKS
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: Data Storage Hardware — Magnetic, Optical &amp; Flash Disks</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Hardware (Magnetic, Optical, Flash)</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Files have to live physically somewhere! <strong>Magnetic Hard Disks (HDD)</strong> work like old vinyl record players: spinning metal discs magnetized North/South while a tiny mechanical arm dashes across tracks to read bytes (super cheap for huge terabytes, yet slowed down by physical moving parts). <strong>Optical Discs (CD/DVD/Blu-ray)</strong> work like mirrors etched with microscopic bumps read by a laser beam—wonderful for write-once long-term archives. <strong>Flash / Solid-State Drives (SSD/NVMe)</strong> work like silent memory chips holding trapped electrons inside microscopic gates—zero moving parts, wildly faster for random Data Science queries, though cells wear out after thousands of rewrites!
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Magnetic Storage (HDD &amp; Magnetic Tape):</strong> Non-volatile storage writing <code>0</code> and <code>1</code> bits by flipping tiny magnetic regions on spinning coated aluminum/glass <strong>Platters</strong> (HDD) or long wound reels (<strong>LTO Tape</strong> for cheap cold backup).</span>
+              <span class="step-line">• <strong>Optical Storage (CD, DVD, Blu-ray):</strong> Removable polycarbonate discs storing bits as flat regions (<strong>Lands</strong>) and recessed grooves (<strong>Pits</strong>) along one continuous spiral track, read via reflected laser interference.</span>
+              <span class="step-line">• <strong>Flash / Solid-State Storage (NAND SSD / USB / NVMe):</strong> Non-volatile semiconductor memory trapping electrical charge inside floating-gate or charge-trap transistors arranged in <strong>Pages</strong> (smallest read/write unit, ~<code>4–16 KB</code>) and <strong>Blocks</strong> (smallest erase unit, ~<code>several MB</code>).</span>
+              <span class="step-line">• <strong>Wear Leveling &amp; TRIM:</strong> SSD controller housekeeping that spreads writes evenly across all flash blocks so one hot spot does not burn out early (<strong>Wear Leveling</strong>) and tells the SSD ahead of time which deleted file pages can be cleaned in the background (<strong>TRIM</strong>).</span>
+            </div>
+
+            <h3>3. Hardware Specs &amp; NAND Cell Types Table</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Hardware Class</th><th>Key Physical Specs</th><th>Typical Capacity &amp; Speed</th><th>Strengths vs. Limitations</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Magnetic HDD</strong></td><td><code>5,400–15,000 RPM</code> platters, Tracks &amp; <code>512B/4KB</code> Sectors, Mechanical Actuator Arm</td><td><code>1 TB – 24 TB+</code>; ~<code>100–220 MB/s</code> seq; <code>~8–14 ms</code> random access</td><td>Lowest $/TB for online bulk lakes; fragile shock &amp; slow random seeks</td></tr>
+                  <tr><td><strong>Magnetic Tape (LTO)</strong></td><td>Linear cartridge reel</td><td>Up to <code>18 TB+</code> native/tape; sequential only</td><td>Ultra-cheap 30-yr cold backup; minutes to seek random files</td></tr>
+                  <tr><td><strong>Optical (CD/DVD/BD)</strong></td><td>Laser wavelength: CD <code>780nm</code> IR | DVD <code>650nm</code> Red | Blu-ray <code>405nm</code> Blue-Violet</td><td>CD <code>700 MB</code> | DVD <code>4.7–8.5 GB</code> | BD <code>25–128 GB</code></td><td>Immune to power/magnets (WORM archival); slow &amp; small capacity today</td></tr>
+                  <tr><td><strong>Flash SSD (SATA / NVMe)</strong></td><td>NAND cells: <strong>SLC</strong> (1b), <strong>MLC</strong> (2b), <strong>TLC</strong> (3b), <strong>QLC</strong> (4b per cell)</td><td><code>256 GB – 30 TB</code>; SATA ~<code>550 MB/s</code>; NVMe PCIe ~<code>3,500–7,000+ MB/s</code>; <code>~0.05–0.1 ms</code> access</td><td>100×–1000× more random IOPS, silent, shockproof; higher $/GB &amp; finite P/E cycles</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagrams: HDD Geometry &amp; Flash Page/Block Erase Rule</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 215" width="760" height="215" role="img" aria-label="Magnetic HDD Platter geometry and Flash SSD vs Optical storage mechanics" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left: HDD Platter -->
+                <rect x="14" y="14" width="356" height="186" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="192" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">A. Magnetic HDD: Tracks, Sectors &amp; Arm</text>
+                <circle cx="122" cy="115" r="64" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+                <circle cx="122" cy="115" r="46" fill="none" stroke="#1d4ed8" stroke-dasharray="4,2"/>
+                <circle cx="122" cy="115" r="28" fill="none" stroke="#1d4ed8" stroke-dasharray="4,2"/>
+                <circle cx="122" cy="115" r="10" fill="#1e3a8a"/>
+                <!-- Sector wedge line -->
+                <line x1="122" y1="115" x2="178" y2="83" stroke="#b45309" stroke-width="1.8"/>
+                <line x1="122" y1="115" x2="186" y2="115" stroke="#b45309" stroke-width="1.8"/>
+                <!-- Actuator arm -->
+                <line x1="255" y1="168" x2="152" y2="110" stroke="#b91c1c" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="255" cy="168" r="8" fill="#b91c1c"/>
+                <text x="276" y="70" font-size="10" font-weight="700" fill="#1e3a8a">Concentric Track</text>
+                <text x="276" y="88" font-size="10" font-weight="700" fill="#b45309">Sector (512B/4KB)</text>
+                <text x="276" y="106" font-size="10" font-weight="700" fill="#b91c1c">Actuator Arm</text>
+                <text x="276" y="128" font-size="9.5" fill="#334155">1) Seek to track</text>
+                <text x="276" y="143" font-size="9.5" fill="#334155">2) Wait ½ spin</text>
+                <text x="276" y="158" font-size="9.5" fill="#334155">3) Read bytes</text>
+
+                <!-- Right: Optical + Flash -->
+                <rect x="386" y="14" width="360" height="186" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+                <text x="566" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">B. Optical Laser &amp; Flash SSD Rule</text>
+
+                <rect x="402" y="48" width="328" height="62" rx="6" fill="#ffffff" stroke="#0f766e"/>
+                <text x="566" y="66" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">Optical (CD / DVD / Blu-ray): Pits &amp; Lands</text>
+                <text x="566" y="83" text-anchor="middle" font-size="9.8" fill="#334155">Land (flat) reflects laser = high | Pit edge scatters = flip bit</text>
+                <text x="566" y="99" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1d4ed8">Shorter laser (780nm → 405nm Blu-ray) = 35× more data!</text>
+
+                <rect x="402" y="120" width="328" height="68" rx="6" fill="#fffbeb" stroke="#b45309"/>
+                <text x="566" y="138" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">Flash NAND SSD Asymmetry (No Moving Parts!)</text>
+                <text x="566" y="156" text-anchor="middle" font-size="9.8" fill="#0f172a">Read / Write by Page (4–16 KB) | Erase ONLY whole Block (MBs)!</text>
+                <text x="566" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">Wear Leveling + TRIM spread P/E writes so cells last years</text>
+              </svg>
+              <div class="diagram-caption">Fig 5.1 — Inside a spinning Magnetic HDD (left) compared with Optical laser reflection and Flash SSD page/block asymmetry (right).</div>
+            </div>
+
+            <h3>5. How Each Drive Reads &amp; Writes Step-by-Step</h3>
+            <ol>
+              <li><strong>HDD Total Access Time (3 Mechanical Waits):</strong>
+                First, the motor swings the arm to the right concentric circle (<strong>Seek Time</strong>, e.g., 8 ms). Second, the platter spins until the target wedge slides under the head (average <strong>Rotational Latency</strong> = time for half a full spin = <code>0.5 × 60 / RPM</code>). Third, bytes stream off at platter speed (<strong>Transfer Time</strong> = <code>Bytes / Rate</code>).</li>
+              <li><strong>Why Blu-ray Holds ~35× More Than a CD on the Same 12 cm Plastic Disc:</strong>
+                Light diffraction stops a fat infrared beam (<code>780 nm</code> CD) from reading tiny bumps. Shrinking the laser color to red (<code>650 nm</code> DVD) and then blue-violet (<code>405 nm</code> Blu-ray) focuses a needle-sharp spot—packing pits and spiral track spacing far tighter!</li>
+              <li><strong>Flash SSD Read-Modify-Erase Trap &amp; Write Amplification:</strong>
+                In NAND Flash, an SSD can read or write empty 4 KB <strong>Pages</strong> quickly, yet it CANNOT overwrite an existing page in place—the controller must erase an entire multi-megabyte <strong>Block</strong> first! Updating 1 tiny 4 KB page therefore forces the drive to copy surviving pages from that block elsewhere, erase the old block, and write the updated page—causing <strong>Write Amplification (WA &gt; 1)</strong>.</li>
+            </ol>
+
+            <h3>6. Formula Block</h3>
+            <div class="formula">
+              HDD Access Time: T<sub>total</sub> = T<sub>seek</sub> + T<sub>avg_rot</sub> + (Size / Transfer_Rate)<br />
+              Average Rotational Latency: T<sub>avg_rot</sub> = (1/2) × (60 / RPM) × 1000 ms &nbsp;&nbsp;|&nbsp;&nbsp; Random IOPS ≈ 1000 / T<sub>total(ms)</sub><br />
+              SSD Total Endurance: TBW = (Drive_Capacity_TB × P/E_Cycles) / Write_Amplification<br /><br />
+              <strong>In Simple Words:</strong> HDD speed suffers on random lookups because the arm seeks + platter spins <em>on every tiny read</em>. For SSDs, total lifetime bytes written equals capacity × cell rewrites divided by extra housekeeping copy multiplier (Write Amplification).
+            </div>
+
+            <h3>7. Solved Examples (E5.1 – E5.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E5.1 — Magnetic HDD Total Access Time &amp; Random IOPS Calculation</summary>
+              <div class="solved-problem">
+                <strong>Given:</strong> A <code>7,200 RPM</code> magnetic HDD has an average seek time of <code>8.5 ms</code> and a continuous transfer rate of <code>160 MB/s</code> (<code>160,000,000 B/s</code>). Calculate total time and random IOPS to read a random <code>64 KB</code> (<code>64,000 B</code>) block.
+              </div>
+              <div class="step">
+                <strong>Formula:</strong> <code>T<sub>total</sub> = T<sub>seek</sub> + T<sub>avg_rot</sub> + T<sub>xfer</sub></code>.<br />
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Full Rotation Time:</strong> <code>60 seconds / 7,200 RPM = 0.0083333 s = 8.3333 ms</code>.</span>
+                <span class="step-line">2. <strong>Average Rotational Latency (½ turn):</strong> <code>8.3333 / 2 = <strong>4.1667 ms</strong></code>.</span>
+                <span class="step-line">3. <strong>Data Transfer Time:</strong> <code>64,000 B / 160,000,000 B/s = 0.0004 s = <strong>0.4000 ms</strong></code>.</span>
+                <span class="step-line">4. <strong>Total Read Time:</strong> <code>8.5 + 4.1667 + 0.4000 = <strong>13.0667 ms</strong></code>! (Notice 97% of the time is wasted waiting on arm &amp; spin!)</span>
+                <span class="step-line">5. <strong>Max Random Reads/Sec (IOPS):</strong> <code>1,000 ms / 13.0667 ms ≈ <strong>76.53 IOPS</strong></code>.</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Avg Rot Latency = 4.17 ms | Xfer = 0.40 ms | Total Access Time = 13.07 ms | ~76.5 IOPS</div>
+                <div>Analytics insight: That is why Pandas/Spark batch scans stream sequential chunks continuously while databases needing thousands of random lookups must sit on NVMe Flash SSDs (50,000+ IOPS)! ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E5.2 — Compare Flash SSD Cell Endurance (SLC vs. TLC vs. QLC)</summary>
+              <div class="solved-problem">
+                <strong>Given:</strong> Compare three <code>1 TB</code> SSD drives assuming a Write Amplification Factor of <code>WA = 1.5</code>: Enterprise <strong>SLC</strong> (<code>60,000</code> P/E cycles), Mainstream <strong>TLC</strong> (<code>3,000</code> P/E cycles), and Budget <strong>QLC</strong> (<code>900</code> P/E cycles). Calculate total Terabytes Written (<code>TBW</code>) before wear-out.
+              </div>
+              <div class="step">
+                <strong>Formula:</strong> <code>TBW = (Capacity × P/E Cycles) / WA</code>.<br />
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>SLC (1 bit/cell — fastest, ultra-durable):</strong> <code>(1 TB × 60,000) / 1.5 = <strong>40,000 TBW</strong></code>.</span>
+                <span class="step-line">2. <strong>TLC (3 bits/cell — best balance for laptops &amp; analytics nodes):</strong> <code>(1 TB × 3,000) / 1.5 = <strong>2,000 TBW</strong></code> (~1.1 TB written daily for 5 years!).</span>
+                <span class="step-line">3. <strong>QLC (4 bits/cell — read-heavy archival):</strong> <code>(1 TB × 900) / 1.5 = <strong>600 TBW</strong></code>.</span>
+                <span class="step-line">4. <strong>Why QLC wears faster:</strong> Squeezing <code>2⁴ = 16</code> delicate voltage thresholds inside one tiny cell degrades the insulating oxide layer quickly under heavy writes—making <strong>Wear Leveling</strong> essential!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: SLC = 40,000 TBW | TLC = 2,000 TBW | QLC = 600 TBW</div>
+                <div>Verification: 60000/1.5 = 40000; 3000/1.5 = 2000; 900/1.5 = 600 ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 5)</span>
+              Expect either a 3-way hardware comparison (<strong>Magnetic vs. Optical vs. Flash SSD</strong>, 6–10 marks) or an HDD rotational latency numerical (<code>E5.1</code>). Mention <strong>Tracks/Sectors + Seek/Rotation</strong> for HDD, <strong>Pits/Lands + Laser wavelength</strong> for Optical, and <strong>SLC–QLC + Page-Write / Block-Erase + Wear Leveling</strong> for Flash SSD!
+            </div>
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistake</span>
+              Using <strong>Full</strong> rotation time instead of <strong>Half (Average)</strong> rotation time in HDD latency problems! On average, the desired sector is halfway around the disc (<code>0.5 × 60 / RPM</code>). Also remember: HDDs spin continuously, whereas SSDs wear out by <em>writes</em> (P/E cycles), NOT reads!
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: FILE FORMATS
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: File Formats in Data Science (Row Text vs. Binary &amp; Columnar)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: File Formats</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              Imagine a huge supermarket ledger with 10 million sales receipts across 20 columns. A <strong>Row-oriented file (like CSV or JSON)</strong> writes each customer's full basket line-by-line (Customer, Date, Apple, Price, City...), which is easy to add new rows to at the checkout counter. A <strong>Columnar analytical file (like Parquet)</strong> instead puts ALL 10 million dates in Box 1, ALL prices in Box 2, and ALL cities in Box 3! When a data analyst asks "What was the average price?", the computer only opens Box 2 (skipping 95% of the disk!) and runs dramatically faster!
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>File Format:</strong> Standardized layout dictating how raw bytes inside a file organize records, field names, data types, compression blocks, and nested structures.</span>
+              <span class="step-line">• <strong>CSV / TSV (Comma / Tab-Separated Values):</strong> Flat plain-text row format using commas or tabs between columns and newlines between rows. Has no strict embedded types or native compression.</span>
+              <span class="step-line">• <strong>JSON &amp; JSONL (JavaScript Object Notation / JSON Lines):</strong> Human-readable hierarchical format storing nested <code>key: value</code> pairs and lists (APIs/NoSQL). <strong>JSONL (NDJSON)</strong> puts one standalone JSON record per line for streaming logs.</span>
+              <span class="step-line">• <strong>XML (eXtensible Markup Language):</strong> Verbose tag-based tree format (<code>&lt;price&gt;50&lt;/price&gt;</code>) enforcing strict XML schemas in banking and enterprise feeds.</span>
+              <span class="step-line">• <strong>Avro &amp; Protocol Buffers (Protobuf):</strong> Fast binary <strong>row</strong> formats packing numbers tightly alongside strict schemas—ideal for high-speed streaming pipelines (Kafka/gRPC).</span>
+              <span class="step-line">• <strong>Apache Parquet &amp; ORC:</strong> Binary <strong>columnar</strong> analytical formats grouping values column-by-column inside compressed row groups—enabling <strong>Column Pruning</strong> (reading only requested columns) and <strong>Predicate Pushdown</strong> (skipping whole chunks using min/max stats!).</span>
+              <span class="step-line">• <strong>HDF5 / Feather (Apache Arrow):</strong> Specialized scientific binary formats storing dense N-dimensional numerical matrices/tensors and zero-copy in-memory dataframes.</span>
+            </div>
+
+            <h3>3. Complete Comparison of Data Science File Formats</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Format</th><th>Storage Style</th><th>Human Readable?</th><th>Schema Inside?</th><th>Compression &amp; Analytics Speed</th><th>Best Use Case</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>CSV / TSV</strong></td><td>Text Row</td><td>Yes</td><td>No (guessing needed)</td><td>None natively (slow parsing)</td><td>Small spreadsheet exports, quick sharing</td></tr>
+                  <tr><td><strong>JSON / JSONL</strong></td><td>Text Nested Row</td><td>Yes</td><td>Self-describing keys</td><td>Low (repeats key names every row)</td><td>Web APIs, semi-structured event logs</td></tr>
+                  <tr><td><strong>XML</strong></td><td>Text Tag Tree</td><td>Yes (verbose)</td><td>Optional XSD</td><td>Very low (heavy open/close tags)</td><td>Legacy enterprise / SOAP / config feeds</td></tr>
+                  <tr><td><strong>Avro / Protobuf</strong></td><td>Binary Row</td><td>No</td><td><strong>Yes (strict)</strong></td><td>Compact rows, fast write/append</td><td>Real-time streaming events (Kafka), microservices</td></tr>
+                  <tr><td><strong>Parquet / ORC</strong></td><td><strong>Binary Columnar</strong></td><td>No</td><td><strong>Yes (typed)</strong></td><td><strong>Huge (5×–20×)</strong> + skips unused cols</td><td>Data warehouses, Spark, Pandas/Polars big analytics</td></tr>
+                  <tr><td><strong>HDF5 / Arrow</strong></td><td>Binary Array / Col</td><td>No</td><td>Yes (shapes/dtypes)</td><td>Ultra-fast matrix/RAM slicing</td><td>Deep learning weights, satellite imagery tensors</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagram: Row Storage (CSV) vs. Columnar Storage (Parquet)</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 200" width="760" height="200" role="img" aria-label="Row-oriented CSV layout versus Columnar Parquet disk layout" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left: Row CSV -->
+                <rect x="14" y="14" width="352" height="172" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+                <text x="190" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">A. Row-Oriented Layout (CSV / Avro)</text>
+                <rect x="30" y="48" width="320" height="28" rx="4" fill="#ffffff" stroke="#b45309"/><text x="190" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Row 1:  101 ,  "IT" ,  85000</text>
+                <rect x="30" y="82" width="320" height="28" rx="4" fill="#ffffff" stroke="#b45309"/><text x="190" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Row 2:  102 ,  "CS" ,  92000</text>
+                <rect x="30" y="116" width="320" height="28" rx="4" fill="#ffffff" stroke="#b45309"/><text x="190" y="134" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Row 3:  103 ,  "IT" ,  78000</text>
+                <text x="190" y="168" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b91c1c">AVG(Salary) scan MUST read ID &amp; Dept bytes too!</text>
+
+                <!-- Right: Columnar Parquet -->
+                <rect x="386" y="14" width="360" height="172" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+                <text x="566" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">B. Columnar Layout (Apache Parquet / ORC)</text>
+                <rect x="402" y="48" width="328" height="28" rx="4" fill="#e2e8f0" stroke="#94a3b8"/><text x="566" y="66" text-anchor="middle" font-size="10.5" fill="#64748b">Col 1 (IDs):  [101, 102, 103]  ← SKIPPED!</text>
+                <rect x="402" y="82" width="328" height="28" rx="4" fill="#e2e8f0" stroke="#94a3b8"/><text x="566" y="100" text-anchor="middle" font-size="10.5" fill="#64748b">Col 2 (Depts): ["IT", "CS", "IT"] ← Dict encoded!</text>
+                <rect x="402" y="116" width="328" height="28" rx="4" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/><text x="566" y="134" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">Col 3 (Salary): [85000, 92000, 78000] ← ONLY READ THIS!</text>
+                <text x="566" y="168" text-anchor="middle" font-size="9.8" font-weight="700" fill="#047857">Column Pruning + Type Grouping = 10×–40× less Disk I/O!</text>
+              </svg>
+              <div class="diagram-caption">Fig 6.1 — Why Columnar formats (Parquet) let analytics queries skip irrelevant columns entirely and compress uniform columns tightly.</div>
+            </div>
+
+            <h3>5. Why Parquet Compresses &amp; Scans So Much Faster (4 Simple Steps)</h3>
+            <ol>
+              <li><strong>Row Groups &amp; Column Chunks:</strong> Parquet slices 10M rows into big chunks (e.g., 1M rows per Row Group), and inside each group stores every column together cleanly.</li>
+              <li><strong>Uniform Data Compresses Easily:</strong> Putting 1 million timestamps together lets Delta Encoding shrink them down to tiny offsets; putting 1 million repeated state names together lets Dictionary Encoding replace words with 1-byte IDs!</li>
+              <li><strong>Column Pruning:</strong> A query asking <code>SELECT AVG(salary)</code> simply opens the <code>salary</code> byte range from the file footer and skips all other 19 columns completely.</li>
+              <li><strong>Predicate Pushdown (Min/Max Skipping):</strong> Parquet stores <code>min</code> and <code>max</code> inside every chunk header. Filtering <code>WHERE age &gt; 60</code> lets Parquet immediately skip any chunk whose stored <code>max_age = 45</code> without decompressing a single row!</li>
+            </ol>
+
+            <h3>6. Formula / Performance Rule Block</h3>
+            <div class="formula">
+              Row-Format Query I/O = Rows × Full_Row_Width &nbsp;&nbsp;(reads ALL columns)<br />
+              Columnar Query I/O = Σ (Selected Columns Only) × Compressed_Bytes_Per_Row<br /><br />
+              <strong>In Simple Words:</strong> CSV forces a reader to walk past every single unwanted column in every row, while Parquet lets queries jump straight to the exact compressed column(s) needed!
+            </div>
+
+            <h3>7. Solved Examples (E6.1 – E6.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E6.1 — Disk I/O Numerical: Reading 10M Rows in CSV Row Format vs. Parquet Columnar Format</summary>
+              <div class="solved-problem"><strong>Given:</strong> A table has <code>10,000,000 rows</code> and <code>20 columns</code>. As uncompressed CSV, each row averages <code>200 bytes</code>. In Parquet, query <code>SELECT AVG(salary) WHERE dept = 'IT'</code> reads ONLY 2 columns: <code>dept</code> (dictionary-compressed to <code>0.5 bytes/row</code>) and <code>salary</code> (bit-packed/compressed to <code>4 bytes/row</code>). Compare exact megabytes read from disk.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>CSV (Must Read All 20 Columns):</strong> <code>10,000,000 rows × 200 B/row = 2,000,000,000 B = <strong>2,000 MB (2.0 GB)</strong></code>. Plus slow text-to-number parsing!</span>
+                <span class="step-line">2. <strong>Parquet (Reads ONLY 2 Needed Columns):</strong></span>
+                <span class="step-line">&nbsp;&nbsp;<code>dept</code> bytes: <code>10,000,000 × 0.5 B = 5,000,000 B = 5 MB</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;<code>salary</code> bytes: <code>10,000,000 × 4 B = 40,000,000 B = 40 MB</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Total Parquet read: <code>5 + 40 = <strong>45 MB</strong></code>!</span>
+                <span class="step-line">3. <strong>I/O Reduction Factor:</strong> <code>2,000 MB / 45 MB = <strong>44.44×</strong></code> less disk data transferred!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: CSV reads 2,000 MB | Parquet reads 45 MB (44.44× I/O reduction!)</div>
+                <div>Verification: (10e6 * 200)/1e6 = 2000; 10e6*(0.5+4)/1e6 = 45; 2000/45 = 44.4444 ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E6.2 — Choosing the Right File Format for Four Data Engineering Scenarios</summary>
+              <div class="solved-problem"><strong>Scenario:</strong> Pick the optimal file format for: (a) Exporting a 2,000-row grade sheet for non-technical teachers; (b) Streaming 50,000 clickstream events/sec cleanly through Kafka; (c) Running daily SQL aggregations across 5 TB of cloud retail logs; (d) Saving a 4D satellite imagery numpy tensor array for PyTorch training.</div>
+              <div class="step">
+                <strong>Stepwise Reasoning:</strong>
+                <span class="step-line">• <strong>(a) Grade Sheet → <code>CSV (UTF-8)</code>:</strong> Tiny file, opens directly in Excel/Google Sheets, easy human inspection.</span>
+                <span class="step-line">• <strong>(b) Live Streaming → <code>Avro / Protobuf</code> (or <code>JSONL</code>):</strong> Event-by-event append is row-oriented; strict schemas prevent corrupted events from crashing consumers.</span>
+                <span class="step-line">• <strong>(c) 5 TB Warehouse SQL Analytics → <code>Apache Parquet</code>:</strong> Columnar storage enables <strong>Column Pruning</strong> &amp; <strong>Predicate Pushdown</strong>, slashing cloud query scans &amp; bills!</span>
+                <span class="step-line">• <strong>(d) 4D Dense Imagery Tensors → <code>HDF5</code> (or NumPy binary <code>.npy</code>):</strong> Built directly for multidimensional numerical arrays with fast hyperslab slicing.</span>
+              </div>
+              <div class="final-ans">
+                <div>Result: (a) CSV | (b) Avro/Protobuf/JSONL | (c) Parquet | (d) HDF5</div>
+                <div>Check: Each format matches access pattern (Row append vs Columnar scan vs Tensor slice) ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 6)</span>
+              Always draw <strong>Fig 6.1 (Row vs. Columnar memory block layout)</strong> and explain BOTH reasons Parquet beats CSV on analytics: (1) <strong>Column Pruning + Predicate Pushdown</strong> and (2) <strong>Homogeneous Column Compression</strong>. Remember that writing <em>single new rows rapidly</em> still favors row formats (Avro / DB logs)!
+            </div>
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistake</span>
+              Assuming CSV has a fixed data schema (it treats everything as raw text—meaning leading zeros in PIN codes like <code>00123</code> vanish or strings like <code>"10-12"</code> turn into October 12th in Excel!), OR storing millions of tiny 1 KB Parquet files (losing columnar efficiency to file-open overhead).
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: DATA ENCODING & AGGREGATION
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Data Encoding (Compression &amp; Feature Encoding) &amp; Data Aggregation</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Data Encoding &amp; Aggregation</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Beginner Analogy</span>
+              First, <strong>Data Encoding</strong> wears two hats in Data Science: (1) squeezing repetitive values tightly so disks/wires stay small (like saying <code>"10 sunny days"</code> instead of writing <code>"Sunny, Sunny..."</code> ten times — <strong>RLE</strong> — or giving city names short number IDs — <strong>Dictionary Encoding</strong>); and (2) translating text labels like <code>"Red, Green, Blue"</code> into clean <code>0/1</code> columns (<strong>One-Hot Encoding</strong>) because machine learning equations can only multiply numbers, not words! Second, <strong>Data Aggregation</strong> zooms out from millions of raw receipts into one clean answer table (like folding 10 million daily sales rows into "Total Revenue by City" via <strong>Split–Apply–Combine</strong>!).
+            </div>
+
+            <h3>2. Formal Definitions</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions</span>
+              <span class="step-line">• <strong>Compression / Storage Encoding (RLE, Dictionary, Delta, Base64):</strong> Systematic rules transforming raw byte or column values into shorter representations (RLE collapses runs; Dictionary swaps repeated text with compact integer keys; Delta stores differences) or transport-safe text (<strong>Base64</strong> maps binary into 64 safe ASCII characters).</span>
+              <span class="step-line">• <strong>Feature / Categorical Encoding (Analytics &amp; ML):</strong> Converting non-numeric categories into numeric columns without creating false mathematical order: <strong>Label/Ordinal Encoding</strong> (integers <code>0,1,2...</code>), <strong>One-Hot Encoding</strong> (<code>k</code> binary <code>0/1</code> flag columns), and <strong>Frequency/Target Encoding</strong>.</span>
+              <span class="step-line">• <strong>Data Aggregation:</strong> Summarizing multiple detailed data records inside groups or time windows into single summary numbers using functions like <code>COUNT, SUM, MEAN, MEDIAN, MIN, MAX, VARIANCE</code>.</span>
+              <span class="step-line">• <strong>Split–Apply–Combine Pattern:</strong> Classic analytics workflow (used in SQL <code>GROUP BY</code> and Pandas <code>.groupby()</code>) that splits a table by group key, applies an aggregation metric independently to each slice, and combines results into one summary table.</span>
+            </div>
+
+            <h3>3. Taxonomy Tables: Encoding Techniques &amp; Aggregate Classification</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Encoding Technique</th><th>Category</th><th>How It Works &amp; Example</th><th>Watch-Out / Limitation</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Run-Length (RLE)</strong></td><td>Compression</td><td><code>AAAAABBB</code> → <code>5A3B</code> (great on sorted Parquet columns!)</td><td>Expands random non-repeating data</td></tr>
+                  <tr><td><strong>Dictionary Encoding</strong></td><td>Compression</td><td>Map <code>{"Mumbai":0, "Pune":1}</code> and store tiny IDs <code>[0,1,0]</code></td><td>Weak if every single row is unique (e.g. UUIDs)</td></tr>
+                  <tr><td><strong>Delta Encoding</strong></td><td>Compression</td><td>Store <code>[1000, 1002, 1005]</code> as base <code>1000</code> + deltas <code>[+2, +3]</code></td><td>Needs sequential read from start / block base</td></tr>
+                  <tr><td><strong>Base64 Encoding</strong></td><td>Wire Transport</td><td>Packs 3 binary bytes (24b) → 4 safe ASCII chars (<code>A-Z, a-z, 0-9, +, /</code>)</td><td>Increases size by <strong><code>+33.3%</code></strong> (4/3 ratio)</td></tr>
+                  <tr><td><strong>Label / Ordinal</strong></td><td>ML Feature</td><td><code>Low→0, Medium→1, High→2</code> (respects natural rank)</td><td><strong>NEVER</strong> use on cities/colors (creates fake <code>Delhi &gt; Pune</code> math!)</td></tr>
+                  <tr><td><strong>One-Hot Encoding</strong></td><td>ML Feature</td><td>Split <code>k</code> cities into <code>k</code> binary <code>0/1</code> columns (or <code>k−1</code>)</td><td>High-cardinality explosion; <strong>Dummy Trap</strong> if keeping all <code>k</code> in linear regression</td></tr>
+                  <tr><td><strong>Target / Frequency</strong></td><td>ML Feature</td><td>Replace category with group count or average target outcome</td><td>Must compute only on Training split to avoid <strong>Data Leakage</strong>!</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Aggregate Type</th><th>Examples</th><th>Can Partial Spark Nodes Merge Easily?</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Distributive</strong></td><td><code>SUM, COUNT, MIN, MAX</code></td><td><strong>Yes (Direct):</strong> <code>SUM(all) = SUM(node1) + SUM(node2)</code></td></tr>
+                  <tr><td><strong>Algebraic</strong></td><td><code>MEAN, VARIANCE, STD DEV</code></td><td><strong>Yes (Fixed Tuple):</strong> Combine running pairs <code>(SUM, COUNT)</code> — NEVER average means directly!</td></tr>
+                  <tr><td><strong>Holistic</strong></td><td><code>MEDIAN, PERCENTILE, COUNT DISTINCT</code></td><td><strong>Hard / Expensive:</strong> Needs all sorted records together (or approximate HyperLogLog / T-Digest sketches)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Diagrams: Encoding Methods &amp; Split–Apply–Combine Pipeline</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 215" width="760" height="215" role="img" aria-label="One-Hot Encoding example and Split-Apply-Combine GroupBy aggregation pipeline" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left: Encodings -->
+                <rect x="14" y="14" width="332" height="186" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+                <text x="180" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">A. One-Hot vs. RLE Encoding</text>
+                <rect x="28" y="48" width="304" height="58" rx="6" fill="#ffffff" stroke="#6d28d9"/>
+                <text x="180" y="66" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">RLE: AAAAABBBCC → 5A3B2C (Saves 40%!)</text>
+                <text x="180" y="83" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1d4ed8">Delta: [100, 103, 105] → [100, +3, +2]</text>
+                <text x="180" y="98" text-anchor="middle" font-size="9.5" fill="#475569">Dict: ["IT","CS","IT"] → Map{IT:0,CS:1} + [0,1,0]</text>
+
+                <rect x="28" y="116" width="304" height="72" rx="6" fill="#ede9fe" stroke="#6d28d9"/>
+                <text x="180" y="133" text-anchor="middle" font-size="10.2" font-weight="800" fill="#5b21b6">One-Hot Matrix (Nominal Categories → 0/1 Flags):</text>
+                <text x="180" y="151" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Row 1 ("Red")   →  Is_Red=1,  Is_Blue=0,  Is_Green=0</text>
+                <text x="180" y="167" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Row 2 ("Green") →  Is_Red=0,  Is_Blue=0,  Is_Green=1</text>
+                <text x="180" y="182" text-anchor="middle" font-size="9" fill="#b91c1c">(Drop 1 column for k−1 linear regression to avoid redundancy)</text>
+
+                <!-- Right: Split-Apply-Combine -->
+                <rect x="362" y="14" width="384" height="186" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+                <text x="554" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">B. Data Aggregation: Split → Apply → Combine</text>
+
+                <rect x="374" y="54" width="90" height="122" rx="6" fill="#ffffff" stroke="#1d4ed8"/><text x="419" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">Raw Table</text><text x="419" y="92" text-anchor="middle" font-size="9.5" fill="#0f172a">A: 40,50,60</text><text x="419" y="110" text-anchor="middle" font-size="9.5" fill="#0f172a">B: 80..100</text><text x="419" y="130" text-anchor="middle" font-size="9.2" fill="#475569">10 mixed</text><text x="419" y="145" text-anchor="middle" font-size="9.2" fill="#475569">rows</text>
+
+                <line x1="464" y1="115" x2="482" y2="115" stroke="#047857" stroke-width="1.8"/>
+
+                <rect x="484" y="54" width="122" height="122" rx="6" fill="#fffbeb" stroke="#b45309"/><text x="545" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">1. Split &amp; 2. Apply</text><text x="545" y="94" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Group A (n=3)</text><text x="545" y="109" text-anchor="middle" font-size="9.5" fill="#1d4ed8">SUM=150, μ=50</text><text x="545" y="134" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Group B (n=7)</text><text x="545" y="149" text-anchor="middle" font-size="9.5" fill="#1d4ed8">SUM=630, μ=90</text>
+
+                <line x1="606" y1="115" x2="624" y2="115" stroke="#047857" stroke-width="1.8"/>
+
+                <rect x="626" y="54" width="108" height="122" rx="6" fill="#d1fae5" stroke="#047857"/><text x="680" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">3. Combine</text><text x="680" y="96" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f172a">Dept | Mean</text><text x="680" y="114" text-anchor="middle" font-size="9.8" fill="#065f46">A  |  50</text><text x="680" y="131" text-anchor="middle" font-size="9.8" fill="#065f46">B  |  90</text><text x="680" y="156" text-anchor="middle" font-size="9" font-weight="800" fill="#b91c1c">Global=78 (≠70!)</text>
+              </svg>
+              <div class="diagram-caption">Fig 7.1 — Compression &amp; One-Hot Feature Encoding (left) alongside the Split–Apply–Combine Aggregation pipeline showing why global means require weighting (right).</div>
+            </div>
+
+            <h3>5. Step-by-Step Aggregation Mechanics &amp; Traps</h3>
+            <ol>
+              <li><strong>Mean vs. Median (Center of Data):</strong> <code>Mean</code> adds all values and divides by count <code>N</code> (easily pulled sky-high by 1 billionaire salary!). <code>Median</code> sorts values and picks the exact middle number—resisting outliers cleanly.</li>
+              <li><strong>Variance &amp; Standard Deviation (Spread):</strong> Measures how tightly points hug the average: <code>σ² = Σ(xᵢ − μ)² / N</code> (population variance) and <code>σ = √σ²</code>.</li>
+              <li><strong>Window / Rolling Aggregations vs. GroupBy:</strong> Standard <code>GROUP BY</code> shrinks 1,000 rows down into 5 group rows. Window functions (like a "7-day moving average") keep all 1,000 rows and compute an aggregate over each sliding window!</li>
+              <li><strong>Multi-Level Rollups (OLAP Cube / Pivot Tables):</strong> Summarizing sales across 2 axes simultaneously (e.g., Rows = Cities, Columns = Months) plus subtotals (<code>ROLLUP</code>) and every dimension combination (<code>CUBE</code>).</li>
+            </ol>
+
+            <h3>6. Formula Block</h3>
+            <div class="formula">
+              RLE Savings % = ((Orig − Compressed) / Orig) × 100% &nbsp;&nbsp;|&nbsp;&nbsp; Base64 Length = ⌈Bytes / 3⌉ × 4<br />
+              True Weighted Mean from Groups: μ<sub>global</sub> = (Σ nᵢ·μᵢ) / (Σ nᵢ) = Total Sum / Total Count<br />
+              Population Variance: σ² = (1/N) Σ (xᵢ − μ)² &nbsp;&nbsp;|&nbsp;&nbsp; Std Dev: σ = √σ²<br /><br />
+              <strong>In Simple Words:</strong> NEVER average group averages equally when groups have different sizes! Always carry <strong>(Sum, Count)</strong> from every group so <code>Total Sum ÷ Total Count</code> yields the exact true global mean.
+            </div>
+
+            <h3>7. Solved Examples (E7.1 – E7.2)</h3>
+            <details open class="solved-box">
+              <summary class="solved-head">E7.1 — Run-Length Encoding, Base64 Byte Expansion &amp; One-Hot Encoding Matrix</summary>
+              <div class="solved-problem"><strong>Given:</strong> (a) Apply RLE to sorted column stream <code>"AAAAABBBCCDDDDDDDDDD"</code> and calculate % space saved. (b) Convert 3-byte ASCII string <code>"DSA"</code> (<code>'D'=68, 'S'=83, 'A'=65</code>) into 4 Base64 characters. (c) Build a One-Hot Encoding table avoiding the dummy variable trap for <code>[Red, Blue, Green, Red]</code>.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Part (a) RLE:</strong> Original string has <code>20</code> characters: five <code>A</code>, three <code>B</code>, two <code>C</code>, ten <code>D</code> → Encoded string <code><strong>"5A3B2C10D"</strong></code> (length = <code>9</code> characters).</span>
+                <span class="step-line">&nbsp;&nbsp;Bytes saved: <code>20 − 9 = 11</code> → <code>(11 / 20) × 100% = <strong>55.0% saved</strong></code>!</span>
+                <span class="step-line">2. <strong>Part (b) Base64 of "DSA":</strong> Write 3 bytes in 24 bits: <code>'D'=01000100</code>, <code>'S'=01010011</code>, <code>'A'=01000001</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Slice 24 bits into four 6-bit chunks: <code>010001 (17='R')</code>, <code>000101 (5='F')</code>, <code>001101 (13='N')</code>, <code>000001 (1='B')</code> (using index <code>0–25=A–Z, 26–51=a–z, 52–61=0–9, 62='+', 63='/'</code>).</span>
+                <span class="step-line">&nbsp;&nbsp;Encoded output: <strong><code>"RFNB"</code></strong> (+33.3% size: 3 bytes → 4 chars).</span>
+                <span class="step-line">3. <strong>Part (c) One-Hot vs k−1 Drop-First:</strong> Three categories give full matrix <code>(Is_Red, Is_Blue, Is_Green)</code>: Row 1 <code>[1,0,0]</code>, Row 2 <code>[0,1,0]</code>, Row 3 <code>[0,0,1]</code>, Row 4 <code>[1,0,0]</code>. Notice <code>Is_Red + Is_Blue + Is_Green = 1</code> always—so linear regression drops one reference column (e.g., drop <code>Is_Red</code> and keep <code>[Is_Blue, Is_Green]</code> where <code>[0,0]</code> automatically implies Red!).</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: RLE = "5A3B2C10D" (55.0% saved) | Base64("DSA") = "RFNB" | Drop-first keeps k−1 = 2 dummy cols</div>
+                <div>Verification: Node Buffer.from('DSA').toString('base64') === "RFNB"; (20-9)/20 = 0.55 ✓</div>
+              </div>
+            </details>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E7.2 — Split–Apply–Combine GroupBy, Mean-of-Means Trap, Median &amp; Spread</summary>
+              <div class="solved-problem"><strong>Given:</strong> Test scores across two departments: <strong>Dept A</strong> (<code>n=3</code>): <code>[40, 50, 60]</code> and <strong>Dept B</strong> (<code>n=7</code>): <code>[80, 90, 90, 100, 100, 80, 90]</code>. Compute group means, show why averaging the two group means fails, and compute the exact global Mean, Median, Population Variance, and Standard Deviation.</div>
+              <div class="step">
+                <strong>Step-by-step working:</strong>
+                <span class="step-line">1. <strong>Split &amp; Apply per Group:</strong> Dept A Sum = <code>40+50+60 = 150</code>, <code>μ_A = 150 / 3 = <strong>50</strong></code>. Dept B Sum = <code>630</code>, <code>μ_B = 630 / 7 = <strong>90</strong></code>.</span>
+                <span class="step-line">2. <strong>Naive Average Trap:</strong> Computing <code>(50 + 90) / 2 = 70</code> is <strong>WRONG</strong> because Dept B has more than double the students of Dept A!</span>
+                <span class="step-line">3. <strong>True Algebraic Global Mean:</strong> Combine <code>(Sum, Count)</code> pairs: <code>(150 + 630) / (3 + 7) = 780 / 10 = <strong>78</strong></code>!</span>
+                <span class="step-line">4. <strong>Holistic Median (Sort all 10 scores):</strong> <code>[40, 50, 60, 80, <strong>80, 90</strong>, 90, 90, 100, 100]</code>. Middle 5th &amp; 6th values are <code>80</code> and <code>90</code> → <code>(80 + 90) / 2 = <strong>85</strong></code>.</span>
+                <span class="step-line">5. <strong>Population Variance &amp; SD around μ = 78:</strong></span>
+                <span class="step-line">&nbsp;&nbsp;Squared diffs: <code>(40−78)²=1444, (50−78)²=784, (60−78)²=324, 2×(80−78)²=8, 3×(90−78)²=432, 2×(100−78)²=968</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;Sum of squares = <code>1444+784+324+8+432+968 = 3,960</code>.</span>
+                <span class="step-line">&nbsp;&nbsp;<code>σ² = 3,960 / 10 = <strong>396</strong></code>; &nbsp; <code>σ = √396 ≈ <strong>19.8997</strong></code>.</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Group means 50 &amp; 90 (Naive avg 70 WRONG!) | True Global Mean = 78 | Median = 85 | Pop Var = 396 | SD = 19.90</div>
+                <div>Verification: Script confirmed all 10 sorted values, sum 780, variance 396.0, SD 19.8997 ✓</div>
+              </div>
+            </details>
+
+            <div class="callout exam-box">
+              <span class="callout-head">Exam Tip (Part 7)</span>
+              Expect 2 favorite 10-mark questions: (1) Comparing <strong>Label vs. One-Hot Encoding</strong> (with the multicollinearity dummy trap) OR RLE/Dictionary/Base64 compression; (2) Drawing <strong>Split–Apply–Combine (Fig 7.1B)</strong> and proving why <code>Mean</code> requires tracking <code>(SUM, COUNT)</code> rather than averaging averages (Distributive vs. Algebraic vs. Holistic).
+            </div>
+            <div class="callout mistake-box">
+              <span class="callout-head">Common Mistake</span>
+              Applying integer Label Encoding (<code>Delhi=0, Mumbai=1, Pune=2</code>) to nominal categories inside regression/SVM models—tricking the algorithm into calculating nonsensical math like <code>Delhi + Pune = Mumbai × 2</code>! Always use One-Hot (or Target/Binary) for unordered categories.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: UNIT 1 PRINTABLE REVISION CHEAT SHEET + RUNNABLE CODE
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: Unit 1 Printable Revision Cheat Sheet &amp; Verified Code</span>
+              <div class="title-meta">
+                <span class="marks-note">One-Page Exam Snapshot</span>
+              </div>
+            </div>
+
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>1. Integers &amp; 2's Complement</h4>
+                <span class="step-line">Unsigned: <code>0 .. 2ⁿ−1</code> | Signed 2's: <code>−2ⁿ⁻¹ .. 2ⁿ⁻¹−1</code></span>
+                <span class="step-line">Negate <code>−x</code>: flip every bit + 1 (<code>~x + 1</code>). Single unique zero!</span>
+                <span class="step-line">Overflow: same-sign inputs produce opposite sign bit out.</span>
+              </div>
+              <div class="cheat-card">
+                <h4>2. IEEE 754 Floating Point</h4>
+                <span class="step-line">Single (32b): <code>1 S | 8 E (Bias 127) | 23 M</code></span>
+                <span class="step-line">Double (64b): <code>1 S | 11 E (Bias 1023) | 52 M</code></span>
+                <span class="step-line">All-1s Exp: <code>±∞</code> (M=0) or <code>NaN</code> (M≠0). All-0s Exp: <code>0</code> / Subnormal.</span>
+              </div>
+              <div class="cheat-card">
+                <h4>3. ASCII &amp; UTF Encodings</h4>
+                <span class="step-line">ASCII: <code>7b (0..127)</code>: <code>'0'=48, 'A'=65, 'a'=97, '\n'=10</code>.</span>
+                <span class="step-line">UTF-8: <code>1B (0..7F)</code>, <code>2B (80..7FF)</code>, <code>3B (800..FFFF)</code>, <code>4B (10000+)</code>.</span>
+                <span class="step-line">UTF-16 uses Surrogate pairs + BOM; UTF-32 always 4B.</span>
+              </div>
+              <div class="cheat-card">
+                <h4>4. Storage Types &amp; Disk Hardware</h4>
+                <span class="step-line">Text (readable, larger, parsed) vs Binary (compact, direct RAM copy).</span>
+                <span class="step-line">HDD access: <code>Seek + ½(60/RPM) + Size/Rate</code>. Optical: 780/650/405nm.</span>
+                <span class="step-line">SSD Flash: Page read/write (4–16KB) vs Block erase; SLC→QLC, Wear Leveling.</span>
+              </div>
+              <div class="cheat-card">
+                <h4>5. File Formats</h4>
+                <span class="step-line">Row Text: CSV/TSV, JSONL, XML | Binary Row: Avro, Protobuf.</span>
+                <span class="step-line"><strong>Columnar (Parquet/ORC):</strong> Column Pruning + Predicate Pushdown!</span>
+                <span class="step-line">Tensors/Matrices: HDF5, Arrow / Feather.</span>
+              </div>
+              <div class="cheat-card">
+                <h4>6. Encoding &amp; Aggregation</h4>
+                <span class="step-line">Compression: RLE, Dict, Delta | Base64 = <code>+33.3% (3B→4 chars)</code>.</span>
+                <span class="step-line">ML: Ordinal (ordered) vs One-Hot <code>k−1</code> (nominal categories).</span>
+                <span class="step-line">GroupBy: Split–Apply–Combine; True Global Mean = <code>Total Sum / Total N</code>.</span>
+              </div>
+            </div>
+
+            <h3>Verified Runnable Reference Check (Python 3 — Verified Matching Unit 1 Examples)</h3>
+            <div class="code-wrap">
+              <div class="code-head">
+                <span>verify_dsa_unit1.py (Python standard library)</span>
+                <button class="btn copy-code-btn" type="button" style="padding:0.2rem 0.55rem; font-size:0.75rem;">Copy Code</button>
+              </div>
+              <pre><code>import struct, base64
+
+# E2.1: IEEE 754 Single Precision for -18.625 -> 0xC1950000
+print("E2.1 Float32 (-18.625):", "0x" + struct.pack("&gt;f", -18.625).hex().upper())
+print("E2.2 Decode 0x42288000:", struct.unpack("&gt;f", bytes.fromhex("42288000"))[0])  # 42.125
+
+# E3.1 &amp; E3.2: UTF-8 exact hex bytes &amp; decode
+for ch in ["A", "₹", "😀"]:
+    print(f"UTF-8 {ch} ({hex(ord(ch))}):", ch.encode("utf-8").hex(" ").upper())
+print("E3.2 Decode E0 A4 85:", bytes.fromhex("E0A485").decode("utf-8"))  # अ
+
+# E7.1 &amp; E7.2: Base64("DSA") and Weighted Group Mean
+print("Base64('DSA'):", base64.b64encode(b"DSA").decode())  # RFNB
+dA, dB = [40, 50, 60], [80, 90, 90, 100, 100, 80, 90]
+print("True weighted global mean:", (sum(dA) + sum(dB)) / (len(dA) + len(dB)))  # 78.0</code></pre>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: PRACTICE PROBLEMS (HIDDEN ANSWERS)
+               ============================================================== -->
+          <article class="topic" id="part-9">
+            <div class="topic-title">
+              <span>Part 9: Practice Problems (Test Yourself Step by Step)</span>
+              <div class="title-meta">
+                <span class="marks-note">6 Quantitative &amp; Analytical Problems</span>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P1 (8-Bit Two's Complement):</strong> Write <code>−37</code> in 8-bit Two's Complement binary and hexadecimal.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsa-pa1" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsa-pa1">
+                <code>+37 = 00100101₂</code> → flip bits (1's comp) = <code>11011010</code> → add 1 = <strong><code>11011011₂</code></strong> = <strong><code>0xDB</code></strong>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P2 (IEEE 754 Single Encode &amp; Decode):</strong> (a) Convert <code>13.375</code> to IEEE 754 32-bit hex. (b) Decode <code>0xC19A0000</code> to decimal.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsa-pa2" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsa-pa2">
+                (a) <code>13.375 = 1101.011₂ = 1.101011 × 2³</code> → <code>S=0</code>, <code>E = 127+3 = 130 (10000010₂)</code>, <code>M = 1010110...0</code> → <strong><code>0x41560000</code></strong>.<br />
+                (b) <code>0xC19A0000</code> → <code>S=1 (−)</code>, <code>E=131 (e=4)</code>, <code>1.001101 × 2⁴ = 10011.01₂</code> → <strong><code>−19.25</code></strong>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P3 (UTF-8 Manual Byte Count):</strong> Convert string <code>"Hi€"</code> (<code>'H'=U+0048, 'i'=U+0069, '€'=U+20AC</code>) into UTF-8 hex bytes and total byte size.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsa-pa3" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsa-pa3">
+                <code>'H' = 0x48</code> (1B), <code>'i' = 0x69</code> (1B), <code>'€' (U+20AC → 0010 000010 101100)</code> = <strong><code>E2 82 AC</code></strong> (3B). Total = <strong>5 bytes</strong>!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P4 (HDD Access Latency Numerical):</strong> A <code>10,000 RPM</code> HDD has <code>5.0 ms</code> seek time and <code>200 MB/s</code> transfer speed. Compute total time to read a random <code>128 KB</code> (<code>128,000 B</code>) block.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsa-pa4" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsa-pa4">
+                Full spin = <code>60/10,000 = 6.00 ms</code> → Avg rotational wait = <strong><code>3.00 ms</code></strong>; Transfer = <code>128,000 / 200,000,000 = <strong>0.64 ms</strong></code>; Total = <code>5.00 + 3.00 + 0.64 = <strong>8.64 ms</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P5 (CSV vs. Parquet I/O Reduction):</strong> A 5-million-row dataset has <code>120 B/row</code> in CSV. A query reads 1 integer column stored compressed in Parquet at <code>3 B/row</code>. Compare bytes read.<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsa-pa5" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsa-pa5">
+                CSV = <code>5M × 120 B = <strong>600 MB</strong></code> vs. Parquet = <code>5M × 3 B = <strong>15 MB</strong></code> (<strong>40.0×</strong> reduction via Column Pruning!).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P6 (RLE &amp; Base64 Encoding):</strong> Apply Run-Length Encoding to <code>"XXXXXYYYYYYZZ"</code> and Base64-encode 3-char string <code>"IT1"</code> (<code>'I'=73, 'T'=84, '1'=49</code>).<br />
+              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="dsa-pa6" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="dsa-pa6">
+                RLE = <strong><code>"5X6Y2Z"</code></strong> (13 chars → 6 chars).<br />
+                Base64: <code>01001001 01010100 00110001</code> → 6-bit chunks <code>010010(18='S'), 010101(21='V'), 010000(16='Q'), 110001(49='x')</code> → <strong><code>"SVQx"</code></strong>.
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 10: 10-MARK EXAM QUESTION BANK (18 COLLAPSIBLE SCAFFOLDS)
+               ============================================================== -->
+          <article class="topic" id="part-10">
+            <div class="topic-title">
+              <span>Part 10: Exam Question Bank (18 × 10-Mark Answer Scaffolds)</span>
+              <div class="title-meta">
+                <span class="marks-note">18 Model Scaffolds</span>
+              </div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Explain unsigned and signed integer representations (Sign-Magnitude, 1's Complement, 2's Complement). Why do modern CPUs prefer 2's Complement?</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Fixed-width register concept &amp; unsigned range (2M), Comparison table of all 4 integer formats with n=8 ranges &amp; zero counts (4M), Flip-and-add-1 shortcut + worked example <code>E1.1</code> (<code>29 − 45</code>) &amp; overflow rule (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M — Numerical): Represent −45 in 8-bit Sign-Magnitude, 1's Complement, and 2's Complement. Also explain signed overflow and Big/Little-Endian with an example.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Show full <code>00101101 → 10101101 / 11010010 / 11010011</code> (4M), <code>95+60</code> overflow check (3M), draw <strong>Fig 1.1B Endianness</strong> for <code>0x2A4F9C01</code> (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Explain IEEE 754 Floating-Point Representation (Single &amp; Double Precision), special values (0, ±∞, NaN, Subnormal), and why 0.1 + 0.2 ≠ 0.3.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Fixed-point limitation vs. binary scientific notation (2M), Draw <strong>Fig 2.1 Bit-Field Layout</strong> (<code>1|8|23</code> and <code>1|11|52</code>) + implicit leading 1 &amp; Bias rules (4M), Special values table + binary repeating fraction rounding explanation (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M — Numerical): Convert −18.625 into IEEE 754 32-bit binary &amp; hex, AND decode 0x42288000 back into decimal.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Show exact fraction binary multiply (<code>0.625 → .101</code>), normalization shift <code>2⁴</code>, Bias <code>4+127=131</code>, 23-bit mantissa right-pad → <code>0xC1950000</code> (5M), then reverse decode <code>0x42288000 → +42.125</code> with verification (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Distinguish Character Set vs. Character Encoding. Explain ASCII, Extended ASCII / Mojibake, Unicode, and compare UTF-8, UTF-16, and UTF-32.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Phonebook vs. Packing analogy + formal definitions (2M), ASCII control/digit/letter ranges &amp; code-page Mojibake bug (2M), Draw <strong>Fig 3.1 UTF-8 Templates</strong> + 5-row UTF-8 vs UTF-16 vs UTF-32 table (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M — Numerical): Manually encode 'A' (U+0041), '₹' (U+20B9), and '😀' (U+1F600) into UTF-8 bytes and calculate UTF-8/16/32 footprint for mixed text.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Write <code>0xxxxxxx / 1110xxxx / 11110xxx</code> bit masks cleanly, fill binary bits step by step → <code>41</code>, <code>E2 82 B9</code>, <code>F0 9F 98 80</code> (6M), compute <code>1.45 MB vs 2.10 MB vs 4.00 MB</code> (<code>E3.2</code>) (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Compare Text Data Storage vs. Binary Data Storage across readability, disk size, speed, precision, and portability, referencing Memory Hierarchy.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Definitions &amp; <strong>Fig 4.1A</strong> (<code>1234567</code> in 7 text bytes vs 4 binary bytes) (3M), Memory/Storage Hierarchy Pyramid <strong>Fig 4.1B</strong> (2M), 5-criteria comparison table + <code>E4.1</code>/<code>E4.2</code> precision/endian notes (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M): Compare Magnetic (HDD/Tape), Optical (CD/DVD/Blu-ray), and Flash (NAND SSD) storage hardware in architecture, performance, cost, and failure modes.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 5.1</strong> (HDD Tracks/Sectors vs Optical Laser &amp; Flash Page/Block) (4M), Physical mechanics of all 3 technologies (4M), Analytics workload selection table (HDD lakes vs Tape archive vs NVMe SSD random DBs) (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M — Numerical): Derive HDD Access Time components and compute total read latency + random IOPS for a 7,200 RPM disk; contrast with QLC vs. TLC SSD endurance.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Compute <code>Avg Rot = 4.17 ms</code>, <code>Xfer = 0.40 ms</code>, <code>Total = 13.07 ms</code>, <code>76.53 IOPS</code> (<code>E5.1</code>) (5M), explain SSD Page-write/Block-erase, Write Amplification, and <code>TBW</code> comparison (<code>E5.2</code>) (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Explain NAND Flash cell variants (SLC, MLC, TLC, QLC) and why SSDs require Wear Leveling, Garbage Collection, and TRIM.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Bits per cell (1–4 bits → 2–16 voltage states) &amp; speed/endurance trade-off (4M), Read-Modify-Erase asymmetry &amp; Write Amplification explanation (3M), Role of Wear Leveling + OS TRIM command (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Compare Plain Text File Formats (CSV, TSV, JSON, JSONL, XML) with Binary Row Formats (Avro, Protobuf) for data ingestion pipelines.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Schema-less text weaknesses (type guessing, leading zero loss, line-ending diffs) (3M), Nested hierarchical JSON/JSONL vs verbose XML (3M), Compact binary typed schemas in Avro/Protobuf for streaming (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M): Explain Columnar File Formats (Apache Parquet &amp; ORC) versus Row Formats (CSV/Avro), including Column Pruning, Predicate Pushdown, and Numerical I/O.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 6.1 Row vs Columnar Disk Layout</strong> (4M), Explain Column Pruning + Row-Group Min/Max Predicate Pushdown + homogeneous compression (3M), Cite numerical <code>E6.1</code> (<code>2,000 MB CSV → 45 MB Parquet = 44.44×</code>) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Explain Run-Length Encoding (RLE), Dictionary Encoding, Delta Encoding, and Base64 Encoding with numerical examples.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Definitions &amp; where each encoding shines inside Parquet / wire transfers (4M), Work out <code>E7.1a</code> RLE (<code>55%</code> savings) &amp; Delta example (3M), Work out Base64 <code>3B → 4 ASCII chars (+33.3%)</code> on <code>"DSA"</code> (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M): Contrast Categorical Feature Encoding methods in Data Science: Label/Ordinal Encoding, One-Hot Encoding (including Dummy Variable Trap), Binary, and Target Encoding.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Why ML needs numeric inputs (2M), Danger of applying Label Encoding to unordered categories (3M), Draw One-Hot matrix (<strong>Fig 7.1A</strong>) &amp; <code>k−1</code> multicollinearity fix (3M), Target Encoding &amp; train/test leakage guard (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M): Explain Data Aggregation and the Split–Apply–Combine pattern. Compare Distributive, Algebraic, and Holistic aggregate functions.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 7.1B Split–Apply–Combine Pipeline</strong> (3M), Mean vs Median vs Variance definitions (3M), 3-tier classification table (Distributive <code>SUM/COUNT</code> vs Algebraic <code>MEAN</code> vs Holistic <code>MEDIAN</code>) &amp; distributed computing impact (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M — Numerical): Compute group aggregates across two unequal-sized groups, prove why naive averaging of means fails, and find global Mean, Median, Variance &amp; SD.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Re-work <code>E7.2</code> cleanly showing <code>μ_A=50 (n=3), μ_B=90 (n=7)</code> → naive <code>70</code> WRONG vs weighted <code>78</code> RIGHT (4M), Median <code>85</code> (2M), squared differences sum <code>3,960 → σ²=396, σ=19.90</code> (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q17 (10M): What are Rolling/Window Aggregations and Multi-Dimensional Rollup/Cube aggregations? Contrast them against standard GROUP BY.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Row-collapsing <code>GROUP BY</code> vs row-preserving Window Sliding Averages (4M), Multi-axis Pivot tables, hierarchical <code>ROLLUP</code> subtotals, and full <code>CUBE</code> combinations (4M), Concrete sales/stock moving-average trace (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q18 (10M — End-to-End Architecture Design): Design a storage and representation architecture for a global multi-language IoT + E-commerce analytics pipeline using Unit 1 principles.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Use <code>UTF-8</code> for global text, <code>int64</code>/<code>float64</code> (and integer cents for payments) avoiding overflow &amp; <code>0.1+0.2</code> bugs, stream events in <code>Avro/JSONL</code> onto NVMe Flash SSDs, compact daily history into <code>Parquet</code> (RLE+Dict+Delta) on HDD/Object storage, and compute distributed <code>(SUM, COUNT)</code> aggregates!</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 11: COMPREHENSIVE UNIT 1 QUIZ (BEHIND START BUTTON)
+               ============================================================== -->
+          <section class="quiz-card" id="part-11">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 11: Unit 1 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 conceptual MCQs + 8 fresh verified numericals = 33 questions (hidden until clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-unit-1">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:56ch; margin:0 auto 1rem;">
+                Test yourself across every Unit 1 topic: Integers &amp; 2's Complement, IEEE 754 Floats, ASCII &amp; UTF Variants, Text vs. Binary Storage, Magnetic/Optical/Flash Hardware, CSV/JSON/Parquet File Formats, and Data Encoding &amp; Aggregation.
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 1 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">↑ Top</a>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. Theme Sync (Dark default if unset; shared cns_theme token) */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      const sidebar = document.getElementById("sidebar");
+      const menuBtn = document.getElementById("menuBtn");
+
+      function setTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        themeBtn.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
+        try { localStorage.setItem("cns_theme", mode); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem("cns_theme");
+        if (saved === "light" || saved === "dark") setTheme(saved);
+        else setTheme("dark");
+      } catch (_) {
+        setTheme("dark");
+      }
+
+      themeBtn.addEventListener("click", () => {
+        setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+      sidebar.addEventListener("click", (e) => {
+        if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
+          sidebar.classList.remove("open");
+        }
+      });
+
+      /* 2. Active Scroll-Spy */
+      const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+      const targets = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                const match = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
+                if (match) match.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script>
+  <script src="assets/unit1-interactive.js"></script>
+</body>
+</html>

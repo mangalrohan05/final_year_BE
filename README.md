@@ -13,48 +13,69 @@ final_year_BE/
 ├── index.html                        # Root Branch Portal (IT, CSE, AIDS → Subject Cards)
 ├── README.md
 └── subjects/
-    └── cns/
-        ├── index.html                # CNS Subject Hub (Units 1–5 + Revision Summary + Live Progress)
-        ├── unit-1.html               # Unit 1: Intro, Number Theory, Classical, Feistel, DES, 3DES, Modes, LFSR
-        ├── unit-2.html               # Unit 2: AES, PKC, Diffie-Hellman, Knapsack, RSA, Primality, ElGamal, ECC, Rabin
-        ├── unit-3.html               # Unit 3: MAC/HMAC/CMAC, Hash/Birthday, SHA-2/3, Signatures, DSS/DSA, KDC, X.509
-        ├── unit-4.html               # Unit 4: Internet & Side-Channel Attacks (L2–L7, Phishing, SPA/DPA, Bellcore)
-        ├── unit-5.html               # Unit 5: AppSec, Pentesting, AuthZ/SSO, Biometrics, HOTP/TOTP, OAuth/OIDC, TLS, PGP
-        ├── summary.html              # Complete Revision Summary (Units 1–5 + Master Formulas/Comparisons/56 Diagrams)
+    ├── cns/
+    │   ├── index.html                # CNS Subject Hub (Units 1–5 + Revision Summary)
+    │   ├── unit-1.html               # Unit 1: Intro, Number Theory, Classical, Feistel, DES, 3DES, Modes, LFSR
+    │   ├── unit-2.html               # Unit 2: AES, PKC, Diffie-Hellman, Knapsack, RSA, Primality, ElGamal, ECC, Rabin
+    │   ├── unit-3.html               # Unit 3: MAC/HMAC/CMAC, Hash/Birthday, SHA-2/3, Signatures, DSS/DSA, KDC, X.509
+    │   ├── unit-4.html               # Unit 4: Internet & Side-Channel Attacks (L2–L7, Phishing, SPA/DPA, Bellcore)
+    │   ├── unit-5.html               # Unit 5: AppSec, Pentesting, AuthZ/SSO, Biometrics, HOTP/TOTP, OAuth/OIDC, TLS, PGP
+    │   ├── summary.html              # Complete Revision Summary (Units 1–5 + Master Formulas/Comparisons/56 Diagrams)
+    │   ├── assets/
+    │   │   ├── unit2-interactive.js
+    │   │   ├── unit3-interactive.js
+    │   │   ├── unit4-interactive.js
+    │   │   ├── unit5-interactive.js
+    │   │   └── summary-interactive.js
+    │   └── _meta/
+    │       ├── COVERAGE.md           # Full syllabus & source-unit coverage inventory (375 items)
+    │       ├── PROGRESS.md           # Unit 1–5 & Summary build status
+    │       ├── SUMMARY-AUDIT.md      # Cross-unit discrepancy & verification audit log
+    │       └── VERIFICATION.md       # Numerical & cryptographic verification outputs
+    └── dsa/                          # Data Science & Analytics (IT Branch Only)
+        ├── index.html                # DSA Subject Hub
+        ├── unit-1.html               # Unit 1: Representation, ASCII/UTF, Binary/Text, Hardware, File Formats, Encoding & Aggregation
         ├── assets/
-        │   ├── unit2-interactive.js
-        │   ├── unit3-interactive.js
-        │   ├── unit4-interactive.js
-        │   ├── unit5-interactive.js
-        │   └── summary-interactive.js
+        │   └── unit1-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
         └── _meta/
-            ├── COVERAGE.md           # Full syllabus & source-unit coverage inventory (375 items)
-            ├── PROGRESS.md           # Unit 1–5 & Summary build status
-            ├── SUMMARY-AUDIT.md      # Cross-unit discrepancy & verification audit log
-            └── VERIFICATION.md       # Numerical & cryptographic verification outputs
+            ├── PROGRESS.md
+            └── VERIFICATION.md
 ```
 
 ```text
 Home (index.html) — Branches
   ├── IT (Information Technology)
-  │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
+  │     ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
+  │     └── DSA (subjects/dsa/index.html) — Data Science & Analytics (Unit 1)
   ├── CSE (Computer Science & Engineering)
-  │     └── (Subjects coming soon)
-  ├── AIDS (Artificial Intelligence & Data Science)
   │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
-  └── More branches (ECE, EEE, MECH, CIVIL — coming soon)
+  └── AIDS (Artificial Intelligence & Data Science)
+        └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
 ```
 
 ---
 
 ## Tech Stack
 
-- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive labs, quizzes & summary recall deck powered by `subjects/cns/assets/unit2..unit5-interactive.js` and `subjects/cns/assets/summary-interactive.js`).
-- Shared Dark/Light theme preference via `localStorage` (`cns_theme`), per-unit progress tracking (`cns_u2_progress_v1`..`cns_u5_progress_v1`, `cns_summary_check_v1`, `cns_summary_lastmin_v1`), and Print/PDF-ready stylesheets (including Master-Sheets-only print mode).
+- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive reveal/copy/quiz engines powered by `subjects/cns/assets/*-interactive.js` and `subjects/dsa/assets/unit1-interactive.js`).
+- Shared Dark/Light theme preference via `localStorage` (`cns_theme`), accessible navigation, and Print/PDF-ready stylesheets.
 
 ---
 
 ## Current Subject Coverage
+
+### Data Science & Analytics — IT Branch (`subjects/dsa/`)
+- **Subject Hub (`subjects/dsa/index.html`):** Registered strictly under the **IT** branch in `index.html`.
+- **Unit 1 (`subjects/dsa/unit-1.html` + `assets/unit1-interactive.js`):**
+  - **Part 0:** Bits, Bytes, Nibbles, Decimal/Binary/Octal/Hex conversions (`E0.1`–`E0.2`)
+  - **Part 1:** Integer Representation — Unsigned, Sign-Magnitude, 1's &amp; 2's Complement, Overflow Detection &amp; Big/Little-Endian (`E1.1`–`E1.2`)
+  - **Part 2:** Floating-Point Representation — Fixed-Point limits, IEEE 754 Single (32-bit) &amp; Double (64-bit), Special Values (`±∞`, `NaN`, Subnormal), Precision Pitfalls (`E2.1`–`E2.2`)
+  - **Part 3:** Character Sets &amp; Encodings — ASCII, Extended ASCII / Mojibake, Unicode Code Points, UTF-8 / UTF-16 / UTF-32 Comparison &amp; Bit Packing (`E3.1`–`E3.2`)
+  - **Part 4:** Data Storage Types — Binary vs. Text Storage &amp; Computer Memory Hierarchy (`E4.1`–`E4.2`)
+  - **Part 5:** Storage Hardware — Magnetic (HDD/Tape, Seek + Rotation + Transfer), Optical (CD/DVD/Blu-ray laser physics), Flash SSD (NAND SLC–QLC, Write Amplification, Wear Leveling, TRIM) (`E5.1`–`E5.2`)
+  - **Part 6:** File Formats — CSV/TSV, JSON/JSONL, XML, Avro/Protobuf vs. Columnar Parquet/ORC (Column Pruning + Predicate Pushdown) &amp; HDF5 (`E6.1`–`E6.2`)
+  - **Part 7:** Data Encoding (RLE, Dictionary, Delta, Base64 + Label/One-Hot/Target Feature Encoding) &amp; Data Aggregation (Split–Apply–Combine, Distributive/Algebraic/Holistic aggregates, Rolling Windows, Mean-of-Means Trap) (`E7.1`–`E7.2`)
+  - **Parts 8–11:** Printable Cheat Sheet + Verified Python Reference Code, 6 Reveal Practice Problems (`P1–P6`), 18 Ten-Mark Exam Scaffolds (`Q1–Q18`), and 33-Question Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Quiz"`
 
 ### Cryptography & Network Security — Subject Hub (`subjects/cns/index.html`)
 - Live unit completion meters aggregated from browser `localStorage`, direct unit launchers preserving `?branch=`, and one-click access to the Complete Revision Summary.

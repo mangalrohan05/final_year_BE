@@ -416,6 +416,17 @@
             { label: "U5: AppSec/SSL", file: "subjects/cns/unit-5.html", primary: false },
             { label: "Complete Revision Summary", file: "subjects/cns/summary.html", primary: true }
           ]
+        },
+        dsa: {
+          code: "DSA",
+          name: "Data Science & Analytics",
+          desc: "Beginner-friendly, step-by-step study notes for Data Science & Analytics. Unit 1 covers integers, floats, ASCII/UTF, binary vs. text storage, disks, file formats, encoding and aggregation.",
+          isLive: true,
+          file: "subjects/dsa/index.html",
+          units: [
+            { label: "Subject Hub (Overview)", file: "subjects/dsa/index.html", primary: false },
+            { label: "U1: Data Representation & Storage", file: "subjects/dsa/unit-1.html", primary: true }
+          ]
         }
       };
 
@@ -425,8 +436,8 @@
           id: "it",
           code: "IT",
           name: "Information Technology",
-          desc: "Core security, networking, software, and system engineering subjects for B.E. IT.",
-          subjects: ["cns"]
+          desc: "Core security, data science, networking, software, and system engineering subjects for B.E. IT.",
+          subjects: ["cns", "dsa"]
         },
         {
           id: "cse",
