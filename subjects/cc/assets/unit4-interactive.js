@@ -20,151 +20,151 @@
   const CC_U4_QUIZ = [
     {
       type: "mcq",
-      q: "1. What structural boundary distinguishes Platform as a Service (PaaS) from Infrastructure as a Service (IaaS)?",
-      hint: "Evaluate who patches Linux kernels, language runtimes, and HTTP load balancers.",
+      q: "1. What main difference separates Platform as a Service (PaaS) from Infrastructure as a Service (IaaS)?",
+      hint: "Check who updates the Linux operating system, language runtimes, and web traffic routers.",
       options: [
-        "IaaS installs application source code automatically from Git while PaaS ships raw racks",
-        "In PaaS, the cloud provider manages OS kernels, runtime buildpacks, ingress routing, and auto-scaling, whereas application code and configuration belong to the customer",
-        "PaaS prohibits managed databases completely",
-        "IaaS eliminates virtual machines across all providers"
+        "IaaS pushes code directly from Git automatically while PaaS only ships physical server racks",
+        "In PaaS, the cloud provider updates the OS, language runtimes, traffic routers, and auto-scaling, while developers manage only app code and settings",
+        "PaaS completely blocks the use of managed databases",
+        "IaaS removes virtual machines across all cloud providers"
       ],
       ans: 1,
-      exp: "PaaS abstracts away host OS patching, middleware runtime configuration, and scaling automation above the virtualized IaaS layer."
+      exp: "PaaS handles OS updates, language runtimes, and auto-scaling above the IaaS hardware layer so developers focus on code."
     },
     {
       type: "mcq",
-      q: "2. Which PaaS category specifically connects disparate cloud SaaS tools and on-premises ERP databases using visual workflow adapters without custom integration code?",
+      q: "2. Which type of PaaS connects different cloud SaaS tools and old company databases using visual workflows without custom glue code?",
       hint: "Look for Integration Platform as a Service.",
       options: [
         "Private Bare-Metal IaaS",
-        "Integration PaaS (iPaaS) such as MuleSoft or Workato",
+        "Integration PaaS (iPaaS), such as MuleSoft or Workato",
         "Virtual Desktop Infrastructure (VDI)",
         "Type-2 Desktop Hypervisor"
       ],
       ans: 1,
-      exp: "iPaaS platforms bridge events, schemas, and API credentials between heterogeneous SaaS products and enterprise systems."
+      exp: "An Integration PaaS (iPaaS) bridges events, data formats, and logins between separate SaaS apps and company systems."
     },
     {
       type: "mcq",
-      q: "3. Within classic Service-Oriented Architecture (SOA), which three core actors form the publish-find-bind interaction triangle?",
-      hint: "Who implements the interface, where contracts register, and who invokes them.",
+      q: "3. In classic Service-Oriented Architecture (SOA), which three roles form the publish-find-connect interaction loop?",
+      hint: "Identify who builds the service, where rules are listed, and who calls the service.",
       options: [
         "Hypervisor, Kernel, and Swap Partition",
         "Service Provider, Service Registry (Broker such as UDDI), and Service Consumer",
-        "DNS Registrar, CDN PoP, and BGP Router",
+        "DNS Registrar, CDN Edge Node, and BGP Router",
         "Docker Engine, Containerd, and runc"
       ],
       ans: 1,
-      exp: "Providers publish interface descriptors (WSDL/OpenAPI) to the Registry so Consumers can discover and bind to endpoints dynamically."
+      exp: "A Service Provider posts its contract (WSDL/OpenAPI) in the Service Registry so any Service Consumer can find and call it."
     },
     {
       type: "mcq",
-      q: "4. What core enterprise responsibility does an Enterprise Service Bus (ESB) execute within an SOA topology?",
-      hint: "Centralized middleware routing, protocol translation, and schema transformation.",
+      q: "4. What main job does an Enterprise Service Bus (ESB) perform inside an SOA system?",
+      hint: "Think of one central message router translating protocols and guiding requests.",
       options: [
-        "Replacing SSDs inside storage area networks manually",
-        "Serving as a centralized mediation backbone for message routing, SOAP-to-REST protocol translation, XML schema transformation, and security enforcement",
-        "Compiling client-side React bundles inside browsers",
-        "Assigning Ethernet MAC addresses directly to motherboard BIOS chips"
+        "Swapping broken SSD drives inside storage racks by hand",
+        "Acting as one central message router translating between old and new programs, reshaping data layouts, queuing traffic, and checking security",
+        "Compiling browser React code inside user laptops",
+        "Writing Ethernet MAC addresses straight into motherboard BIOS chips"
       ],
       ans: 1,
-      exp: "An ESB decouples heterogeneous services by mediating protocols, transforming schemas, and coordinating transaction orchestration."
+      exp: "An ESB connects different company systems by translating message formats (such as REST JSON to SOAP XML) and routing calls safely."
     },
     {
       type: "mcq",
-      q: "5. How do modern cloud-native Microservices differ fundamentally from heavyweight enterprise ESB SOA?",
-      hint: "Compare centralized intelligent bus orchestration against decentralized endpoints.",
+      q: "5. How do modern cloud Microservices differ most from traditional central-ESB SOA?",
+      hint: "Compare one smart central message bus against small independent services talking directly.",
       options: [
-        "Microservices require sharing one single central enterprise relational schema",
-        "Microservices follow 'smart endpoints and dumb pipes' using lightweight HTTP/REST/gRPC or message brokers instead of a monolithic central intelligent ESB, each owning its private datastore",
-        "SOA forbids HTTP whereas Microservices forbid JSON",
-        "Microservices run exclusively on Type-2 desktop VirtualBox VMs"
+        "Microservices force every service to share one central SQL database",
+        "Microservices use 'smart endpoints and dumb pipes' over simple HTTP/gRPC or lightweight brokers, with each service owning its own private database",
+        "SOA bans HTTP while Microservices ban JSON",
+        "Microservices run only inside VirtualBox on desktop computers"
       ],
       ans: 1,
-      exp: "Decentralizing choreography into autonomous bounded-context services removes ESB bottlenecks and eliminates coupled shared-DB tables."
+      exp: "Microservices keep logic inside independent small services with private databases instead of relying on one heavy central ESB router."
     },
     {
       type: "mcq",
-      q: "6. During a PaaS Buildpack deployment pipeline (Git push -> Production container), what major security and reliability invariant do 12-Factor Apps enforce regarding container local disks?",
-      hint: "Containers frequently restart, scale in, or relocate across host nodes.",
+      q: "6. During a PaaS deployment pipeline, what key rule do 12-Factor Apps follow for local container hard disks?",
+      hint: "PaaS containers frequently restart, scale down, or move to new server nodes.",
       options: [
-        "Local /tmp disks replicate ACID transactions permanently across datacenters",
-        "Container processes must remain stateless and treat local disk as ephemeral—storing uploads in Object Storage and HTTP sessions in external caches such as Redis",
-        "All PostgreSQL tables should be embedded directly inside Git source files",
-        "Secrets belong hardcoded directly inside public Dockerfiles"
+        "Local /tmp container folders copy files permanently across every datacenter",
+        "Apps must stay stateless and treat local disk as temporary storage wiped on restart (ephemeral filesystem), keeping uploads in Object Storage and logins in Redis",
+        "All PostgreSQL database tables should be saved directly inside Git code files",
+        "Database passwords belong hardcoded inside public Dockerfiles"
       ],
       ans: 1,
-      exp: "PaaS runtimes recycle and recreate containers freely; persistent files and user sessions stored on local container storage vanish on redeploy."
+      exp: "Because PaaS containers restart and move freely, files or login sessions stored on local container disks vanish during updates."
     },
     {
       type: "mcq",
-      q: "7. Under 12-Factor App methodology, where must database connection strings, API secrets, and per-environment flags be injected?",
-      hint: "Codebase stays identical across dev, staging, and production.",
+      q: "7. Under 12-Factor App rules, where should developers store database passwords, API keys, and environment settings?",
+      hint: "The exact same app code should run safely in testing and live production.",
       options: [
-        "Hardcoded as literal strings inside compiled JavaScript files",
-        "Stored cleanly in externalized Environment Variables injected by the PaaS runtime",
-        "Broadcast inside public HTML title tags",
-        "Committed plaintext to public Git repositories"
+        "Typed directly inside client-side JavaScript files",
+        "Stored externally inside Environment Variables injected safely by the PaaS runtime",
+        "Printed inside public HTML page titles",
+        "Saved in plaintext inside public Git repositories"
       ],
       ans: 1,
-      exp: "Storing configuration in environment variables strictly separates deployable code artifacts from environment-specific credentials."
+      exp: "Keeping secrets in environment variables separates application code from testing or production passwords."
     },
     {
       type: "mcq",
-      q: "8. Contrast Blue-Green Deployment against Canary Release inside a Cloud PaaS ingress router:",
-      hint: "All-at-once full environment switch vs incremental percentage traffic shift.",
+      q: "8. How does a Blue-Green Deployment differ from a Canary Release inside a cloud PaaS router?",
+      hint: "Compare switching 100% of users at once against testing small traffic slices gradually.",
       options: [
-        "Blue-Green compiles Rust while Canary only deploys PHP",
-        "Blue-Green maintains two identical production environments swapping 100% ingress instantaneously (enabling instant rollback), whereas Canary shifts gradual slices (e.g., 5% -> 25% -> 100%) to bound blast radius",
-        "Canary shuts down all production routers for 4 hours nightly",
-        "Blue-Green forbids HTTPS certificates"
+        "Blue-Green compiles Rust while Canary runs only PHP",
+        "Blue-Green keeps two identical environments and flips 100% of traffic at once for instant rollback, while Canary shifts small slices (5% -> 25% -> 100%) to limit risk",
+        "Canary turns off all routers for 4 hours every night",
+        "Blue-Green blocks HTTPS security certificates"
       ],
       ans: 1,
-      exp: "Both techniques eliminate deployment downtime while balancing idle infrastructure cost against rapid blast-radius containment."
+      exp: "Both strategies prevent update downtime, trading the extra cost of a second full environment against gradual Canary risk testing."
     },
     {
       type: "mcq",
-      q: "9. Which PaaS pricing model ensures zero hourly compute charges during overnight or weekend periods of zero incoming HTTP traffic?",
-      hint: "Autoscaler drops active container instance count to zero when idle.",
+      q: "9. Which PaaS billing style charges zero money for compute during nights or weekends when zero users visit the app?",
+      hint: "The platform lowers active container count to zero when traffic stops.",
       options: [
-        "Fixed Always-On Dyno reservation",
-        "Scale-to-Zero Serverless Consumption PaaS (e.g., Google App Engine Standard, Cloud Run)",
-        "Three-year Dedicated Bare-Metal colocation lease",
-        "Unmetered dedicated enterprise ESB mainframe licensing"
+        "Fixed Always-On Container plan",
+        "Scale-to-Zero Serverless Consumption PaaS (such as Google App Engine Standard or Cloud Run)",
+        "Three-year Dedicated Bare-Metal server contract",
+        "Flat-fee central mainframe ESB license"
       ],
       ans: 1,
-      exp: "Scale-to-Zero PaaS halts idle execution units after timeout windows and resumes rapidly when incoming HTTP requests hit the ingress router."
+      exp: "Scale-to-Zero PaaS puts idle containers to sleep when traffic stops and wakes them quickly when new HTTP requests arrive."
     },
     {
       type: "mcq",
-      q: "10. What operational trade-off arises directly from using a Scale-to-Zero Serverless PaaS runtime?",
-      hint: "The very first HTTP request arriving after idle eviction waits briefly for container spin-up.",
+      q: "10. What main performance trade-off comes with using a Scale-to-Zero Serverless PaaS?",
+      hint: "Think about what happens to the very first visitor after the app has been asleep.",
       options: [
-        "Permanent loss of database schemas",
-        "Cold-start request latency (typically hundreds of milliseconds to seconds) when hydrating an evicted runtime container from zero",
-        "Inability to serve TLS/HTTPS certificates",
-        "Forced manual physical RAM upgrades"
+        "Permanent deletion of all database tables",
+        "First-request wakeup delay (cold-start latency of hundreds of milliseconds to seconds) while starting a sleeping container from zero",
+        "Inability to use HTTPS certificates",
+        "Manual physical RAM installation inside datacenters"
       ],
       ans: 1,
-      exp: "Provisioning runtime sandboxes dynamically upon first idle wakeup introduces cold-start latency unless minimum warm instances are pinned."
+      exp: "Waking a container from zero takes a brief cold-start delay unless at least one warm instance stays running."
     },
     {
       type: "mcq",
-      q: "11. Contrast Google App Engine (GAE) Standard Environment with GAE Flexible Environment:",
-      hint: "Proprietary fast-scaling language sandbox vs Dockerized Compute Engine VMs.",
+      q: "11. How does Google App Engine (GAE) Standard Environment compare with GAE Flexible Environment?",
+      hint: "Compare fast-scaling language sandboxes against custom Docker containers on VMs.",
       options: [
-        "GAE Standard allows custom Linux apt packages and background SSH debugging while Flex forbids Docker",
-        "GAE Standard executes inside strict language sandboxes supporting millisecond scaling and scale-to-zero, whereas GAE Flexible runs custom Docker containers atop GCE VMs with slower VM boot times and a 1-instance minimum bill",
-        "GAE Flexible charges zero money for 24/7 GPU instances",
-        "Both strictly forbid Node.js and Python runtimes"
+        "GAE Standard allows custom Linux apt packages and SSH logins while Flex blocks Docker",
+        "GAE Standard runs inside strict language sandboxes with millisecond scaling and scale-to-zero, whereas GAE Flexible runs custom Docker VMs with slower boot and at least 1 running VM",
+        "GAE Flexible gives free 24/7 GPU servers forever",
+        "Both modes block Node.js and Python apps"
       ],
       ans: 1,
-      exp: "GAE Standard excels for rapid event-driven scale-to-zero APIs within constrained runtimes; Flex accommodates arbitrary system binaries inside Docker."
+      exp: "GAE Standard fits spiky apps needing zero idle cost; GAE Flexible fits apps needing custom Linux tools or Docker setups."
     },
     {
       type: "mcq",
-      q: "12. Which platform offers browser-integrated Python consoles, native WSGI deployment for Flask/Django, built-in Cron task tabs, and zero local SSH/Docker DevOps overhead for rapid academic/startup shipping?",
-      hint: "Strictly Python-centric managed PaaS hosting.",
+      q: "12. Which platform gives users in-browser Python terminals, easy Flask/Django WSGI hosting, built-in Cron scripts, and zero local SSH setup?",
+      hint: "This PaaS focuses completely on Python developers and students.",
       options: [
         "Amazon EC2 Nitro Bare Metal",
         "PythonAnywhere",
@@ -172,77 +172,77 @@
         "AWS Direct Connect BGP Router"
       ],
       ans: 1,
-      exp: "PythonAnywhere specializes in zero-setup browser Python editing, scheduled daily scripts, and simple WSGI web worker tiers."
+      exp: "PythonAnywhere removes Linux server setup by giving users browser Python consoles, scheduled tasks, and ready WSGI web hosting."
     },
     {
       type: "mcq",
-      q: "13. How does DigitalOcean structure its service ecosystem to attract startups avoiding hyper-cloud billing complexity?",
-      hint: "Compare bundled predictable egress allowances across compute, PaaS, and storage.",
+      q: "13. How does DigitalOcean attract startups that want to avoid confusing enterprise cloud bills?",
+      hint: "Look for simple flat monthly bundles with generous included data transfer.",
       options: [
-        "By charging separate unpredictable egress fees for every internal API byte plus complex IAM hierarchies",
-        "Through flat monthly tiers combining Droplet VMs, App Platform Git-push PaaS, Managed Databases, DOKS Kubernetes, and S3-compatible Spaces bundling generous pooled TB transfer allowances",
-        "By banning Linux containers completely",
-        "By supporting only Visual Basic desktop executables"
+        "By billing unpredictable per-byte fees for every internal API call and complex IAM trees",
+        "By offering flat monthly prices across Droplet VMs, App Platform PaaS, Managed Databases, DOKS Kubernetes, and Spaces storage with generous included bandwidth",
+        "By blocking all Linux containers completely",
+        "By supporting only Visual Basic desktop apps"
       ],
       ans: 1,
-      exp: "DigitalOcean emphasizes straightforward predictable flat pricing paired with developer-friendly integrated PaaS and storage primitives."
+      exp: "DigitalOcean pairs simple menus with predictable flat monthly tiers and bundled data transfer limits."
     },
     {
       type: "mcq",
-      q: "14. When a university syllabus contains the printed phrase 'Introduction to Software as a Service (PaaS)', how should an engineering exam response clarify the boundary?",
-      hint: "Recognize the typographical note between custom application hosting vs turnkey multi-tenant software delivery.",
+      q: "14. When a university syllabus accidentally prints 'Introduction to Software as a Service (PaaS)', how should an exam answer clarify it?",
+      hint: "Explain the clerical typo between finished customer software (SaaS) and builder platforms (PaaS).",
       options: [
-        "Claim SaaS and IaaS are hardware cables inside Ethernet switches",
-        "Define SaaS clearly as turnkey multi-tenant software consumed via browser/API (CRM, Office suites), clarify the syllabus '(PaaS)' typo, and explain that modern SaaS runs atop PaaS developer substrates",
-        "Declare PaaS can never host web browsers",
+        "Claim SaaS and IaaS are physical Ethernet cables",
+        "Define SaaS as ready-to-use multi-customer software (browser/API), point out the '(PaaS)' syllabus typo, and explain that SaaS often runs on top of PaaS",
+        "State that PaaS apps can never open in web browsers",
         "Identify SOAP as the only PaaS programming language"
       ],
       ans: 1,
-      exp: "PaaS supplies the runtime platform for developers building custom code, whereas SaaS delivers finished multi-tenant software directly to end users."
+      exp: "PaaS gives developers a platform to build custom code, whereas SaaS delivers finished software directly to end users."
     },
     {
       type: "mcq",
-      q: "15. Among SaaS multi-tenancy database designs, what defines the 'Silo Model' and when is it mandatory despite higher unit cost?",
-      hint: "Separate independent database cluster provisioned exclusively per corporate client.",
+      q: "15. Among SaaS multi-customer database layouts, what defines the 'Silo Model' and when do teams choose it despite higher cost?",
+      hint: "One completely separate database is created for each individual business customer.",
       options: [
-        "Packing 100,000 customer accounts into one unindexed flat CSV file",
-        "Provisioning an isolated dedicated database per customer tenant, eliminating noisy-neighbor IOPS interference and satisfying strict healthcare/financial isolation compliance",
-        "Deleting tenant rows automatically every 24 hours",
-        "Sharing one password across all customer logins"
+        "Saving 100,000 customer rows inside one unindexed CSV file",
+        "Giving each customer its own separate database, preventing noisy-neighbor slowdowns and meeting strict healthcare or banking privacy rules",
+        "Deleting every customer table automatically every 24 hours",
+        "Sharing one admin password across all customers"
       ],
       ans: 1,
-      exp: "Silo isolation prevents cross-tenant resource contention and simplifies customer-specific encryption keys or compliance deletion audits."
+      exp: "The Silo Model isolates each customer's database completely, preventing shared disk slowdowns and simplifying legal compliance audits."
     },
     {
       type: "mcq",
-      q: "16. Compare the 'Bridge Model' and the 'Pool Model' in multi-tenant SaaS databases:",
-      hint: "Separate per-tenant database schemas vs shared unified tables with tenant_id column.",
+      q: "16. How does the 'Bridge Model' differ from the 'Pool Model' in multi-customer SaaS databases?",
+      hint: "Separate schemas on one database server vs. shared tables using a tenant_id column.",
       options: [
-        "Bridge shuts off SQL transactions while Pool disables HTTPS",
-        "Bridge shares one database engine instance with separate per-tenant schemas (Schema_A, Schema_B), whereas Pool consolidates all tenants inside shared unified tables discriminated by an indexed tenant_id column",
-        "Pool requires deploying physical bare-metal servers inside every customer home",
-        "Bridge forbids relational primary keys"
+        "Bridge disables SQL transactions while Pool disables HTTPS",
+        "Bridge uses one database server with separate schemas per customer (Schema_A, Schema_B), while Pool puts all customers in shared tables sorted by an indexed tenant_id column",
+        "Pool forces vendors to install physical servers inside customer offices",
+        "Bridge forbids primary keys on SQL tables"
       ],
       ans: 1,
-      exp: "Pool delivers maximum multi-tenant economy of scale and instant signup onboarding, while Bridge preserves tidy logical schema separation inside one shared DB cluster."
+      exp: "Pool gives the lowest cost per customer and instant onboarding, while Bridge keeps customer tables logically separated on one server."
     },
     {
       type: "mcq",
-      q: "17. What critical database-engine safeguard prevents buggy application WHERE clauses from leaking confidential records across tenants inside a Shared Pool SaaS database?",
-      hint: "Enforced at SQL engine level automatically per authenticated connection session.",
+      q: "17. In a Shared Pool SaaS database, what engine-level safeguard stops buggy SQL queries from leaking another company's rows?",
+      hint: "A hidden lock inside the database kernel filters every query automatically.",
       options: [
-        "Disabling SQL indexes permanently",
-        "Database Row-Level Security (RLS) policies automatically injecting tenant_id predicates at engine execution layer",
-        "Storing passwords in HTTP query URLs",
-        "Removing HTTPS TLS handshakes"
+        "Deleting all SQL table indexes",
+        "Row-Level Security (RLS) rules inside the database that automatically force every query to match the logged-in customer's tenant_id",
+        "Passing user passwords inside URL query strings",
+        "Turning off HTTPS TLS encryption"
       ],
       ans: 1,
-      exp: "Database Row-Level Security enforces tenant isolation inside the database kernel itself even if application code omits an explicit WHERE filter."
+      exp: "Row-Level Security (RLS) enforces customer privacy inside the database engine itself, even if application code forgets a WHERE clause."
     },
     {
       type: "mcq",
-      q: "18. Which legacy XML protocol family supplies strict XSD contracts via WSDL, UDDI service registries, and enterprise WS-Security message-level encryption?",
-      hint: "Standard protocol backbone of traditional enterprise bank/telecom ESB SOA.",
+      q: "18. Which traditional XML web service protocol uses strict WSDL rulebooks, UDDI directories, and WS-Security message encryption?",
+      hint: "Commonly found inside older bank and telecom SOA backends.",
       options: [
         "REST JSON",
         "SOAP (Simple Object Access Protocol)",
@@ -250,64 +250,64 @@
         "GraphQL SDL"
       ],
       ans: 1,
-      exp: "SOAP enforces formal XML contracts (WSDL) and enterprise WS-* transport-independent security and transactional semantics."
+      exp: "SOAP uses formal XML contracts (WSDL) and enterprise WS-* security and transaction standards."
     },
     {
       type: "mcq",
-      q: "19. Why do public RESTful Web Services natively integrate seamlessly with Content Delivery Network (CDN) edge caching whereas SOAP and GraphQL require extra middleware work?",
-      hint: "Evaluate HTTP verb semantics and uniform URL identification.",
+      q: "19. Why do public REST web APIs work smoothly with CDN edge caching while SOAP and GraphQL usually do not?",
+      hint: "Look at how HTTP GET URLs and caching headers work across web proxies.",
       options: [
-        "REST bans HTTP headers completely",
-        "REST maps idempotent read resources to HTTP GET URLs paired with Cache-Control and ETag headers natively understood by browsers and CDNs, whereas SOAP and GraphQL tunnel queries inside uncached HTTP POST payloads",
-        "REST encrypts HTML with base64",
-        "CDNs block JSON strings by design"
+        "REST forbids all HTTP headers",
+        "REST uses standard HTTP GET URLs with Cache-Control and ETag headers that CDNs understand automatically, while SOAP and GraphQL send queries inside uncached POST bodies",
+        "REST turns all HTML pages into base64 strings",
+        "CDNs automatically block all JSON responses"
       ],
       ans: 1,
-      exp: "Standard HTTP GET semantics on uniform URIs let intermediate CDNs and proxies cache read responses transparently without inspecting bodies."
+      exp: "Using HTTP GET on clean URLs lets browsers and CDN servers cache repeated read replies without reading request bodies."
     },
     {
       type: "mcq",
-      q: "20. What two specific inefficiencies inherent in rigid REST endpoints led to the widespread adoption of GraphQL for complex web/mobile client UIs?",
-      hint: "Receiving extra unwanted fields vs executing sequential waterfall calls for nested screens.",
+      q: "20. Which two common problems with rigid REST endpoints led mobile and web teams to adopt GraphQL?",
+      hint: "Receiving extra unused fields vs. making many back-and-forth trips to build one screen.",
       options: [
-        "Lack of HTTPS support and lack of TCP sockets",
-        "Over-fetching (receiving oversized bloated objects) and Under-fetching (N+1 sequential waterfall HTTP requests across separate resource endpoints)",
-        "Inability to run on ARM CPUs",
-        "Banning TypeScript inside mobile SDKs"
+        "Lack of HTTPS support and missing TCP sockets",
+        "Over-fetching (receiving big objects with unwanted fields) and Under-fetching (making N+1 sequential API calls to gather nested screen data)",
+        "Inability of REST to run on ARM processors",
+        "TypeScript blocking JSON inside phone apps"
       ],
       ans: 1,
-      exp: "GraphQL lets UI clients declare exact nested fields needed per view within one declarative POST /graphql query."
+      exp: "GraphQL lets an app request the exact nested fields needed for one view inside a single POST /graphql query."
     },
     {
       type: "mcq",
-      q: "21. Why is gRPC (HTTP/2 + Protocol Buffers) preferred over REST/JSON for high-throughput internal cloud east-west microservice communication?",
-      hint: "Compare binary compact wire serialization + HTTP/2 stream multiplexing vs verbose UTF-8 JSON parsing.",
+      q: "21. Why do cloud teams prefer gRPC (HTTP/2 + Protobuf) over REST JSON for fast internal microservice calls?",
+      hint: "Compare compact binary data over one shared HTTP/2 connection against bulky text JSON.",
       options: [
-        "Browsers execute binary .proto files natively without any proxy",
-        "Binary Protobuf serialization shrinks wire payloads by 70-90% and cuts CPU serialization cost while HTTP/2 multiplexes concurrent bidirectional streams over one persistent TCP connection",
-        "gRPC forbids schema validation completely",
-        "JSON cannot encode booleans"
+        "Web browsers run binary .proto files directly without any proxy",
+        "Compact binary Protobuf shrinks payload size by 70-90% and lowers CPU parsing work, while HTTP/2 sends many streams over one connection",
+        "gRPC completely removes schema type checks",
+        "JSON cannot represent true or false booleans"
       ],
       ans: 1,
-      exp: "Compiled binary protobuf schemas and HTTP/2 multiplexing slash serialization latency and network egress across chatty internal microservices."
+      exp: "gRPC cuts network traffic and CPU overhead sharply between busy internal microservices using binary Protobuf and HTTP/2 multiplexing."
     },
     {
       type: "mcq",
-      q: "22. Which edge component sits in front of Cloud FaaS, PaaS containers, and legacy backends to perform TLS termination, JWT validation, token-bucket HTTP 429 rate limiting, and usage metering?",
+      q: "22. Which front-door component sits in front of serverless functions and PaaS containers to check JWT tokens, limit traffic bursts, and count usage?",
       hint: "Examples include AWS API Gateway, Google Apigee, and Azure API Management.",
       options: [
         "Linux swap partition",
         "Managed Cloud API Gateway",
-        "Local BIOS bootloader",
-        "Guest Hypervisor Memory Balloon Driver"
+        "Local motherboard BIOS bootloader",
+        "Hypervisor memory balloon driver"
       ],
       ans: 1,
-      exp: "Cloud API Gateways centralize cross-cutting ingress security, rate throttling, protocol translation, and billing telemetry before waking backend compute."
+      exp: "A Cloud API Gateway centralizes login checks, rate throttling, caching, and billing counters before requests reach backend compute."
     },
     {
       type: "mcq",
-      q: "23. What HTTP status code should a Cloud API Gateway immediately return when an abusive client exhausts its token-bucket rate limit quota?",
-      hint: "RFC standard throttling response code.",
+      q: "23. What HTTP status code should a Cloud API Gateway return when an abusive user exceeds its rate limit quota?",
+      hint: "Standard web status code meaning the client sent too many requests too fast.",
       options: [
         "200 OK",
         "429 Too Many Requests",
@@ -315,91 +315,91 @@
         "418 Image Uploaded"
       ],
       ans: 1,
-      exp: "HTTP 429 Too Many Requests signals clients (often alongside a Retry-After header) to apply exponential backoff before retrying."
+      exp: "HTTP 429 Too Many Requests tells clients to slow down and wait before retrying."
     },
     {
       type: "mcq",
-      q: "24. How does OpenAPI (Swagger) improve engineering velocity on cloud REST PaaS backends?",
-      hint: "Machine-readable YAML/JSON API contract specification.",
+      q: "24. How does OpenAPI (Swagger) help teams build and maintain cloud REST APIs faster?",
+      hint: "Think of a machine-readable YAML or JSON rulebook describing every endpoint.",
       options: [
-        "Compiles C kernels directly into x86 BIOS ROM",
-        "Provides a standardized machine-readable contract auto-generating interactive developer docs, gateway request validators, and strongly typed client SDKs",
-        "Forces SOAP XML envelopes onto React browsers",
-        "Eliminates HTTP status codes cleanly"
+        "By compiling C kernels straight into x86 BIOS chips",
+        "By supplying a standard machine-readable API rulebook that generates live docs, gateway checks, and typed client SDKs automatically",
+        "By forcing SOAP XML envelopes into browser React apps",
+        "By removing all HTTP status codes"
       ],
       ans: 1,
-      exp: "Contract-first OpenAPI specs synchronize frontend consumers, automated test suites, API gateway rules, and interactive documentation."
+      exp: "An OpenAPI spec keeps documentation, API gateway validation, automated tests, and client libraries synchronized from one file."
     },
     {
       type: "mcq",
-      q: "25. When deploying legacy on-premises stateful monoliths directly into a containerized auto-scaling PaaS, what critical architectural failure occurs if session tokens remain inside local container RAM?",
-      hint: "HTTP load balancer routes round-robin requests across changing ephemeral instances.",
+      q: "25. What goes wrong when an old stateful app stores user login sessions in local container RAM inside an auto-scaling PaaS?",
+      hint: "A load balancer spreads requests across changing containers, and containers restart often.",
       options: [
-        "Cloud DNS servers permanently shut down worldwide",
-        "Sticky-session failures and spontaneous user logouts occur whenever PaaS auto-scalers rotate pods or route sequential requests to sibling containers lacking local RAM state",
-        "TLS certificates immediately expire within 1 second",
-        "TCP switches automatically to UDP broadcasts"
+        "Global DNS servers permanently shut down",
+        "Users get randomly logged out whenever auto-scaling restarts containers or routes their next click to a different container lacking that RAM state",
+        "HTTPS certificates expire within 1 second",
+        "TCP switches into UDP broadcast mode"
       ],
       ans: 1,
-      exp: "Horizontal PaaS scaling demands externalizing user session state into distributed Redis/Memcached clusters or signed stateless JWT tokens."
+      exp: "Auto-scaling apps must store user login sessions outside local RAM using shared Redis caches or signed stateless JWT tokens."
     },
 
     /* --- 8 FRESH VERIFIED QUANTITATIVE NUMERICAL QUESTIONS --- */
     {
       type: "num",
-      q: "26. [Numerical] An SOA orchestration request passes through an ESB gateway adding 15 ms fixed overhead and invokes three independent backend services in PARALLEL (non-blocking fan-out) taking 45 ms, 75 ms, and 30 ms respectively. Compute total end-to-end latency in MILLISECONDS.",
-      hint: "Parallel latency = ESB overhead + max(service_1, service_2, service_3).",
+      q: "26. [Numerical] An ESB gateway adds 15 ms fixed routing delay and calls three backend services IN PARALLEL (all at once) taking 45 ms, 75 ms, and 30 ms. Compute total response time in MILLISECONDS.",
+      hint: "Parallel time = ESB delay + max(service_1, service_2, service_3).",
       ans: ["90", "90ms", "90.0"],
-      exp: "15 ms + max(45, 75, 30) = 15 + 75 = 90 ms total parallel response latency."
+      exp: "15 ms + max(45, 75, 30) = 15 + 75 = 90 ms total parallel response time."
     },
     {
       type: "num",
-      q: "27. [Numerical] A scale-to-zero Serverless PaaS runtime bills USD 0.025 per active container-hour. If bursty traffic consumes 1,600 active container-hours over a month (staying idle and unbilled all remaining hours), compute exact monthly PaaS compute bill in USD.",
+      q: "27. [Numerical] A scale-to-zero PaaS charges USD 0.025 per active container-hour. If bursty traffic uses 1,600 active container-hours in a month (with zero charge when idle), compute the monthly bill in USD.",
       hint: "1,600 x 0.025.",
       ans: ["40", "40.0", "40.00", "usd40"],
       exp: "1,600 container-hours x USD 0.025/hr = USD 40.00/month."
     },
     {
       type: "num",
-      q: "28. [Numerical] A web startup deploys 3 PaaS application containers on DigitalOcean App Platform at USD 12.00/month each plus 1 Managed PostgreSQL database cluster at USD 15.00/month. Calculate total monthly platform bill in USD.",
+      q: "28. [Numerical] A startup runs 3 app containers on DigitalOcean App Platform at USD 12.00/month each plus 1 Managed PostgreSQL database at USD 15.00/month. Calculate the total monthly bill in USD.",
       hint: "(3 x 12) + 15.",
       ans: ["51", "51.0", "51.00", "usd51"],
       exp: "(3 x USD 12) + USD 15 = 36 + 15 = USD 51.00/month."
     },
     {
       type: "num",
-      q: "29. [Numerical] A multi-tenant SaaS platform built using the Shared Pool Model hosts 1,500 active organizational customers on a unified database + app cluster costing USD 6,000/month total. Compute monthly infrastructure unit cost PER TENANT in USD.",
+      q: "29. [Numerical] A Pool-model SaaS platform hosts 1,500 active business customers on one shared database and app cluster costing USD 6,000/month total. Compute the monthly hosting cost PER CUSTOMER in USD.",
       hint: "6,000 / 1,500.",
       ans: ["4", "4.0", "4.00", "usd4"],
-      exp: "USD 6,000 / 1,500 tenants = USD 4.00 per tenant/month."
+      exp: "USD 6,000 / 1,500 customers = USD 4.00 per customer/month."
     },
     {
       type: "num",
-      q: "30. [Numerical] That SaaS vendor serves 1,000 paying accounts at USD 20.00/month each while pooled multi-AZ cloud infrastructure + bandwidth cost USD 3,000/month. Calculate Infrastructure Gross Margin PERCENTAGE (%).",
-      hint: "MRR = 1,000 x 20; GM% = ((MRR - Infra) / MRR) x 100.",
+      q: "30. [Numerical] A SaaS vendor serves 1,000 paying customers at USD 20.00/month each while shared cloud hosting costs USD 3,000/month. Calculate Infrastructure Gross Margin PERCENTAGE (%).",
+      hint: "Monthly Revenue = 1,000 x 20; Margin % = ((Revenue - Hosting Cost) / Revenue) x 100.",
       ans: ["85", "85%", "85.0"],
-      exp: "MRR = USD 20,000; Gross Profit = 20,000 - 3,000 = 17,000 -> (17,000 / 20,000) x 100 = 85% Gross Margin."
+      exp: "Monthly Revenue = USD 20,000; Gross Profit = 20,000 - 3,000 = 17,000 -> (17,000 / 20,000) x 100 = 85% Gross Margin."
     },
     {
       type: "num",
-      q: "31. [Numerical] Converting an internal microservice response payload from 500-byte REST JSON strings into 100-byte binary gRPC Protobuf frames achieves what PERCENTAGE (%) reduction in wire payload size?",
+      q: "31. [Numerical] Switching an internal microservice reply from a 500-byte REST JSON message to a 100-byte binary gRPC Protobuf message achieves what PERCENTAGE (%) reduction in message size?",
       hint: "((500 - 100) / 500) x 100.",
       ans: ["80", "80%", "80.0"],
-      exp: "((500 - 100) / 500) x 100 = (400 / 500) x 100 = 80% payload size reduction."
+      exp: "((500 - 100) / 500) x 100 = (400 / 500) x 100 = 80% smaller message size."
     },
     {
       type: "num",
-      q: "32. [Numerical] A Cloud API Gateway processes 20 million HTTPS requests billed at USD 3.50 per million plus 100 GB public response egress billed at USD 0.10/GB. Compute exact monthly invoice in USD.",
+      q: "32. [Numerical] A Cloud API Gateway handles 20 million HTTPS requests billed at USD 3.50 per million plus 100 GB of outbound data billed at USD 0.10/GB. Compute the exact monthly bill in USD.",
       hint: "(20 x 3.50) + (100 x 0.10).",
       ans: ["80", "80.0", "80.00", "usd80"],
-      exp: "Request charge = 20 x 3.50 = USD 70; Egress = 100 x 0.10 = USD 10 -> Total = USD 80.00/month."
+      exp: "Request fee = 20 x 3.50 = USD 70; Data fee = 100 x 0.10 = USD 10 -> Total = USD 80.00/month."
     },
     {
       type: "num",
-      q: "33. [Numerical] A mid-sized firm licenses 30 employee seats on an enterprise B2B SaaS CRM platform billed at USD 20.00/seat/month over a full 12-month contract year. Compute total ANNUAL subscription cost in USD.",
+      q: "33. [Numerical] A company buys 30 employee seats on a SaaS CRM platform at USD 20.00/seat/month for a full 12-month year. Compute total ANNUAL subscription cost in USD.",
       hint: "30 x 20 x 12.",
       ans: ["7200", "7,200", "7200.0", "usd7200"],
-      exp: "30 seats x USD 20/mo x 12 months = USD 7,200/year."
+      exp: "30 seats x USD 20/month x 12 months = USD 7,200/year."
     }
   ];
 

@@ -526,30 +526,30 @@
 
             <h3>Teaching Order &amp; Syllabus Alignment</h3>
             <p>
-              Building upward from Unit 3's virtualized IaaS compute and storage primitives, Unit 4 inspects the higher developer and application layers of the cloud stack. It starts with Platform as a Service (PaaS) internals and Service-Oriented Architecture (SOA) principles, examines cloud platform management pipelines and subscription/consumption pricing models, compares three representative PaaS/developer platforms (Google App Engine, PythonAnywhere, DigitalOcean), introduces Software as a Service (SaaS) multi-tenant database architectures, and completes with Cloud Web Services (<code>SOAP</code>, <code>REST</code>, <code>GraphQL</code>, <code>gRPC</code>) orchestrated behind Cloud API Gateways.
+              Unit 3 covered virtual servers and raw cloud storage (IaaS). Unit 4 moves higher up the cloud stack to developer platforms and finished software products. First, it explains <strong>Platform as a Service (PaaS)</strong>, <strong>Service-Oriented Architecture (SOA)</strong>, platform rollouts, and cloud billing models. Next, it compares three real developer platforms: <strong>Google App Engine</strong>, <strong>PythonAnywhere</strong>, and <strong>DigitalOcean</strong>. Finally, it introduces multi-customer software (<strong>Software as a Service - SaaS</strong>) and modern <strong>Cloud Web Services</strong> (<code>SOAP</code>, <code>REST</code>, <code>GraphQL</code>, <code>gRPC</code>) managed by API gateways.
             </p>
 
             <div class="table-scroll">
               <table>
                 <thead><tr><th>Part</th><th>Core Subject Matter</th><th>Exact Syllabus Mapping</th><th>Worked Items</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Part 0</strong></td><td>Layer 4/5 Abstractions, Shared Responsibility &amp; Service Model Prerequisites</td><td>Prerequisite Refresher</td><td>—</td></tr>
-                  <tr><td><strong>Part 1</strong></td><td>Introduction to PaaS, Buildpacks/Runtimes, SOA Principles, ESB &amp; SOA vs. Microservices</td><td>Introduction to PaaS; Service Oriented Architecture (SOA)</td><td><code>E1.1</code></td></tr>
-                  <tr><td><strong>Part 2</strong></td><td>Cloud Platform Management Lifecycle, Blue-Green Rollouts, Pricing Models &amp; Examples</td><td>Cloud Platform &amp; Management; Pricing Models &amp; Examples</td><td><code>E2.1</code></td></tr>
-                  <tr><td><strong>Part 3</strong></td><td>Google App Engine (Standard vs Flexible), PythonAnywhere &amp; DigitalOcean Services</td><td>Overview of Google App Engine, PythonAnywhere &amp; DigitalOcean</td><td><code>E3.1</code></td></tr>
-                  <tr><td><strong>Part 4</strong></td><td>Introduction to SaaS, Silo/Bridge/Pool Multi-Tenancy &amp; SaaS Unit Economics</td><td>Introduction to Software as a Service (SaaS)</td><td><code>E4.1</code></td></tr>
-                  <tr><td><strong>Part 5</strong></td><td>Web Services on Cloud (<code>SOAP/WSDL</code>, <code>REST</code>, <code>GraphQL</code>, <code>gRPC</code>), API Gateways &amp; Payloads</td><td>Web services on cloud</td><td><code>E5.1</code></td></tr>
-                  <tr><td><strong>Parts 6–9</strong></td><td>Cheat Sheet, 6 Practice Problems, 16 Exam Scaffolds &amp; 33-Q Quiz</td><td>Revision &amp; Assessment</td><td><code>P1–P6</code>, <code>Q1–Q33</code></td></tr>
+                  <tr><td><strong>Part 0</strong></td><td>Quick Review of Cloud Layers, Containers &amp; Provider Duties</td><td>Prerequisite Refresher</td><td>—</td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>Introduction to PaaS, Auto-Packaging (Buildpacks), SOA, Message Routers (ESB) &amp; Microservices</td><td>Introduction to PaaS; Service Oriented Architecture (SOA)</td><td><code>E1.1</code></td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>How Platforms Deploy Code, Zero-Downtime Updates (Blue-Green), Pricing Models &amp; Examples</td><td>Cloud Platform &amp; Management; Pricing Models &amp; Examples</td><td><code>E2.1</code></td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>Google App Engine (Standard vs. Flexible), PythonAnywhere &amp; DigitalOcean Services</td><td>Overview of Google App Engine, PythonAnywhere &amp; DigitalOcean</td><td><code>E3.1</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Introduction to SaaS, Multi-Customer Databases (Silo / Bridge / Pool) &amp; Unit Costs</td><td>Introduction to Software as a Service (SaaS)</td><td><code>E4.1</code></td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Web Services on Cloud (<code>SOAP/WSDL</code>, <code>REST</code>, <code>GraphQL</code>, <code>gRPC</code>), API Gateways &amp; Payload Size</td><td>Web services on cloud</td><td><code>E5.1</code></td></tr>
+                  <tr><td><strong>Parts 6–9</strong></td><td>Quick Cheat Sheet, 6 Practice Problems, 16 Exam Scaffolds &amp; 33-Question Quiz</td><td>Revision &amp; Assessment</td><td><code>P1–P6</code>, <code>Q1–Q33</code></td></tr>
                 </tbody>
               </table>
             </div>
 
-            <h3>Standard Quantitative Formulas Used in Unit 4</h3>
+            <h3>Key Formulas Used in Unit 4</h3>
             <div class="metric-block">
-              Sequential SOA Latency = &Sigma;(Downstream_Service_Latencies) + ESB_Mediation_Overhead<br />
-              Parallel Orchestrated Latency = max(Downstream_Latencies) + ESB_Mediation_Overhead<br />
-              SaaS Gross Margin (%) = [ (Monthly_Recurring_Revenue &minus; Hosting_Infra_Cost) / MRR ] &times; 100<br />
-              Daily Serialization Bandwidth (GB) = (Requests_Per_Day &times; Avg_Payload_Bytes) / 10&sup9;
+              One-by-One SOA Time (Sequential Latency) = &Sigma;(Each_Service_Time) + Router_Delay (ESB_Overhead)<br />
+              All-at-Once SOA Time (Parallel Latency) = max(Service_Times) + Router_Delay (ESB_Overhead)<br />
+              SaaS Profit Margin (Gross Margin %) = [ (Monthly_Revenue &minus; Hosting_Cost) / Monthly_Revenue ] &times; 100<br />
+              Daily Network Traffic (GB) = (Daily_API_Requests &times; Avg_Message_Bytes) / 10&sup9;
             </div>
           </article>
 
@@ -563,8 +563,8 @@
             </div>
 
             <ul>
-              <li><strong>PaaS &amp; SaaS Boundary (<a href="unit-1.html?branch=it#part-5" style="color:var(--accent); text-decoration:none;">Unit 1 Part 5</a> &amp; <a href="unit-2.html?branch=it#part-3" style="color:var(--accent); text-decoration:none;">Unit 2 Part 3</a>):</strong> Whereas IaaS leaves guest OS patching and runtime dependencies to the customer, PaaS shifts OS, web servers, language runtime updates, and managed database patching onto the provider; SaaS extends provider ownership up through the application UI and upgrades.</li>
-              <li><strong>Container &amp; VM Packaging (<a href="unit-3.html?branch=it#part-2" style="color:var(--accent); text-decoration:none;">Unit 3 Part 2</a>):</strong> Modern PaaS runtimes execute application artifacts internally inside hardened Linux containers or micro-VMs scheduled seamlessly onto pooled IaaS hosts.</li>
+              <li><strong>Who Manages What (<a href="unit-1.html?branch=it#part-5" style="color:var(--accent); text-decoration:none;">Unit 1 Part 5</a> &amp; <a href="unit-2.html?branch=it#part-3" style="color:var(--accent); text-decoration:none;">Unit 2 Part 3</a>):</strong> In IaaS, the customer team updates the operating system and installs coding tools. In <strong>PaaS</strong>, the provider patches the OS, web servers, programming runtimes, and databases automatically. In <strong>SaaS</strong>, the provider runs the entire finished application, including user screens and feature updates.</li>
+              <li><strong>How PaaS Runs Code (<a href="unit-3.html?branch=it#part-2" style="color:var(--accent); text-decoration:none;">Unit 3 Part 2</a>):</strong> Modern PaaS platforms pack app code into lightweight isolated boxes (<strong>Linux containers</strong> or <strong>micro-VMs</strong>). The platform schedules those containers onto shared cloud servers automatically without manual setup.</li>
             </ul>
           </article>
 
@@ -582,30 +582,30 @@
 
             <h3>Formal Definitions</h3>
             <p>
-              <strong>Platform as a Service (PaaS):</strong> A cloud computing layer positioned directly above IaaS that equips software engineering teams with a pre-integrated, automated environment for building, testing, deploying, routing, and horizontally scaling applications without provisioning or patching operating systems, servers, or network hardware. The PaaS fabric encapsulates language runtimes (Python, Node.js, Java, Go), buildpack compilers, HTTP ingress routers, TLS certificate automation, and managed backing service connectors (SQL/NoSQL databases, caches, queues).
+              <strong>Platform as a Service (PaaS):</strong> A cloud layer sitting directly above Infrastructure as a Service (IaaS) that gives software teams a ready-made system to build, test, launch, and scale apps. Developers never set up or patch servers, operating systems, or network hardware manually. Instead, the PaaS provider supplies ready programming engines (<strong>language runtimes</strong> such as Python, Node.js, Java, and Go), automatic code packagers (<strong>buildpacks</strong>), web traffic routers (<strong>HTTP ingress</strong>), automatic HTTPS security certificates (<strong>TLS</strong>), and managed database links. Teams simply upload source code, and the platform handles running and scaling it reliably.
             </p>
             <p>
-              <strong>Service-Oriented Architecture (SOA):</strong> An enterprise software engineering architectural paradigm in which complex software capabilities are decomposed into discrete, self-contained, loosely coupled software units ("Services") communicating over standardized network contracts and schemas. Rather than compiling monolithic binaries sharing database tables directly, SOA services expose platform-neutral interfaces published in a service registry and mediated centrally through an Enterprise Service Bus (ESB).
+              <strong>Service-Oriented Architecture (SOA):</strong> A software design style that splits one massive program into smaller, independent software pieces called <strong>Services</strong>. Each service owns one clear business task, such as billing or user login, and talks over a network using standard message rules (<strong>service contracts</strong>). Rather than letting different apps read each other&rsquo;s private database tables directly, SOA hides internal details behind clean public interfaces listed in a searchable directory (<strong>Service Registry</strong>). Traditional companies connect these services through one central message router translating between old and new programs (<strong>Enterprise Service Bus - ESB</strong>).
             </p>
 
-            <h3>1. PaaS Categories &amp; Core Advantages / Limitations</h3>
+            <h3>1. Four Types of PaaS &amp; Real Trade-Offs</h3>
             <ul>
-              <li><strong>Four Distinct Flavors of PaaS:</strong>
+              <li><strong>Four Main PaaS Categories:</strong>
                 <ul>
-                  <li><strong>Application Delivery PaaS:</strong> Managed web/API app hosting directly from Git push (Google App Engine, Heroku, Render, DigitalOcean App Platform).</li>
-                  <li><strong>Enterprise / Private Open-Source PaaS:</strong> Self-hosted developer platforms installed atop private or multi-cloud Kubernetes/VMs (Cloud Foundry, Red Hat OpenShift, Coolify, Dokku).</li>
-                  <li><strong>Integration PaaS (<code>iPaaS</code>):</strong> Visual/API cloud workflow bridges linking disparate SaaS apps and on-premises ERPs (MuleSoft, Workato, Dell Boomi).</li>
-                  <li><strong>Specialized Data/AI PaaS:</strong> Managed analytics/ML training studios abstracting GPU cluster scheduling (Snowflake, Databricks, Vertex AI).</li>
+                  <li><strong>App Hosting PaaS (Application Delivery PaaS):</strong> Services where developers push code with Git and get a live web app fast (Google App Engine, Heroku, Render, DigitalOcean App Platform).</li>
+                  <li><strong>Self-Hosted Company PaaS (Enterprise Open-Source PaaS):</strong> PaaS toolkits that companies install on their own private servers or private clouds for full control (Cloud Foundry, Red Hat OpenShift, Coolify, Dokku).</li>
+                  <li><strong>App-Linking PaaS (Integration PaaS - <code>iPaaS</code>):</strong> Visual cloud tools that connect separate SaaS apps and older company databases without writing custom glue code (MuleSoft, Workato, Dell Boomi).</li>
+                  <li><strong>Data and AI PaaS (Specialized Data/AI PaaS):</strong> Managed platforms for heavy data analytics and AI model training without managing GPU servers manually (Snowflake, Databricks, Vertex AI).</li>
                 </ul>
               </li>
-              <li><strong>Benefits &amp; Risks:</strong> Eliminates Linux kernel administration, accelerates CI/CD release frequency, enforces standardized 12-Factor App statelessness—yet constrains root OS customization, enforces opinionated filesystem restrictions (ephemeral local disk resets across restarts!), and introduces platform vendor lock-in.</li>
+              <li><strong>Benefits &amp; Limits:</strong> PaaS removes server patching, speeds up code releases (<strong>CI/CD velocity</strong>), and enforces clean cloud habits (<strong>12-Factor App</strong> rules). However, teams give up deep administrator control (<strong>root OS access</strong>), face temporary container storage wiped clean on restart (<strong>ephemeral filesystem</strong>), and risk switching difficulty if tied closely to one vendor (<strong>vendor lock-in</strong>).</li>
             </ul>
 
-            <h3>2. Core SOA Components &amp; Eight Principles</h3>
+            <h3>2. Core SOA Parts &amp; Eight Design Principles</h3>
             <ul>
-              <li><strong>Three Core SOA Actors:</strong> (1) <strong>Service Provider</strong> (implements business logic and publishes contract metadata such as WSDL/OpenAPI), (2) <strong>Service Registry / Broker</strong> (searchable catalog such as UDDI enabling runtime endpoint discovery), and (3) <strong>Service Consumer</strong> (discovers and invokes exposed service contracts dynamically).</li>
-              <li><strong>Enterprise Service Bus (<code>ESB</code>):</strong> Central middleware backbone performing protocol translation (converting REST JSON to legacy SOAP XML), schema transformation, reliable message queuing, authentication checks, and orchestration routing between heterogeneous enterprise systems.</li>
-              <li><strong>Key SOA Principles:</strong> Standardized Service Contract, Loose Coupling, Abstraction (hides internal DB tables), Reusability across multiple products, Autonomy, Statelessness, Discoverability, and Composability.</li>
+              <li><strong>Three Core SOA Roles:</strong> (1) <strong>Service Provider</strong> builds the feature and publishes a clear instruction file (<strong>contract metadata</strong> like <code>WSDL</code> or <code>OpenAPI</code>). (2) <strong>Service Registry (Broker)</strong> acts as a searchable service directory (such as <code>UDDI</code>) listing available endpoints. (3) <strong>Service Consumer</strong> looks up the service in the registry and connects to use it.</li>
+              <li><strong>Central Message Router (Enterprise Service Bus - <code>ESB</code>):</strong> One central message router translating between old and new programs (<strong>protocol translation</strong>, such as turning REST JSON into older SOAP XML). It also reshapes message fields (<strong>schema transformation</strong>), queues busy traffic, verifies security tokens, and routes requests across company backends.</li>
+              <li><strong>Eight Key SOA Principles:</strong> <strong>Standardized Service Contract</strong> (clear shared rules), <strong>Loose Coupling</strong> (changing one service does not break others), <strong>Abstraction</strong> (hides internal code and database tables), <strong>Reusability</strong> (one service powers web, mobile, and partner apps), <strong>Autonomy</strong> (each service controls its own logic), <strong>Statelessness</strong> (avoids storing user sessions inside service memory), <strong>Discoverability</strong> (listed in a searchable registry), and <strong>Composability</strong> (small services combine into bigger workflows).</li>
             </ul>
 
             <div class="diagram">
@@ -644,33 +644,33 @@
                 <rect x="507" y="144" width="100" height="28" rx="4" fill="#ffffff" stroke="#475569"/><text x="557" y="162" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Auth Svc</text>
                 <rect x="622" y="144" width="100" height="28" rx="4" fill="#ffffff" stroke="#475569"/><text x="672" y="162" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">ERP Svc</text>
               </svg>
-              <div class="diagram-caption">Fig 1.1: PaaS automates code build-to-scale workflows while SOA decouples enterprise systems cleanly through shared ESB service contracts.</div>
+              <div class="diagram-caption">Fig 1.1: PaaS automates code building and scaling, while SOA connects company apps cleanly through shared ESB contracts.</div>
             </div>
 
-            <h3>SOA vs. Cloud-Native Microservices</h3>
+            <h3>Traditional SOA vs. Cloud-Native Microservices</h3>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Attribute</th><th>Traditional Enterprise SOA</th><th>Cloud-Native Microservices</th></tr></thead>
+                <thead><tr><th>Feature</th><th>Traditional Enterprise SOA</th><th>Cloud-Native Microservices</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Communication Hub</strong></td><td>Smart centralized Enterprise Service Bus (<code>ESB</code>)</td><td>"Smart endpoints, dumb pipes" (HTTP/gRPC + lightweight broker)</td></tr>
-                  <tr><td><strong>Data Isolation</strong></td><td>Frequently shares an enterprise core SQL database</td><td>Strict database-per-service boundary avoiding shared schemas</td></tr>
-                  <tr><td><strong>Scope &amp; Granularity</strong></td><td>Coarse-grained shared enterprise modules</td><td>Fine-grained single bounded business domain capabilities</td></tr>
-                  <tr><td><strong>Primary Protocol</strong></td><td>Heavy SOAP XML + WS-* specs</td><td>RESTful JSON, GraphQL, or binary HTTP/2 gRPC</td></tr>
+                  <tr><td><strong>Message Hub</strong></td><td>Smart central message router (<strong>Enterprise Service Bus - <code>ESB</code></strong>)</td><td>&ldquo;Smart endpoints, dumb pipes&rdquo; (direct HTTP/<code>gRPC</code> calls or simple message brokers)</td></tr>
+                  <tr><td><strong>Database Ownership</strong></td><td>Often shares one large central SQL database across services</td><td>Strict <strong>database-per-service</strong> rule so services never share tables</td></tr>
+                  <tr><td><strong>Service Size</strong></td><td>Broad, large company modules shared across departments</td><td>Small, focused services built around one single business feature</td></tr>
+                  <tr><td><strong>Message Format</strong></td><td>Heavy XML envelopes (<code>SOAP</code> + <code>WS-*</code> standards)</td><td>Lightweight <code>REST</code> JSON, <code>GraphQL</code>, or fast binary HTTP/2 <code>gRPC</code></td></tr>
                 </tbody>
               </table>
             </div>
 
             <details class="solved-box" open>
-              <summary class="solved-head">Worked Numerical E1.1 — SOA Sequential Service Calls vs. Parallel ESB Fan-Out Latency</summary>
-              <p><strong>Given Problem:</strong> A composite checkout page invokes three independent SOA backend providers mediated through an Enterprise Service Bus (<code>ESB</code>): User Profile Service (<code>40 ms</code>), Order History Service (<code>65 ms</code>), and Inventory Check Service (<code>35 ms</code>). ESB parsing, XML mediation, and routing add a combined <code>20 ms</code> overhead. Compare end-to-end latency between (a) sequential synchronous invocation vs. (b) parallel asynchronous fan-out orchestration.</p>
+              <summary class="solved-head">Worked Numerical E1.1 &mdash; One-by-One SOA Calls vs. All-at-Once ESB Fan-Out Speed</summary>
+              <p><strong>Given Problem:</strong> A checkout page calls three separate SOA backend services through an Enterprise Service Bus (<code>ESB</code>): User Profile Service (<code>40 ms</code>), Order History Service (<code>65 ms</code>), and Inventory Check Service (<code>35 ms</code>). Central ESB parsing and routing add a fixed <code>20 ms</code> delay. Compare total response time between (a) calling services one after another (<strong>sequential</strong>) and (b) calling all three at the exact same time (<strong>parallel fan-out</strong>).</p>
               <div class="step">
-                <span class="step-line"><strong>Step 1 — Sequential Latency Sum:</strong> Downstream calls wait one after another:</span>
+                <span class="step-line"><strong>Step 1 &mdash; Sequential Time (One-by-One Sum):</strong> Each call waits for the previous one to finish:</span>
                 <span class="step-line"><code>T_seq = 40 + 65 + 35 + 20 = 160 ms</code>.</span>
-                <span class="step-line"><strong>Step 2 — Parallel Fan-Out Latency:</strong> Dispatcher triggers all three service contracts simultaneously, completing upon the slowest dependency:</span>
+                <span class="step-line"><strong>Step 2 &mdash; Parallel Fan-Out Time (All-at-Once):</strong> The router triggers all three calls together, so it only waits for the slowest service:</span>
                 <span class="step-line"><code>T_par = max(40, 65, 35) + 20 = 65 + 20 = 85 ms</code>.</span>
-                <span class="step-line"><strong>Step 3 — Improvement Percentage:</strong> <code>(160 &minus; 85) / 160 &times; 100 = (75 / 160) &times; 100 = 46.88%</code> faster response!</span>
+                <span class="step-line"><strong>Step 3 &mdash; Speed Improvement (%):</strong> <code>(160 &minus; 85) / 160 &times; 100 = (75 / 160) &times; 100 = 46.88%</code> faster response.</span>
               </div>
-              <div class="final-ans">Result: Parallel SOA fan-out cuts end-to-end checkout response time from 160 ms down to 85 ms (46.88% latency reduction).</div>
+              <div class="final-ans">Result: Calling backend services in parallel cuts checkout waiting time from 160 ms down to 85 ms (46.88% faster).</div>
             </details>
           </article>
 
@@ -686,42 +686,42 @@
               </div>
             </div>
 
-            <h3>1. Cloud Platform Management Lifecycle (How PaaS Orchestrates Applications)</h3>
+            <h3>1. How a Cloud Platform Manages Apps (Platform Management Lifecycle)</h3>
             <p>
-              <strong>Cloud Platform Management:</strong> The automated control-plane machinery inside a PaaS controlling build compilation, dependency caching, deployment rollouts, dynamic routing, health monitoring, and tenant resource governance:
+              <strong>Cloud Platform Management:</strong> The automated control system inside a PaaS that compiles code, stores settings safely, rolls out zero-downtime updates, restarts crashed apps, and tracks performance:
             </p>
             <ol>
-              <li><strong>Code Ingestion &amp; Buildpack Compilation:</strong> Detects language manifest (<code>package.json</code>, <code>requirements.txt</code>, <code>pom.xml</code>), resolves packages inside clean sandboxed containers, and creates a read-only immutable deployment image ("slug" or OCI artifact).</li>
-              <li><strong>Environment &amp; Secret Injection (12-Factor Pattern):</strong> Separates configuration cleanly from code by injecting database connection URLs, API tokens, and port bindings exclusively via encrypted runtime environment variables rather than source-code commits.</li>
-              <li><strong>Zero-Downtime Rollouts (Rolling, Blue-Green &amp; Traffic Splitting):</strong> Boots new release containers, waits until HTTP health probes return <code>200 OK</code>, shifts load balancer weights cleanly (for instance, 10% canary test split before 100%), and drains stale instances cleanly.</li>
-              <li><strong>Self-Healing &amp; Observability Telemetry:</strong> Automatically restarts crashed application processes within seconds while aggregating stdout/stderr logs, memory pressure charts, and p95/p99 request latency metrics in a unified console.</li>
+              <li><strong>Reading Code &amp; Packaging Apps (Buildpack Compilation):</strong> The platform checks files like <code>package.json</code>, <code>requirements.txt</code>, or <code>pom.xml</code> to detect the language. It installs libraries inside a clean sandbox and locks the result into an unchangeable package (<strong>immutable slug</strong> or <strong>OCI container image</strong>).</li>
+              <li><strong>Separating Passwords From Code (Environment Variables / 12-Factor Rule):</strong> Teams never save database passwords or API keys inside source code. The platform injects secret settings safely at startup using <strong>environment variables</strong>, keeping the same codebase portable across testing and live servers.</li>
+              <li><strong>Zero-Downtime Updates (Rolling, Blue-Green &amp; Canary Splits):</strong> New app containers boot quietly and must reply <code>200 OK</code> to health checks first. The traffic router then switches users over—either flipping 100% at once (<strong>Blue-Green</strong>) or sending 10% test traffic first (<strong>Canary rollout</strong>)—before retiring old containers.</li>
+              <li><strong>Auto-Restart &amp; Live Monitoring (Self-Healing &amp; Observability):</strong> If an app process crashes, the platform starts a fresh container within seconds automatically. A built-in dashboard collects text logs (<code>stdout/stderr</code>), RAM usage, and slowest-5%/slowest-1% response times (<strong>p95/p99 latency</strong>).</li>
             </ol>
 
-            <h3>2. Cloud Platform Pricing Models &amp; Examples</h3>
+            <h3>2. PaaS Pricing Models &amp; Real Examples</h3>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Pricing Model</th><th>Billing Mechanics</th><th>Concrete Examples &amp; Suitability</th></tr></thead>
+                <thead><tr><th>Pricing Model</th><th>How Billing Works</th><th>Real Examples &amp; Best Use Case</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>1. Fixed Instance-Hour / Dyno Tier</strong></td><td>Flat predictable monthly/hourly fee per container RAM/vCPU tier whether traffic runs at 1% or 95%</td><td>Heroku Standard Dyno (USD 25–50/mo), DigitalOcean Basic Container (USD 12/mo); ideal for consistent predictable business apps</td></tr>
-                  <tr><td><strong>2. Metered Consumption / Scale-to-Zero</strong></td><td>Bills strictly per active CPU-second, memory GB-second, and request count when handling traffic; zero idle billing</td><td>Google App Engine Standard, Google Cloud Run, AWS Lambda; optimal for sporadic bursts &amp; microservices</td></tr>
-                  <tr><td><strong>3. Freemium Sandbox Tier</strong></td><td>Free monthly compute hours + small DB cap; puts idle containers to sleep after ~15–30 minutes inactivity</td><td>PythonAnywhere Beginner tier, Render Free tier; suited for student projects, prototypes &amp; demos</td></tr>
-                  <tr><td><strong>4. Resource-Bundle Add-On Pricing</strong></td><td>Separate recurring tiers for managed backing PostgreSQL, Redis caches, or Kafka bandwidth quotas</td><td>Managed RDS/Cloud SQL/DO Managed Postgres priced by storage GB, RAM &amp; High-Availability standby replication</td></tr>
+                  <tr><td><strong>1. Fixed Monthly Container Tier (Fixed Dyno)</strong></td><td>Flat monthly or hourly price per container size (RAM/CPU) whether traffic is 1% or 95% full</td><td>Heroku Standard Dyno (USD 25–50/mo), DigitalOcean Basic Container (USD 12/mo); best for steady daily business apps</td></tr>
+                  <tr><td><strong>2. Pay-Per-Use &amp; Zero Idle Cost (Metered / Scale-to-Zero)</strong></td><td>Charges only for active CPU-seconds, RAM-seconds, and requests handled; bills nothing when idle</td><td>Google App Engine Standard, Google Cloud Run, AWS Lambda; best for bursty traffic and microservices</td></tr>
+                  <tr><td><strong>3. Free Starter Tier (Freemium Sandbox)</strong></td><td>Free monthly runtime quota with tiny database storage; puts inactive apps to sleep after 15–30 minutes</td><td>PythonAnywhere Beginner tier, Render Free tier; ideal for student labs, prototypes, and class demos</td></tr>
+                  <tr><td><strong>4. Managed Add-On Pricing (Database/Cache Bundles)</strong></td><td>Separate monthly plans for managed databases, caches, or message queues by storage GB and backup copies</td><td>AWS RDS, Google Cloud SQL, DigitalOcean Managed Postgres priced by RAM, disk GB, and standby replicas</td></tr>
                 </tbody>
               </table>
             </div>
 
             <details class="solved-box" open>
-              <summary class="solved-head">Worked Numerical E2.1 — PaaS Cost Modeling: Fixed Dyno Tiers vs. Metered Consumption Auto-Scaling</summary>
-              <p><strong>Given Problem:</strong> An internal university portal experiences heavy student registration load strictly for 4 hours/day over a 30-day month. Compare two PaaS pricing structures:<br />
-              &bull; <strong>Model A (Fixed Instance Tier):</strong> Keep 4 fixed dynos running continuously 24/7 to handle peak bursts at <code>USD 50.00/dyno-month</code>.<br />
-              &bull; <strong>Model B (Elastic Metered PaaS):</strong> Run 1 continuous baseline container at <code>USD 36.00/month</code>, and let auto-scaling spin up 3 additional burst containers strictly for 4 peak hours/day across 30 days at <code>USD 0.08/container-hour</code>.</p>
+              <summary class="solved-head">Worked Numerical E2.1 &mdash; PaaS Billing: Always-On Fixed Containers vs. Pay-Per-Use Auto-Scaling</summary>
+              <p><strong>Given Problem:</strong> A university student portal gets heavy registration traffic for only 4 hours per day across a 30-day month. Compare two PaaS billing plans:<br />
+              &bull; <strong>Model A (Fixed Always-On Tier):</strong> Run 4 fixed containers 24/7 to cover peak hours at <code>USD 50.00/container-month</code>.<br />
+              &bull; <strong>Model B (Elastic Pay-Per-Use PaaS):</strong> Keep 1 small baseline container always running for <code>USD 36.00/month</code>, and let auto-scaling add 3 extra containers only during the 4 peak hours/day across 30 days at <code>USD 0.08/container-hour</code>.</p>
               <div class="step">
-                <span class="step-line"><strong>Step 1 — Fixed Dyno Tier Monthly Bill:</strong> <code>4 dynos &times; USD 50.00 = USD 200.00/month</code>.</span>
-                <span class="step-line"><strong>Step 2 — Elastic Metered Burst Hours:</strong> <code>3 burst containers &times; 4 hrs/day &times; 30 days = 360 container-hours/month</code>.</span>
-                <span class="step-line"><strong>Step 3 — Total Elastic Metered Bill:</strong> Burst fee = <code>360 &times; 0.08 = USD 28.80/mo</code>; Total = <code>36.00 + 28.80 = USD 64.80/month</code>.</span>
-                <span class="step-line"><strong>Step 4 — Net Savings:</strong> <code>200.00 &minus; 64.80 = USD 135.20/month saved</code> &rarr; <code>(135.20 / 200.00) &times; 100 = 67.60%</code> cost reduction!</span>
+                <span class="step-line"><strong>Step 1 &mdash; Always-On Fixed Plan Total:</strong> <code>4 containers &times; USD 50.00 = USD 200.00/month</code>.</span>
+                <span class="step-line"><strong>Step 2 &mdash; Extra Peak Container-Hours Used:</strong> <code>3 burst containers &times; 4 hrs/day &times; 30 days = 360 container-hours/month</code>.</span>
+                <span class="step-line"><strong>Step 3 &mdash; Pay-Per-Use Plan Total:</strong> Burst charge = <code>360 &times; 0.08 = USD 28.80/mo</code>; Total = <code>36.00 + 28.80 = USD 64.80/month</code>.</span>
+                <span class="step-line"><strong>Step 4 &mdash; Monthly Money Saved:</strong> <code>200.00 &minus; 64.80 = USD 135.20/month saved</code> &rarr; <code>(135.20 / 200.00) &times; 100 = 67.60%</code> cost reduction.</span>
               </div>
-              <div class="final-ans">Result: Elastic consumption PaaS drops monthly hosting spend from USD 200.00 to USD 64.80 (67.60% savings) during non-uniform burst workloads.</div>
+              <div class="final-ans">Result: Elastic pay-per-use PaaS drops the monthly bill from USD 200.00 to USD 64.80 (67.60% savings) for uneven traffic spikes.</div>
             </details>
           </article>
 
@@ -739,31 +739,31 @@
 
             <h3>1. Google App Engine (<code>GAE</code>)</h3>
             <p>
-              Launched by Google in 2008 as the pioneering commercial PaaS, <strong>Google App Engine</strong> hosts web backends and REST APIs declaratively via a concise <code>app.yaml</code> configuration file with built-in canary traffic splitting (routing e.g. 5% of users to release <code>v2</code> instantly), Cloud IAM integration, and Memcache/Cloud SQL connectors. GAE splits execution into two distinct environments:
+              Launched in 2008 as Google&rsquo;s first major PaaS, <strong>Google App Engine</strong> runs web apps and APIs from a short <code>app.yaml</code> config file. It supports easy canary updates (sending 5% of users to version <code>v2</code> safely), access controls (Cloud IAM), and built-in Cloud SQL or Memcache links. GAE offers two different running modes:
             </p>
             <ul>
-              <li><strong>GAE Standard Environment:</strong> Runs applications inside tightly restricted language-specific sandboxes (<code>Python</code>, <code>Node.js</code>, <code>Go</code>, <code>Java</code>, <code>PHP</code>, <code>Ruby</code>). Boots instances in milliseconds, offers a free daily quota tier, and <strong>scales automatically down to zero instances</strong> when traffic hits zero—yet disallows custom OS packages or direct background SSH sessions.</li>
-              <li><strong>GAE Flexible Environment:</strong> Packages applications into customizable Docker containers running atop underlying Google Compute Engine VMs. Permits arbitrary binaries, native C extensions, persistent WebSockets, and SSH debugging, while sacrificing instant scale-to-zero (requires at least 1 active running instance continuously).</li>
+              <li><strong>GAE Standard Environment:</strong> Runs code inside strict, pre-built language boxes (<strong>sandboxes</strong> for <code>Python</code>, <code>Node.js</code>, <code>Go</code>, <code>Java</code>, <code>PHP</code>, and <code>Ruby</code>). New containers start in milliseconds, include a free daily usage tier, and <strong>shrink to zero instances (scale-to-zero)</strong> when idle—though custom Linux tools and SSH logins are blocked.</li>
+              <li><strong>GAE Flexible Environment:</strong> Packs apps into custom <strong>Docker containers</strong> running on Google Compute Engine virtual machines. Teams can install custom Linux software, native C libraries, live two-way connections (<strong>WebSockets</strong>), and SSH debugging—yet at least 1 VM stays on 24/7, so bills never drop to zero.</li>
             </ul>
 
             <h3>2. PythonAnywhere</h3>
             <p>
-              <strong>PythonAnywhere</strong> (operated atop AWS EC2 infrastructure) is an opinionated Python-focused PaaS engineered explicitly to eliminate Linux, Nginx, Gunicorn, and SSL setup overhead for Python web developers, data analysts, and educators:
+              <strong>PythonAnywhere</strong> (hosted on AWS EC2 servers) is a beginner-friendly Python PaaS built to remove Linux, Nginx, Gunicorn, and SSL setup work. It helps students, teachers, and Python developers launch apps quickly:
             </p>
             <ul>
-              <li><strong>Managed WSGI Web App Hosting:</strong> Deploys <code>Django</code>, <code>Flask</code>, <code>FastAPI</code>, and <code>Bottle</code> endpoints straight via interactive web controls mapped to automatic HTTPS subdomains.</li>
-              <li><strong>Browser-Native Developer Environment:</strong> Includes integrated in-browser Bash shells, Python REPL notebooks, interactive web code editors, built-in persistent home file directories, and <code>virtualenv</code> isolation without needing external local SSH clients.</li>
-              <li><strong>Background Workers &amp; Bundled Databases:</strong> Provides built-in scheduled Cron jobs, persistent Always-On task queues, and zero-config hosted MySQL/PostgreSQL instances tailored cleanly for rapid academic, scraping, automation, and SaaS MVP projects.</li>
+              <li><strong>Easy Python Web Hosting (Managed WSGI):</strong> Launches <code>Django</code>, <code>Flask</code>, <code>FastAPI</code>, and <code>Bottle</code> sites through simple browser clicks with free HTTPS web addresses.</li>
+              <li><strong>Coding Straight in the Browser (Browser-Native IDE):</strong> Gives users in-browser Bash terminals, interactive Python consoles, web code editors, saved home folders, and isolated package folders (<code>virtualenv</code>) without local terminal setup.</li>
+              <li><strong>Scheduled Scripts &amp; Built-In Databases:</strong> Includes scheduled daily task runners (<strong>Cron jobs</strong>), Always-On background workers, and ready-to-use MySQL or PostgreSQL databases suited for class projects and quick prototypes.</li>
             </ul>
 
             <h3>3. DigitalOcean Services (Developer-Friendly Cloud Ecosystem)</h3>
             <p>
-              <strong>DigitalOcean</strong> differentiates itself from sprawling enterprise clouds by offering predictable flat-rate pricing bundles, clean UI simplicity, and cohesive IaaS + PaaS primitives popular across startups and SMB engineering teams:
+              <strong>DigitalOcean</strong> appeals to startups and small software teams by replacing giant-cloud complexity with clean menus and flat monthly pricing. It combines simple IaaS and PaaS tools under one roof:
             </p>
             <ul>
-              <li><strong>DigitalOcean App Platform (<code>PaaS</code>):</strong> Connects directly to GitHub/GitLab repositories, inspects Dockerfiles or language buildpacks automatically, deploys zero-downtime rolling containers with managed automated ACME TLS certificates and bundled CDN, and scales horizontally cleanly.</li>
-              <li><strong>Droplets (<code>IaaS</code>):</strong> SSD-backed KVM virtual machines starting at flat predictable USD 4–6/month tiers bundling generous fixed outbound bandwidth quotas (eliminating surprise hyperscaler egress bill shock!).</li>
-              <li><strong>Managed Databases &amp; Spaces Object Storage:</strong> Turnkey automated clusters for PostgreSQL, MySQL, Redis, MongoDB, and Kafka with automatic standby failover, alongside S3-compatible <code>DigitalOcean Spaces</code> offering flat storage + CDN caching and managed Kubernetes (<code>DOKS</code>) charging zero control-plane fee!</li>
+              <li><strong>DigitalOcean App Platform (<code>PaaS</code>):</strong> Connects directly to GitHub or GitLab, detects code buildpacks or Dockerfiles automatically, deploys updates with zero downtime, and installs free HTTPS certificates.</li>
+              <li><strong>Droplets (<code>IaaS</code> Virtual Servers):</strong> Fast SSD virtual machines starting at flat <code>USD 4–6/month</code> plans with large included outbound data allowances, preventing surprise bandwidth bills (<strong>egress bill shock</strong>).</li>
+              <li><strong>Managed Databases, Spaces &amp; Kubernetes (<code>DOKS</code>):</strong> Offers one-click PostgreSQL, MySQL, Redis, MongoDB, and Kafka clusters with automatic backups, S3-compatible file storage (<code>DigitalOcean Spaces</code>), and managed Kubernetes (<code>DOKS</code>) with a free control plane.</li>
             </ul>
 
             <div class="diagram">
@@ -797,29 +797,29 @@
                 <text x="656" y="101" text-anchor="middle" font-size="8.8" fill="#0f172a">DOKS Free Control Plane</text>
                 <text x="656" y="122" text-anchor="middle" font-size="8.8" fill="#1d4ed8">Predictable Flat Bandwidth</text>
               </svg>
-              <div class="diagram-caption">Fig 3.1: Architectural profiles differentiating GAE Standard/Flexible, PythonAnywhere's Python WSGI workspace, and DigitalOcean's full developer stack.</div>
+              <div class="diagram-caption">Fig 3.1: Side-by-side comparison of GAE Standard vs. GAE Flexible, PythonAnywhere&rsquo;s browser workspace, and DigitalOcean&rsquo;s predictable cloud tools.</div>
             </div>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Criterion</th><th>Google App Engine (GAE)</th><th>PythonAnywhere</th><th>DigitalOcean (App Platform / Services)</th></tr></thead>
+                <thead><tr><th>Feature</th><th>Google App Engine (GAE)</th><th>PythonAnywhere</th><th>DigitalOcean (App Platform / Services)</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Language Support</strong></td><td>Python, Node, Go, Java, PHP, Ruby (Custom Docker in Flex)</td><td>Strictly Python-centric (Flask, Django, FastAPI)</td><td>Polyglot Buildpacks + any Dockerfile / Kubernetes pod</td></tr>
-                  <tr><td><strong>Scale-to-Zero Support</strong></td><td>Yes (in GAE Standard)</td><td>No (web workers stay fixed by tier)</td><td>Static sites free; backend app containers minimum fixed or autoscale</td></tr>
-                  <tr><td><strong>Pricing Transparency</strong></td><td>Usage-metered GCP billing (watch variable egress!)</td><td>Simple fixed beginner free &amp; monthly flat tiers</td><td>Flat predictable monthly tiers bundling generous TB egress transfer</td></tr>
-                  <tr><td><strong>Ecosystem Services</strong></td><td>Integrates deeply with BigQuery, Cloud SQL, IAM</td><td>Integrated MySQL/Postgres + Cron scheduler</td><td>Managed DBs, Spaces Object Store, Droplets, Load Balancers &amp; DOKS</td></tr>
+                  <tr><td><strong>Supported Languages</strong></td><td>Python, Node, Go, Java, PHP, Ruby (plus any Docker app in Flex)</td><td>Python only (Flask, Django, FastAPI)</td><td>Most popular languages via Buildpacks, Dockerfiles, or Kubernetes</td></tr>
+                  <tr><td><strong>Zero-Traffic Sleep (Scale-to-Zero)</strong></td><td>Yes (in GAE Standard)</td><td>No (web workers run on fixed monthly tiers)</td><td>Free for static sites; backend containers use fixed or autoscaled plans</td></tr>
+                  <tr><td><strong>Pricing Style</strong></td><td>Pay-per-use GCP billing (outbound data fees can vary)</td><td>Simple free starter tier and fixed monthly plans</td><td>Flat predictable monthly bundles with generous included data transfer</td></tr>
+                  <tr><td><strong>Built-In Extras</strong></td><td>Connects closely with BigQuery, Cloud SQL, and Cloud IAM</td><td>Built-in MySQL/Postgres and scheduled Cron jobs</td><td>Managed DBs, Spaces file storage, Droplets, Load Balancers &amp; DOKS</td></tr>
                 </tbody>
               </table>
             </div>
 
             <details class="solved-box" open>
-              <summary class="solved-head">Worked Case E3.1 — Matching Workload Scenarios to GAE, PythonAnywhere, or DigitalOcean</summary>
+              <summary class="solved-head">Worked Case E3.1 &mdash; Picking the Right Platform: GAE vs. PythonAnywhere vs. DigitalOcean</summary>
               <div class="step">
-                <span class="step-line"><strong>1. A college hackathon Flask chatbot needing instant browser editing, scheduled daily scrapers, and zero local SSH configuration:</strong> <strong>PythonAnywhere</strong> &mdash; browser-based Bash, persistent files, free tier, and native Cron tabs let teams ship in minutes.</span>
-                <span class="step-line"><strong>2. An unpredictable viral student API sitting idle 20 hours/day needing instant 0-to-50 scaling coupled with Google Cloud Firestore/BigQuery:</strong> <strong>Google App Engine Standard</strong> &mdash; zero idle charges via scale-to-zero plus millisecond horizontal elasticity.</span>
-                <span class="step-line"><strong>3. A full-stack startup deploying a Next.js + Node backend, PostgreSQL cluster, and S3 media storage requiring flat predictable bills without egress bill shock:</strong> <strong>DigitalOcean (App Platform + Managed Postgres + Spaces)</strong> &mdash; simple developer UI and generous included bandwidth allowances.</span>
+                <span class="step-line"><strong>1. A student hackathon Flask chatbot needing fast browser coding, daily scheduled scripts, and zero SSH setup:</strong> Choose <strong>PythonAnywhere</strong>. Built-in browser Bash, saved files, a free tier, and simple Cron tabs let students launch within minutes.</span>
+                <span class="step-line"><strong>2. A college event API that sits idle 20 hours a day, spikes suddenly, and connects to Google Cloud Firestore or BigQuery:</strong> Choose <strong>Google App Engine Standard</strong>. Scale-to-zero avoids idle charges while millisecond scaling handles sudden traffic waves.</span>
+                <span class="step-line"><strong>3. A startup running a Next.js + Node backend, PostgreSQL database, and S3 media files on a strict fixed monthly budget:</strong> Choose <strong>DigitalOcean (App Platform + Managed Postgres + Spaces)</strong>. Clean dashboards and generous included bandwidth prevent surprise cloud bills.</span>
               </div>
-              <div class="final-ans">Verification: Each platform optimizes a distinct constraint—rapid Python education (PythonAnywhere), GCP hyperscale elasticity (GAE), and predictable full-stack simplicity (DigitalOcean).</div>
+              <div class="final-ans">Summary: PythonAnywhere shines for quick Python hosting, GAE Standard fits spiky GCP workloads, and DigitalOcean wins for predictable full-stack budgets.</div>
             </details>
           </article>
 
@@ -838,18 +838,18 @@
 
             <h3>Formal Definition &amp; Syllabus Clarification (PaaS vs. SaaS)</h3>
             <p>
-              <strong>Software as a Service (SaaS):</strong> A turnkey cloud computing delivery model in which complete, multi-tenant business applications are engineered, hosted, patched, backed up, scaled, and secured entirely by a software vendor over public HTTP/TLS endpoints (browser clients, mobile apps, and public webhooks). End-user organizations neither author source code nor administer PaaS runtime builds, VMs, or storage clusters; administrators strictly configure tenant settings, role-based access control (RBAC), branding, and business data workflows. <em>(Curriculum Clarification: University syllabi sometimes print &ldquo;Introduction to Software as a Service (PaaS)&rdquo; as a clerical typo referencing Software as a Service built atop PaaS substrates; exam answers must clearly define SaaS while contrasting its customer control boundary cleanly against PaaS.)</em>
+              <strong>Software as a Service (SaaS):</strong> A ready-to-use cloud delivery model where a software vendor builds, hosts, updates, backs up, scales, and protects a complete multi-customer app over the internet (through web browsers, mobile apps, and webhooks). Customer teams do not write application code, set up PaaS runtimes, or manage servers and database clusters. Instead, company admins simply log in to manage team accounts, user access roles (<strong>Role-Based Access Control - RBAC</strong>), custom logos, and daily business workflows. <em>(Curriculum Typo Note: Some university syllabi accidentally print &ldquo;Introduction to Software as a Service (PaaS)&rdquo; as a clerical typo for &ldquo;(SaaS)&rdquo;. In 10-mark exam answers, clearly define <strong>SaaS</strong> as finished software for end users and explain how it differs from <strong>PaaS</strong>, the developer platform often running underneath.)</em>
             </p>
 
-            <h3>1. PaaS Builder Layer vs. SaaS Consumer Layer</h3>
+            <h3>1. PaaS Builder Layer vs. SaaS User Layer</h3>
             <ul>
-              <li><strong>PaaS vs. SaaS Responsibility Shift:</strong> A PaaS empowers internal developers to build, compile, deploy, and scale custom web applications (for example, deploying a company&rsquo;s Node.js CRM codebase onto Google App Engine or DigitalOcean App Platform). By contrast, SaaS delivers that finished, centrally operated CRM application (Salesforce, Google Workspace, Microsoft 365, Slack, Zoom, Figma) immediately ready for employee logins under per-seat or usage subscriptions.</li>
-              <li><strong>Architectural Relationship:</strong> Modern SaaS products are frequently architected directly <em>on top of</em> PaaS/cloud-native primitives&mdash;using PaaS compute runtimes, cloud API gateways, managed databases, and webhook queues to serve thousands of independent corporate customer organizations (&ldquo;Tenants&rdquo;) simultaneously from shared continuous-deployment releases.</li>
+              <li><strong>Who Builds vs. Who Uses (PaaS vs. SaaS):</strong> <strong>PaaS</strong> gives developers tools to build and run custom code (such as deploying a team&rsquo;s Node.js app on Google App Engine or DigitalOcean App Platform). <strong>SaaS</strong> gives everyday users finished software ready for immediate login (such as Salesforce, Google Workspace, Microsoft 365, Slack, Zoom, or Figma) billed by user seats or usage.</li>
+              <li><strong>How Both Layers Connect:</strong> Most modern SaaS apps are actually built <em>on top of</em> PaaS and cloud building blocks. Vendors use PaaS containers, API gateways, managed databases, and background queues so one shared codebase serves thousands of separate business customers (<strong>Tenants</strong>) smoothly.</li>
             </ul>
 
-            <h3>2. SaaS Multi-Tenancy Database Architectures (Silo, Bridge &amp; Pool)</h3>
+            <h3>2. Sharing One App Across Many Companies (Silo, Bridge &amp; Pool Databases)</h3>
             <p>
-              To maximize hardware utilization and push zero-downtime upgrades simultaneously to every customer without running per-client dedicated VMs, SaaS providers select among three structural database tenancy topologies balancing strict data isolation against infrastructure unit cost:
+              Running separate servers for every customer wastes money and slows down updates. To balance strong customer privacy against low monthly hosting costs, SaaS teams pick one of three multi-customer (<strong>multi-tenant</strong>) database layouts:
             </p>
 
             <div class="diagram">
@@ -888,32 +888,32 @@
                 <text x="630" y="176" text-anchor="middle" font-size="8.5" fill="#334155">Strict RLS guards prevent leakage</text>
                 <text x="630" y="194" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">Freemium / High-Volume PLG SaaS</text>
               </svg>
-              <div class="diagram-caption">Fig 4.1 &mdash; Architectural spectrum of SaaS multi-tenancy: Dedicated Silo databases vs. Bridge schemas vs. high-density Pool tables enforced with Tenant ID Row-Level Security.</div>
+              <div class="diagram-caption">Fig 4.1 &mdash; Three ways SaaS stores customer data: separate Silo databases, shared-server Bridge schemas, and shared-table Pool design guarded by Row-Level Security.</div>
             </div>
 
             <ul>
-              <li><strong>1. Silo Model (Isolated Database per Tenant):</strong> Every customer receives an independent database instance (and occasionally dedicated compute containers). Completely prevents noisy-neighbor disk I/O contention and simplifies custom compliance deletion/backup per customer, yet scales infrastructure bills linearly per tenant and turns schema migrations across 5,000 databases into operational bottlenecks.</li>
-              <li><strong>2. Bridge Model (Shared Database Cluster, Separate Schemas/Namespaces):</strong> Hundreds of tenants share a unified relational engine instance and connection buffer pool while owning isolated schema namespaces (<code>tenant_42.orders</code>, <code>tenant_43.orders</code>). Balances strong logical table isolation and simpler per-tenant export without multiplying OS/DB licensing charges, though memory/CPU contention persists during sudden spikes.</li>
-              <li><strong>3. Pool Model (Shared Database &amp; Shared Tables with <code>tenant_id</code> Partitioning):</strong> Every row across shared tables holds an indexed discriminator key (<code>tenant_id</code>). Database-enforced <strong>Row-Level Security (<code>RLS</code>)</strong> injects automatic session predicates (<code>WHERE tenant_id = current_tenant()</code>) so software bugs inside application SQL queries can never leak cross-tenant rows. Yields maximum multi-tenant economy of scale and instant zero-lag provisioning for millions of freemium/SMB users.</li>
+              <li><strong>1. Silo Model (One Separate Database per Customer):</strong> Each customer gets its own private database instance (and sometimes its own app server). One busy client can never slow down another client&rsquo;s disk speed (<strong>zero noisy-neighbor interference</strong>), and legal deletion or custom backups stay simple—but server bills climb fast per customer and updating 5,000 separate databases takes heavy effort.</li>
+              <li><strong>2. Bridge Model (One Shared Database Server, Separate Schemas):</strong> Many customers share one database server and memory pool while each gets a separate table group (<strong>isolated schema namespace</strong>, like <code>tenant_42.orders</code> and <code>tenant_43.orders</code>). This keeps customer tables neatly apart without multiplying server bills, though heavy traffic from one client still shares CPU and memory limits.</li>
+              <li><strong>3. Pool Model (One Shared Database Table With Hidden Customer Locks):</strong> Every company shares the exact same database tables, with every row labeled by an indexed <code>tenant_id</code> column. One shared database table uses a hidden lock forcing every company to see only its own rows (<strong>Pool Model + Row-Level Security - <code>RLS</code></strong>), automatically adding <code>WHERE tenant_id = current_tenant()</code> even if app code forgets a filter. This achieves the lowest cost per customer and instant signups for millions of users.</li>
             </ul>
 
-            <h3>3. SaaS Commercial Mechanics &amp; Trade-Offs</h3>
+            <h3>3. SaaS Billing &amp; Business Trade-Offs</h3>
             <ul>
-              <li><strong>Key SaaS Pricing Dimensions:</strong> Per-seat / named user license (CRM/workspace tools), active usage/consumption metering (API events, emails sent, GB ingested), tiered feature gating (Free &rarr; Pro &rarr; Enterprise SSO/SAML), and annual pre-paid seat commitments.</li>
-              <li><strong>Advantages vs. Enterprise Trade-Offs:</strong> Eliminates multi-month installation projects, enforces automatic silent security/feature releases, provides cross-device accessibility, and converts upfront software CapEx into predictable OpEx; primary risks remain total vendor lock-in (proprietary data export formats), recurring subscription escalation over multi-year horizons, and dependency on public WAN connectivity.</li>
+              <li><strong>Common SaaS Pricing Models:</strong> Monthly per-user seat fees (<strong>per-seat licenses</strong>), pay-per-use metering (API calls, emails sent, GB stored), feature tiers (Free &rarr; Pro &rarr; Enterprise Single Sign-On), and discounted yearly contracts.</li>
+              <li><strong>Benefits vs. Risks:</strong> Companies skip slow software installs, receive automatic silent security updates, log in from any device, and swap big upfront software purchases (<strong>CapEx</strong>) for steady monthly bills (<strong>OpEx</strong>). However, moving data out to a rival tool can be hard (<strong>vendor lock-in</strong>), ongoing subscriptions accumulate over years, and apps rely on constant internet access.</li>
             </ul>
 
             <details class="solved-box" open>
-              <summary class="solved-head">Worked Numerical E4.1 — SaaS Multi-Tenancy Economics: Silo vs. Pooled Architecture (1,000 Tenants)</summary>
-              <p><strong>Given Scenario:</strong> A B2B invoicing startup serves <code>1,000</code> small-business tenants averaging minimal daytime transaction throughput.<br />
-              &bull; <strong>Option A (Silo Model):</strong> Dedicated managed database node + isolated worker costing <code>USD 40.00/tenant/month</code>.<br />
-              &bull; <strong>Option B (Pool Model with PostgreSQL RLS):</strong> 1 high-availability Multi-AZ shared cluster plus shared application pods holding all 1,000 tenants for <code>USD 4,200/month total</code>.</p>
+              <summary class="solved-head">Worked Numerical E4.1 &mdash; SaaS Database Cost: Separate Silo vs. Shared Pool (1,000 Customers)</summary>
+              <p><strong>Given Scenario:</strong> A business invoicing startup serves <code>1,000</code> small companies with light daytime traffic.<br />
+              &bull; <strong>Option A (Silo Model):</strong> One separate managed database and worker per customer costing <code>USD 40.00/tenant/month</code>.<br />
+              &bull; <strong>Option B (Pool Model with PostgreSQL RLS):</strong> One shared high-availability cluster holding all 1,000 companies safely for <code>USD 4,200/month total</code>.</p>
               <div class="step">
-                <span class="step-line"><strong>Step 1 — Monthly Silo Total Cost:</strong> <code>1,000 tenants &times; USD 40.00 = USD 40,000/month</code>.</span>
-                <span class="step-line"><strong>Step 2 — Monthly Pool Unit Cost:</strong> <code>USD 4,200 / 1,000 tenants = USD 4.20/tenant/month</code>.</span>
-                <span class="step-line"><strong>Step 3 — Infrastructure Cost Savings:</strong> <code>((40,000 &minus; 4,200) / 40,000) &times; 100 = (35,800 / 40,000) &times; 100 = 89.5% cost reduction</code>!</span>
+                <span class="step-line"><strong>Step 1 &mdash; Separate Silo Monthly Cost:</strong> <code>1,000 tenants &times; USD 40.00 = USD 40,000/month</code>.</span>
+                <span class="step-line"><strong>Step 2 &mdash; Shared Pool Cost per Customer:</strong> <code>USD 4,200 / 1,000 tenants = USD 4.20/tenant/month</code>.</span>
+                <span class="step-line"><strong>Step 3 &mdash; Cost Reduction (%):</strong> <code>((40,000 &minus; 4,200) / 40,000) &times; 100 = (35,800 / 40,000) &times; 100 = 89.5% cost reduction</code>.</span>
               </div>
-              <div class="final-ans">Result: Shared Pool Multi-Tenancy lowers monthly database infrastructure spend from USD 40,000 down to USD 4,200 (USD 4.20/tenant)—delivering an 89.5% infrastructure cost reduction enabling profitable USD 15–29/month SaaS plans!</div>
+              <div class="final-ans">Result: Sharing database tables with Pool Multi-Tenancy cuts monthly hosting cost from USD 40,000 down to USD 4,200 (USD 4.20 per customer)—an 89.5% drop that makes USD 15–29/month plans profitable.</div>
             </details>
           </article>
 
@@ -931,15 +931,15 @@
 
             <h3>Formal Definition</h3>
             <p>
-              <strong>Cloud Web Services:</strong> Network-accessible, platform-independent programmatic software interfaces hosted atop cloud compute/PaaS substrates enabling heterogeneous applications (browsers, mobile SDKs, IoT devices, and backend microservices) to exchange structured requests, trigger workflows, and synchronize state over standard web transports (HTTP/1.1, HTTP/2, TLS). Cloud providers front-load API execution with managed <strong>Cloud API Gateways</strong> enforcing authentication, rate throttling, caching, and distributed telemetry prior to routing payloads onto serverless functions or container backends.
+              <strong>Cloud Web Services:</strong> Network-ready software interfaces hosted on cloud platforms that let completely different apps—such as web browsers, phone apps, smart sensors, and backend servers—exchange data safely. Regardless of which programming language built each system, they send structured messages over standard web connections (<code>HTTP/1.1</code>, <code>HTTP/2</code>, and encrypted <code>TLS/HTTPS</code>) to request data or run tasks. Cloud providers typically place a <strong>Cloud API Gateway</strong> in front of backend apps to verify login tokens, block traffic floods, cache repeated answers, and log usage stats.
             </p>
 
-            <h3>1. The Four Modern Web Service Protocols on Cloud</h3>
+            <h3>1. Four Major Web Service Styles Used on the Cloud</h3>
             <ul>
-              <li><strong>SOAP / WSDL / UDDI (XML Enterprise Protocol):</strong> Strict, verbose XML envelope messaging (Header + Body) transmitted over HTTP/SMTP. Exposes formal XML machine-readable service contracts via <code>WSDL</code> (Web Services Description Language) and supports WS-Security encryption, WS-ReliableMessaging, and ACID distributed two-phase transactions favored by legacy banking/telecom SOA engines.</li>
-              <li><strong>RESTful Web Services (HTTP + JSON + OpenAPI):</strong> Architectural style treating business entities as uniform URIs (<code>GET /v1/orders/42</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>) mapped cleanly onto standard HTTP verbs and stateless status codes (<code>200</code>, <code>201</code>, <code>404</code>, <code>429</code>). Lightweight JSON payloads integrate natively with browser <code>fetch()</code>, CDN HTTP edge caching, and declarative <code>OpenAPI 3.x / Swagger</code> contracts.</li>
-              <li><strong>GraphQL (Strongly Typed Query Language):</strong> Single unified <code>POST /graphql</code> endpoint allowing frontend web/mobile clients to specify exact nested entity fields required per UI screen in one request—eliminating REST <em>over-fetching</em> (receiving 40 unused fields) and <em>under-fetching</em> (waterfall N+1 REST round trips). Requires query depth/complexity limits at gateways to neutralize denial-of-service nested queries.</li>
-              <li><strong>gRPC (HTTP/2 + Protocol Buffers):</strong> High-performance Google CNCF binary RPC framework compiling strictly typed <code>.proto</code> schema interfaces into binary wire serialization running multiplexed bidirectional streams directly over HTTP/2. Cuts serialization CPU overhead and payload wire bytes by 70–90% compared to text JSON/XML, serving as the industry standard for internal east-west cloud microservice meshes.</li>
+              <li><strong>Strict XML Business Messaging (<code>SOAP</code> / <code>WSDL</code> / <code>UDDI</code>):</strong> Sends strict XML envelopes (Header + Body) over HTTP or email protocols. It uses rigid XML rulebooks (<strong><code>WSDL</code></strong> - Web Services Description Language), built-in enterprise security (<strong>WS-Security</strong>), and strict banking transactions (<strong>ACID two-phase commits</strong>), making it common in banks and telecom cores.</li>
+              <li><strong>Standard Web APIs (<code>REST</code>: HTTP + JSON + <code>OpenAPI</code>):</strong> Gives each resource a clean web address (<code>GET /v1/orders/42</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>) paired with standard HTTP status codes (<code>200</code>, <code>201</code>, <code>404</code>, <code>429</code>). Light JSON text works seamlessly with browser <code>fetch()</code> calls, automatic CDN caching, and interactive <strong><code>OpenAPI 3.x / Swagger</code></strong> docs.</li>
+              <li><strong>Exact-Field UI Queries (<code>GraphQL</code>):</strong> Uses one <code>POST /graphql</code> endpoint where web or mobile apps ask for the exact nested fields needed for a screen in one trip. This solves getting extra unwanted fields (<strong>over-fetching</strong>) and making dozens of chained requests (<strong>under-fetching / N+1 waterfall calls</strong>)—though gateways must limit query depth to block abusive nested requests.</li>
+              <li><strong>Fast Binary Microservice Links (<code>gRPC</code>: HTTP/2 + Protocol Buffers):</strong> Sends compact binary messages over fast HTTP/2 connections instead of slow bulky text (<strong>gRPC Protobuf</strong>), compiled from strict <code>.proto</code> schema files. Sending parallel streams over one connection shrinks payloads by 70–90% and cuts CPU work, making gRPC ideal for fast internal server-to-server calls (<strong>east-west traffic</strong>).</li>
             </ul>
 
             <div class="diagram">
@@ -974,44 +974,44 @@
                 <rect x="530" y="88" width="212" height="42" rx="6" fill="#f8fafc" stroke="#334155"/><text x="636" y="107" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">PaaS Microservice Fleet</text><text x="636" y="120" text-anchor="middle" font-size="8" fill="#475569">GAE / DO App Platform / ECS</text>
                 <rect x="530" y="148" width="212" height="42" rx="6" fill="#e2e8f0" stroke="#475569"/><text x="636" y="167" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">SOAP-to-REST Adapter</text><text x="636" y="180" text-anchor="middle" font-size="8" fill="#475569">Legacy Banking / ERP Core</text>
               </svg>
-              <div class="diagram-caption">Fig 5.1 &mdash; Cloud API Gateway front-ending FaaS, PaaS containers, and legacy XML/SOAP cores with unified auth, rate throttling, caching, and usage metering.</div>
+              <div class="diagram-caption">Fig 5.1 &mdash; A Cloud API Gateway stands in front of serverless functions, PaaS containers, and older SOAP apps to handle security, traffic limits, caching, and billing.</div>
             </div>
 
-            <h3>2. Web Service Architecture Matrix</h3>
+            <h3>2. Comparing the Four Web Service Protocols</h3>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Criterion</th><th>SOAP</th><th>REST</th><th>GraphQL</th><th>gRPC</th></tr></thead>
+                <thead><tr><th>Feature</th><th>SOAP</th><th>REST</th><th>GraphQL</th><th>gRPC</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Wire Format</strong></td><td>XML Envelope (Verbose)</td><td>JSON / Text / Binary</td><td>JSON over POST</td><td>Binary Protocol Buffers</td></tr>
-                  <tr><td><strong>Transport Layer</strong></td><td>HTTP, SMTP, JMS</td><td>HTTP/1.1 or HTTP/2</td><td>HTTP (Single Endpoint)</td><td>Strictly HTTP/2 Multiplexed</td></tr>
-                  <tr><td><strong>Formal Contract</strong></td><td>Strict <code>WSDL</code> + XSD</td><td><code>OpenAPI</code> / Swagger</td><td>Strongly Typed <code>SDL</code></td><td>Mandatory <code>.proto</code> Schema</td></tr>
-                  <tr><td><strong>Native Browser Cache</strong></td><td>No (POST bodies)</td><td><strong>Yes (HTTP GET/ETag)</strong></td><td>Complex (Normalized client cache)</td><td>Requires gRPC-Web Proxy</td></tr>
-                  <tr><td><strong>Primary Cloud Role</strong></td><td>Enterprise Banking / Payment Core</td><td>Public Developer APIs &amp; Web</td><td>Mobile/Web UI Aggregation</td><td>Internal Cloud Microservices</td></tr>
+                  <tr><td><strong>Message Format</strong></td><td>Bulky XML Envelope</td><td>JSON / Plain Text / Binary</td><td>JSON sent via HTTP POST</td><td>Compact Binary Protobuf</td></tr>
+                  <tr><td><strong>Network Transport</strong></td><td>HTTP, SMTP, JMS</td><td>HTTP/1.1 or HTTP/2</td><td>HTTP (Single URL Endpoint)</td><td>Always HTTP/2 (Multiplexed)</td></tr>
+                  <tr><td><strong>Rulebook File</strong></td><td>Strict <code>WSDL</code> + XSD</td><td><code>OpenAPI</code> / Swagger</td><td>Typed Schema (<code>SDL</code>)</td><td>Mandatory <code>.proto</code> File</td></tr>
+                  <tr><td><strong>CDN / Browser Cache</strong></td><td>No (uses POST bodies)</td><td><strong>Yes (HTTP GET + ETag)</strong></td><td>Complex (needs client cache)</td><td>Needs a gRPC-Web Proxy</td></tr>
+                  <tr><td><strong>Best Cloud Fit</strong></td><td>Banks &amp; Legacy Enterprise Cores</td><td>Public Web &amp; Partner APIs</td><td>Complex Mobile &amp; Web Screens</td><td>Fast Internal Microservices</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <h3>3. Cloud API Gateway Responsibilities (AWS API Gateway, Apigee, Azure APIM)</h3>
+            <h3>3. What a Cloud API Gateway Does (AWS API Gateway, Apigee, Azure APIM)</h3>
             <ul>
-              <li><strong>Edge Enforcement &amp; Protection:</strong> Terminates HTTPS/TLS cleanly, validates OAuth2/JWT tokens or API Keys before backend wakeups, applies token-bucket throttling (returning <code>429 Too Many Requests</code>) to stop brute-force scraping and noisy tenants, and shields internal endpoints from malformed headers.</li>
-              <li><strong>Monetization, Versioning &amp; Canary Traffic Splitting:</strong> Tracks exact per-tenant request counts for metered API billing, exposes zero-downtime URI/header versions (<code>/v1</code> vs <code>/v2</code>), and shifts 5%&rarr;50%&rarr;100% canary traffic smoothly during PaaS releases.</li>
+              <li><strong>Front-Door Security &amp; Traffic Limits:</strong> Unlocks HTTPS/TLS connections, checks OAuth2/JWT tokens or API keys before waking backend apps, and blocks traffic floods with token-bucket limits (sending <code>429 Too Many Requests</code>).</li>
+              <li><strong>Billing Counters, Versions &amp; Safe Rollouts:</strong> Counts requests per customer for usage billing, runs old and new API versions side by side (<code>/v1</code> and <code>/v2</code>), and shifts 5% &rarr; 50% &rarr; 100% canary traffic smoothly during updates.</li>
             </ul>
 
             <details class="solved-box" open>
-              <summary class="solved-head">Worked Numerical E5.1 — Protocol Payload &amp; Cloud Egress Comparison: SOAP XML vs. REST JSON vs. gRPC</summary>
-              <p><strong>Given Workload:</strong> A cloud microservice pipeline serves <code>10,000,000</code> (<code>10^7</code>) internal/external telemetry messages daily with identical business data fields:<br />
+              <summary class="solved-head">Worked Numerical E5.1 &mdash; Daily Network Traffic: SOAP XML vs. REST JSON vs. gRPC Binary</summary>
+              <p><strong>Given Workload:</strong> A cloud app pipeline sends <code>10,000,000</code> (<code>10^7</code>) messages every day carrying the exact same data fields:<br />
               &bull; <strong>SOAP XML Envelope:</strong> <code>1,200 bytes/call</code>.<br />
-              &bull; <strong>REST JSON Payload:</strong> <code>450 bytes/call</code>.<br />
+              &bull; <strong>REST JSON Message:</strong> <code>450 bytes/call</code>.<br />
               &bull; <strong>gRPC Binary Protobuf:</strong> <code>110 bytes/call</code>.</p>
               <div class="step">
-                <span class="step-line"><strong>Step 1 — Daily SOAP XML Transfer (Decimal GB = 10^9 B):</strong> <code>10,000,000 &times; 1,200 B = 12,000,000,000 B = <strong>12.0 GB/day</strong></code>.</span>
-                <span class="step-line"><strong>Step 2 — Daily REST JSON Transfer:</strong> <code>10,000,000 &times; 450 B = 4,500,000,000 B = <strong>4.5 GB/day</strong></code>.</span>
-                <span class="step-line"><strong>Step 3 — Daily gRPC Protobuf Transfer:</strong> <code>10,000,000 &times; 110 B = 1,100,000,000 B = <strong>1.1 GB/day</strong></code>.</span>
-                <span class="step-line"><strong>Step 4 — Wire Bandwidth Reductions:</strong></span>
-                <span class="step-line">&bull; gRPC vs. SOAP XML = <code>((12.0 &minus; 1.1) / 12.0) &times; 100 = <strong>90.83% smaller wire traffic</strong></code>!</span>
-                <span class="step-line">&bull; gRPC vs. REST JSON = <code>((4.5 &minus; 1.1) / 4.5) &times; 100 = <strong>75.56% smaller wire traffic</strong></code>!</span>
+                <span class="step-line"><strong>Step 1 &mdash; Daily SOAP XML Traffic (1 GB = 10^9 B):</strong> <code>10,000,000 &times; 1,200 B = 12,000,000,000 B = <strong>12.0 GB/day</strong></code>.</span>
+                <span class="step-line"><strong>Step 2 &mdash; Daily REST JSON Traffic:</strong> <code>10,000,000 &times; 450 B = 4,500,000,000 B = <strong>4.5 GB/day</strong></code>.</span>
+                <span class="step-line"><strong>Step 3 &mdash; Daily gRPC Protobuf Traffic:</strong> <code>10,000,000 &times; 110 B = 1,100,000,000 B = <strong>1.1 GB/day</strong></code>.</span>
+                <span class="step-line"><strong>Step 4 &mdash; Data Saved (%):</strong></span>
+                <span class="step-line">&bull; gRPC vs. SOAP XML = <code>((12.0 &minus; 1.1) / 12.0) &times; 100 = <strong>90.83% smaller traffic</strong></code>.</span>
+                <span class="step-line">&bull; gRPC vs. REST JSON = <code>((4.5 &minus; 1.1) / 4.5) &times; 100 = <strong>75.56% smaller traffic</strong></code>.</span>
               </div>
-              <div class="final-ans">Result: Migrating chatty cloud microservice streams from XML/JSON to gRPC Protobuf drops daily serialized wire volume from 12.0 GB (XML) and 4.5 GB (JSON) down to 1.1 GB—cutting wire traffic by 90.83% and 75.56% while eliminating text parsing CPU drag!</div>
+              <div class="final-ans">Result: Switching busy internal APIs to compact gRPC Protobuf shrinks daily network traffic from 12.0 GB (XML) and 4.5 GB (JSON) down to 1.1 GB—cutting bandwidth by 90.83% and 75.56% while lowering CPU parsing work.</div>
             </details>
           </article>
 
@@ -1026,53 +1026,53 @@
 
             <div class="cheat-grid">
               <div class="cheat-card">
-                <h4>PaaS &amp; SOA Core</h4>
+                <h4>PaaS &amp; SOA Basics</h4>
                 <ul>
-                  <li>PaaS manages OS, runtime buildpacks, ingress routing, TLS &amp; auto-scaling; code + config stays customer-owned.</li>
-                  <li>4 Flavors: App Delivery, Enterprise Private (OpenShift), <code>iPaaS</code>, Data/AI PaaS.</li>
-                  <li>SOA Triangle: Provider (<code>WSDL</code>), Registry (<code>UDDI</code>), Consumer mediated by <code>ESB</code>.</li>
+                  <li>PaaS handles OS updates, language runtimes, routing, HTTPS, and auto-scaling; developers manage code and settings.</li>
+                  <li>4 PaaS Types: App Hosting, Private Open-Source (OpenShift), App-Linking (<code>iPaaS</code>), Data/AI PaaS.</li>
+                  <li>SOA Triangle: Provider (<code>WSDL</code>), Directory/Registry (<code>UDDI</code>), and Consumer linked by an <code>ESB</code> router.</li>
                 </ul>
               </div>
               <div class="cheat-card">
-                <h4>Platform Lifecycle &amp; Pricing</h4>
+                <h4>App Rollouts &amp; Billing</h4>
                 <ul>
-                  <li>12-Factor Rules: Env-var config, stateless processes, disposable containers, stdout logs.</li>
-                  <li>Blue-Green (instant router swap) vs Canary (gradual 5%&rarr;100% traffic split).</li>
-                  <li>Pricing: Fixed Dyno, Usage-Metered Billing, Seat, Bundled Egress, Scale-to-Zero.</li>
+                  <li>12-Factor Habits: Secret settings in env vars, stateless apps, disposable containers, text logs to stdout.</li>
+                  <li>Blue-Green (instant 100% traffic switch) vs. Canary (gradual 5% &rarr; 100% test rollout).</li>
+                  <li>Billing Styles: Fixed Monthly Container, Pay-Per-Use, Per-Seat, Bundled Data, and Scale-to-Zero.</li>
                 </ul>
               </div>
               <div class="cheat-card">
-                <h4>Provider Trio</h4>
+                <h4>Three Real Platforms</h4>
                 <ul>
-                  <li><strong>GAE Standard:</strong> Sandbox runtimes, millisecond autoscale + scale-to-zero; <strong>Flex:</strong> Custom Docker.</li>
-                  <li><strong>PythonAnywhere:</strong> Browser-first Python hosting, fixed beginner tiers, native Cron tabs.</li>
-                  <li><strong>DigitalOcean:</strong> Predictable flat pricing + Droplets, App Platform, Spaces &amp; DOKS.</li>
+                  <li><strong>GAE Standard:</strong> Language sandboxes, millisecond scaling + zero idle cost; <strong>Flex:</strong> Custom Docker VMs.</li>
+                  <li><strong>PythonAnywhere:</strong> Browser-ready Python hosting, simple fixed plans, built-in Cron scheduler.</li>
+                  <li><strong>DigitalOcean:</strong> Flat predictable prices + Droplets, App Platform, Spaces S3, and free-control-plane DOKS.</li>
                 </ul>
               </div>
               <div class="cheat-card">
-                <h4>SaaS &amp; Multi-Tenancy</h4>
+                <h4>SaaS &amp; Multi-Customer Data</h4>
                 <ul>
-                  <li>SaaS serves finished multi-tenant apps via browser/SSO; built atop PaaS/IaaS substrates.</li>
-                  <li><strong>Silo:</strong> Dedicated DB/tenant (max isolation).</li>
-                  <li><strong>Bridge:</strong> Shared DB server, isolated schemas.</li>
-                  <li><strong>Pool:</strong> Shared tables + indexed <code>tenant_id</code> + Row-Level Security (<code>~90%</code> cheaper).</li>
+                  <li>SaaS delivers ready-to-use software via browser/login; often built atop PaaS and IaaS tools.</li>
+                  <li><strong>Silo:</strong> Separate database per customer (strongest isolation).</li>
+                  <li><strong>Bridge:</strong> Shared database server with separate customer schemas.</li>
+                  <li><strong>Pool:</strong> Shared tables with <code>tenant_id</code> + Row-Level Security locks (<code>~90%</code> lower cost).</li>
                 </ul>
               </div>
               <div class="cheat-card">
                 <h4>Cloud Web Services</h4>
                 <ul>
-                  <li><strong>SOAP:</strong> XML + WSDL + WS-Security (enterprise/banking).</li>
-                  <li><strong>REST:</strong> HTTP verbs + JSON + OpenAPI + CDN GET caching.</li>
-                  <li><strong>GraphQL:</strong> Typed <code>SDL</code> curing N+1 over/under-fetching.</li>
-                  <li><strong>gRPC:</strong> HTTP/2 + Protobuf binary (75–90% smaller).</li>
+                  <li><strong>SOAP:</strong> Strict XML + WSDL + WS-Security (used in banks and legacy cores).</li>
+                  <li><strong>REST:</strong> Standard HTTP actions + JSON + OpenAPI + CDN GET caching.</li>
+                  <li><strong>GraphQL:</strong> Typed schema (<code>SDL</code>) fixing over-fetching and multi-trip under-fetching.</li>
+                  <li><strong>gRPC:</strong> Compact HTTP/2 + binary Protobuf (75–90% smaller payloads).</li>
                 </ul>
               </div>
               <div class="cheat-card">
-                <h4>Exam Traps to Watch</h4>
+                <h4>Common Exam Traps</h4>
                 <ul>
-                  <li>PaaS containers have <strong>ephemeral disks</strong>: put uploads in Object Storage, sessions in Redis!</li>
-                  <li>Microservices use Smart Endpoints + Dumb Pipes vs SOA Centralized Smart ESB.</li>
-                  <li>Syllabus &ldquo;SaaS (PaaS)&rdquo; typo: explain SaaS cleanly AND draw its PaaS distinction!</li>
+                  <li>PaaS containers wipe local files on restart (<strong>ephemeral disks</strong>): store uploads in Object Storage and logins in Redis.</li>
+                  <li>Microservices use Smart Endpoints + Dumb Pipes instead of one heavy central SOA ESB router.</li>
+                  <li>Syllabus &ldquo;SaaS (PaaS)&rdquo; typo: explain finished SaaS clearly AND state how it differs from builder PaaS.</li>
                 </ul>
               </div>
             </div>
@@ -1088,62 +1088,62 @@
             </div>
 
             <div class="practice-card">
-              <strong>P1 (Sequential SOA vs. Parallel Fan-Out Latency):</strong> An ESB gateway takes <code>15 ms</code> overhead while routing three enterprise backend services taking <code>50 ms</code>, <code>70 ms</code>, and <code>30 ms</code>. Compute total request latency under strictly sequential execution versus parallel async fan-out, and calculate percentage latency reduction.<br />
+              <strong>P1 (One-by-One SOA Calls vs. All-at-Once Fan-Out):</strong> A central ESB message router adds <code>15 ms</code> delay while calling three backend services taking <code>50 ms</code>, <code>70 ms</code>, and <code>30 ms</code>. Find total waiting time when services run one after another (<strong>sequential</strong>) versus all at once (<strong>parallel fan-out</strong>), plus the percentage speed improvement.<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u4-pa1" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u4-pa1">
-                Sequential = <code>15 + 50 + 70 + 30 = <strong>165 ms</strong></code>.<br />
-                Parallel Fan-Out = <code>15 + max(50, 70, 30) = 15 + 70 = <strong>85 ms</strong></code>.<br />
+                Sequential Time = <code>15 + 50 + 70 + 30 = <strong>165 ms</strong></code>.<br />
+                Parallel Fan-Out Time = <code>15 + max(50, 70, 30) = 15 + 70 = <strong>85 ms</strong></code>.<br />
                 Latency Reduction = <code>((165 &minus; 85) / 165) &times; 100 = <strong>48.48% faster</strong></code>.
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P2 (Fixed PaaS Dynos vs. Scale-to-Zero Consumption):</strong> Running <code>6</code> fixed always-on PaaS containers costs <code>USD 25.00/container/month</code>. Under an identical intermittent traffic pattern on a Scale-to-Zero Serverless PaaS, idle instances suspend cleanly and active execution totals <code>2,000 container-hours</code> over the month billed at <code>USD 0.025/container-hour</code>. Compute monthly cost of both options and exact percentage saved.<br />
+              <strong>P2 (Always-On Fixed Containers vs. Scale-to-Zero Billing):</strong> Keeping <code>6</code> always-on PaaS containers running 24/7 costs <code>USD 25.00/container/month</code>. Under the same uneven traffic on a Scale-to-Zero PaaS, idle instances sleep and active work totals <code>2,000 container-hours</code> over the month at <code>USD 0.025/container-hour</code>. Find both monthly bills and the exact percentage saved.<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u4-pa2" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u4-pa2">
-                Fixed Always-On = <code>6 &times; 25 = <strong>USD 150.00/month</strong></code>.<br />
-                Scale-to-Zero Metered = <code>2,000 active container-hours &times; USD 0.025/hr = <strong>USD 50.00/month</strong></code>.<br />
+                Fixed Always-On Cost = <code>6 &times; 25 = <strong>USD 150.00/month</strong></code>.<br />
+                Scale-to-Zero Pay-Per-Use Cost = <code>2,000 active container-hours &times; USD 0.025/hr = <strong>USD 50.00/month</strong></code>.<br />
                 Net Savings = <code>((150 &minus; 50) / 150) &times; 100 = <strong>66.67% reduction</strong></code> (USD 100/mo saved).
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P3 (SaaS Tenant Unit Economics &amp; Gross Margin):</strong> A Pool-mode SaaS platform hosts <code>2,000</code> paying subscribers at <code>USD 15.00/month</code> each while total multi-AZ shared cloud infrastructure (compute, Postgres cluster, monitoring) costs <code>USD 4,500/month</code>. Compute Monthly Recurring Revenue (MRR), infrastructure cost per tenant, and Infrastructure Gross Margin percentage (%).<br />
+              <strong>P3 (SaaS Cost Per Customer &amp; Profit Margin):</strong> A Pool-mode SaaS app serves <code>2,000</code> paying customers at <code>USD 15.00/month</code> each while shared cloud servers, Postgres, and monitoring cost <code>USD 4,500/month</code>. Find Monthly Recurring Revenue (MRR), hosting cost per customer, and Infrastructure Gross Margin (%).<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u4-pa3" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u4-pa3">
                 MRR = <code>2,000 &times; USD 15 = <strong>USD 30,000/month</strong></code>.<br />
-                Infra Cost / Tenant = <code>USD 4,500 / 2,000 = <strong>USD 2.25/tenant/month</strong></code>.<br />
+                Hosting Cost / Tenant = <code>USD 4,500 / 2,000 = <strong>USD 2.25/tenant/month</strong></code>.<br />
                 Gross Margin = <code>((30,000 &minus; 4,500) / 30,000) &times; 100 = (25,500 / 30,000) &times; 100 = <strong>85%</strong></code>.
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P4 (REST JSON vs. gRPC Protobuf Bandwidth Savings):</strong> A backend telemetry webhook handles <code>5,000,000</code> requests/day. Plain JSON messages measure <code>600 bytes/request</code> whereas compiled gRPC Protobuf frames compress identical fields into <code>150 bytes/request</code>. Calculate daily network GB under both formats and total GB saved per day.<br />
+              <strong>P4 (REST JSON vs. gRPC Binary Network Savings):</strong> A cloud webhook receives <code>5,000,000</code> requests per day. Plain JSON messages weigh <code>600 bytes/request</code>, while compact gRPC Protobuf frames carry the same data in <code>150 bytes/request</code>. Find daily GB traffic for both formats and total GB saved each day.<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u4-pa4" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u4-pa4">
-                REST JSON = <code>5,000,000 &times; 600 B = 3.0 &times; 10^9 B = <strong>3.00 GB/day</strong></code>.<br />
-                gRPC Protobuf = <code>5,000,000 &times; 150 B = 0.75 &times; 10^9 B = <strong>0.75 GB/day</strong></code>.<br />
+                REST JSON Traffic = <code>5,000,000 &times; 600 B = 3.0 &times; 10^9 B = <strong>3.00 GB/day</strong></code>.<br />
+                gRPC Protobuf Traffic = <code>5,000,000 &times; 150 B = 0.75 &times; 10^9 B = <strong>0.75 GB/day</strong></code>.<br />
                 Daily Savings = <code>3.00 &minus; 0.75 = <strong>2.25 GB/day saved</strong></code> (<code>75%</code> payload reduction).
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P5 (Managed Cloud API Gateway Monthly Bill):</strong> A public SaaS backend serves <code>50 million</code> REST API calls per month through a managed Cloud API Gateway billed at <code>USD 3.50 per million requests</code>, accompanied by <code>500 GB</code> of monthly public HTTPS data egress billed at <code>USD 0.09/GB</code>. Calculate the total monthly API Gateway + Egress invoice.<br />
+              <strong>P5 (Cloud API Gateway Monthly Bill):</strong> A public SaaS API handles <code>50 million</code> REST requests per month through a managed Cloud API Gateway charging <code>USD 3.50 per million requests</code>, plus <code>500 GB</code> of outbound internet data at <code>USD 0.09/GB</code>. Calculate the total monthly bill.<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u4-pa5" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u4-pa5">
                 API Request Fee = <code>50 &times; USD 3.50 = <strong>USD 175.00</strong></code>.<br />
-                Egress Transfer Fee = <code>500 GB &times; USD 0.09 = <strong>USD 45.00</strong></code>.<br />
+                Outbound Data Fee = <code>500 GB &times; USD 0.09 = <strong>USD 45.00</strong></code>.<br />
                 Total Monthly Bill = <code>175 + 45 = <strong>USD 220.00/month</strong></code>.
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P6 (Architecture Triage — PaaS vs. SOA vs. Multi-Tenancy vs. Protocols):</strong> Select the single optimal technical pattern: (a) A 3-person team shipping a Django portal in one evening purely inside a browser terminal without local SSH tools; (b) Two banking microservices requiring binary sub-ms HTTP/2 streaming inside one VPC; (c) A compliance-heavy hospital SaaS requiring physically isolated databases per hospital client.<br />
+              <strong>P6 (Choosing the Best Cloud Pattern):</strong> Pick the single best tool or design for each case: (a) A 3-student team building a Django site in one night straight inside a browser terminal without local SSH setup; (b) Two internal banking microservices needing ultra-fast binary HTTP/2 links inside one private network; (c) A hospital SaaS legally forced to keep every hospital&rsquo;s database physically separate.<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u4-pa6" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u4-pa6">
-                (a) <strong>PythonAnywhere</strong> (browser bash, native WSGI Python hosting, zero DevOps setup);<br />
-                (b) <strong>gRPC (HTTP/2 + Protobuf)</strong> for binary type-safe low-latency east-west RPC;<br />
-                (c) <strong>SaaS Silo Multi-Tenancy Model</strong> for guaranteed physical DB isolation, audit logs, and custom backup policies per hospital.
+                (a) <strong>PythonAnywhere</strong> (built-in browser Bash, ready Python WSGI hosting, zero server setup);<br />
+                (b) <strong>gRPC (HTTP/2 + Protobuf)</strong> for fast compact binary service-to-service communication;<br />
+                (c) <strong>SaaS Silo Multi-Tenancy Model</strong> for strict separate databases, audit logs, and custom hospital backups.
               </div>
             </div>
           </article>
@@ -1157,22 +1157,22 @@
               <div class="title-meta"><span class="marks-note">16 University Scaffolds</span></div>
             </div>
 
-            <details class="scaffold-card"><summary>Q1 (10M): Define Platform as a Service (PaaS), classify its four delivery flavors, and evaluate its engineering benefits and constraints against IaaS.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal definition &amp; PaaS boundary table vs IaaS (3M), Four flavors (App Delivery, Private OpenShift/Cloud Foundry, iPaaS, Data/AI PaaS) (4M), Pros (CI/CD velocity, zero OS patching, 12-Factor enforcement) &amp; Cons (ephemeral local storage, limited root OS access, vendor lock-in) (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q2 (10M): Explain Service-Oriented Architecture (SOA) with a neat architectural diagram, detailing its three core actors, Enterprise Service Bus (ESB), and eight design principles.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal definition &amp; decoupling rationale (2M), Draw <strong>Fig 1.1 SOA Bus Diagram</strong> (2M), Service Provider / Registry (UDDI) / Consumer lifecycle + ESB mediation duties (3M), List &amp; explain 8 core SOA principles (Contract, Loose Coupling, Abstraction, Reuse, Autonomy, Stateless, Discoverable, Composable) (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q3 (10M — Numerical): Contrast sequential ESB orchestration against parallel asynchronous fan-out in SOA and compute latency savings across multi-service hops.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Explain blocking hop concatenation vs non-blocking scatter-gather ESB execution (3M), Walk through <code>E1.1</code> cleanly showing <code>160 ms</code> sequential vs <code>85 ms</code> parallel (5M), Identify binding critical-path bottleneck (65 ms DB hop) and <code>46.88%</code> savings (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q4 (10M): Contrast Traditional Monolithic ESB SOA with Cloud-Native Microservices Architecture (&ldquo;Smart Endpoints and Dumb Pipes&rdquo;).</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Compare coupling scope (shared enterprise bus vs bounded independent services) (3M), Compare communication (centralized XML ESB orchestration vs decentralized REST/gRPC events) (4M), Compare database ownership &amp; failure blast radius (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q5 (10M): Describe the Cloud Platform &amp; Application Lifecycle Management workflow (Buildpacks, 12-Factor Rules, Blue-Green vs. Canary Deployments, and Ephemeral Disk Risks).</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Git-to-OCI Buildpack pipeline &amp; container telemetry loops (3M), Four essential 12-Factor rules (env vars, stateless processes, port binding, stdout logs) (3M), Contrast zero-downtime Blue-Green cutover vs Canary phased splits + S3/Redis persistence rule (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q6 (10M — Numerical): Explain five PaaS Pricing Models and calculate monthly cost savings when migrating bursty workloads from Fixed Dynos to Metered Consumption PaaS.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Summarize Fixed Dyno, Metered Consumption, Per-Seat, Bandwidth Bundled, and Scale-to-Zero models (4M), Work out <code>E2.1</code> showing Fixed <code>USD 200/mo</code> vs Metered <code>USD 64.80/mo</code> saving <code>67.6%</code> (4M), Note cold-start vs always-warm trade-off (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q7 (10M): Analyze Google App Engine (GAE) contrasting its Standard Environment and Flexible Environment across isolation, language support, scaling speed, and pricing.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> GAE architecture &amp; <code>app.yaml</code> declarative routing (3M), Detailed side-by-side matrix comparing Standard (lightweight sandbox, millisecond scale-to-zero, restricted native C binaries) vs Flex (Dockerized Compute Engine VMs, arbitrary SSH/binaries, slower scaling, minimum 1 always-on VM cost) (5M), Workload selection criteria (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q8 (10M): Explain the architecture, developer features, and ideal workloads of PythonAnywhere and DigitalOcean Services (Droplets, App Platform, Spaces, DOKS, Managed DBs).</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 3.1 Platform Abstraction Ladder</strong> (2M), PythonAnywhere browser-IDE/WSGI/scheduled task ecosystem &amp; Python scope limitations (4M), DigitalOcean service catalog (IaaS Droplets, PaaS App Platform, S3-compatible Spaces with pooled TB bandwidth, Managed DBs/DOKS) (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q9 (10M): Compare Google App Engine, PythonAnywhere, and DigitalOcean App Platform across five technical criteria with deployment matching scenarios.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> 5-criterion architectural table (Primary Paradigm, Languages, Scale-to-Zero, Pricing Transparency, Ecosystem Services) (6M), Justify optimal platform matches matching <code>E3.1</code> hackathon/enterprise/startup workloads (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q10 (10M): Define Software as a Service (SaaS), clarify its relationship and boundary difference against PaaS, and evaluate its enterprise benefits and lock-in risks.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal SaaS definition &amp; clarification of syllabus &ldquo;SaaS (PaaS)&rdquo; distinction (3M), PaaS builder vs SaaS finished consumer matrix (3M), SaaS operational advantages (OpEx, continuous silent updates, instant onboarding) vs long-term fee/lock-in risks (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q11 (10M): Explain the three SaaS Multi-Tenancy Database Architectures (Silo, Bridge, Pool with Row-Level Security) with a neat diagram and security/cost trade-offs.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Multi-tenancy rationale (2M), Draw <strong>Fig 4.1 Silo / Bridge / Pool Diagram</strong> (3M), Deep architectural comparison covering Silo per-tenant isolation, Bridge shared cluster/separate schema, Pool shared tables with <code>tenant_id</code> + database <code>RLS</code> security enforcement (5M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q12 (10M — Numerical): Evaluate SaaS Silo vs. Pooled multi-tenancy infrastructure economics across 1,000 B2B tenants and calculate unit cost reduction.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Solve <code>E4.1</code> clearly computing <code>1,000 &times; USD 40 = USD 40,000/mo</code> vs shared <code>USD 4,200/mo</code> (<code>USD 4.20/tenant</code>) yielding <code>89.5%</code> reduction (6M), Address database noisy-neighbor protection and RLS guardrails required in Pool tiers (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q13 (10M): Classify and compare the four Cloud Web Service architectures: SOAP/WSDL, REST/OpenAPI, GraphQL, and gRPC (HTTP/2 + Protobuf).</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Overview of Cloud Web Services (2M), Technical comparison table contrasting Wire Format, Transport, Contract (WSDL/OpenAPI/SDL/.proto), Browser Cacheability, and Primary Cloud Domain (5M), Discuss N+1 over/under-fetching fixes in GraphQL and gRPC HTTP/2 binary multiplexing (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q14 (10M): Explain the architecture and critical enforcement roles of a Managed Cloud API Gateway (AWS API Gateway, Apigee, Azure APIM) with a diagram.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 5.1 Cloud API Gateway Diagram</strong> (3M), Four core edge capabilities (TLS + JWT/OAuth2 Auth, Token-Bucket HTTP 429 Throttling, Edge HTTP Caching + SOAP-to-REST mediation, Canary Traffic Splitting &amp; Billing Telemetry) (7M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q15 (10M — Numerical): Calculate daily serialized network volume across 10 million API calls comparing SOAP XML (1,200 B), REST JSON (450 B), and gRPC Protobuf (110 B).</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Solve <code>E5.1</code> clearly showing <code>12.0 GB/day</code> XML, <code>4.5 GB/day</code> JSON, <code>1.1 GB/day</code> gRPC (6M), Calculate <code>90.83%</code> reduction vs XML and <code>75.56%</code> vs JSON plus explain egress billing impact (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q16 (10M): Explain why Ephemeral Container Filesystems break stateful PaaS web apps during auto-scaling and design a 12-Factor remediation architecture.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Root cause of immutable container restarts wiping local upload/session files &amp; split-brain replicas (4M), 12-Factor externalization fixes mapping User Media &rarr; Cloud Object Storage (S3/Spaces), HTTP Sessions &rarr; Managed Redis Cache, Relational Records &rarr; Managed PostgreSQL + Structured stdout logging (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q1 (10M): Define Platform as a Service (PaaS), list its four main categories, and weigh its benefits against its limits compared to IaaS.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Full plain-English definition &amp; PaaS vs. IaaS control boundary (3M), Four PaaS types (App Hosting, Private OpenShift/Cloud Foundry, <code>iPaaS</code>, Data/AI PaaS) (4M), Benefits (fast CI/CD releases, no OS patching, 12-Factor structure) &amp; Limits (temporary ephemeral local disks, no root OS access, vendor lock-in) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M): Explain Service-Oriented Architecture (SOA) with a clean diagram, covering its three roles, central router (ESB), and eight design principles.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Full definition &amp; why large programs split into services (2M), Draw <strong>Fig 1.1 SOA Bus Diagram</strong> (2M), Explain Service Provider, Registry (<code>UDDI</code>), Consumer, and Enterprise Service Bus (<code>ESB</code>) translation/routing duties (3M), List &amp; briefly define all 8 principles (Contract, Loose Coupling, Abstraction, Reusability, Autonomy, Statelessness, Discoverability, Composability) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M &mdash; Numerical): Compare one-by-one (sequential) SOA calls against all-at-once (parallel) ESB fan-out and compute total time saved.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Explain waiting one call after another vs. firing all calls together (3M), Work through <code>E1.1</code> showing <code>160 ms</code> sequential vs. <code>85 ms</code> parallel (5M), Point out the slowest bottleneck service (65 ms hop) and <code>46.88%</code> speed gain (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M): Compare Traditional Central-Router SOA (ESB) with Cloud-Native Microservices (&ldquo;Smart Endpoints and Dumb Pipes&rdquo;).</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Compare coupling scope (shared company bus vs. small independent services) (3M), Compare communication style (heavy central XML ESB vs. lightweight REST/gRPC links) (4M), Compare database sharing vs. private database-per-service and failure isolation (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Describe how a Cloud Platform manages app lifecycles (Buildpacks, 12-Factor rules, Blue-Green vs. Canary updates, and temporary disk risks).</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Git-to-container Buildpack steps &amp; crash recovery logs (3M), Four 12-Factor habits (passwords in env vars, stateless apps, port binding, stdout logs) (3M), Contrast instant Blue-Green cutover vs. gradual Canary splits plus Object Storage/Redis persistence rules (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M &mdash; Numerical): Explain common PaaS Pricing Models and calculate monthly savings when moving spiky apps from Fixed Containers to Pay-Per-Use PaaS.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Explain Fixed Container/Dyno, Pay-Per-Use Metered, Per-Seat, Bundled Data, and Scale-to-Zero models (4M), Solve <code>E2.1</code> showing Fixed <code>USD 200.00/mo</code> vs. Elastic <code>USD 64.80/mo</code> saving <code>67.60%</code> (4M), Mention cold-start wakeup delay vs. always-on cost trade-off (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Compare Google App Engine (GAE) Standard Environment and Flexible Environment across isolation, languages, scaling speed, and pricing.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> GAE overview &amp; <code>app.yaml</code> traffic routing (3M), Clear comparison of Standard (strict language sandboxes, millisecond scale-to-zero, no custom OS tools) vs. Flex (custom Docker VMs, SSH &amp; native libraries, slower boot, 1-VM minimum cost) (5M), Best workload fit for each (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M): Explain the features, architecture, and best workloads of PythonAnywhere and DigitalOcean Services (Droplets, App Platform, Spaces, DOKS, Managed DBs).</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 3.1 Platform Comparison Diagram</strong> (2M), PythonAnywhere browser Bash/editor, WSGI hosting, Cron jobs &amp; Python-only boundary (4M), DigitalOcean lineup (Droplet VMs, App Platform PaaS, Spaces S3 storage with included transfer, Managed DBs, zero-fee control-plane DOKS) (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): Compare Google App Engine, PythonAnywhere, and DigitalOcean App Platform across five features and match each to a real project.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> 5-row comparison table (Hosting Type, Languages, Scale-to-Zero, Pricing Clarity, Extra Tools) (6M), Justify the three project choices from <code>E3.1</code> (student hackathon, spiky GCP API, flat-budget startup) (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Define Software as a Service (SaaS), clarify how it differs from PaaS (including the syllabus typo), and discuss its benefits and vendor lock-in risks.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Full SaaS definition &amp; clear note on the syllabus &ldquo;SaaS (PaaS)&rdquo; typo (3M), Builder (PaaS) vs. Ready Software (SaaS) comparison (3M), Benefits (OpEx monthly billing, silent updates, instant browser login) vs. long-term cost and vendor lock-in risks (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Explain the three SaaS Multi-Customer Database Designs (Silo, Bridge, Pool with Row-Level Security) with a diagram and cost/privacy trade-offs.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Why SaaS shares resources across customers (2M), Draw <strong>Fig 4.1 Silo / Bridge / Pool Diagram</strong> (3M), Compare Silo separate databases, Bridge shared server with separate schemas, and Pool shared tables with <code>tenant_id</code> + database <code>RLS</code> locks (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M &mdash; Numerical): Compare SaaS Silo vs. Shared Pool database costs across 1,000 business customers and compute unit cost savings.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Solve <code>E4.1</code> showing <code>1,000 &times; USD 40 = USD 40,000/mo</code> vs. shared <code>USD 4,200/mo</code> (<code>USD 4.20/tenant</code>) for an <code>89.5%</code> cost drop (6M), Explain noisy-neighbor slowdown limits and mandatory Row-Level Security (RLS) safety checks (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Classify and compare the four Cloud Web Service styles: SOAP/WSDL, REST/OpenAPI, GraphQL, and gRPC (HTTP/2 + Protobuf).</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Definition of Cloud Web Services (2M), Comparison table covering Message Format, Transport, Contract File (WSDL/OpenAPI/SDL/.proto), Browser Cacheability, and Best Use Case (5M), Explain how GraphQL stops over/under-fetching and why gRPC HTTP/2 binary frames run faster (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M): Explain the design and front-door duties of a Managed Cloud API Gateway (AWS API Gateway, Apigee, Azure APIM) with a neat diagram.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 5.1 Cloud API Gateway Diagram</strong> (3M), Four core gateway jobs (HTTPS + JWT/OAuth2 checks, Token-Bucket HTTP 429 rate limits, Response Caching + SOAP-to-REST conversion, Canary splits &amp; usage billing counters) (7M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M &mdash; Numerical): Compute daily network traffic for 10 million API calls comparing SOAP XML (1,200 B), REST JSON (450 B), and gRPC Protobuf (110 B).</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Solve <code>E5.1</code> showing <code>12.0 GB/day</code> XML, <code>4.5 GB/day</code> JSON, and <code>1.1 GB/day</code> gRPC (6M), Compute <code>90.83%</code> reduction vs. XML and <code>75.56%</code> vs. JSON, plus explain lower egress fees and CPU savings (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M): Explain why temporary container disks (ephemeral filesystems) break old stateful apps during auto-scaling and design a 12-Factor fix.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Why container restarts and load balancing wipe local uploads and split user sessions across servers (4M), 12-Factor external storage design placing User Files &rarr; Cloud Object Storage (S3/Spaces), Login Sessions &rarr; Managed Redis, App Data &rarr; Managed Postgres, and Logs &rarr; stdout streams (6M).</li></ul></details>
           </article>
 
           <!-- ==============================================================
@@ -1183,7 +1183,7 @@
               <div>
                 <h2 style="margin:0;">Part 9: Unit 4 Comprehensive Exam Quiz</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  25 conceptual MCQs + 8 fresh verified quantitative numericals = 33 questions (hidden until clicked).
+                  25 concept multiple-choice questions + 8 numerical problems = 33 questions (revealed after clicking start).
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -1193,7 +1193,7 @@
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:58ch; margin:0 auto 1rem;">
-                Test mastery across PaaS Architecture, SOA &amp; ESB vs. Microservices, 12-Factor Lifecycle, PaaS Pricing, Google App Engine, PythonAnywhere, DigitalOcean, SaaS Multi-Tenancy (Silo/Bridge/Pool), and Cloud Web Services (SOAP/REST/GraphQL/gRPC/API Gateways).
+                Check understanding across PaaS Architecture, SOA &amp; ESB vs. Microservices, App Rollouts, PaaS Billing, Google App Engine, PythonAnywhere, DigitalOcean, SaaS Multi-Customer Databases (Silo/Bridge/Pool), and Cloud Web Services (SOAP/REST/GraphQL/gRPC/API Gateways).
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
                 Start Unit 4 Quiz (33 Questions)

@@ -490,7 +490,7 @@
             <span class="unit-label">CLOUD COMPUTING (IT) &bull; SELF-CONTAINED ONE-GO EXAM PLAYBOOK</span>
             <h1>Cloud Computing Complete Syllabus Summary (Units 1 to 5)</h1>
             <p>
-              Designed for thorough, uninterrupted pre-exam reading&mdash;even on a first pass. Every syllabus topic is laid out cleanly in rapid bullet points covering full formal definitions, internal mechanisms, architectural tradeoffs, compact exam diagrams, and solved quantitative templates so any 10-mark question can be constructed directly from this single page.
+              Built for clear pre-exam reading, even on a student&rsquo;s very first pass. Every topic starts in plain English and places bold official exam keywords right beside the intuition, supported by 16 diagrams, 20 comparison tables, 12 solved formulas, and 15 recall checks.
             </p>
             <div class="quick-jump">
               <a class="jump-chip" href="#sum-overview">Formulas</a>
@@ -522,7 +522,11 @@
             </div>
 
             <ul>
-              <li><strong>How the 5 Units Connect Bottom-Up:</strong> <strong>Unit 1</strong> introduces distributed trends, cloud evolution, business economics, the 5-layer cloud stack, and 7-Rs migration &rarr; <strong>Unit 2</strong> classifies Cloud vs. Cluster/Grid, service/deployment models, AWS/GCP/Azure, and Open Standards &rarr; <strong>Unit 3</strong> opens the IaaS hardware layer (hypervisors, rings, live migration, VPC/thin provisioning, Block/File/Object storage, Erasure Coding) &rarr; <strong>Unit 4</strong> moves up to PaaS/SOA, GAE/PythonAnywhere/DigitalOcean, SaaS Multi-Tenancy, and Cloud Web Services/Gateways &rarr; <strong>Unit 5</strong> governs production fleets via SLAs, FinOps accounting, hyperscale economics, data observability, Private vs. Public break-even, Zero-Trust security, and Green Cloud sustainability.</li>
+              <li><strong>Unit 1 &mdash; Foundations &amp; Migration:</strong> Shows how multi-computer models evolved into cloud computing. Explains why companies replace upfront server buying (<strong>CapEx</strong>) with monthly utility bills (<strong>OpEx</strong>), how the <strong>5-layer cloud stack</strong> works, and how teams migrate old apps using the <strong>7 Rs</strong>.</li>
+              <li><strong>Unit 2 &mdash; Models, Providers &amp; Standards:</strong> Separates distributed systems, clusters, grids, and commercial clouds. Covers the five <strong>NIST characteristics</strong>, service layers (<code>IaaS</code>, <code>PaaS</code>, <code>FaaS</code>, <code>SaaS</code>), deployment choices, top cloud providers, and <strong>open standards</strong> that prevent lock-in.</li>
+              <li><strong>Unit 3 &mdash; Inside IaaS &amp; Storage:</strong> Opens the hardware layer to show how <strong>hypervisors</strong> and <strong>containers</strong> share physical machines safely. Explains automated server setup, <strong>Block</strong>, <strong>File</strong>, and <strong>Object storage</strong>, and space-saving <strong>Erasure Coding</strong>.</li>
+              <li><strong>Unit 4 &mdash; Platforms, Services &amp; APIs:</strong> Moves up to developer platforms (<code>PaaS</code>), <strong>SOA</strong> vs. <strong>Microservices</strong>, and popular hosts (Google App Engine, PythonAnywhere, DigitalOcean). Also covers multi-tenant <strong>SaaS</strong> databases and web APIs (<code>SOAP</code>, <code>REST</code>, <code>GraphQL</code>, <code>gRPC</code>).</li>
+              <li><strong>Unit 5 &mdash; Operations, Cost, Trust &amp; Green Cloud:</strong> Explains how teams run live systems using <strong>SLAs</strong>, cost control (<strong>FinOps</strong>), hyperscale savings, and observability. Concludes with Private vs. Public break-even math, <strong>Zero-Trust security</strong>, and <strong>Green Cloud</strong> energy metrics.</li>
             </ul>
 
             <div class="metric-block">
@@ -550,46 +554,46 @@
 
             <h3>1. Recent Trends in Computing</h3>
             <ul>
-              <li><strong>Parallel Computing:</strong> Multiple CPU/GPU cores share synchronized memory inside one chassis to solve tightly coupled loops via OpenMP/MPI.</li>
-              <li><strong>Distributed Computing:</strong> Independent computers linked via IP messages cooperate on fault-tolerant tasks with no shared physical clock or RAM (CAP tradeoffs).</li>
-              <li><strong>Cluster Computing:</strong> Homogeneous LAN-connected rack nodes administered uniformly under one scheduler for tight High-Performance Computing (HPC) or HA failover.</li>
-              <li><strong>Grid Computing:</strong> Geographically scattered, loosely coupled, multi-organization heterogeneous computers pooling spare CPU cycles for massive scientific batches (SETI@home, CERN LCG).</li>
-              <li><strong>Utility Computing:</strong> Treating compute power cleanly as a metered pay-per-use public utility (billing per second/GB just like metered grid electricity).</li>
-              <li><strong>Virtualization &amp; Containers / Microservices:</strong> Hypervisors slice hardware into multi-tenant OS VMs; OS Containers (Linux Namespaces + cgroups) package isolated app dependencies sharing one host kernel for independent microservices.</li>
-              <li><strong>Edge / Fog &amp; Serverless Computing:</strong> Edge/Fog places intermediate compute directly near IoT sensors/cellular towers slashing 50+ ms WAN round-trips; Serverless (<code>FaaS</code>) executes stateless event handlers billed strictly per millisecond of active execution.</li>
-              <li><strong>Green Computing:</strong> Maximizing useful work per watt (<code>PUE</code> reduction, statistical consolidation, ARM silicon, and renewable procurement).</li>
+              <li><strong>Parallel Computing:</strong> Multiple CPU or GPU cores inside one machine share the same fast memory (<code>RAM</code>). They split one heavy math problem using tools like <code>OpenMP</code> or <code>MPI</code> (<strong>shared-memory parallelism</strong>).</li>
+              <li><strong>Distributed Computing:</strong> Separate computers connected over a network cooperate on one shared job. Each computer keeps its own memory and clock, so teams must handle network delays and machine crashes (<strong>fault tolerance</strong> and <strong>CAP theorem</strong> tradeoffs).</li>
+              <li><strong>Cluster Computing:</strong> Identical servers sit in one local room on a high-speed network (<code>LAN</code>) under one shared scheduler. Teams use clusters for heavy science math (<strong>High-Performance Computing / HPC</strong>) or automatic backup failover (<strong>High Availability / HA</strong>).</li>
+              <li><strong>Grid Computing:</strong> Different kinds of computers across universities or labs pool spare CPU time over the internet (<code>WAN</code>). Projects like SETI@home and CERN batch-process massive research jobs across <strong>federated virtual organizations</strong>.</li>
+              <li><strong>Utility Computing:</strong> Computing power is sold like electricity on a meter. Customers pay only for the exact CPU hours and storage gigabytes they use (<strong>metered pay-per-use</strong>).</li>
+              <li><strong>Virtualization &amp; Containers / Microservices:</strong> <strong>Hypervisors</strong> divide one physical server into isolated <strong>Virtual Machines (VMs)</strong> with separate operating systems. <strong>OS Containers</strong> (<code>Docker</code>) share one host OS kernel using Linux <code>Namespaces</code> (separate views) and <code>cgroups</code> (CPU/RAM caps) to run fast <strong>microservices</strong>.</li>
+              <li><strong>Edge / Fog &amp; Serverless Computing:</strong> <strong>Edge / Fog Computing</strong> places small servers near IoT sensors or cell towers to avoid 50+ ms internet round-trips. <strong>Serverless (<code>FaaS</code>)</strong> runs short code handlers only when triggered by an event, billing per millisecond with zero idle cost.</li>
+              <li><strong>Green Computing:</strong> Aims to produce more useful computing work per watt of electricity. Teams cut energy waste through better cooling (lower <code>PUE</code>), server sharing, low-power <code>ARM</code> chips, and renewable power.</li>
             </ul>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Computing Trend</th><th>Coupling &amp; Hardware</th><th>Primary Optimization</th><th>Operational Abstraction</th></tr></thead>
+                <thead><tr><th>Computing Trend</th><th>How Machines Connect</th><th>Main Goal</th><th>How Teams Manage It</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Cluster Computing</strong></td><td>Homogeneous nodes on local high-speed LAN</td><td>High Availability &amp; unified parallel HPC jobs</td><td>Manual cluster scheduler management</td></tr>
-                  <tr><td><strong>Grid Computing</strong></td><td>Heterogeneous nodes across multiple WAN domains</td><td>Batch scientific throughput from idle cycles</td><td>Middleware-coordinated virtual organizations</td></tr>
-                  <tr><td><strong>Utility / Cloud</strong></td><td>Elastic pooled datacenter hardware</td><td>On-demand scale, SLA reliability &amp; metered billing</td><td>Hypervisor / Managed API control plane</td></tr>
-                  <tr><td><strong>Containerization</strong></td><td>Shared OS kernel namespaces + cgroups</td><td>High density, immutable CI/CD portability</td><td>Container orchestrators (Kubernetes)</td></tr>
-                  <tr><td><strong>Edge / Fog Computing</strong></td><td>Dispersed regional gateways &amp; local nodes</td><td>Minimal latency &amp; reduced WAN backhaul traffic</td><td>Local filtering synced to central cloud</td></tr>
-                  <tr><td><strong>Serverless (<code>FaaS</code>)</strong></td><td>Multi-tenant ephemeral micro-VMs</td><td>Zero idle billing &amp; instant event scaling</td><td>Event triggers only (no OS management)</td></tr>
+                  <tr><td><strong>Cluster Computing</strong></td><td>Identical servers on one fast local network (<code>LAN</code>)</td><td>High Availability and unified parallel <code>HPC</code> jobs</td><td>One central cluster job scheduler</td></tr>
+                  <tr><td><strong>Grid Computing</strong></td><td>Mixed computers across many organizations over <code>WAN</code></td><td>Harvesting idle CPU cycles for big science batches</td><td>Shared grid middleware across partner sites</td></tr>
+                  <tr><td><strong>Utility / Cloud</strong></td><td>Pooled datacenter hardware shared via virtualization</td><td>Instant scaling, high uptime (<code>SLA</code>), and metered bills</td><td>Self-service web portal and automated <code>APIs</code></td></tr>
+                  <tr><td><strong>Containerization</strong></td><td>Isolated apps sharing one host OS kernel</td><td>Packing more apps per host with easy portability</td><td>Container orchestrators such as <code>Kubernetes</code></td></tr>
+                  <tr><td><strong>Edge / Fog Computing</strong></td><td>Local gateways and mini-servers near user devices</td><td>Ultra-low response delay and less internet traffic</td><td>Local filtering synced back to central clouds</td></tr>
+                  <tr><td><strong>Serverless (<code>FaaS</code>)</strong></td><td>Short-lived micro-VMs woken only per request</td><td>Zero cost while idle and instant traffic bursts</td><td>Event triggers only (provider handles all servers)</td></tr>
                 </tbody>
               </table>
             </div>
 
             <h3>2. History &amp; Evolution of Cloud Computing</h3>
             <ul>
-              <li><strong>1961 (Utility Concept):</strong> John McCarthy proposes computing organized as a public utility.</li>
-              <li><strong>1972 (IBM VM/370):</strong> Earliest Type-1 virtual machine mainframe operating system running isolated logical machines concurrently.</li>
-              <li><strong>1990s (VPNs &amp; Overcapacity):</strong> Telecom operators pioneer Virtual Private Networks; dot-com boom builds excess fiber/datacenter capacity waiting for multi-tenant orchestration.</li>
-              <li><strong>1999 (Salesforce SaaS):</strong> Delivers commercial enterprise CRM directly over HTTPS web browsers without customer CD installations.</li>
-              <li><strong>2006&ndash;2011 (Modern Public Cloud + NIST):</strong> Amazon launches S3 (blob storage) and EC2 (elastic VMs) in 2006, Google releases App Engine PaaS (2008), Microsoft launches Azure (2010), and NIST publishes SP 800-145 defining the five essential cloud characteristics (2011).</li>
-              <li><strong>2013&ndash;Present (Cloud-Native &amp; AI Clusters):</strong> Docker containers (2013), Kubernetes (2014), AWS Lambda Serverless (2014), and specialized multi-megawatt cloud GPU factories for foundation AI models.</li>
+              <li><strong>1961 (Utility Concept):</strong> Computer scientist John McCarthy predicts that computing will one day be sold like a public utility.</li>
+              <li><strong>1972 (IBM VM/370):</strong> IBM releases an early <strong>Type-1 virtual machine</strong> mainframe OS that runs multiple isolated operating systems simultaneously.</li>
+              <li><strong>1990s (VPNs &amp; Fiber Boom):</strong> Telecom carriers introduce <strong>Virtual Private Networks (VPNs)</strong> for secure shared lines. Massive fiber-optic building leaves surplus bandwidth ready for online services.</li>
+              <li><strong>1999 (Salesforce SaaS):</strong> Salesforce delivers business CRM software straight through a web browser (<code>HTTPS</code>), ending physical software CD installs.</li>
+              <li><strong>2006&ndash;2011 (Modern Public Cloud + NIST):</strong> Amazon launches <strong>S3</strong> (storage) and <strong>EC2</strong> (virtual servers) in 2006. Google adds <strong>App Engine</strong> (2008), Microsoft launches <strong>Azure</strong> (2010), and <strong>NIST SP 800-145</strong> defines cloud computing in 2011.</li>
+              <li><strong>2013&ndash;Present (Cloud-Native &amp; AI Clusters):</strong> <strong>Docker</strong> (2013), <strong>Kubernetes</strong> (2014), and <strong>AWS Lambda</strong> (2014) standardize containers and serverless code. Today, cloud providers also run huge <strong>GPU clusters</strong> for training AI models.</li>
             </ul>
 
             <h3>3. Business Drivers for Cloud Adoption</h3>
             <ul>
-              <li><strong>CapEx to OpEx Conversion:</strong> Eliminates heavy upfront server room, cooling, and 3-to-5-year hardware depreciation capital expenditures cleanly into variable pay-per-use operational bills tied to active usage.</li>
-              <li><strong>Eliminating Over-Provisioning &amp; Under-Provisioning:</strong> Traditional fixed peaks leave ~70% expensive capacity idle off-peak (waste) yet drop angry shoppers during sudden viral spikes (lost revenue); elastic auto-scaling tracks real demand tightly.</li>
-              <li><strong>Economies of Scale, Global Reach &amp; Time-to-Market:</strong> Startup teams provision worldwide production environments across 30+ global regions in minutes via APIs instead of negotiating hardware vendor purchase orders for months.</li>
-              <li><strong>Disaster Recovery (DR):</strong> Asynchronous cross-region backups and Multi-AZ automated failovers shrink enterprise Recovery Time Objectives (<code>RTO</code>) without maintaining idle duplicate private datacenters.</li>
+              <li><strong>CapEx to OpEx Conversion:</strong> Buying servers, racks, and cooling requires large upfront cash (<strong>Capital Expenditure / CapEx</strong>) that ages out over 3&ndash;5 years. Cloud shifts this into a flexible monthly utility bill (<strong>Operational Expenditure / OpEx</strong>) tied to actual usage.</li>
+              <li><strong>Fixing Over-Provisioning &amp; Under-Provisioning:</strong> Buying fixed servers for worst-case peaks leaves ~70% of capacity idle on quiet days (<strong>over-provisioning</strong> waste). Yet sudden viral spikes past that limit crash the site (<strong>under-provisioning</strong>), whereas cloud <strong>elastic auto-scaling</strong> adjusts capacity automatically.</li>
+              <li><strong>Global Reach &amp; Faster Launches (Time-to-Market):</strong> Small teams launch production apps across 30+ global regions in minutes via APIs. Previously, teams waited weeks or months for hardware quotes, shipping, and cabling.</li>
+              <li><strong>Disaster Recovery (DR):</strong> Copying backups across regions and running across multiple <strong>Availability Zones (AZs)</strong> keeps apps alive during local failures. Companies meet strict <strong>Recovery Time Objectives (<code>RTO</code>)</strong> without maintaining empty backup datacenters.</li>
             </ul>
 
             <div class="diagram-row">
@@ -611,7 +615,7 @@
                   <text x="476" y="73" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Elastic Auto-Scale (OpEx)</text>
                   <text x="325" y="23" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Demand Spike &gt; Fixed = Dropped Requests</text>
                 </svg>
-                <div class="diagram-caption">Fig S1a &mdash; Static capacity waste (over-provisioning) &amp; outage drops (under-provisioning) vs. elastic curve.</div>
+                <div class="diagram-caption">Fig S1a &mdash; Fixed hardware wastes paid idle capacity (over-provisioning) and crashes on traffic peaks (under-provisioning), while elastic cloud tracks real demand.</div>
               </div>
 
               <div class="diagram">
@@ -648,14 +652,23 @@
                   <text x="684" y="109" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Billing</text>
                   <text x="684" y="126" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Privacy</text>
                 </svg>
-                <div class="diagram-caption">Fig S1b &mdash; NIST SP 500-292 Cloud Reference Architecture connecting all 5 standardized actors.</div>
+                <div class="diagram-caption">Fig S1b &mdash; The NIST SP 500-292 Reference Architecture showing how all five official cloud roles interact.</div>
               </div>
             </div>
 
             <h3>4. Cloud Computing Architecture, Layered Stack &amp; Traditional Comparison</h3>
             <ul>
-              <li><strong>NIST Formal Definition &amp; 5 Actors:</strong> On-demand network access to a shared pool of configurable computing resources provisioned/released rapidly with minimal management effort; core actors are <strong>Cloud Consumer</strong>, <strong>Cloud Provider</strong>, <strong>Cloud Auditor</strong> (independent security/compliance verifier), <strong>Cloud Broker</strong> (intermediary aggregator/arbitrageur), and <strong>Cloud Carrier</strong> (telecom ISP transport).</li>
-              <li><strong>5-Layer Cloud Stack (+ Cross-Cutting Plane):</strong> (1) Physical Hardware Facility (rack, UPS, cooling, GPUs) &rarr; (2) Virtualization Layer (hypervisors, sdn, thin SAN) &rarr; (3) IaaS Control Plane (VM/block/VPC APIs) &rarr; (4) PaaS Runtime Layer (containers, buildpacks, queues, managed SQL) &rarr; (5) SaaS Application Layer (multi-tenant UIs, RBAC), guarded vertically by the <strong>Cross-Cutting Management &amp; Security Plane</strong> (IAM, KMS, Billing, Monitoring).</li>
+              <li><strong>NIST Formal Definition &amp; 5 Actors:</strong> <strong>NIST</strong> defines cloud computing as on-demand network access to shared resources provisioned quickly with minimal effort. The 5 official actors are <strong>Cloud Consumer</strong> (uses services), <strong>Cloud Provider</strong> (runs clouds), <strong>Cloud Auditor</strong> (checks compliance), <strong>Cloud Broker</strong> (helps pick or bundle providers), and <strong>Cloud Carrier</strong> (network ISP).</li>
+              <li><strong>5-Layer Cloud Stack (+ Cross-Cutting Governance Plane):</strong>
+                <ul>
+                  <li><strong>1. Physical Facility:</strong> Datacenter buildings, bare-metal racks, backup batteries (<code>UPS</code>), cooling, and GPUs.</li>
+                  <li><strong>2. Virtualization Layer:</strong> <strong>Hypervisors</strong> and software-defined networks (<code>SDN</code>) slicing hardware into virtual pools.</li>
+                  <li><strong>3. IaaS Control Plane:</strong> Self-service APIs that create virtual servers, virtual disks, and private networks (<code>VPC</code>).</li>
+                  <li><strong>4. PaaS Runtime Layer:</strong> Managed developer tools including containers, buildpacks, queues, and managed <code>SQL</code> databases.</li>
+                  <li><strong>5. SaaS Application Layer:</strong> Ready-to-use multi-user software accessed in a browser with role-based permissions (<code>RBAC</code>).</li>
+                  <li><strong>Cross-Cutting Management &amp; Security Plane:</strong> Runs vertically beside all five layers for login control (<code>IAM</code>), encryption keys (<code>KMS</code>), billing, and monitoring.</li>
+                </ul>
+              </li>
             </ul>
 
             <div class="diagram">
@@ -688,30 +701,31 @@
                 <text x="678" y="142" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">IaaS: OS + App</text>
                 <text x="678" y="156" text-anchor="middle" font-size="7.5" fill="#475569">(Vendor: Host + Disk)</text>
               </svg>
-              <div class="diagram-caption">Fig S1 (Unit 1 Memory Diagram) &mdash; 5-Layer Cloud Stack, Cross-Cutting Plane &amp; Shared Responsibility shifts.</div>
+              <div class="diagram-caption">Fig S1 (Unit 1 Memory Diagram) &mdash; The 5-Layer Cloud Stack, Cross-Cutting Governance Plane, and how customer duties shrink from IaaS to SaaS.</div>
             </div>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Comparison Dimension</th><th>Traditional On-Premises Computing</th><th>Cloud Computing Architecture</th></tr></thead>
+                <thead><tr><th>Comparison Area</th><th>Traditional On-Premises Setup</th><th>Cloud Computing Architecture</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Architectural Coupling</strong></td><td>Tight hardware-to-OS-to-app silos per physical box</td><td>Loose software-defined abstraction across pooled hardware</td></tr>
-                  <tr><td><strong>Cost Structure</strong></td><td>Heavy upfront CapEx (3&ndash;5 yr hardware depreciation)</td><td>Usage-metered variable OpEx billed per hour/second/GB</td></tr>
-                  <tr><td><strong>Scalability &amp; Speed</strong></td><td>Vertical upgrade or weeks/months of hardware procurement</td><td>Rapid horizontal elasticity automated via API in seconds</td></tr>
-                  <tr><td><strong>Average Utilization</strong></td><td>Low (~10&ndash;20%) due to fixed worst-case peak sizing</td><td>High (~60&ndash;80%+) via dynamic multi-tenant pooling</td></tr>
-                  <tr><td><strong>Multi-Tenancy</strong></td><td>Single-organization isolated dedicated infrastructure</td><td>Secure logical tenant isolation sharing underlying hosts</td></tr>
-                  <tr><td><strong>Maintenance &amp; Patching</strong></td><td>100% customer IT staff (HVAC, drives, BIOS, OS, apps)</td><td>Shared responsibility; provider manages facilities &amp; hardware</td></tr>
-                  <tr><td><strong>Fault Tolerance &amp; DR</strong></td><td>Expensive manual RAID + secondary standby datacenter</td><td>Built-in multi-AZ replication, automated failover &amp; snapshots</td></tr>
-                  <tr><td><strong>Location &amp; Network</strong></td><td>Bound to local LAN/office perimeter; low local latency</td><td>Global internet/carrier access; relies critically on WAN links</td></tr>
-                  <tr><td><strong>Security Governance</strong></td><td>Full physical perimeter control; complex compliance audits</td><td>IAM, encryption &amp; provider certifications (with misconfig risk)</td></tr>
+                  <tr><td><strong>Hardware Coupling</strong></td><td>Apps tied directly to fixed physical server boxes</td><td>Software layer abstracts pooled virtual hardware</td></tr>
+                  <tr><td><strong>Cost Structure</strong></td><td>Large upfront <strong>CapEx</strong> losing value over 3&ndash;5 years</td><td>Pay-per-use <strong>OpEx</strong> billed per second or GB</td></tr>
+                  <tr><td><strong>Scaling Speed</strong></td><td>Weeks or months to buy, ship, and wire servers</td><td>Automated <code>API</code> scaling adds servers in seconds</td></tr>
+                  <tr><td><strong>Average Utilization</strong></td><td>Low (~10&ndash;20%) because servers are sized for rare peaks</td><td>High (~60&ndash;80%+) by sharing pooled hardware across users</td></tr>
+                  <tr><td><strong>Customer Isolation</strong></td><td>Dedicated single-company hardware inside one office</td><td>Strong logical <strong>multi-tenancy</strong> sharing host racks safely</td></tr>
+                  <tr><td><strong>Maintenance Duties</strong></td><td>Company IT manages everything (cooling, drives, OS, apps)</td><td><strong>Shared Responsibility</strong>; provider handles buildings and hardware</td></tr>
+                  <tr><td><strong>Disaster Recovery</strong></td><td>Expensive manual <code>RAID</code> and idle second datacenter</td><td>Built-in <strong>Multi-AZ</strong> copies, snapshots, and fast failover</td></tr>
+                  <tr><td><strong>Network Access</strong></td><td>Bound to local office <code>LAN</code> with low local delay</td><td>Accessible globally, though dependent on internet links</td></tr>
+                  <tr><td><strong>Security Controls</strong></td><td>Full physical lock-and-key control over server rooms</td><td>Strong <code>IAM</code> and encryption, though misconfigurations risk leaks</td></tr>
                 </tbody>
               </table>
             </div>
 
             <h3>5. Migration to Cloud: 7 Rs Strategies, Phases &amp; Strangler Fig</h3>
             <ul>
-              <li><strong>5 Migration Lifecycle Phases:</strong> Assess (inventory dependencies &amp; TCO) &rarr; Mobilize (landing zone VPC, IAM baselines) &rarr; Migrate/Modernize &rarr; Cutover (DNS switch) &rarr; Optimize (rightsize &amp; cloud-native tuning).</li>
-              <li><strong>Zero-Downtime Incremental Patterns:</strong> <strong>Strangler Fig Pattern</strong> places an API proxy ahead of legacy monoliths to peel modules onto microservices incrementally; <strong>Online Change-Data-Capture (<code>CDC</code>)</strong> syncs deltas seamlessly prior to DNS cutover vs. <strong>Offline Physical Shuttle</strong> (Snowball) when WAN bandwidth lags behind tens of terabytes.</li>
+              <li><strong>5 Migration Lifecycle Phases:</strong> Teams follow five clean stages: <strong>1. Assess</strong> (map app dependencies and total cost) &rarr; <strong>2. Mobilize</strong> (build a secure cloud landing zone with <code>VPC</code> and <code>IAM</code>) &rarr; <strong>3. Migrate</strong> (transfer data and apps) &rarr; <strong>4. Cutover</strong> (switch live traffic via <code>DNS</code>) &rarr; <strong>5. Optimize</strong> (shrink oversized VMs to cut bills).</li>
+              <li><strong>Strangler Fig Pattern (Zero-Downtime Upgrade):</strong> Instead of rewriting an entire legacy app at once, teams place a routing proxy in front of the old <strong>monolith</strong>. One feature at a time (such as <code>/auth</code> or <code>/pay</code>) moves to cloud <strong>microservices</strong> until the old app can be turned off safely.</li>
+              <li><strong>Online CDC vs. Offline Physical Transfer:</strong> For active databases, <strong>Change Data Capture (<code>CDC</code>)</strong> streams live edits continuously before cutover so zero transactions are lost. When moving tens of terabytes over a slow internet line, teams copy data onto encrypted appliances (such as <strong>AWS Snowball</strong>) and ship them physically.</li>
             </ul>
 
             <div class="diagram">
@@ -737,32 +751,32 @@
                 <line x1="394" y1="166" x2="478" y2="174" stroke="#64748b" stroke-width="1.6"/>
                 <rect x="480" y="158" width="236" height="30" rx="5" fill="#e2e8f0" stroke="#64748b"/><text x="598" y="177" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Shrinking On-Prem Monolith (remaining)</text>
               </svg>
-              <div class="diagram-caption">Fig S1c &mdash; Structured 5-Phase Cloud Migration workflow paired with incremental Strangler Fig API cutover.</div>
+              <div class="diagram-caption">Fig S1c &mdash; The 5-Phase Cloud Migration workflow paired with the gradual Strangler Fig traffic switch.</div>
             </div>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Strategy (&ldquo;R&rdquo;)</th><th>Technical Mechanism</th><th>Effort &amp; Speed</th><th>Best Use Case</th></tr></thead>
+                <thead><tr><th>Strategy (&ldquo;R&rdquo;)</th><th>How It Works</th><th>Effort &amp; Speed</th><th>Best Use Case</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>1. Rehost</strong> (Lift-and-Shift)</td><td>Image VMs directly onto cloud IaaS instances with zero code modifications</td><td>Low effort / Fastest</td><td>Urgent datacenter lease expiration or quick exit</td></tr>
-                  <tr><td><strong>2. Replatform</strong> (Lift-Tinker-Shift)</td><td>Swap self-hosted DBs/middleware cleanly to Managed RDS/PaaS without rewriting core app</td><td>Moderate effort</td><td>Gaining managed backups &amp; patching without full rewrite</td></tr>
-                  <tr><td><strong>3. Repurchase</strong> (Drop-and-Shop)</td><td>Decommission custom in-house app completely and subscribe to commercial SaaS software</td><td>Fast procurement</td><td>Replacing aging custom CRM, email, or ticketing tools</td></tr>
-                  <tr><td><strong>4. Refactor / Re-architect</strong></td><td>Redesign monoliths cleanly into cloud-native microservices, containers, &amp; serverless APIs</td><td>Highest cost &amp; time</td><td>Core high-growth apps needing massive auto-scale &amp; agility</td></tr>
-                  <tr><td><strong>5. Relocate</strong></td><td>Shift hypervisor workloads cleanly onto cloud parity (e.g., VMware on-prem &rarr; VMware Cloud)</td><td>Very low downtime</td><td>Moving large VMware estates rapidly retaining IPs</td></tr>
-                  <tr><td><strong>6. Retire</strong></td><td>Shut down obsolete, duplicate, or unused shadow IT applications (~10&ndash;20% of workloads)</td><td>Zero migration</td><td>Immediate cost &amp; attack-surface reduction</td></tr>
-                  <tr><td><strong>7. Retain / Revisit</strong></td><td>Keep workloads on-premises due to latency physics, custom HW, or fresh depreciation</td><td>Deferred</td><td>Factory-floor PLC software or non-depreciated mainframes</td></tr>
+                  <tr><td><strong>1. Rehost</strong> (Lift-and-Shift)</td><td>Copies existing servers as VMs onto cloud <code>IaaS</code> with no code edits</td><td>Low effort / Fastest</td><td>Urgent datacenter lease expiry or fast exit</td></tr>
+                  <tr><td><strong>2. Replatform</strong> (Lift-Tinker-Shift)</td><td>Moves self-hosted databases to managed cloud services without rewriting core app code</td><td>Moderate effort</td><td>Gaining automatic backups and patches quickly</td></tr>
+                  <tr><td><strong>3. Repurchase</strong> (Drop-and-Shop)</td><td>Retires custom in-house software and buys a commercial <code>SaaS</code> subscription</td><td>Fast setup</td><td>Replacing old internal CRM, email, or ticketing tools</td></tr>
+                  <tr><td><strong>4. Refactor / Re-architect</strong></td><td>Rebuilds monolithic apps into cloud-native <strong>microservices</strong>, containers, or serverless functions</td><td>Highest cost &amp; time</td><td>Fast-growing core apps needing massive auto-scale</td></tr>
+                  <tr><td><strong>5. Relocate</strong></td><td>Moves hypervisor workloads straight to matching cloud hosts (e.g., VMware on-prem to VMware Cloud)</td><td>Very low downtime</td><td>Moving large VMware fleets while keeping network IPs</td></tr>
+                  <tr><td><strong>6. Retire</strong></td><td>Turns off outdated, duplicate, or unused shadow apps (~10&ndash;20% of old systems)</td><td>Zero migration</td><td>Immediate cost savings and smaller attack surface</td></tr>
+                  <tr><td><strong>7. Retain / Revisit</strong></td><td>Leaves workloads on-premises due to hardware rules, latency limits, or recent hardware spend</td><td>Deferred</td><td>Factory-floor machinery controllers or mainframes</td></tr>
                 </tbody>
               </table>
             </div>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Migration Risk</th><th>Root Cause</th><th>Engineering Mitigation</th></tr></thead>
+                <thead><tr><th>Migration Risk</th><th>Why It Happens</th><th>How Teams Prevent It</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Budget Overrun / Bill Shock</strong></td><td>Lift-and-shift retains oversized peak VMs 24/7 plus neglected snapshots/egress</td><td>Post-cutover right-sizing, Savings Plans, idle auto-shutdown &amp; budget alerts</td></tr>
-                  <tr><td><strong>Vendor Lock-In</strong></td><td>Tight reliance on proprietary provider queues, DB engines &amp; serverless hooks</td><td>Standardize in OCI containers (Kubernetes), Terraform IaC &amp; Postgres/Kafka APIs</td></tr>
-                  <tr><td><strong>Data Loss / Extended Downtime</strong></td><td>Saturating WAN links during multi-TB transfers without delta sync</td><td>Ship offline Snowball appliances for bulk + live WAL/CDC delta sync before cutover</td></tr>
-                  <tr><td><strong>Security Exposure</strong></td><td>Publicly exposing storage buckets or wildcard IAM policies during rushed setup</td><td>Build Landing Zone policies upfront, encrypt rest/transit &amp; enforce least privilege</td></tr>
+                  <tr><td><strong>Bill Shock</strong></td><td>Lift-and-shift keeps oversized VMs running 24/7 with forgotten snapshots and egress</td><td>Resize VMs after cutover, use Savings Plans, and set budget alerts</td></tr>
+                  <tr><td><strong>Vendor Lock-In</strong></td><td>App code depends heavily on one provider&rsquo;s proprietary queues or databases</td><td>Package apps in <code>OCI</code> containers (Kubernetes), <code>Terraform</code>, and open APIs</td></tr>
+                  <tr><td><strong>Data Loss / Downtime</strong></td><td>Multi-terabyte transfers overload slow internet links without live delta sync</td><td>Ship offline Snowball disks for bulk data plus live <code>CDC</code> sync before switch</td></tr>
+                  <tr><td><strong>Security Exposure</strong></td><td>Rushed setups accidentally leave storage buckets public or permissions too wide</td><td>Build secure Landing Zones upfront, encrypt data, and enforce least privilege</td></tr>
                 </tbody>
               </table>
             </div>
@@ -781,16 +795,19 @@
             </div>
 
             <h3>1. Cloud vs. Cluster vs. Grid Computing &amp; Distributed Computing</h3>
+            <ul>
+              <li><strong>How Distributed Computing Differs from Cloud:</strong> Every cloud is a distributed system because many networked machines run it together. However, <strong>Cloud Computing</strong> specifically adds <strong>virtualization</strong>, <strong>self-service APIs</strong>, <strong>multi-tenant resource sharing</strong>, and <strong>pay-per-use metering</strong>.</li>
+            </ul>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Comparison Criterion</th><th>Distributed Computing (General)</th><th>Cloud Computing</th></tr></thead>
+                <thead><tr><th>Comparison Point</th><th>Distributed Computing (General)</th><th>Cloud Computing</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Primary Objective</strong></td><td>Concurrency, fault tolerance &amp; parallel throughput across nodes</td><td>Scalable on-demand IT infrastructure/software as metered utility services</td></tr>
-                  <tr><td><strong>Resource Ownership</strong></td><td>Dedicated machines owned or leased explicitly by one project</td><td>Shared multi-tenant hyperscaler datacenter pools rented dynamically</td></tr>
-                  <tr><td><strong>Virtualization Mandate</strong></td><td>Optional (often bare-metal distributed clusters)</td><td>Core enabler (hypervisors/containers isolate independent customer tenants)</td></tr>
-                  <tr><td><strong>Provisioning &amp; Elasticity</strong></td><td>Manual or static cluster topology additions; slow scaling</td><td>Automated API self-service booting or terminating capacity in seconds</td></tr>
-                  <tr><td><strong>Economic &amp; Billing Model</strong></td><td>No intrinsic billing meter; fixed infrastructure budget</td><td>Granular usage-metered billing (CPU-sec, GB-mo, per-request)</td></tr>
-                  <tr><td><strong>Abstraction Exposed</strong></td><td>Low-level distributed primitives (sockets, MPI, Raft, sharding)</td><td>High-level XaaS abstractions (EC2 VMs, Managed DBs, Serverless, SaaS)</td></tr>
+                  <tr><td><strong>Main Goal</strong></td><td>Parallel speed and fault tolerance across networked computers</td><td>On-demand software and servers sold as a metered utility</td></tr>
+                  <tr><td><strong>Who Owns Hardware</strong></td><td>One project or company buys or leases dedicated machines</td><td>Commercial provider shares massive datacenter pools across tenants</td></tr>
+                  <tr><td><strong>Use of Virtualization</strong></td><td>Optional (many clusters run directly on bare-metal servers)</td><td>Required (hypervisors and containers separate customers safely)</td></tr>
+                  <tr><td><strong>Speed of Scaling</strong></td><td>Manual or slow hardware additions to a fixed cluster</td><td>Self-service <code>API</code> creates or deletes capacity within seconds</td></tr>
+                  <tr><td><strong>Billing Method</strong></td><td>No built-in billing meter; paid out of fixed project budgets</td><td>Tracks exact usage per CPU-second, GB-month, or request</td></tr>
+                  <tr><td><strong>What Developers See</strong></td><td>Low-level networking tools (sockets, <code>MPI</code>, consensus logs)</td><td>Ready building blocks (virtual machines, managed DBs, <code>SaaS</code>)</td></tr>
                 </tbody>
               </table>
             </div>
@@ -823,66 +840,82 @@
                 <rect x="540" y="126" width="184" height="28" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="632" y="144" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Pooled Hyperscale Infrastructure</text>
                 <text x="632" y="172" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">Elastic On-Demand Utility</text>
               </svg>
-              <div class="diagram-caption">Fig S2a &mdash; Structural topology differences comparing homogeneous Cluster LANs, WAN Grids, and Elastic Multi-Tenant Clouds.</div>
+              <div class="diagram-caption">Fig S2a &mdash; Comparing identical local Cluster nodes, mixed cross-organization Grids, and virtualized Multi-Tenant Clouds.</div>
             </div>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Dimension</th><th>Cluster Computing</th><th>Grid Computing</th><th>Cloud Computing</th></tr></thead>
+                <thead><tr><th>Comparison Area</th><th>Cluster Computing</th><th>Grid Computing</th><th>Cloud Computing</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Node Homogeneity</strong></td><td>Strictly homogeneous tightly matched racks</td><td>Heterogeneous computers across institutions</td><td>Virtualization pools heterogeneous hosts uniformly</td></tr>
-                  <tr><td><strong>Ownership</strong></td><td>Single organization / university lab</td><td>Federated multi-domain consortium (VO)</td><td>Commercial CSP selling metered multi-tenant capacity</td></tr>
-                  <tr><td><strong>Network Coupling</strong></td><td>Ultra-low-latency InfiniBand / 100G LAN</td><td>Loosely coupled WAN internet links</td><td>Software-Defined Multi-AZ optical WAN/Clos fabrics</td></tr>
-                  <tr><td><strong>Workload Profile</strong></td><td>Tightly coupled MPI scientific simulations</td><td>Embarrassingly parallel batch research jobs</td><td>Long-running elastic web apps, SaaS, DBs &amp; AI APIs</td></tr>
-                  <tr><td><strong>Elastic Self-Service</strong></td><td>Queue-based batch scheduler (Slurm)</td><td>Opportunistic cycle harvesting queue</td><td>On-demand instant API scaling in/out billed per second</td></tr>
+                  <tr><td><strong>Hardware Type</strong></td><td>Identical (<strong>homogeneous</strong>) server racks</td><td>Mixed (<strong>heterogeneous</strong>) computers across sites</td><td>Virtualization makes mixed hosts look uniform</td></tr>
+                  <tr><td><strong>Ownership</strong></td><td>Single company or university department</td><td>Partner consortium (<strong>Virtual Organization</strong>)</td><td>Commercial provider serving many paying tenants</td></tr>
+                  <tr><td><strong>Network Speed</strong></td><td>Ultra-fast local network (<code>100G LAN</code> / InfiniBand)</td><td>Slower wide-area internet links (<code>WAN</code>)</td><td>Redundant multi-zone datacenter optical networks</td></tr>
+                  <tr><td><strong>Typical Jobs</strong></td><td>Tightly coupled <code>MPI</code> science simulations</td><td>Large batch science tasks split into pieces</td><td>Elastic web apps, databases, <code>SaaS</code>, and AI <code>APIs</code></td></tr>
+                  <tr><td><strong>How Work Starts</strong></td><td>Batch job queue scheduler (e.g., Slurm)</td><td>Harvests spare idle cycles across labs</td><td>Instant self-service <code>API</code> billed per second</td></tr>
                 </tbody>
               </table>
             </div>
             <ul>
-              <li><strong>Amdahl&rsquo;s Law Parallel Bound:</strong> Speedup <code>S(P) = 1 / (s + (1 &minus; s) / P)</code>; even infinitely many nodes (<code>P &rarr; &infin;</code>) hit a hard parallel ceiling of <code>1 / s</code> set strictly by the unavoidable sequential fraction <code>s</code> (e.g., <code>s = 0.08</code> limits max possible speedup forever to <code>12.50&times;</code>!).</li>
+              <li><strong>Amdahl&rsquo;s Law Parallel Limit:</strong> A program&rsquo;s speedup across <code>P</code> servers is <code>S(P) = 1 / (s + (1 &minus; s) / P)</code>. Here <code>s</code> is the sequential code fraction that cannot run in parallel (such as a single database lock). Even with infinite servers, maximum speedup can never exceed <code>1 / s</code> (for example, <code>s = 0.08</code> caps speedup forever at <code>12.50&times;</code>).</li>
             </ul>
 
             <h3>2. NIST Characteristics, Properties &amp; Trade-Offs (Pros vs. Cons)</h3>
             <ul>
-              <li><strong>Five Essential NIST Characteristics:</strong> (1) <em>On-Demand Self-Service</em> (no human support tickets); (2) <em>Broad Network Access</em> (standard HTTPS across phones/laptops); (3) <em>Resource Pooling</em> (multi-tenant statistical multiplexing); (4) <em>Rapid Elasticity</em> (fast bi-directional scaling appearing unlimited); (5) <em>Measured Service</em> (transparent telemetry metering).</li>
-              <li><strong>Advantages vs. Disadvantages:</strong> Delivers CapEx elasticity, instant failover, global presence, and automatic patching&mdash;balanced against <strong>internet outage dependency</strong>, <strong>egress bandwidth bill shock</strong> (<code>USD 0.08&ndash;0.09/GB</code> outbound downloads), <strong>noisy-neighbor contention</strong>, and vendor API lock-in.</li>
+              <li><strong>Five Essential NIST Characteristics:</strong>
+                <ul>
+                  <li><strong>1. On-Demand Self-Service:</strong> Teams launch servers via a dashboard or API without waiting for human approval.</li>
+                  <li><strong>2. Broad Network Access:</strong> Apps and controls work over standard internet protocols (<code>HTTPS</code>) on phones, laptops, or desktops.</li>
+                  <li><strong>3. Resource Pooling:</strong> Providers share physical servers safely among many customers using <strong>multi-tenancy</strong> and <strong>statistical multiplexing</strong> (balancing unrelated traffic peaks).</li>
+                  <li><strong>4. Rapid Elasticity:</strong> Capacity expands or shrinks in seconds to match traffic, making resources feel limitless.</li>
+                  <li><strong>5. Measured Service:</strong> Built-in meters track exact CPU seconds, storage gigabytes, and data transfer for clear billing.</li>
+                </ul>
+              </li>
+              <li><strong>Key Benefits vs. Real Risks:</strong> Cloud removes upfront hardware costs, adds fast backup failover, and automates patching. However, teams must manage <strong>internet outage risk</strong>, <strong>data egress fees</strong> (<code>USD 0.08&ndash;0.09/GB</code> for outbound downloads), <strong>noisy-neighbor slowdowns</strong>, and vendor lock-in.</li>
             </ul>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Advantages (Pros)</th><th>Disadvantages &amp; Limitations (Cons)</th></tr></thead>
+                <thead><tr><th>Advantages (Pros)</th><th>Disadvantages &amp; Risks (Cons)</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Elimination of Upfront CapEx:</strong> Starts immediately via metered OpEx billing matching actual growth.</td><td><strong>Variable Bill Shock &amp; Data Egress Fees:</strong> Unchecked auto-scaling or heavy public downloads trigger unexpected invoices.</td></tr>
-                  <tr><td><strong>Rapid Elasticity &amp; High Utilization:</strong> Scales capacity dynamically during spikes and releases idle hosts instantly.</td><td><strong>Vendor Lock-In:</strong> Proprietary cloud DBs, event buses, and IAM roles make cross-cloud migration costly.</td></tr>
-                  <tr><td><strong>High Availability &amp; Global Reach:</strong> Deploys redundant endpoints globally across isolated AZs in minutes.</td><td><strong>Strict Internet / WAN Dependency:</strong> WAN or backbone outages immediately interrupt cloud access.</td></tr>
-                  <tr><td><strong>Automatic OS/Security Patching:</strong> Shifts facility HVAC, drive swaps &amp; firmware upkeep to hyperscale teams.</td><td><strong>Noisy-Neighbor Contention:</strong> Co-located tenants on shared hosts compete for disk/net input/output unless isolated.</td></tr>
+                  <tr><td><strong>No Upfront Hardware Buying:</strong> Starts quickly with pay-per-use <strong>OpEx</strong> bills matching real usage.</td><td><strong>Unexpected Bill Shock:</strong> Uncapped auto-scaling or heavy outbound <strong>egress</strong> downloads inflate invoices.</td></tr>
+                  <tr><td><strong>Rapid Elasticity:</strong> Adds servers for traffic spikes and releases idle machines automatically.</td><td><strong>Vendor Lock-In:</strong> Relying on provider-specific queues or databases makes switching clouds hard.</td></tr>
+                  <tr><td><strong>Global Reach &amp; High Uptime:</strong> Deploys copies across isolated <strong>Availability Zones (AZs)</strong> worldwide in minutes.</td><td><strong>Internet Dependency:</strong> Office <code>ISP</code> cuts or backbone outages block access to cloud systems.</td></tr>
+                  <tr><td><strong>Managed Hardware Upkeep:</strong> Provider handles datacenter cooling, broken drives, and firmware patches.</td><td><strong>Noisy-Neighbor Contention:</strong> Heavy co-tenants on shared hosts can compete for disk or network speed.</td></tr>
                 </tbody>
               </table>
             </div>
 
             <h3>3. Service Models &amp; Deployment Topologies</h3>
             <ul>
-              <li><strong>Service Model Hierarchy (<code>XaaS</code>):</strong>
+              <li><strong>Service Model Hierarchy (<code>XaaS</code> &mdash; Everything as a Service):</strong>
                 <ul>
-                  <li><strong>IaaS</strong> (AWS EC2, GCE, Azure VMs): Virtual compute, block/object disk, VPC; maximum OS flexibility.</li>
-                  <li><strong>CaaS / Containers</strong> (EKS, GKE, AKS): Managed Kubernetes orchestration for container fleets.</li>
-                  <li><strong>PaaS</strong> (Google App Engine, DigitalOcean App Platform, Heroku): Push Git/containers; provider runs OS, scaling &amp; TLS.</li>
-                  <li><strong>FaaS / Serverless</strong> (AWS Lambda, Cloud Functions): Zero-idle bill per 1 ms trigger; cold-start latency trade-off (<code>144M+</code> requests often shifts crossover cost advantage back toward fixed PaaS!).</li>
-                  <li><strong>SaaS</strong> (Salesforce, Google Workspace, M365): Turnkey browser multi-tenant software.</li>
+                  <li><strong>IaaS (Infrastructure as a Service):</strong> Provider rents virtual servers, storage disks, and networks (<code>AWS EC2</code>, <code>GCE</code>, <code>Azure VMs</code>). Teams still install and patch the OS and apps.</li>
+                  <li><strong>CaaS (Containers as a Service):</strong> Provider manages the <strong>Kubernetes</strong> cluster control plane (<code>EKS</code>, <code>GKE</code>, <code>AKS</code>) while teams deploy container apps.</li>
+                  <li><strong>PaaS (Platform as a Service):</strong> Developers push code or containers (<code>Google App Engine</code>, <code>DigitalOcean App Platform</code>, <code>Heroku</code>). The provider manages OS updates, scaling, and <code>TLS</code> security.</li>
+                  <li><strong>FaaS (Function as a Service / Serverless):</strong> Developers upload small event-triggered functions (<code>AWS Lambda</code>, <code>Cloud Functions</code>) billed per millisecond. Idle time costs zero, though cold starts add slight startup delay; above <code>144M+</code> monthly calls, fixed PaaS containers often cost less.</li>
+                  <li><strong>SaaS (Software as a Service):</strong> Finished multi-user software accessed in a web browser (<code>Salesforce</code>, <code>Google Workspace</code>, <code>M365</code>). Users manage only settings, accounts, and data.</li>
                 </ul>
               </li>
-              <li><strong>Deployment Models:</strong> <strong>Public Cloud</strong> (shared commercial hardware, minimum cost, max elasticity) &bull; <strong>Private Cloud</strong> (single-tenant dedicated OpenStack/VMware, max compliance control, high CapEx) &bull; <strong>Community Cloud</strong> (shared across regulated consortiums such as healthcare/banking groups) &bull; <strong>Hybrid Cloud</strong> (keeping predictable steady baseline on-premises while <em>Cloud Bursting</em> rare holiday peaks to AWS/Azure safely via VPN/Direct Connect) &bull; <strong>Multi-Cloud</strong> (distributing workloads purposefully across AWS + GCP + Azure to prevent single-provider lock-in or outages).</li>
+              <li><strong>Deployment Models (Where the Cloud Lives):</strong>
+                <ul>
+                  <li><strong>Public Cloud:</strong> Shared commercial hardware open to any customer; lowest upfront cost and highest global scale.</li>
+                  <li><strong>Private Cloud:</strong> Single-organization hardware (<code>OpenStack</code>, <code>VMware</code>); maximum physical control and compliance, but higher upfront <strong>CapEx</strong>.</li>
+                  <li><strong>Community Cloud:</strong> Infrastructure shared across regulated peers, such as banks or hospitals splitting compliance costs.</li>
+                  <li><strong>Hybrid Cloud:</strong> Steady daily workloads and sensitive data stay on private servers, while rare spikes burst into public clouds (<strong>Cloud Bursting</strong>) over encrypted <code>VPN</code> links.</li>
+                  <li><strong>Multi-Cloud:</strong> Teams purposefully run workloads across two or more public clouds (such as <code>AWS</code> + <code>GCP</code>) to avoid single-vendor outages or lock-in.</li>
+                </ul>
+              </li>
             </ul>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Attribute</th><th>IaaS</th><th>PaaS</th><th>FaaS (Serverless)</th><th>SaaS</th></tr></thead>
+                <thead><tr><th>Feature</th><th>IaaS</th><th>PaaS</th><th>FaaS (Serverless)</th><th>SaaS</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Primary Users</strong></td><td>Network &amp; SysAdmins, DevOps</td><td>Application Developers</td><td>Event-Driven Micro-API Devs</td><td>End Business Users</td></tr>
-                  <tr><td><strong>Consumer Manages</strong></td><td>OS, Runtime, Middleware, App, Data</td><td>Application Code &amp; Data</td><td>Isolated Handler Functions &amp; Data</td><td>User Roles, Data &amp; Settings</td></tr>
-                  <tr><td><strong>Billing Unit</strong></td><td>Instance vCPU-hr &amp; Storage GB-mo</td><td>App dyno/container hr &amp; DB tier</td><td>Request count + GB-seconds</td><td>Per-user seat/month license</td></tr>
-                  <tr><td><strong>Scaling Latency</strong></td><td>Auto-scale VMs (~15&ndash;60 sec boot)</td><td>Auto-scale runtime containers</td><td>Sub-second bursts (to 0)</td><td>Transparent to end user</td></tr>
-                  <tr><td><strong>Primary Trade-Off</strong></td><td>Heavy OS patching burden</td><td>Runtime constraints &amp; lock-in</td><td>Cold starts &amp; max timeouts</td><td>Zero core code customization</td></tr>
-                  <tr><td><strong>Cloud Examples</strong></td><td>AWS EC2, Azure VMs, GCE</td><td>App Engine, Heroku, DO App Platform</td><td>AWS Lambda, Azure Functions</td><td>Workspace, Salesforce, M365</td></tr>
+                  <tr><td><strong>Main Users</strong></td><td>System &amp; Network Admins</td><td>Application Developers</td><td>Event / Micro-API Devs</td><td>End Business Users</td></tr>
+                  <tr><td><strong>What Customer Manages</strong></td><td>OS, Runtime, Middleware, App, Data</td><td>Application Code &amp; Data</td><td>Single Function Code &amp; Data</td><td>User Roles, Data &amp; Settings</td></tr>
+                  <tr><td><strong>Billing Unit</strong></td><td>VM vCPU-hour &amp; Disk GB-month</td><td>App container hour &amp; DB plan</td><td>Request count + active GB-seconds</td><td>Per-user monthly seat license</td></tr>
+                  <tr><td><strong>Scaling Speed</strong></td><td>Auto-scales VMs (~15&ndash;60 sec boot)</td><td>Auto-scales app containers</td><td>Sub-second scale (down to zero)</td><td>Handled invisibly by vendor</td></tr>
+                  <tr><td><strong>Main Limitation</strong></td><td>Teams must patch OS and security</td><td>Less control over host OS tuning</td><td>Cold-start delay &amp; timeout caps</td><td>No access to underlying app code</td></tr>
+                  <tr><td><strong>Real Examples</strong></td><td>AWS EC2, Azure VMs, GCE</td><td>App Engine, Heroku, DO App Platform</td><td>AWS Lambda, Azure Functions</td><td>Workspace, Salesforce, M365</td></tr>
                 </tbody>
               </table>
             </div>
@@ -895,17 +928,17 @@
                 <rect x="370" y="16" width="166" height="178" rx="7" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/><text x="453" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Community Cloud</text><rect x="386" y="54" width="134" height="32" rx="5" fill="#ffffff" stroke="#334155"/><text x="453" y="74" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Banks / Hospitals Group</text><rect x="386" y="96" width="134" height="36" rx="5" fill="#e2e8f0" stroke="#475569"/><text x="453" y="118" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Shared Policy Domain</text><text x="453" y="156" text-anchor="middle" font-size="8.5" fill="#475569">Split compliance costs</text><text x="453" y="172" text-anchor="middle" font-size="8.5" fill="#475569">Joint governance</text>
                 <rect x="548" y="16" width="198" height="178" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.7"/><text x="647" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Hybrid Cloud (Bursting)</text><rect x="564" y="52" width="166" height="32" rx="5" fill="#ffffff" stroke="#334155"/><text x="647" y="72" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Private Core (PII + Base Load)</text><line x1="647" y1="84" x2="647" y2="112" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 2"/><text x="647" y="102" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">VPN / Burst Overflow</text><rect x="564" y="114" width="166" height="34" rx="5" fill="#1d4ed8"/><text x="647" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">Public Cloud Peak Overflow</text><text x="647" y="168" text-anchor="middle" font-size="8.5" fill="#0f172a">Security + Elastic Economy</text>
               </svg>
-              <div class="diagram-caption">Fig S2b &mdash; Cloud Deployment Topologies isolating tenants publicly, privately, across consortia, or via Hybrid Bursting.</div>
+              <div class="diagram-caption">Fig S2b &mdash; The four cloud deployment models: shared Public, single-company Private, partner Community, and Hybrid Bursting.</div>
             </div>
 
             <div class="table-scroll">
               <table>
                 <thead><tr><th>Factor</th><th>Public Cloud</th><th>Private Cloud</th><th>Community Cloud</th><th>Hybrid Cloud</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Tenancy Scope</strong></td><td>Public multi-tenant</td><td>Strictly single organization</td><td>Closed regulated peer consortium</td><td>Private core + elastic public overflow</td></tr>
-                  <tr><td><strong>Initial CapEx</strong></td><td>Zero upfront; usage OpEx</td><td>Highest hardware CapEx &amp; staff</td><td>Shared CapEx across members</td><td>Moderate private CapEx + burst OpEx</td></tr>
-                  <tr><td><strong>Elasticity</strong></td><td>Unlimited rapid scale</td><td>Capped at owned hardware racks</td><td>Limited by consortium pool</td><td>High (overflow bursts onto public)</td></tr>
-                  <tr><td><strong>Compliance</strong></td><td>Shared IAM/KMS boundary</td><td>Full physical host custody</td><td>Joint domain controls (HIPAA/RBI)</td><td>Keeps sensitive data private; scales bursts</td></tr>
+                  <tr><td><strong>Who Uses It</strong></td><td>Many separate customers</td><td>One organization only</td><td>Closed regulated group (banks/hospitals)</td><td>Private base + public peak overflow</td></tr>
+                  <tr><td><strong>Upfront Cost</strong></td><td>Zero upfront; metered <strong>OpEx</strong></td><td>Highest upfront hardware <strong>CapEx</strong></td><td>Cost split across partner members</td><td>Moderate private base + burst <strong>OpEx</strong></td></tr>
+                  <tr><td><strong>Scaling Room</strong></td><td>Virtually unlimited fast scale</td><td>Limited by owned server racks</td><td>Capped by shared member pool</td><td>High (spikes burst onto public cloud)</td></tr>
+                  <tr><td><strong>Data Control</strong></td><td>Logical <code>IAM</code> and encryption rules</td><td>Full physical control over servers</td><td>Shared rules (e.g., <code>HIPAA</code>, <code>RBI</code>)</td><td>Keeps private records local; bursts safely</td></tr>
                 </tbody>
               </table>
             </div>
@@ -932,27 +965,35 @@
                 <text x="568" y="116" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Open Interop: CNCF OCI / K8s &bull; OVF &bull; TOSCA &bull; CDMI &bull; S3 API</text>
                 <text x="568" y="129" text-anchor="middle" font-size="7.5" fill="#475569">Eliminates Proprietary Cloud Vendor Lock-In</text>
               </svg>
-              <div class="diagram-caption">Fig S2 (Unit 2 Memory Diagram) &mdash; Hybrid bursting economics alongside CSP Multi-AZ fault isolation and Open Cloud Standards.</div>
+              <div class="diagram-caption">Fig S2 (Unit 2 Memory Diagram) &mdash; Hybrid cloud bursting alongside Multi-AZ fault isolation and portable Open Cloud Standards.</div>
             </div>
 
             <h3>4. CSP Equivalence (AWS vs. GCP vs. Azure) &amp; Open Cloud Standards</h3>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Capability Category</th><th>Amazon Web Services (AWS)</th><th>Google Cloud Platform (GCP)</th><th>Microsoft Azure</th></tr></thead>
+                <thead><tr><th>Cloud Service Need</th><th>Amazon Web Services (AWS)</th><th>Google Cloud Platform (GCP)</th><th>Microsoft Azure</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>IaaS Virtual Machines</strong></td><td>Amazon EC2 (Nitro)</td><td>Google Compute Engine (GCE)</td><td>Azure Virtual Machines</td></tr>
-                  <tr><td><strong>PaaS Web Runtimes</strong></td><td>Elastic Beanstalk / App Runner</td><td>Google App Engine / Cloud Run</td><td>Azure App Service</td></tr>
+                  <tr><td><strong>Rentable Virtual Servers (<code>IaaS</code>)</strong></td><td>Amazon EC2 (Nitro)</td><td>Google Compute Engine (GCE)</td><td>Azure Virtual Machines</td></tr>
+                  <tr><td><strong>Managed App Hosting (<code>PaaS</code>)</strong></td><td>Elastic Beanstalk / App Runner</td><td>Google App Engine / Cloud Run</td><td>Azure App Service</td></tr>
                   <tr><td><strong>Managed Kubernetes (<code>CaaS</code>)</strong></td><td>Amazon EKS</td><td>Google Kubernetes Engine (GKE)</td><td>Azure Kubernetes Service (AKS)</td></tr>
                   <tr><td><strong>Serverless Functions (<code>FaaS</code>)</strong></td><td>AWS Lambda</td><td>Cloud Run Functions</td><td>Azure Functions</td></tr>
                   <tr><td><strong>Object / Block Storage</strong></td><td>Amazon S3 / EBS (<code>gp3</code>)</td><td>Cloud Storage (GCS) / Persistent Disk</td><td>Azure Blob / Managed Disks</td></tr>
-                  <tr><td><strong>Managed SQL / Global DB</strong></td><td>Amazon RDS &amp; Aurora</td><td>Cloud SQL &amp; Cloud Spanner</td><td>Azure SQL Database</td></tr>
-                  <tr><td><strong>NoSQL / OLAP Analytics</strong></td><td>DynamoDB / Redshift</td><td>Firestore &amp; Bigtable / BigQuery</td><td>Cosmos DB / Azure Fabric</td></tr>
-                  <tr><td><strong>Identity &amp; Networking</strong></td><td>AWS IAM + VPC + CloudFront</td><td>Cloud IAM + Global VPC + Cloud CDN</td><td>Microsoft Entra ID + VNet + Front Door</td></tr>
+                  <tr><td><strong>Managed Relational <code>SQL</code></strong></td><td>Amazon RDS &amp; Aurora</td><td>Cloud SQL &amp; Cloud Spanner</td><td>Azure SQL Database</td></tr>
+                  <tr><td><strong>NoSQL &amp; Big Analytics</strong></td><td>DynamoDB / Redshift</td><td>Firestore &amp; Bigtable / BigQuery</td><td>Cosmos DB / Azure Fabric</td></tr>
+                  <tr><td><strong>Permissions, Network &amp; CDN</strong></td><td>AWS IAM + VPC + CloudFront</td><td>Cloud IAM + Global VPC + Cloud CDN</td><td>Microsoft Entra ID + VNet + Front Door</td></tr>
                 </tbody>
               </table>
             </div>
             <ul>
-              <li><strong>Open Cloud Standards Directory (Write These Exact Acronyms in 10M Answers):</strong> <strong>NIST SP 800-145 / 500-292</strong> (reference taxonomy), <strong>DMTF OVF &amp; CIMI</strong> (portable VM packaging &amp; IaaS APIs), <strong>SNIA CDMI</strong> (vendor-neutral storage REST standard), <strong>OGF OCCI</strong> (open compute management boundary), <strong>OASIS TOSCA &amp; SAML</strong> (portable YAML topology orchestration + federated Enterprise SSO), <strong>IEEE P2301/2302</strong> (inter-cloud portability), and <strong>CNCF OCI &amp; Kubernetes</strong> (de facto portable container/cluster standards).</li>
+              <li><strong>Open Cloud Standards (Key Exam Acronyms Preventing Lock-In):</strong>
+                <ul>
+                  <li><strong>Definitions &amp; Architecture:</strong> <strong>NIST SP 800-145</strong> defines the five cloud traits, while <strong>NIST SP 500-292</strong> defines the five cloud roles.</li>
+                  <li><strong>Portable VMs &amp; Containers:</strong> <strong>DMTF OVF</strong> packages VMs in a vendor-neutral format; <strong>CNCF OCI</strong> and <strong>Kubernetes</strong> standardize portable containers across any cloud.</li>
+                  <li><strong>Portable Blueprints &amp; Control APIs:</strong> <strong>OASIS TOSCA</strong> describes cloud setups in portable <code>YAML</code>; <strong>OGF OCCI</strong> and <strong>DMTF CIMI</strong> provide open infrastructure APIs.</li>
+                  <li><strong>Portable Storage &amp; Login:</strong> <strong>SNIA CDMI</strong> and the <strong>S3 API</strong> standardize cloud storage; <strong>OASIS SAML 2.0</strong> (plus <code>OIDC</code>) handles Single Sign-On (<strong>SSO</strong>).</li>
+                  <li><strong>Inter-Cloud Federation:</strong> <strong>IEEE P2301</strong> and <strong>IEEE P2302</strong> define cloud portability profiles and cross-cloud federation rules.</li>
+                </ul>
+              </li>
             </ul>
 
             <div class="diagram">
@@ -964,7 +1005,7 @@
                 <rect x="390" y="104" width="350" height="38" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/><text x="565" y="127" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">Data Storage APIs: SNIA CDMI &amp; S3-Compatible API</text>
                 <rect x="20" y="150" width="720" height="34" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/><text x="380" y="171" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">Taxonomy &amp; Intercloud Federation: NIST SP 800-145 / 500-292, IEEE P2301 / P2302</text>
               </svg>
-              <div class="diagram-caption">Fig S2c &mdash; Open Cloud Standards Interoperability Stack eliminating proprietary lock-in across packaging, storage, orchestration &amp; auth.</div>
+              <div class="diagram-caption">Fig S2c &mdash; The Open Cloud Standards stack keeping packaging, storage, orchestration, and login portable across providers.</div>
             </div>
           </article>
 
@@ -982,8 +1023,8 @@
 
             <h3>1. Architecture of Compute &amp; Storage Clouds</h3>
             <ul>
-              <li><strong>Compute Cloud Control Plane (OpenStack Nova / EC2 Model):</strong> Incoming signed API request &rarr; <strong>Placement Scheduler</strong> filters hosts enforcing HA <em>anti-affinity</em> (never co-locating primary and standby DB replicas on the same power rack) &rarr; Fetches golden image &rarr; Boots VM reading per-instance bootstrap SSH keys/IAM roles from Link-Local <strong>Instance Metadata Service (<code>169.254.169.254</code>)</strong> &rarr; Emits telemetry to billing metering.</li>
-              <li><strong>Storage Cloud Architecture:</strong> Exposes REST HTTPS (<code>S3</code>), iSCSI/NVMe-oF (<code>Block</code>), or NFS/SMB (<code>File</code>) gateways above a <strong>Consistent Hashing / Metadata Placement Plane</strong> writing fault-tolerant 3&times; replicated or Erasure-Coded stripe pools across independent AZ racks.</li>
+              <li><strong>How a Compute Cloud Launches a VM (OpenStack Nova / EC2 Flow):</strong> First, a signed <code>API</code> call requests a new server. Next, the <strong>Placement Scheduler</strong> chooses a physical host using <strong>anti-affinity rules</strong> so primary and backup databases never share the same power rack. Then the host downloads a pre-built image, boots the VM, passes startup keys from the local <strong>Instance Metadata Service (<code>169.254.169.254</code>)</strong>, and starts billing meters.</li>
+              <li><strong>How a Storage Cloud Works:</strong> Storage clouds expose simple front-door interfaces: <code>HTTPS</code> (<code>S3</code> Object), <code>iSCSI/NVMe-oF</code> (Block), and <code>NFS/SMB</code> (File). Behind them, a <strong>Consistent Hashing &amp; Metadata Layer</strong> places data across multiple zones using <strong>3&times; replication</strong> or <strong>Erasure Coding</strong> so drive crashes cause zero data loss.</li>
             </ul>
 
             <div class="diagram">
@@ -1003,31 +1044,31 @@
                 <rect x="404" y="140" width="320" height="44" rx="5" fill="#e2e8f0" stroke="#475569"/><text x="564" y="159" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">Distributed Pools (3x Replication / Erasure Coding)</text><text x="564" y="174" text-anchor="middle" font-size="8.2" fill="#475569">Multi-AZ SSD/HDD Nodes + Bit-Rot Scrubbing</text>
                 <line x1="372" y1="162" x2="388" y2="162" stroke="#1d4ed8" stroke-width="2.2"/>
               </svg>
-              <div class="diagram-caption">Fig S3a &mdash; Unified IaaS Architecture separating Compute Host Scheduling from Distributed Storage Pools across SDN.</div>
+              <div class="diagram-caption">Fig S3a &mdash; How an IaaS cloud separates Compute VM scheduling from redundant Storage Cloud disk pools across software-defined networks.</div>
             </div>
 
             <h3>2. Virtualization Approaches, Hypervisors &amp; Resource Virtualization</h3>
             <ul>
-              <li><strong>The CPU Ring Challenge (<code>x86</code>):</strong> Guest OS kernels expect highest privileged <code>Ring 0</code> access, yet shared hardware requires only the Hypervisor to control <code>Ring 0</code> cleanly.
+              <li><strong>Why CPU Privilege Rings (<code>Ring 0</code>) Matter:</strong> Normally, an operating system runs in top-privileged <code>Ring 0</code> while apps run in <code>Ring 3</code>. On shared cloud servers, only the <strong>Hypervisor</strong> can safely hold <code>Ring 0</code>, so engineers use four virtualization methods:
                 <ul>
-                  <li><strong>1. Full Virtualization (Dynamic Binary Translation):</strong> Unmodified guest OS sits in lower ring; hypervisor traps and translates sensitive instructions safely on-the-fly in software.</li>
-                  <li><strong>2. Paravirtualization (Modified Guest + Hypercalls):</strong> Modifies guest OS kernel source code cleanly to replace trapping operations with explicit hypercalls (fast IOPS, zero unmodified Windows).</li>
-                  <li><strong>3. Hardware-Assisted Virtualization (<code>Intel VT-x / AMD-V + EPT</code>):</strong> Adds dedicated CPU <code>VMX Root / Non-Root</code> privilege states triggering automatic hardware VM-Exit traps plus silicon <strong>Extended Page Tables (<code>EPT</code>)</strong> translating Guest Virtual &rarr; Guest Physical &rarr; Host Physical Addresses cleanly at near-native speed.</li>
-                  <li><strong>4. OS-Level Containers:</strong> Shares one Linux Host OS kernel via <code>Namespaces</code> (visibility isolation) and <code>cgroups</code> (CPU/RAM caps)&mdash;sub-second boot at minimal memory tax, narrower kernel security perimeter vs. VM hypervisors.</li>
+                  <li><strong>1. Full Virtualization (Dynamic Binary Translation):</strong> The guest OS stays unmodified in a lower ring. Whenever it runs sensitive hardware commands, the hypervisor traps and translates them safely in software.</li>
+                  <li><strong>2. Paravirtualization (Modified Guest + Hypercalls):</strong> Engineers edit the guest OS kernel to replace restricted commands with fast direct <strong>hypercalls</strong> to the hypervisor. This gives fast input/output speed, though unmodified Windows cannot run this way.</li>
+                  <li><strong>3. Hardware-Assisted Virtualization (<code>Intel VT-x / AMD-V + EPT</code>):</strong> Modern CPUs add separate <code>VMX Root</code> (hypervisor) and <code>VMX Non-Root</code> (guest) modes. Silicon <strong>Extended Page Tables (<code>EPT</code>)</strong> translate Guest Virtual &rarr; Guest Physical &rarr; Host Physical memory addresses directly in hardware at near-native speed.</li>
+                  <li><strong>4. OS-Level Containers:</strong> Containers share one Linux host OS kernel instead of booting full guest OSes. Linux <code>Namespaces</code> isolate what each app sees, while <code>cgroups</code> cap CPU and RAM usage for sub-second startup.</li>
                 </ul>
               </li>
-              <li><strong>Type-1 Bare-Metal vs. Type-2 Hosted Hypervisors:</strong> Public clouds deploy strictly <strong>Type-1 Bare-Metal Hypervisors</strong> (<code>KVM, Xen, ESXi, Hyper-V</code>, and <strong>AWS Nitro System</strong> offloading VPC networking/EBS encryption onto PCIe hardware ASICs freeing ~100% host RAM/CPU for VMs) rather than desktop <strong>Type-2 Hosted Hypervisors</strong> (<code>VirtualBox</code>, <code>VMware Workstation</code>), avoiding redundant Host OS context-switching latency and kernel attack surfaces.</li>
-              <li><strong>Resource Virtualization &amp; Live Migration:</strong> Hypervisor schedules vCPUs safely over shared pCPUs, reclaims idle guest RAM via <strong>Memory Ballooning drivers</strong>, encapsulates overlapping tenant VPC subnets across physical switches using <strong>VXLAN / Geneve overlays</strong>, and performs zero-reboot <strong>Pre-Copy Live VM Migration</strong> (copy bulk RAM pages live &rarr; iteratively sync fast-changing dirty pages &rarr; pause brief milliseconds for final cutover &rarr; resume identically on destination host).</li>
+              <li><strong>Type-1 Bare-Metal vs. Type-2 Hosted Hypervisors:</strong> Public clouds always use <strong>Type-1 Bare-Metal Hypervisors</strong> (<code>KVM</code>, <code>Xen</code>, <code>ESXi</code>, <code>Hyper-V</code>) installed straight onto server hardware. For instance, <strong>AWS Nitro</strong> moves networking and disk encryption onto dedicated PCIe hardware chips (<code>ASICs</code>) so guest VMs get nearly 100% of host CPU and RAM. By contrast, desktop <strong>Type-2 Hypervisors</strong> (<code>VirtualBox</code>, <code>VMware Workstation</code>) run inside Windows or macOS, adding extra OS overhead and attack surface.</li>
+              <li><strong>Resource Virtualization &amp; Live Migration:</strong> Hypervisors share physical CPU cores (<code>pCPUs</code>) across virtual CPUs (<code>vCPUs</code>). They also reclaim unused guest RAM via <strong>Memory Ballooning</strong> and isolate customer networks over shared switches using <strong>VXLAN / Geneve</strong>. During <strong>Pre-Copy Live VM Migration</strong>, a running VM moves without rebooting. Bulk memory copies live, changed <strong>dirty pages</strong> sync in loops, and a brief millisecond pause completes the switch.</li>
             </ul>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Virtualization Approach</th><th>Guest OS Modification</th><th>Privilege &amp; Trap Mechanism</th><th>Speed &amp; Isolation Trade-Off</th></tr></thead>
+                <thead><tr><th>Virtualization Approach</th><th>Guest OS Edits Needed</th><th>How CPU &amp; Memory Are Isolated</th><th>Speed &amp; Isolation Trade-Off</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Full Virtualization</strong></td><td>None (unmodified Linux/Windows)</td><td>Dynamic Binary Translation + Shadow Page Tables</td><td>Good compatibility; slight translation overhead</td></tr>
-                  <tr><td><strong>Paravirtualization</strong></td><td>Modified OS Kernel source</td><td>Explicit <code>hypercall</code> APIs replacing traps</td><td>Fast input/output; prohibits proprietary OS without drivers</td></tr>
-                  <tr><td><strong>Hardware-Assisted</strong></td><td>None (standard OS)</td><td><code>Intel VT-x / AMD-V</code> Root modes + <code>EPT</code> silicon</td><td>Near-native CPU/RAM speed with strict VM boundary</td></tr>
-                  <tr><td><strong>OS Containers</strong></td><td>None (user-space package)</td><td>Shared Linux kernel (<code>Namespaces</code> + <code>cgroups</code>)</td><td>Sub-second boot &amp; density; narrower shared kernel perimeter</td></tr>
+                  <tr><td><strong>Full Virtualization</strong></td><td>None (runs standard Linux/Windows)</td><td>Software translation + Shadow Page Tables</td><td>Wide OS support; small software translation slowdown</td></tr>
+                  <tr><td><strong>Paravirtualization</strong></td><td>Modified OS kernel required</td><td>Guest calls hypervisor directly via <code>hypercalls</code></td><td>Fast disk/network speed; blocks unmodified closed OSes</td></tr>
+                  <tr><td><strong>Hardware-Assisted</strong></td><td>None (standard OS)</td><td><code>Intel VT-x / AMD-V</code> CPU modes + <code>EPT</code> chips</td><td>Near-native speed with strong hardware VM boundary</td></tr>
+                  <tr><td><strong>OS Containers</strong></td><td>None (packaged user-space app)</td><td>Shared Linux kernel (<code>Namespaces</code> + <code>cgroups</code>)</td><td>Sub-second startup and high density; shared-kernel boundary</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1049,15 +1090,15 @@
                 <rect x="517" y="46" width="102" height="90" rx="4" fill="#ffffff" stroke="#334155"/><text x="568" y="64" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">File (EFS/NFS)</text><text x="568" y="82" text-anchor="middle" font-size="7.5" fill="#475569">POSIX Folder Tree</text><text x="568" y="98" text-anchor="middle" font-size="7.5" fill="#475569">Concurrent RWX</text><text x="568" y="116" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1d4ed8">Shared App Fleet</text>
                 <rect x="628" y="46" width="102" height="90" rx="4" fill="#1d4ed8"/><text x="679" y="64" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">Object (S3/GCS)</text><text x="679" y="82" text-anchor="middle" font-size="7.5" fill="#dbeafe">Flat URI HTTP PUT</text><text x="679" y="98" text-anchor="middle" font-size="7.5" fill="#dbeafe">11-Nines &amp; Archive</text><text x="679" y="116" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff">Media / Data Lake</text>
               </svg>
-              <div class="diagram-caption">Fig S3 (Unit 3 Memory Diagram) &mdash; Type-1/Type-2/Container stacks paired with Cloud Block, File, and Object storage trade-offs.</div>
+              <div class="diagram-caption">Fig S3 (Unit 3 Memory Diagram) &mdash; Comparing Type-1 Cloud, Type-2 Desktop, and Container stacks alongside Block, File, and Object storage.</div>
             </div>
 
             <h3>3. Provisioning, Storage as a Service (<code>STaaS</code>) &amp; Provider Case Studies</h3>
             <ul>
-              <li><strong>Automated IaC Provisioning:</strong> Golden Machine Images (<code>AMI</code>, <code>qcow2</code>, <code>VHD</code>) + Copy-on-Write (<code>CoW</code>) instant disk clones + <code>cloud-init</code> dynamic user-data bootstrapping via declarative <code>Terraform</code> HCL inside isolated VPC CIDRs (Internet Gateways for Public subnets, NAT Gateways for Private subnets, <strong>Stateful Security Groups</strong> tracking return traffic vs. <strong>Stateless Network ACLs</strong> filtering explicit inbound+outbound rules).</li>
-              <li><strong>Thick vs. Thin Storage Provisioning:</strong> Thin provisioning allocates physical disk blocks lazily upon actual writes&mdash;supporting <code>160–200%</code> oversubscription efficiency cleanly ONLY if automated pool alerts fire strictly at <code>75&ndash;80%</code> physical pool fill to avert catastrophic volume freezes!</li>
-              <li><strong>3&times; Replication vs. Erasure Coding <code>(k, m)</code>:</strong> Traditional triple copies yield <code>200%</code> disk overhead (fast low-CPU OLTP reads); Reed-Solomon Erasure Coding splits data into <code>k</code> chunks + <code>m</code> parity shards (e.g., <code>(10,4)</code> = only <code>40%</code> overhead while tolerating 4 simultaneous dead disks, saving <code>53.33%</code> raw hardware on Object clouds!).</li>
-              <li><strong>CSP Case Study Distinctions:</strong> <strong>AWS</strong> decouples EBS <code>gp3</code> IOPS/throughput from GB size + Spot VMs (2-min warning) + Nitro ASICs; <strong>GCP</strong> performs rebootless KVM Transparent Host Live Migration + arbitrary Custom Machine Shapes; <strong>Azure</strong> structures Fault Domains (separate racks) + Update Domains + dynamically tunable Ultra Disks.</li>
+              <li><strong>Automated IaC Server &amp; Network Setup:</strong> Teams automate infrastructure using code (<strong>Infrastructure as Code / IaC</strong>, such as <code>Terraform</code>). New VMs clone fast from <strong>Golden Images</strong> (<code>AMI</code>, <code>qcow2</code>, <code>VHD</code>) via <strong>Copy-on-Write (<code>CoW</code>)</strong> and self-configure with <code>cloud-init</code>. Inside a <code>VPC</code>, <strong>Public Subnets</strong> use an <strong>Internet Gateway</strong> and <strong>Private Subnets</strong> use a <strong>NAT Gateway</strong>. <strong>Stateful Security Groups</strong> allow return traffic automatically, while <strong>Stateless Network ACLs</strong> check explicit inbound and outbound rules.</li>
+              <li><strong>Thick vs. Thin Storage Provisioning:</strong> <strong>Thick provisioning</strong> reserves all promised disk GB upfront, wasting empty space. <strong>Thin provisioning</strong> allocates physical blocks only as files are written, allowing <code>160&ndash;200%</code> oversubscription—provided pool alerts fire at <code>75&ndash;80%</code> full before disks freeze at 100%.</li>
+              <li><strong>3&times; Replication vs. Erasure Coding <code>(k, m)</code>:</strong> Storing 3 full copies gives fast database reads at <code>200%</code> extra space cost. <strong>Reed-Solomon Erasure Coding</strong> splits data into <code>k</code> chunks plus <code>m</code> parity pieces: <code>(10, 4)</code> adds just <code>40%</code> overhead while surviving 4 failed disks, saving <code>53.33%</code> raw disk space.</li>
+              <li><strong>Provider IaaS Case Studies:</strong> <strong>AWS</strong> runs hardware-offloaded <strong>Nitro</strong> hypervisors, scalable <code>EBS gp3</code> disks, and cheap <strong>Spot VMs</strong> (2-minute reclaim notice). <strong>GCP</strong> supports rebootless <strong>Live Migration</strong> during host patching and custom CPU/RAM shapes, while <strong>Azure</strong> isolates racks via <strong>Fault/Update Domains</strong> and offers tunable <strong>Ultra Disks</strong>.</li>
             </ul>
 
             <div class="diagram">
@@ -1074,30 +1115,30 @@
                 <rect x="616" y="20" width="128" height="70" rx="6" fill="#1d4ed8"/><text x="680" y="43" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">5. cloud-init</text><text x="680" y="61" text-anchor="middle" font-size="8.5" fill="#dbeafe">SSH Keys, UserData</text><text x="680" y="74" text-anchor="middle" font-size="8.5" fill="#dbeafe">&rarr; Running State</text>
                 <rect x="16" y="110" width="728" height="54" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/><text x="380" y="133" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">Auto-Scaling Provisioning Modes &amp; 3-Phase Live Migration</text><text x="380" y="151" text-anchor="middle" font-size="9" fill="#334155">Triggers: Reactive (CPU &gt; 75%) / Scheduled / Predictive &bull; Live Migration: Bulk RAM Copy &rarr; Dirty Iterations &rarr; Stop-and-Copy Pause</text>
               </svg>
-              <div class="diagram-caption">Fig S3c &mdash; Automated Cloud Server, Network (VPC) &amp; Thin-Storage Provisioning Pipeline alongside Live Migration phases.</div>
+              <div class="diagram-caption">Fig S3c &mdash; Automated 5-step VM and network provisioning pipeline alongside Live Migration phases.</div>
             </div>
 
             <div class="table-scroll">
               <table>
                 <thead><tr><th>Feature</th><th>Block Storage (EBS / PD)</th><th>File Storage (EFS / NFS)</th><th>Object Storage (S3 / GCS / Blob)</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Logical Unit</strong></td><td>Fixed raw byte blocks (no hierarchy)</td><td>Directory folder tree + files</td><td>Flat Key + Binary Blob + Metadata</td></tr>
-                  <tr><td><strong>Protocol Interface</strong></td><td>iSCSI, NVMe-oF, virtual SCSI</td><td>NFS, SMB / CIFS</td><td>HTTPS REST APIs (PUT / GET / DELETE)</td></tr>
-                  <tr><td><strong>Sharing Scope</strong></td><td>Single VM attached (<code>ReadWriteOnce</code>)</td><td>100s of VMs concurrently (<code>ReadWriteMany</code>)</td><td>Unbounded web clients worldwide</td></tr>
-                  <tr><td><strong>In-Place Byte Edits</strong></td><td>Yes (updates 4 KB sectors sub-ms)</td><td>Yes (random file seek edits)</td><td>No (replaces full object / new version)</td></tr>
-                  <tr><td><strong>Ideal Use Cases</strong></td><td>VM Boot Drives, SQL OLTP Databases</td><td>Shared CMS assets, ML shared dirs</td><td>Media, Backups, Data Lakes (Parquet)</td></tr>
+                  <tr><td><strong>How Data Is Organized</strong></td><td>Fixed raw byte blocks with no folders</td><td>Standard folder tree containing files</td><td>Flat unique key + file data + metadata tags</td></tr>
+                  <tr><td><strong>How Servers Connect</strong></td><td>Virtual disk link (<code>iSCSI</code>, <code>NVMe-oF</code>)</td><td>Shared network drive (<code>NFS</code>, <code>SMB</code>)</td><td>Web <code>HTTPS REST API</code> (<code>PUT</code> / <code>GET</code>)</td></tr>
+                  <tr><td><strong>How Many Can Mount</strong></td><td>One VM at a time (<code>ReadWriteOnce</code>)</td><td>Many VMs at once (<code>ReadWriteMany</code>)</td><td>Unlimited web clients worldwide</td></tr>
+                  <tr><td><strong>Editing Part of a File</strong></td><td>Yes (updates 4 KB disk blocks instantly)</td><td>Yes (edits bytes anywhere in a file)</td><td>No (replaces or versions the whole object)</td></tr>
+                  <tr><td><strong>Best Real-World Uses</strong></td><td>VM OS boot drives and transactional <code>SQL</code> DBs</td><td>Shared website uploads and team folders</td><td>Images, videos, backups, and huge data lakes</td></tr>
                 </tbody>
               </table>
             </div>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>IaaS Capability</th><th>AWS Compute &amp; Storage</th><th>GCP Compute &amp; Storage</th><th>Azure Compute &amp; Storage</th></tr></thead>
+                <thead><tr><th>IaaS Feature</th><th>AWS Compute &amp; Storage</th><th>GCP Compute &amp; Storage</th><th>Azure Compute &amp; Storage</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Hypervisor Engine</strong></td><td>AWS Nitro (Hardware-Offloaded KVM)</td><td>Hardened KVM + Live Migration</td><td>Azure Customized Hyper-V</td></tr>
-                  <tr><td><strong>Surplus Preemptible</strong></td><td>EC2 Spot Instances (2-min notice)</td><td>GCP Spot VMs (30-sec notice)</td><td>Azure Spot VMs (30-sec notice)</td></tr>
-                  <tr><td><strong>High-Perf Block Disk</strong></td><td>EBS <code>gp3</code> &amp; <code>io2 Block Express</code></td><td>Hyperdisk Extreme &amp; Regional PD</td><td>Premium SSD v2 &amp; Ultra Disk</td></tr>
-                  <tr><td><strong>Distinguishing Trait</strong></td><td>Bare-metal Nitro ASIC &amp; decoupled <code>gp3</code></td><td>Rebootless Live Migration &amp; custom shapes</td><td>Fault/Update Domains &amp; live Ultra IOPS</td></tr>
+                  <tr><td><strong>Hypervisor Engine</strong></td><td>AWS Nitro (hardware-offloaded <code>KVM</code>)</td><td>Hardened <code>KVM</code> with Live Migration</td><td>Azure customized <code>Hyper-V</code></td></tr>
+                  <tr><td><strong>Discount Spare VMs</strong></td><td>EC2 Spot Instances (2-min warning)</td><td>GCP Spot VMs (30-sec warning)</td><td>Azure Spot VMs (30-sec warning)</td></tr>
+                  <tr><td><strong>High-Speed Block Disk</strong></td><td>EBS <code>gp3</code> &amp; <code>io2 Block Express</code></td><td>Hyperdisk Extreme &amp; Regional PD</td><td>Premium SSD v2 &amp; Ultra Disk</td></tr>
+                  <tr><td><strong>Standout Advantage</strong></td><td>Dedicated Nitro ASICs and flexible <code>gp3</code> IOPS</td><td>Zero-reboot maintenance &amp; custom VM sizing</td><td>Fault/Update rack isolation &amp; live Ultra tuning</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1118,10 +1159,10 @@
 
             <h3>1. Platform as a Service (PaaS), Management &amp; Pricing Models</h3>
             <ul>
-              <li><strong>PaaS Formal Scope &amp; Four Flavors:</strong> Managed cloud developer substrate handling OS kernels, language buildpacks (<code>Python, Node, Go, Java</code>), TLS termination, and horizontal container scaling automatically: (1) <strong>App Delivery PaaS</strong> (GAE, Heroku, DO App Platform), (2) <strong>Enterprise Private PaaS</strong> (Red Hat OpenShift, Cloud Foundry), (3) <strong>Integration PaaS (<code>iPaaS</code>)</strong> (MuleSoft, Workato), and (4) <strong>Data/AI PaaS</strong> (Databricks, Snowflake, Vertex AI).</li>
-              <li><strong>12-Factor Management Invariant (Exam Trap):</strong> PaaS containers have strictly <strong>ephemeral local filesystems</strong> wiped clean upon redeploy or crash recovery&mdash;always externalize configuration into environment variables, uploaded media into Object Storage (<code>S3/Spaces</code>), and HTTP sessions into distributed caches (<code>Redis</code>) or stateless JWTs.</li>
-              <li><strong>Zero-Downtime Deployment Pipelines:</strong> <strong>Blue-Green</strong> runs duplicate release fleets swapping <code>100%</code> ingress routing instantaneously for instant rollback; <strong>Canary Releases</strong> shift gradual percentages (<code>5% &rarr; 50% &rarr; 100%</code>) while watching p95 telemetry.</li>
-              <li><strong>PaaS Pricing Trade-Offs:</strong> Compare flat <em>Fixed Dynos</em> (predictable USD 12&ndash;50/mo per running node) against <em>Usage-Metered Scale-to-Zero</em> (zero overnight billing when idle, trading off initial cold-start warmup milliseconds).</li>
+              <li><strong>PaaS Meaning &amp; Four Types:</strong> <strong>PaaS</strong> gives developers a managed runtime that handles OS patches, language tools (<code>Python</code>, <code>Node</code>, <code>Go</code>, <code>Java</code>), <code>HTTPS</code> certificates, and auto-scaling automatically. The four flavors are: <strong>1. App Delivery PaaS</strong> (<code>GAE</code>, <code>Heroku</code>, <code>DO App Platform</code>), <strong>2. Private PaaS</strong> (<code>OpenShift</code>, <code>Cloud Foundry</code>), <strong>3. Integration PaaS (<code>iPaaS</code>)</strong> (<code>MuleSoft</code>, <code>Workato</code>), and <strong>4. Data/AI PaaS</strong> (<code>Databricks</code>, <code>Snowflake</code>, <code>Vertex AI</code>).</li>
+              <li><strong>12-Factor Storage Rule (Common Exam Trap):</strong> PaaS containers use <strong>ephemeral local disks</strong> that wipe clean on restarts or scaling. Teams must keep config secrets in environment variables, file uploads in <strong>Object Storage</strong> (<code>S3</code> / <code>Spaces</code>), and user sessions in <code>Redis</code> caches or stateless <code>JWT</code> tokens.</li>
+              <li><strong>Zero-Downtime App Updates:</strong> <strong>Blue-Green Deployment</strong> runs the new app version beside the old one and flips <code>100%</code> of traffic instantly for fast rollback. <strong>Canary Releases</strong> move small traffic slices first (<code>5% &rarr; 50% &rarr; 100%</code>) while watching error rates.</li>
+              <li><strong>PaaS Pricing Choices:</strong> <strong>Fixed Dynos / Containers</strong> charge a steady monthly fee (<code>USD 12&ndash;50/mo</code> per node) even when idle. <strong>Scale-to-Zero Metering</strong> bills <code>USD 0</code> at idle, trading off slight <strong>cold-start</strong> warmup delay on the next request.</li>
             </ul>
 
             <div class="diagram">
@@ -1146,35 +1187,35 @@
                 <rect x="507" y="142" width="100" height="28" rx="4" fill="#ffffff" stroke="#475569"/><text x="557" y="160" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Auth Svc</text>
                 <rect x="622" y="142" width="100" height="28" rx="4" fill="#ffffff" stroke="#475569"/><text x="672" y="160" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">ERP Svc</text>
               </svg>
-              <div class="diagram-caption">Fig S4a &mdash; Automated Git-to-Scale PaaS Stack alongside Enterprise SOA Service Registry &amp; ESB Mediation.</div>
+              <div class="diagram-caption">Fig S4a &mdash; Automated Git-to-Scale PaaS platform alongside Enterprise SOA Service Registry and ESB routing.</div>
             </div>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Pricing Model</th><th>Billing Mechanics</th><th>Examples &amp; Workload Fit</th></tr></thead>
+                <thead><tr><th>Pricing Model</th><th>How Billing Works</th><th>Examples &amp; Best Fit</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>1. Fixed Instance / Dyno</strong></td><td>Flat predictable monthly/hourly container fee regardless of low utilization</td><td>Heroku Dyno (USD 25&ndash;50/mo), DO Basic Container (USD 12/mo); steady apps</td></tr>
-                  <tr><td><strong>2. Metered Scale-to-Zero</strong></td><td>Bills strictly per active CPU-ms &amp; request count; USD 0 when idle</td><td>GAE Standard, Cloud Run, AWS Lambda; bursty APIs &amp; microservices</td></tr>
-                  <tr><td><strong>3. Freemium Sandbox</strong></td><td>Free limited hours/DB tier; puts containers asleep on inactivity</td><td>PythonAnywhere Beginner, Render Free; demos, student/academic apps</td></tr>
-                  <tr><td><strong>4. Managed Service Bundles</strong></td><td>Separate recurring add-on tiers per DB storage GB, RAM &amp; Multi-AZ replicas</td><td>Managed Postgres, Redis caches &amp; CDN bandwidth quotas</td></tr>
+                  <tr><td><strong>1. Fixed Container / Dyno</strong></td><td>Flat monthly or hourly fee per running node regardless of idle time</td><td>Heroku Dyno (<code>USD 25&ndash;50/mo</code>), DO Basic (<code>USD 12/mo</code>); steady traffic</td></tr>
+                  <tr><td><strong>2. Scale-to-Zero Metered</strong></td><td>Charges only per active CPU-ms and request; <code>USD 0</code> when idle</td><td>GAE Standard, Cloud Run, AWS Lambda; bursty APIs</td></tr>
+                  <tr><td><strong>3. Freemium Sandbox</strong></td><td>Free starter hours and small DB; sleeps automatically when inactive</td><td>PythonAnywhere Beginner, Render Free; demos and student projects</td></tr>
+                  <tr><td><strong>4. Managed Add-On Tiers</strong></td><td>Separate monthly add-on fees for managed DB storage, RAM, and replicas</td><td>Managed Postgres, Redis caches, and CDN traffic</td></tr>
                 </tbody>
               </table>
             </div>
 
             <h3>2. Service-Oriented Architecture (SOA) vs. Cloud Microservices</h3>
             <ul>
-              <li><strong>SOA Core Architecture:</strong> Decomposes enterprise capabilities into discrete reusable services communicating via formal network contracts across three actors&mdash;<strong>Service Provider</strong> (publishes <code>WSDL</code>), <strong>Service Registry</strong> (<code>UDDI</code> discovery broker), and <strong>Service Consumer</strong>&mdash;mediated centrally through an <strong>Enterprise Service Bus (<code>ESB</code>)</strong> handling XML transformation and routing.</li>
-              <li><strong>SOA vs. Cloud-Native Microservices:</strong> Legacy SOA places routing intelligence inside one shared heavy centralized ESB often backed by shared enterprise DB tables; Microservices enforce <em>&ldquo;smart endpoints and dumb pipes&rdquo;</em> communicating over fast HTTP/REST, gRPC, or lightweight queues where every service owns its private database independently.</li>
+              <li><strong>How SOA Works:</strong> <strong>SOA</strong> splits large apps into reusable services sharing standard contracts. A <strong>Service Provider</strong> publishes a <code>WSDL</code> contract, a <strong>Service Registry</strong> (<code>UDDI</code>) lists services, and a <strong>Service Consumer</strong> calls them via a central <strong>Enterprise Service Bus (<code>ESB</code>)</strong>.</li>
+              <li><strong>SOA vs. Cloud-Native Microservices:</strong> Traditional <strong>SOA</strong> puts heavy message routing inside one shared <code>ESB</code> and often shares one big database. <strong>Microservices</strong> follow <em>&ldquo;smart endpoints and dumb pipes&rdquo;</em>: tiny independent services talk directly over <code>REST</code>, <code>gRPC</code>, or queues, and each service owns its own private database.</li>
             </ul>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Attribute</th><th>Traditional Enterprise SOA</th><th>Cloud-Native Microservices</th></tr></thead>
+                <thead><tr><th>Comparison Point</th><th>Traditional Enterprise SOA</th><th>Cloud-Native Microservices</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Communication Hub</strong></td><td>Smart centralized Enterprise Service Bus (<code>ESB</code>)</td><td>&ldquo;Smart endpoints, dumb pipes&rdquo; (HTTP/gRPC + message queues)</td></tr>
-                  <tr><td><strong>Data Isolation</strong></td><td>Often shares one central enterprise SQL schema</td><td>Strict database-per-service boundary avoiding shared tables</td></tr>
-                  <tr><td><strong>Scope &amp; Granularity</strong></td><td>Coarse-grained shared enterprise modules</td><td>Fine-grained bounded-domain autonomous deployments</td></tr>
-                  <tr><td><strong>Primary Protocol</strong></td><td>Heavy SOAP XML + WS-* enterprise specs</td><td>REST JSON, GraphQL, or binary HTTP/2 gRPC</td></tr>
+                  <tr><td><strong>Message Router</strong></td><td>Heavy central <strong>Enterprise Service Bus (<code>ESB</code>)</strong></td><td>&ldquo;Smart endpoints, dumb pipes&rdquo; (direct <code>HTTP</code>/<code>gRPC</code>/queues)</td></tr>
+                  <tr><td><strong>Database Ownership</strong></td><td>Services often share one central enterprise database</td><td>Strict database-per-service isolation</td></tr>
+                  <tr><td><strong>Service Size</strong></td><td>Large coarse-grained business modules</td><td>Small independent domain services deployed separately</td></tr>
+                  <tr><td><strong>Main Data Format</strong></td><td>Verbose <code>SOAP XML</code> + enterprise <code>WS-*</code> rules</td><td>Lightweight <code>REST JSON</code>, <code>GraphQL</code>, or binary <code>gRPC</code></td></tr>
                 </tbody>
               </table>
             </div>
@@ -1184,9 +1225,9 @@
               <table>
                 <thead><tr><th>Criterion</th><th>Google App Engine (GAE)</th><th>PythonAnywhere</th><th>DigitalOcean (DO)</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Core Design</strong></td><td><strong>Standard</strong> (ms sandbox, scales to zero) vs. <strong>Flex</strong> (custom Docker GCE VMs)</td><td>Zero-SSH browser-integrated WSGI Python environment + native Cron tabs</td><td>Developer-friendly bundles: <code>Droplets</code> (VMs), <code>App Platform</code> (PaaS), <code>Spaces</code>, <code>DOKS</code></td></tr>
-                  <tr><td><strong>Languages</strong></td><td>Polyglot + arbitrary Docker containers in Flex</td><td>Strictly Python ecosystem (Flask, Django, FastAPI)</td><td>Polyglot Buildpacks + any OCI Dockerfile</td></tr>
-                  <tr><td><strong>Pricing &amp; Fit</strong></td><td>Metered GCP billing; enterprise &amp; GCP BigQuery integration</td><td>Simple fixed beginner/educator tiers; rapid hackathons &amp; scripts</td><td>Flat predictable bills pooling multi-TB egress bandwidth; SMB/startup full stacks</td></tr>
+                  <tr><td><strong>Core Setup</strong></td><td><strong>Standard</strong> (fast sandbox scaling to zero) vs. <strong>Flexible</strong> (Docker containers on GCE VMs)</td><td>Browser-based Python host with <code>WSGI</code> setup and scheduled tasks (no <code>SSH</code> needed)</td><td>Developer bundle: <code>Droplets</code> (VMs), <code>App Platform</code> (PaaS), <code>Spaces</code>, and <code>DOKS</code></td></tr>
+                  <tr><td><strong>Supported Languages</strong></td><td>Multiple languages + any Docker image in Flexible mode</td><td>Strictly Python apps (Flask, Django, FastAPI)</td><td>Multiple buildpacks + any custom <code>Docker</code> container</td></tr>
+                  <tr><td><strong>Pricing &amp; Best Fit</strong></td><td>Metered GCP billing; great for BigQuery and GCP integrations</td><td>Simple fixed student/educator tiers; great for prototypes and scripts</td><td>Predictable flat plans with large bundled bandwidth; great for startups</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1212,25 +1253,25 @@
                 <rect x="572" y="90" width="74" height="46" rx="4" fill="#ffffff" stroke="#475569"/><text x="609" y="109" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">GraphQL</text><text x="609" y="124" text-anchor="middle" font-size="7" fill="#475569">SDL Typed</text>
                 <rect x="652" y="90" width="76" height="46" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="690" y="109" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">gRPC</text><text x="690" y="124" text-anchor="middle" font-size="7" fill="#475569">HTTP/2 Bin</text>
               </svg>
-              <div class="diagram-caption">Fig S4 (Unit 4 Memory Diagram) &mdash; SaaS Multi-Tenancy spectrum paired with Managed Cloud API Gateways across four service protocols.</div>
+              <div class="diagram-caption">Fig S4 (Unit 4 Memory Diagram) &mdash; Three SaaS multi-tenant database layouts paired with a Cloud API Gateway across four web protocols.</div>
             </div>
 
             <h3>4. Introduction to SaaS (Tenancy) &amp; Cloud Web Services</h3>
             <ul>
-              <li><strong>SaaS vs. PaaS Syllabus Clarification:</strong> Note that syllabi printing &ldquo;Introduction to Software as a Service (PaaS)&rdquo; contain a clerical typo: <strong>SaaS</strong> delivers finished multi-tenant browser/SSO apps directly to business end users (Salesforce, Workspace, Zoom), frequently built internally <em>atop</em> PaaS runtime layers.</li>
-              <li><strong>Multi-Tenant Database Architectures:</strong> <strong>Silo Model</strong> isolates dedicated DB per client (zero noisy neighbors, costly); <strong>Bridge Model</strong> runs isolated SQL schemas inside shared clusters; <strong>Pool Model</strong> consolidates all tenants inside shared tables partitioned by indexed <code>tenant_id</code> safeguarded at kernel level via database <strong>Row-Level Security (<code>RLS</code>)</strong>, cutting unit hosting costs up to <code>~90%</code>.</li>
-              <li><strong>Cloud Web Services Matrix:</strong> <strong>SOAP</strong> (verbose XML + WSDL + WS-Security for banks/ERP); <strong>REST</strong> (HTTP verbs + JSON + OpenAPI specs + native CDN <code>GET/ETag</code> caching); <strong>GraphQL</strong> (single typed <code>POST /graphql</code> query fixing REST over-fetching and N+1 under-fetching); <strong>gRPC</strong> (HTTP/2 multiplexed streams + binary <code>.proto</code> Protobuf shrinking wire volume <code>75%&ndash;90%</code> for internal east-west microservices).</li>
+              <li><strong>Syllabus Typo Note (SaaS vs. PaaS):</strong> Some printed syllabi say &ldquo;Introduction to Software as a Service (PaaS)&rdquo; by mistake. <strong>SaaS</strong> delivers finished multi-user web apps directly to end users (Salesforce, Workspace, Zoom), often built internally on top of <strong>PaaS</strong> tools.</li>
+              <li><strong>SaaS Multi-Tenant Database Models:</strong> The <strong>Silo Model</strong> gives each customer (<strong>tenant</strong>) a private database (safest, costliest). The <strong>Bridge Model</strong> gives each tenant a separate <code>SQL</code> schema on one shared server. The <strong>Pool Model</strong> shares common tables tagged by <code>tenant_id</code> and guarded by <strong>Row-Level Security (<code>RLS</code>)</strong>, cutting cost up to <code>~90%</code>.</li>
+              <li><strong>Cloud Web Services &amp; API Gateways:</strong> <strong>SOAP</strong> uses strict <code>XML</code> and <code>WSDL</code> for banking/ERP; <strong>REST</strong> uses <code>JSON</code> over <code>HTTP</code> with easy CDN caching. <strong>GraphQL</strong> uses one <code>POST /graphql</code> endpoint to fetch exact UI fields in one request. <strong>gRPC</strong> sends compact binary <code>.proto</code> messages over <code>HTTP/2</code> (<code>75%&ndash;90%</code> smaller) for fast microservice calls behind an <strong>API Gateway</strong>.</li>
             </ul>
 
             <div class="table-scroll">
               <table>
                 <thead><tr><th>Criterion</th><th>SOAP</th><th>REST</th><th>GraphQL</th><th>gRPC</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Wire Format</strong></td><td>Verbose XML Envelope</td><td>JSON / Text / Binary</td><td>JSON over HTTP POST</td><td>Binary Protocol Buffers</td></tr>
-                  <tr><td><strong>Transport Layer</strong></td><td>HTTP, SMTP, JMS</td><td>HTTP/1.1 or HTTP/2</td><td>HTTP (Single Endpoint)</td><td>Strictly HTTP/2 Multiplexed</td></tr>
-                  <tr><td><strong>Formal Contract</strong></td><td>Strict <code>WSDL</code> + XSD</td><td><code>OpenAPI</code> / Swagger</td><td>Strongly Typed <code>SDL</code></td><td>Mandatory <code>.proto</code> Schema</td></tr>
-                  <tr><td><strong>Native Browser Cache</strong></td><td>No (POST bodies)</td><td><strong>Yes (HTTP GET / ETag)</strong></td><td>Normalized client cache only</td><td>Requires gRPC-Web Proxy</td></tr>
-                  <tr><td><strong>Cloud Role</strong></td><td>Legacy Bank / ERP Core</td><td>Public APIs &amp; Web Backends</td><td>Mobile / UI Aggregation</td><td>Internal East-West Mesh</td></tr>
+                  <tr><td><strong>Message Format</strong></td><td>Verbose <code>XML</code> envelope</td><td><code>JSON</code> / text / binary</td><td><code>JSON</code> via <code>HTTP POST</code></td><td>Compact binary Protocol Buffers</td></tr>
+                  <tr><td><strong>Network Transport</strong></td><td>HTTP, SMTP, or message queues</td><td>Standard HTTP/1.1 or HTTP/2</td><td>Single HTTP endpoint</td><td>Strictly multiplexed <code>HTTP/2</code></td></tr>
+                  <tr><td><strong>API Contract</strong></td><td>Strict <code>WSDL</code> + XSD schema</td><td><code>OpenAPI</code> / Swagger docs</td><td>Typed GraphQL <code>SDL</code> schema</td><td>Mandatory <code>.proto</code> file</td></tr>
+                  <tr><td><strong>Browser Caching</strong></td><td>No (uses POST bodies)</td><td><strong>Yes (<code>GET</code> + <code>ETag</code> CDN cache)</strong></td><td>Client-side cache only</td><td>Needs a gRPC-Web proxy</td></tr>
+                  <tr><td><strong>Best Cloud Role</strong></td><td>Banking and legacy <code>ERP</code> cores</td><td>Public web and mobile APIs</td><td>Complex dashboards needing exact fields</td><td>Fast internal microservice calls</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1250,8 +1291,8 @@
 
             <h3>1. Service Management, SLAs, Billing &amp; Cloud Accounting</h3>
             <ul>
-              <li><strong>SLI &rarr; SLO &rarr; SLA &amp; Error Budget Chain:</strong> Measure real telemetry metrics (<code>SLI</code>), defend tighter internal reliability engineering targets (<code>SLO</code>, leaving explicit <code>100% &minus; SLO</code> Error Budgets for safe releases), and enforce external commercial penalty contracts (<code>SLA</code> awarding future billing credits&mdash;never business revenue losses).</li>
-              <li><strong>Billing, Metering &amp; Showback vs. Chargeback:</strong> Billing pipelines gather per-second vCPU/storage/egress events &rarr; rate commitments &rarr; enforce mandatory cost tags. <strong>Showback</strong> exposes transparent team spend reports without debits; <strong>Chargeback</strong> automatically bills internal departmental operating budgets. FinOps iterates across <strong>Inform &rarr; Optimize &rarr; Operate</strong> cleanly purging zombie VMs and unattached EBS disks.</li>
+              <li><strong>SLI &rarr; SLO &rarr; SLA &amp; Error Budget Chain:</strong> Teams measure live uptime using an <strong>SLI</strong> (actual metric) and defend an internal target called an <strong>SLO</strong>. The gap <code>100% &minus; SLO</code> forms the <strong>Error Budget</strong> for safe releases. Breaking the customer-facing <strong>SLA</strong> contract awards future billing credits, never lost-sales payouts.</li>
+              <li><strong>Metering, Cost Tags, Showback vs. Chargeback &amp; FinOps:</strong> Cloud meters track per-second compute, storage GB-months, and network transfer, grouped by mandatory tags (<code>Team</code>, <code>Env</code>). <strong>Showback</strong> shares cost reports for visibility without charging budgets, whereas <strong>Chargeback</strong> bills each department directly. <strong>FinOps</strong> repeats <strong>Inform &rarr; Optimize &rarr; Operate</strong> to delete idle zombie VMs and unattached disks.</li>
             </ul>
 
             <div class="diagram-row">
@@ -1269,7 +1310,7 @@
                   <path d="M 671 130 L 671 162 L 98 162 L 98 134" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arS5a)"/>
                   <text x="384" y="177" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">Continuous Telemetry &rarr; SLA Audits &amp; Architecture Optimization</text>
                 </svg>
-                <div class="diagram-caption">Fig S5a &mdash; Cloud Service Management feedback loop linking SLAs, billing meters, Showback/Chargeback, and FinOps.</div>
+                <div class="diagram-caption">Fig S5a &mdash; Cloud Service Management loop linking SLA targets, usage meters, Showback/Chargeback, and FinOps cleanup.</div>
               </div>
 
               <div class="diagram">
@@ -1278,45 +1319,45 @@
                   <rect x="18" y="16" width="352" height="172" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/><text x="194" y="37" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Traditional Hardware (Stepped CapEx)</text><line x1="48" y1="158" x2="346" y2="158" stroke="#64748b" stroke-width="1.2"/><line x1="48" y1="54" x2="48" y2="158" stroke="#64748b" stroke-width="1.2"/><text x="197" y="176" text-anchor="middle" font-size="8" fill="#475569">Time (Months / Quarters)</text><polyline points="48,112 162,112 162,74 340,74" fill="none" stroke="#0f172a" stroke-width="2.2"/><path d="M 48 148 Q 105 142 135 92 Q 158 64 195 130 Q 260 112 335 88" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 2"/><rect x="56" y="116" width="58" height="22" rx="3" fill="#e2e8f0"/><text x="85" y="130" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">Idle Waste</text><rect x="130" y="64" width="60" height="18" rx="3" fill="#eff6ff" stroke="#1d4ed8"/><text x="160" y="76" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1d4ed8">Drop Risk!</text>
                   <rect x="390" y="16" width="352" height="172" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/><text x="566" y="37" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">Cloud Elastic Utility (Matched OpEx)</text><line x1="420" y1="158" x2="718" y2="158" stroke="#64748b" stroke-width="1.2"/><line x1="420" y1="54" x2="420" y2="158" stroke="#64748b" stroke-width="1.2"/><text x="569" y="176" text-anchor="middle" font-size="8" fill="#334155">Time (Seconds / Auto-Scale Steps)</text><path d="M 420 144 Q 477 138 507 88 Q 530 60 567 126 Q 632 108 707 84" fill="none" stroke="#0f172a" stroke-width="2.4"/><path d="M 420 150 Q 477 144 507 94 Q 530 66 567 132 Q 632 114 707 90" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="4 2"/><rect x="520" y="128" width="166" height="22" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="603" y="142" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">Tracks Demand &amp; Scales Down</text>
                 </svg>
-                <div class="diagram-caption">Fig S5b &mdash; Traditional lumpy CapEx hardware steps vs. bi-directional Cloud Elastic Utility curves.</div>
+                <div class="diagram-caption">Fig S5b &mdash; Slow stepped hardware buying (waste or outages) vs. Cloud elastic capacity matching real traffic.</div>
               </div>
             </div>
 
             <h3>2. Hardware Scaling &amp; Economics of Scaling (&ldquo;Benefitting Enormously&rdquo;)</h3>
             <ul>
-              <li><strong>Traditional vs. Cloud Scaling:</strong> Traditional hardware expands in lumpy 6&ndash;16 week stepped purchases&mdash;leaving paid depreciation wasted at <code>10%&ndash;18%</code> average enterprise utilization while failing sudden bursts. Cloud scales horizontally out <em>and elastically back down</em> cleanly within seconds.</li>
-              <li><strong>Three Structural Drivers (&ldquo;Benefitting Enormously&rdquo;, 5&ndash;7&times; Unit Savings):</strong> (1) Wholesale hydro electricity (<code>USD 0.03&ndash;0.05/kWh</code>) + custom ODM silicon/dark fiber; (2) Global multi-tenant Statistical Multiplexing raising utilization from <code>~15%</code> toward <code>~70%</code>; (3) Automated SRE fleet engineering lifting admin-to-server ratios from <code>1:100</code> up to <code>1:10,000+</code>.</li>
-              <li><strong>Cloud Scalability Mechanisms:</strong> Auto Scaling Groups / K8s HPA (Target-Tracking/Predictive), Read Replicas + Redis Offload, Write Sharding, Queue-Based Load Leveling (<code>SQS/Kafka</code> preventing database collapse during bursts), and Edge CDN caches.</li>
+              <li><strong>Traditional vs. Cloud Scaling:</strong> Buying physical servers happens in slow 6&ndash;16 week jumps, leaving office servers at just <code>10%&ndash;18%</code> average use while risking crashes during traffic spikes. Cloud scales out horizontally in seconds and shrinks back down when traffic drops.</li>
+              <li><strong>Why Cloud Saves 5&ndash;7&times; per Unit (&ldquo;Benefitting Enormously&rdquo;):</strong> First, cloud giants buy cheap wholesale hydro power (<code>USD 0.03&ndash;0.05/kWh</code>) and custom servers. Second, <strong>Statistical Multiplexing</strong> packs unrelated tenants together, lifting server use from <code>~15%</code> to <code>~70%</code>. Third, automation enables one engineer to manage <code>10,000+</code> servers instead of ~100.</li>
+              <li><strong>Key Cloud Scaling Patterns:</strong> Teams scale apps automatically with <strong>Auto Scaling Groups</strong> (<code>K8s HPA</code>) and offload reads to <strong>Read Replicas + Redis Caches</strong>. Database <strong>Sharding</strong> splits large tables, <strong>Queue-Based Load Leveling</strong> (<code>SQS</code> / <code>Kafka</code>) absorbs bursts safely, and <code>CDNs</code> cache edge files.</li>
             </ul>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Scaling Dimension</th><th>Traditional Physical Hardware</th><th>Cloud Computing Utility</th></tr></thead>
+                <thead><tr><th>Scaling Factor</th><th>Traditional Physical Hardware</th><th>Cloud Computing Utility</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Provisioning Lead Time</strong></td><td>6&ndash;16 weeks (RFQ, shipping, cabling, OS install)</td><td>Seconds to minutes via REST API / IaC</td></tr>
-                  <tr><td><strong>Primary Scaling Axis</strong></td><td>Mostly Vertical (Scale-Up chassis until ceiling)</td><td>Seamless Horizontal (Scale-Out hundreds of stateless nodes)</td></tr>
-                  <tr><td><strong>Scale-Down Symmetry</strong></td><td>Irreversible (unused depreciating racks idle 3&ndash;5 yrs)</td><td>Bi-directional scale-in stops billing cleanly off-peak</td></tr>
-                  <tr><td><strong>Average Utilization</strong></td><td>Typically <code>10%&ndash;18%</code> in corporate datacenters</td><td><code>60%&ndash;75%+</code> fleet density via statistical multiplexing</td></tr>
-                  <tr><td><strong>Capital Risk Profile</strong></td><td>Heavy upfront CapEx before validating product traffic</td><td>Usage-metered OpEx aligned tightly to real active load</td></tr>
+                  <tr><td><strong>Time to Add Capacity</strong></td><td>6&ndash;16 weeks for quotes, shipping, cabling, and setup</td><td>Seconds to minutes via <code>API</code> or <code>Terraform</code></td></tr>
+                  <tr><td><strong>Main Scaling Direction</strong></td><td>Mostly vertical (buying bigger single boxes until maxed)</td><td>Horizontal scale-out across hundreds of small servers</td></tr>
+                  <tr><td><strong>Shrinking Off-Peak</strong></td><td>Impossible (paid hardware sits idle for 3&ndash;5 years)</td><td>Scales back down automatically so idle billing stops</td></tr>
+                  <tr><td><strong>Average Server Use</strong></td><td>Low (<code>10%&ndash;18%</code>) inside typical corporate rooms</td><td>High (<code>60%&ndash;75%+</code>) via multi-tenant sharing</td></tr>
+                  <tr><td><strong>Upfront Money Risk</strong></td><td>Heavy cash spent before proving customer demand</td><td>Pay-per-use bills matching real active traffic</td></tr>
                 </tbody>
               </table>
             </div>
 
             <h3>3. Managing Data, Looking at Data &amp; Choosing Private vs. Public Clouds</h3>
             <ul>
-              <li><strong>Managing Data &amp; Data Gravity:</strong> Balance linearizable <strong>ACID</strong> (banking ledgers) against low-latency <strong>BASE</strong> eventual consistency (catalogs/IoT), mitigate hot keys cleanly, enforce <strong>Envelope KMS Encryption (<code>DEK + CMK</code>)</strong> pinned inside legal regions, and respect <strong>Data Gravity</strong> (move compute into massive storage regions instead of paying continuous cross-cloud egress bills).</li>
-              <li><strong>Looking at Data:</strong> Operational observability tracks <strong>Structured Logs</strong>, <strong>Time-Series Golden Metrics</strong> (Latency, Traffic, Errors, Saturation), and <strong><code>OpenTelemetry</code> Distributed Traces</strong>; Analytical pipelines adopt <strong>ELT</strong> (loading raw JSON/Parquet into cheap Data Lakes first for BigQuery/Snowflake analysis).</li>
-              <li><strong>Private vs. Public Selection Rule:</strong> Compute Break-Even VM count (<code>Private_Fixed / Public_Monthly_VM</code>); bursty, unpredictable, multi-continent apps favor <strong>Public Cloud</strong> below ~65&ndash;70% steady saturation, while uniform 24/7 base capacity past break-even or air-gapped sovereign mandates justify <strong>Private Cloud</strong> (or 3-yr Reserved Public commitments).</li>
+              <li><strong>Managing Data &amp; Data Gravity:</strong> Pick <strong>ACID</strong> consistency for strict financial ledgers or <strong>BASE</strong> eventual consistency for fast product catalogs. Spread partition keys evenly and protect data with regional keys (<strong>Envelope KMS: <code>DEK + CMK</code></strong>). Follow <strong>Data Gravity</strong>: run compute inside the region holding big datasets to avoid costly egress fees.</li>
+              <li><strong>Looking at Data (Observability &amp; Analytics):</strong> Live operations watch <strong>Structured Logs</strong>, <strong>Golden Metrics</strong> (Latency, Traffic, Errors, Saturation), and <strong><code>OpenTelemetry</code> Distributed Traces</strong>. Analytics pipelines follow <strong>ELT</strong>: save raw <code>JSON</code>/<code>Parquet</code> cheaply in a Data Lake first, then transform in <code>BigQuery</code> or <code>Snowflake</code>.</li>
+              <li><strong>Private vs. Public Decision Rule:</strong> Calculate the break-even VM count (<code>Private Fixed Cost / Public Monthly VM Cost</code>). Bursty apps below ~65&ndash;70% steady saturation suit <strong>Public Cloud</strong>, while uniform 24/7 workloads past break-even or air-gapped defense rules justify <strong>Private Cloud</strong>.</li>
             </ul>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Decision Criterion</th><th>Favors Public Cloud (AWS / GCP / Azure)</th><th>Favors Private Cloud (On-Prem / Dedicated)</th></tr></thead>
+                <thead><tr><th>Decision Factor</th><th>Favors Public Cloud (AWS / GCP / Azure)</th><th>Favors Private Cloud (On-Prem / Dedicated)</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Workload Utilization Profile</strong></td><td>Bursty, seasonal, diurnal, or startup spikes (<code>10%&ndash;45%</code> avg)</td><td>Steady predictable 24/7 base load past <code>~70%</code> break-even</td></tr>
-                  <tr><td><strong>Compliance &amp; Air-Gap</strong></td><td>Standard audits (<code>SOC 2</code>, <code>ISO 27001</code>, HIPAA BAA)</td><td>Defense classified air-gaps, sovereign host ownership laws</td></tr>
-                  <tr><td><strong>Global Edge Distribution</strong></td><td>Multi-continent audiences needing 30+ regions &amp; CDNs</td><td>Single factory campus or office requiring ultra-low LAN hops</td></tr>
-                  <tr><td><strong>Capital &amp; Custom Silicon</strong></td><td>Cash-preserving variable OpEx &amp; standard VMs/PaaS</td><td>Amortizing owned halls, AS/400 mainframes or custom FPGA</td></tr>
+                  <tr><td><strong>Traffic Pattern</strong></td><td>Bursty, seasonal, or uneven traffic (<code>10%&ndash;45%</code> avg use)</td><td>Steady 24/7 high workload past <code>~70%</code> break-even</td></tr>
+                  <tr><td><strong>Security &amp; Law Rules</strong></td><td>Standard audits (<code>SOC 2</code>, <code>ISO 27001</code>, HIPAA)</td><td>Air-gapped defense networks or strict physical custody laws</td></tr>
+                  <tr><td><strong>User Locations</strong></td><td>Global users needing 30+ regions and fast <code>CDNs</code></td><td>Single factory campus needing ultra-fast local <code>LAN</code> speed</td></tr>
+                  <tr><td><strong>Budget &amp; Hardware</strong></td><td>Cash-saving pay-per-use <strong>OpEx</strong> on standard VMs</td><td>Already-paid server halls, mainframes, or custom hardware</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1341,23 +1382,23 @@
                 <text x="638" y="110" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">66.4% Energy Saved (PUE 1.12)</text>
                 <text x="567" y="138" text-anchor="middle" font-size="7.5" fill="#334155">Plus Spatial/Temporal Carbon-Aware Shifting cuts CO2 up to 87%+</text>
               </svg>
-              <div class="diagram-caption">Fig S5 (Unit 5 Memory Diagram) &mdash; Zero-Trust security trust chain alongside PUE cooling/consolidation efficiency.</div>
+              <div class="diagram-caption">Fig S5 (Unit 5 Memory Diagram) &mdash; Zero-Trust security controls alongside Green Cloud PUE power and carbon savings.</div>
             </div>
 
             <h3>4. Overview of Security, Trust &amp; Sustainability Issues</h3>
             <ul>
-              <li><strong>Security &amp; Trust Controls:</strong> Fix top breach vectors cleanly (bucket public ACLs &amp; IAM wildcards) using least-privilege OIDC roles, enforce <strong>IMDSv2 session hop-limit 1</strong> against SSRF, deploy <strong>Confidential Computing Enclaves</strong> encrypting active memory pages even against rogue host admins, retain master cryptographic revocation via external <strong>BYOK/HYOK HSMs</strong>, and verify vendor posture through <code>SOC 2 Type II</code>, <code>ISO 27001/27017/27018</code>, and immutable Write-Once-Read-Many (<code>WORM</code>) logs.</li>
-              <li><strong>Sustainability Issues &amp; Green Metrics:</strong> Dense <code>40&ndash;100 kW</code> AI GPU racks stress cooling and potable water reserves (<strong>WUE</strong>), 3&ndash;5 year silicon turnover emits heavy <strong>Scope 3 embodied e-waste</strong>, and frictionless elasticity causes Jevons Paradox zombie VMs (<em>FinOps = GreenOps</em>). Quantify improvements with <strong><code>PUE</code></strong> (<code>Total/IT</code>, ~1.12 cloud vs. ~2.0 enterprise) and <strong><code>CUE</code></strong> (<code>Annual CO2 / IT MWh</code>), combining ARM low-wattage silicon with <strong>Carbon-Aware Spatial/Temporal Workload Shifting</strong> toward hydro/wind regions and solar peaks.</li>
+              <li><strong>Security &amp; Trust Controls:</strong> Teams prevent common leaks (public storage buckets and overly wide <code>IAM</code> permissions) using least-privilege <code>OIDC</code> roles and <strong>IMDSv2</strong> (session tokens blocking <code>SSRF</code>). Customers keep master key control via <strong>BYOK/HYOK HSMs</strong>, encrypt live RAM inside <strong>Confidential Computing Enclaves</strong>, and audit compliance using <code>SOC 2</code>, <code>ISO 27001</code>, and tamper-proof <code>WORM</code> logs.</li>
+              <li><strong>Sustainability Issues &amp; Green Metrics:</strong> High-power <code>40&ndash;100 kW</code> AI GPU racks use heavy cooling water (<strong>WUE</strong>), and frequent upgrades add <strong>Scope 3 e-waste</strong>. Meanwhile, idle zombie VMs waste energy (<em>FinOps = GreenOps</em>). Teams track <strong><code>PUE</code></strong> (<code>Total / IT</code>, ~1.12 cloud vs. ~2.0 legacy) and <strong><code>CUE</code></strong> (<code>CO2 / IT MWh</code>), pairing <code>ARM</code> chips with <strong>Carbon-Aware Shifting</strong> to clean regions and sunny hours.</li>
             </ul>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Metric / Strategy</th><th>Definition / Engineering Mechanics</th><th>Sustainability &amp; FinOps Impact</th></tr></thead>
+                <thead><tr><th>Metric / Strategy</th><th>What It Measures or Does</th><th>Green &amp; Cost Benefit</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>PUE &amp; WUE Metrics</strong></td><td><code>PUE = Total kW / IT kW</code>; <code>WUE = Liters Water / IT kWh</code></td><td>Guides liquid chillers &amp; dry cooling (1.12 vs 2.0 legacy)</td></tr>
-                  <tr><td><strong>CUE Carbon Intensity</strong></td><td><code>Annual tCO2 / Annual IT MWh</code></td><td>Quantifies real fossil grid carbon per compute unit</td></tr>
-                  <tr><td><strong>Carbon-Aware Shifting</strong></td><td>Spatial move to hydro zones + Temporal shift to solar peaks</td><td>Cuts batch AI/ML emissions <code>50%&ndash;90%</code> cleanly</td></tr>
-                  <tr><td><strong>ARM Silicon &amp; FinOps</strong></td><td>Graviton/Axion low-wattage CPUs + purging zombie VMs</td><td>Boosts perf/watt up to <code>60%</code> &amp; cuts waste carbon</td></tr>
+                  <tr><td><strong>PUE &amp; WUE Metrics</strong></td><td><code>PUE = Total kW / IT kW</code>; <code>WUE = Liters Water / IT kWh</code></td><td>Cuts cooling waste (<code>1.12</code> cloud vs. <code>2.0</code> legacy)</td></tr>
+                  <tr><td><strong>CUE Carbon Score</strong></td><td><code>Annual tCO2 / Annual IT MWh</code></td><td>Tracks real fossil-fuel carbon per computing unit</td></tr>
+                  <tr><td><strong>Carbon-Aware Shifting</strong></td><td>Runs batch jobs in hydro regions or during midday solar peaks</td><td>Slashes AI/ML batch emissions by <code>50%&ndash;90%</code></td></tr>
+                  <tr><td><strong>ARM Chips &amp; FinOps</strong></td><td>Uses efficient <code>Graviton/Axion</code> CPUs and stops idle zombie VMs</td><td>Improves work per watt up to <code>60%</code> and cuts waste</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1376,61 +1417,62 @@
               <div class="calc-card">
                 <h4>1. Multi-AZ Parallel Availability (U1)</h4>
                 <code>A_sys = 1 &minus; (1 &minus; A)<sup>n</sup></code><br />
-                Dual AZs at <code>99.9%</code> (<code>A=0.999</code>): <code>1 &minus; 0.001&sup2; = 99.9999%</code> &rarr; annual outage drops from <code>525.6 min</code> to <code>0.5256 min/yr</code>!
+                Running across <code>n = 2</code> independent zones fails only if both zones fail together. At <code>99.9%</code> each (<code>A = 0.999</code>): <code>1 &minus; 0.001&sup2; = 99.9999%</code>, cutting yearly outage from <code>525.6 min</code> to <code>0.5256 min/yr</code>.
               </div>
               <div class="calc-card">
                 <h4>2. WAN Cloud Migration Time (U1)</h4>
                 <code>Time(s) = (TB &times; 8 &times; 10<sup>12</sup>) / (Mbps_eff &times; 10<sup>6</sup>)</code><br />
-                <code>60 TB</code> over <code>100 Mbps @ 80%</code> (<code>80 Mbps</code>): <code>4.8e14 / 8e7 = 6,000,000 s = 69.44 days</code> (vs. <code>16.67 hrs</code> on 10 Gbps).
+                Multiply TB by <code>8</code> to turn bytes into bits, using ~80% usable link speed. Moving <code>60 TB</code> over <code>100 Mbps</code> (<code>80 Mbps</code> effective) takes <code>4.8e14 / 8e7 = 6,000,000 s = 69.44 days</code> (vs. <code>16.67 hrs</code> on 10 Gbps).
               </div>
               <div class="calc-card">
                 <h4>3. Amdahl&rsquo;s Law Speedup (U2)</h4>
-                <code>S(P) = 1 / [s + (1 &minus; s)/P]</code>; Ceiling = <code>1 / s</code><br />
-                At serial <code>s=0.08</code> and <code>P=32</code> nodes: <code>1 / (0.08 + 0.92/32) = 9.1954&times;</code> (max ceiling forever = <code>12.50&times;</code>).
+                <code>S(P) = 1 / [s + (1 &minus; s)/P]</code> &nbsp;|&nbsp; Max Ceiling = <code>1 / s</code><br />
+                Here <code>s</code> is the sequential code fraction that cannot run across <code>P</code> servers. With <code>s = 0.08</code> and <code>P = 32</code>: <code>1 / (0.08 + 0.92/32) = 9.1954&times;</code> (capped forever at <code>12.50&times;</code>).
               </div>
               <div class="calc-card">
                 <h4>4. FaaS vs. Fixed PaaS Break-Even (U2)</h4>
                 <code>N_cross = Monthly_Fixed_Cost / Cost_per_1M_Req</code><br />
-                Fixed PaaS <code>USD 260/mo</code> vs. FaaS <code>USD 1.80/1M</code> &rarr; crossover at <code>260 / 1.80 = 144.44M requests/mo</code>.
+                Serverless bills zero at idle, while fixed PaaS charges one flat monthly fee. Comparing <code>USD 260/mo</code> fixed PaaS with <code>USD 1.80/1M</code> FaaS calls gives break-even at <code>260 / 1.80 = 144.44M requests/mo</code>.
               </div>
               <div class="calc-card">
                 <h4>5. IaaS Host Overcommit Capacity (U3)</h4>
                 <code>min(floor(pCPU &times; Over / vCPU), floor(Usable_RAM / VM_RAM))</code><br />
-                <code>64 pCPU &times; 3 / 4 = 48 CPU VMs</code> vs. <code>(512 &minus; 24) / 16 = 30 RAM VMs</code> &rarr; binds at <strong>30 VMs</strong>.
+                Providers share CPU cores, so whichever resource fills up first sets the VM cap. CPU allows <code>64 &times; 3 / 4 = 48 VMs</code>, while RAM allows <code>(512 &minus; 24) / 16 = 30 VMs</code> &rarr; capped at <strong>30 VMs</strong>.
               </div>
               <div class="calc-card">
                 <h4>6. Live VM Migration Freeze Pause (U3)</h4>
                 <code>Freeze(ms) = (Residual_Dirty_GB / Link_GBps) &times; 1000</code><br />
-                <code>250 MB (0.25 GB)</code> over <code>1 GB/s</code> (<code>10G @ 80%</code>): <code>0.25 / 1 = 0.25 s = 250 ms</code> final pause.
+                Bulk memory copies while the VM stays live; only the last changed pages freeze briefly. Sending <code>250 MB (0.25 GB)</code> over <code>1 GB/s</code> (10G at 80%) takes <code>0.25 / 1 = 0.25 s = 250 ms</code> pause.
               </div>
               <div class="calc-card">
                 <h4>7. Erasure Coding (k, m) vs. 3&times; Rep (U3)</h4>
-                <code>Raw_TB = Data_TB &times; (k + m) / k</code>; Overhead = <code>m / k</code><br />
-                <code>1,000 TB</code> under <code>(10,4)</code> = <code>1,400 TB</code> vs. <code>3,000 TB</code> (3&times;) &rarr; saves <code>1,600 TB (53.33%)</code>.
+                <code>Raw_TB = Data_TB &times; (k + m) / k</code> &nbsp;|&nbsp; Overhead = <code>m / k</code><br />
+                Splitting data into <code>k</code> data chunks plus <code>m</code> parity chunks beats storing 3 full copies. Storing <code>1,000 TB</code> under <code>(10,4)</code> uses <code>1,400 TB</code> vs. <code>3,000 TB</code> (3&times;) &rarr; saves <code>1,600 TB (53.33%)</code>.
               </div>
               <div class="calc-card">
                 <h4>8. SOA Sequential vs. Parallel Fan-Out (U4)</h4>
-                <code>Seq = ESB + &Sigma;(hops)</code>; <code>Par = ESB + max(hops)</code><br />
-                <code>20 ms</code> ESB + <code>[40, 65, 35]</code>: Seq <code>160 ms</code> vs. Par <code>85 ms</code> (<code>46.88%</code> faster).
+                <code>Seq = ESB + &Sigma;(hops)</code> &nbsp;|&nbsp; <code>Par = ESB + max(hops)</code><br />
+                Sequential calls add every backend delay, while parallel calls wait only for the slowest hop. With <code>20 ms</code> ESB and <code>[40, 65, 35]</code> hops: Seq = <code>160 ms</code> vs. Par = <code>85 ms</code> (<strong>46.88%</strong> faster).
               </div>
               <div class="calc-card">
                 <h4>9. SaaS Pool Margin &amp; API Payload (U4)</h4>
-                <code>1,000</code> tenants Silo <code>USD 40</code> (<code>40,000</code>) vs. Pool <code>USD 4,200</code> (<code>4.20/tenant</code> = <strong>89.5% saved</strong>). Protobuf <code>110 B</code> cuts XML <code>1,200 B</code> by <strong>90.83%</strong>.
+                <code>Margin (%) = ((MRR &minus; Infra) / MRR) &times; 100</code><br />
+                Sharing Pool tables cuts unit cost; binary Protobuf shrinks bulky XML. For <code>1,000</code> tenants, Silo <code>USD 40</code> (<code>40,000</code>) vs. Pool <code>USD 4,200</code> (<code>4.20/tenant</code>) saves <strong>89.5%</strong>. Protobuf <code>110 B</code> cuts XML <code>1,200 B</code> by <strong>90.83%</strong>.
               </div>
               <div class="calc-card">
                 <h4>10. Monthly SLA Budget &amp; Credit (U5)</h4>
                 <code>Allowed = Month_Min &times; (1 &minus; SLA)</code><br />
-                <code>43,200 &times; 0.0005 = 21.6 min</code> (<code>99.95%</code>). Outage <code>180 min</code> triggers <code>25%</code> credit: <code>USD 8,000 &rarr; USD 6,000</code>.
+                Any downtime beyond the SLA allowance earns customers a partial credit on next month&rsquo;s bill. A 30-day month (<code>43,200 min</code>) at <code>99.95%</code> allows <code>21.6 min</code>; a <code>180 min</code> outage triggers <code>25%</code> credit: <code>USD 8,000 &rarr; USD 6,000</code>.
               </div>
               <div class="calc-card">
                 <h4>11. Private vs. Public Break-Even (U5)</h4>
                 <code>VMs_BE = Private_Mo / (Public_Hr &times; 720)</code><br />
-                Private <code>USD 18,000/mo</code> vs. Public <code>USD 0.15/hr</code> (<code>108/mo</code>) &rarr; Break-Even = <code>166.67 (167 VMs)</code>.
+                Multiply hourly public pricing by <code>720 hours/month</code> to find how many 24/7 VMs match fixed private cost. Private <code>USD 18,000/mo</code> vs. Public <code>USD 0.15/hr</code> (<code>108/mo</code>) gives break-even at <code>166.67 (167 VMs)</code>.
               </div>
               <div class="calc-card">
                 <h4>12. PUE &amp; Green Carbon Cut (U5)</h4>
-                <code>PUE = Total / IT</code>; <code>MWh = kW &times; 8,760 / 1000</code><br />
-                <code>100 kW</code> @ PUE <code>2.0</code> (<code>1,752 MWh, 700.8 t</code>) vs. <code>60 kW</code> @ PUE <code>1.12</code> (<code>588.67 MWh, 88.3 t</code>) &rarr; cuts CO2 <strong>87.40%</strong>!
+                <code>PUE = Total / IT</code> &nbsp;|&nbsp; <code>MWh = kW &times; 8,760 / 1000</code><br />
+                Lower IT wattage, tighter PUE cooling, and cleaner grid energy cut yearly carbon tons sharply. Moving <code>100 kW</code> @ PUE <code>2.0</code> (<code>1,752 MWh, 700.8 t</code>) to <code>60 kW</code> @ PUE <code>1.12</code> (<code>588.67 MWh, 88.3 t</code>) cuts CO2 by <strong>87.40%</strong>!
               </div>
             </div>
           </article>
@@ -1449,72 +1491,72 @@
 
             <h3>Fast 4-Step Structure to Turn Any Syllabus Point into a 10-Mark Answer</h3>
             <ul>
-              <li><strong>Step 1 (2 Marks) &mdash; Formal Definition + Stack Context:</strong> Open with a crisp 2-sentence technical definition anchoring which layer (IaaS / PaaS / SaaS / Governance Plane) controls the subsystem.</li>
-              <li><strong>Step 2 (2 Marks) &mdash; Clean Block Diagram:</strong> Sketch the corresponding memory figure (<code>Fig S1&ndash;S5</code>) labeling data plane vs. control plane arrows clearly.</li>
-              <li><strong>Step 3 (4 Marks) &mdash; 4&ndash;6 Key Bullet Mechanisms / Comparison Matrix:</strong> State exact internal protocols, steps, or 4-row trade-off table (e.g., Silo vs. Pool, Block vs. Object, Type-1 vs. Type-2).</li>
-              <li><strong>Step 4 (2 Marks) &mdash; Quantified Impact / Concrete CSP Example:</strong> Conclude with verified numbers (e.g., <code>53.33%</code> EC savings, <code>89.5%</code> Pool gain, <code>90.83%</code> Protobuf drop) or real AWS/GCP/Azure names!</li>
+              <li><strong>Step 1 (2 Marks) &mdash; Clear Definition + Cloud Layer:</strong> A student opens with two clear sentences defining the concept in plain English and naming its layer (<strong>IaaS</strong>, <strong>PaaS</strong>, <strong>SaaS</strong>, or <strong>Governance Plane</strong>).</li>
+              <li><strong>Step 2 (2 Marks) &mdash; Clean Block Diagram:</strong> Sketch the matching memory diagram (<code>Fig S1&ndash;S5</code>) with neat labeled boxes and separate arrows for data flow and control flow.</li>
+              <li><strong>Step 3 (4 Marks) &mdash; 4&ndash;6 Working Steps or Comparison Table:</strong> Explain how the system works step by step, or write a crisp 4-row comparison table (such as Silo vs. Pool, Block vs. Object, or Type-1 vs. Type-2).</li>
+              <li><strong>Step 4 (2 Marks) &mdash; Real Numbers + Provider Example:</strong> Close with one verified number (<code>53.33%</code> Erasure Coding savings, <code>89.5%</code> Pool savings, or <code>90.83%</code> Protobuf reduction) and real <code>AWS</code>, <code>GCP</code>, or <code>Azure</code> service names.</li>
             </ul>
 
             <h3>Rapid-Fire Pre-Exam Recall Checks</h3>
             <div class="recall-card">
-              <div><strong>R1 (U1):</strong> Contrast Parallel, Distributed, Cluster, Grid, and Edge computing in one trait each. <button class="btn recall-btn" data-recall-target="cc-sum-r1" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
-              <div class="recall-ans" id="cc-sum-r1">Parallel = shared-memory multi-core; Distributed = independent network nodes; Cluster = uniform tightly coupled LAN HPC; Grid = heterogeneous multi-org batch sharing; Edge = ultra-low-latency local proximity near IoT devices.</div>
+              <div><strong>R1 (U1):</strong> Contrast Parallel, Distributed, Cluster, Grid, and Edge computing in one clear point each. <button class="btn recall-btn" data-recall-target="cc-sum-r1" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="cc-sum-r1"><strong>Parallel</strong> shares memory inside one computer. <strong>Distributed</strong> connects separate networked machines. <strong>Cluster</strong> links identical local servers under one scheduler. <strong>Grid</strong> pools spare power across organizations over the internet. <strong>Edge</strong> places compute close to IoT devices to cut delay.</div>
             </div>
             <div class="recall-card">
-              <div><strong>R2 (U1):</strong> Name all 7 Rs of Cloud Migration cleanly. <button class="btn recall-btn" data-recall-target="cc-sum-r2" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
-              <div class="recall-ans" id="cc-sum-r2">Rehost (Lift-and-Shift), Replatform (Managed DB/PaaS tweak), Repurchase (Commercial SaaS), Refactor (Microservices/Serverless rewrite), Relocate (VMware seamless move), Retire (Turn off), Retain (Keep on-prem).</div>
+              <div><strong>R2 (U1):</strong> Name all 7 Rs of Cloud Migration with a plain meaning for each. <button class="btn recall-btn" data-recall-target="cc-sum-r2" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="cc-sum-r2"><strong>Rehost</strong> (move VMs as-is), <strong>Replatform</strong> (swap to managed DB/PaaS without rewriting app code), <strong>Repurchase</strong> (switch to commercial SaaS), <strong>Refactor</strong> (rewrite into microservices/serverless), <strong>Relocate</strong> (move VMware setups directly), <strong>Retire</strong> (turn off unused apps), and <strong>Retain</strong> (keep on-premises).</div>
             </div>
             <div class="recall-card">
-              <div><strong>R3 (U2):</strong> List the 5 NIST Essential Cloud Characteristics plus why Statistical Multiplexing saves capital. <button class="btn recall-btn" data-recall-target="cc-sum-r3" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
-              <div class="recall-ans" id="cc-sum-r3">On-Demand Self-Service, Broad Network Access, Resource Pooling, Rapid Elasticity, Measured Service. Statistical Multiplexing pools uncorrelated tenant peaks to raise physical server utilization from ~15% toward ~70%.</div>
+              <div><strong>R3 (U2):</strong> List the 5 NIST cloud characteristics and explain why Statistical Multiplexing saves money. <button class="btn recall-btn" data-recall-target="cc-sum-r3" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="cc-sum-r3">The five traits are <strong>On-Demand Self-Service</strong>, <strong>Broad Network Access</strong>, <strong>Resource Pooling</strong>, <strong>Rapid Elasticity</strong>, and <strong>Measured Service</strong>. <strong>Statistical Multiplexing</strong> packs customers whose traffic spikes happen at different times onto shared hosts, lifting utilization from ~15% toward ~70%.</div>
             </div>
             <div class="recall-card">
-              <div><strong>R4 (U2):</strong> Map 4 Open Cloud Standards directly to what vendor lock-in barrier each solves. <button class="btn recall-btn" data-recall-target="cc-sum-r4" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
-              <div class="recall-ans" id="cc-sum-r4">DMTF OVF (portable VM images), OASIS TOSCA (portable cloud deployment blueprints), SNIA CDMI &amp; S3 API (portable object storage operations), CNCF OCI + Kubernetes (portable container builds &amp; orchestration).</div>
+              <div><strong>R4 (U2):</strong> Name 4 Open Cloud Standards and state which vendor lock-in barrier each one removes. <button class="btn recall-btn" data-recall-target="cc-sum-r4" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="cc-sum-r4"><strong>DMTF OVF</strong> keeps VM images portable across hypervisors. <strong>OASIS TOSCA</strong> keeps cloud deployment templates portable. <strong>SNIA CDMI</strong> and the <strong>S3 API</strong> standardize object storage calls. <strong>CNCF OCI</strong> and <strong>Kubernetes</strong> let teams run identical containers on any cloud.</div>
             </div>
             <div class="recall-card">
-              <div><strong>R5 (U3):</strong> What purpose does IP <code>169.254.169.254</code> serve on cloud VMs, and why does IMDSv2 defeat SSRF? <button class="btn recall-btn" data-recall-target="cc-sum-r5" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
-              <div class="recall-ans" id="cc-sum-r5">Link-local Instance Metadata Service feeds SSH keys, user-data scripts, and temporary IAM role credentials; IMDSv2 enforces HTTP PUT session tokens + IP hop-limit 1 rejecting blind HTTP GET SSRF proxies.</div>
+              <div><strong>R5 (U3):</strong> What does IP <code>169.254.169.254</code> do inside a cloud VM, and how does IMDSv2 block SSRF attacks? <button class="btn recall-btn" data-recall-target="cc-sum-r5" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="cc-sum-r5">It is the link-local <strong>Instance Metadata Service (IMDS)</strong> that feeds SSH keys, startup scripts, and temporary IAM credentials to a booting VM. <strong>IMDSv2</strong> requires an <code>HTTP PUT</code> session token plus hop-limit <code>1</code>, blocking blind <code>GET</code> requests from <strong>SSRF</strong> web bugs.</div>
             </div>
             <div class="recall-card">
               <div><strong>R6 (U3):</strong> Distinguish Full Virtualization, Paravirtualization, Hardware VT-x/EPT, and OS Containers. <button class="btn recall-btn" data-recall-target="cc-sum-r6" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
-              <div class="recall-ans" id="cc-sum-r6">Full = unmodified OS translated dynamically; Para = modified OS calling hypercalls; VT-x/EPT = hardware Root/Non-Root traps + 2-level MMU translation; Containers = isolated user-space Namespaces/cgroups sharing one kernel.</div>
+              <div class="recall-ans" id="cc-sum-r6"><strong>Full</strong> translates an unmodified guest OS in software. <strong>Para</strong> edits the guest OS to make direct <strong>hypercalls</strong>. <strong>VT-x/EPT</strong> adds CPU hardware modes and two-stage memory tables for near-native speed. <strong>Containers</strong> share one host Linux kernel isolated by <code>Namespaces</code> and <code>cgroups</code>.</div>
             </div>
             <div class="recall-card">
-              <div><strong>R7 (U3):</strong> Why do ACID OLTP databases demand Block Storage (<code>RWO</code>) while web fleets sharing PDFs use File Storage (<code>RWX</code>)? <button class="btn recall-btn" data-recall-target="cc-sum-r7" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
-              <div class="recall-ans" id="cc-sum-r7">Block volumes mutate random 4 KB sectors in-place at sub-ms latency for B-Trees and WAL logs; File Storage (<code>NFS/EFS</code>) gives concurrent multi-server POSIX directory sharing; Object (<code>S3</code>) stores flat immutable REST blobs.</div>
+              <div><strong>R7 (U3):</strong> Why do transactional SQL databases require Block Storage (<code>RWO</code>) while shared web fleets use File Storage (<code>RWX</code>)? <button class="btn recall-btn" data-recall-target="cc-sum-r7" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="cc-sum-r7"><strong>Block Storage</strong> updates random 4 KB disk blocks in place within milliseconds, which SQL indexes and logs need. <strong>File Storage</strong> (<code>NFS</code>/<code>EFS</code>) allows many servers to share one folder tree together, whereas <strong>Object Storage</strong> (<code>S3</code>) replaces whole files via <code>HTTPS</code>.</div>
             </div>
             <div class="recall-card">
-              <div><strong>R8 (U3):</strong> What catastrophic operational failure hits an unmonitored Thin Provisioning pool at <code>100%</code> actual write fill? <button class="btn recall-btn" data-recall-target="cc-sum-r8" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
-              <div class="recall-ans" id="cc-sum-r8">Physical space exhaustion stalls guest filesystem writes across every co-tenant LUN simultaneously, corrupting journals or pausing VMs unless automated expansion alarms fire safely at 75&ndash;80% pool usage.</div>
+              <div><strong>R8 (U3):</strong> What serious failure hits an unmonitored Thin Provisioning pool when real disk space hits <code>100%</code>? <button class="btn recall-btn" data-recall-target="cc-sum-r8" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="cc-sum-r8">Running out of real physical disk space stalls writes across every shared tenant volume at the exact same time. VMs freeze and filesystems can corrupt unless automated expansion alerts trigger around <code>75&ndash;80%</code> pool fill.</div>
             </div>
             <div class="recall-card">
-              <div><strong>R9 (U4):</strong> Why does an ephemeral container local disk break monolithic PHP/Node file uploads and in-RAM sessions during scaling? <button class="btn recall-btn" data-recall-target="cc-sum-r9" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
-              <div class="recall-ans" id="cc-sum-r9">Auto-scalers and restarts wipe container writable layers cleanly; per 12-Factor rules, externalize media to Object Storage and sessions to shared Redis caches or signed JWTs.</div>
+              <div><strong>R9 (U4):</strong> Why do local file uploads and in-memory login sessions break when a PaaS app scales out? <button class="btn recall-btn" data-recall-target="cc-sum-r9" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="cc-sum-r9">PaaS containers run on <strong>ephemeral local disks</strong> that wipe clean on restarts or scaling, and requests land on different servers. Following <strong>12-Factor</strong> rules, teams store uploads in <strong>Object Storage</strong> and sessions in shared <code>Redis</code> caches or signed <code>JWT</code> tokens.</div>
             </div>
             <div class="recall-card">
-              <div><strong>R10 (U4):</strong> Contrast <code>GAE Standard</code>, <code>GAE Flexible</code>, <code>PythonAnywhere</code>, and <code>DigitalOcean App Platform</code>. <button class="btn recall-btn" data-recall-target="cc-sum-r10" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
-              <div class="recall-ans" id="cc-sum-r10">GAE Standard = fast sandbox scales to zero; GAE Flex = custom Docker GCE VMs (always-on min 1); PythonAnywhere = zero-SSH Python browser/WSGI tiers; DigitalOcean = flat predictable PaaS + pooled multi-TB egress.</div>
+              <div><strong>R10 (U4):</strong> Compare <code>GAE Standard</code>, <code>GAE Flexible</code>, <code>PythonAnywhere</code>, and <code>DigitalOcean App Platform</code>. <button class="btn recall-btn" data-recall-target="cc-sum-r10" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="cc-sum-r10"><strong>GAE Standard</strong> runs a fast sandbox that scales down to zero. <strong>GAE Flexible</strong> runs custom Docker containers on always-on VMs. <strong>PythonAnywhere</strong> gives beginner-friendly browser Python hosting with no <code>SSH</code> setup. <strong>DigitalOcean App Platform</strong> offers simple PaaS deploys with flat pricing and generous bandwidth.</div>
             </div>
             <div class="recall-card">
-              <div><strong>R11 (U4):</strong> Distinguish Silo, Bridge, and Pool SaaS Multi-Tenancy, and name the SQL safeguard protecting Pool tables. <button class="btn recall-btn" data-recall-target="cc-sum-r11" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
-              <div class="recall-ans" id="cc-sum-r11">Silo = isolated DB/tenant; Bridge = separate schema inside shared cluster; Pool = unified shared tables discriminated by tenant_id enforced cleanly by database Row-Level Security (RLS) policies.</div>
+              <div><strong>R11 (U4):</strong> Distinguish Silo, Bridge, and Pool SaaS models, and name the SQL feature protecting Pool tables. <button class="btn recall-btn" data-recall-target="cc-sum-r11" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="cc-sum-r11"><strong>Silo</strong> gives each customer a private database. <strong>Bridge</strong> gives each customer a separate schema inside one shared cluster. <strong>Pool</strong> shares common tables tagged by <code>tenant_id</code> and guarded by database <strong>Row-Level Security (<code>RLS</code>)</strong> so tenants never read each other&rsquo;s rows.</div>
             </div>
             <div class="recall-card">
-              <div><strong>R12 (U4):</strong> When are SOAP, REST, GraphQL, and gRPC preferred in cloud architectures? <button class="btn recall-btn" data-recall-target="cc-sum-r12" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
-              <div class="recall-ans" id="cc-sum-r12">SOAP = strict bank/ERP XML transactions; REST = public developer web APIs with CDN HTTP GET caches; GraphQL = complex UIs eliminating over/under-fetching; gRPC = high-throughput binary HTTP/2 east-west microservices.</div>
+              <div><strong>R12 (U4):</strong> When should engineering teams choose SOAP, REST, GraphQL, or gRPC? <button class="btn recall-btn" data-recall-target="cc-sum-r12" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="cc-sum-r12">Pick <strong>SOAP</strong> for strict banking or legacy <code>ERP</code> <code>XML</code> contracts, and <strong>REST</strong> for public web APIs using CDN caching. Use <strong>GraphQL</strong> when frontends need exact nested fields in one request, and <strong>gRPC</strong> for high-speed binary microservice calls over <code>HTTP/2</code>.</div>
             </div>
             <div class="recall-card">
-              <div><strong>R13 (U5):</strong> Contrast <code>Showback</code>, <code>Chargeback</code>, and the 3 lifecycle stages of <code>FinOps</code>. <button class="btn recall-btn" data-recall-target="cc-sum-r13" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
-              <div class="recall-ans" id="cc-sum-r13">Showback reports team spend transparently without ledger debits; Chargeback bills business unit budgets directly; FinOps cycles continuously across Inform &rarr; Optimize &rarr; Operate.</div>
+              <div><strong>R13 (U5):</strong> Contrast <code>Showback</code> vs. <code>Chargeback</code>, and list the 3 stages of <code>FinOps</code>. <button class="btn recall-btn" data-recall-target="cc-sum-r13" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="cc-sum-r13"><strong>Showback</strong> shares monthly spend reports with teams for awareness without charging internal budgets. <strong>Chargeback</strong> deducts cloud spend straight from department budgets. <strong>FinOps</strong> cycles continuously through three phases: <strong>Inform &rarr; Optimize &rarr; Operate</strong>.</div>
             </div>
             <div class="recall-card">
-              <div><strong>R14 (U5):</strong> Distinguish Encryption-at-Rest KMS (<code>BYOK</code>) from Hardware Confidential Computing (<code>AMD SEV</code> / <code>Nitro Enclaves</code>). <button class="btn recall-btn" data-recall-target="cc-sum-r14" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
-              <div class="recall-ans" id="cc-sum-r14">BYOK secures stored disk data with customer-owned revocable wrapping keys; Confidential Enclaves encrypt live active memory pages in CPU silicon so even compromised hypervisors or root cloud admins inspect only ciphertext.</div>
+              <div><strong>R14 (U5):</strong> Distinguish KMS Encryption-at-Rest (<code>BYOK</code>) from Hardware Confidential Computing (<code>AMD SEV</code> / <code>Nitro Enclaves</code>). <button class="btn recall-btn" data-recall-target="cc-sum-r14" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="cc-sum-r14"><strong>BYOK</strong> protects stored disk files using master keys controlled and revocable by the customer. <strong>Confidential Computing</strong> encrypts live active <strong>RAM</strong> inside CPU hardware so even compromised hypervisors or cloud admins see only scrambled ciphertext.</div>
             </div>
             <div class="recall-card">
-              <div><strong>R15 (U5):</strong> Contrast <code>PUE</code>, <code>WUE</code>, <code>CUE</code>, and Carbon-Aware Spatial vs. Temporal Scheduling. <button class="btn recall-btn" data-recall-target="cc-sum-r15" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
-              <div class="recall-ans" id="cc-sum-r15">PUE = Total kW / IT kW (~1.12 cloud vs ~2.0 legacy); WUE = Liters water / IT kWh; CUE = CO2 tons / IT MWh; Spatial shifting routes batch ML to hydro regions while Temporal delays until midday renewable peaks.</div>
+              <div><strong>R15 (U5):</strong> Contrast <code>PUE</code>, <code>WUE</code>, <code>CUE</code>, and Spatial vs. Temporal Carbon-Aware Scheduling. <button class="btn recall-btn" data-recall-target="cc-sum-r15" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="cc-sum-r15"><strong>PUE</strong> measures facility power efficiency (<code>Total kW / IT kW</code>), <strong>WUE</strong> tracks cooling water per IT kWh, and <strong>CUE</strong> tracks CO2 tons per IT MWh. <strong>Spatial shifting</strong> sends heavy batch jobs to clean hydro/wind regions, while <strong>Temporal shifting</strong> waits for sunny midday renewable peaks.</div>
             </div>
           </section>
         </section>

@@ -20,46 +20,46 @@
   const CC_U2_QUIZ = [
     {
       type: "mcq",
-      q: "1. What architectural additions separate Cloud Computing from general Distributed Computing?",
-      hint: "Both span networked nodes, yet Cloud layers business delivery and multi-tenant isolation atop distributed systems.",
+      q: "1. Which extra capabilities separate Cloud Computing from basic Distributed Computing?",
+      hint: "Both link multiple networked computers, yet Cloud adds business delivery and shared multi-customer isolation.",
       options: [
-        "Disabling virtualization and removing remote APIs",
-        "Hardware virtualization multi-tenancy, on-demand API self-service, metered utility billing, and contractual SLA delivery",
-        "Mandatory use of heterogeneous uncoordinated desktop volunteers only",
-        "Restricting connectivity exclusively to single local LAN cables"
+        "Turning off virtualization and blocking remote web APIs",
+        "Virtualization sharing (multi-tenancy), instant self-service APIs, pay-per-use billing, and written uptime contracts (SLAs)",
+        "Allowing only uncoordinated volunteer home PCs",
+        "Limiting all servers strictly to one local office Ethernet cable"
       ],
       ans: 1,
-      exp: "Distributed systems solve multi-node coordination; Cloud Computing wraps distributed infrastructure in multi-tenant isolation, elastic APIs, and utility metering."
+      exp: "Distributed systems coordinate multiple machines, while Cloud Computing wraps them in isolated multi-customer sharing, self-service APIs, and usage-based billing."
     },
     {
       type: "mcq",
-      q: "2. How does a Cluster differ structurally from a Grid in ownership and hardware?",
-      hint: "Same rack + identical boxes vs. different universities/organizations.",
+      q: "2. How does a Cluster differ structurally from a Grid in ownership and computer hardware?",
+      hint: "Think identical servers in one rack versus mixed computers across different universities.",
       options: [
-        "Clusters federate unrelated internet hosts; Grids live in one cabinet",
-        "Clusters combine homogeneous LAN nodes under one unified owner, whereas Grids pool heterogeneous, geographically dispersed nodes across independent administrative domains",
-        "Grids guarantee sub-millisecond shared-memory access",
-        "Clusters disallow Linux operating systems"
+        "Clusters link unrelated public internet PCs; Grids fit inside one server cabinet",
+        "Clusters connect matching LAN servers under one owner, while Grids link mixed computers across distant sites and separate owners (heterogeneous)",
+        "Grids guarantee instant shared RAM access with zero network delay",
+        "Clusters cannot run Linux operating systems"
       ],
       ans: 1,
-      exp: "Clusters unify uniform LAN machines under centralized ownership; Grids bridge diverse cross-institutional systems via middleware."
+      exp: "Clusters unite matching local servers under one admin team, whereas Grids connect diverse hardware across separate organizations using middleware."
     },
     {
       type: "mcq",
-      q: "3. Which mechanism allows Cloud Providers to maintain 60–80%+ hardware utilization instead of ~15% per customer silo?",
-      hint: "Tenant A peaks during banking hours while Tenant B renders video overnight.",
+      q: "3. How do Cloud Providers keep hardware 60–80%+ busy instead of ~15% in private single-company setups?",
+      hint: "Company A peaks during bank hours while Company B processes video jobs overnight.",
       options: [
-        "Forbidding automated scaling",
-        "Multi-tenant resource pooling backed by statistical multiplexing of non-overlapping tenant workloads",
-        "Installing one dedicated bare-metal machine per HTTP route",
-        "Blocking broad network access"
+        "Blocking automatic capacity scaling",
+        "Sharing one hardware pool so unrelated customers fill each other's idle gaps (statistical multiplexing)",
+        "Giving every web URL its own dedicated physical computer",
+        "Disabling broad internet access"
       ],
       ans: 1,
-      exp: "Statistical multiplexing aggregates complementary tenant demand peaks onto shared virtualized server pools."
+      exp: "Sharing one virtualized pool lets customers with different peak hours keep servers busy (statistical multiplexing)."
     },
     {
       type: "mcq",
-      q: "4. Which NIST characteristic states that consumers provision compute and storage autonomously via APIs/consoles without manual vendor intervention?",
+      q: "4. Which NIST cloud trait lets teams launch servers and storage automatically via dashboards or APIs without calling support staff?",
       hint: "Self-service automation.",
       options: [
         "Measured Service",
@@ -68,130 +68,130 @@
         "Vendor Lock-In"
       ],
       ans: 2,
-      exp: "On-Demand Self-Service empowers unilateral automated resource provisioning with zero human staff coordination."
+      exp: "On-Demand Self-Service lets customers launch and resize resources directly through consoles or APIs without waiting for vendor staff."
     },
     {
       type: "mcq",
-      q: "5. What happens technically during 'Noisy-Neighbor' contention in a public multi-tenant cloud?",
-      hint: "Think shared host CPU caches, network NICs, or storage IOPS.",
+      q: "5. What happens technically during a 'Noisy-Neighbor' slowdown on a shared public cloud server?",
+      hint: "Think of two virtual machines competing for the same host CPU cache, network card, or disk queue.",
       options: [
-        "Physical datacenter HVAC stops completely",
-        "One co-located tenant saturates shared physical bus bandwidth, cache, or disk I/O queues on the host machine, degrading sibling VMs",
-        "Cloud Billing doubles arbitrarily without API calls",
-        "A Private Cloud automatically bursts into a Community Cloud"
+        "The entire data center loses air conditioning",
+        "One customer's VM fills up the shared physical network, memory cache, or disk speed on that host, slowing sibling VMs",
+        "Monthly bills double automatically with zero extra traffic",
+        "A Private Cloud automatically turns into a Community Cloud"
       ],
       ans: 1,
-      exp: "Heavy I/O or network saturation by a neighboring VM on shared physical hardware can degrade noisy-neighbor latency unless isolated tiers are chosen."
+      exp: "Heavy disk or network use by one neighbor VM on the same physical server can slow down other VMs unless dedicated hardware tiers are chosen."
     },
     {
       type: "mcq",
-      q: "6. Contrast Horizontal Scaling (Scaling Out) with Vertical Scaling (Scaling Up):",
-      hint: "More instances vs. a larger single machine.",
+      q: "6. Compare Horizontal Scaling (Scaling Out) with Vertical Scaling (Scaling Up):",
+      hint: "Adding more server copies versus upgrading one existing server.",
       options: [
-        "Horizontal adds more independent VM/container nodes behind a load balancer; Vertical upgrades CPU/RAM specs on an existing node",
-        "Horizontal deletes databases; Vertical runs strictly across multiple continents",
-        "Vertical offers infinite zero-downtime scale beyond any motherboard limit",
-        "Both phrases mean migrating from Public to Private cloud"
+        "Horizontal adds extra VM or container copies behind a load balancer; Vertical upgrades CPU and RAM on one machine",
+        "Horizontal deletes databases; Vertical runs strictly across continents",
+        "Vertical scales infinitely with zero downtime past motherboard limits",
+        "Both terms describe moving from Public Cloud to Private Cloud"
       ],
       ans: 0,
-      exp: "Scaling out increases instance count horizontally (resilient and virtually unbounded), whereas scaling up hits single-machine hardware limits."
+      exp: "Scaling out adds more parallel copies (resilient and flexible), whereas scaling up upgrades a single server until it hits hardware size limits."
     },
     {
       type: "mcq",
-      q: "7. Which cloud disadvantage hits bandwidth-heavy media streaming companies hardest when serving public users straight out of cloud object buckets?",
-      hint: "Ingress uploads are free, outbound transfers cost per GB.",
+      q: "7. Which cloud disadvantage hits video streaming startups hardest when serving large files straight from cloud storage buckets?",
+      hint: "Uploading files in is free, while sending files out to internet viewers costs per GB.",
       options: [
-        "Physical tape rotation wear",
-        "High public internet Data Egress (outbound bandwidth) fees and egress transfer lock-in",
-        "Too few hypervisors",
-        "Absence of HTTPS encryption"
+        "Physical magnetic tape wear",
+        "High outbound internet transfer fees (data egress) and costly switching costs",
+        "Lack of virtual machine hypervisors",
+        "No support for HTTPS encryption"
       ],
       ans: 1,
-      exp: "Hyperscalers often bill USD 0.08–0.12/GB on public outbound egress traffic unless offset via CDNs or specialized storage providers."
+      exp: "Major clouds often charge USD 0.08–0.12/GB for outbound internet data (egress) unless teams add a CDN cache in front."
     },
     {
       type: "mcq",
-      q: "8. Across Cloud Service Models, which stack tier lets consumers install custom Linux kernel modules and configure OS firewall sysctl parameters?",
-      hint: "Consumers administer the Guest OS directly.",
+      q: "8. Across Cloud Service Models, which tier lets teams install custom Linux kernel tweaks and change OS firewall settings directly?",
+      hint: "Customers manage the Guest Operating System directly.",
       options: ["SaaS", "FaaS", "IaaS", "PaaS"],
       ans: 2,
-      exp: "Infrastructure as a Service exposes full guest OS administrative authority inside VMs, unlike managed PaaS, FaaS, or SaaS."
+      exp: "Infrastructure as a Service (IaaS) gives teams full admin control inside each virtual machine's operating system, unlike PaaS, FaaS, or SaaS."
     },
     {
       type: "mcq",
-      q: "9. Which service category focuses strictly on executing managed OCI containers declaratively without administering Kubernetes master servers?",
-      hint: "GKE, EKS, and AKS sit cleanly here.",
-      options: ["CaaS (Containers as a Service)", "SaaS", "Grid Computing", "Physical Co-location"],
+      q: "9. Which service model focuses on running managed OCI containers without setting up Kubernetes control servers manually?",
+      hint: "AWS EKS, Azure AKS, and Google GKE belong here.",
+      options: ["CaaS (Containers as a Service)", "SaaS", "Grid Computing", "Physical Colocation"],
       ans: 0,
-      exp: "CaaS abstracts cluster control-plane management between raw IaaS VMs and high-level PaaS."
+      exp: "CaaS manages the Kubernetes control plane for teams, sitting cleanly between raw IaaS servers and higher-level PaaS."
     },
     {
       type: "mcq",
-      q: "10. What principal technical limitation must engineers mitigate when selecting Serverless FaaS (such as AWS Lambda) for low-latency synchronous APIs?",
-      hint: "Spinning up a cold micro-VM container after idle inactivity takes extra milliseconds.",
+      q: "10. What main technical drawback must developers plan around when picking Serverless FaaS (like AWS Lambda) for fast live APIs?",
+      hint: "Starting a fresh container after an idle pause adds extra startup milliseconds.",
       options: [
-        "Requiring physical HVAC installation per function",
-        "Cold-start initialization delays and maximum execution timeout caps per invocation",
-        "Manual OS security patching every Tuesday",
-        "Paying flat 24/7 idle server rent"
+        "Installing physical cooling units per function",
+        "Idle startup delays (cold starts) and strict per-request execution time limits",
+        "Applying OS security patches manually every week",
+        "Paying flat 24/7 rent for idle servers"
       ],
       ans: 1,
-      exp: "Ephemeral FaaS containers undergo cold-start boot latency when scaled from zero and impose strict per-request timeout bounds."
+      exp: "Because serverless functions shut down when idle, the next call faces a brief cold-start delay and strict runtime limits."
     },
     {
       type: "mcq",
-      q: "11. Which cloud deployment model shares infrastructure across a closed federation of hospitals complying jointly with healthcare data protection regulations?",
-      hint: "Shared by distinct organizations bound by an identical regulatory or mission goal.",
+      q: "11. Which deployment model shares cloud servers across a closed group of hospitals bound by matching healthcare privacy laws?",
+      hint: "Shared strictly by separate organizations with an identical rulebook or mission.",
       options: ["Public Cloud", "Private Cloud", "Community Cloud", "Serverless Grid"],
       ans: 2,
-      exp: "A Community Cloud isolates infrastructure cleanly for a bounded group of institutions sharing compliance, policy, or sector missions."
+      exp: "A Community Cloud serves a closed group of organizations that share compliance rules, security policies, or sector goals."
     },
     {
       type: "mcq",
-      q: "12. What is 'Cloud Bursting' within a Hybrid Cloud deployment?",
-      hint: "Baseline load privately, peak traffic overflowing outward securely.",
+      q: "12. What does 'Cloud Bursting' mean inside a Hybrid Cloud setup?",
+      hint: "Steady daily load runs privately, while sudden traffic spikes overflow safely onto public cloud.",
       options: [
-        "Deleting a Private Cloud permanently during power failure",
-        "Running baseline workloads steadily on Private infrastructure while overflowing seasonal traffic spikes automatically onto elastic Public Cloud capacity",
-        "Purchasing extra physical bare-metal cabinets exclusively for 10 holiday days",
-        "Moving databases inside local browser storage"
+        "Deleting a Private Cloud permanently during a power outage",
+        "Running steady daily traffic on Private servers while spilling sudden peak traffic automatically onto Public Cloud servers",
+        "Buying permanent physical servers just for a 10-day festival sale",
+        "Moving company databases inside user browser storage"
       ],
       ans: 1,
-      exp: "Cloud Bursting retains predictable baseline workloads privately and leases temporary Public Cloud compute exclusively during overload spikes."
+      exp: "Cloud Bursting keeps predictable baseline work private and rents temporary Public Cloud servers only during busy spikes."
     },
     {
       type: "mcq",
-      q: "13. Why do enterprises adopt Multi-Cloud architectures alongside Hybrid Clouds?",
-      hint: "Using AWS and GCP together rather than relying on one vendor.",
+      q: "13. Why do organizations use Multi-Cloud setups alongside Hybrid Clouds?",
+      hint: "Using AWS and Google Cloud together instead of relying on one vendor alone.",
       options: [
-        "Because public clouds ban TCP networking",
-        "To eliminate single-vendor lock-in, prevent global single-CSP outage exposure, and combine best-of-breed specialized services",
+        "Because public clouds block standard TCP networking",
+        "To avoid relying on one vendor (vendor lock-in), survive single-provider outages, and pick each vendor's best specialized tools",
         "To increase upfront hardware CapEx spending",
-        "Because Availability Zones do not exist inside one CSP"
+        "Because Availability Zones do not exist inside one cloud provider"
       ],
       ans: 1,
-      exp: "Multi-cloud hedges vendor concentration risk and pairs domain strengths (such as GCP BigQuery + AWS EC2 ecosystems)."
+      exp: "Multi-cloud reduces single-vendor dependence and mixes specialized tools (such as GCP BigQuery alongside AWS S3/EC2)."
     },
     {
       type: "mcq",
-      q: "14. Inside any hyperscale Cloud Region, what architectural boundary ensures a localized fire or utility power outage does not take down redundant application instances?",
-      hint: "Isolated data-center clusters linked via sub-2ms fiber within the same Region.",
+      q: "14. Inside a Cloud Region, what separate boundary ensures a single building fire or power outage will not take down backup app copies?",
+      hint: "Independent data-center buildings linked by fast fiber within the same geographic region.",
       options: ["Edge PoP Cache", "Availability Zone (AZ)", "Single Rack Switch", "Tenant Subnet ID"],
       ans: 1,
-      exp: "Availability Zones occupy separate buildings with independent power substations, cooling plants, and flood planes."
+      exp: "Availability Zones sit in separate buildings with independent power grids, cooling plants, and flood protection."
     },
     {
       type: "mcq",
-      q: "15. Which flagship Google Cloud Platform service offers a serverless, petabyte-scale columnar SQL analytics warehouse requiring zero cluster VM provisioning?",
-      hint: "GCP's crown jewel analytical OLAP engine.",
+      q: "15. Which major Google Cloud Platform service offers a serverless, petabyte-scale SQL analytics warehouse with zero cluster setup?",
+      hint: "Google Cloud's flagship serverless analytics tool.",
       options: ["AWS S3", "Azure Entra ID", "Google BigQuery", "Amazon EC2"],
       ans: 2,
-      exp: "BigQuery separates storage from serverless Dremel compute slots, scaling petabyte SQL queries automatically."
+      exp: "BigQuery separates storage from serverless compute slots, scaling giant SQL analytics queries automatically."
     },
     {
       type: "mcq",
-      q: "16. An enterprise relies heavily on Microsoft Windows Server, Active Directory identities, and .NET applications seeking seamless hybrid licensing. Which CSP and identity system align natively?",
-      hint: "Enterprise Microsoft stack + Entra ID.",
+      q: "16. A company already runs Microsoft Windows Server, Active Directory logins, and .NET apps and wants smooth license reuse. Which cloud fits best?",
+      hint: "Microsoft enterprise tools plus Entra ID.",
       options: [
         "GCP + Cloud Spanner",
         "Microsoft Azure + Microsoft Entra ID (formerly Azure AD)",
@@ -199,11 +199,11 @@
         "Globus Toolkit + Grid"
       ],
       ans: 1,
-      exp: "Microsoft Azure pairs natively with Entra ID SSO and offers Azure Hybrid Benefit licensing parity for Windows/SQL estates."
+      exp: "Microsoft Azure connects natively with Entra ID single sign-on and cuts migration fees through Azure Hybrid Benefit."
     },
     {
       type: "mcq",
-      q: "17. Identify the exact cross-provider mapping for Object Storage across AWS, Microsoft Azure, and GCP:",
+      q: "17. Match the exact equivalent Object Storage service across AWS, Microsoft Azure, and GCP:",
       hint: "S3 -> Blob -> Cloud Storage.",
       options: [
         "AWS EBS / Azure Managed Disks / GCP Persistent Disk",
@@ -212,87 +212,87 @@
         "AWS RDS / Azure Front Door / GCP VPC"
       ],
       ans: 1,
-      exp: "S3, Azure Blob Storage, and Cloud Storage serve as the foundational infinitely scalable HTTP REST object stores on their respective platforms."
+      exp: "Amazon S3, Azure Blob Storage, and Google Cloud Storage are the core scalable object storage services on each platform."
     },
     {
       type: "mcq",
-      q: "18. Contrast 'Cloud Portability' with 'Cloud Interoperability' under Open Cloud Standards:",
-      hint: "Moving workloads cleanly vs. communicating live across platforms.",
+      q: "18. Compare 'Cloud Portability' and 'Cloud Interoperability' under Open Cloud Standards:",
+      hint: "Moving apps easily to another cloud versus two clouds talking smoothly in real time.",
       options: [
-        "Portability means zero network security; Interoperability means physical disks",
-        "Portability allows migrating apps/data across providers without code rewrites; Interoperability enables systems across heterogeneous clouds to exchange data & operations cleanly",
-        "Both terms exclusively refer to laptop battery efficiency",
-        "Neither relates to open cloud APIs"
+        "Portability removes network security; Interoperability refers to physical hard disks",
+        "Portability lets teams move apps and data between clouds without code rewrites; Interoperability lets different clouds exchange data and requests smoothly",
+        "Both words describe laptop battery saving modes",
+        "Neither term connects to open cloud APIs"
       ],
       ans: 1,
-      exp: "Portability avoids rewrite friction when shifting clouds; Interoperability standardizes live data/control exchange across cloud boundaries."
+      exp: "Portability prevents rewriting code when switching vendors; Interoperability standardizes live communication across clouds."
     },
     {
       type: "mcq",
-      q: "19. Which DMTF standard defines a portable VM appliance package (.ovf / .ova) encapsulating virtual disks and XML descriptors across hypervisors?",
+      q: "19. Which DMTF standard defines a portable VM package (.ovf / .ova) holding virtual disks and XML settings across hypervisors?",
       hint: "Open Virtualization Format.",
       options: ["CDMI", "OVF", "SAML 2.0", "OCCI"],
       ans: 1,
-      exp: "DMTF OVF packages VM configuration and disk images in a hypervisor-agnostic format deployable across VMware, KVM, and clouds."
+      exp: "DMTF OVF bundles VM settings and virtual disks into a standard format compatible across VMware, KVM, and clouds."
     },
     {
       type: "mcq",
-      q: "20. Which SNIA standard specifies a vendor-neutral RESTful data-plane interface for managing cloud object storage, metadata tags, and retention policies?",
+      q: "20. Which SNIA standard specifies a vendor-neutral REST API for reading, writing, tagging, and managing cloud object storage?",
       hint: "Cloud Data Management Interface.",
       options: ["CDMI", "TOSCA", "OVF", "EBS"],
       ans: 0,
-      exp: "SNIA CDMI defines standard HTTP CRUD operations and storage-capability metadata across disparate object storage platforms."
+      exp: "SNIA CDMI defines common HTTP storage operations and metadata tags across different object storage vendors."
     },
     {
       type: "mcq",
-      q: "21. Which OASIS declarative YAML/XML standard models application topology graphs, component dependencies, and lifecycle operations cleanly across clouds?",
+      q: "21. Which OASIS YAML/XML standard describes portable app components, dependencies, and startup steps across multiple clouds?",
       hint: "Topology and Orchestration Specification for Cloud Applications.",
       options: ["OVF", "TOSCA", "CDMI", "ICMP"],
       ans: 1,
-      exp: "OASIS TOSCA describes portable cloud application blueprints independent of single-vendor IaC languages."
+      exp: "OASIS TOSCA models portable cloud app blueprints that work outside any single vendor's setup language."
     },
     {
       type: "mcq",
-      q: "22. What function do OGF's OCCI and DMTF's CIMI serve cleanly across multi-cloud environments?",
-      hint: "RESTful infrastructure lifecycle control interfaces.",
+      q: "22. What do OGF's OCCI and DMTF's CIMI standards provide across multi-cloud setups?",
+      hint: "Common REST APIs to start, monitor, and control cloud VMs and storage.",
       options: [
-        "Compressing video MP4 streams",
-        "Standardized HTTP REST APIs for creating, monitoring, and managing IaaS compute, storage & network resources across vendors",
-        "Assigning Ethernet MAC addresses directly to bare copper",
-        "Replacing SQL schemas inside mobile browsers"
+        "Compressing MP4 video streams",
+        "Standard HTTP REST APIs for creating, checking, and managing IaaS servers, storage, and networks across different vendors",
+        "Assigning hardware MAC addresses to copper cables",
+        "Replacing SQL databases inside mobile browsers"
       ],
       ans: 1,
-      exp: "Both OCCI and CIMI standardize control-plane REST APIs for cross-cloud infrastructure management."
+      exp: "Both OCCI and CIMI standardize control APIs so teams manage servers uniformly across different cloud providers."
     },
     {
       type: "mcq",
-      q: "23. Which modern CNCF open standard ensures Docker/container images build once and run identically across AWS EKS, Azure AKS, GCP GKE, and on-premises servers?",
+      q: "23. Which modern CNCF standard guarantees Docker container images build once and run identically on AWS EKS, Azure AKS, GCP GKE, and local servers?",
       hint: "Open Container Initiative.",
       options: [
-        "Proprietary AMI snapshots",
+        "Vendor-only AMI snapshots",
         "OCI (Open Container Initiative) Image & Runtime Spec",
-        "Token Ring LAN frames",
+        "Token Ring local network frames",
         "Closed SaaS webhooks"
       ],
       ans: 1,
-      exp: "OCI container image formatting guarantees binary runtime portability across all modern container orchestrators."
+      exp: "OCI container image standards ensure the exact same container image runs smoothly across all major container platforms."
     },
     {
       type: "mcq",
-      q: "24. What role does OASIS SAML 2.0 perform cleanly in Multi-Cloud and Hybrid Cloud enterprise security?",
-      hint: "Federated Single Sign-On XML security assertions.",
+      q: "24. What role does OASIS SAML 2.0 play in Multi-Cloud and Hybrid Cloud security?",
+      hint: "Single Sign-On XML security tokens shared across apps.",
       options: [
-        "Cooling physical server racks",
-        "Federated Single Sign-On allowing corporate Identity Providers to issue signed auth tokens accepted across multiple CSPs and SaaS apps",
+        "Cooling server cabinets",
+        "Single Sign-On (SSO) letting company login servers issue signed tokens accepted across multiple clouds and SaaS portals",
         "Formatting NVMe SSD blocks",
         "Replacing TCP routing with UDP broadcasts"
       ],
       ans: 1,
-      exp: "SAML 2.0 centralizes identity verification cleanly so employees access AWS, Azure, GCP, and SaaS portals with uniform MFA policies."
+      exp: "SAML 2.0 centralizes login rules so employees access AWS, Azure, GCP, and SaaS tools with one corporate identity."
     },
     {
       type: "mcq",
-      q: "25. Within the three AWS, Azure, and GCP platforms, identify the exact globally equivalent Trio for Virtual Network Isolation:",
+      q: "25. Across AWS, Azure, and GCP, identify the exact equivalent Trio for Private Virtual Network Isolation:",
       hint: "Virtual Private Cloud / Virtual Network.",
       options: [
         "AWS S3 / Azure Blob / GCP GCS",
@@ -301,62 +301,62 @@
         "AWS Route 53 / Azure Entra / GCP GKE"
       ],
       ans: 1,
-      exp: "VPC (AWS), Virtual Network / VNet (Azure), and Global VPC (GCP) establish software-defined private network boundaries."
+      exp: "VPC (AWS), Virtual Network / VNet (Azure), and Global VPC (GCP) define private isolated cloud network boundaries."
     },
 
     // --- 8 FRESH VERIFIED NUMERICALS (Q26 - Q33) ---
     {
       type: "num",
-      q: "26. [Numerical] Applying Amdahl's Law: a workload has an unparallelizable serial fraction s = 20% (0.20) running across P = 4 processor cores. Compute overall speedup factor (e.g., 2.5).",
+      q: "26. [Numerical] Applying Amdahl's Law: a program has a sequential part s = 20% (0.20) running across P = 4 processor cores. Compute overall speedup factor (e.g., 2.5).",
       hint: "S(4) = 1 / [0.20 + (0.80 / 4)].",
       ans: ["2.5", "2.5x", "2.50", "2.50x"],
       exp: "0.80 / 4 = 0.20 -> denominator = 0.20 + 0.20 = 0.40 -> S(4) = 1 / 0.40 = 2.5x."
     },
     {
       type: "num",
-      q: "27. [Numerical] An application transfers 12,000 GB outbound to external internet users per month at USD 0.09/GB. Compute total monthly egress charge in USD (enter number only).",
+      q: "27. [Numerical] An app sends 12,000 GB outbound to public internet users per month at USD 0.09/GB. Compute total monthly outbound transfer (egress) charge in USD (enter number only).",
       hint: "Multiply 12,000 by 0.09.",
       ans: ["1080", "1080.0", "1080.00"],
       exp: "12,000 GB x 0.09 USD/GB = USD 1,080/month."
     },
     {
       type: "num",
-      q: "28. [Numerical] A Serverless FaaS endpoint averages USD 2.00 per 1 Million invocations. Compute total monthly execution charge in USD if the API handles 40 Million invocations in one month.",
+      q: "28. [Numerical] A Serverless FaaS endpoint averages USD 2.00 per 1 Million runs. Compute total monthly cost in USD if the API handles 40 Million runs in one month.",
       hint: "40 x 2.00.",
       ans: ["80", "80.0", "80.00"],
       exp: "40 Million x 2.00 USD/Million = USD 80/month."
     },
     {
       type: "num",
-      q: "29. [Numerical] A dedicated PaaS tier costs USD 300/month, while a FaaS equivalent costs USD 2.50 per 1 Million requests. At how many MILLION monthly requests do PaaS and FaaS costs break even?",
+      q: "29. [Numerical] A fixed PaaS tier costs USD 300/month, while a Serverless FaaS setup costs USD 2.50 per 1 Million requests. At how many MILLION monthly requests do PaaS and FaaS costs break even?",
       hint: "300 / 2.50.",
       ans: ["120", "120m", "120.0"],
       exp: "300.00 / 2.50 = 120 Million requests/month."
     },
     {
       type: "num",
-      q: "30. [Numerical] Under Hybrid Cloud Bursting, a firm rents 100 temporary Public Cloud VMs for 120 peak hours/year at USD 0.15/VM-hour. Compute annual public burst spend in USD.",
+      q: "30. [Numerical] Under Hybrid Cloud Bursting, a firm rents 100 temporary Public Cloud VMs for 120 peak hours/year at USD 0.15/VM-hour. Compute annual public burst cost in USD.",
       hint: "100 x 120 x 0.15.",
       ans: ["1800", "1800.0", "1800.00"],
       exp: "100 VMs x 120 hrs x 0.15 USD/hr = 12,000 x 0.15 = USD 1,800/year."
     },
     {
       type: "num",
-      q: "31. [Numerical] A cloud application links Frontend (0.99), Auth (0.99), and Database (0.99) sequentially in series with zero fallback. Compute composite series availability percentage (round to 2 decimals, e.g. 97.03).",
+      q: "31. [Numerical] A cloud app links Frontend (0.99), Auth (0.99), and Database (0.99) one after another in series with no backup fallback. Compute combined series uptime percentage (round to 2 decimals, e.g. 97.03).",
       hint: "A_series = 0.99 x 0.99 x 0.99 = 0.99^3.",
       ans: ["97.03", "97.03%"],
-      exp: "0.99^3 = 0.970299 = 97.03% overall reliability."
+      exp: "0.99^3 = 0.970299 = 97.03% overall uptime."
     },
     {
       type: "num",
-      q: "32. [Numerical] Four unrelated enterprise tenants require 25 peak vCPUs each if run separately (100 vCPUs total). Under Statistical Multiplexing, complementary peaks cap concurrent pool demand at 60 vCPUs. Compute percentage vCPU hardware reduction (%).",
+      q: "32. [Numerical] Four separate companies need 25 peak vCPUs each if run alone (100 vCPUs total). Under Statistical Multiplexing, non-overlapping peaks cap shared pool demand at 60 vCPUs. Compute percentage vCPU hardware saved (%).",
       hint: "((100 - 60) / 100) x 100.",
       ans: ["40", "40%", "40.0"],
-      exp: "Pooling saves 40 out of 100 vCPUs = 40% hardware reduction."
+      exp: "Sharing one pool saves 40 out of 100 vCPUs = 40% hardware saved."
     },
     {
       type: "num",
-      q: "33. [Numerical] Upgrading a single-zone SLA from 99.9% (525.60 min/yr) to 99.99% (52.56 min/yr) removes how many MINUTES of permitted annual downtime?",
+      q: "33. [Numerical] Upgrading a single-zone uptime SLA from 99.9% (525.60 min/yr) to 99.99% (52.56 min/yr) cuts out how many MINUTES of allowed yearly downtime?",
       hint: "525.60 - 52.56.",
       ans: ["473.04"],
       exp: "525.60 - 52.56 = 473.04 fewer downtime minutes per year."

@@ -518,20 +518,20 @@
 
             <h3>Teaching Order &amp; Syllabus Alignment</h3>
             <p>
-              Synthesizing architectural and platform mechanics from Units 1 through 4, Unit 5 establishes the operational, economic, governance, security, and environmental foundations of production cloud systems. Coverage opens with formal Service Management frameworks&mdash;Service Level Agreements (SLAs), metering, and FinOps accounting&mdash;before contrasting stepped traditional hardware growth against cloud economies of scale, detailing operational data management and observability telemetry, evaluating Private versus Public cloud selection thresholds, analyzing Zero-Trust security and cryptographic compliance attestations, and quantifying cloud energy sustainability through PUE and carbon accounting.
+              Units 1 through 4 covered how cloud servers, platforms, and software are built. Unit 5 explains how companies actually run, pay for, scale, secure, and power those cloud systems every day. Coverage begins with service promise contracts (<strong>SLAs</strong>) and cloud cost tracking (<strong>Billing &amp; FinOps</strong>). Next, it compares buying office hardware against elastic cloud growth, shows why mega-datacenters cost much less per task, examines live data tracking, and evaluates Private versus Public Clouds. The unit closes with cloud security, verifiable trust, and sustainability issues like electricity, cooling water, and carbon emissions.
             </p>
 
             <div class="table-scroll">
               <table>
                 <thead><tr><th>Part</th><th>Core Subject Matter</th><th>Exact Syllabus Mapping</th><th>Worked Items</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Part 0</strong></td><td>Availability Math, TCO Baselines &amp; Multi-Tenant Risk Prerequisites</td><td>Prerequisite Refresher</td><td>&mdash;</td></tr>
-                  <tr><td><strong>Part 1</strong></td><td>Service Management, SLAs / SLOs / SLIs / Error Budgets, Billing &amp; FinOps Accounting</td><td>Service Management; SLAs; Billing &amp; Accounting</td><td><code>E1.1</code></td></tr>
-                  <tr><td><strong>Part 2</strong></td><td>Traditional Stepped vs. Cloud Hardware Scaling, Economies of Scale &amp; Service Scalability</td><td>Comparing Scaling Hardware; Economics (&ldquo;Benefitting Enormously&rdquo;); Scalability</td><td><code>E2.1</code></td></tr>
-                  <tr><td><strong>Part 3</strong></td><td>Managing Data, Looking at Data (Observability / Analytics) &amp; Private vs. Public Selection</td><td>Managing Data; Looking at Data; Choosing Private vs. Public Clouds</td><td><code>E3.1</code></td></tr>
-                  <tr><td><strong>Part 4</strong></td><td>Zero-Trust Security, Threats, Confidential Computing, KMS &amp; Audit Trust</td><td>Overview of Security and Trust in Cloud</td><td><code>E4.1</code></td></tr>
-                  <tr><td><strong>Part 5</strong></td><td>Energy Footprint, Water Usage, E-Waste, PUE/CUE &amp; Carbon-Aware Scheduling</td><td>Sustainability issues with Cloud Computing</td><td><code>E5.1</code></td></tr>
-                  <tr><td><strong>Parts 6&ndash;9</strong></td><td>Cheat Sheet, 6 Practice Problems, 16 Exam Scaffolds &amp; 33-Q Quiz</td><td>Revision &amp; Assessment</td><td><code>P1&ndash;P6</code>, <code>Q1&ndash;Q33</code></td></tr>
+                  <tr><td><strong>Part 0</strong></td><td>Quick refresher on uptime math, upfront vs. monthly budgets, and shared-server safety</td><td>Prerequisite Refresher</td><td>&mdash;</td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>Running cloud services, uptime promise contracts (SLAs / SLOs / SLIs), Error Budgets, billing &amp; cost tracking (FinOps)</td><td>Service Management; SLAs; Billing &amp; Accounting</td><td><code>E1.1</code></td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Buying office hardware in steps vs. elastic cloud growth, huge cost savings at scale &amp; scaling services</td><td>Comparing Scaling Hardware; Economics (&ldquo;Benefitting Enormously&rdquo;); Scalability</td><td><code>E2.1</code></td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>Storing and protecting cloud data, watching live system health &amp; analytics, and Private vs. Public Cloud choices</td><td>Managing Data; Looking at Data; Choosing Private vs. Public Clouds</td><td><code>E3.1</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Common cloud attacks, verify-everything design (Zero-Trust), locked CPU memory (Confidential Computing), key custody &amp; audits</td><td>Overview of Security and Trust in Cloud</td><td><code>E4.1</code></td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>AI power spikes, cooling water waste, chip-making pollution (Scope 3), energy ratios (PUE / CUE) &amp; green scheduling</td><td>Sustainability issues with Cloud Computing</td><td><code>E5.1</code></td></tr>
+                  <tr><td><strong>Parts 6&ndash;9</strong></td><td>Quick cheat sheet, 6 practice problems, 16 10-mark exam outlines &amp; 33-question quiz</td><td>Revision &amp; Assessment</td><td><code>P1&ndash;P6</code>, <code>Q1&ndash;Q33</code></td></tr>
                 </tbody>
               </table>
             </div>
@@ -555,8 +555,8 @@
             </div>
 
             <ul>
-              <li><strong>Availability &amp; CapEx/OpEx Foundations (<a href="unit-1.html?branch=it#part-3" style="color:var(--accent); text-decoration:none;">Unit 1 Parts 3&ndash;4</a>):</strong> Parallel multi-AZ topology improves availability via <code>1 &minus; (1 &minus; A)<sup>n</sup></code>, while metered OpEx replaces rigid multi-year datacenter hardware CapEx.</li>
-              <li><strong>Hybrid Bursting &amp; Multi-Tenancy (<a href="unit-2.html?branch=it#part-4" style="color:var(--accent); text-decoration:none;">Unit 2 Part 4</a> &amp; <a href="unit-4.html?branch=it#part-4" style="color:var(--accent); text-decoration:none;">Unit 4 Part 4</a>):</strong> Choosing Private vs. Public tiers balances predictable steady utilization against hyperscale elasticity, while shared multi-tenancy necessitates strict IAM and encryption isolation.</li>
+              <li><strong>Uptime Math &amp; Upfront vs. Monthly Costs (<a href="unit-1.html?branch=it#part-3" style="color:var(--accent); text-decoration:none;">Unit 1 Parts 3&ndash;4</a>):</strong> Running backup copies across separate zones raises uptime via <code>1 &minus; (1 &minus; A)<sup>n</sup></code>. Paying monthly only for active usage (<strong>OpEx</strong>) replaces heavy multi-year hardware purchases (<strong>CapEx</strong>).</li>
+              <li><strong>Traffic Bursts &amp; Shared Server Isolation (<a href="unit-2.html?branch=it#part-4" style="color:var(--accent); text-decoration:none;">Unit 2 Part 4</a> &amp; <a href="unit-4.html?branch=it#part-4" style="color:var(--accent); text-decoration:none;">Unit 4 Part 4</a>):</strong> Picking Private or Public Cloud balances steady daily load against sudden traffic spikes. Because many tenants share physical hardware (<strong>Multi-Tenancy</strong>), strict access rules and encryption keep data separated.</li>
             </ul>
           </article>
 
@@ -574,21 +574,21 @@
 
             <h3>Formal Definitions</h3>
             <p>
-              <strong>Cloud Service Management (CSM):</strong> The continuous governance, orchestration, monitoring, billing, capacity optimization, and incident-response discipline responsible for provisioning, maintaining, measuring, and retiring cloud services across multiple business units and external providers so operational cost, security posture, and availability adhere strictly to enterprise targets.
+              <strong>Cloud Service Management (CSM):</strong> The ongoing daily practice of creating, running, watching, pricing, and retiring cloud services across company teams and cloud vendors. Engineers use automated tools to track service health, fix outages fast, remove idle servers, and enforce security rules. This continuous governance keeps monthly costs controlled while making sure applications meet company reliability goals.
             </p>
             <p>
-              <strong>Service Level Agreement (SLA):</strong> A legally binding commercial contract executed between a cloud provider and customer that explicitly defines measurable quality-of-service targets&mdash;primarily monthly uptime percentage, tail request latency, support response windows, and scheduled exclusion clauses&mdash;alongside quantified financial service credits automatically owed if verified service performance falls below the committed threshold.
+              <strong>Service Level Agreement (SLA):</strong> A formal promise contract between a cloud provider and a customer that gives money credits back if uptime or speed drops too low. It spells out exact measurable targets&mdash;such as monthly uptime percentage, response latency, support reply times, and maintenance rules excluded from outages. When verified performance misses that promise, the provider returns tiered discounts (<strong>Service Credits</strong>) on future cloud bills.
             </p>
             <p>
-              <strong>Cloud Billing &amp; Accounting (FinOps):</strong> The automated metering pipeline that aggregates granular per-second resource consumption events (vCPU-hours, GB-months stored, network egress bytes, API calls) against negotiated contract rates, tagging every cost line to departmental cost centers via transparent <em>Showback</em> reporting or automated internal <em>Chargeback</em> invoicing.
+              <strong>Cloud Billing &amp; Accounting (FinOps):</strong> An automated usage-counting pipeline that records cloud activity every second, including virtual CPU hours, storage gigabytes, outbound network bytes, and API calls. A pricing engine multiplies those counts by contract rates or commitment discounts and labels every charge with team ownership tags. Companies then use those tagged bills either to raise cost awareness without moving budgets (<strong>Showback</strong>) or to deduct real money from each department&rsquo;s budget (<strong>Chargeback</strong>).
             </p>
 
-            <h3>1. Distinguishing SLI, SLO, SLA &amp; Error Budgets</h3>
+            <h3>1. Comparing SLI, SLO, SLA &amp; Error Budgets</h3>
             <ul>
-              <li><strong>Service Level Indicator (<code>SLI</code>):</strong> An exact quantitative measurement collected by telemetry probes, such as HTTP <code>200</code> success ratio (<code>99.97%</code>), <code>p99</code> API latency (<code>142 ms</code>), or object read availability over a 5-minute window.</li>
-              <li><strong>Service Level Objective (<code>SLO</code>):</strong> The stricter internal engineering reliability target bound to an <code>SLI</code> (for example, maintaining <code>&ge; 99.98%</code> monthly uptime) so on-call engineers detect degradation long before breaching the external commercial promise.</li>
-              <li><strong>Service Level Agreement (<code>SLA</code>):</strong> The public external contract guaranteeing slightly looser uptime (e.g., <code>99.95%</code>) backed by monetary penalty credits (typically <code>10%</code>, <code>25%</code>, or <code>100%</code> of affected monthly service fees). Notably, cloud SLAs reimburse future platform credits rather than compensating indirect business revenue losses.</li>
-              <li><strong>Error Budget (<code>100% &minus; SLO</code>):</strong> The explicitly permissible outage allowance inside a release cycle; while unspent error budget allows rapid feature rollouts, exhausting the budget freezes non-urgent feature launches in favor of reliability hardening.</li>
+              <li><strong>Service Level Indicator (<code>SLI</code>):</strong> An exact live number measured by monitoring checks, such as the share of successful web requests (<code>99.97%</code>), slowest 1% response time (<code>p99</code> latency at <code>142 ms</code>), or object read success every 5 minutes.</li>
+              <li><strong>Service Level Objective (<code>SLO</code>):</strong> A stricter internal reliability target built around an <code>SLI</code> (for example, keeping monthly uptime at <code>&ge; 99.98%</code>). Setting a tighter internal goal allows engineers to fix slowdowns before breaking the customer contract.</li>
+              <li><strong>Service Level Agreement (<code>SLA</code>):</strong> The public promise contract setting a slightly looser uptime floor (such as <code>99.95%</code>) backed by penalty refunds (often <code>10%</code>, <code>25%</code>, or <code>100%</code> off affected monthly cloud fees). Notably, cloud SLAs return future platform credits rather than paying for lost business sales.</li>
+              <li><strong>Error Budget (<code>100% &minus; SLO</code>):</strong> The allowed amount of downtime or failed requests inside a month or release cycle. While spare budget remains, developers launch new features quickly; once the budget hits zero, teams pause feature launches and focus on stability fixes.</li>
             </ul>
 
             <div class="diagram">
@@ -635,30 +635,30 @@
                 <path d="M 671 130 L 671 162 L 98 162 L 98 134" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arU5p1)"/>
                 <text x="384" y="177" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">Continuous Telemetry Audits &rarr; SLA Credit Verification &amp; Architecture Optimization</text>
               </svg>
-              <div class="diagram-caption">Fig 1.1 &mdash; Closed-loop Cloud Service Management integrating SLA telemetry enforcement, usage metering, tag-based cost accounting, and FinOps optimization.</div>
+              <div class="diagram-caption">Fig 1.1 &mdash; Closed-loop Cloud Service Management linking SLA uptime checks, second-by-second usage counting, team cost tags, and FinOps savings.</div>
             </div>
 
-            <h3>2. Cloud Billing Mechanics &amp; Enterprise Accounting Models</h3>
+            <h3>2. How Cloud Billing Works &amp; Company Accounting Models</h3>
             <ul>
-              <li><strong>Three Core Billing Phases:</strong> (1) <em>Resource Metering</em> collects raw usage counters per billing interval; (2) <em>Rating Engine</em> applies public list rates, volume tier breaks, Savings Plans, or Enterprise Agreements; and (3) <em>Invoicing &amp; Reconciliation</em> settles payments while offsetting verified SLA credit claims and unallocated shared platform overhead.</li>
+              <li><strong>Three Core Billing Steps:</strong> First, <em>Usage Metering</em> records raw server, storage, and network counts every billing interval. Second, the <em>Rating Engine</em> applies list prices, volume discounts, Savings Plans, or Enterprise Agreements. Third, <em>Invoicing &amp; Reconciliation</em> settles the monthly bill, subtracts approved SLA credits, and splits shared platform fees.</li>
               <li><strong>Showback vs. Chargeback Accounting:</strong>
                 <ul>
-                  <li><strong>Showback:</strong> Finance publishes transparent monthly cloud spend reports mapped to mandatory resource tags (<code>owner</code>, <code>project</code>, <code>environment</code>) for visibility and behavioral accountability without executing real inter-department ledger debits.</li>
-                  <li><strong>Chargeback:</strong> Directly debits each internal business unit&rsquo;s operating budget according to consumed compute, storage, and egress&mdash;enforcing disciplined cost ownership while demanding strict tagging enforcement policies (rejecting untagged CI deployments).</li>
+                  <li><strong>Showback:</strong> Showing each department its bill to raise awareness using required resource tags (<code>owner</code>, <code>project</code>, <code>environment</code>), without transferring real money between department budgets.</li>
+                  <li><strong>Chargeback:</strong> Charging each department&rsquo;s real operating budget directly for the compute, storage, and network traffic it uses. This enforces strong cost discipline and requires strict tagging checks that reject untagged automated deployments.</li>
                 </ul>
               </li>
-              <li><strong>FinOps Discipline:</strong> Iterative operational loop across three phases&mdash;<strong>Inform</strong> (tag visibility + anomaly alerts), <strong>Optimize</strong> (deleting orphaned disks/snapshots, rightsizing oversized instances, purchasing 1-to-3-year Commitments), and <strong>Operate</strong> (automating budget guardrails inside CI/CD pipelines).</li>
+              <li><strong>FinOps Practice:</strong> A repeating three-stage cost habit across engineering and finance teams: <strong>Inform</strong> (tag visibility and cost-spike alerts), <strong>Optimize</strong> (deleting orphaned disks/snapshots, shrinking oversized VMs, and buying 1-to-3-year Commitments), and <strong>Operate</strong> (adding automatic budget rules inside CI/CD deployment pipelines).</li>
             </ul>
 
             <details class="solved-box" open>
-              <summary class="solved-head">Worked Numerical E1.1 — Monthly SLA Error Budget Breach &amp; FinOps Net Invoice Adjustment</summary>
-              <p><strong>Given Scenario:</strong> A fintech firm hosts its clearing API on a managed cloud tier costing <code>USD 8,000/month</code> governed by a <code>99.95%</code> monthly uptime SLA across a 30-day billing cycle (<code>43,200 total minutes</code>). Provider policy awards a <code>10%</code> credit for availability between <code>99.95%&ndash;99.90%</code> and a <code>25%</code> credit if availability dips below <code>99.00%</code> or <code>99.90%</code> down to <code>99.50%</code>. During a misconfigured control-plane update, the region goes completely offline for <code>180 minutes</code>.</p>
+              <summary class="solved-head">Worked Numerical E1.1 — Monthly SLA Outage Breach &amp; Net Cloud Bill After Credits</summary>
+              <p><strong>Given Scenario:</strong> A fintech firm runs its payment API on a cloud service costing <code>USD 8,000/month</code> under a <code>99.95%</code> monthly uptime SLA across a 30-day month (<code>43,200 total minutes</code>). Provider rules award a <code>10%</code> credit for uptime between <code>99.95%&ndash;99.90%</code> and a <code>25%</code> credit if uptime drops below <code>99.90%</code> down to <code>99.50%</code>. During a broken control-plane update, the entire region goes offline for <code>180 minutes</code>.</p>
               <div class="step">
-                <span class="step-line"><strong>Step 1 — Allowed Monthly SLA Downtime:</strong> <code>43,200 min &times; (1 &minus; 0.9995) = 43,200 &times; 0.0005 = <strong>21.60 minutes allowed</strong></code>.</span>
-                <span class="step-line"><strong>Step 2 — Actual Observed Monthly Availability:</strong> <code>((43,200 &minus; 180) / 43,200) &times; 100 = (43,020 / 43,200) &times; 100 = <strong>99.5833%</strong></code> (exceeded budget by <code>158.4 min</code>!).</span>
-                <span class="step-line"><strong>Step 3 — Service Credit Tier &amp; Net Invoice:</strong> <code>99.5833%</code> falls inside the <code>99.50%&ndash;99.90%</code> breach band, triggering a <code>25%</code> SLA credit: <code>USD 8,000 &times; 0.25 = <strong>USD 2,000 credit</strong></code>; Net Invoice = <code>8,000 &minus; 2,000 = <strong>USD 6,000</strong></code>.</span>
+                <span class="step-line"><strong>Step 1 — Allowed Monthly Outage Minutes:</strong> <code>43,200 min &times; (1 &minus; 0.9995) = 43,200 &times; 0.0005 = <strong>21.60 minutes allowed</strong></code>.</span>
+                <span class="step-line"><strong>Step 2 — Actual Monthly Uptime Achieved:</strong> <code>((43,200 &minus; 180) / 43,200) &times; 100 = (43,020 / 43,200) &times; 100 = <strong>99.5833%</strong></code> (exceeded the outage limit by <code>158.4 min</code>!).</span>
+                <span class="step-line"><strong>Step 3 — Service Credit Tier &amp; Final Bill:</strong> <code>99.5833%</code> falls inside the <code>99.50%&ndash;99.90%</code> breach band, unlocking a <code>25%</code> SLA credit: <code>USD 8,000 &times; 0.25 = <strong>USD 2,000 credit</strong></code>; Final Bill = <code>8,000 &minus; 2,000 = <strong>USD 6,000</strong></code>.</span>
               </div>
-              <div class="final-ans">Result: The 180-minute outage breaches the 21.60-minute error budget (delivering 99.5833% uptime), unlocking a USD 2,000 SLA service credit and reducing the monthly bill to USD 6,000.</div>
+              <div class="final-ans">Result: The 180-minute outage breaks the 21.60-minute outage budget (giving 99.5833% uptime), earning a USD 2,000 SLA credit and lowering the monthly bill to USD 6,000.</div>
             </details>
           </article>
 
@@ -676,10 +676,10 @@
 
             <h3>Formal Definitions</h3>
             <p>
-              <strong>Cloud Scalability vs. Cloud Elasticity:</strong> <em>Scalability</em> defines an architecture&rsquo;s inherent structural ability to handle growing aggregate traffic volume smoothly by adding hardware capacity (either upgrading node hardware vertically or adding peer nodes horizontally). <em>Elasticity</em> refines scalability dynamically over time&mdash;automatically provisioning <em>and deprovisioning</em> compute capacity in near real time so allocated infrastructure tracks immediate workload demand tightly without manual capital procurement.
+              <strong>Cloud Scalability vs. Cloud Elasticity:</strong> <em>Scalability</em> is a system&rsquo;s built-in ability to handle growing traffic smoothly by adding hardware capacity. Teams grow capacity either by upgrading one server with a bigger CPU and RAM (<strong>Vertical Scaling / Scale-Up</strong>) or by adding more matching servers side by side (<strong>Horizontal Scaling / Scale-Out</strong>). <em>Elasticity</em> takes scalability further by automatically adding <em>and removing</em> servers in real time so active resources match changing demand without slow manual buying.
             </p>
             <p>
-              <strong>Economies of Scale (&ldquo;Benefitting Enormously&rdquo;):</strong> The steep structural drop in per-unit compute, storage, networking, and human administrative cost achieved when hyperscale cloud operators consolidate tens of thousands of multi-tenant workloads inside centralized mega-datacenters&mdash;unlocking wholesale hardware, bulk electricity, automated administration, and high statistical multiplexing utilization unattainable by standalone enterprise server rooms.
+              <strong>Economies of Scale (&ldquo;Benefitting Enormously&rdquo;):</strong> A steep drop in the cost of every compute hour, stored gigabyte, and admin task when giant cloud providers run tens of thousands of customer workloads inside mega-datacenters. By buying bulk electricity, custom servers, and fiber networks while keeping machines busy across millions of users, cloud giants achieve far lower unit costs than any private company server room.
             </p>
 
             <h3>1. Comparing Scaling Hardware: Traditional On-Premises vs. Cloud</h3>
@@ -711,49 +711,49 @@
                 <path d="M 420 150 Q 477 144 507 94 Q 530 66 567 132 Q 632 114 707 90" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="4 2"/>
                 <rect x="520" y="128" width="166" height="22" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="603" y="142" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">Tracks Demand Tightly &amp; Scales Down</text>
               </svg>
-              <div class="diagram-caption">Fig 2.1 &mdash; Stepped traditional hardware expansion (incurring heavy idle CapEx waste and peak outage cliffs) vs. tight bi-directional cloud elasticity.</div>
+              <div class="diagram-caption">Fig 2.1 &mdash; Buying office servers in big steps (wasting idle hardware off-peak and risking crashes at peaks) vs. smooth cloud scaling up and down.</div>
             </div>
 
             <div class="table-scroll">
               <table>
                 <thead><tr><th>Scaling Dimension</th><th>Traditional Physical Hardware</th><th>Cloud Computing Utility</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Provisioning Lead Time</strong></td><td>6&ndash;16 weeks (vendor RFQ, shipping, cabling, OS setup)</td><td>Seconds to minutes via automated REST API / IaC</td></tr>
-                  <tr><td><strong>Primary Scaling Mode</strong></td><td>Mostly Vertical (Scale-Up bigger chassis/RAM until ceiling hits)</td><td>Seamless Horizontal (Scale-Out hundreds of stateless nodes)</td></tr>
-                  <tr><td><strong>Scale-Down Symmetry</strong></td><td>Irreversible (unsold depreciating racks sit idle for 3&ndash;5 years)</td><td>Fully elastic scale-in shrinks billing immediately once traffic subsides</td></tr>
-                  <tr><td><strong>Average Asset Utilization</strong></td><td>Typically <code>10%&ndash;18%</code> in enterprise corporate datacenters</td><td><code>60%&ndash;75%+</code> fleet density via global multi-tenant pooling</td></tr>
-                  <tr><td><strong>Capital Risk Profile</strong></td><td>Upfront CapEx locked prior to validating user product demand</td><td>Pure Usage-Metered OpEx proportional to active revenue traffic</td></tr>
+                  <tr><td><strong>Time to Add Capacity</strong></td><td>6&ndash;16 weeks (vendor quotes, shipping, cabling, OS setup)</td><td>Seconds to minutes using automated APIs or Infrastructure-as-Code</td></tr>
+                  <tr><td><strong>Main Scaling Style</strong></td><td>Mostly Vertical (buying bigger servers until hardware limits hit)</td><td>Seamless Horizontal (adding dozens or hundreds of stateless worker nodes)</td></tr>
+                  <tr><td><strong>Shrinking When Quiet</strong></td><td>Impossible (paid server racks sit empty and lose value for 3&ndash;5 years)</td><td>Automatic scale-in shuts down spare nodes and stops charges right away</td></tr>
+                  <tr><td><strong>Average Server Usage</strong></td><td>Typically <code>10%&ndash;18%</code> busy in company-owned server rooms</td><td><code>60%&ndash;75%+</code> fleet usage through shared multi-tenant customer pools</td></tr>
+                  <tr><td><strong>Financial Risk</strong></td><td>Heavy upfront spending (<strong>CapEx</strong>) locked in before traffic is proven</td><td>Monthly pay-per-use spending (<strong>OpEx</strong>) matching active customer demand</td></tr>
                 </tbody>
               </table>
             </div>
 
             <h3>2. Economics of Scaling: Why Cloud Platforms &ldquo;Benefit Enormously&rdquo;</h3>
             <p>
-              As analyzed in UC Berkeley&rsquo;s seminal cloud economics research (<em>Armbrust et al.</em>), mega-datacenters housing <code>50,000+</code> coordinated servers realize factor-of-<code>5&ndash;7&times;</code> unit cost advantages over medium <code>1,000</code>-server private facilities across three compounding structural levers:
+              Seminal cloud economics research from UC Berkeley (<em>Armbrust et al.</em>) showed that mega-datacenters holding <code>50,000+</code> coordinated servers cost <code>5&ndash;7&times;</code> less per compute unit than medium <code>1,000</code>-server company rooms. Three big cost advantages drive this gap:
             </p>
             <ul>
-              <li><strong>1. Wholesale Power, Custom Hardware &amp; Fiber Purchasing:</strong> Cloud providers locate datacenters near hydroelectric/wind generation paying <code>USD 0.03&ndash;0.05/kWh</code> (a <code>3&ndash;4&times;</code> discount vs. urban municipal grids), design custom motherboard-less ODM servers/Nitro ASICs bypassing enterprise OEM markups, and lease lit dark fiber wholesale.</li>
-              <li><strong>2. High Statistical Multiplexing Utilization:</strong> Uncorrelated workloads across millions of companies across global time zones smooth out diurnal spikes, lifting physical server utilization cleanly from legacy <code>~15%</code> up to <code>~70%</code> while spreading identical CapEx across triple the billable compute output.</li>
-              <li><strong>3. Zero-Touch Administrative Labor Amortization:</strong> Standardized immutable racks paired with autonomous failure healing scale operator ratios from roughly <code>1:100</code> servers in corporate IT teams up to <code>1:10,000+</code> hosts per datacenter engineer&mdash;slashing recurring labor cost per VM by orders of magnitude.</li>
+              <li><strong>1. Bulk Power, Custom Servers &amp; Wholesale Fiber:</strong> Cloud giants build datacenters beside cheap hydro or wind plants paying <code>USD 0.03&ndash;0.05/kWh</code> (<code>3&ndash;4&times;</code> cheaper than city power). They also build custom stripped-down ODM servers and Nitro chips without retail markups and lease bulk fiber lines.</li>
+              <li><strong>2. Mixing Unrelated Workloads Together (Statistical Multiplexing):</strong> Different companies hit peak traffic at different hours across global time zones. Packing millions of users onto shared racks lifts average server usage from <code>~15%</code> up to <code>~70%</code>, tripling billable work from the same machines.</li>
+              <li><strong>3. Zero-Touch Automation &amp; Shared Staff Costs:</strong> Standardized server racks and self-healing software let one engineer manage <code>1:10,000+</code> servers, compared to roughly <code>1:100</code> servers in corporate IT teams. This slashes recurring human admin costs per virtual machine.</li>
             </ul>
 
             <h3>3. Scalability Across Cloud Service Layers</h3>
             <ul>
-              <li><strong>Compute Auto-Scaling (<code>ASG</code> / Kubernetes <code>HPA</code>):</strong> Combines Target-Tracking telemetry (e.g., maintain <code>65%</code> average CPU), Scheduled pre-warming prior to known marketing bursts, and Predictive ML scaling to pre-hydrate containers safely before load hits.</li>
-              <li><strong>Data Tier Scalability:</strong> Offloads <code>90%</code> read pressure cleanly onto horizontal <strong>Read Replicas</strong> and distributed <strong>Redis Caches</strong>, while write-bound relational bottlenecks scale horizontally using range or hash-based <strong>Sharding</strong> across independent nodes.</li>
-              <li><strong>Queue-Based Load Leveling &amp; Edge CDN:</strong> Buffers sudden traffic spikes inside durable cloud message queues (<code>SQS</code> / <code>Kafka</code>) so downstream workers drain bursts smoothly without collapsing databases, while CDN edge PoPs serve static media without touching origin servers.</li>
+              <li><strong>Compute Auto-Scaling (<code>ASG</code> / Kubernetes <code>HPA</code>):</strong> Watches live usage to hold average CPU near <code>65%</code> (<strong>Target-Tracking</strong>), adds servers before planned sales (<strong>Scheduled</strong>), and uses machine learning to launch containers ahead of traffic waves (<strong>Predictive Scaling</strong>).</li>
+              <li><strong>Database &amp; Cache Scaling:</strong> Sends <code>90%</code> of read queries to extra copy databases (<strong>Read Replicas</strong>) and fast memory caches (<strong>Redis</strong>). When writes grow too heavy for one server, teams split rows across independent machines (<strong>Sharding</strong>).</li>
+              <li><strong>Queue Buffers &amp; Edge Caching (CDN):</strong> Catches sudden traffic floods inside durable queues (<code>SQS</code> / <code>Kafka</code>) so backend workers drain jobs smoothly without crashing databases (<strong>Queue-Based Load Leveling</strong>). Meanwhile, edge CDN locations serve images and videos near users without touching origin servers.</li>
             </ul>
 
             <details class="solved-box" open>
-              <summary class="solved-head">Worked Numerical E2.1 — Stepped Fixed Peak Hardware vs. Elastic Utility Scaling Cost</summary>
-              <p><strong>Given Workload:</strong> A corporate portal requires <code>40</code> active nodes strictly during <code>4</code> peak daytime hours/day and only <code>10</code> base nodes during the remaining <code>20</code> hours/day over a <code>30-day</code> month (at amortized/metered equivalent rate <code>USD 0.25/node-hour</code>).</p>
+              <summary class="solved-head">Worked Numerical E2.1 — Fixed Peak Hardware vs. Elastic Cloud Scaling Cost</summary>
+              <p><strong>Given Workload:</strong> A company web portal needs <code>40</code> active servers during <code>4</code> busy daytime hours per day and only <code>10</code> base servers during the remaining <code>20</code> hours over a <code>30-day</code> month. Both options use an equivalent rate of <code>USD 0.25/node-hour</code>.</p>
               <div class="step">
-                <span class="step-line"><strong>Step 1 — Traditional Peak-Sized Hardware Allocation (40 Nodes 24/7):</strong> <code>40 nodes &times; 720 hrs = 28,800 node-hrs</code> &rarr; <code>28,800 &times; 0.25 = <strong>USD 7,200.00/month</strong></code>.</span>
-                <span class="step-line"><strong>Step 2 — Elastic Cloud Actual Demand Hours:</strong> <code>((40 &times; 4) + (10 &times; 20)) &times; 30 = (160 + 200) &times; 30 = 360 &times; 30 = 10,800 active node-hours</code>.</span>
-                <span class="step-line"><strong>Step 3 — Elastic Cloud Monthly Cost &amp; Fixed Utilization:</strong> Cost = <code>10,800 &times; 0.25 = <strong>USD 2,700.00/month</strong></code>; Traditional Peak Utilization = <code>10,800 / 28,800 = <strong>37.5%</strong></code>.</span>
-                <span class="step-line"><strong>Step 4 — Net Economic Savings:</strong> <code>7,200 &minus; 2,700 = USD 4,500/mo</code> &rarr; <code>(4,500 / 7,200) &times; 100 = <strong>62.5% monthly cost reduction</strong></code>!</span>
+                <span class="step-line"><strong>Step 1 — Traditional Peak-Sized Hardware (40 Nodes Running 24/7):</strong> <code>40 nodes &times; 720 hrs = 28,800 node-hrs</code> &rarr; <code>28,800 &times; 0.25 = <strong>USD 7,200.00/month</strong></code>.</span>
+                <span class="step-line"><strong>Step 2 — Elastic Cloud Actual Active Hours:</strong> <code>((40 &times; 4) + (10 &times; 20)) &times; 30 = (160 + 200) &times; 30 = 360 &times; 30 = 10,800 active node-hours</code>.</span>
+                <span class="step-line"><strong>Step 3 — Elastic Cloud Monthly Cost &amp; Fixed Usage Rate:</strong> Cost = <code>10,800 &times; 0.25 = <strong>USD 2,700.00/month</strong></code>; Traditional Peak Usage = <code>10,800 / 28,800 = <strong>37.5%</strong></code>.</span>
+                <span class="step-line"><strong>Step 4 — Net Cost Savings:</strong> <code>7,200 &minus; 2,700 = USD 4,500/mo</code> &rarr; <code>(4,500 / 7,200) &times; 100 = <strong>62.5% monthly cost reduction</strong></code>!</span>
               </div>
-              <div class="final-ans">Result: Buying fixed peak hardware wastes 62.5% capacity (37.5% utilization, USD 7,200/mo), whereas elastic cloud scaling matches diurnal demand tightly for USD 2,700/mo—delivering 62.5% cost savings.</div>
+              <div class="final-ans">Result: Buying fixed peak hardware wastes 62.5% of paid capacity (37.5% usage, USD 7,200/mo). Elastic cloud scaling follows daily demand closely for USD 2,700/mo, cutting monthly spend by 62.5%.</div>
             </details>
           </article>
 
@@ -772,30 +772,30 @@
 
             <h3>Formal Definitions</h3>
             <p>
-              <strong>Cloud Data Management:</strong> The systematic lifecycle governance of organizational data across distributed cloud repositories encompassing schema partitioning, CAP/consistency enforcement, multi-region replication, lifecycle tiering, key custody encryption, and disaster backup recovery to satisfy both performance durability and jurisdictional data residency laws.
+              <strong>Cloud Data Management:</strong> The complete lifecycle rules and tools used to store, split, copy, encrypt, back up, and retire company data across distributed cloud storage. It balances fast local reads against strict accuracy rules, moves older records to cheaper archive tiers, and locks sensitive files inside approved countries. Together, these steps keep data durable against server failures while obeying national privacy laws.
             </p>
             <p>
-              <strong>Looking at Data (Cloud Observability &amp; Analytics):</strong> The architectural practices and pipelines through which engineering and business teams inspect live system health and historical datasets&mdash;combining operational <em>Observability Telemetry</em> (Logs, Metrics, Distributed Traces) with analytical <em>Data Pipelines</em> (ETL/ELT into Cloud Data Warehouses and Data Lakes) to detect anomalies, attribute costs, and extract real-time decisions.
+              <strong>Looking at Data (Cloud Observability &amp; Analytics):</strong> The practice of inspecting live system behavior and stored datasets so teams spot faults quickly and make informed decisions. Engineering teams inspect live <strong>Observability Telemetry</strong> (logs, speed metrics, and request traces) to catch bugs and assign cloud costs. Business analysts run <strong>Data Pipelines</strong> (ETL/ELT) into Cloud Data Lakes and Warehouses to build live reports and train machine learning models.
             </p>
 
             <h3>1. Managing Data in Distributed Cloud Systems</h3>
             <ul>
-              <li><strong>Consistency &amp; Partition Tolerance Models:</strong> Distributed stores balance strict <strong>ACID / Linearizable Strong Consistency</strong> (mandatory for banking balances and inventory locks where stale reads cause corruption) against <strong>BASE Eventual Consistency</strong> (preferred for social feeds, IoT sensor ingestion, and read-heavy catalogs to maintain sub-10 ms local latency during network partitions).</li>
-              <li><strong>Partitioning &amp; Hot-Key Mitigation:</strong> Large tables partition horizontally via <em>Hash Sharding</em> (even uniform scatter across nodes) or <em>Range Sharding</em> (efficient date scans), while composite partition keys with random write suffixes protect hot keys (celebrity IDs, trending timestamps) from overloading single storage partitions.</li>
-              <li><strong>Envelope Encryption &amp; Data Sovereignty:</strong> Cloud vaults encrypt stored blocks with fast symmetrical Data Encryption Keys (<code>DEKs</code>) wrapped inside root Customer Master Keys (<code>CMKs</code>) managed via KMS/HSMs, pinning storage buckets strictly inside national region borders to satisfy GDPR or RBI localization rules.</li>
-              <li><strong>Data Gravity &amp; Egress Cost Friction:</strong> Massive petabyte datasets accumulate high gravitational mass&mdash;it is far cheaper and faster to migrate stateless compute jobs into the cloud region holding the dataset rather than transferring terabytes continuously outward across metered internet links.</li>
+              <li><strong>Strict Accuracy vs. Fast Local Reads (Consistency Models):</strong> Bank balances and checkout locks require strict immediate accuracy so nobody spends stale money (<strong>ACID / Strong Consistency</strong>). Social feeds and product catalogs often choose fast <code>sub-10 ms</code> local reads where copies sync moments later (<strong>BASE / Eventual Consistency</strong>).</li>
+              <li><strong>Splitting Large Tables &amp; Avoiding Hotspots (Sharding):</strong> Huge tables split horizontally across servers using hashed IDs for even spread (<strong>Hash Sharding</strong>) or date ranges for quick time scans (<strong>Range Sharding</strong>). Adding a small random suffix to busy keys stops viral items from overloading one storage server (<strong>Hot-Key Mitigation</strong>).</li>
+              <li><strong>Two-Layer Key Encryption &amp; Country Residency Rules:</strong> Cloud vaults encrypt data blocks with fast keys (<code>DEKs</code>), then lock those keys inside master keys (<code>CMKs</code>) kept in tamper-proof hardware (<code>KMS/HSM</code>) (<strong>Envelope Encryption</strong>). Companies also pin storage buckets strictly inside national borders to follow laws like GDPR or RBI localization rules.</li>
+              <li><strong>Data Gravity &amp; Outbound Transfer Costs:</strong> Massive petabyte datasets act like heavy magnets: copying them out of a cloud costs high network fees (<strong>Egress Fees</strong>) and takes days. Instead of moving terabytes across the internet, teams run compute jobs inside the same cloud region holding the data (<strong>Data Gravity</strong>).</li>
             </ul>
 
-            <h3>2. Looking at Data: Telemetry Observability vs. Analytical Warehouses</h3>
+            <h3>2. Looking at Data: Live System Monitoring vs. Analytics Warehouses</h3>
             <ul>
               <li><strong>Three Pillars of Operational Observability:</strong>
                 <ul>
-                  <li><strong>1. Structured Logs:</strong> Immutable JSON event records emitted by containers and API gateways, centralized in searchable log indexes (Elasticsearch, CloudWatch Logs, Grafana Loki) for forensic root-cause debugging.</li>
-                  <li><strong>2. Time-Series Metrics (Four Golden Signals):</strong> Aggregated numeric gauges tracking <em>Latency</em> (p50/p95/p99), <em>Traffic</em> (RPS), <em>Errors</em> (5xx rates), and <em>Saturation</em> (CPU/memory/queue depth) driving automated alerts and auto-scaling rules.</li>
-                  <li><strong>3. Distributed Tracing (<code>OpenTelemetry</code>):</strong> Assigns unified trace correlation IDs propagating across microservices, revealing exact millisecond breakdown bottlenecks across network calls, SQL queries, and cache misses.</li>
+                  <li><strong>1. Structured Logs:</strong> Permanent JSON event lines written by apps and API gateways, stored in search tools (Elasticsearch, CloudWatch Logs, Grafana Loki) for step-by-step bug investigation.</li>
+                  <li><strong>2. Time-Series Metrics (Four Golden Signals):</strong> Live numeric gauges tracking <em>Latency</em> (speed like p50/p95/p99), <em>Traffic</em> (requests per second), <em>Errors</em> (5xx failures), and <em>Saturation</em> (full CPU, memory, or queues) to fire alerts and auto-scaling.</li>
+                  <li><strong>3. Distributed Tracing (<code>OpenTelemetry</code>):</strong> Carries a shared tracking ID across microservices for each user request, pinpointing exact millisecond delays across network hops, SQL queries, and cache misses.</li>
                 </ul>
               </li>
-              <li><strong>Analytical Inspection (<code>ETL</code> vs. <code>ELT</code>):</strong> Modern cloud analytics favors <strong>ELT</strong> (Extract, Load raw JSON/Parquet into cheap Object Storage Data Lakes first, then Transform via massively parallel SQL engines like BigQuery/Snowflake) enabling instant ad-hoc BI dashboards and ML training without rigid upfront schemas.</li>
+              <li><strong>Analytical Data Pipelines (<code>ETL</code> vs. <code>ELT</code>):</strong> Modern cloud analytics favors <strong>ELT</strong>: save raw JSON or Parquet files cheaply into Object Storage Data Lakes first, then clean and reshape data on demand using parallel SQL warehouses like BigQuery or Snowflake.</li>
             </ul>
 
             <h3>3. Choosing Between Private and Public Clouds</h3>
@@ -803,26 +803,26 @@
               <table>
                 <thead><tr><th>Decision Criterion</th><th>Favors Public Cloud (AWS / GCP / Azure)</th><th>Favors Private Cloud (On-Premises / Dedicated Host)</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Workload Utilization Profile</strong></td><td>Bursty, seasonal, diurnal, or unpredictable startup spikes (<code>10%&ndash;45%</code> average)</td><td>Steady, predictable 24/7 continuous baseline load exceeding <code>~70%</code> capacity</td></tr>
-                  <tr><td><strong>Regulatory &amp; Air-Gap Mandate</strong></td><td>Standard enterprise security compliance (<code>SOC 2</code>, <code>ISO 27001</code>, HIPAA BAA)</td><td>Defense classified air-gaps, sovereign central banks requiring physical host ownership</td></tr>
-                  <tr><td><strong>Global Edge Distribution</strong></td><td>Multi-continent user bases needing 30+ regions and low-latency edge CDN</td><td>Single regional office campus or factory floor needing local ultra-low latency</td></tr>
-                  <tr><td><strong>Capital Budget Strategy</strong></td><td>Conserving cash via variable OpEx; avoiding hardware deprecation write-offs</td><td>Amortizing existing owned datacenter floor space, power contracts &amp; specialized GPUs</td></tr>
-                  <tr><td><strong>Hardware &amp; Kernel Customization</strong></td><td>Satisfied with standardized virtual machines, GPUs &amp; managed PaaS tiers</td><td>Requires legacy AS/400 mainframes, custom FPGA buses, or bare-metal kernel mods</td></tr>
+                  <tr><td><strong>Workload Traffic Pattern</strong></td><td>Bursty, seasonal, daytime-heavy, or unpredictable startup spikes (<code>10%&ndash;45%</code> average use)</td><td>Steady, predictable 24/7 heavy workloads running above <code>~70%</code> capacity</td></tr>
+                  <tr><td><strong>Security &amp; Legal Rules</strong></td><td>Standard enterprise compliance audits (<code>SOC 2</code>, <code>ISO 27001</code>, HIPAA BAA)</td><td>Air-gapped defense sites or central banks requiring physical ownership of servers</td></tr>
+                  <tr><td><strong>Global User Reach</strong></td><td>Multi-continent audiences needing 30+ regions and fast edge CDN delivery</td><td>Single factory floor, hospital, or office campus needing local ultra-low latency</td></tr>
+                  <tr><td><strong>Budget Strategy</strong></td><td>Saving cash via variable monthly OpEx and avoiding multi-year hardware write-offs</td><td>Using already-owned datacenter rooms, cheap power deals &amp; specialized GPUs</td></tr>
+                  <tr><td><strong>Custom Hardware Needs</strong></td><td>Works well with standard virtual machines, GPUs &amp; managed cloud services</td><td>Needs legacy AS/400 mainframes, custom FPGA cards, or custom OS kernel edits</td></tr>
                 </tbody>
               </table>
             </div>
 
             <details class="solved-box" open>
-              <summary class="solved-head">Worked Numerical E3.1 — Private vs. Public Cloud Break-Even VM Capacity Evaluation</summary>
-              <p><strong>Given Economics:</strong> Building and operating an enterprise Private Cloud cluster (amortized hardware CapEx + power + cooling + dedicated sysadmins) costs a fixed <code>USD 18,000/month</code> regardless of utilization. Equivalently sized Public Cloud VMs bill at <code>USD 0.15/VM-hour</code> over a <code>720-hour</code> month.</p>
+              <summary class="solved-head">Worked Numerical E3.1 — Private vs. Public Cloud Break-Even VM Calculation</summary>
+              <p><strong>Given Economics:</strong> Running a company Private Cloud cluster (hardware cost + power + cooling + dedicated sysadmins) costs a fixed <code>USD 18,000/month</code> regardless of how many VMs run. Equivalent Public Cloud VMs bill at <code>USD 0.15/VM-hour</code> over a <code>720-hour</code> month.</p>
               <div class="step">
-                <span class="step-line"><strong>Step 1 — Public Cloud Monthly Cost per Continuous VM:</strong> <code>USD 0.15/hr &times; 720 hrs = <strong>USD 108.00/VM/month</strong></code>.</span>
-                <span class="step-line"><strong>Step 2 — Break-Even Continuous VM Count:</strong> <code>Break-Even = USD 18,000 / USD 108.00 = <strong>166.67 VMs</strong></code> (at <strong>167+ continuously active VMs</strong> running 24/7, Private Cloud undercuts Public On-Demand pricing!).</span>
-                <span class="step-line"><strong>Step 3 — Scenario Comparisons:</strong></span>
+                <span class="step-line"><strong>Step 1 — Public Cloud Monthly Cost per 24/7 VM:</strong> <code>USD 0.15/hr &times; 720 hrs = <strong>USD 108.00/VM/month</strong></code>.</span>
+                <span class="step-line"><strong>Step 2 — Break-Even Continuous VM Count:</strong> <code>Break-Even = USD 18,000 / USD 108.00 = <strong>166.67 VMs</strong></code> (from <strong>167+ continuously active VMs</strong> running 24/7, Private Cloud beats Public On-Demand pricing!).</span>
+                <span class="step-line"><strong>Step 3 — Scenario Checks:</strong></span>
                 <span class="step-line">&bull; At <strong>40 steady VMs</strong> (early startup): Public = <code>40 &times; 108 = <strong>USD 4,320/mo</strong></code> vs. Private <code>USD 18,000/mo</code> &rarr; Public is <code>76%</code> cheaper!</span>
                 <span class="step-line">&bull; At <strong>250 steady VMs</strong> (mature 24/7 bank core): Public = <code>250 &times; 108 = <strong>USD 27,000/mo</strong></code> vs. Private <code>USD 18,000/mo</code> &rarr; Private saves <code>((27,000 &minus; 18,000) / 27,000) &times; 100 = <strong>33.33%</strong></code>!</span>
               </div>
-              <div class="final-ans">Result: Public On-Demand dominates below 167 continuous VMs (saving 76% at 40 VMs), whereas predictable 24/7 saturation above 167 VMs tilts economics toward Private Cloud (or Public Reserved/Savings Plans), cutting 250-VM spend by 33.33%.</div>
+              <div class="final-ans">Result: Public On-Demand wins easily below 167 continuous VMs (saving 76% at 40 VMs). Steady 24/7 workloads above 167 VMs favor Private Cloud (or Public Reserved/Savings Plans), cutting 250-VM costs by 33.33%.</div>
             </details>
           </article>
 
@@ -840,17 +840,17 @@
 
             <h3>Formal Definitions</h3>
             <p>
-              <strong>Cloud Security:</strong> A defense-in-depth framework of cryptographic controls, identity governance policies, network micro-segmentation, workload isolation mechanisms, and continuous threat telemetry protecting cloud data, APIs, containers, and control planes across the <em>Shared Responsibility Model</em> between cloud vendor and customer.
+              <strong>Cloud Security:</strong> A layered set of protections&mdash;encryption, strict identity rules, private network borders, server isolation, and live threat alerts&mdash;guarding cloud data, apps, and admin panels. Under the <em>Shared Responsibility Model</em>, the cloud vendor secures physical buildings, cables, and host hypervisors, while the customer secures its own accounts, permissions, settings, and stored data.
             </p>
             <p>
-              <strong>Cloud Trust:</strong> The verifiable confidence an enterprise customer places in a multi-tenant cloud provider&rsquo;s security integrity, operational transparency, and legal compliance&mdash;grounded not merely in vendor promises, but in hardware cryptographic enclaves, immutable audit logs, customer-controlled encryption keys, and independent third-party attestations (such as <code>SOC 2 Type II</code> and <code>ISO/IEC 27001</code>).
+              <strong>Cloud Trust:</strong> Verifiable confidence that a multi-tenant cloud vendor protects customer data safely, transparently, and legally without asking for blind faith. Companies prove this trust using hardware-locked memory boxes, tamper-proof activity logs, customer-held encryption keys, and independent security checks (such as <code>SOC 2 Type II</code> and <code>ISO/IEC 27001</code>).
             </p>
 
             <h3>1. Major Cloud Security Threats &amp; Multi-Tenancy Risks</h3>
             <ul>
-              <li><strong>Misconfigured Storage &amp; Over-Permissive IAM Policies:</strong> Publicly readable Object Storage buckets and wildcard IAM roles (<code>Action: "*", Resource: "*"</code>) consistently cause over half of all enterprise cloud breaches&mdash;stemming purely from customer configuration errors under the Shared Responsibility boundary.</li>
-              <li><strong>Hypervisor Escape &amp; Side-Channel Cache Leakage:</strong> While hardware isolation isolates guest VMs strongly, speculative-execution CPU side channels (Spectre/Meltdown) or unpatched hypervisor flaws threaten cross-tenant memory leakage unless microcode mitigations and dedicated hardware enclaves are applied.</li>
-              <li><strong>Insecure Control-Plane APIs &amp; Credential Sprawl:</strong> Stolen static API keys, exposed CI tokens, or unauthenticated <code>169.254.169.254</code> Instance Metadata Server (IMDSv1) SSRF exploits permit attackers to pivot from a minor web bug directly into full cloud account takeover.</li>
+              <li><strong>Open Storage Folders &amp; Wide-Open Permissions:</strong> Accidentally making Object Storage buckets public or granting wildcard admin permissions (<code>Action: "*", Resource: "*"</code>) causes over half of cloud data leaks. Because customers control those settings under the Shared Responsibility boundary, these breaches are preventable user errors.</li>
+              <li><strong>Host Breakouts &amp; CPU Timing Leaks:</strong> Virtual machines separate tenants well, yet rare hypervisor bugs or CPU timing tricks (<strong>Side-Channel Attacks</strong> like Spectre/Meltdown) risk leaking neighbor memory unless hardware microcode patches and memory enclaves are turned on.</li>
+              <li><strong>Leaked API Keys &amp; Metadata Server Tricks (<code>SSRF</code>):</strong> Stolen static keys, exposed CI tokens, or Server-Side Request Forgery (<strong>SSRF</strong>) tricks against old metadata endpoints (<code>169.254.169.254</code> via IMDSv1) let attackers steal temporary credentials and take over the entire cloud account.</li>
             </ul>
 
             <div class="diagram">
@@ -889,24 +889,24 @@
                 <rect x="612" y="96" width="118" height="30" rx="4" fill="#ffffff" stroke="#475569"/><text x="671" y="115" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">ISO 27001 / 27017 / 27018</text>
                 <rect x="612" y="136" width="118" height="36" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="671" y="152" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">Immutable WORM Logs</text><text x="671" y="164" text-anchor="middle" font-size="7.5" fill="#475569">CloudTrail / SIEM Alerts</text>
               </svg>
-              <div class="diagram-caption">Fig 3.1 &mdash; Zero-Trust Cloud Security and Verifiable Trust framework spanning short-lived IAM, Confidential Computing memory encryption, BYOK KMS custody, and immutable audit attestations.</div>
+              <div class="diagram-caption">Fig 3.1 &mdash; Verify-everything (Zero-Trust) Cloud Security using short-lived logins, hardware-locked RAM enclaves, customer-held keys, and tamper-proof logs.</div>
             </div>
 
             <h3>2. Cryptographic Trust Mechanisms &amp; Compliance Standards</h3>
             <ul>
-              <li><strong>Three-State Encryption Coverage:</strong> Protects data <em>At Rest</em> (AES-256 KMS), <em>In Transit</em> (TLS 1.3 + internal service-mesh mTLS), and crucially <em>In Use</em> via <strong>Confidential Computing Enclaves</strong> (AMD SEV-SNP, Intel TDX/SGX, AWS Nitro Enclaves) which encrypt active CPU RAM pages in silicon so even malicious datacenter root admins or compromised hypervisors inspect only ciphertext.</li>
-              <li><strong>BYOK / HYOK (Hold Own Key Custody):</strong> Instead of letting cloud vendors hold decryption master keys unilaterally, external Hardware Security Modules (<code>HSMs</code>) allow financial institutions to revoke master keys instantaneously, enforcing mathematical sovereignty across shared clouds.</li>
-              <li><strong>Independent Audit Attestations:</strong> Customers validate cloud trust objectively via annual accredited audits including <code>SOC 2 Type II</code> (operational security effectiveness over 6&ndash;12 months), <code>ISO/IEC 27001</code> + <code>27017</code> (cloud security controls) + <code>27018</code> (public PII privacy), <code>PCI-DSS</code>, <code>HIPAA</code>, and <code>FedRAMP</code>.</li>
+              <li><strong>Protecting Data in All Three States:</strong> Files stay scrambled on disks (<em>At Rest</em> via AES-256 KMS) and over wires (<em>In Transit</em> via TLS 1.3 and service-mesh mTLS). For active RAM processing (<em>In Use</em>), locking data in CPU memory so not even cloud admins can read live RAM (<strong>Confidential Computing Enclaves</strong> like AMD SEV-SNP, Intel TDX/SGX, or AWS Nitro Enclaves) turns live memory into unreadable ciphertext for outsiders.</li>
+              <li><strong>Customer Key Control (<code>BYOK</code> / <code>HYOK</code>):</strong> Instead of leaving master decryption keys solely with the cloud vendor, banks keep root keys inside their own Hardware Security Modules (<code>HSMs</code>). That allows a customer to revoke cloud decryption power instantly whenever needed.</li>
+              <li><strong>Independent Audit Certificates:</strong> Outside auditors test real security controls over time using recognized standards: <code>SOC 2 Type II</code> (6&ndash;12 months of continuous testing), <code>ISO/IEC 27001</code> + <code>27017</code> (cloud security) + <code>27018</code> (personal data privacy), <code>PCI-DSS</code>, <code>HIPAA</code>, and <code>FedRAMP</code>.</li>
             </ul>
 
             <details class="solved-box" open>
-              <summary class="solved-head">Worked Case E4.1 — Hardening a Multi-Tenant Cloud Against Provider Admin Access &amp; SSRF Exploits</summary>
+              <summary class="solved-head">Worked Case E4.1 — Protecting a Multi-Tenant Cloud Against Admin Snooping &amp; SSRF Attacks</summary>
               <div class="step">
-                <span class="step-line"><strong>1. Prevent Provider Root Memory Snooping (Data In-Use):</strong> Deploy sensitive credit-scoring workers inside <strong>Confidential Computing Enclaves</strong> (AMD SEV / AWS Nitro Enclave) verified via hardware cryptographic attestation prior to releasing keys.</span>
-                <span class="step-line"><strong>2. Guarantee Legal &amp; Cryptographic Key Sovereignty (Data At-Rest):</strong> Enable <strong>BYOK / External Key Manager</strong> backed by an enterprise customer-controlled HSM so subpoenas or compromised cloud admin roles cannot decrypt resting backups cleanly.</span>
-                <span class="step-line"><strong>3. Neutralize IMDS SSRF Credential Theft:</strong> Enforce mandatory <strong>IMDSv2 session-oriented HTTP PUT tokens</strong> with strict IPv4 hop-limit <code>= 1</code>, paired with short-lived OIDC ephemeral STS roles and Write-Once-Read-Many (<code>WORM</code>) immutable audit buckets.</span>
+                <span class="step-line"><strong>1. Block Cloud Admin RAM Snooping (Data In Use):</strong> Run sensitive credit-scoring jobs inside <strong>Confidential Computing Enclaves</strong> (AMD SEV / AWS Nitro Enclave) that pass hardware chip checks before receiving keys.</span>
+                <span class="step-line"><strong>2. Keep Full Ownership of Keys (Data At Rest):</strong> Turn on <strong>BYOK / External Key Management</strong> inside a customer-owned HSM so government requests or rogue cloud staff cannot unlock saved backups.</span>
+                <span class="step-line"><strong>3. Stop Metadata Token Theft (SSRF):</strong> Require session-based <strong>IMDSv2 HTTP PUT tokens</strong> with IP hop-limit <code>= 1</code>, swap static passwords for short-lived OIDC/STS tokens, and store audit logs in Write-Once-Read-Many (<code>WORM</code>) buckets.</span>
               </div>
-              <div class="final-ans">Verification: Combining hardware memory enclaves, external customer HSM key ownership, and IMDSv2 session enforcement establishes cryptographically verifiable trust rather than blind vendor reliance.</div>
+              <div class="final-ans">Verification: Hardware memory enclaves, customer-controlled HSM keys, and IMDSv2 rules give mathematical proof of safety instead of blind trust.</div>
             </details>
           </article>
 
@@ -924,10 +924,10 @@
 
             <h3>Formal Definitions</h3>
             <p>
-              <strong>Cloud Sustainability (Green Cloud Computing):</strong> The engineering, architectural, and hardware-lifecycle practice of minimizing total environmental impact&mdash;covering grid electricity consumption, Scope 2/3 carbon emissions, evaporative cooling water stress, and toxic hardware e-waste&mdash;while delivering required compute performance through high server utilization, efficient cooling, renewable energy procurement, and energy-frugal software design.
+              <strong>Cloud Sustainability (Green Cloud Computing):</strong> The engineering practice of shrinking a cloud platform&rsquo;s harm to the environment while still meeting speed and uptime needs. It targets power grid electricity, carbon pollution, cooling water usage, and old hardware trash (<strong>E-Waste</strong>). Engineers achieve this through tighter server packing, modern liquid cooling, clean renewable energy, and deleting wasteful idle code.
             </p>
             <p>
-              <strong>Power Usage Effectiveness (<code>PUE</code>):</strong> The universally standardized Green Grid datacenter energy-efficiency ratio dividing <em>Total Facility Power</em> (IT racks plus chillers, CRAC fans, UPS battery losses, lighting) by <em>IT Equipment Power</em> delivered specifically to compute, storage, and network servers. An ideal frictionless facility equals <code>1.0</code>, leading hyperscale clouds average <code>1.10&ndash;1.15</code>, whereas legacy enterprise server rooms commonly suffer <code>1.8&ndash;2.2</code>.
+              <strong>Power Usage Effectiveness (<code>PUE</code>):</strong> The standard datacenter energy-efficiency score computed by dividing <em>Total Facility Power</em> (servers plus chillers, fans, lighting, and battery losses) by <em>IT Equipment Power</em> (electricity going purely to compute, storage, and networking racks). An ideal building with zero cooling overhead equals <code>1.0</code>; efficient clouds average <code>1.10&ndash;1.15</code>, whereas aging company server rooms commonly waste power at <code>1.8&ndash;2.2</code>.
             </p>
 
             <div class="diagram">
@@ -951,44 +951,44 @@
 
                 <text x="380" y="188" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">Key Insight: Multi-tenant consolidation lowers IT kW demand AND efficient liquid/free-air cooling shrinks facility PUE overhead.</text>
               </svg>
-              <div class="diagram-caption">Fig 4.1 &mdash; Compounding energy savings from workload consolidation plus hyperscale PUE optimization (<code>200 kW</code> legacy draw dropping to <code>67.2 kW</code> total facility draw).</div>
+              <div class="diagram-caption">Fig 4.1 &mdash; Double power reduction from packing shared servers plus low cloud PUE (<code>200 kW</code> legacy power dropping to <code>67.2 kW</code>).</div>
             </div>
 
             <h3>1. Critical Sustainability Issues Facing Modern Clouds</h3>
             <ul>
-              <li><strong>Escalating AI/GPU Electricity &amp; Rack Thermal Density:</strong> Training and serving large language models consumes dense multi-megawatt GPU clusters exceeding <code>40&ndash;100 kW</code> per single rack, exceeding traditional chilled air cooling limits and forcing complex direct-to-chip liquid or two-phase immersion cooling retrofit loops.</li>
-              <li><strong>Water Consumption (<code>WUE</code> &mdash; Water Usage Effectiveness):</strong> Hyperscale evaporative cooling towers evaporate millions of liters of potable freshwater daily during summer peaks to reject heat cleanly, triggering municipal groundwater scarcity conflicts in arid regions.</li>
-              <li><strong>Embodied Carbon &amp; Server E-Waste Cycles:</strong> Cloud servers typically refresh every 3&ndash;5 years; mining rare earths and manufacturing high-layer silicon chips creates massive upfront <em>Scope 3 Embodied Carbon</em> even before the server processes its first instruction.</li>
-              <li><strong>Jevons Paradox &amp; Cloud Idle Sprawl (&ldquo;Cloud Zombie Waste&rdquo;):</strong> Instant zero-friction API provisioning encourages developers to leave dormant test clusters running 24/7, over-replicate redundant object archives, and ignore inefficient unindexed queries&mdash;turning FinOps waste directly into unneeded carbon emissions (<em>FinOps = GreenOps</em>).</li>
+              <li><strong>Heavy AI/GPU Power &amp; Rack Heat:</strong> Training and serving large AI models packs <code>40&ndash;100 kW</code> of GPU power into a single rack. Regular chilled air cannot cool that heat fast enough, forcing datacenters to add direct-to-chip liquid cooling pipes.</li>
+              <li><strong>Cooling Water Stress (<code>WUE</code> &mdash; Water Usage Effectiveness):</strong> Many evaporative cooling towers boil off millions of liters of fresh water each summer day to cool hot racks, creating water shortages in dry local towns.</li>
+              <li><strong>Chip Manufacturing Pollution &amp; E-Waste (<code>Scope 3 Embodied Carbon</code>):</strong> Cloud servers get replaced every 3&ndash;5 years. Pollution made while mining chips and building servers (<strong>Scope 3 Embodied Carbon</strong>) creates huge emissions before a machine runs a single app.</li>
+              <li><strong>Easy Cloud Launch Encouraging Waste (Jevons Paradox &amp; Zombie Servers):</strong> One-click server creation tempts developers to leave test clusters running 24/7 or hoard stale backups. Deleting wasted cloud spend cuts wasted power and emissions at the same time (<strong>FinOps = GreenOps</strong>).</li>
             </ul>
 
-            <h3>2. Engineering Mitigations &amp; Green Cloud Metrics</h3>
+            <h3>2. Engineering Solutions &amp; Green Cloud Metrics</h3>
             <div class="table-scroll">
               <table>
                 <thead><tr><th>Metric / Strategy</th><th>Definition / Mechanics</th><th>Sustainability Impact</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>PUE &amp; WUE</strong></td><td><code>Total kW / IT kW</code> and <code>Annual Liters Water / IT kWh</code></td><td>Guides free-air economizers, warm-water loop reuse &amp; dry closed cooling</td></tr>
-                  <tr><td><strong>CUE (Carbon Usage)</strong></td><td><code>Annual tCO2 / Annual IT MWh</code></td><td>Quantifies real fossil grid carbon intensity per unit compute</td></tr>
-                  <tr><td><strong>Carbon-Aware Shifting</strong></td><td>Routing delay-tolerant batch ML jobs spatially (Nordic hydro/wind zones) or temporally (solar midday peaks)</td><td>Cuts batch training emissions by <code>50%&ndash;90%</code> without code rewrite</td></tr>
-                  <tr><td><strong>ARM / Low-Wattage Silicon</strong></td><td>Deploying Graviton / Axion ARM CPUs &amp; Scale-to-Zero Serverless runtimes</td><td>Improves performance-per-watt by up to <code>60%</code> vs. legacy x86 VMs</td></tr>
+                  <tr><td><strong>PUE &amp; WUE</strong></td><td><code>Total kW / IT kW</code> and <code>Annual Liters Water / IT kWh</code></td><td>Guides cool outside-air cooling, closed-loop water reuse &amp; dry cooling systems</td></tr>
+                  <tr><td><strong>CUE (Carbon Usage)</strong></td><td><code>Annual tCO2 / Annual IT MWh</code></td><td>Measures real fossil carbon pollution emitted per megawatt-hour of IT work</td></tr>
+                  <tr><td><strong>Carbon-Aware Scheduling</strong></td><td>Moving heavy AI jobs to cooler hydro power hours or places (Nordic hydro/wind zones or sunny midday grid hours)</td><td>Cuts batch AI training emissions by <code>50%&ndash;90%</code> without rewriting code</td></tr>
+                  <tr><td><strong>ARM / Low-Wattage Chips</strong></td><td>Running Graviton / Axion ARM CPUs &amp; Scale-to-Zero Serverless functions</td><td>Boosts compute work per watt by up to <code>60%</code> over older x86 virtual machines</td></tr>
                 </tbody>
               </table>
             </div>
 
             <details class="solved-box" open>
-              <summary class="solved-head">Worked Numerical E5.1 — Enterprise On-Premises (PUE 2.0) vs. Green Hyperscale Cloud (PUE 1.12) Energy &amp; Carbon Audit</summary>
-              <p><strong>Given Scenario:</strong> An enterprise migrates legacy servers drawing <code>100 kW</code> of continuous IT load from an aging corporate datacenter (<code>PUE = 2.00</code>, coal-heavy grid carbon intensity <code>0.40 tCO2/MWh</code>) into a consolidated hyperscale cloud region.<br />
-              <strong>Cloud Efficiency Gains:</strong> Multi-tenant elastic consolidation + modern ARM CPUs cut active IT compute load from <code>100 kW</code> down to <code>60 kW</code> continuously, running inside a liquid-cooled facility at <code>PUE = 1.12</code> powered by renewable-heavy regional grids averaging <code>0.15 tCO2/MWh</code> (assuming <code>8,760 hours/year</code>).</p>
+              <summary class="solved-head">Worked Numerical E5.1 — Legacy Office Server Room (PUE 2.0) vs. Green Cloud (PUE 1.12) Power &amp; Carbon Audit</summary>
+              <p><strong>Given Scenario:</strong> A company moves servers drawing <code>100 kW</code> of steady IT power out of an aging corporate server room (<code>PUE = 2.00</code>, coal-heavy grid at <code>0.40 tCO2/MWh</code>) into a shared green cloud region.<br />
+              <strong>Cloud Efficiency Gains:</strong> Sharing servers and switching to ARM chips shrinks active IT demand from <code>100 kW</code> down to <code>60 kW</code>. The liquid-cooled cloud building runs at <code>PUE = 1.12</code> on a cleaner grid averaging <code>0.15 tCO2/MWh</code> over <code>8,760 hours/year</code>.</p>
               <div class="step">
-                <span class="step-line"><strong>Step 1 — Legacy On-Premises Annual Facility Energy &amp; Emissions:</strong></span>
-                <span class="step-line">Total Power = <code>100 kW &times; 2.00 = 200 kW</code> &rarr; Annual Energy = <code>(200 &times; 8,760) / 1,000 = <strong>1,752.0 MWh/year</strong></code>.</span>
-                <span class="step-line">Annual Carbon = <code>1,752 MWh &times; 0.40 tCO2/MWh = <strong>700.80 metric tons CO2/year</strong></code>.</span>
-                <span class="step-line"><strong>Step 2 — Consolidated Green Cloud Annual Energy &amp; Emissions:</strong></span>
-                <span class="step-line">Total Power = <code>60 kW &times; 1.12 = 67.2 kW</code> &rarr; Annual Energy = <code>(67.2 &times; 8,760) / 1,000 = <strong>588.672 MWh/year</strong></code>.</span>
-                <span class="step-line">Annual Carbon = <code>588.672 MWh &times; 0.15 tCO2/MWh = <strong>88.30 metric tons CO2/year</strong></code>.</span>
-                <span class="step-line"><strong>Step 3 — Total Reductions Achieved:</strong> Energy Saved = <code>((1,752 &minus; 588.672) / 1,752) &times; 100 = <strong>66.40% electricity saved</strong></code>; Carbon Cut = <code>((700.80 &minus; 88.30) / 700.80) &times; 100 = <strong>87.40% emissions eliminated</strong></code>!</span>
+                <span class="step-line"><strong>Step 1 — Legacy On-Premises Yearly Energy &amp; Carbon:</strong></span>
+                <span class="step-line">Total Power = <code>100 kW &times; 2.00 = 200 kW</code> &rarr; Yearly Energy = <code>(200 &times; 8,760) / 1,000 = <strong>1,752.0 MWh/year</strong></code>.</span>
+                <span class="step-line">Yearly Carbon = <code>1,752 MWh &times; 0.40 tCO2/MWh = <strong>700.80 metric tons CO2/year</strong></code>.</span>
+                <span class="step-line"><strong>Step 2 — Green Cloud Yearly Energy &amp; Carbon:</strong></span>
+                <span class="step-line">Total Power = <code>60 kW &times; 1.12 = 67.2 kW</code> &rarr; Yearly Energy = <code>(67.2 &times; 8,760) / 1,000 = <strong>588.672 MWh/year</strong></code>.</span>
+                <span class="step-line">Yearly Carbon = <code>588.672 MWh &times; 0.15 tCO2/MWh = <strong>88.30 metric tons CO2/year</strong></code>.</span>
+                <span class="step-line"><strong>Step 3 — Total Savings Achieved:</strong> Energy Saved = <code>((1,752 &minus; 588.672) / 1,752) &times; 100 = <strong>66.40% electricity saved</strong></code>; Carbon Cut = <code>((700.80 &minus; 88.30) / 700.80) &times; 100 = <strong>87.40% emissions eliminated</strong></code>!</span>
               </div>
-              <div class="final-ans">Result: Workload consolidation + hyperscale PUE 1.12 cuts annual electricity draw by 66.40% (1,752 MWh &rarr; 588.672 MWh) and cleaner regional grids slash annual CO2 emissions by 87.40% (700.80 &rarr; 88.30 metric tons)!</div>
+              <div class="final-ans">Result: Workload packing plus cloud PUE 1.12 cuts yearly power use by 66.40% (1,752 MWh &rarr; 588.672 MWh), and cleaner grid electricity slashes yearly CO2 pollution by 87.40% (700.80 &rarr; 88.30 metric tons)!</div>
             </details>
           </article>
 
@@ -1005,47 +1005,47 @@
               <div class="cheat-card">
                 <h4>SLAs, Metering &amp; FinOps</h4>
                 <ul>
-                  <li><strong>SLI &rarr; SLO &rarr; SLA:</strong> Metric probe &rarr; internal engineering threshold &rarr; legal credit contract.</li>
-                  <li><strong>Showback vs. Chargeback:</strong> Cost transparency dashboards vs. hard departmental budget billing.</li>
-                  <li><strong>FinOps:</strong> Inform &rarr; Optimize (kill idle disks) &rarr; Operate.</li>
+                  <li><strong>SLI &rarr; SLO &rarr; SLA:</strong> Live check number &rarr; stricter internal goal &rarr; legal contract paying bill credits.</li>
+                  <li><strong>Showback vs. Chargeback:</strong> Showing each team its bill to build awareness vs. deducting real department budget.</li>
+                  <li><strong>FinOps:</strong> Inform (tag bills) &rarr; Optimize (delete unused disks) &rarr; Operate.</li>
                 </ul>
               </div>
               <div class="cheat-card">
                 <h4>Hardware Scaling &amp; Economics</h4>
                 <ul>
-                  <li>Traditional stepped hardware stalls for weeks &amp; wastes <code>~80%</code> off-peak; Cloud scales bi-directionally in seconds.</li>
-                  <li><strong>&ldquo;Benefitting Enormously&rdquo;:</strong> 5&ndash;7&times; savings via Bulk Power/ODM servers, Statistical Multiplexing (~70% fill), &amp; SRE Labor Ratio (<code>1:10,000</code>).</li>
+                  <li>Office server buying lags for weeks and wastes <code>~80%</code> off-peak; cloud grows and shrinks in seconds.</li>
+                  <li><strong>&ldquo;Benefitting Enormously&rdquo;:</strong> 5&ndash;7&times; savings from bulk power &amp; custom servers, workload mixing (~70% busy), and <code>1:10,000</code> admin automation.</li>
                 </ul>
               </div>
               <div class="cheat-card">
                 <h4>Data Mgmt &amp; Observability</h4>
                 <ul>
-                  <li>Strong ACID vs. Eventual BASE consistency; Envelope KMS encryption (<code>DEK</code> + <code>CMK</code>).</li>
+                  <li>Strict ACID accuracy vs. fast BASE eventual sync; two-layer KMS encryption (<code>DEK</code> + <code>CMK</code>).</li>
                   <li><strong>Observability Trio:</strong> Structured Logs + Golden Metrics + OpenTelemetry Traces.</li>
-                  <li><strong>ELT Lakes:</strong> Store Parquet raw, query cleanly on-demand.</li>
+                  <li><strong>ELT Data Lakes:</strong> Save raw files cheaply, then query on demand.</li>
                 </ul>
               </div>
               <div class="cheat-card">
                 <h4>Private vs. Public Selection</h4>
                 <ul>
-                  <li><strong>Break-Even Rule:</strong> Public shines under <code>~65&ndash;70%</code> sustained load or burst spikes; steady 24/7 saturation past break-even VMs favors Private or 3-yr Reserved.</li>
-                  <li>Defense air-gaps / mainframes mandate Private Cloud.</li>
+                  <li><strong>Break-Even Rule:</strong> Public wins below <code>~65&ndash;70%</code> load or traffic spikes; heavy 24/7 use past break-even VMs favors Private or 3-yr Reserved.</li>
+                  <li>Air-gapped defense sites or legacy mainframes require Private Cloud.</li>
                 </ul>
               </div>
               <div class="cheat-card">
                 <h4>Cloud Security &amp; Trust</h4>
                 <ul>
-                  <li>Top threat = misconfigured buckets &amp; IAM wildcards.</li>
-                  <li><strong>Confidential Enclaves:</strong> RAM encrypted even against root host admins!</li>
-                  <li>Trust built on <strong>BYOK KMS</strong>, <strong>IMDSv2</strong>, <code>SOC 2 Type II</code>, <code>ISO 27001/27017</code> &amp; WORM audit trails.</li>
+                  <li>Top cause of leaks = open storage buckets &amp; wildcard IAM rules.</li>
+                  <li><strong>Confidential Enclaves:</strong> CPU locks RAM so not even cloud admins can read live memory.</li>
+                  <li>Trust rests on <strong>BYOK KMS</strong>, <strong>IMDSv2</strong>, <code>SOC 2 Type II</code>, <code>ISO 27001/27017</code> &amp; write-once audit logs.</li>
                 </ul>
               </div>
               <div class="cheat-card">
                 <h4>Sustainability &amp; Green Metrics</h4>
                 <ul>
-                  <li><code>PUE = Total kW / IT kW</code> (<code>1.12</code> cloud vs <code>2.0</code> legacy).</li>
-                  <li><code>CUE = CO2 / IT MWh</code>; <code>WUE</code> tracks water stress.</li>
-                  <li>Carbon-Aware shifting moves batch AI/ML to hydro/solar surplus hours &amp; regions.</li>
+                  <li><code>PUE = Total kW / IT kW</code> (<code>1.12</code> green cloud vs <code>2.0</code> older server room).</li>
+                  <li><code>CUE = CO2 / IT MWh</code>; <code>WUE</code> measures cooling water used.</li>
+                  <li>Carbon-Aware Scheduling moves heavy AI jobs to cooler hydro hours and sunny regions.</li>
                 </ul>
               </div>
             </div>
@@ -1061,44 +1061,44 @@
             </div>
 
             <div class="practice-card">
-              <strong>P1 (Monthly SLA Allowance &amp; Breach Payout):</strong> A cloud PaaS guarantees <code>99.9%</code> availability across a 30-day billing cycle (<code>43,200 minutes</code>) on a <code>USD 5,000/month</code> bill, offering a <code>10%</code> credit whenever downtime exceeds target. Compute maximum allowed outage minutes and the net bill if actual downtime reaches <code>90 minutes</code>.<br />
+              <strong>P1 (Monthly SLA Outage Limit &amp; Credit Payout):</strong> A cloud PaaS service promises <code>99.9%</code> uptime across a 30-day month (<code>43,200 minutes</code>) on a <code>USD 5,000/month</code> plan. Its SLA gives a <code>10%</code> credit whenever downtime exceeds the target. Find the maximum allowed downtime minutes and the final bill if downtime reaches <code>90 minutes</code>.<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u5-pa1" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u5-pa1">
                 Allowed Downtime = <code>43,200 &times; (1 &minus; 0.999) = <strong>43.2 minutes</strong></code>.<br />
-                <code>90 min &gt; 43.2 min</code> &rarr; 10% credit applies (<code>USD 500</code>) &rarr; Net Monthly Invoice = <code>5,000 &minus; 500 = <strong>USD 4,500</strong></code>.
+                <code>90 min &gt; 43.2 min</code> &rarr; 10% credit applies (<code>USD 500</code>) &rarr; Final Monthly Bill = <code>5,000 &minus; 500 = <strong>USD 4,500</strong></code>.
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P2 (FinOps Zombie Waste Recovery):</strong> A cloud billing audit uncovers <code>25</code> idle zombie development VMs left running at <code>USD 60/month</code> each alongside <code>20</code> orphaned unattached <code>500 GB</code> block storage disks billed at <code>USD 0.08/GB-month</code>. Calculate total monthly and annual wasted spend recoverable immediately.<br />
+              <strong>P2 (FinOps Idle Resource Cleanup):</strong> A monthly cloud audit spots <code>25</code> idle test VMs still running at <code>USD 60/month</code> each, plus <code>20</code> unattached <code>500 GB</code> storage disks billed at <code>USD 0.08/GB-month</code>. Find the total monthly and yearly wasted spend that the team can recover right away.<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u5-pa2" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u5-pa2">
-                Zombie VMs = <code>25 &times; 60 = USD 1,500/mo</code>; Orphaned Disks = <code>20 &times; (500 &times; 0.08) = 20 &times; 40 = USD 800/mo</code>.<br />
-                Total Monthly Waste = <code>1,500 + 800 = <strong>USD 2,300/month</strong></code> &rarr; Annual Recoverable Savings = <code>2,300 &times; 12 = <strong>USD 27,600/year</strong></code>.
+                Idle VMs = <code>25 &times; 60 = USD 1,500/mo</code>; Unattached Disks = <code>20 &times; (500 &times; 0.08) = 20 &times; 40 = USD 800/mo</code>.<br />
+                Total Monthly Waste = <code>1,500 + 800 = <strong>USD 2,300/month</strong></code> &rarr; Yearly Savings = <code>2,300 &times; 12 = <strong>USD 27,600/year</strong></code>.
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P3 (Private vs. Public Cloud Break-Even Threshold):</strong> An on-premises Private Cloud expansion amortizes to <code>USD 12,000/month</code> fixed operating cost. Comparable Public Cloud VMs cost <code>USD 0.125/hour</code> over <code>720 hours/month</code>. Compute the exact continuous VM count at which Private Cloud becomes strictly cheaper.<br />
+              <strong>P3 (Private vs. Public Cloud Break-Even VM Count):</strong> Adding servers to a Private Cloud costs a fixed <code>USD 12,000/month</code>. Matching Public Cloud VMs cost <code>USD 0.125/hour</code> over <code>720 hours/month</code>. Find the exact number of 24/7 VMs where Private Cloud becomes cheaper.<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u5-pa3" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u5-pa3">
-                Monthly Public VM Rate = <code>0.125 &times; 720 = <strong>USD 90.00/VM/mo</strong></code>.<br />
+                Monthly Public VM Cost = <code>0.125 &times; 720 = <strong>USD 90.00/VM/mo</strong></code>.<br />
                 Break-Even = <code>12,000 / 90 = <strong>133.33 VMs</strong></code> &rarr; At <strong>134 or more continuously active VMs</strong>, Private Cloud costs less than Public On-Demand.
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P4 (PUE Infrastructure Overhead Cut):</strong> An engineering server room draws <code>1,800 kW</code> total facility power while supplying <code>1,000 kW</code> to actual servers. Retrofitting hot-aisle containment and liquid chillers cuts total facility PUE down to <code>1.20</code> at identical <code>1,000 kW</code> IT load. Compute original PUE, new total facility kW, and percentage reduction in cooling/UPS overhead.<br />
+              <strong>P4 (Cutting Cooling Overhead With Better PUE):</strong> A company server room draws <code>1,800 kW</code> of total grid power while delivering <code>1,000 kW</code> to IT servers. Adding hot-aisle barriers and liquid chillers drops facility PUE down to <code>1.20</code> at the same <code>1,000 kW</code> IT load. Find the old PUE, new total facility kW, and percentage drop in cooling/power overhead.<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u5-pa4" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u5-pa4">
-                Original PUE = <code>1,800 / 1,000 = <strong>1.80</strong></code> (Cooling/UPS overhead = <code>800 kW</code>).<br />
+                Old PUE = <code>1,800 / 1,000 = <strong>1.80</strong></code> (Cooling/UPS overhead = <code>800 kW</code>).<br />
                 New Total Facility Power = <code>1,000 &times; 1.20 = <strong>1,200 kW</strong></code> (New overhead = <code>200 kW</code>).<br />
-                Overhead Reduction = <code>((800 &minus; 200) / 800) &times; 100 = <strong>75% cooling/overhead cut</strong></code>!
+                Overhead Cut = <code>((800 &minus; 200) / 800) &times; 100 = <strong>75% cooling/overhead reduction</strong></code>!
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P5 (Carbon-Aware Spatial Region Shifting):</strong> A <code>500 kW</code> distributed AI model training run executes for <code>100 hours</code> (<code>50 MWh</code> total energy). Shifting execution from a coal-intensive region (<code>0.70 tCO2/MWh</code>) to a hydroelectric cloud region (<code>0.05 tCO2/MWh</code>) lowers carbon impact. Calculate metric tons of CO2 saved and exact percentage reduction.<br />
+              <strong>P5 (Moving AI Training to Clean Hydro Regions):</strong> A <code>500 kW</code> AI training job runs for <code>100 hours</code> (<code>50 MWh</code> total energy). Moving that job from a coal-powered region (<code>0.70 tCO2/MWh</code>) to a hydro-powered cloud region (<code>0.05 tCO2/MWh</code>) lowers emissions. Find the metric tons of CO2 saved and exact percentage drop.<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u5-pa5" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u5-pa5">
                 Total Energy = <code>(500 kW &times; 100 h) / 1,000 = 50 MWh</code>.<br />
@@ -1108,12 +1108,12 @@
             </div>
 
             <div class="practice-card">
-              <strong>P6 (Architecture Governance Selection):</strong> Select the single most defensible mechanism: (a) Preventing an internal SSRF exploit from stealing cloud IAM keys via <code>169.254.169.254</code>; (b) Stopping malicious datacenter root admins from reading sensitive credit-card numbers stored in live RAM; (c) Enforcing strict departmental accountability across 14 corporate product engineering teams.<br />
+              <strong>P6 (Choosing the Right Cloud Control):</strong> Pick the best tool for each task: (a) Blocking SSRF web bugs from stealing IAM keys off <code>169.254.169.254</code>; (b) Blocking rogue datacenter staff from reading credit-card numbers in live RAM; (c) Billing 14 product teams directly so each team watches its own spending.<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u5-pa6" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u5-pa6">
-                (a) Enforce <strong>IMDSv2 session-token authentication</strong> with IP hop-limit <code>= 1</code>;<br />
-                (b) Execute inside hardware <strong>Confidential Computing Enclaves</strong> (AMD SEV / Nitro Enclaves) encrypting in-use memory pages;<br />
-                (c) Mandatory resource-tagging enforcement coupled with monthly <strong>Chargeback Accounting</strong>.
+                (a) Enforce <strong>IMDSv2 session-token checks</strong> with IP hop-limit <code>= 1</code>;<br />
+                (b) Run inside hardware <strong>Confidential Computing Enclaves</strong> (AMD SEV / Nitro Enclaves) that lock live RAM;<br />
+                (c) Require resource tags paired with monthly <strong>Chargeback Accounting</strong>.
               </div>
             </div>
           </article>
@@ -1127,22 +1127,22 @@
               <div class="title-meta"><span class="marks-note">16 University Scaffolds</span></div>
             </div>
 
-            <details class="scaffold-card"><summary>Q1 (10M): Define Cloud Service Management and Service Level Agreements (SLAs), differentiating SLIs, SLOs, SLAs, and Error Budgets with a neat lifecycle diagram.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal definitions of CSM &amp; SLA (3M), Distinguish SLI (probe) vs SLO (internal target) vs SLA (legal credit tier) vs Error Budget (<code>100% &minus; SLO</code>) (4M), Draw <strong>Fig 1.1 CSM Governance Loop</strong> (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q2 (10M): Explain Cloud Billing &amp; Accounting architecture, contrasting Showback vs. Chargeback models and the three operational phases of FinOps.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> 3 Billing stages (Metering &rarr; Rating &rarr; Reconciliation/Tagging) (4M), Compare Showback reporting vs Chargeback ledger debits + untagged deployment guardrails (3M), Explain FinOps loop (Inform, Optimize, Operate) &amp; idle-waste elimination (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q3 (10M — Numerical): Compute allowed monthly outage budget, observed uptime, and net service-credit adjusted bill for an SLA availability breach scenario.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> State SLA downtime formula (2M), Execute <code>E1.1</code> showing <code>21.60 min</code> allowed at <code>99.95%</code>, <code>99.5833%</code> actual across <code>180 min</code> outage, and <code>25%</code> credit reducing <code>USD 8,000</code> down to <code>USD 6,000</code> (6M), Note SLA exclusion windows &amp; commercial credit limitation vs lost revenue (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q4 (10M): Compare Scaling Hardware in Traditional On-Premises Datacenters versus Elastic Cloud Environments with diagrams and a structured matrix.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Contrast Vertical Scale-Up vs Horizontal Scale-Out and Scalability vs Elasticity (3M), Draw <strong>Fig 2.1 Stepped vs Elastic Demand Envelope</strong> explaining idle waste &amp; drop risk cliffs (3M), 5-criterion table (Lead Time, Scale-Down Symmetry, Utilization <code>15% vs 70%</code>, CapEx vs OpEx risk) (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q5 (10M): Analyze the Economics of Scaling (&ldquo;Benefitting Enormously&rdquo;), detailing the three hyperscale cost advantages plus worked peak vs. elastic cost math.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Berkeley mega-datacenter <code>5&ndash;7&times;</code> unit economy explanation: Wholesale Electricity &amp; ODM Hardware, Global Statistical Multiplexing, and <code>1:10,000</code> Zero-Touch Labor Amortization (5M), Solve <code>E2.1</code> showing <code>USD 7,200</code> peak hardware vs <code>USD 2,700</code> elastic cloud (<code>62.5%</code> savings) (5M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q6 (10M): Explain Scalability Mechanisms across Cloud Compute, Relational/NoSQL Data Tiers, and Asynchronous Messaging Services.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Compute Auto-Scaling (Target-Tracking, Scheduled, Predictive cooldowns) (3M), Database Read Replicas + Redis caching vs Hash/Range Sharding (4M), Queue-Based Load Leveling (SQS/Kafka absorbing spikes) &amp; CDN edge caching (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q7 (10M): Discuss Cloud Data Management addressing Consistency models (ACID vs. BASE), Key-Value Sharding, Envelope KMS Encryption, and Data Gravity.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Strong Linearizable vs Eventual Consistency trade-offs (3M), Hash/Range Partitioning &amp; hot-partition salt fixes (2M), Envelope Encryption (<code>DEK</code> wrapped by HSM <code>CMK</code>) &amp; localization laws (3M), Data Gravity pull on compute co-location (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q8 (10M): Explain &ldquo;Looking at Data&rdquo; in Cloud Environments by contrasting Operational Observability Telemetry against Cloud Analytical ELT Pipelines.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Operational Observability Trio: Structured JSON Logs, Four Golden Signals Metrics (Latency/Traffic/Errors/Saturation), and OpenTelemetry Distributed Traces (6M), Analytical Inspection contrasting legacy ETL vs Cloud ELT Data Lakes / Warehouses (BigQuery/Snowflake) (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q9 (10M — Numerical): Evaluate all criteria for Choosing Between Private and Public Clouds and solve a continuous VM Break-Even threshold numerical.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> 5-axis decision table (Burstiness, Sovereignty, Global Reach, CapEx Liquidity, Legacy Hardware) (5M), Walk through <code>E3.1</code> cleanly showing <code>USD 108/VM-mo</code>, <code>166.67 (167 VMs)</code> break-even, <code>76%</code> public gain at 40 VMs, and <code>33.33%</code> private savings at 250 VMs (5M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q10 (10M): Explain Cloud Security and Threat Vectors across multi-tenant clouds, identifying IAM misconfigurations, side-channel leakage, and API SSRF exploits.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal Cloud Security definition &amp; Shared Responsibility review (2M), Detailed mechanics of Public Buckets / IAM <code>*</code> sprawl (3M), Hypervisor/CPU Side-Channel risks (2M), API leakage &amp; IMDSv1 SSRF attacks mitigated via IMDSv2 hop limits (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q11 (10M): Explain Verifiable Cloud Trust using Zero-Trust Architecture, Confidential Computing Enclaves, BYOK KMS, and Third-Party Audit Attestations.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal Cloud Trust definition (2M), Draw <strong>Fig 3.1 Zero-Trust Defense Architecture</strong> (3M), Hardware Confidential Computing memory enclaves (AMD SEV/Nitro Enclaves) protecting data in-use + External BYOK custody (3M), <code>SOC 2 Type II</code>, <code>ISO 27001/27017/27018</code> &amp; immutable WORM logs (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q12 (10M — Case Design): Design an end-to-end hardened fintech cloud topology satisfying strict anti-insider root isolation and regulatory audit mandates.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Apply <code>E4.1</code> layers: Confidential Enclave compute with cryptographic attestation (4M), External HSM BYOK key custody ensuring instant revocation (3M), Short-lived OIDC/STS credentials + IMDSv2 + WORM CloudTrail logging (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q13 (10M): Analyze Sustainability Issues with Cloud Computing covering GPU Thermal Power, Water Scarcity (WUE), E-Waste Scope 3 Carbon, and Jevons Paradox Waste.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal Sustainability &amp; PUE definitions (2M), Four core sustainability issues: AI <code>40&ndash;100 kW</code> rack heat, cooling tower evaporative water loss (<code>WUE</code>), 3&ndash;5 year silicon embodied e-waste, and idle zombie sprawl (FinOps = GreenOps) (6M), Liquid cooling &amp; circular reuse fixes (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q14 (10M — Numerical): Evaluate Green Cloud Efficiency by comparing Legacy Corporate PUE 2.0 against Hyperscale Consolidated PUE 1.12 on energy and carbon output.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Draw <strong>Fig 4.1 PUE Split Diagram</strong> (2M), Execute <code>E5.1</code> cleanly showing <code>1,752 MWh &rarr; 588.672 MWh</code> (<code>66.40%</code> cut) and <code>700.80 tCO2 &rarr; 88.30 tCO2</code> (<code>87.40%</code> reduction) (6M), Explain Carbon-Aware Spatial &amp; Temporal workload shifting + ARM Graviton impact (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q15 (10M): Contrast Cloud FinOps practices (zombie waste recovery, tag enforcement, commitment amortization) with GreenOps carbon accounting.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Explain why every wasted cloud dollar represents wasted facility power &amp; embodied hardware (3M), Solve <code>P2</code> style zombie VMs + unattached EBS savings calculation (4M), Integrate automated CI/CD budget caps and carbon telemetry dashboards (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q16 (10M): Write comprehensive notes contrasting PUE, WUE, and CUE metrics alongside Carbon-Aware Spatial/Temporal Scheduling strategies for AI workloads.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Exact formulas &amp; optimal bounds for <code>PUE</code>, <code>WUE</code>, and <code>CUE</code> (4M), Spatial batch shifting to low-carbon hydro/wind regions (3M), Temporal shifting toward solar/wind surplus hours with checkpointed batch ML workloads (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q1 (10M): Define Cloud Service Management and Service Level Agreements (SLAs), comparing SLIs, SLOs, SLAs, and Error Budgets with a diagram.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Full definitions of CSM &amp; SLA (3M), Compare SLI (live check) vs SLO (internal goal) vs SLA (credit contract) vs Error Budget (<code>100% &minus; SLO</code>) (4M), Draw <strong>Fig 1.1 CSM Governance Loop</strong> (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M): Explain Cloud Billing &amp; Accounting, contrasting Showback vs. Chargeback models and the three FinOps phases.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> 3 Billing steps (Metering &rarr; Rating &rarr; Invoicing/Tagging) (4M), Compare Showback awareness reports vs Chargeback real budget charges + untagged deploy blocks (3M), Explain FinOps loop (Inform, Optimize, Operate) &amp; idle waste cleanup (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M — Numerical): Find allowed monthly downtime, actual uptime, and final bill after credits for an SLA breach.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Write the SLA downtime formula (2M), Solve <code>E1.1</code> showing <code>21.60 min</code> allowed at <code>99.95%</code>, <code>99.5833%</code> actual across a <code>180 min</code> outage, and a <code>25%</code> credit cutting <code>USD 8,000</code> down to <code>USD 6,000</code> (6M), Note excluded maintenance rules &amp; why SLAs give credits rather than lost business revenue (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M): Compare Scaling Hardware in Traditional Office Server Rooms versus Cloud Environments with diagrams and a table.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Contrast Vertical Scale-Up vs Horizontal Scale-Out and Scalability vs Elasticity (3M), Draw <strong>Fig 2.1 Stepped vs Elastic Demand Curve</strong> explaining idle waste &amp; crash risks (3M), 5-row comparison table (Lead Time, Scale-Down, Usage <code>15% vs 70%</code>, CapEx vs OpEx risk) (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Explain the Economics of Scaling (&ldquo;Benefitting Enormously&rdquo;) using the three mega-datacenter cost advantages and peak vs. cloud math.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Berkeley mega-datacenter <code>5&ndash;7&times;</code> unit cost advantage: Bulk Power &amp; Custom Servers, Workload Mixing (Statistical Multiplexing), and <code>1:10,000</code> Admin Automation (5M), Solve <code>E2.1</code> showing <code>USD 7,200</code> peak hardware vs <code>USD 2,700</code> elastic cloud (<code>62.5%</code> savings) (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Explain how Cloud Systems Scale across Compute, Databases, and Message Queues.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Compute Auto-Scaling (Target-Tracking, Scheduled, Predictive) (3M), Database Read Replicas + Redis caching vs Hash/Range Sharding (4M), Queue-Based Load Leveling (SQS/Kafka smoothing spikes) &amp; edge CDN caching (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Discuss Cloud Data Management covering Consistency (ACID vs. BASE), Sharding, Two-Layer KMS Encryption, and Data Gravity.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Strong ACID vs Eventual BASE consistency tradeoffs (3M), Hash/Range Sharding &amp; hot-key suffix fixes (2M), Envelope Encryption (<code>DEK</code> locked by HSM <code>CMK</code>) &amp; country residency laws (3M), Data Gravity pulling compute toward large stores (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M): Explain &ldquo;Looking at Data&rdquo; in Cloud Environments by contrasting Live System Observability against Cloud ELT Analytics.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Operational Observability Trio: Structured JSON Logs, Four Golden Signals Metrics (Latency/Traffic/Errors/Saturation), and OpenTelemetry Traces (6M), Analytics Pipelines comparing older ETL vs Cloud ELT Data Lakes / Warehouses (BigQuery/Snowflake) (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M — Numerical): Compare Private vs. Public Cloud selection rules and solve a break-even VM count problem.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> 5-factor table (Traffic Spikes, Legal Air-Gaps, Global Reach, CapEx vs OpEx, Special Hardware) (5M), Solve <code>E3.1</code> showing <code>USD 108/VM-mo</code>, <code>166.67 (167 VMs)</code> break-even, <code>76%</code> public savings at 40 VMs, and <code>33.33%</code> private savings at 250 VMs (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Explain Cloud Security Threats on shared clouds, covering open buckets, IAM wildcards, CPU side-channel leaks, and SSRF metadata tricks.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Full Cloud Security definition &amp; Shared Responsibility boundary (2M), Open storage buckets &amp; IAM <code>*</code> mistakes (3M), Hypervisor &amp; CPU timing side-channel risks (2M), API leaks &amp; IMDSv1 SSRF attacks stopped by IMDSv2 hop limits (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Explain Verifiable Cloud Trust using Zero-Trust design, Confidential Computing Enclaves, BYOK KMS, and Third-Party Audits.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Full Cloud Trust definition (2M), Draw <strong>Fig 3.1 Zero-Trust Defense Architecture</strong> (3M), Confidential Computing Enclaves locking live RAM + External BYOK HSM key ownership (3M), <code>SOC 2 Type II</code>, <code>ISO 27001/27017/27018</code> &amp; write-once audit logs (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M — Case Design): Design a hardened fintech cloud setup that stops rogue cloud admin snooping and meets strict audit laws.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Apply <code>E4.1</code> layers: Confidential Enclave compute with chip attestation (4M), Customer HSM BYOK keys allowing instant revocation (3M), Short-lived OIDC/STS tokens + IMDSv2 + WORM CloudTrail audit logs (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Analyze Cloud Sustainability Issues covering GPU Rack Heat, Cooling Water (WUE), Scope 3 E-Waste, and Idle Zombie Waste.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Full Sustainability &amp; PUE definitions (2M), Four sustainability issues: AI <code>40&ndash;100 kW</code> rack heat, evaporative water loss (<code>WUE</code>), 3&ndash;5 year chip Scope 3 Embodied Carbon, and idle zombie sprawl (FinOps = GreenOps) (6M), Liquid cooling &amp; hardware reuse fixes (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M — Numerical): Evaluate Green Cloud Savings by comparing a Legacy Server Room (PUE 2.0) against a Green Cloud (PUE 1.12).</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Draw <strong>Fig 4.1 PUE Split Diagram</strong> (2M), Solve <code>E5.1</code> showing <code>1,752 MWh &rarr; 588.672 MWh</code> (<code>66.40%</code> cut) and <code>700.80 tCO2 &rarr; 88.30 tCO2</code> (<code>87.40%</code> reduction) (6M), Explain Carbon-Aware Spatial &amp; Temporal scheduling + ARM Graviton gains (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M): Show how Cloud FinOps waste cleanup (idle VMs, tagging, commitments) directly cuts GreenOps carbon emissions.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Explain why every wasted cloud dollar burns extra power &amp; embodied server life (3M), Solve a <code>P2</code>-style idle VM + unattached disk savings problem (4M), Add automated CI/CD budget caps and carbon dashboards (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M): Write clear notes comparing PUE, WUE, and CUE metrics alongside Carbon-Aware Spatial and Temporal AI Scheduling.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Exact formulas &amp; healthy ranges for <code>PUE</code>, <code>WUE</code>, and <code>CUE</code> (4M), Spatial shifting of batch AI jobs to hydro/wind regions (3M), Temporal shifting to sunny/windy grid hours using checkpointed ML jobs (3M).</li></ul></details>
           </article>
 
           <!-- ==============================================================
@@ -1153,7 +1153,7 @@
               <div>
                 <h2 style="margin:0;">Part 9: Unit 5 Comprehensive Exam Quiz</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  25 conceptual MCQs + 8 fresh verified quantitative numericals = 33 questions (hidden until clicked).
+                  25 concept multiple-choice questions + 8 numerical problems = 33 questions (hidden until clicked).
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -1163,7 +1163,7 @@
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:58ch; margin:0 auto 1rem;">
-                Test mastery across Service Management, SLAs &amp; Error Budgets, Billing &amp; FinOps, Scaling Hardware &amp; Economies of Scale, Data Management &amp; Observability, Private vs. Public Clouds, Zero-Trust Security &amp; Confidential Enclaves, and Cloud Sustainability (<code>PUE</code>/<code>CUE</code>).
+                Check understanding across Service Management, SLAs &amp; Error Budgets, Billing &amp; FinOps, Hardware Scaling &amp; Cost Savings, Data &amp; Observability, Private vs. Public Clouds, Zero-Trust Security &amp; Confidential Enclaves, and Cloud Sustainability (<code>PUE</code>/<code>CUE</code>).
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
                 Start Unit 5 Quiz (33 Questions)

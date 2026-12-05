@@ -526,20 +526,20 @@
 
             <h3>Teaching Order &amp; Syllabus Alignment</h3>
             <p>
-              Unit 3 descends below the cloud service boundary to examine how Infrastructure as a Service (IaaS) actually builds programmable virtual datacenters. Starting from the control-plane architecture of Compute and Storage Clouds, the unit investigates virtualization mechanics (CPU protection rings, Full/Para/Hardware-Assisted approaches, Type-1 vs. Type-2 Hypervisors, Machine Images, Memory/CPU/Network/Storage virtualization, and Live Migration), automated resource provisioning workflows, cloud data storage taxonomies (Block, File, Object STaaS, Erasure Coding), and concludes with architectural case studies comparing AWS, GCP, and Microsoft Azure IaaS stacks.
+              Unit 3 looks behind the scenes to explain how cloud providers build virtual datacenters on top of real hardware. First, it shows how <strong>Infrastructure as a Service (IaaS)</strong> splits into two main control engines: a Compute Cloud and a Storage Cloud. Next, it covers <strong>virtualization</strong>—how one physical server safely runs many virtual computers using hypervisors, starter templates (<strong>Machine Images</strong>), and zero-downtime moves (<strong>Live Migration</strong>). After that, it traces how platforms automatically set up servers, storage, and private networks (<strong>Resource Provisioning</strong>) in seconds. Finally, it compares the three main cloud storage types (<strong>Block, File, and Object STaaS</strong>), data backup math (<strong>Erasure Coding</strong>), and real designs used by AWS, Google Cloud, and Microsoft Azure.
             </p>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Part</th><th>Core Subject Matter</th><th>Exact Syllabus Mapping</th><th>Worked Items</th></tr></thead>
+                <thead><tr><th>Part</th><th>Plain-English Topic Summary</th><th>Exact Syllabus Mapping</th><th>Worked Items</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Part 0</strong></td><td>IaaS Control Plane &amp; Hardware Pool Prerequisites from Units 1–2</td><td>Prerequisite Refresher</td><td>—</td></tr>
-                  <tr><td><strong>Part 1</strong></td><td>IaaS Fundamentals, Architecture of Compute Clouds &amp; Distributed Storage Clouds</td><td>Intro to IaaS; Architecture of Compute and Storage Clouds</td><td><code>E1.1</code></td></tr>
-                  <tr><td><strong>Part 2</strong></td><td>Virtualization Approaches, Type-1/Type-2 Hypervisors, Machine Images, VMs, Live Migration &amp; Resource Virtualization</td><td>Virtualization: Approaches, Hypervisors, Machine Image, VM &amp; Resource Virtualization</td><td><code>E2.1</code></td></tr>
-                  <tr><td><strong>Part 3</strong></td><td>Provisioning Servers, Storage (Thin vs. Thick), Virtual Networks (VPC/Subnets) &amp; VMs (cloud-init, Auto-Scale)</td><td>Provisioning Servers, Storage, Network and Virtual Machines</td><td><code>E3.1</code></td></tr>
-                  <tr><td><strong>Part 4</strong></td><td>Cloud Data Storage, Block vs. File vs. Object Storage, 3&times; Replication vs. Erasure Coding &amp; Storage as a Service</td><td>Data storage in cloud computing, Storage as a service</td><td><code>E4.1</code></td></tr>
-                  <tr><td><strong>Part 5</strong></td><td>Provider Case Study: AWS EC2/Nitro/EBS/S3, GCP Compute Engine/PD/GCS &amp; Azure VMs/Managed Disks/Blob</td><td>Case study of cloud compute and storage providers</td><td><code>E5.1</code></td></tr>
-                  <tr><td><strong>Parts 6–9</strong></td><td>Cheat Sheet, 6 Practice Problems, 16 Exam Scaffolds &amp; 33-Q Quiz</td><td>Revision &amp; Assessment</td><td><code>P1–P6</code>, <code>Q1–Q33</code></td></tr>
+                  <tr><td><strong>Part 0</strong></td><td>Who manages what in IaaS, sharing server hardware safely, and backup zones from Units 1–2</td><td>Prerequisite Refresher</td><td>—</td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>What IaaS offers, how a Compute Cloud schedules VMs, and how a Storage Cloud protects files</td><td>Intro to IaaS; Architecture of Compute and Storage Clouds</td><td><code>E1.1</code></td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Four ways to virtualize servers, Type-1 vs. Type-2 hypervisors, Machine Images, Live Migration &amp; four virtual resources</td><td>Virtualization: Approaches, Hypervisors, Machine Image, VM &amp; Resource Virtualization</td><td><code>E2.1</code></td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>Setting up bare-metal servers, Thin vs. Thick disks, private networks (VPCs), and cloud-init VMs</td><td>Provisioning Servers, Storage, Network and Virtual Machines</td><td><code>E3.1</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Cloud Data Storage types (Block, File, Object STaaS), 3&times; copies vs. Erasure Coding backup math</td><td>Data storage in cloud computing, Storage as a service</td><td><code>E4.1</code></td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Real provider setups: AWS EC2/Nitro/EBS/S3, GCP Compute Engine/PD/GCS &amp; Azure VMs/Managed Disks/Blob</td><td>Case study of cloud compute and storage providers</td><td><code>E5.1</code></td></tr>
+                  <tr><td><strong>Parts 6–9</strong></td><td>Quick Cheat Sheet, 6 Practice Problems, 16 Exam Answer Scaffolds &amp; 33-Question Quiz</td><td>Revision &amp; Assessment</td><td><code>P1–P6</code>, <code>Q1–Q33</code></td></tr>
                 </tbody>
               </table>
             </div>
@@ -564,9 +564,9 @@
             </div>
 
             <ul>
-              <li><strong>IaaS Boundary (<a href="unit-1.html?branch=it#part-5" style="color:var(--accent); text-decoration:none;">Unit 1 Part 5</a> &amp; <a href="unit-2.html?branch=it#part-3" style="color:var(--accent); text-decoration:none;">Unit 2 Part 3</a>):</strong> Providers control facilities, servers, SAN arrays, networking fabrics, and hypervisors, while Consumers hold root access over Guest OS kernels, middleware, application code, and IAM data access rules.</li>
-              <li><strong>Statistical Multiplexing (<a href="unit-2.html?branch=it#part-2" style="color:var(--accent); text-decoration:none;">Unit 2 Part 2</a>):</strong> Running uncorrelated virtual tenant workloads concurrently on shared physical hosts raises hardware utilization from ~15% in isolated physical silos up toward 65–80%+ in shared pools.</li>
-              <li><strong>Regions &amp; Availability Zones (<a href="unit-2.html?branch=it#part-5" style="color:var(--accent); text-decoration:none;">Unit 2 Part 5</a>):</strong> Compute and storage clouds distribute replication domains across physically isolated fault zones within a geographic region.</li>
+              <li><strong>Who Manages What in IaaS (<a href="unit-1.html?branch=it#part-5" style="color:var(--accent); text-decoration:none;">Unit 1 Part 5</a> &amp; <a href="unit-2.html?branch=it#part-3" style="color:var(--accent); text-decoration:none;">Unit 2 Part 3</a>):</strong> Cloud providers run the datacenter building, power, physical servers, storage drives, network switches, and virtualization software (<strong>hypervisors</strong>). Customers keep administrator control (<strong>root access</strong>) over the operating system (<strong>Guest OS</strong>), installed software, application code, and user permission rules (<strong>IAM</strong>).</li>
+              <li><strong>Sharing Hardware Efficiently (<a href="unit-2.html?branch=it#part-2" style="color:var(--accent); text-decoration:none;">Unit 2 Part 2</a>):</strong> Packing unrelated customer workloads onto shared physical servers (<strong>statistical multiplexing</strong>) pushes hardware usage up from roughly 15% on isolated single-purpose boxes to 65–80%+ in shared pools.</li>
+              <li><strong>Separated Failure Zones (<a href="unit-2.html?branch=it#part-5" style="color:var(--accent); text-decoration:none;">Unit 2 Part 5</a>):</strong> Providers spread compute clusters and storage backups across separate datacenter buildings with independent power and cooling (<strong>Availability Zones</strong>) inside each geographic <strong>Region</strong>.</li>
             </ul>
           </article>
 
@@ -584,29 +584,29 @@
 
             <h3>Formal Definition &amp; Operational Model of IaaS</h3>
             <p>
-              <strong>Infrastructure as a Service (IaaS):</strong> A foundational cloud computing delivery model in which a Cloud Service Provider exposes virtualized, software-defined compute servers, persistent storage volumes, and programmable private network topologies across RESTful APIs and self-service web portals. Rather than procuring physical hardware assets, consumers dynamically lease virtualized infrastructure capacity on demand with granular hourly or per-second billing while preserving complete OS-level and root configuration autonomy over every deployed virtual instance.
+              <strong>Infrastructure as a Service (IaaS):</strong> A foundational cloud service model where a provider rents out virtual servers, hard-drive space (<strong>storage volumes</strong>), and software-controlled private networks (<strong>virtual network topologies</strong>) over the internet. Instead of buying, wiring, and fixing physical servers upfront, companies request virtual capacity on demand through a web dashboard or automated web commands (<strong>RESTful APIs</strong>). Customers pay strictly for the resources they actually use with fine-grained per-second or hourly billing (<strong>metered pay-per-use pricing</strong>). At the same time, teams keep full administrator control (<strong>root access</strong>) to choose their operating system, configure security settings, and run any custom software on every virtual server.
             </p>
 
             <h3>1. Architecture of a Compute Cloud</h3>
             <p>
-              A Compute Cloud (exemplified by OpenStack Nova or AWS EC2 control architectures) separates customer API orchestration from distributed bare-metal execution clusters across five functional layers:
+              A <strong>Compute Cloud</strong> (like OpenStack Nova or AWS EC2) separates user control commands from the physical servers that actually run virtual machines. It organizes this work into five clear layers:
             </p>
             <ul>
-              <li><strong>API Gateway &amp; Identity Authentication Plane:</strong> Validates cryptographic signatures, checks RBAC IAM quota limits (maximum allowed vCPUs/VMs), and translates user REST/CLI/Terraform calls into internal scheduling requests.</li>
-              <li><strong>Cloud Scheduler &amp; Placement Engine:</strong> Inspects telemetry across thousands of physical host servers—evaluating free RAM, physical core overcommit limits, GPU availability, network rack anti-affinity rules (ensuring HA replica VMs never land on the same physical host!), and selects an optimal target compute node.</li>
-              <li><strong>Metadata &amp; Image Repository Service:</strong> Stores versioned OS Machine Images (<code>AMI</code> / <code>qcow2</code> / <code>VHD</code>) and serves instance boot customization metadata over link-local non-routable endpoint <code>169.254.169.254</code> so bootstrapping scripts pull SSH keys and temporary IAM credentials securely.</li>
-              <li><strong>Compute Node Pool (Hypervisor Hosts):</strong> Clusters of commodity rack servers executing a Type-1 Hypervisor alongside local agent daemons that pull VM images, attach virtual NICs/disks, and enforce vCPU/memory resource cgroups.</li>
-              <li><strong>Telemetry &amp; Metering Plane:</strong> Continuously samples CPU load, disk I/O, and uptime seconds for auto-scaling triggers and customer billing aggregation.</li>
+              <li><strong>Doorway &amp; Permission Check (API Gateway &amp; Identity Authentication Plane):</strong> Verifies the user's digital login signature and checks account limits (<strong>RBAC IAM quotas</strong>, such as max allowed vCPUs or VMs). It then turns dashboard clicks, CLI tools, or Terraform scripts into internal server-launch tasks.</li>
+              <li><strong>Smart Server Picker (Cloud Scheduler &amp; Placement Engine):</strong> Scans live health stats across thousands of physical machines, including free RAM, CPU sharing limits (<strong>overcommit ratio</strong>), and GPU chips. It also follows safety placement rules—such as stopping two backup servers from landing on the same physical machine (<strong>anti-affinity</strong>)—to pick the best target host.</li>
+              <li><strong>OS Blueprint Library &amp; Startup Info (Metadata &amp; Image Repository Service):</strong> Stores ready-to-boot operating system templates (<strong>Machine Images</strong> like <code>AMI</code>, <code>qcow2</code>, or <code>VHD</code>). When a VM boots, it fetches startup scripts, SSH login keys, and temporary security passes (<strong>IAM credentials</strong>) safely from a special non-routable internal address (<code>169.254.169.254</code>, the <strong>link-local metadata service</strong>).</li>
+              <li><strong>Physical Server Cluster (Compute Node Pool / Hypervisor Hosts):</strong> Holds racks of standard datacenter servers running bare-metal virtualization software (<strong>Type-1 Hypervisor</strong>). Small local helper programs (<strong>agent daemons</strong>) on each server pull VM images, plug in virtual network cards and disks, and enforce vCPU and RAM limits (<strong>cgroups</strong>).</li>
+              <li><strong>Usage Tracker &amp; Health Monitor (Telemetry &amp; Metering Plane):</strong> Continuously measures CPU load, disk traffic, and running seconds. This stream powers automatic server scaling (<strong>auto-scaling</strong>) and builds the customer's monthly bill.</li>
             </ul>
 
             <h3>2. Architecture of a Storage Cloud</h3>
             <p>
-              A Storage Cloud abstracts raw enterprise disk arrays and commodity HDD/NVMe nodes into fault-tolerant virtual block targets and distributed REST object endpoints:
+              A <strong>Storage Cloud</strong> hides messy physical drive arrays and turns clusters of hard drives and SSDs into reliable virtual disks and web file buckets:
             </p>
             <ul>
-              <li><strong>Access &amp; Protocol Front-End:</strong> Exposes HTTPS REST endpoints for Object Storage (<code>GET/PUT</code>), <code>iSCSI</code> / <code>NVMe-oF</code> target drivers for Virtual Block Disks, and distributed <code>NFS/SMB</code> gateways for shared File Systems.</li>
-              <li><strong>Metadata Management &amp; Placement Controller:</strong> Tracks bucket namespaces, access ACLs, KMS encryption key references, version IDs, and deterministic chunk placement maps (often using CRUSH or Consistent Hashing rings so clients locate exact storage servers without central bottlenecks).</li>
-              <li><strong>Distributed Storage Server Pool &amp; Protection Layer:</strong> Clusters of NVMe SSDs and high-capacity HDDs automatically replicate chunks synchronously across 3 fault zones or slice objects cleanly via Reed-Solomon Erasure Coding, executing background scrubbing daemons to detect and heal silent bit-rot corruption transparently.</li>
+              <li><strong>Connection Doors (Access &amp; Protocol Front-End):</strong> Offers the exact network language each workload needs. It provides web endpoints (<code>HTTPS REST</code> <code>GET</code>/<code>PUT</code>) for Object Storage, fast raw-disk network links (<code>iSCSI</code> / <code>NVMe-oF</code>) for virtual block disks, and shared folder gateways (<code>NFS</code> / <code>SMB</code>) for File Storage.</li>
+              <li><strong>Map &amp; Permission Tracker (Metadata Management &amp; Placement Controller):</strong> Records bucket names, user access permissions (<strong>ACLs</strong>), encryption key links (<strong>KMS</strong>), and file versions. It uses predictable math placement maps (such as <strong>CRUSH</strong> or <strong>Consistent Hashing rings</strong>) so servers locate the exact drive holding a chunk without slowing down at one central database.</li>
+              <li><strong>Self-Healing Drive Cluster (Distributed Storage Server Pool &amp; Protection Layer):</strong> Groups fast <strong>NVMe SSDs</strong> and large <strong>HDDs</strong> across separate zones. It either saves three live copies across three zones (<strong>3&times; replication</strong>) or breaks files into data chunks plus math backup pieces so lost drives stay recoverable (<strong>Reed-Solomon Erasure Coding</strong>), while background checkers (<strong>scrubbing daemons</strong>) catch and repair silent drive corruption (<strong>bit-rot</strong>).</li>
             </ul>
 
             <div class="diagram">
@@ -644,20 +644,20 @@
 
                 <line x1="372" y1="167" x2="388" y2="167" stroke="#1d4ed8" stroke-width="2.2"/>
               </svg>
-              <div class="diagram-caption">Fig 1.1: Unified IaaS Architecture decoupling Compute Host Scheduling from Distributed Multi-AZ Storage Clouds across SDN fabrics.</div>
+              <div class="diagram-caption">Fig 1.1: Unified IaaS architecture separating Compute Cloud scheduling from multi-zone Storage Clouds over a virtual network fabric.</div>
             </div>
 
             <details class="solved-box" open>
-              <summary class="solved-head">Worked Numerical E1.1 — Computing Multi-Tenant Host VM Placement Capacity &amp; Bottleneck</summary>
-              <p><strong>Given Hardware &amp; Policy:</strong> An IaaS compute host server contains <code>64</code> physical CPU cores (pCPUs) and <code>512 GB</code> RAM. The hypervisor and host agent reserve <code>24 GB</code> RAM exclusively for control-plane execution. Cloud policy permits a maximum <code>3:1</code> vCPU-to-pCPU overcommit ratio. The scheduler must pack identical VM instances configured as <code>4 vCPUs</code> and <code>16 GB RAM</code> each. Calculate: (a) Usable host RAM, (b) Maximum allocatable vCPUs, (c) CPU-constrained VM limit, (d) RAM-constrained VM limit, and (e) Exact maximum VMs placeable on this host plus the binding bottleneck.</p>
+              <summary class="solved-head">Worked Numerical E1.1 — Finding How Many VMs Fit on One Physical Host &amp; Spotting the Bottleneck</summary>
+              <p><strong>Given Hardware &amp; Policy:</strong> A physical cloud server has <code>64</code> real CPU cores (<code>pCPUs</code>) and <code>512 GB</code> of RAM. The hypervisor and host control tools keep <code>24 GB</code> of RAM strictly for themselves. Cloud rules allow sharing each real core up to <code>3:1</code> (3 virtual CPUs per 1 real CPU). Each customer VM needs <code>4 vCPUs</code> and <code>16 GB RAM</code>. Find: (a) Usable host RAM, (b) Total virtual CPUs the host can hand out, (c) Max VMs allowed by CPU alone, (d) Max VMs allowed by RAM alone, and (e) Final max VMs that fit plus which resource runs out first.</p>
               <div class="step">
-                <span class="step-line"><strong>Step 1 — Usable Memory Calculation:</strong> <code>Usable_RAM = 512 GB &minus; 24 GB = 488 GB</code>.</span>
-                <span class="step-line"><strong>Step 2 — Allocatable Virtual CPUs:</strong> <code>Max_vCPUs = 64 pCPUs &times; 3 = 192 vCPUs</code>.</span>
-                <span class="step-line"><strong>Step 3 — CPU-Bound VM Ceiling:</strong> <code>floor(192 / 4) = 48 VMs</code>.</span>
-                <span class="step-line"><strong>Step 4 — RAM-Bound VM Ceiling:</strong> <code>floor(488 / 16) = floor(30.5) = 30 VMs</code>.</span>
-                <span class="step-line"><strong>Step 5 — Binding Constraint Check:</strong> <code>min(48, 30) = 30 VMs</code>! Packing 30 VMs consumes <code>30 &times; 16 = 480 GB RAM</code> (leaving 8 GB unallocatable buffer) and <code>30 &times; 4 = 120 vCPUs</code> (<code>1.875:1</code> actual CPU overcommit).</span>
+                <span class="step-line"><strong>Step 1 — Subtract Reserved Hypervisor RAM:</strong> <code>Usable_RAM = 512 GB &minus; 24 GB = 488 GB</code>.</span>
+                <span class="step-line"><strong>Step 2 — Multiply Real Cores by Sharing Ratio:</strong> <code>Max_vCPUs = 64 pCPUs &times; 3 = 192 vCPUs</code>.</span>
+                <span class="step-line"><strong>Step 3 — Max VMs Based on CPU:</strong> <code>floor(192 / 4) = 48 VMs</code> (whole VMs only).</span>
+                <span class="step-line"><strong>Step 4 — Max VMs Based on RAM:</strong> <code>floor(488 / 16) = floor(30.5) = 30 VMs</code>.</span>
+                <span class="step-line"><strong>Step 5 — Pick the Smaller Limit (Binding Constraint):</strong> <code>min(48, 30) = 30 VMs</code>. Those 30 VMs use <code>30 &times; 16 = 480 GB RAM</code> (leaving 8 GB spare) and <code>30 &times; 4 = 120 vCPUs</code> (an actual <code>1.875:1</code> CPU sharing ratio).</span>
               </div>
-              <div class="final-ans">Result: Maximum capacity = 30 VMs per physical host, strictly constrained by host RAM exhaustion rather than CPU overcommit.</div>
+              <div class="final-ans">Result: Maximum capacity = 30 VMs per physical host, strictly limited by running out of RAM before CPU cores fill up.</div>
             </details>
           </article>
 
@@ -675,24 +675,24 @@
 
             <h3>Formal Definition of Virtualization</h3>
             <p>
-              <strong>System Virtualization:</strong> An architectural abstraction technique that decouples logical computing resources—processors, physical memory frames, block storage devices, and network adapters—from underlying hardware silicon by interposing a software or hardware-assisted control layer (Hypervisor / Virtual Machine Monitor). This layer presents multiple isolated, independently configurable execution contexts (Virtual Machines or Containers) atop one physical host while preserving strict fault, security, and performance isolation among co-resident guests.
+              <strong>System Virtualization:</strong> A core computing technique that separates logical machine parts—CPU cores, memory (<strong>RAM</strong>), storage disks, and network cards—from the physical chips underneath. A control layer called a <strong>Hypervisor</strong> (or <strong>Virtual Machine Monitor</strong>) sits between the hardware and the operating systems running above it. Thanks to this layer, one physical server can host several completely separate computer setups (<strong>Virtual Machines</strong> or <strong>Containers</strong>) at the exact same time. Each virtual environment runs its own software cleanly while staying isolated from crashes, security bugs, or heavy traffic inside neighboring tenants.
             </p>
 
             <h3>1. CPU Privilege Rings &amp; The Four Approaches to Virtualization</h3>
             <p>
-              Traditional x86 processors implement four hardware privilege levels (<code>Ring 0</code> highest kernel privilege down to <code>Ring 3</code> unprivileged user applications). Running an operating system inside a VM poses a challenge because guest OS kernels expect full <code>Ring 0</code> control while the host Hypervisor actually owns physical hardware:
+              Standard x86 processors divide software power into four permission levels (<strong>CPU Protection Rings</strong>), from <code>Ring 0</code> (full hardware control for the OS kernel) down to <code>Ring 3</code> (restricted space for regular apps). Running an OS inside a VM creates a conflict because the <strong>Guest OS</strong> expects <code>Ring 0</code> hardware power while the host <strong>Hypervisor</strong> actually owns the physical machine. Engineers handle this using four main <strong>virtualization approaches</strong>:
             </p>
             <ul>
-              <li><strong>Approach A — Full Virtualization (Dynamic Binary Translation):</strong> The guest OS runs completely unmodified without knowing it is virtualized (for example, legacy VMware ESX pre-VT-x). Because sensitive x86 instructions do not automatically trap when moved out of Ring 0, the hypervisor dynamically scans guest binary instruction streams at runtime and replaces unsafe privileged instructions with safe emulated sequences, adding moderate translation overhead.</li>
-              <li><strong>Approach B — Paravirtualization (Hypercalls):</strong> The guest operating system kernel source code is explicitly modified (such as modified Linux kernels on early Xen) to replace non-virtualizable privileged instructions with explicit API calls known as <strong><code>hypercalls</code></strong> sent straight to the hypervisor. Eliminates binary translation penalties yet prevents running closed unmodified operating systems cleanly.</li>
-              <li><strong>Approach C — Hardware-Assisted Virtualization (<code>Intel VT-x</code> / <code>AMD-V</code> + <code>EPT/NPT</code>):</strong> Modern CPUs introduce a hardware-enforced root operation tier (<code>VMX Root Mode</code> for the Hypervisor and <code>VMX Non-Root Mode</code> for Guest VMs). Unmodified guest OS kernels run safely inside Ring 0 of Non-Root Mode because sensitive hardware operations trigger automatic clean CPU hardware traps (<code>VM-Exit</code>) down to the hypervisor, combined with <strong>Extended Page Tables (EPT)</strong> accelerating memory translation in silicon.</li>
-              <li><strong>Approach D — OS-Level Virtualization (Containerization):</strong> Eliminates hardware emulation and duplicate guest kernels completely. One host OS kernel isolates processes via Linux <strong>Namespaces</strong> (separate PID trees, network stacks, filesystem mounts) and enforces hardware ceilings via <strong>Control Groups (<code>cgroups</code>)</strong>—achieving sub-second startup and near-native performance.</li>
+              <li><strong>Approach A — Full Virtualization (On-the-Fly Code Rewriting / Dynamic Binary Translation):</strong> The <strong>Guest OS</strong> runs completely unchanged and never knows it is virtualized (used in older VMware ESX). Because older x86 chips did not alert the hypervisor when a guest ran sensitive hardware instructions outside <code>Ring 0</code>, the hypervisor scans the guest's machine code at runtime and swaps unsafe commands for safe simulated instructions. Any unmodified OS runs cleanly, though live translation slows execution down slightly.</li>
+              <li><strong>Approach B — Paravirtualization (Modified Guest OS Using Hypercalls):</strong> Developers alter the <strong>Guest OS</strong> kernel source code (such as early modified Linux kernels on Xen) so it cooperates openly with the hypervisor. Instead of executing sensitive hardware commands, the modified kernel sends direct requests called <strong><code>hypercalls</code></strong> straight to the hypervisor. This avoids code-rewriting slowdowns, though closed-source systems like unmodified Windows cannot be edited this way.</li>
+              <li><strong>Approach C — Hardware-Assisted Virtualization (<code>Intel VT-x</code> / <code>AMD-V</code> + <code>EPT/NPT</code>):</strong> Modern CPUs solve the ring clash directly in processor silicon by adding two hardware modes: <code>VMX Root Mode</code> for the Hypervisor and <code>VMX Non-Root Mode</code> for Guest VMs. An unmodified Guest OS safely uses its own <code>Ring 0</code> inside Non-Root Mode because sensitive hardware actions trigger automatic CPU pauses down to the hypervisor (<strong><code>VM-Exit</code> hardware traps</strong>). Combined with silicon memory lookup hardware (<strong>Extended Page Tables — EPT</strong>), this achieves near-native speed with zero Guest OS edits.</li>
+              <li><strong>Approach D — OS-Level Virtualization (Containers):</strong> Skips hardware simulation and duplicate Guest OS copies altogether. Every <strong>container</strong> shares one single host OS kernel, while Linux <strong>Namespaces</strong> hide processes, networks, and files across containers and <strong>Control Groups (<code>cgroups</code>)</strong> cap CPU and RAM limits. Containers start in under a second and run far denser on a host than full VMs.</li>
             </ul>
 
             <h3>2. Hypervisors: Type-1 (Bare-Metal) vs. Type-2 (Hosted)</h3>
             <ul>
-              <li><strong>Type-1 Hypervisor (Native / Bare-Metal):</strong> Installs and runs directly atop physical processor hardware without any underlying general-purpose Host OS, scheduling virtual CPU threads and managing physical device drivers directly. Examples: <code>KVM</code> (integrated cleanly into Linux kernel space), <code>Xen</code>, <code>VMware ESXi</code>, <code>Microsoft Hyper-V</code>, and hardware-offloaded <code>AWS Nitro</code>. Preferred universally in production datacenters for minimal attack surface and superior I/O throughput.</li>
-              <li><strong>Type-2 Hypervisor (Hosted):</strong> Installs as a standard application atop a conventional Host Operating System (Windows, macOS, Desktop Linux), delegating physical memory management and device I/O through the Host OS kernel scheduler. Examples: <code>Oracle VirtualBox</code>, <code>VMware Workstation</code>, <code>Parallels</code>. Ideal for local developer sandboxes; unsuitable for high-density multi-tenant production clouds due to extra OS context-switch latency and larger Host OS security footprint.</li>
+              <li><strong>Type-1 Hypervisor (Native / Bare-Metal):</strong> Installs directly onto the bare physical hardware with no desktop or general server OS underneath it. It manages physical CPUs, memory, and device drivers directly—examples include <code>KVM</code> (built into the Linux kernel), <code>Xen</code>, <code>VMware ESXi</code>, <code>Microsoft Hyper-V</code>, and hardware-offloaded <code>AWS Nitro</code>. Cloud datacenters rely on Type-1 hypervisors for fast I/O speed, strong tenant isolation, and minimal vulnerable code (<strong>small attack surface</strong>).</li>
+              <li><strong>Type-2 Hypervisor (Hosted):</strong> Installs like a regular program on top of a standard <strong>Host OS</strong> such as Windows, macOS, or desktop Linux. Every hardware request travels through the Host OS scheduler first—examples include <code>Oracle VirtualBox</code>, <code>VMware Workstation</code>, and <code>Parallels</code>. Type-2 hypervisors work well for student laptops and local testing, but perform poorly in multi-tenant production clouds because the extra Host OS adds lag and widens security risk.</li>
             </ul>
 
             <div class="diagram">
@@ -728,34 +728,34 @@
                 <rect x="528" y="122" width="200" height="30" rx="4" fill="#f1f5f9" stroke="#334155"/><text x="628" y="141" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">Container Engine + Shared Host Kernel</text>
                 <rect x="528" y="160" width="200" height="26" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="628" y="177" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Physical Hardware (Zero Guest OS)</text>
               </svg>
-              <div class="diagram-caption">Fig 2.1: Structural layer comparison across Type-1 Bare-Metal Hypervisors, Type-2 Hosted Hypervisors, and shared-kernel OS Containers.</div>
+              <div class="diagram-caption">Fig 2.1: Layer comparison across Type-1 Bare-Metal Hypervisors, Type-2 Hosted Hypervisors, and shared-kernel OS Containers.</div>
             </div>
 
             <h3>3. Machine Images, Virtual Machines &amp; Four-Pillar Resource Virtualization</h3>
             <ul>
-              <li><strong>Machine Image:</strong> An immutable, read-only golden blueprint file (for example, AWS <code>AMI</code>, OpenStack <code>qcow2</code>, Azure <code>VHD</code>) containing a bootable root filesystem, OS kernel, hardened security packages, and initialization hooks (<code>cloud-init</code>). Cloning identical VMs rapidly from pre-baked golden images guarantees reproducible deployments across auto-scaling groups.</li>
-              <li><strong>Virtual Machine (VM) &amp; Live Migration:</strong> An encapsulated software computer instantiated from a Machine Image running isolated CPU, memory, and I/O devices. Through <strong>Pre-Copy Live Migration</strong>, hypervisors copy all active VM RAM pages to a destination host while the VM continues running, iteratively transfer only newly dirtied pages over high-speed links, execute a brief stop-and-copy freeze pause (&lt;1 sec), and seamlessly resume execution on the target host without dropping client TCP sessions!</li>
-              <li><strong>Resource Virtualization Across Core Subsystems:</strong>
+              <li><strong>Machine Image:</strong> A locked, read-only starter template file (such as AWS <code>AMI</code>, OpenStack <code>qcow2</code>, or Azure <code>VHD</code>) holding a bootable OS, security updates, and startup setup tools (<code>cloud-init</code>). Launching servers from one tested golden image allows teams to spin up identical VMs reliably during auto-scaling.</li>
+              <li><strong>Virtual Machine (VM) &amp; Live Migration:</strong> A self-contained virtual computer launched from a Machine Image with private virtual CPUs, RAM, and disks. Through <strong>moving a running VM cleanly onto another server without turning it off (Pre-Copy Live Migration)</strong>, the hypervisor copies RAM pages over the network while the VM stays live, resends only pages changed during the copy (<strong>dirty pages</strong>), pauses briefly for a fraction of a second (<strong>stop-and-copy freeze</strong>), and resumes on the new server without dropping open user connections.</li>
+              <li><strong>Resource Virtualization Across Four Core Subsystems:</strong>
                 <ol>
-                  <li><strong>CPU Virtualization:</strong> Time-slicing physical cores across guest virtual CPUs (<code>vCPUs</code>), preventing monopolization via proportional fair scheduling and hardware traps.</li>
-                  <li><strong>Memory Virtualization:</strong> Maintaining two-tier address mapping—Guest Virtual Address (<code>GVA</code>) &rarr; Guest Physical Address (<code>GPA</code>) &rarr; Host Physical Address (<code>HPA</code>)—accelerated natively by hardware Extended Page Tables (<code>EPT</code>/<code>NPT</code>), alongside dynamic <strong>Memory Ballooning</strong> reclaiming unused guest memory back to busy sibling VMs.</li>
-                  <li><strong>Storage Virtualization:</strong> Pooling disparate physical drives into logical virtual volumes supporting thin provisioning, instant copy-on-write snapshots, and live disk resizing.</li>
-                  <li><strong>Network Virtualization:</strong> Creating Virtual NICs (<code>vNICs</code>) plugged into software-defined Virtual Switches (<code>Open vSwitch</code>) encapsulated via <code>VLAN</code> or <code>VXLAN</code> overlays so separate customer VPCs share physical switches cleanly even with overlapping private IP spaces like <code>10.0.0.0/16</code>!</li>
+                  <li><strong>CPU Virtualization:</strong> Shares physical CPU cores among guest virtual CPUs (<code>vCPUs</code>) in tiny time slices so every VM gets fair processing time.</li>
+                  <li><strong>Memory Virtualization:</strong> Maps memory addresses through two stages—Guest Virtual Address (<code>GVA</code>) &rarr; Guest Physical Address (<code>GPA</code>) &rarr; Host Physical Address (<code>HPA</code>)—using hardware <strong>Extended Page Tables (<code>EPT</code>/<code>NPT</code>)</strong> for speed. When host RAM gets tight, <strong>Memory Ballooning</strong> uses a small guest driver to safely take back unused RAM pages from idle VMs and lend them to busy neighbors.</li>
+                  <li><strong>Storage Virtualization:</strong> Combines multiple physical drives into shared virtual disk pools that support space-on-demand allocation (<strong>thin provisioning</strong>), instant copy-on-write snapshots, and live disk growth.</li>
+                  <li><strong>Network Virtualization:</strong> Attaches a virtual network card (<code>vNIC</code>) inside each VM to a software switch (<code>Open vSwitch</code>). Wrapping traffic inside virtual network tunnels (<code>VLAN</code> or <code>VXLAN</code> overlays) allows two separate companies to use identical private IPs like <code>10.0.0.0/16</code> on the same physical switches cleanly.</li>
                 </ol>
               </li>
             </ul>
 
             <details class="solved-box" open>
-              <summary class="solved-head">Worked Numerical E2.1 — Pre-Copy Live VM Migration Transfer &amp; Freeze Pause Time</summary>
-              <p><strong>Given Problem:</strong> A cloud provider performs maintenance on Host A by live-migrating an active <code>32 GB</code> RAM virtual machine (decimal: <code>32 &times; 10&sup9; bytes</code>) onto Host B across a <code>10 Gbps</code> datacenter interconnect operating at <code>80%</code> effective efficiency. After the bulk copy pass completes, residual continuously dirtied memory shrinks to <code>250 MB</code> (<code>0.25 GB</code>) before cutover. Calculate: (a) Effective transfer speed in GB/s, (b) Initial bulk RAM transfer duration, and (c) Final stop-and-copy freeze downtime in milliseconds.</p>
+              <summary class="solved-head">Worked Numerical E2.1 — Pre-Copy Live VM Migration Copy Time &amp; Brief Freeze Pause</summary>
+              <p><strong>Given Problem:</strong> A cloud provider moves an active <code>32 GB</code> RAM VM (decimal: <code>32 &times; 10&sup9; bytes</code>) from Host A to Host B for hardware maintenance over a <code>10 Gbps</code> link running at <code>80%</code> real efficiency. After copying all RAM while the VM keeps running, the leftover changed pages (<strong>residual dirty memory</strong>) drop down to <code>250 MB</code> (<code>0.25 GB</code>) right before final handoff. Find: (a) Real transfer speed in GB/s, (b) First background RAM copy time, and (c) Final stop-and-copy freeze pause in milliseconds.</p>
               <div class="step">
-                <span class="step-line"><strong>Step 1 — Effective Bandwidth Conversion:</strong> <code>10 Gbps &times; 0.80 = 8 Gbps</code>. Converting bits to bytes (divide by 8): <code>8 Gbps / 8 = 1.0 GB/second</code>.</span>
-                <span class="step-line"><strong>Step 2 — Initial Bulk Transfer Time:</strong> <code>32 GB / 1.0 GB/s = 32.0 seconds</code> (VM continues serving live traffic throughout!).</span>
-                <span class="step-line"><strong>Step 3 — Final Stop-and-Copy Freeze Downtime:</strong> Pause VM briefly to copy final dirty threshold <code>0.25 GB</code>:</span>
+                <span class="step-line"><strong>Step 1 — Find Real Transfer Speed in GB/s:</strong> <code>10 Gbps &times; 0.80 = 8 Gbps</code>. Divide bits by 8 to get bytes: <code>8 Gbps / 8 = 1.0 GB/second</code>.</span>
+                <span class="step-line"><strong>Step 2 — First Bulk RAM Copy Time (VM Still Online):</strong> <code>32 GB / 1.0 GB/s = 32.0 seconds</code> while users keep using the VM normally.</span>
+                <span class="step-line"><strong>Step 3 — Final Freeze Downtime for Leftover 0.25 GB:</strong> Pause the VM briefly to send the final <code>0.25 GB</code> of changed pages:</span>
                 <span class="step-line"><code>Freeze = 0.25 GB / 1.0 GB/s = 0.25 seconds = 250 milliseconds</code>!</span>
-                <span class="step-line"><strong>Verification:</strong> Check bits directly: <code>0.25 GB = 2 &times; 10&sup9; bits</code>; <code>(2 &times; 10&sup9;) / (8 &times; 10&sup9; bps) = 0.25 s = 250 ms</code>.</span>
+                <span class="step-line"><strong>Double-Check in Bits:</strong> <code>0.25 GB = 2 &times; 10&sup9; bits</code>; <code>(2 &times; 10&sup9;) / (8 &times; 10&sup9; bps) = 0.25 s = 250 ms</code>.</span>
               </div>
-              <div class="final-ans">Result: Bulk background copy finishes in 32 seconds with zero outage, and final cutover freeze pauses client packets for only 250 ms!</div>
+              <div class="final-ans">Result: The 32-second bulk copy runs with zero outage, and the final switchover pauses traffic for only 250 ms.</div>
             </details>
           </article>
 
@@ -773,20 +773,20 @@
 
             <h3>Formal Definition &amp; Provisioning Modes</h3>
             <p>
-              <strong>Cloud Resource Provisioning:</strong> The automated allocation, configuration, binding, and lifecycle initialization of physical bare-metal servers, virtual machines, persistent storage LUNs/buckets, and software-defined network topologies in response to consumer requests. Cloud platforms implement provisioning along three operational tiers: <strong>Static Pre-Provisioning</strong> (manual fixed launch for predictable steady loads), <strong>Dynamic Reactive Auto-Provisioning</strong> (threshold-triggered scaling from CPU/RAM/queue telemetry), and <strong>Declarative Infrastructure as Code (IaC)</strong> (idempotent provisioning pipelines such as Terraform or CloudFormation compiling declarative templates cleanly via dependency graphs).
+              <strong>Cloud Resource Provisioning:</strong> The automated process of picking, setting up, connecting, and starting physical servers, virtual machines, storage disks, and virtual private networks when a user or program asks for them. Cloud platforms handle provisioning in three main ways depending on workload needs. <strong>Static Pre-Provisioning</strong> creates a fixed set of resources manually ahead of time for steady, predictable traffic. <strong>Dynamic Reactive Auto-Provisioning</strong> watches live metrics like CPU load or job queue size and adds or removes servers automatically when limits cross a threshold. <strong>Declarative Infrastructure as Code (IaC)</strong> uses tools such as Terraform or CloudFormation to read a text blueprint file and create networks, disks, and VMs in the exact required order.
             </p>
 
             <h3>1. Step-by-Step Provisioning Workflows Across Subsystems</h3>
             <ol>
-              <li><strong>Provisioning Bare-Metal &amp; Compute Servers:</strong> Hardware discovery via IPMI/PXE network boot &rarr; BIOS firmware verification &rarr; automated OS/hypervisor image flash onto bare-metal blades &rarr; joining cluster scheduler capacity pools.</li>
-              <li><strong>Provisioning Virtual Machines (VMs):</strong> Consumer specifies Machine Image (<code>AMI</code>/<code>qcow2</code>), VM Flavor (<code>vCPU</code>/<code>RAM</code>), SSH public key, and initialization script &rarr; Placement Engine verifies IAM quotas and host RAM/anti-affinity &rarr; Hypervisor creates fast Copy-on-Write (CoW) disk clone from the golden image &rarr; attaches <code>vNIC</code> onto virtual switch &rarr; boots OS executing <code>cloud-init</code> reading user metadata from <code>169.254.169.254</code>!</li>
+              <li><strong>Provisioning Bare-Metal &amp; Compute Servers:</strong> Datacenter automation detects new physical servers over the network (<strong>IPMI / PXE network boot</strong>), verifies hardware firmware (<strong>BIOS check</strong>), installs the Type-1 hypervisor image onto the server blade, and adds its CPU and RAM to the cluster pool.</li>
+              <li><strong>Provisioning Virtual Machines (VMs):</strong> A user picks a Machine Image (<code>AMI</code>/<code>qcow2</code>), server size (<strong>VM Flavor</strong> with <code>vCPU</code>/<code>RAM</code>), SSH key, and startup script. The scheduler checks account quotas, free RAM, and host separation rules (<strong>anti-affinity</strong>), creates a fast space-saving disk clone (<strong>Copy-on-Write — CoW</strong>) from the golden image, plugs in a virtual network card (<code>vNIC</code>), and boots the OS so <code>cloud-init</code> loads startup settings from <code>169.254.169.254</code>.</li>
               <li><strong>Provisioning Cloud Storage (Thick vs. Thin Allocation):</strong>
                 <ul>
-                  <li><strong>Thick Provisioning:</strong> Immediately reserves and commits 100% of requested physical storage blocks up front on disk (either Lazy Zeroed or Eager Zeroed), guaranteeing deterministic performance without oversubscription risk while wasting unused allocated space.</li>
-                  <li><strong>Thin Provisioning:</strong> Presents an arbitrarily large virtual volume size (e.g., <code>3 TB</code> LUN) to the VM while allocating physical storage blocks strictly on demand as actual data writes occur. Permits over-subscription across tenants while requiring strict 70–80% pool utilization alarms!</li>
+                  <li><strong>Thick Provisioning:</strong> Reserves and locks 100% of the requested physical hard-drive blocks right away (clearing old blocks lazily on write or eagerly at creation). This guarantees steady disk speed with zero surprise shortages, though unused disk space goes wasted.</li>
+                  <li><strong>Thin Provisioning:</strong> Gives out disk space on paper before actually writing to physical drives (for example, promising a <code>3 TB</code> LUN while using real blocks only as data arrives). This allows providers to pack more users onto shared drives (<strong>oversubscription</strong>), provided teams watch 70–80% disk-full alarms closely so the pool never runs dry.</li>
                 </ul>
               </li>
-              <li><strong>Provisioning Software-Defined Virtual Networks (<code>VPC</code>):</strong> Allocate private IPv4 CIDR block (such as <code>10.0.0.0/16</code>) &rarr; slice into Public Subnets (routed via Internet Gateway) and Private Subnets (database/internal workers routed outbound strictly via NAT Gateway) &rarr; attach Stateful <strong>Security Groups</strong> (allow return traffic automatically) + Stateless <strong>Network ACLs</strong> &rarr; bind Elastic Public IPs and Load Balancers.</li>
+              <li><strong>Provisioning Software-Defined Virtual Networks (<code>VPC</code>):</strong> Teams pick a private IP address block (such as <code>10.0.0.0/16</code>) and split it into <strong>Public Subnets</strong> (reaching the internet directly via an <strong>Internet Gateway — IGW</strong>) and <strong>Private Subnets</strong> (isolated database and worker servers reaching the internet outbound only through a <strong>NAT Gateway</strong>). Next, teams attach virtual firewalls—<strong>Stateful Security Groups</strong> (which remember connections and auto-allow reply packets) plus <strong>Stateless Network ACLs</strong> (subnet rules checked separately going in and out)—and attach public IPs and Load Balancers.</li>
             </ol>
 
             <div class="diagram">
@@ -825,22 +825,22 @@
                 <text x="380" y="139" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Elastic Auto-Scaling Provisioning Triggers</text>
                 <text x="380" y="157" text-anchor="middle" font-size="9.5" fill="#334155">Reactive (CPU &gt; 75% / Queue Depth) &bull; Scheduled (Fixed Calendar Spikes) &bull; Predictive (ML Traffic Forecasting)</text>
               </svg>
-              <div class="diagram-caption">Fig 3.1: Automated VM and network provisioning orchestrates VPC binding, CoW disk cloning, and cloud-init execution in seconds.</div>
+              <div class="diagram-caption">Fig 3.1: Automated VM and network provisioning connects VPC rules, Copy-on-Write disk cloning, and cloud-init startup in seconds.</div>
             </div>
 
             <details class="solved-box" open>
-              <summary class="solved-head">Worked Numerical E3.1 — Thin Provisioning Overcommit Ratio &amp; Pool Exhaustion Risk</summary>
-              <p><strong>Given Problem:</strong> A cloud storage cluster has <code>20 TB</code> of actual physical NVMe capacity. Storage administrators assign <code>12</code> application teams a virtual Thin-Provisioned Block LUN of <code>3 TB</code> each. Initially (Phase A), actual written usage averages <code>40%</code> per department. Six months later (Phase B), active database growth pushes average actual usage to <code>60%</code> per department. Compute: (a) Total nominal virtual storage allocated, (b) Oversubscription percentage, (c) Phase A physical utilization %, and (d) Phase B utilization &amp; physical capacity shortfall.</p>
+              <summary class="solved-head">Worked Numerical E3.1 — Checking Thin Provisioning Overcommitment &amp; Disk-Full Risk</summary>
+              <p><strong>Given Problem:</strong> A cloud storage cluster has <code>20 TB</code> of real physical NVMe drive space. Admins give <code>12</code> software teams a thin-provisioned virtual disk (<strong>Thin LUN</strong>) of <code>3 TB</code> each on paper. At first (Phase A), each team writes only <code>40%</code> of its virtual disk. Six months later (Phase B), growing databases push actual written usage to <code>60%</code> per team. Find: (a) Total disk size promised on paper, (b) Oversubscription percentage, (c) Real pool usage in Phase A, and (d) Real pool usage and storage shortfall in Phase B.</p>
               <div class="step">
-                <span class="step-line"><strong>Step 1 — Nominal Allocated Capacity &amp; Oversubscription:</strong></span>
-                <span class="step-line">Total Nominal = <code>12 teams &times; 3 TB = 36 TB</code>.</span>
-                <span class="step-line">Oversubscription Ratio = <code>(36 TB / 20 TB) &times; 100 = 180%</code>.</span>
-                <span class="step-line"><strong>Step 2 — Phase A Usage (40% written):</strong> Each team holds <code>3 &times; 0.40 = 1.2 TB</code>; Total Used = <code>12 &times; 1.2 = 14.4 TB</code>.</span>
-                <span class="step-line">Physical Utilization = <code>(14.4 / 20) &times; 100 = 72.0%</code> (Safe operating headroom = 5.6 TB left).</span>
-                <span class="step-line"><strong>Step 3 — Phase B Surge (60% written):</strong> Total Used = <code>12 &times; (3 &times; 0.60) = 12 &times; 1.8 = 21.6 TB</code>!</span>
-                <span class="step-line">Because <code>21.6 TB &gt; 20 TB</code> physical disk, pool hits 100% exhaustion with a <strong><code>+1.6 TB</code> capacity deficit</strong>—forcing emergency VM write stalls unless threshold alerts triggered disk expansion at 80% (16 TB).</span>
+                <span class="step-line"><strong>Step 1 — Total Promised Space &amp; Oversubscription Rate:</strong></span>
+                <span class="step-line">Total Promised on Paper = <code>12 teams &times; 3 TB = 36 TB</code>.</span>
+                <span class="step-line">Oversubscription Percentage = <code>(36 TB / 20 TB) &times; 100 = 180%</code>.</span>
+                <span class="step-line"><strong>Step 2 — Phase A Real Usage (40% written):</strong> Each team uses <code>3 &times; 0.40 = 1.2 TB</code>; Total Used = <code>12 &times; 1.2 = 14.4 TB</code>.</span>
+                <span class="step-line">Physical Pool Fill = <code>(14.4 / 20) &times; 100 = 72.0%</code> (safe buffer of 5.6 TB remains).</span>
+                <span class="step-line"><strong>Step 3 — Phase B Growth (60% written):</strong> Total Used = <code>12 &times; (3 &times; 0.60) = 12 &times; 1.8 = 21.6 TB</code>.</span>
+                <span class="step-line">Because <code>21.6 TB &gt; 20 TB</code> physical space, the drives hit 100% full with a <strong><code>+1.6 TB</code> shortfall</strong>—causing VM write stalls unless 80% warning alerts (at 16 TB) added extra drives earlier.</span>
               </div>
-              <div class="final-ans">Result: 180% oversubscription operates safely at 72% pool utilization during Phase A yet triggers a critical +1.6 TB physical shortfall in Phase B without automated disk expansion.</div>
+              <div class="final-ans">Result: 180% oversubscription runs safely at 72% full in Phase A, but hits a dangerous +1.6 TB shortage in Phase B unless drives expand automatically.</div>
             </details>
           </article>
 
@@ -858,27 +858,27 @@
 
             <h3>Formal Definitions: Cloud Data Storage &amp; STaaS</h3>
             <p>
-              <strong>Cloud Data Storage &amp; Storage as a Service (STaaS):</strong> A virtualized, multi-tenant infrastructure service model exposing scalable, fault-tolerant persistent data repositories over local virtualization fabrics or public networks billed strictly by stored volume capacity (GB-months), operation request counts (<code>PUT/GET</code>), and I/O throughput tiers. Storage Clouds decouple durability guarantees—typically achieving 99.999999999% ("eleven nines") durability via multi-zone replication or erasure coding—from physical drive lifetimes transparently.
+              <strong>Cloud Data Storage &amp; Storage as a Service (STaaS):</strong> A shared, on-demand cloud storage service that gives organizations scalable, crash-resistant places to keep data over datacenter networks or the public internet. Instead of buying hard-drive arrays upfront, teams pay strictly for gigabytes stored per month, read/write request counts (<code>PUT</code>/<code>GET</code>), and disk speed tiers. Behind the scenes, Storage Clouds hide failed hard drives automatically from users. They achieve <strong>99.999999999% ("eleven nines") durability</strong> by saving extra copies or math recovery pieces across multiple separate buildings (<strong>Availability Zones</strong>).
             </p>
 
             <h3>1. Three Foundational Cloud Storage Architectures Compared</h3>
             <ol>
               <li><strong>Block Storage (<code>EBS</code>, <code>Azure Managed Disks</code>, <code>Persistent Disk</code>):</strong>
                 <ul>
-                  <li>Splits raw disks into uniform fixed-byte blocks (such as 512 B or 4 KB sectors) attached to a VM via high-speed fabric (<code>iSCSI</code> / <code>NVMe-oF</code>). Operating systems format raw block devices with <code>ext4</code>, <code>XFS</code>, or <code>NTFS</code>.</li>
-                  <li><strong>Strengths &amp; Limits:</strong> Sub-millisecond latency allowing instant random byte overwrites—mandatory for transactional ACID databases and boot root partitions—yet typically attaches strictly to one VM at a time (<code>ReadWriteOnce</code>) and has capped provisioned volume sizes.</li>
+                  <li>Splits storage space into uniform fixed-size chunks (such as 512-byte or 4 KB sectors) and connects them to a VM over fast storage networks (<code>iSCSI</code> / <code>NVMe-oF</code>). The VM's operating system formats this raw drive using filesystems like <code>ext4</code>, <code>XFS</code>, or <code>NTFS</code>.</li>
+                  <li><strong>Strengths &amp; Limits:</strong> Updates tiny 4 KB chunks in under a millisecond—making it ideal for VM boot drives and fast transactional databases (<strong>ACID OLTP databases</strong>)—yet usually connects to only one VM at a time (<code>ReadWriteOnce</code>) with a capped disk size.</li>
                 </ul>
               </li>
               <li><strong>File Storage (<code>Amazon EFS</code>, <code>Azure Files</code>, <code>Cloud Filestore</code>):</strong>
                 <ul>
-                  <li>Presents an organized hierarchical folder/file directory tree accessed concurrently across hundreds of compute instances via standard network file-system protocols (<code>NFSv4</code>, <code>SMB</code>).</li>
-                  <li><strong>Strengths &amp; Limits:</strong> POSIX lock semantics and native <code>ReadWriteMany</code> sharing for legacy CMS clusters or home directories, though metadata tree locking scales more slowly across massive unstructured datasets than flat object stores.</li>
+                  <li>Presents a classic tree of folders and files that hundreds of VMs can mount and edit together over standard network sharing protocols (<code>NFSv4</code>, <code>SMB</code>).</li>
+                  <li><strong>Strengths &amp; Limits:</strong> Gives safe multi-VM file locking (<strong>POSIX semantics</strong> and <strong><code>ReadWriteMany</code></strong> sharing) for shared web uploads or home folders, though checking deep folder trees slows down at massive scale compared to flat Object Storage.</li>
                 </ul>
               </li>
               <li><strong>Object Storage (<code>Amazon S3</code>, <code>Azure Blob</code>, <code>Google Cloud Storage</code>):</strong>
                 <ul>
-                  <li>Eliminates POSIX folders completely in favor of a flat namespace storing self-contained immutable <strong>Objects</strong> consisting of: (1) Binary payload data, (2) Rich key-value metadata, and (3) Globally unique Object Key URI accessed cleanly over stateless HTTP/REST (<code>PUT</code>, <code>GET</code>, <code>DELETE</code>).</li>
-                  <li><strong>Strengths &amp; Limits:</strong> Virtually unlimited exabyte capacity, native multi-AZ 11-nines durability, and automated cost-saving <strong>Lifecycle Storage Classes</strong> (<code>Hot Standard &rarr; Infrequent Access &rarr; Cold Glacier/Archive</code>), though objects cannot be modified in place at a single byte offset (must overwrite the full object).</li>
+                  <li>Drops nested folders completely and stores files in a flat pool as self-contained <strong>Objects</strong>, each holding: (1) the file's raw bytes (<strong>binary payload</strong>), (2) descriptive labels (<strong>key-value metadata</strong>), and (3) a unique web name (<strong>Object Key URI</strong>) managed via simple web requests (<code>HTTPS REST</code> <code>PUT</code>, <code>GET</code>, <code>DELETE</code>).</li>
+                  <li><strong>Strengths &amp; Limits:</strong> Grows smoothly to exabytes, delivers 11-nines multi-zone durability, and lowers bills automatically through <strong>Lifecycle Storage Classes</strong> (moving aging files from <code>Hot Standard</code> down to <code>Infrequent Access</code> and cheap <code>Glacier / Archive</code>). However, apps cannot edit a few bytes inside an object in place—they must upload a new full copy.</li>
                 </ul>
               </li>
             </ol>
@@ -917,40 +917,40 @@
                 <text x="628" y="129" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">Flat Blob + Erasure Coding (AZ 1-3)</text>
                 <text x="628" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Exabyte Scale | 11-Nines Durability</text>
               </svg>
-              <div class="diagram-caption">Fig 4.1: Choosing Block, File, or Object Cloud Storage matches access protocol, concurrency sharing, and latency vs. scale requirements.</div>
+              <div class="diagram-caption">Fig 4.1: Picking Block, File, or Object Storage depends on access protocol, multi-server sharing, and speed vs. massive scale.</div>
             </div>
 
             <div class="table-scroll">
               <table>
                 <thead><tr><th>Feature</th><th>Block Storage</th><th>File Storage</th><th>Object Storage</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Logical Unit</strong></td><td>Fixed raw byte blocks (no hierarchy)</td><td>Directory folder tree + files</td><td>Flat Key + Binary Blob + Metadata</td></tr>
-                  <tr><td><strong>Protocol Interface</strong></td><td>iSCSI, NVMe-oF, Hypervisor virtual SCSI</td><td>NFS, SMB / CIFS</td><td>HTTPS REST APIs (PUT / GET / DELETE)</td></tr>
-                  <tr><td><strong>Sharing Concurrency</strong></td><td>Usually 1 VM attached (<code>ReadWriteOnce</code>)</td><td>100s of VMs concurrently (<code>ReadWriteMany</code>)</td><td>Unbounded web clients worldwide</td></tr>
-                  <tr><td><strong>In-Place Byte Edits</strong></td><td>Yes (updates 4KB sectors instantly)</td><td>Yes (random file seek edits)</td><td>No (overwrites full object / new version)</td></tr>
-                  <tr><td><strong>Ideal Use Cases</strong></td><td>VM Boot Drives, PostgreSQL/MySQL OLTP DBs</td><td>Shared Web CMS assets, ML training home dirs</td><td>Videos, Backups, Data Lakes (Parquet), SPA sites</td></tr>
+                  <tr><td><strong>How Data Is Stored</strong></td><td>Fixed raw byte blocks (no folders)</td><td>Nested folders and files</td><td>Flat Key + File Blob + Metadata tags</td></tr>
+                  <tr><td><strong>How Apps Connect</strong></td><td>iSCSI, NVMe-oF, virtual SCSI disk</td><td>NFS, SMB / CIFS network mount</td><td>HTTPS web APIs (PUT / GET / DELETE)</td></tr>
+                  <tr><td><strong>Who Can Access at Once</strong></td><td>Usually 1 VM at a time (<code>ReadWriteOnce</code>)</td><td>100s of VMs together (<code>ReadWriteMany</code>)</td><td>Unlimited web clients worldwide</td></tr>
+                  <tr><td><strong>Edit Part of a File?</strong></td><td>Yes (updates 4 KB chunks instantly)</td><td>Yes (edits anywhere inside a file)</td><td>No (must re-upload the whole object)</td></tr>
+                  <tr><td><strong>Best Real-World Uses</strong></td><td>VM Boot Drives, PostgreSQL/MySQL databases</td><td>Shared web uploads, team folders, ML datasets</td><td>Videos, Backups, Data Lakes (Parquet), static sites</td></tr>
                 </tbody>
               </table>
             </div>
 
             <h3>2. Data Protection: 3&times; Replication vs. Reed-Solomon Erasure Coding</h3>
             <ul>
-              <li><strong>Triple-Copy Replication (<code>3&times;</code>):</strong> Saves three complete copies across three independent failure zones (<code>200%</code> storage overhead). Offers simplest zero-compute read recovery for hot low-latency block volumes.</li>
-              <li><strong>Reed-Solomon Erasure Coding (<code>k, m</code>):</strong> Splits an object mathematically into <code>k</code> equal data shards and computes <code>m</code> redundant parity shards, distributing all <code>k + m</code> shards across separate drives/zones. Can reconstruct original data cleanly even if ANY <code>m</code> drives fail simultaneously—cutting raw storage overhead dramatically!</li>
+              <li><strong>Triple-Copy Replication (<code>3&times;</code>):</strong> Saves three full copies across three separate failure zones (<code>200%</code> extra disk overhead). If one drive breaks, the cloud reads another full copy with zero math delay—making it great for fast Block Storage.</li>
+              <li><strong>Reed-Solomon Erasure Coding (<code>k, m</code>):</strong> Breaks files into <code>k</code> data chunks plus <code>m</code> math backup pieces (<strong>parity shards</strong>) and spreads all <code>k + m</code> pieces across separate drives or zones. Even if any <code>m</code> drives fail at once, lost data is rebuilt cleanly while using far less extra disk space.</li>
             </ul>
 
             <details class="solved-box" open>
-              <summary class="solved-head">Worked Numerical E4.1 — Comparing Physical Disk Overhead: 3&times; Replication vs. (10, 4) Erasure Coding for 1 PB</summary>
-              <p><strong>Given:</strong> A cloud provider stores <code>1 PB</code> (<code>1,000 TB</code>) of customer object data. Compare total raw physical hard-drive capacity consumed under (a) Triple Replication (<code>3&times;</code>) vs. (b) Reed-Solomon Erasure Coding with <code>k = 10</code> data shards and <code>m = 4</code> parity shards.</p>
+              <summary class="solved-head">Worked Numerical E4.1 — Comparing Disk Space Needed: 3&times; Replication vs. (10, 4) Erasure Coding for 1 PB</summary>
+              <p><strong>Given:</strong> A cloud provider stores <code>1 PB</code> (<code>1,000 TB</code>) of customer files. Compare total physical hard-drive space needed under (a) Triple Replication (<code>3&times;</code>) vs. (b) Reed-Solomon Erasure Coding using <code>k = 10</code> data chunks and <code>m = 4</code> math backup chunks (<strong>parity shards</strong>).</p>
               <div class="step">
-                <span class="step-line"><strong>Step 1 — Triple Replication Disk Footprint:</strong> Every 1 TB stored needs 3 physical copies:</span>
-                <span class="step-line">Raw Physical Disk = <code>1,000 TB &times; 3 = 3,000 TB</code> (<code>200%</code> parity overhead). Tolerates up to 2 simultaneous copy failures.</span>
-                <span class="step-line"><strong>Step 2 — Erasure Coding <code>(10, 4)</code> Multiplier:</strong> Total chunks per stripe = <code>k + m = 10 + 4 = 14 chunks</code> storing <code>10</code> parts user data.</span>
-                <span class="step-line">Storage Amplification Factor = <code>(10 + 4) / 10 = 1.40&times;</code> (only <code>40%</code> parity overhead!).</span>
-                <span class="step-line">Raw Physical Disk = <code>1,000 TB &times; 1.40 = 1,400 TB</code>, while STILL tolerating up to <code>m = 4</code> simultaneous drive failures!</span>
-                <span class="step-line"><strong>Step 3 — Net Disk Capacity Saved:</strong> <code>3,000 TB &minus; 1,400 TB = 1,600 TB saved</code> &rarr; <code>(1,600 / 3,000) &times; 100 = 53.33%</code> less raw physical disk required!</span>
+                <span class="step-line"><strong>Step 1 — Disk Space for Triple Replication (3&times;):</strong> Each 1 TB saved requires 3 full physical copies:</span>
+                <span class="step-line">Raw Physical Disk = <code>1,000 TB &times; 3 = 3,000 TB</code> (<code>200%</code> extra overhead). Survives up to 2 lost copies.</span>
+                <span class="step-line"><strong>Step 2 — Multiplier for Erasure Coding <code>(10, 4)</code>:</strong> Each group stores <code>k + m = 10 + 4 = 14 chunks</code> for every <code>10</code> data parts.</span>
+                <span class="step-line">Space Multiplier = <code>(10 + 4) / 10 = 1.40&times;</code> (only <code>40%</code> extra overhead!).</span>
+                <span class="step-line">Raw Physical Disk = <code>1,000 TB &times; 1.40 = 1,400 TB</code>, while surviving up to <code>m = 4</code> broken drives at once!</span>
+                <span class="step-line"><strong>Step 3 — Total Physical Disk Saved:</strong> <code>3,000 TB &minus; 1,400 TB = 1,600 TB saved</code> &rarr; <code>(1,600 / 3,000) &times; 100 = 53.33%</code> less disk hardware needed.</span>
               </div>
-              <div class="final-ans">Result: Erasure coding (10, 4) reduces physical disk footprint from 3,000 TB down to 1,400 TB (53.33% hardware reduction) while improving fault tolerance from 2 to 4 lost disks!</div>
+              <div class="final-ans">Result: Erasure coding (10, 4) cuts raw disk usage from 3,000 TB down to 1,400 TB (53.33% savings) while surviving 4 failed drives instead of 2.</div>
             </details>
           </article>
 
@@ -968,48 +968,48 @@
 
             <h3>1. Case Study A — Amazon Web Services (EC2, Nitro Hypervisor, EBS &amp; S3)</h3>
             <ul>
-              <li><strong>Compute Architecture (<code>EC2</code> + <code>AWS Nitro System</code>):</strong> Traditionally, Type-1 hypervisors spent 10–15% of host server CPU running virtual network switches, EBS storage encryption, and hypervisor management. AWS shifted those functions off main x86/ARM CPUs onto dedicated PCIe Nitro hardware ASIC cards paired with a super-minimal stripped hypervisor—unlocking near-100% bare-metal compute and RAM delivery to EC2 guests!</li>
-              <li><strong>EC2 Purchasing Tiers:</strong> <strong>On-Demand</strong> (flexible per-second billing), <strong>Savings Plans / Reserved Instances</strong> (up to ~72% discount for 1–3 year steady commitments), and <strong>Spot Instances</strong> (bidding unused surplus datacenter capacity at up to 90% discount, reclaimable with a 2-minute interruption notice for stateless/batch workers).</li>
-              <li><strong>Storage Architecture (<code>EBS</code> &amp; <code>S3</code>):</strong> <code>EBS gp3</code> decouples provisioned baseline IOPS (3,000 default) and throughput (125 MB/s) independently from disk GB capacity, while <code>io2 Block Express</code> targets extreme OLTP workloads. <code>Amazon S3</code> combines flat buckets across &ge;3 AZs with <strong>S3 Lifecycle Policies</strong> and <strong>Intelligent-Tiering</strong> transitioning aging objects smoothly into <code>S3 Standard-IA</code> and <code>Glacier Deep Archive</code>.</li>
+              <li><strong>Compute Architecture (<code>EC2</code> + <code>AWS Nitro System</code>):</strong> Older Type-1 hypervisors spent 10–15% of main server CPU running virtual switches, disk encryption, and control tasks. AWS moved those jobs onto special add-on hardware chips (<strong>PCIe Nitro ASIC cards</strong>) alongside a tiny hypervisor—giving customer EC2 VMs almost 100% of real host CPU and RAM.</li>
+              <li><strong>EC2 Purchasing Tiers:</strong> <strong>On-Demand</strong> (pay per second with zero lock-in), <strong>Savings Plans / Reserved Instances</strong> (up to ~72% discount for 1–3 year steady usage), and <strong>Spot Instances</strong> (renting unused spare servers at up to 90% off, where AWS can reclaim the VM with a 2-minute warning—ideal for stateless or checkpointed batch tasks).</li>
+              <li><strong>Storage Architecture (<code>EBS</code> &amp; <code>S3</code>):</strong> <code>EBS gp3</code> disks let teams tune speed (3,000 base IOPS and 125 MB/s) separately from disk size in GB, while <code>io2 Block Express</code> handles massive databases. <code>Amazon S3</code> stores buckets across at least 3 Availability Zones and uses <strong>S3 Lifecycle Policies</strong> and <strong>Intelligent-Tiering</strong> to shift older files automatically into cheaper <code>S3 Standard-IA</code> and <code>Glacier Deep Archive</code> tiers.</li>
             </ul>
 
             <h3>2. Case Study B — Google Cloud Platform (Compute Engine, Live Migration, PD &amp; GCS)</h3>
             <ul>
-              <li><strong>Compute Architecture (<code>GCE</code> + <code>Transparent Live Migration</code>):</strong> Built over Google's customized KVM hypervisor stack, Compute Engine supports non-disruptive host maintenance by transparently live-migrating active VMs across physical hosts without customer reboots. Custom Machine Shapes allow picking exact arbitrary ratios (such as <code>6 vCPU + 26 GB RAM</code>) instead of forced predefined steps, paired with automatic Sustained Use Discounts and Spot VMs.</li>
-              <li><strong>Storage Architecture (<code>Persistent Disk</code> &amp; <code>Cloud Storage</code>):</strong> Regional Persistent Disks replicate synchronously across two AZs simultaneously for seamless regional HA. Google Cloud Storage (<code>GCS</code>) exposes unified API behavior across four classes (<code>Standard</code>, <code>Nearline</code> 30-day min, <code>Coldline</code> 90-day min, <code>Archive</code> 365-day min) inside one uniform global URL structure.</li>
+              <li><strong>Compute Architecture (<code>GCE</code> + <code>Transparent Live Migration</code>):</strong> Built on Google's hardened <code>KVM</code> hypervisor, Compute Engine updates physical servers cleanly by moving running VMs onto healthy neighbor hosts without turning them off (<strong>Transparent Live Migration</strong>). <strong>Custom Machine Shapes</strong> let teams choose exact CPU-to-RAM mixes (like <code>6 vCPU + 26 GB RAM</code>) instead of fixed presets, alongside automatic <strong>Sustained Use Discounts</strong> and <strong>Spot VMs</strong>.</li>
+              <li><strong>Storage Architecture (<code>Persistent Disk</code> &amp; <code>Cloud Storage</code>):</strong> <strong>Regional Persistent Disks</strong> save data synchronously across two Availability Zones at once so apps survive a full zone outage. <strong>Google Cloud Storage (<code>GCS</code>)</strong> gives one unified API across four cost tiers (<code>Standard</code>, <code>Nearline</code> 30-day min, <code>Coldline</code> 90-day min, and <code>Archive</code> 365-day min) through the same web address format.</li>
             </ul>
 
             <h3>3. Case Study C — Microsoft Azure (Azure VMs, Hyper-V, Managed Disks &amp; Azure Blob)</h3>
             <ul>
-              <li><strong>Compute Architecture (<code>Azure VMs</code> + <code>Availability Sets</code>):</strong> Uses customized Microsoft Hyper-V virtualization; in regions without full AZs or inside single-zone HA groups, Availability Sets distribute VMs automatically across separate hardware racks (<strong>Fault Domains</strong> sharing power/network) and rolling patching groups (<strong>Update Domains</strong>) guaranteeing at least one slice stays live during host upgrades.</li>
-              <li><strong>Storage Architecture (<code>Managed Disks</code> &amp; <code>Azure Blob</code>):</strong> Offers Ultra Disks (dynamically tunable IOPS/MBps while running without detach!), Premium SSDs, and Ephemeral OS Disks stored directly on local host cache for ultra-fast stateless scale-set resets; Azure Blob exposes Hot, Cool, Cold, and Archive tiers backed by LRS (3&times; local) and ZRS (multi-AZ) redundancy policies.</li>
+              <li><strong>Compute Architecture (<code>Azure VMs</code> + <code>Availability Sets</code>):</strong> Powered by Microsoft's customized <strong>Hyper-V</strong> virtualization engine. Inside <strong>Availability Sets</strong>, Azure spreads VMs across separate hardware racks with independent power and networks (<strong>Fault Domains</strong>) and reboots only one slice at a time during host updates (<strong>Update Domains</strong>) so apps stay online.</li>
+              <li><strong>Storage Architecture (<code>Managed Disks</code> &amp; <code>Azure Blob</code>):</strong> <strong>Azure Ultra Disks</strong> let teams adjust IOPS and throughput live while the VM stays running without detaching the disk, alongside <strong>Premium SSDs</strong> and fast local-cache <strong>Ephemeral OS Disks</strong>. <strong>Azure Blob Storage</strong> provides Hot, Cool, Cold, and Archive tiers backed by 3-copy local safety (<code>LRS</code>) or cross-zone copies (<code>ZRS</code>).</li>
             </ul>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>IaaS Capability</th><th>AWS Compute &amp; Storage</th><th>GCP Compute &amp; Storage</th><th>Azure Compute &amp; Storage</th></tr></thead>
+                <thead><tr><th>IaaS Feature</th><th>AWS Compute &amp; Storage</th><th>GCP Compute &amp; Storage</th><th>Azure Compute &amp; Storage</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Hypervisor / Host Engine</strong></td><td>AWS Nitro (Hardware-Offloaded KVM)</td><td>Hardened KVM + Host Live Migration</td><td>Azure Customized Hyper-V</td></tr>
-                  <tr><td><strong>Preemptible / Surplus Compute</strong></td><td>EC2 Spot Instances (2-min warning)</td><td>GCP Spot VMs (30-sec preemption)</td><td>Azure Spot VMs (30-sec eviction)</td></tr>
-                  <tr><td><strong>High-Performance Block</strong></td><td>EBS <code>gp3</code> &amp; <code>io2 Block Express</code></td><td>Hyperdisk Extreme &amp; Regional PD</td><td>Managed Premium SSD v2 &amp; Ultra Disk</td></tr>
-                  <tr><td><strong>Object Storage Archive</strong></td><td>S3 Glacier Instant / Flexible / Deep</td><td>GCS Nearline / Coldline / Archive</td><td>Blob Cool / Cold / Archive Tier</td></tr>
-                  <tr><td><strong>Distinguishing Trait</strong></td><td>Bare-metal Nitro ASIC &amp; decoupled <code>gp3</code></td><td>Rebootless Live Migration &amp; custom shapes</td><td>Fault/Update Domains &amp; Ultra dynamic IOPS</td></tr>
+                  <tr><td><strong>Hypervisor Engine</strong></td><td>AWS Nitro (Hardware-Offloaded KVM)</td><td>Hardened KVM + Live Migration</td><td>Azure Customized Hyper-V</td></tr>
+                  <tr><td><strong>Low-Cost Spare VMs</strong></td><td>EC2 Spot Instances (2-min warning)</td><td>GCP Spot VMs (30-sec warning)</td><td>Azure Spot VMs (30-sec warning)</td></tr>
+                  <tr><td><strong>Fast Block Disks</strong></td><td>EBS <code>gp3</code> &amp; <code>io2 Block Express</code></td><td>Hyperdisk Extreme &amp; Regional PD</td><td>Managed Premium SSD v2 &amp; Ultra Disk</td></tr>
+                  <tr><td><strong>Cold Object Tiers</strong></td><td>S3 Glacier Instant / Flexible / Deep</td><td>GCS Nearline / Coldline / Archive</td><td>Blob Cool / Cold / Archive Tier</td></tr>
+                  <tr><td><strong>Signature Advantage</strong></td><td>Dedicated Nitro ASIC &amp; tunable <code>gp3</code></td><td>Zero-reboot Live Migration &amp; custom sizes</td><td>Fault/Update Domains &amp; live Ultra IOPS</td></tr>
                 </tbody>
               </table>
             </div>
 
             <details class="solved-box" open>
-              <summary class="solved-head">Worked Case &amp; Numerical E5.1 — Optimizing Compute + Multi-Tier Storage for an EdTech Video Platform</summary>
-              <p><strong>Given Scenario:</strong> An EdTech firm hosts 10 continuous transcoding worker VMs on <code>On-Demand</code> pricing at <code>USD 0.10/hr</code> for <code>720 hours/month</code>, alongside <code>100 TB</code> (<code>100,000 GB</code>) of aging recorded semester lectures sitting unproductively inside Hot Standard Object Storage (<code>USD 0.023/GB-month</code>).<br />
-              <strong>Optimization Applied:</strong> Retain 3 On-Demand base VMs while converting 7 stateless batch transcode workers to <code>Spot Instances</code> (<code>70% discount = USD 0.03/hr</code>), and apply an Object Lifecycle Rule shifting the <code>100,000 GB</code> cold lectures to Archive Tier (<code>USD 0.004/GB-month</code>).</p>
+              <summary class="solved-head">Worked Case &amp; Numerical E5.1 — Cutting Compute &amp; Storage Bills for a Video Learning Platform</summary>
+              <p><strong>Given Scenario:</strong> An online education company runs 10 video-processing worker VMs 24/7 on <code>On-Demand</code> pricing at <code>USD 0.10/hr</code> for <code>720 hours/month</code>. It also keeps <code>100 TB</code> (<code>100,000 GB</code>) of older recorded lectures sitting expensively in Hot Standard Object Storage (<code>USD 0.023/GB-month</code>).<br />
+              <strong>Cost-Saving Plan:</strong> Keep 3 steady On-Demand VMs, switch 7 restartable worker VMs to <code>Spot Instances</code> (<code>70% off = USD 0.03/hr</code>), and use an Object Lifecycle Rule to move the <code>100,000 GB</code> of old videos into Archive Tier (<code>USD 0.004/GB-month</code>).</p>
               <div class="step">
-                <span class="step-line"><strong>Step 1 — Original Compute Monthly Cost:</strong> <code>10 &times; 0.10 &times; 720 = USD 720.00/month</code>.</span>
-                <span class="step-line"><strong>Step 2 — Spot-Hybrid Compute Monthly Cost:</strong> <code>(3 &times; 0.10 &times; 720) + (7 &times; 0.03 &times; 720) = 216.00 + 151.20 = USD 367.20/month</code>.</span>
-                <span class="step-line">Compute Savings = <code>(720.00 &minus; 367.20) / 720.00 &times; 100 = 49.0% compute reduction</code>!</span>
-                <span class="step-line"><strong>Step 3 — Storage Archive Lifecycle Savings:</strong> Old = <code>100,000 &times; 0.023 = USD 2,300/mo</code>; New = <code>100,000 &times; 0.004 = USD 400/mo</code> &rarr; saves <code>USD 1,900/month</code>!</span>
-                <span class="step-line"><strong>Total Combined Monthly Savings:</strong> <code>(720 &minus; 367.20) + 1,900 = 352.80 + 1,900 = USD 2,252.80/month</code> saved without sacrificing core reliability.</span>
+                <span class="step-line"><strong>Step 1 — Original Monthly Compute Cost:</strong> <code>10 &times; 0.10 &times; 720 = USD 720.00/month</code>.</span>
+                <span class="step-line"><strong>Step 2 — Mixed On-Demand + Spot Compute Cost:</strong> <code>(3 &times; 0.10 &times; 720) + (7 &times; 0.03 &times; 720) = 216.00 + 151.20 = USD 367.20/month</code>.</span>
+                <span class="step-line">Compute Cost Cut = <code>(720.00 &minus; 367.20) / 720.00 &times; 100 = 49.0% compute reduction</code>.</span>
+                <span class="step-line"><strong>Step 3 — Monthly Storage Archive Savings:</strong> Old = <code>100,000 &times; 0.023 = USD 2,300/mo</code>; New = <code>100,000 &times; 0.004 = USD 400/mo</code> &rarr; saves <code>USD 1,900/month</code>.</span>
+                <span class="step-line"><strong>Total Combined Monthly Savings:</strong> <code>(720 &minus; 367.20) + 1,900 = 352.80 + 1,900 = USD 2,252.80/month</code> saved while keeping core service reliable.</span>
               </div>
-              <div class="final-ans">Result: Hybrid Spot compute saves 49% (USD 352.80/mo) and Archive Object Tiering saves USD 1,900/mo—cutting monthly IaaS spend by USD 2,252.80!</div>
+              <div class="final-ans">Result: Hybrid Spot VMs save 49% (USD 352.80/mo) and Archive storage saves USD 1,900/mo—cutting total monthly cloud spend by USD 2,252.80.</div>
             </details>
           </article>
 
@@ -1026,48 +1026,48 @@
               <div class="cheat-card">
                 <h4>IaaS Compute &amp; Storage</h4>
                 <ul>
-                  <li>Compute Cloud: API &rarr; Placement Scheduler &rarr; Metadata (<code>169.254.169.254</code>) &rarr; Hypervisor Host Pool.</li>
-                  <li>Storage Cloud: REST/iSCSI/NFS frontends &rarr; Consistent Hash/Metadata &rarr; Replicated/EC Pools.</li>
+                  <li>Compute Cloud: API checks &rarr; Server Picker (anti-affinity) &rarr; Boot Info (<code>169.254.169.254</code>) &rarr; Hypervisor Pool.</li>
+                  <li>Storage Cloud: REST/iSCSI/NFS front doors &rarr; Hash placement map &rarr; Replicated or Erasure-Coded drives.</li>
                 </ul>
               </div>
               <div class="cheat-card">
                 <h4>Virtualization Approaches</h4>
                 <ul>
-                  <li>Full Virt (Binary Translation) &bull; Para-Virt (<code>hypercalls</code>) &bull; HW-Assisted (<code>VT-x/AMD-V + EPT</code>) &bull; OS Containers (shared kernel).</li>
-                  <li>Type-1 Bare-Metal (KVM/ESXi/Nitro) vs Type-2 Hosted (VirtualBox).</li>
+                  <li>Full Virt (live code rewrite) &bull; Para-Virt (<code>hypercalls</code>) &bull; Hardware (<code>VT-x/AMD-V + EPT</code>) &bull; Containers (shared kernel).</li>
+                  <li>Type-1 Bare-Metal (KVM/ESXi/Nitro) vs. Type-2 Hosted (VirtualBox).</li>
                 </ul>
               </div>
               <div class="cheat-card">
                 <h4>VMs, Images &amp; Migration</h4>
                 <ul>
-                  <li>Machine Image: immutable golden blueprint (<code>AMI/qcow2/VHD</code>).</li>
-                  <li>Pre-Copy Live Migration: copy bulk RAM live &rarr; iterate dirty pages &rarr; brief ms stop-and-copy.</li>
-                  <li>GVA &rarr; GPA &rarr; HPA via hardware EPT + Memory Ballooning.</li>
+                  <li>Machine Image: read-only golden OS template (<code>AMI/qcow2/VHD</code>).</li>
+                  <li>Pre-Copy Live Migration: copy RAM live &rarr; resend changed pages &rarr; tiny ms freeze switchover.</li>
+                  <li>Memory chain: <code>GVA &rarr; GPA &rarr; HPA</code> via hardware EPT + Memory Ballooning.</li>
                 </ul>
               </div>
               <div class="cheat-card">
                 <h4>Provisioning Subsystems</h4>
                 <ul>
-                  <li>IaC (Terraform), CoW cloning, <code>cloud-init</code> startup configs.</li>
-                  <li>Thick vs Thin Storage: Thin oversubscribes physical capacity cleanly until threshold hits 80%+.</li>
-                  <li>VPC CIDR, IGW/NAT, Stateful SGs vs Stateless NACLs.</li>
+                  <li>IaC blueprints (Terraform), fast CoW clones, and <code>cloud-init</code> boot setup.</li>
+                  <li>Thick reserves 100% upfront; Thin assigns space on paper until 80%+ pool alerts trigger.</li>
+                  <li>VPC CIDR, IGW/NAT Gateways, Stateful Security Groups vs. Stateless Network ACLs.</li>
                 </ul>
               </div>
               <div class="cheat-card">
                 <h4>Cloud Storage (STaaS)</h4>
                 <ul>
-                  <li><strong>Block:</strong> Sub-ms raw sectors, single VM, SQL OLTP.</li>
-                  <li><strong>File:</strong> POSIX directory over NFS/SMB, multi-VM mount.</li>
-                  <li><strong>Object:</strong> Flat URI REST blob, 11-nines, Archive tiers.</li>
-                  <li>Erasure Coding <code>(k,m)</code> drops overhead from 200% down to <code>m/k</code>!</li>
+                  <li><strong>Block:</strong> Sub-ms raw sectors, 1 VM at a time, fast SQL databases.</li>
+                  <li><strong>File:</strong> Shared POSIX folders over NFS/SMB across many VMs.</li>
+                  <li><strong>Object:</strong> Flat web URI blobs, 11-nines safety, cheap Archive tiers.</li>
+                  <li>Erasure Coding <code>(k,m)</code> drops overhead from 200% down to <code>m/k</code>.</li>
                 </ul>
               </div>
               <div class="cheat-card">
                 <h4>AWS / GCP / Azure Case</h4>
                 <ul>
-                  <li>AWS: Nitro ASIC, EC2 Spot, EBS <code>gp3</code>, S3 Glacier.</li>
-                  <li>GCP: Rebootless KVM live migration, Custom shapes, GCS.</li>
-                  <li>Azure: Fault/Update Domains, Ultra Disk, Blob tiers.</li>
+                  <li>AWS: Nitro hardware cards, Spot VMs, tunable EBS <code>gp3</code>, S3 Glacier.</li>
+                  <li>GCP: Rebootless KVM live migration, custom CPU/RAM shapes, GCS.</li>
+                  <li>Azure: Fault/Update Domains, live-tunable Ultra Disk, Blob tiers.</li>
                 </ul>
               </div>
             </div>
@@ -1083,45 +1083,45 @@
             </div>
 
             <div class="practice-card">
-              <strong>P1 (Host Overcommit Capacity):</strong> A physical host has <code>48 pCPUs</code> and <code>384 GB</code> usable RAM. Cloud policy allows <code>4:1</code> vCPU overcommit. Each guest VM requires <code>4 vCPUs</code> and <code>12 GB RAM</code>. Compute max CPU-bound VMs, max RAM-bound VMs, and final max host VM capacity.<br />
+              <strong>P1 (Server VM Capacity Check):</strong> A physical host has <code>48 pCPUs</code> and <code>384 GB</code> of usable RAM. Cloud policy allows <code>4:1</code> vCPU sharing (4 virtual CPUs per real core). Each guest VM needs <code>4 vCPUs</code> and <code>12 GB RAM</code>. Find max VMs allowed by CPU, max VMs allowed by RAM, and the final host limit.<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u3-pa1" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u3-pa1">
-                CPU capacity = <code>floor((48 &times; 4) / 4) = 48 VMs</code>.<br />
-                RAM capacity = <code>floor(384 / 12) = 32 VMs</code>.<br />
-                Final max capacity = <code>min(48, 32) = <strong>32 VMs</strong></code> (RAM-constrained).
+                CPU limit = <code>floor((48 &times; 4) / 4) = 48 VMs</code>.<br />
+                RAM limit = <code>floor(384 / 12) = 32 VMs</code>.<br />
+                Final max capacity = <code>min(48, 32) = <strong>32 VMs</strong></code> (limited by RAM running out first).
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P2 (Live VM Migration Transfer &amp; Pause):</strong> A <code>16 GB</code> RAM VM migrates live over a <code>4 Gbps</code> effective link (<code>0.5 GB/s</code>). If residual dirty memory shrinks to <code>150 MB</code> (<code>0.15 GB</code>) right before cutover, compute initial bulk transfer time (seconds) and final stop-and-copy freeze pause (milliseconds).<br />
+              <strong>P2 (Live Migration Copy &amp; Pause Time):</strong> A running <code>16 GB</code> RAM VM moves live across a <code>4 Gbps</code> link (<code>0.5 GB/s</code>). If leftover changed pages drop to <code>150 MB</code> (<code>0.15 GB</code>) right before switchover, find the first bulk copy time (seconds) and the brief freeze pause (milliseconds).<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u3-pa2" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u3-pa2">
-                Bulk pass = <code>16 GB / 0.5 GB/s = <strong>32 seconds</strong></code>.<br />
-                Final cutover pause = <code>0.15 GB / 0.5 GB/s = 0.30 seconds = <strong>300 milliseconds</strong></code>.
+                Bulk copy time = <code>16 GB / 0.5 GB/s = <strong>32 seconds</strong></code>.<br />
+                Final freeze pause = <code>0.15 GB / 0.5 GB/s = 0.30 seconds = <strong>300 milliseconds</strong></code>.
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P3 (Thin Provisioning Saturation Check):</strong> A <code>50 TB</code> SAN disk pool supplies <code>10</code> tenant projects each provisioned with an <code>8 TB</code> Thin Block LUN. Currently, actual data written averages <code>50%</code> per LUN. Compute nominal oversubscription percentage (%) and actual physical pool utilization (%).<br />
+              <strong>P3 (Thin Disk Oversubscription Check):</strong> A <code>50 TB</code> storage pool gives <code>10</code> teams an <code>8 TB</code> Thin Block LUN each on paper. Right now, each team has actually written <code>50%</code> of its space. Find the oversubscription percentage (%) and real physical pool fill percentage (%).<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u3-pa3" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u3-pa3">
-                Nominal = <code>10 &times; 8 TB = 80 TB</code> &rarr; Oversubscription = <code>(80 / 50) &times; 100 = <strong>160%</strong></code>.<br />
-                Actual Written = <code>10 &times; (8 &times; 0.50) = 40 TB</code> &rarr; Pool Fill = <code>(40 / 50) &times; 100 = <strong>80%</strong></code> (10 TB physical space left).
+                Promised on paper = <code>10 &times; 8 TB = 80 TB</code> &rarr; Oversubscription = <code>(80 / 50) &times; 100 = <strong>160%</strong></code>.<br />
+                Actually written = <code>10 &times; (8 &times; 0.50) = 40 TB</code> &rarr; Pool Fill = <code>(40 / 50) &times; 100 = <strong>80%</strong></code> (10 TB physical space left).
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P4 (Erasure Coding Raw Disk Footprint):</strong> Storing <code>500 TB</code> of scientific datasets uses Reed-Solomon Erasure Coding <code>(k = 8 data, m = 4 parity)</code> instead of Triple Replication (<code>3&times;</code>). Compute total raw disk needed under both methods and total TB saved.<br />
+              <strong>P4 (Erasure Coding Disk Space):</strong> Storing <code>500 TB</code> of research data uses Reed-Solomon Erasure Coding <code>(k = 8 data, m = 4 parity)</code> instead of Triple Replication (<code>3&times;</code>). Find total raw disk needed under both options and total TB saved.<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u3-pa4" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u3-pa4">
                 3&times; Replication = <code>500 &times; 3 = <strong>1,500 TB</strong></code>.<br />
-                Erasure Coding (8,4) = <code>500 &times; (12 / 8) = 500 &times; 1.5 = <strong>750 TB</strong></code> (50% overhead).<br />
-                Disk Saved = <code>1,500 &minus; 750 = <strong>750 TB</strong></code> (50% hardware reduction while surviving up to 4 lost disks!).
+                Erasure Coding (8,4) = <code>500 &times; (12 / 8) = 500 &times; 1.5 = <strong>750 TB</strong></code> (50% extra overhead).<br />
+                Disk Saved = <code>1,500 &minus; 750 = <strong>750 TB</strong></code> (50% less hardware while surviving up to 4 lost disks).
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P5 (Spot Instance Savings Calculation):</strong> A fault-tolerant simulation cluster runs 20 instances for 720 hours/month at On-Demand <code>USD 0.20/hr</code>. Switching entirely to interruptible Spot Instances at an <code>80%</code> discount drops pricing to <code>USD 0.04/hr</code>. Calculate monthly cost before and after plus net savings.<br />
+              <strong>P5 (Spot VM Cost Savings):</strong> A batch cluster runs 20 VMs for 720 hours/month at On-Demand <code>USD 0.20/hr</code>. Switching all 20 VMs to interruptible Spot Instances at an <code>80%</code> discount cuts the rate to <code>USD 0.04/hr</code>. Find monthly cost before, cost after, and net savings.<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u3-pa5" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u3-pa5">
                 On-Demand = <code>20 &times; 720 &times; 0.20 = <strong>USD 2,880.00/mo</strong></code>.<br />
@@ -1131,12 +1131,12 @@
             </div>
 
             <div class="practice-card">
-              <strong>P6 (Storage Selection Triage):</strong> Pick the single optimal Cloud Storage type (Block, File, or Object) for: (a) High-TPS PostgreSQL OLTP database, (b) 100 stateless web servers sharing uploaded corporate PDF templates concurrently over POSIX folders, and (c) Storing 2 billion static user photos with automated 90-day archival.<br />
+              <strong>P6 (Picking the Right Storage Type):</strong> Choose the best Cloud Storage type (Block, File, or Object) for: (a) A high-speed PostgreSQL bank database, (b) 100 web servers sharing uploaded PDF files through standard folders at once, and (c) Storing 2 billion user photos with automatic 90-day cold archiving.<br />
               <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u3-pa6" type="button">Reveal Answer</button>
               <div class="practice-ans" id="cc-u3-pa6">
-                (a) <strong>Block Storage</strong> (EBS gp3/io2) for sub-ms random I/O writes;<br />
-                (b) <strong>File Storage</strong> (EFS/Azure Files NFS) for concurrent shared POSIX directory mounts;<br />
-                (c) <strong>Object Storage</strong> (S3/Blob/GCS) for unbounded key-value blobs with lifecycle archival rules.
+                (a) <strong>Block Storage</strong> (EBS gp3/io2) for sub-ms random disk updates;<br />
+                (b) <strong>File Storage</strong> (EFS/Azure Files NFS) for shared multi-server folder access;<br />
+                (c) <strong>Object Storage</strong> (S3/Blob/GCS) for limitless web blobs with automatic archive rules.
               </div>
             </div>
           </article>
@@ -1150,22 +1150,22 @@
               <div class="title-meta"><span class="marks-note">16 University Scaffolds</span></div>
             </div>
 
-            <details class="scaffold-card"><summary>Q1 (10M): Define Infrastructure as a Service (IaaS) and explain the internal software architectures of Compute Clouds and Storage Clouds with a diagram.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal definition &amp; IaaS control scope (2M), Compute Cloud 5 subsystems (API, Placement Scheduler, 169.254.169.254 Metadata/Images, Hypervisor Pool, Telemetry) (3M), Storage Cloud 3 planes (Access Protocols, Hash Placement Metadata, Replicated/EC Storage Pools) (3M), Draw <strong>Fig 1.1 IaaS Compute &amp; Storage Diagram</strong> (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q2 (10M — Numerical): Given physical server cores, RAM, hypervisor overhead, and vCPU overcommit policy, evaluate maximum host VM capacity and identify the binding resource constraint.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> State Host Capacity formula (2M), Execute step-by-step arithmetic matching <code>E1.1</code> cleanly showing Usable RAM <code>488 GB</code>, vCPU limit <code>192</code>, CPU VMs <code>48</code>, RAM VMs <code>30</code> (6M), Identify RAM exhaustion bottleneck and actual effective vCPU ratio (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q3 (10M): Explain the four major approaches to virtualization (Full Virtualization, Paravirtualization, Hardware-Assisted VT-x/AMD-V, and OS-Level Containers) referencing x86 CPU protection rings.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Ring 0 Kernel vs Ring 3 User challenge (2M), Binary Translation vs modified kernel Hypercalls vs VMX Root/Non-Root traps + EPT (5M), Linux Namespaces + cgroups containers &amp; comparative summary table (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q4 (10M): Distinguish Type-1 (Bare-Metal) and Type-2 (Hosted) Hypervisors with neat architectural diagrams, examples, and production vs. desktop suitability.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal definition of Hypervisor (2M), Draw <strong>Fig 2.1 Type-1 vs Type-2 vs Container Stacks</strong> (3M), Compare KVM/Xen/ESXi/Nitro against VirtualBox/Workstation across I/O latency, attack surface, host OS dependency &amp; density (5M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q5 (10M): Explain Resource Virtualization across CPU, Memory (GVA &rarr; GPA &rarr; HPA, EPT &amp; Ballooning), Storage, and Network (vNICs, VXLAN) subsystems.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> CPU vCPU fair time-slicing (2M), Memory 2-stage translation + hardware EPT &amp; Memory Ballooning (3M), Storage pooling + CoW snapshots (2M), Virtual switches, VLAN/VXLAN multi-tenant IP overlap isolation (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q6 (10M): Define Machine Images and Virtual Machines. Walk through the Pre-Copy Live VM Migration workflow and calculate freeze-time downtime.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Immutable golden image definition &amp; format examples (AMI/qcow2/VHD) (2M), 3-phase Live Migration trace (Pre-copy iterative dirty pages &rarr; stop-and-copy pause &rarr; destination resume) (4M), Numerical <code>E2.1</code> calculating <code>32s</code> bulk + <code>250ms</code> freeze pause (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q7 (10M): Detail the automated workflow for Provisioning Servers, Storage, Virtual Networks (VPC), and Virtual Machines via cloud-init and Infrastructure as Code.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Declarative IaC vs static/reactive provisioning (2M), Step-by-step compute/VPC/CIDR/SG/NACL/IGW/NAT provisioning flow (4M), Draw <strong>Fig 3.1 Provisioning Pipeline</strong> (2M), Explain CoW image cloning &amp; <code>cloud-init</code> role (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q8 (10M — Numerical): Contrast Thick vs. Thin Storage Provisioning and evaluate oversubscription exhaustion risk across growing tenant workloads.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Define Thick (Eager/Lazy Zeroed) vs Thin (sparse on-demand blocks) (3M), Work out <code>E3.1</code> cleanly showing <code>36 TB / 20 TB = 180%</code> oversubscription, 72% Phase A safe utilization, and <code>+1.6 TB</code> Phase B shortfall (5M), Specify 75–80% telemetry alert mitigation (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q9 (10M): Define Storage as a Service (STaaS) and perform a complete architectural comparison of Cloud Block Storage, File Storage, and Object Storage.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal definition &amp; 11-nines durability goal (2M), Draw <strong>Fig 4.1 Block vs File vs Object Diagram</strong> (3M), 5-criterion table contrasting protocols, concurrency (<code>RWO</code> vs <code>RWX</code>), in-place edits &amp; concrete workloads (5M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q10 (10M — Numerical): Contrast Triple-Copy Replication (3&times;) against Reed-Solomon (k, m) Erasure Coding in Storage Clouds and compute raw disk savings on 1 PB data.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Explain 3&times; multi-AZ sync vs <code>(k, m)</code> shard parity math (3M), Solve <code>E4.1</code> showing <code>3,000 TB</code> vs <code>1,400 TB (1.4&times;)</code> = <code>1,600 TB saved (53.33%)</code> with 4-disk fault tolerance (5M), Explain CPU reconstruction trade-off for hot vs warm/cold tiers (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q11 (10M): Analyze Amazon Web Services' IaaS architecture covering the AWS Nitro Hypervisor, EC2 Spot/Reserved options, EBS gp3 volumes, and S3 Lifecycle tiers.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Nitro hardware-offload removing hypervisor CPU overhead (3M), EC2 purchasing spectrum (On-Demand, Savings/Reserved, Spot 2-min reclaim) (3M), EBS decoupled gp3/io2 vs S3 11-nines + Glacier archival classes (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q12 (10M): Compare the compute and storage IaaS architectures of AWS, GCP, and Microsoft Azure in a detailed provider case study.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Architectural highlights (AWS Nitro, GCP rebootless KVM Live Migration &amp; custom shapes, Azure Fault/Update Domains &amp; Ultra Disks) (6M), Structured cross-provider compute &amp; storage equivalence table (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q13 (10M — Case Numerical): Evaluate IaaS compute and tiered storage optimization using Hybrid Spot VMs and Object Archive Lifecycle rules for an EdTech media platform.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Work out <code>E5.1</code> cleanly showing Base Compute <code>USD 720 &rarr; USD 367.20 (49% saved)</code> + 100 TB Storage <code>USD 2,300 &rarr; USD 400 (USD 1,900/mo saved)</code> (8M), Verify Spot interruption resiliency via stateless worker checkpoints (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q14 (10M): Distinguish Stateful Security Groups from Stateless Network ACLs when provisioning public and private subnets inside a cloud VPC.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Public vs Private subnet routing (IGW vs NAT Gateway) (3M), Stateful return-traffic tracking in Security Groups (instance level, allow rules only) vs Stateless explicit inbound+outbound Network ACLs (subnet level, explicit deny/allow order) (5M), Defense-in-depth multi-tier web+DB example (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q15 (10M): Explain the differences between IaaS Compute Elastic Scaling Modes (Reactive, Scheduled, and Predictive) and Memory Ballooning resource reclamation.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Reactive alarm lag vs Scheduled cron warm-up vs ML Predictive scaling (5M), Host Memory Ballooning guest driver trick reclaiming idle RAM pages seamlessly under pressure (5M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q16 (10M): Why does Object Storage forbid random in-place single-byte overwrites, and why do OLTP databases avoid Object Storage in favor of Block Storage?</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Stateless immutable REST PUT mechanics &amp; distributed hash ring replication (5M), Block storage NVMe-oF sub-ms 4KB random B-Tree page mutability required for ACID WAL/indexes vs HTTP full-object PUT amplification (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q1 (10M): Define Infrastructure as a Service (IaaS) and explain how Compute Clouds and Storage Clouds work internally with a diagram.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Full IaaS definition &amp; customer vs. provider control split (2M), Compute Cloud 5 layers (API Gateway, Placement Scheduler, 169.254.169.254 Metadata/Images, Hypervisor Pool, Metering) (3M), Storage Cloud 3 parts (Access Protocols, Hash Placement Map, Replicated/Erasure-Coded Pools) (3M), Draw <strong>Fig 1.1 IaaS Compute &amp; Storage Diagram</strong> (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M — Numerical): Given physical CPU cores, RAM, hypervisor overhead, and vCPU sharing policy, find maximum VMs per host and identify the limiting factor.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Write Host Capacity formula (2M), Show step-by-step math matching <code>E1.1</code> (Usable RAM <code>488 GB</code>, vCPU limit <code>192</code>, CPU VMs <code>48</code>, RAM VMs <code>30</code>) (6M), Name RAM exhaustion as the limiting bottleneck and show actual CPU sharing ratio (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Explain the four approaches to virtualization (Full, Paravirtualization, Hardware-Assisted VT-x/AMD-V, and Containers) using x86 CPU privilege rings.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Ring 0 kernel vs. Ring 3 app privilege conflict (2M), Live code rewriting (Binary Translation) vs. modified kernel <code>hypercalls</code> vs. VMX Root/Non-Root hardware traps + EPT (5M), Linux Namespaces + cgroups containers with summary comparison (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M): Compare Type-1 (Bare-Metal) and Type-2 (Hosted) Hypervisors with neat diagrams, real examples, and cloud vs. laptop use cases.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Clear Hypervisor definition (2M), Draw <strong>Fig 2.1 Type-1 vs. Type-2 vs. Container Stacks</strong> (3M), Contrast KVM/Xen/ESXi/Nitro with VirtualBox/Workstation on disk/network speed, security surface, Host OS lag &amp; tenant density (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Explain Resource Virtualization across CPU, Memory (GVA &rarr; GPA &rarr; HPA, EPT &amp; Ballooning), Storage, and Network (vNICs, VXLAN) subsystems.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Fair CPU vCPU time-slicing (2M), 2-step memory mapping + silicon EPT speedup &amp; Memory Ballooning (3M), Virtual disk pooling + Copy-on-Write snapshots (2M), Virtual switches and VLAN/VXLAN tunnels separating overlapping tenant IPs (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Define Machine Images and Virtual Machines. Explain Pre-Copy Live Migration step by step and calculate switchover freeze time.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Read-only golden template definition &amp; formats (AMI/qcow2/VHD) (2M), 3-step Live Migration flow (live bulk copy &rarr; resend changed dirty pages &rarr; brief freeze &amp; resume) (4M), Numerical <code>E2.1</code> calculating <code>32s</code> bulk copy + <code>250ms</code> freeze pause (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Explain the automated steps for Provisioning Servers, Storage, Virtual Networks (VPC), and VMs using cloud-init and Infrastructure as Code.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Declarative IaC vs. static and reactive provisioning (2M), End-to-end server/VPC/CIDR/Security Group/NACL/IGW/NAT setup steps (4M), Draw <strong>Fig 3.1 Provisioning Pipeline</strong> (2M), Explain CoW image cloning &amp; <code>cloud-init</code> boot config (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M — Numerical): Contrast Thick vs. Thin Storage Provisioning and calculate oversubscription risk as tenant data grows.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Explain Thick (pre-reserved 100%) vs. Thin (space on paper allocated on write) (3M), Solve <code>E3.1</code> cleanly showing <code>36 TB / 20 TB = 180%</code> oversubscription, 72% Phase A fill, and <code>+1.6 TB</code> Phase B shortage (5M), Explain 75–80% disk-alert safeguards (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): Define Storage as a Service (STaaS) and compare Cloud Block Storage, File Storage, and Object Storage in detail.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Full STaaS definition &amp; 11-nines data safety goal (2M), Draw <strong>Fig 4.1 Block vs. File vs. Object Diagram</strong> (3M), 5-row table comparing protocols, multi-VM access (<code>RWO</code> vs. <code>RWX</code>), partial edits &amp; best workloads (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M — Numerical): Compare Triple-Copy Replication (3&times;) with Reed-Solomon (k, m) Erasure Coding and compute disk savings on 1 PB of data.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Explain 3&times; full copies vs. <code>(k, m)</code> data + math backup chunks (3M), Work out <code>E4.1</code> showing <code>3,000 TB</code> vs. <code>1,400 TB (1.4&times;)</code> = <code>1,600 TB saved (53.33%)</code> with 4-drive failure survival (5M), Explain CPU rebuild trade-off for hot vs. cold data (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Explain AWS IaaS architecture covering the AWS Nitro Hypervisor, EC2 Spot/Reserved pricing, EBS gp3 disks, and S3 Lifecycle tiers.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Nitro hardware chips freeing main CPU from hypervisor overhead (3M), EC2 buying options (On-Demand, Savings/Reserved, Spot 2-min reclaim) (3M), EBS independent gp3/io2 performance vs. S3 11-nines + Glacier cold tiers (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M): Compare AWS, Google Cloud (GCP), and Microsoft Azure compute and storage architectures in a provider case study.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Key traits (AWS Nitro, GCP zero-reboot KVM Live Migration &amp; custom sizes, Azure Fault/Update Domains &amp; Ultra Disks) (6M), Side-by-side compute &amp; storage comparison table (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M — Case Numerical): Calculate monthly cost savings using Hybrid Spot VMs and Object Archive Lifecycle rules for a video platform.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Solve <code>E5.1</code> clearly showing Compute dropping <code>USD 720 &rarr; USD 367.20 (49% saved)</code> + 100 TB Storage dropping <code>USD 2,300 &rarr; USD 400 (USD 1,900/mo saved)</code> (8M), Explain checkpoint safety for Spot worker restarts (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M): Contrast Stateful Security Groups with Stateless Network ACLs when setting up public and private subnets in a cloud VPC.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Public vs. Private subnet routing (IGW vs. NAT Gateway) (3M), Stateful automatic reply tracking in Security Groups (allow-only rules on VMs) vs. Stateless explicit inbound + outbound Network ACLs (ordered allow/deny on subnets) (5M), Two-layer web + database firewall example (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M): Explain Cloud Auto-Scaling modes (Reactive, Scheduled, and Predictive) and how Memory Ballooning reclaims idle VM RAM.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Reactive alarm delay vs. Scheduled calendar scale-up vs. ML Predictive pre-warming (5M), How a Memory Ballooning guest driver safely frees unused RAM pages for busy neighbor VMs (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M): Why does Object Storage block single-byte edits in place, and why do transactional databases choose Block Storage instead?</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Immutable HTTP REST <code>PUT</code> behavior &amp; distributed hash placement across zones (5M), Sub-millisecond NVMe-oF 4 KB page updates needed by database logs and B-Trees vs. slow full-object re-uploads (5M).</li></ul></details>
           </article>
 
           <!-- ==============================================================
@@ -1176,7 +1176,7 @@
               <div>
                 <h2 style="margin:0;">Part 9: Unit 3 Comprehensive Exam Quiz</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  25 conceptual MCQs + 8 fresh verified quantitative numericals = 33 questions (hidden until clicked).
+                  25 concept multiple-choice questions + 8 verified numericals = 33 questions (shown once started).
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -1186,7 +1186,7 @@
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:58ch; margin:0 auto 1rem;">
-                Test mastery across IaaS Compute/Storage Architecture, Full/Para/HW Virtualization, Type-1/Type-2 Hypervisors, Machine Images, Provisioning (Thin vs Thick, VPC), Block/File/Object Storage, Erasure Coding, and AWS/GCP/Azure Case Studies!
+                Check understanding across IaaS Compute and Storage design, Full/Para/Hardware virtualization, Type-1 vs. Type-2 Hypervisors, Machine Images, Provisioning (Thin vs. Thick, VPC), Block/File/Object Storage, Erasure Coding, and AWS/GCP/Azure Case Studies.
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
                 Start Unit 3 Quiz (33 Questions)
