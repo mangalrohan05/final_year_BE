@@ -54,14 +54,16 @@ final_year_BE/
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
-    └── cc/                           # Cloud Computing (IT Branch — Complete 5-Unit Suite)
-        ├── index.html                # CC Subject Hub (Units 1–5 Complete)
+    └── cc/                           # Cloud Computing (IT Branch — Complete 5-Unit Suite + Summary)
+        ├── index.html                # CC Subject Hub (Units 1–5 + Complete Summary Live)
+        ├── summary.html              # Complete One-Go Exam Summary (Units 1–5 + Desktop Collapsible Panel)
         ├── unit-1.html               # Unit 1: Computing Trends, History, Business Drivers, Cloud Stack & Migration
         ├── unit-2.html               # Unit 2: Models, Properties, Standards & Introduction to AWS/GCP/Azure
         ├── unit-3.html               # Unit 3: IaaS, Virtualization, Hypervisors, Provisioning & Cloud Storage
         ├── unit-4.html               # Unit 4: PaaS, SOA, SaaS Multi-Tenancy, GAE/PythonAnywhere/DO & Web Services
         ├── unit-5.html               # Unit 5: SLAs, Billing, Scaling Economics, Data Ops, Private/Public, Security & Green Cloud
         ├── assets/
+        │   ├── summary-interactive.js # Pre-Exam Progress Tracker & 15 Active Recall Toggle
         │   ├── unit1-interactive.js  # Practice Reveal & 33-Q Quiz
         │   ├── unit2-interactive.js  # Practice Reveal & 33-Q Quiz
         │   ├── unit3-interactive.js  # Practice Reveal & 33-Q Quiz
@@ -167,6 +169,8 @@ Home (index.html)
   - **Part 4:** Overview of Security & Trust in Cloud — Zero-Trust Defense Architecture SVG, Confidential Computing Enclaves, BYOK HSM Custody, IMDSv2 & `SOC 2`/`ISO 27001` Attestations (`E4.1`)
   - **Part 5:** Sustainability Issues with Cloud Computing — Power Flow PUE SVG, GPU Thermal Density, Water (`WUE`), Scope 3 E-Waste, FinOps=GreenOps & PUE `2.0->1.12` Carbon Numerical (`E5.1`)
   - **Parts 6–9:** Printable Cheat Sheet, 6 Verified Practice Problems (`P1–P6` Reveal), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 5 Quiz"`
+- **Complete One-Go Exam Summary (`subjects/cc/summary.html` + `assets/summary-interactive.js`):**
+  - Clean minimal monochrome + single-accent layout with a **responsive collapsible side panel on desktop & mobile** (`cc_sum_sidebar`), deep scannable bullet coverage across Units 1–5 suitable even for first-time learners, 5 unit memory diagrams (`Fig S1–S5`), 12-formula Numerical Playbook, 10-Mark Exam Answer Blueprint, and 15 Active Recall cards (`Reveal All` / `Hide All`).
 
 ### Data Science & Analytics — IT Branch (`subjects/dsa/`)
 - **Subject Hub (`subjects/dsa/index.html`):** Registered strictly under the **IT** branch in `index.html`.
