@@ -170,7 +170,7 @@ Home (index.html)
   - **Part 5:** Sustainability Issues with Cloud Computing — Power Flow PUE SVG, GPU Thermal Density, Water (`WUE`), Scope 3 E-Waste, FinOps=GreenOps & PUE `2.0->1.12` Carbon Numerical (`E5.1`)
   - **Parts 6–9:** Printable Cheat Sheet, 6 Verified Practice Problems (`P1–P6` Reveal), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 5 Quiz"`
 - **Complete One-Go Exam Summary (`subjects/cc/summary.html` + `assets/summary-interactive.js`):**
-  - Clean minimal monochrome + single-accent layout with a **responsive collapsible side panel on desktop & mobile** (`cc_sum_sidebar`), deep scannable bullet coverage across Units 1–5 suitable even for first-time learners, 5 unit memory diagrams (`Fig S1–S5`), 12-formula Numerical Playbook, 10-Mark Exam Answer Blueprint, and 15 Active Recall cards (`Reveal All` / `Hide All`).
+  - Clean minimal monochrome + single-accent layout with a **responsive collapsible side panel on desktop & mobile** (`site_sidebar`), deep scannable bullet coverage across Units 1–5 suitable even for first-time learners (`6,554` words), **16 inline SVG architecture diagrams**, **20 comparison matrices**, 12-formula Numerical Playbook, 10-Mark Exam Answer Blueprint, and 15 Active Recall cards (`Reveal All` / `Hide All`).
 
 ### Data Science & Analytics — IT Branch (`subjects/dsa/`)
 - **Subject Hub (`subjects/dsa/index.html`):** Registered strictly under the **IT** branch in `index.html`.
