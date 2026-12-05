@@ -55,10 +55,12 @@ final_year_BE/
             ├── PROGRESS.md
             └── VERIFICATION.md
     └── cc/                           # Cloud Computing (IT Branch)
-        ├── index.html                # CC Subject Hub (Unit 1 Live, Units 2–5 Upcoming)
+        ├── index.html                # CC Subject Hub (Units 1–2 Live, Units 3–5 Upcoming)
         ├── unit-1.html               # Unit 1: Computing Trends, History, Business Drivers, Cloud Stack & Migration
+        ├── unit-2.html               # Unit 2: Models, Properties, Standards & Introduction to AWS/GCP/Azure
         ├── assets/
-        │   └── unit1-interactive.js  # Practice Reveal & 33-Q Quiz
+        │   ├── unit1-interactive.js  # Practice Reveal & 33-Q Quiz
+        │   └── unit2-interactive.js  # Practice Reveal & 33-Q Quiz
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
@@ -70,7 +72,7 @@ Home (index.html)
   │     ├── IT (Information Technology)
   │     │     ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     │     ├── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–5 Complete)
-  │     │     └── CC (subjects/cc/index.html) — Cloud Computing (Unit 1 Live)
+  │     │     └── CC (subjects/cc/index.html) — Cloud Computing (Units 1–2 Live)
   │     ├── CSE (Computer Science & Engineering)
   │     │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     └── AIDS (Artificial Intelligence & Data Science)
@@ -126,6 +128,15 @@ Home (index.html)
   - **Part 5:** Services Provided at Various Levels — Bare Metal, IaaS, PaaS, FaaS, SaaS, Cross-Cutting IAM/KMS & Shared Responsibility Matrix (`E5.1`)
   - **Part 6:** Migration to Cloud — Assessment, 7 Rs Strategies (`Rehost`, `Replatform`, `Repurchase`, `Refactor`, `Relocate`, `Retire`, `Retain`), 5-Phase Migration Lifecycle, Strangler Fig Incremental Cutover, Offline vs. Online CDC, Risks & 60 TB WAN Transfer Time Numerical (`E6.1`–`E6.2`)
   - **Parts 7–10:** Printable Revision Summary & Quick Sheet, 6 Verified Practice Problems (`P1–P6` Reveal), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 1 Quiz"`
+- **Unit 2 (`subjects/cc/unit-2.html` + `assets/unit2-interactive.js`):**
+  - **Part 0:** Prerequisite Refresher (linking Unit 1 virtualization, layered stack & series vs. parallel availability)
+  - **Part 1:** Distributed vs. Cloud Computing & Cloud vs. Cluster vs. Grid Computing — Topologies SVG, 7-axis matrix & Amdahl's Law Speedup Numerical (`E1.1`)
+  - **Part 2:** Cloud Properties, NIST Five Essential Characteristics, Statistical Multiplexing SVG, Pros/Cons & 50 TB Data Egress Bill Shock Audit (`E2.1`)
+  - **Part 3:** Cloud Service Models (`IaaS`, `PaaS`, `SaaS`, `CaaS`, `FaaS`, `DBaaS`, `XaaS`), Abstraction-vs-Control SVG & IaaS/PaaS/FaaS Cost Break-Even Numerical (`E3.1`)
+  - **Part 4:** Deployment Models (`Public`, `Private`, `Community`, `Hybrid`, `Multi-Cloud`), Topologies SVG & Hybrid Cloud Bursting Economics (`E4.1`)
+  - **Part 5:** Cloud Service Providers (Regions, AZs, Edge PoPs SVG) & Introduction to AWS, Microsoft Azure & GCP with Cross-Platform Service Matrix & Workload Case (`E5.1`)
+  - **Part 6:** Open Cloud Standards (`NIST SP 800-145/500-292`, `DMTF OVF/CIMI`, `SNIA CDMI`, `OGF OCCI`, `OASIS TOSCA/SAML`, `IEEE P2301/2302`, `CNCF OCI/K8s/S3`), Interoperability Stack SVG & Zero-Lock-In Design Case (`E6.1`)
+  - **Parts 7–10:** Printable Cheat Sheet, 6 Verified Practice Problems (`P1–P6` Reveal), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 2 Quiz"`
 
 ### Data Science & Analytics — IT Branch (`subjects/dsa/`)
 - **Subject Hub (`subjects/dsa/index.html`):** Registered strictly under the **IT** branch in `index.html`.

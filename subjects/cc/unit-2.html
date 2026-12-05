@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CC Unit 2 — Models, Properties, Standards &amp; AWS / Azure / GCP</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #1d4ed8;
+      --accent-bg: rgba(29, 78, 216, 0.06);
+      --accent-border: rgba(29, 78, 216, 0.25);
+
+      --hero: #0f172a;
+      --sidebar-w: 284px;
+      --topbar-h: 56px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+
+      --accent: #60a5fa;
+      --accent-bg: rgba(96, 165, 250, 0.08);
+      --accent-border: rgba(96, 165, 250, 0.28);
+
+      --hero: #020617;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 20px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 0.55rem; line-height: 1.32; color: var(--text); }
+    p { margin: 0 0 0.85rem; color: var(--text-soft); }
+    ul, ol { margin: 0.35rem 0 1rem; padding-left: 1.45rem; color: var(--text-soft); }
+    li { margin-bottom: 0.44rem; }
+    li strong { color: var(--text); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--subtle);
+      color: var(--text);
+      padding: 0.1rem 0.36rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .metric-block {
+      font-family: var(--mono);
+      font-size: 0.91rem;
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      padding: 0.82rem 1.05rem;
+      border-radius: 7px;
+      margin: 0.75rem 0 1rem;
+      line-height: 1.75;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.25rem;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.56rem 0.76rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .table-scroll { overflow-x: auto; margin-bottom: 0.75rem; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      background: var(--subtle);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.82rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    [data-theme="dark"] .btn-primary { color: #0b1120; }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .menu-btn { display: none; }
+
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: var(--topbar-h);
+      bottom: 0;
+      left: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.9rem 2rem;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-group-title {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0.6rem 0.5rem 0.4rem;
+    }
+
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.4rem 0.62rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      margin-bottom: 0.14rem;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover { background: var(--subtle); color: var(--accent); }
+    .nav-link.active { background: var(--accent-bg); color: var(--accent); font-weight: 700; border-left-color: var(--accent); }
+    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.4rem; }
+
+    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.8rem 2rem 4.5rem; }
+    .container { max-width: 890px; margin: 0 auto; }
+
+    .crumb-bar {
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .unit-super-heading {
+      background: var(--hero);
+      color: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.75rem 1.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .unit-label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .unit-super-heading h1 { color: #ffffff; font-size: clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom: 0.45rem; }
+    .unit-super-heading p { color: rgba(248, 250, 252, 0.88); margin-bottom: 1rem; font-size: 0.94rem; }
+
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .jump-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .jump-chip:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .topic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.65rem 1.8rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .topic-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      padding-bottom: 0.72rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-meta { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .marks-note {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+    }
+
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .done-toggle input { accent-color: var(--accent); cursor: pointer; }
+
+    .topic h3 { font-size: 1.08rem; margin-top: 1.4rem; margin-bottom: 0.48rem; color: var(--text); }
+    .topic h4 { font-size: 0.96rem; margin-top: 1rem; margin-bottom: 0.34rem; color: var(--accent); }
+
+    .diagram {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      margin: 0.95rem 0 1.2rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram svg {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 0.35rem;
+    }
+
+    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.42rem; font-weight: 600; }
+
+    details.solved-box {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 0.95rem 1.15rem;
+      margin: 1rem 0 1.15rem;
+    }
+
+    details.solved-box summary.solved-head {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 0.96rem;
+      cursor: pointer;
+      list-style-position: inside;
+      margin-bottom: 0.45rem;
+    }
+
+    .step {
+      margin: 0.45rem 0 0.7rem;
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--border-strong);
+      line-height: 1.76;
+    }
+
+    .step-line { display: block; margin: 0.22rem 0; }
+
+    .final-ans {
+      margin-top: 0.7rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.72;
+    }
+
+    .exam-notes {
+      margin-top: 1.1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.93rem;
+      color: var(--text-soft);
+    }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+    .cheat-card { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.95rem 1.05rem; font-size: 0.89rem; }
+    .cheat-card h4 { margin-top: 0; font-size: 0.95rem; color: var(--accent); }
+
+    .practice-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 1rem 1.15rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .practice-ans { display: none; margin-top: 0.7rem; padding: 0.75rem 0.9rem; background: var(--subtle); border: 1px solid var(--border-strong); border-left: 3px solid var(--accent); border-radius: 7px; font-size: 0.92rem; }
+    .practice-ans.is-revealed { display: block; }
+
+    details.scaffold-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.95rem 1.15rem; margin-bottom: 0.78rem; background: var(--bg); }
+    details.scaffold-card summary { font-weight: 700; color: var(--text); cursor: pointer; font-size: 0.96rem; }
+    .scaffold-list { margin: 0.6rem 0 0; padding-left: 1.35rem; font-size: 0.92rem; }
+
+    .quiz-card { background: var(--surface); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.6rem 1.75rem; margin-top: 1.8rem; }
+    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.8rem; margin-bottom: 1.15rem; border-bottom: 1px solid var(--border); }
+    .score-badge { font-family: var(--mono); font-weight: 800; font-size: 0.86rem; padding: 0.32rem 0.75rem; border-radius: 999px; background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+    .quiz-start-panel { text-align: center; padding: 1.85rem 1.2rem; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 10px; }
+    .is-hidden { display: none !important; }
+    .q-block { border: 1px solid var(--border); border-radius: 8px; padding: 0.95rem 1.05rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .q-block.is-right { border-left: 4px solid var(--accent); background: var(--accent-bg); }
+    .q-block.is-wrong { border-left: 4px solid #64748b; }
+    .q-text { font-weight: 700; margin-bottom: 0.6rem; color: var(--text); }
+    .q-opts { display: flex; flex-direction: column; gap: 0.38rem; }
+    .q-opt { display: flex; align-items: flex-start; gap: 0.52rem; padding: 0.45rem 0.68rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+    .q-opt:hover { border-color: var(--accent); }
+    .q-opt input { margin-top: 0.25rem; accent-color: var(--accent); }
+    .q-input { width: 230px; max-width: 100%; padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 0.95rem; }
+    .q-hint { margin-top: 0.48rem; padding: 0.48rem 0.72rem; border-radius: 6px; background: var(--subtle); border: 1px solid var(--border-strong); font-size: 0.86rem; display: none; }
+    .q-hint.show { display: block; }
+    .q-feedback { margin-top: 0.6rem; padding: 0.55rem 0.78rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 0.89rem; display: none; }
+    .q-feedback.show { display: block; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.1rem; }
+
+    .progress-bar-wrap { background: var(--subtle); border: 1px solid var(--border-strong); border-radius: 999px; height: 10px; overflow: hidden; margin-top: 0.4rem; }
+    .progress-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
+
+    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+
+    @media (max-width: 920px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
+      .content { margin-left: 0; padding: 1.2rem 1rem 4rem; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump, .crumb-bar, .quiz-start-panel, .done-toggle { display: none !important; }
+      .content { margin-left: 0; padding: 0; }
+      .container { max-width: 100%; }
+      .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topic, details.solved-box, .quiz-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">☰ Parts</button>
+      <a href="../../index.html#branch/it" class="btn">← Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">CC</span>
+        <span>Cloud Computing (IT)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">☀️ Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 2 Table of Contents">
+      <div class="nav-group-title">Unit 2 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 2 Overview &amp; Roadmap</a></li>
+        <li><a class="nav-link" href="#part-0">Part 0: Prerequisite Refresher</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: Distributed vs. Cloud vs. Cluster vs. Grid</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: Properties, Characteristics &amp; Pros/Cons</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: Cloud Service Models (IaaS/PaaS/SaaS)</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: Cloud Deployment Models</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: Cloud Providers: AWS, GCP &amp; Azure</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: Open Cloud Standards</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Printable Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: Practice Problems (6)</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: 10-Mark Exam Bank (16 Qs)</a></li>
+        <li><a class="nav-link" href="#part-10">Part 10: Unit 2 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--accent); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>›</span>
+            <a href="../../index.html#branch/it" style="color:var(--accent); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>›</span>
+            <a href="index.html?branch=it" style="color:var(--accent); text-decoration:none; font-weight:600;">Cloud Computing</a>
+            <span>›</span>
+            <strong style="color:var(--text);">Unit 2</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" href="unit-1.html?branch=it">U1: Architecture &amp; Migration</a>
+            <a class="btn btn-primary" href="unit-2.html?branch=it">U2: Models, Standards &amp; CSPs</a>
+            <a class="btn" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="unit-2">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 2 • MODELS, CHARACTERISTICS, PROVIDERS &amp; OPEN STANDARDS</span>
+            <h1>Distributed vs. Cloud, Service &amp; Deployment Models, Open Standards &amp; AWS / GCP / Azure</h1>
+            <p>
+              <strong>Unit 2 Syllabus:</strong> Distributed vs. Cloud Computing, Service Models and Types of Clouds, Deployment Models. Cloud service providers, properties, characteristics &amp; disadvantages, pros and cons of Cloud Computing. Cloud vs. Cluster vs. Grid computing, Open Cloud Standards. Introduction to GCP, AWS and Azure.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-0">P0: Refresher</a>
+              <a class="jump-chip" href="#part-1">P1: Cloud vs Cluster/Grid</a>
+              <a class="jump-chip" href="#part-2">P2: Properties &amp; Pros/Cons</a>
+              <a class="jump-chip" href="#part-3">P3: Service Models</a>
+              <a class="jump-chip" href="#part-4">P4: Deployment Models</a>
+              <a class="jump-chip" href="#part-5">P5: AWS / GCP / Azure</a>
+              <a class="jump-chip" href="#part-6">P6: Open Standards</a>
+              <a class="jump-chip" href="#part-7">P7: Cheat Sheet</a>
+              <a class="jump-chip" href="#part-8">P8: Practice</a>
+              <a class="jump-chip" href="#part-9">P9: Exam Bank</a>
+              <a class="jump-chip" href="#part-10">P10: Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit 2 Overview, Syllabus Mapping &amp; Quantitative Reference</span>
+              <div class="title-meta"><span class="marks-note">Complete Syllabus Map</span></div>
+            </div>
+
+            <div style="margin-bottom:1rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
+                <span>Unit 2 Reading Progress</span>
+                <span id="unitProgressLabel">0 / 6 Core Topics Completed</span>
+              </div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="unitProgressBar"></div></div>
+            </div>
+
+            <h3>Teaching Sequence &amp; Syllabus Alignment</h3>
+            <p>
+              Unit 2 builds directly on the layered stack concepts of Unit 1. It opens by distinguishing general Distributed, Cluster, and Grid systems from Cloud Computing, then formalizes NIST properties, essential characteristics, and practical advantages/disadvantages. Next, it establishes the complete Cloud Service Models (IaaS, PaaS, SaaS, CaaS, FaaS) and Deployment Topologies (Public, Private, Community, Hybrid, Multi-Cloud), evaluates Cloud Service Providers (AWS, GCP, Azure), and closes with Open Cloud Standards enabling workload portability and zero-lock-in interoperability.
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Topic Covered</th><th>Exact Syllabus Coverage</th><th>Examples</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 0</strong></td><td>Unit 1 Foundations Link &amp; Reliability/Speedup Identities</td><td>Prerequisite refresher</td><td>—</td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>Distributed vs. Cloud Computing; Cloud vs. Cluster vs. Grid Computing &amp; Amdahl's Law</td><td>Distributed vs. Cloud; Cloud vs. Cluster vs. Grid</td><td><code>E1.1</code></td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>NIST Characteristics, Cloud Properties, Advantages, Disadvantages &amp; Egress Limits</td><td>Properties, characteristics &amp; disadvantages, pros and cons</td><td><code>E2.1</code></td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>Service Models &amp; Types of Clouds (<code>IaaS</code>, <code>PaaS</code>, <code>SaaS</code>, <code>CaaS</code>, <code>FaaS</code>, <code>XaaS</code>)</td><td>Service Models and Types of Clouds</td><td><code>E3.1</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Public, Private, Community, Hybrid &amp; Multi-Cloud Deployment Models &amp; Bursting</td><td>Deployment Models</td><td><code>E4.1</code></td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Cloud Service Providers, Regions/AZs/PoPs &amp; Detailed Intro to AWS, GCP &amp; Azure</td><td>Cloud service providers; Intro to GCP, AWS &amp; Azure</td><td><code>E5.1</code></td></tr>
+                  <tr><td><strong>Part 6</strong></td><td>NIST, DMTF (OVF/CIMI), SNIA (CDMI), OGF (OCCI), OASIS (TOSCA/SAML) &amp; CNCF (OCI/K8s)</td><td>Open Cloud Standards</td><td><code>E6.1</code></td></tr>
+                  <tr><td><strong>Parts 7–10</strong></td><td>Cheat Sheet, 6 Practice Problems, 16 Exam Scaffolds &amp; 33-Q Quiz</td><td>Revision &amp; Assessment</td><td><code>P1–P6</code>, <code>Q1–Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Standard Quantitative Metrics Used in Unit 2</h3>
+            <div class="metric-block">
+              Amdahl's Law Speedup S(P) = 1 / [ s + (1 &minus; s) / P ] &nbsp;|&nbsp; Parallel Efficiency E = [ S(P) / P ] &times; 100%<br />
+              Monthly Egress Data Transfer Bill = Outbound Internet GB &times; Rate (USD/GB)<br />
+              Series Multi-Service Availability A_series = &Pi; A_i &nbsp;|&nbsp; Hybrid Burst Total Cost = Private_Base + (Burst_VMs &times; Burst_Hours &times; Hourly_Rate)
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 0: PREREQUISITE REFRESHER
+               ============================================================== -->
+          <article class="topic" id="part-0">
+            <div class="topic-title">
+              <span>Part 0: Prerequisite Refresher (From Unit 1)</span>
+              <div class="title-meta"><span class="marks-note">Quick Concept Bridge</span></div>
+            </div>
+
+            <ul>
+              <li><strong>Core Concepts Carried Over from <a href="unit-1.html?branch=it" style="color:var(--accent); font-weight:700; text-decoration:none;">Unit 1</a>:</strong>
+                <ul>
+                  <li><strong>Virtualization &amp; Hypervisors (<a href="unit-1.html?branch=it#part-1" style="color:var(--accent); text-decoration:none;">Unit 1 Part 1</a>):</strong> Decoupling guest operating systems from bare-metal hosts enables secure multi-tenant isolation and dynamic capacity reallocation.</li>
+                  <li><strong>NIST 5-Layer Cloud Stack (<a href="unit-1.html?branch=it#part-4" style="color:var(--accent); text-decoration:none;">Unit 1 Part 4</a>):</strong> Physical &rarr; Virtualization &rarr; Infrastructure (<code>IaaS</code>) &rarr; Platform (<code>PaaS</code>) &rarr; Application (<code>SaaS</code>). Unit 2 expands these layers into formal Service Models and compares real hyperscale vendors.</li>
+                  <li><strong>Shared Responsibility (<a href="unit-1.html?branch=it#part-5" style="color:var(--accent); text-decoration:none;">Unit 1 Part 5</a>):</strong> Consumer duties shrink vertically from IaaS to SaaS while Identity &amp; Data ownership always stay with the consumer.</li>
+                </ul>
+              </li>
+              <li><strong>Series vs. Parallel Reliability Reminder:</strong> Parallel active-active Availability Zones increase uptime (<code>1 &minus; &Pi;(1 &minus; A_i)</code>), whereas chaining multiple un-replicated cloud services sequentially in series decreases composite uptime (<code>A_1 &times; A_2 &times; ...</code>).</li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: DISTRIBUTED VS CLOUD VS CLUSTER VS GRID
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: Distributed vs. Cloud Computing &amp; Cloud vs. Cluster vs. Grid</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p1" /> Mark Done</label>
+                <span class="marks-note">Top 10M Comparison Question</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions Across Paradigms</h3>
+            <p>
+              <strong>Distributed Computing:</strong> A foundational software and systems paradigm in which autonomous, physically networked computers with independent local memories coordinate execution via inter-process message passing (RPC, REST, MPI, sockets) so that users perceive a single coherent system. Distributed systems solve fault isolation, concurrent processing, and geographic scaling, yet traditionally require teams to configure node memberships, failure recovery, and resource allocation manually.
+            </p>
+            <p>
+              <strong>Cluster Computing:</strong> A localized form of parallel and distributed processing consisting of tightly coupled, homogeneous commodity machines interconnected over a low-latency Local Area Network (LAN), administered under one security domain and unified cluster manager to behave as one high-performance compute or high-availability engine.
+            </p>
+            <p>
+              <strong>Grid Computing:</strong> A federated, loosely coupled wide-area computing architecture connecting heterogeneous, independently owned systems across distinct institutions via standardized middleware protocols to execute large-scale batch scientific workloads by aggregating geographically idle compute cycles.
+            </p>
+            <p>
+              <strong>Cloud Computing:</strong> An elastic, multi-tenant, API-automated service delivery model layered atop distributed virtualized datacenters that provisions isolated compute, storage, and platform capabilities on demand with metered pay-per-use billing and contractual Service Level Agreements (SLAs).
+            </p>
+
+            <h3>1. Distributed Computing vs. Cloud Computing</h3>
+            <p>
+              Every cloud platform is fundamentally built <em>upon</em> distributed systems infrastructure, yet Distributed Computing refers strictly to the underlying multi-node architecture, whereas Cloud Computing adds economic utility metering, virtualization multi-tenancy, and self-service provisioning abstractions:
+            </p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Comparison Criterion</th><th>Distributed Computing (General)</th><th>Cloud Computing</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Primary Objective</strong></td><td>Achieve concurrency, fault tolerance &amp; parallel throughput across nodes</td><td>Deliver scalable on-demand IT infrastructure/software as metered utility services</td></tr>
+                  <tr><td><strong>Resource Ownership</strong></td><td>Typically dedicated machines owned or leased explicitly by one project</td><td>Shared multi-tenant hyperscaler datacenter pools rented dynamically</td></tr>
+                  <tr><td><strong>Virtualization Mandate</strong></td><td>Optional (frequently runs directly on bare-metal distributed clusters)</td><td>Core enabler (hypervisors/containers isolate independent customer tenants)</td></tr>
+                  <tr><td><strong>Provisioning &amp; Elasticity</strong></td><td>Manual or static cluster topology additions; slow scaling</td><td>Automated API self-service booting or terminating capacity in seconds</td></tr>
+                  <tr><td><strong>Economic &amp; Billing Model</strong></td><td>No intrinsic billing meter; fixed infrastructure budget</td><td>Granular pay-as-you-go metering (CPU-sec, GB-mo, per-request)</td></tr>
+                  <tr><td><strong>Abstraction Exposed</strong></td><td>Low-level distributed primitives (sockets, MPI, Raft consensus, sharding)</td><td>High-level XaaS abstractions (EC2 VMs, Managed DBs, Serverless, SaaS)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>2. Architectural Topology: Cloud vs. Cluster vs. Grid Computing</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 205" width="760" height="205" role="img" aria-label="Architecture comparison across Cluster LAN, Wide-Area Heterogeneous Grid, and Virtualized Multi-Tenant Cloud">
+                <rect x="0" y="0" width="760" height="205" fill="#ffffff"/>
+                <!-- Cluster -->
+                <rect x="14" y="16" width="228" height="170" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="128" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Cluster Computing</text>
+                <rect x="36" y="54" width="184" height="24" rx="4" fill="#e2e8f0" stroke="#475569"/>
+                <text x="128" y="70" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Unified Cluster Manager (Single Admin)</text>
+                <rect x="38" y="96" width="52" height="46" rx="4" fill="#ffffff" stroke="#334155"/><text x="64" y="122" text-anchor="middle" font-size="9" fill="#0f172a">Node 1</text>
+                <rect x="102" y="96" width="52" height="46" rx="4" fill="#ffffff" stroke="#334155"/><text x="128" y="122" text-anchor="middle" font-size="9" fill="#0f172a">Node 2</text>
+                <rect x="166" y="96" width="52" height="46" rx="4" fill="#ffffff" stroke="#334155"/><text x="192" y="122" text-anchor="middle" font-size="9" fill="#0f172a">Node 3</text>
+                <line x1="64" y1="78" x2="64" y2="96" stroke="#475569"/><line x1="128" y1="78" x2="128" y2="96" stroke="#475569"/><line x1="192" y1="78" x2="192" y2="96" stroke="#475569"/>
+                <text x="128" y="166" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Identical HW | High-Speed LAN</text>
+
+                <!-- Grid -->
+                <rect x="262" y="16" width="232" height="170" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="378" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Grid Computing</text>
+                <rect x="284" y="54" width="188" height="24" rx="4" fill="#e2e8f0" stroke="#475569"/>
+                <text x="378" y="70" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Distributed Grid Middleware (Globus)</text>
+                <rect x="282" y="96" width="58" height="46" rx="4" fill="#ffffff" stroke="#64748b"/><text x="311" y="116" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Univ Lab</text><text x="311" y="131" text-anchor="middle" font-size="8" fill="#475569">x86 Linux</text>
+                <rect x="350" y="96" width="58" height="46" rx="4" fill="#ffffff" stroke="#64748b"/><text x="379" y="116" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Research</text><text x="379" y="131" text-anchor="middle" font-size="8" fill="#475569">ARM/GPU</text>
+                <rect x="418" y="96" width="58" height="46" rx="4" fill="#ffffff" stroke="#64748b"/><text x="447" y="116" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Corp Pool</text><text x="447" y="131" text-anchor="middle" font-size="8" fill="#475569">Solaris</text>
+                <line x1="311" y1="78" x2="311" y2="96" stroke="#64748b" stroke-dasharray="3 2"/><line x1="379" y1="78" x2="379" y2="96" stroke="#64748b" stroke-dasharray="3 2"/><line x1="447" y1="78" x2="447" y2="96" stroke="#64748b" stroke-dasharray="3 2"/>
+                <text x="378" y="166" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Heterogeneous Domains | WAN</text>
+
+                <!-- Cloud -->
+                <rect x="514" y="16" width="232" height="170" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="630" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Cloud Computing</text>
+                <rect x="534" y="52" width="192" height="24" rx="4" fill="#1d4ed8"/>
+                <text x="630" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Self-Service API, Metering &amp; SLA</text>
+                <rect x="534" y="84" width="90" height="28" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="579" y="102" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Tenant A (VM)</text>
+                <rect x="636" y="84" width="90" height="28" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="681" y="102" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Tenant B (K8s)</text>
+                <rect x="534" y="120" width="192" height="26" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="630" y="137" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Hypervisor + Pooled Datacenter</text>
+                <text x="630" y="166" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">Elastic Multi-Tenant | Pay-Per-Use</text>
+              </svg>
+              <div class="diagram-caption">Fig 1.1: Structural comparison across homogeneous LAN Clusters, cross-institutional WAN Grids, and virtualized multi-tenant Clouds.</div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Parameter</th><th>Cluster Computing</th><th>Grid Computing</th><th>Cloud Computing</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Node Hardware</strong></td><td>Homogeneous (identical CPUs &amp; OS)</td><td>Heterogeneous (diverse OS &amp; architectures)</td><td>Standardized hyperscale pools exposed via uniform virtual hardware</td></tr>
+                  <tr><td><strong>Network Coupling</strong></td><td>Tightly coupled local high-speed LAN</td><td>Loosely coupled geographically dispersed WAN</td><td>Loosely coupled web/API traffic + fast internal fabric</td></tr>
+                  <tr><td><strong>Ownership &amp; Control</strong></td><td>Single organization / central admin</td><td>Decentralized across multiple independent owners</td><td>Single commercial Cloud Provider managing pooled hardware</td></tr>
+                  <tr><td><strong>Virtualization Usage</strong></td><td>Minimal; typically bare-metal HPC</td><td>Optional; middleware executes native jobs</td><td>Fundamental; isolates tenants via VMs/containers</td></tr>
+                  <tr><td><strong>Allocation &amp; Scheduling</strong></td><td>Batch queue scheduler (Slurm/PBS); cooperative</td><td>Decentralized resource broker allocating spare cycles</td><td>On-demand instant elastic provisioning via REST APIs</td></tr>
+                  <tr><td><strong>Billing &amp; SLA</strong></td><td>Fixed internal budget; no external SLA</td><td>Resource sharing barters; best-effort SLA</td><td>Metered utility billing backed by financial SLAs</td></tr>
+                  <tr><td><strong>Target Workloads</strong></td><td>Tightly coupled MPI simulations &amp; DB HA</td><td>Massive batch scientific tasks (CERN LHC, folding)</td><td>Web apps, SaaS, microservices, big data, AI training &amp; APIs</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E1.1 — Scaling Limits Under Amdahl's Law on Parallel Clusters vs. Multi-Job Clouds</summary>
+              <p><strong>Given Problem:</strong> A scientific simulation program has a sequential (unparallelizable synchronization/I-O) fraction of <code>s = 8%</code> (<code>0.08</code>). A research team runs this job across a dedicated <code>P = 32</code>-node cluster. Compute: (a) Realizable speedup <code>S(32)</code>, (b) Parallel hardware efficiency (%) per node, (c) Theoretical maximum speedup even with infinite nodes, and (d) Why cloud virtualization recovers idle cycles on remaining nodes.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Apply Amdahl's Law Formula:</strong> Parallelizable fraction = <code>1 &minus; s = 1 &minus; 0.08 = 0.92</code>.</span>
+                <span class="step-line"><code>S(32) = 1 / [ 0.08 + (0.92 / 32) ] = 1 / (0.08 + 0.02875) = 1 / 0.10875 = 9.1954&times;</code>.</span>
+                <span class="step-line"><strong>Step 2 — Parallel Efficiency:</strong> <code>Efficiency E = (9.1954 / 32) &times; 100 = 28.74%</code> (meaning 71.26% of paid cluster core capacity waits idle during serial barriers!).</span>
+                <span class="step-line"><strong>Step 3 — Infinite Processor Ceiling:</strong> As <code>P &rarr; &infin;</code>, <code>0.92 / P &rarr; 0</code>, yielding <code>S_max = 1 / 0.08 = 12.50&times;</code>.</span>
+                <span class="step-line"><strong>Step 4 — Cloud Architectural Contrast:</strong> Instead of leaving 32 nodes reserved solely for one serial-limited job, multi-tenant cloud schedulers run independent tenant containers simultaneously across idle CPU cycles, maximizing overall aggregate throughput.</span>
+              </div>
+              <div class="final-ans">Result: Speedup = 9.1954&times;, Parallel Efficiency = 28.74%, Theoretical Ceiling = 12.50&times;.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> State crisp multi-sentence definitions of all four models, sketch <strong>Fig 1.1</strong>, and tabulate at least 7 clear comparison axes (Ownership, Coupling, Homogeneity, Virtualization, Scheduling, Billing, Workloads). Do not write that Grid systems run in one room—always highlight distributed multi-organization ownership.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: PROPERTIES, CHARACTERISTICS & PROS / CONS
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: Cloud Properties, NIST Characteristics, Pros &amp; Disadvantages</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p2" /> Mark Done</label>
+                <span class="marks-note">10 Marks Weightage</span>
+              </div>
+            </div>
+
+            <h3>Formal Scope of NIST Essential Characteristics &amp; System Properties</h3>
+            <p>
+              <strong>Cloud Essential Characteristics:</strong> Under NIST SP 800-145, five non-negotiable operational attributes separate genuine Cloud Computing from traditional outsourced server hosting or standalone virtualization. Complemented by engineered architectural properties—high availability, automated API orchestration, multi-tenancy, and fault isolation—these traits dictate both the competitive strengths and systemic disadvantages of adopting external cloud infrastructure.
+            </p>
+
+            <h3>1. The Five NIST Essential Characteristics (Detailed Technical Breakdown)</h3>
+            <ol>
+              <li><strong>On-Demand Self-Service:</strong> Consumers can unilaterally provision compute time, storage buckets, databases, and network rules automatically via web consoles, CLI scripts, or Terraform/REST APIs without human phone calls, email tickets, or manual administrator approval from the Cloud Provider.</li>
+              <li><strong>Broad Network Access:</strong> Cloud capabilities are exposed over standard network protocols (HTTPS, gRPC, SSH) enabling heterogeneous client devices—mobile phones, laptops, IoT gateways, enterprise servers—to access services securely from any geographic location.</li>
+              <li><strong>Resource Pooling &amp; Multi-Tenancy:</strong> Provider physical compute, RAM, disk, and bandwidth resources are combined into large multi-tenant pools and assigned dynamically via <strong>Statistical Multiplexing</strong> across unrelated consumers based on live demand. Consumers achieve location independence while retaining optional region/compliance zone selection.</li>
+              <li><strong>Rapid Elasticity &amp; Scalability:</strong> Provisioned resources can expand outward automatically (<strong>Horizontal Scaling / Scaling Out</strong> across additional instances) or upward (<strong>Vertical Scaling / Scaling Up</strong> to bigger RAM/CPU shapes) and contract downward cleanly during demand troughs—presenting the illusion of unlimited instantly available capacity.</li>
+              <li><strong>Measured Service (Metered Billing):</strong> Cloud platforms continuously instrument consumption telemetry at appropriate abstraction layers (vCPU-seconds, GB stored, HTTP invocations, network egress GB) and generate transparent usage invoices accessible to both Provider and Consumer.</li>
+            </ol>
+
+            <h3>2. Additional Technical Properties</h3>
+            <ul>
+              <li><strong>API-Driven Programmability (Infrastructure as Code):</strong> Entire datacenter topologies, firewalls, and scaling groups are declarative text templates versioned in Git rather than manual hardware wiring.</li>
+              <li><strong>Resilience &amp; Redundant Fault Domains:</strong> Services distribute state across physically separated power grids, cooling loops, and fiber paths (Availability Zones).</li>
+              <li><strong>Dynamic Statistical Multiplexing Benefit:</strong> Because Tenant A peaks at 10:00 AM UTC and Tenant B peaks at 22:00 UTC, one shared hardware pool serves both peaks smoothly with substantially less physical silicon than two separate peak-sized silos.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 190" width="760" height="190" role="img" aria-label="NIST 5 Essential Characteristics driving Multi-Tenant Statistical Multiplexing">
+                <rect x="0" y="0" width="760" height="190" fill="#ffffff"/>
+                <rect x="20" y="20" width="240" height="150" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="140" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">5 NIST Characteristics</text>
+                <text x="36" y="66" font-size="10" font-weight="700" fill="#0f172a">1. On-Demand Self-Service</text>
+                <text x="36" y="87" font-size="10" font-weight="700" fill="#0f172a">2. Broad Network Access</text>
+                <text x="36" y="108" font-size="10" font-weight="700" fill="#0f172a">3. Resource Pooling</text>
+                <text x="36" y="129" font-size="10" font-weight="700" fill="#0f172a">4. Rapid Elasticity</text>
+                <text x="36" y="150" font-size="10" font-weight="700" fill="#0f172a">5. Measured Service (Billing)</text>
+
+                <line x1="260" y1="95" x2="310" y2="95" stroke="#1d4ed8" stroke-width="2"/>
+                <rect x="312" y="20" width="428" height="150" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="526" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Statistical Multiplexing Across Shared Hardware</text>
+
+                <rect x="334" y="58" width="180" height="44" rx="5" fill="#ffffff" stroke="#64748b"/>
+                <text x="424" y="77" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Tenant X: Morning Banking Peak</text>
+                <text x="424" y="92" text-anchor="middle" font-size="8.5" fill="#475569">Uses 40% Pool at 09:00 AM</text>
+
+                <rect x="538" y="58" width="180" height="44" rx="5" fill="#ffffff" stroke="#64748b"/>
+                <text x="628" y="77" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Tenant Y: Night Video Renders</text>
+                <text x="628" y="92" text-anchor="middle" font-size="8.5" fill="#475569">Uses 45% Pool at 11:00 PM</text>
+
+                <rect x="334" y="114" width="384" height="42" rx="5" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="526" y="133" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">Unified Physical Datacenter Pool Serves Complementary Peaks</text>
+                <text x="526" y="148" text-anchor="middle" font-size="8.5" fill="#0f172a">Raises Hardware Utilization from ~15% to 70%+ Without Over-Purchasing</text>
+              </svg>
+              <div class="diagram-caption">Fig 2.1: Resource pooling paired with automated metering and API elasticity enables non-overlapping tenant workloads to share one pool efficiently.</div>
+            </div>
+
+            <h3>3. Pros and Cons of Cloud Computing (Advantages vs. Disadvantages)</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Advantages (Pros)</th><th>Disadvantages &amp; Limitations (Cons)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Elimination of Upfront CapEx:</strong> Starts immediately via metered OpEx billing matching actual revenue growth.</td><td><strong>Variable Bill Shock &amp; Data Egress Fees:</strong> Unmonitored auto-scaling or heavy outbound internet traffic creates sudden unexpectedly large bills.</td></tr>
+                  <tr><td><strong>Rapid Elasticity &amp; High Utilization:</strong> Scales capacity dynamically during sudden viral spikes and releases idle hosts immediately.</td><td><strong>Vendor Lock-In:</strong> Adopting proprietary cloud databases, event buses, and IAM formats makes migrating to rival clouds slow and costly.</td></tr>
+                  <tr><td><strong>High Availability &amp; Multi-Region Reach:</strong> Deploys redundant endpoints globally across isolated AZs in minutes.</td><td><strong>Strict Internet / WAN Dependency:</strong> Complete loss of office WAN connectivity or backbone outages immediately halt cloud application access.</td></tr>
+                  <tr><td><strong>Automatic OS/Security Patching (PaaS/SaaS):</strong> Shifts facility HVAC, disk swaps, and firmware maintenance to hyperscale experts.</td><td><strong>Noisy-Neighbor Contention &amp; Multi-Tenancy Risk:</strong> Co-located tenants on shared hosts can compete for shared network/disk I/O unless dedicated tiers are paid.</td></tr>
+                  <tr><td><strong>Global Compliance &amp; Backups:</strong> Hyperscalers hold ISO 27001, SOC 2, and automated durable object snapshots out of the box.</td><td><strong>Reduced Low-Level Custody &amp; Complex Audits:</strong> Consumers lose direct physical visibility over underlying hypervisors and exact host placement.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Example E2.1 — Diagnosing Cloud Data Egress Bill Shock &amp; Cost Disadvantage</summary>
+              <p><strong>Given Problem:</strong> A media startup hosts high-definition training videos in cloud object storage and streams them directly from the storage bucket to public users across the internet. Monthly outbound internet transfer reaches <code>50 TB</code> (<code>50,000 GB/month</code>). While inbound uploads to the cloud are free (USD 0.00/GB), public internet egress costs <code>USD 0.09/GB</code>. Calculate (a) Monthly internet egress cost, (b) Annualized egress cost, and (c) Architectural mitigation to cut egress fees.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Monthly Egress Charge:</strong> <code>50,000 GB &times; 0.09 USD/GB = USD 4,500.00/month</code>.</span>
+                <span class="step-line"><strong>Step 2 — Annualized Egress Spend:</strong> <code>4,500.00 &times; 12 = USD 54,000.00/year</code> (often far exceeding the actual storage disk cost of holding the files!).</span>
+                <span class="step-line"><strong>Step 3 — Engineering Fix:</strong> Place an edge Content Delivery Network (CDN) or zero-egress object provider in front of buckets to cache hot segments globally, negotiate volume CDN discounts, and apply adaptive bitrate compression reducing bytes transmitted per stream.</span>
+              </div>
+              <div class="final-ans">Result: Unchecked egress costs USD 4,500/month (USD 54,000/year), illustrating why Data Egress &amp; Lock-in represent prime cloud disadvantages.</div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: CLOUD SERVICE MODELS & TYPES OF CLOUDS
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: Cloud Service Models &amp; Types of Clouds (IaaS, PaaS, SaaS, FaaS, XaaS)</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p3" /> Mark Done</label>
+                <span class="marks-note">Core 10M Question</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions of Primary &amp; Extended Service Models</h3>
+            <ul>
+              <li><strong>Infrastructure as a Service (<code>IaaS</code>):</strong> NIST-defined service model granting consumers fundamental programmable computing resources—virtualized compute instances, persistent block/object storage, virtual networks, and firewalls—where the consumer retains full administrative authority over guest operating systems, installed middleware, application binaries, and security patches, while the provider governs facilities, physical hardware, and hypervisors.</li>
+              <li><strong>Platform as a Service (<code>PaaS</code>):</strong> Cloud service model supplying consumers an integrated application deployment and execution platform—comprising pre-configured language runtimes, libraries, managed databases, build pipelines, and scaling controllers—without exposing underlying OS servers, storage blocks, or network switching for manual management. Consumers govern strictly deployed application source code, data schemas, and configuration environment variables.</li>
+              <li><strong>Software as a Service (<code>SaaS</code>):</strong> End-user application delivery model providing fully operational, centrally hosted multi-tenant business software directly across web browsers or client APIs under usage or per-seat subscriptions, removing both underlying hardware infrastructure and runtime platform patching from consumer responsibility.</li>
+              <li><strong>Extended Cloud Types (<code>XaaS</code> — Everything as a Service):</strong>
+                <ul>
+                  <li><strong>Containers as a Service (<code>CaaS</code>):</strong> Sits between IaaS and PaaS, providing managed container orchestration planes (GKE, EKS, ECS) to deploy OCI container pods declaratively without manually provisioning Kubernetes master control nodes.</li>
+                  <li><strong>Function as a Service (<code>FaaS</code> / Serverless):</strong> Granular compute execution model running isolated event-driven stateless functions billed per millisecond execution without idle VM allocation.</li>
+                  <li><strong>Database as a Service (<code>DBaaS</code>):</strong> Fully managed relational or NoSQL engines (RDS, Cloud SQL, Atlas, DynamoDB) automating replication, failover, backups, and security updates.</li>
+                  <li><strong>SECaaS &amp; DRaaS:</strong> Security-as-a-Service (WAF, SIEM, DDoS protection) and Disaster-Recovery-as-a-Service (automated cloud failover replication).</li>
+                </ul>
+              </li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 190" width="760" height="190" role="img" aria-label="Service Model Abstraction Spectrum from On-Premises to IaaS, CaaS, PaaS, FaaS, and SaaS">
+                <rect x="0" y="0" width="760" height="190" fill="#ffffff"/>
+                <rect x="20" y="28" width="110" height="80" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+                <text x="75" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">On-Premises</text>
+                <text x="75" y="74" text-anchor="middle" font-size="8.8" fill="#475569">Manage 100%</text>
+                <text x="75" y="90" text-anchor="middle" font-size="8.8" fill="#475569">Max Control</text>
+
+                <line x1="130" y1="68" x2="146" y2="68" stroke="#64748b" stroke-width="1.5"/>
+                <rect x="148" y="28" width="110" height="80" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="203" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">IaaS</text>
+                <text x="203" y="74" text-anchor="middle" font-size="8.8" fill="#0f172a">VMs, Disk, VPC</text>
+                <text x="203" y="90" text-anchor="middle" font-size="8.8" fill="#0f172a">Manage OS+</text>
+
+                <line x1="258" y1="68" x2="274" y2="68" stroke="#1d4ed8" stroke-width="1.5"/>
+                <rect x="276" y="28" width="110" height="80" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+                <text x="331" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">CaaS</text>
+                <text x="331" y="74" text-anchor="middle" font-size="8.8" fill="#475569">Managed K8s</text>
+                <text x="331" y="90" text-anchor="middle" font-size="8.8" fill="#475569">Pod Clusters</text>
+
+                <line x1="386" y1="68" x2="402" y2="68" stroke="#1d4ed8" stroke-width="1.5"/>
+                <rect x="404" y="28" width="110" height="80" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="459" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">PaaS</text>
+                <text x="459" y="74" text-anchor="middle" font-size="8.8" fill="#0f172a">Runtimes, DBs</text>
+                <text x="459" y="90" text-anchor="middle" font-size="8.8" fill="#0f172a">Manage Code</text>
+
+                <line x1="514" y1="68" x2="530" y2="68" stroke="#1d4ed8" stroke-width="1.5"/>
+                <rect x="532" y="28" width="98" height="80" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+                <text x="581" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">FaaS</text>
+                <text x="581" y="74" text-anchor="middle" font-size="8.8" fill="#475569">Event Code</text>
+                <text x="581" y="90" text-anchor="middle" font-size="8.8" fill="#475569">Scale to 0</text>
+
+                <line x1="630" y1="68" x2="646" y2="68" stroke="#64748b" stroke-width="1.5"/>
+                <rect x="648" y="28" width="94" height="80" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+                <text x="695" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">SaaS</text>
+                <text x="695" y="74" text-anchor="middle" font-size="8.8" fill="#475569">End User UI</text>
+                <text x="695" y="90" text-anchor="middle" font-size="8.8" fill="#475569">Zero DevOps</text>
+
+                <!-- Spectrum Bar -->
+                <line x1="35" y1="140" x2="725" y2="140" stroke="#1d4ed8" stroke-width="2"/>
+                <text x="35" y="162" text-anchor="start" font-size="10" font-weight="800" fill="#0f172a">&larr; Higher Granular Control &amp; Maintenance Burden</text>
+                <text x="725" y="162" text-anchor="end" font-size="10" font-weight="800" fill="#1d4ed8">Higher Operational Abstraction &amp; Provider Management &rarr;</text>
+              </svg>
+              <div class="diagram-caption">Fig 3.1: Cloud service taxonomy across XaaS layers balancing consumer configuration control against operational speed.</div>
+            </div>
+
+            <h3>Comparison Matrix: IaaS vs. PaaS vs. SaaS vs. FaaS</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Attribute</th><th>IaaS</th><th>PaaS</th><th>FaaS (Serverless)</th><th>SaaS</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Primary Target Users</strong></td><td>Network &amp; SysAdmins, DevOps</td><td>Application Developers</td><td>Event-Driven Micro-API Devs</td><td>End Business Users</td></tr>
+                  <tr><td><strong>Consumer Manages</strong></td><td>OS, Runtime, Middleware, Apps, Data</td><td>Application Source Code &amp; Data</td><td>Isolated Handler Functions &amp; Data</td><td>User Roles, Data &amp; Settings only</td></tr>
+                  <tr><td><strong>Billing Unit</strong></td><td>Instance vCPU-hr &amp; Storage GB-mo</td><td>App dyno/tier hr &amp; DB tier</td><td>Request count + GB-seconds executed</td><td>Per-user seat/month subscription</td></tr>
+                  <tr><td><strong>Scaling Granularity</strong></td><td>Auto-scale VMs (~15–60 sec boot)</td><td>Auto-scale runtime containers</td><td>Sub-second concurrent instances (to 0)</td><td>Transparent to end user</td></tr>
+                  <tr><td><strong>Primary Trade-Off</strong></td><td>Heavy OS patching &amp; hardening work</td><td>Runtime restrictions &amp; vendor lock-in</td><td>Cold-start latency &amp; max exec timeouts</td><td>Zero core customization</td></tr>
+                  <tr><td><strong>Representative Services</strong></td><td>AWS EC2, Azure VMs, GCE</td><td>App Engine, Heroku, Elastic Beanstalk</td><td>AWS Lambda, Azure Functions</td><td>Google Workspace, Salesforce, M365</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E3.1 — Cost Break-Even Analysis: IaaS vs. PaaS vs. FaaS Across Traffic Scales</summary>
+              <p><strong>Given Scenario:</strong> Compare monthly cost across three cloud service models running a stateless payment webhook API:<br />
+              &bull; <strong>IaaS:</strong> 2 HA VMs running 730 hrs/month at <code>USD 0.15/hr</code> each (<code>USD 219/mo</code> infra) plus 8 hrs/month SysAdmin OS security patching valued at <code>USD 40/hr</code> (<code>USD 320/mo</code> labor).<br />
+              &bull; <strong>PaaS:</strong> Managed runtime platform tier at a flat <code>USD 260/month</code> with zero OS patching labor.<br />
+              &bull; <strong>FaaS (Serverless):</strong> Pure consumption pricing averaging <code>USD 1.80 per 1 Million requests</code> with zero fixed baseline fee.<br />
+              Evaluate total monthly cost at (a) <code>2M requests/month</code> and (b) <code>200M requests/month</code>, and calculate the exact crossover volume where PaaS becomes cheaper than FaaS.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Effective IaaS Total:</strong> Infra = <code>2 &times; 0.15 &times; 730 = USD 219.00</code>; Effective TCO = <code>219.00 + 320.00 = USD 539.00/mo</code>.</span>
+                <span class="step-line"><strong>Step 2 — PaaS Fixed Platform Total:</strong> <code>USD 260.00/mo</code> regardless of low/medium burst load.</span>
+                <span class="step-line"><strong>Step 3 — FaaS at 2M Requests:</strong> <code>2 &times; 1.80 = USD 3.60/mo</code> (drastically cheaper for low/bursty workloads!).</span>
+                <span class="step-line"><strong>Step 4 — FaaS at 200M Requests:</strong> <code>200 &times; 1.80 = USD 360.00/mo</code> (now <code>USD 100/mo</code> more expensive than managed PaaS!).</span>
+                <span class="step-line"><strong>Step 5 — Exact Break-Even Volume (FaaS = PaaS):</strong> <code>Requests = 260.00 / 1.80 = 144.44 Million requests/month</code>.</span>
+              </div>
+              <div class="final-ans">Engineering Decision Rule: Below 144.44M requests/month, FaaS minimizes cost; above 144.44M steady requests, dedicated PaaS containers beat per-invocation FaaS pricing!</div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: CLOUD DEPLOYMENT MODELS
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: Cloud Deployment Models (Public, Private, Community, Hybrid &amp; Multi-Cloud)</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p4" /> Mark Done</label>
+                <span class="marks-note">Core 10M Topic</span>
+              </div>
+            </div>
+
+            <h3>Formal NIST Definitions of Deployment Models</h3>
+            <ul>
+              <li><strong>Public Cloud:</strong> Cloud infrastructure provisioned for open consumption by the general public, enterprises, academic bodies, or government entities. It is owned, physically hosted, managed, and operated off-premises exclusively on the facilities of a commercial Cloud Service Provider (such as AWS, Microsoft Azure, or GCP), pooling multiple tenants securely on shared multi-tenant hosts.</li>
+              <li><strong>Private Cloud:</strong> Cloud infrastructure provisioned exclusively for dedicated single-organization use comprising multiple internal business units. It may be owned, managed, and operated directly on-premises by internal IT teams or hosted off-premises via isolated dedicated single-tenant cages/racks using orchestration stacks such as VMware vSphere/VCF, OpenStack, or Azure Stack.</li>
+              <li><strong>Community Cloud:</strong> Cloud infrastructure provisioned exclusively for shared usage across a specific closed community of separate organizations possessing aligned requirements—such as healthcare networks under HIPAA, regional banking clearinghouses, defense contractors, or university research consortia. Managed internally by member organizations or jointly outsourced.</li>
+              <li><strong>Hybrid Cloud:</strong> Composite architectural model binding two or more distinct cloud infrastructures (typically a Private Cloud / On-Premises Datacenter paired with a Public Cloud) that remain unique administrative entities yet interconnect via standardized encrypted tunnels (IPsec Site-to-Site VPN or Direct Connect/ExpressRoute) and shared identity orchestration, permitting workload portability and dynamic <strong>Cloud Bursting</strong> during spikes.</li>
+              <li><strong>Multi-Cloud Architecture:</strong> Strategic deployment model spanning two or more independent Public Cloud Providers simultaneously (such as running Kubernetes on GCP GKE alongside analytics backups in AWS S3) to prevent vendor lock-in, exploit provider-specific AI/database advantages, and mitigate catastrophic single-vendor outages.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 215" width="760" height="215" role="img" aria-label="Deployment Topologies comparing Public, Private, Community, and Hybrid Cloud Bursting">
+                <rect x="0" y="0" width="760" height="215" fill="#ffffff"/>
+                <!-- Public -->
+                <rect x="14" y="16" width="166" height="182" rx="7" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+                <text x="97" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Public Cloud</text>
+                <rect x="30" y="54" width="134" height="32" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="97" y="74" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Firm A + Firm B + Firm C</text>
+                <rect x="30" y="96" width="134" height="36" rx="5" fill="#1d4ed8"/><text x="97" y="118" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">CSP Off-Prem Pool</text>
+                <text x="97" y="156" text-anchor="middle" font-size="8.8" fill="#475569">Lowest upfront cost</text>
+                <text x="97" y="172" text-anchor="middle" font-size="8.8" fill="#475569">Max global scale</text>
+
+                <!-- Private -->
+                <rect x="192" y="16" width="166" height="182" rx="7" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+                <text x="275" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Private Cloud</text>
+                <rect x="208" y="54" width="134" height="32" rx="5" fill="#ffffff" stroke="#334155"/><text x="275" y="74" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Single Enterprise Only</text>
+                <rect x="208" y="96" width="134" height="36" rx="5" fill="#e2e8f0" stroke="#475569"/><text x="275" y="118" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Dedicated OpenStack</text>
+                <text x="275" y="156" text-anchor="middle" font-size="8.8" fill="#475569">Strict perimeter isolation</text>
+                <text x="275" y="172" text-anchor="middle" font-size="8.8" fill="#475569">High CapEx ownership</text>
+
+                <!-- Community -->
+                <rect x="370" y="16" width="166" height="182" rx="7" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+                <text x="453" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Community Cloud</text>
+                <rect x="386" y="54" width="134" height="32" rx="5" fill="#ffffff" stroke="#334155"/><text x="453" y="74" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Banks / Hospitals Consortium</text>
+                <rect x="386" y="96" width="134" height="36" rx="5" fill="#e2e8f0" stroke="#475569"/><text x="453" y="118" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Shared Policy Domain</text>
+                <text x="453" y="156" text-anchor="middle" font-size="8.8" fill="#475569">Split compliance costs</text>
+                <text x="453" y="172" text-anchor="middle" font-size="8.8" fill="#475569">Joint governance</text>
+
+                <!-- Hybrid Bursting -->
+                <rect x="548" y="16" width="198" height="182" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.7"/>
+                <text x="647" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Hybrid Cloud (Bursting)</text>
+                <rect x="564" y="52" width="166" height="32" rx="5" fill="#ffffff" stroke="#334155"/><text x="647" y="72" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Private Core (PII + Base Load)</text>
+                <line x1="647" y1="84" x2="647" y2="112" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 2"/>
+                <text x="647" y="102" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">Encrypted VPN / Burst Overflow</text>
+                <rect x="564" y="114" width="166" height="34" rx="5" fill="#1d4ed8"/><text x="647" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">Public Cloud Peak Overflow</text>
+                <text x="647" y="168" text-anchor="middle" font-size="8.8" fill="#0f172a">Security + Elastic Economy</text>
+              </svg>
+              <div class="diagram-caption">Fig 4.1: Cloud deployment topologies isolating tenants globally (Public), internally (Private), across consortia (Community), or bridged elastically (Hybrid).</div>
+            </div>
+
+            <h3>Systematic Comparison Matrix of Cloud Deployment Models</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Factor</th><th>Public Cloud</th><th>Private Cloud</th><th>Community Cloud</th><th>Hybrid Cloud</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Tenancy Scope</strong></td><td>Public multi-tenant (all organizations)</td><td>Strictly single organization</td><td>Closed peer group with shared mandate</td><td>Sensitive core private + elastic overflow public</td></tr>
+                  <tr><td><strong>Physical Host Location</strong></td><td>Off-premises hyperscaler datacenter</td><td>On-premises corporate hall or isolated dedicated rack</td><td>Shared consortium datacenter or managed colocation</td><td>Both on-premises private and external provider</td></tr>
+                  <tr><td><strong>Initial CapEx &amp; Pricing</strong></td><td>Zero upfront CapEx; pay-per-use OpEx</td><td>Highest hardware CapEx &amp; specialized staff</td><td>Shared CapEx/OpEx split among consortium members</td><td>Moderate baseline private CapEx + burst OpEx</td></tr>
+                  <tr><td><strong>Elastic Scalability</strong></td><td>Virtually unlimited rapid global scale</td><td>Constrained strictly by owned hardware pool</td><td>Limited by consortium capacity budget</td><td>High (bursts peak overflow onto public pools)</td></tr>
+                  <tr><td><strong>Security &amp; Compliance</strong></td><td>Provider SLA &amp; IAM/KMS shared boundary</td><td>Complete physical &amp; hypervisor custody</td><td>Tailored joint regulatory controls (HIPAA/RBI)</td><td>Keeps regulated data private, bursts stateless compute</td></tr>
+                  <tr><td><strong>Operational Complexity</strong></td><td>Minimal infrastructure administration</td><td>High internal virtualization &amp; HW burden</td><td>Complex multi-member SLA governance</td><td>Complex networking (VPN/Direct Link) &amp; IAM sync</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E4.1 — Hybrid Cloud Bursting Economics vs. Full Private Expansion</summary>
+              <p><strong>Given Problem:</strong> A retail bank runs a steady year-round core load on 20 owned Private Cloud servers costing an amortized <code>USD 1,200/server-year</code>. During a seasonal 15-day festive sale (<code>15 &times; 24 = 360 hours/year</code>), compute demand spikes by +60 additional servers (80 servers total). Compare annual cost between:<br />
+              &bull; <strong>Option A (Pure Private Expansion):</strong> Buying 60 permanent additional private servers (+60 servers &times; USD 1,200/yr) sized strictly for those 15 festival days.<br />
+              &bull; <strong>Option B (Hybrid Cloud Bursting):</strong> Keeping base 20 Private Cloud servers and bursting +60 temporary VMs onto a Public Cloud for 360 hours at <code>USD 0.18/VM-hour</code>.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Option A (All-Private Peak Capacity):</strong> <code>80 servers &times; 1,200 USD/yr = USD 96,000/year</code> (base 24,000 + 72,000 sitting idle 350 days/year!).</span>
+                <span class="step-line"><strong>Step 2 — Option B (Hybrid Cloud Burst):</strong> Base Private Cost = <code>20 &times; 1,200 = USD 24,000</code>.</span>
+                <span class="step-line">Public Burst Cost = <code>60 VMs &times; 360 hours &times; 0.18 USD/hr = 21,600 &times; 0.18 = USD 3,888</code>.</span>
+                <span class="step-line">Total Hybrid Annual Cost = <code>24,000 + 3,888 = USD 27,888/year</code>.</span>
+                <span class="step-line"><strong>Step 3 — Annual Net Savings:</strong> <code>96,000 &minus; 27,888 = USD 68,112/year</code> saved &rarr; <code>(68,112 / 96,000) &times; 100 = 70.95%</code> cost reduction!</span>
+              </div>
+              <div class="final-ans">Result: Hybrid cloud bursting achieves identical peak capacity for USD 27,888/year compared to USD 96,000/year for all-private sizing (70.95% annual savings).</div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: CLOUD SERVICE PROVIDERS: AWS, GCP & AZURE
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: Cloud Service Providers (CSPs) &amp; Introduction to AWS, GCP and Azure</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p5" /> Mark Done</label>
+                <span class="marks-note">Major Platform Coverage</span>
+              </div>
+            </div>
+
+            <h3>Formal Concept: Cloud Service Providers &amp; Global Infrastructure</h3>
+            <p>
+              <strong>Cloud Service Provider (CSP):</strong> A commercial technology vendor that constructs, operates, secures, and meters global hyperscale data-center infrastructure across IaaS, PaaS, FaaS, and SaaS tiers for external consumers under contractual Service Level Agreements (SLAs). Hyperscale CSPs organize physical infrastructure into hierarchical failure-isolation domains:
+            </p>
+            <ul>
+              <li><strong>Region:</strong> Distinct geographical area worldwide (such as Mumbai <code>ap-south-1</code>, Virginia <code>us-east-1</code>, or Frankfurt) guaranteeing data residency boundaries.</li>
+              <li><strong>Availability Zone (AZ):</strong> Two or more physically separated datacenter complexes within a Region possessing independent utility power substations, cooling plants, and flood planes connected via sub-2ms ultra-low-latency fiber links—allowing zero-downtime high-availability synchronous database replication.</li>
+              <li><strong>Edge Points of Presence (PoPs):</strong> Hundreds of metropolitan edge caching sites distributing Content Delivery Networks (CDNs) and DNS lookups close to end users worldwide.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 175" width="760" height="175" role="img" aria-label="Global Hyperscale Cloud Infrastructure Topology showing Region, Isolated Availability Zones, and Edge PoPs">
+                <rect x="0" y="0" width="760" height="175" fill="#ffffff"/>
+                <rect x="20" y="18" width="490" height="138" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="265" y="39" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Cloud Geographic Region (Data Residency Perimeter)</text>
+
+                <rect x="38" y="54" width="136" height="84" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+                <text x="106" y="76" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Availability Zone 1</text>
+                <text x="106" y="96" text-anchor="middle" font-size="8.8" fill="#475569">Own Power + HVAC</text>
+                <text x="106" y="114" text-anchor="middle" font-size="8.8" fill="#1d4ed8">Active App + Primary DB</text>
+
+                <line x1="174" y1="96" x2="198" y2="96" stroke="#1d4ed8" stroke-width="1.8"/>
+
+                <rect x="200" y="54" width="136" height="84" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+                <text x="268" y="76" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Availability Zone 2</text>
+                <text x="268" y="96" text-anchor="middle" font-size="8.8" fill="#475569">Isolated Fault Domain</text>
+                <text x="268" y="114" text-anchor="middle" font-size="8.8" fill="#1d4ed8">Replica + Sync Failover</text>
+
+                <line x1="336" y1="96" x2="360" y2="96" stroke="#1d4ed8" stroke-width="1.8"/>
+
+                <rect x="362" y="54" width="132" height="84" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+                <text x="428" y="76" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Availability Zone 3</text>
+                <text x="428" y="96" text-anchor="middle" font-size="8.8" fill="#475569">&lt; 2ms Metro Fiber</text>
+                <text x="428" y="114" text-anchor="middle" font-size="8.8" fill="#1d4ed8">Quorum Tiebreaker</text>
+
+                <line x1="510" y1="88" x2="554" y2="88" stroke="#475569" stroke-width="1.8"/>
+                <rect x="556" y="34" width="184" height="108" rx="7" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+                <text x="648" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Edge PoPs &amp; CDN</text>
+                <text x="648" y="82" text-anchor="middle" font-size="9.2" fill="#334155">Metro Caching Nodes</text>
+                <text x="648" y="102" text-anchor="middle" font-size="9.2" fill="#334155">Anycast DNS &amp; WAF</text>
+                <text x="648" y="122" text-anchor="middle" font-size="9.2" fill="#1d4ed8">Closest to End Users</text>
+              </svg>
+              <div class="diagram-caption">Fig 5.1: Isolating AZ power and fiber grids within a geographic Region ensures local hardware faults never trigger regional outages.</div>
+            </div>
+
+            <h3>1. Amazon Web Services (AWS)</h3>
+            <ul>
+              <li><strong>Overview &amp; Market Position:</strong> Launched publicly in 2006 (S3 &amp; EC2), AWS holds the largest global cloud market share, broadest managed service catalog (200+ services), and deepest third-party DevOps ecosystem.</li>
+              <li><strong>Core Service Portfolio:</strong> Compute (<code>EC2</code> VMs, <code>Lambda</code> Serverless, <code>ECS</code>/<code>EKS</code> containers); Storage (<code>S3</code> Object, <code>EBS</code> Block, <code>EFS</code> File, <code>Glacier</code> archival); Databases (<code>RDS</code>/<code>Aurora</code> SQL, <code>DynamoDB</code> low-latency NoSQL, <code>Redshift</code> warehouse); Networking (<code>VPC</code>, <code>Route 53</code> DNS, <code>CloudFront</code> CDN); Security (<code>IAM</code>, <code>KMS</code>, <code>Shield</code>).</li>
+              <li><strong>Key Strengths:</strong> Mature ecosystem, finest instance customization (custom Graviton ARM chips), extensive compliance certifications, and massive developer documentation.</li>
+            </ul>
+
+            <h3>2. Microsoft Azure</h3>
+            <ul>
+              <li><strong>Overview &amp; Enterprise Identity:</strong> Launched in 2010 and tightly coupled with Microsoft's enterprise software footprint (Windows Server, SQL Server, Active Directory, Visual Studio, Office 365).</li>
+              <li><strong>Core Service Portfolio:</strong> Compute (<code>Azure VMs</code>, <code>Azure App Service</code> PaaS, <code>Azure Functions</code>, <code>AKS</code> Kubernetes); Storage (<code>Azure Blob Storage</code>, <code>Managed Disks</code>); Databases (<code>Azure SQL Database</code>, globally multi-model <code>Cosmos DB</code>); Identity &amp; Hybrid (<code>Microsoft Entra ID</code> [formerly Azure AD], <code>Azure Arc</code> hybrid control plane, <code>ExpressRoute</code>); AI (<code>Azure OpenAI Service</code>).</li>
+              <li><strong>Key Strengths:</strong> Unmatched enterprise SSO/Entra ID integration, hybrid licensing savings (Azure Hybrid Benefit for Windows/SQL), and seamless adoption across <code>.NET</code> and corporate IT environments.</li>
+            </ul>
+
+            <h3>3. Google Cloud Platform (GCP)</h3>
+            <ul>
+              <li><strong>Overview &amp; Cloud-Native Roots:</strong> Built atop Google's global private subsea fiber network and internal Borg/Omega container research (launched with Google App Engine in 2008). Uses a global Project &rarr; Folder &rarr; Organization hierarchy and global spanning VPC subnets.</li>
+              <li><strong>Core Service Portfolio:</strong> Compute (<code>Compute Engine</code> VMs with live migration, industry-leading managed <code>Google Kubernetes Engine (GKE)</code>, stateless container serverless <code>Cloud Run</code>, <code>Cloud Functions</code>); Storage (<code>Cloud Storage</code> unified object tiers, <code>Persistent Disk</code>); Big Data &amp; AI (serverless petabyte warehouse <code>BigQuery</code>, globally consistent <code>Cloud Spanner</code> SQL, <code>Vertex AI</code> &amp; custom <code>Cloud TPU</code> pods).</li>
+              <li><strong>Key Strengths:</strong> Strongest Kubernetes (<code>GKE</code>), serverless analytics (<code>BigQuery</code>), global distributed ACID databases (<code>Spanner</code>), high-speed private backbone routing, and sustained/custom-shape pricing transparency.</li>
+            </ul>
+
+            <h3>Side-by-Side Service Equivalence Matrix: AWS vs. Microsoft Azure vs. GCP</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Capability Category</th><th>Amazon Web Services (AWS)</th><th>Microsoft Azure</th><th>Google Cloud Platform (GCP)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>IaaS Virtual Machines</strong></td><td>Amazon EC2</td><td>Azure Virtual Machines</td><td>Google Compute Engine (GCE)</td></tr>
+                  <tr><td><strong>PaaS Web Apps</strong></td><td>Elastic Beanstalk / App Runner</td><td>Azure App Service</td><td>Google App Engine / Cloud Run</td></tr>
+                  <tr><td><strong>Managed Kubernetes (CaaS)</strong></td><td>Amazon EKS</td><td>Azure Kubernetes Service (AKS)</td><td>Google Kubernetes Engine (GKE)</td></tr>
+                  <tr><td><strong>Serverless Functions (FaaS)</strong></td><td>AWS Lambda</td><td>Azure Functions</td><td>Cloud Run Functions</td></tr>
+                  <tr><td><strong>Object Storage</strong></td><td>Amazon S3</td><td>Azure Blob Storage</td><td>Google Cloud Storage (GCS)</td></tr>
+                  <tr><td><strong>Block Disk Storage</strong></td><td>Amazon EBS</td><td>Azure Managed Disks</td><td>Persistent Disk / Hyperdisk</td></tr>
+                  <tr><td><strong>Managed Relational DB</strong></td><td>Amazon RDS &amp; Aurora</td><td>Azure SQL Database</td><td>Cloud SQL &amp; Cloud Spanner</td></tr>
+                  <tr><td><strong>Managed NoSQL / Global DB</strong></td><td>Amazon DynamoDB</td><td>Azure Cosmos DB</td><td>Firestore &amp; Cloud Bigtable</td></tr>
+                  <tr><td><strong>Data Warehouse (OLAP)</strong></td><td>Amazon Redshift</td><td>Azure Synapse / Fabric</td><td>BigQuery</td></tr>
+                  <tr><td><strong>Networking &amp; CDN</strong></td><td>VPC + CloudFront + Route 53</td><td>VNet + Azure Front Door</td><td>Global VPC + Cloud CDN + Cloud DNS</td></tr>
+                  <tr><td><strong>Identity &amp; Access</strong></td><td>AWS IAM</td><td>Microsoft Entra ID</td><td>Cloud IAM</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Case E5.1 — Selecting Optimal Cloud Providers (AWS vs. Azure vs. GCP)</summary>
+              <p><strong>Problem:</strong> Match each engineering scenario cleanly to the most strategic primary Cloud Service Provider among AWS, Azure, and GCP with technical justification:</p>
+              <div class="step">
+                <span class="step-line"><strong>Scenario A (5,000-employee enterprise running Active Directory, .NET microservices &amp; MS SQL licenses):</strong> <strong>Microsoft Azure</strong> &mdash; native Entra ID single sign-on, seamless Azure SQL parity, and Azure Hybrid Benefit save heavy Windows/SQL license conversion costs.</span>
+                <span class="step-line"><strong>Scenario B (Data/AI analytics firm querying 500 TB clickstream tables in SQL &amp; orchestrating containerized microservices):</strong> <strong>Google Cloud Platform (GCP)</strong> &mdash; serverless <code>BigQuery</code> runs petabyte queries with zero cluster sizing, paired with <code>GKE</code> Kubernetes maturity and <code>Vertex AI</code>/TPU acceleration.</span>
+                <span class="step-line"><strong>Scenario C (SaaS startup needing specialized IoT, streaming, ML, custom ARM compute &amp; broad third-party SaaS connectors):</strong> <strong>Amazon Web Services (AWS)</strong> &mdash; widest breadth of specialized managed primitives (<code>S3/EC2/Lambda/DynamoDB/Graviton</code>), mature global AZ footprint, and deep engineering talent pool.</span>
+              </div>
+              <div class="final-ans">Takeaway: While all three cover baseline IaaS/PaaS primitives, enterprise identity favors Azure, data/K8s favors GCP, and ecosystem breadth favors AWS.</div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: OPEN CLOUD STANDARDS
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: Open Cloud Standards &amp; Multi-Cloud Interoperability</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p6" /> Mark Done</label>
+                <span class="marks-note">10 Marks Weightage</span>
+              </div>
+            </div>
+
+            <h3>Formal Definition &amp; Strategic Necessity</h3>
+            <p>
+              <strong>Open Cloud Standards:</strong> Publicly documented, vendor-neutral technical specifications, data formats, network APIs, and security protocols developed by international standards organizations and open-source consortia. Their dual technical purpose is enabling <strong>Cloud Portability</strong> (the ability to migrate applications, VM images, and datasets seamlessly from one CSP or private cloud to another with minimal rewriting) and <strong>Cloud Interoperability</strong> (the ability for distributed services residing on heterogeneous cloud platforms to exchange data, identities, and orchestration commands cleanly).
+            </p>
+
+            <h3>Major Standards Bodies &amp; Specifications Examined in University Syllabi</h3>
+            <ol>
+              <li><strong>NIST (National Institute of Standards and Technology):</strong> Publishes foundational vendor-neutral taxonomies—<code>NIST SP 800-145</code> (Formal Cloud Definition &amp; Essential Characteristics) and <code>NIST SP 500-292</code> (Reference Architecture defining standardized Cloud Consumer, Provider, Broker, Auditor &amp; Carrier interfaces).</li>
+              <li><strong>DMTF (Distributed Management Task Force):</strong>
+                <ul>
+                  <li><strong>OVF (Open Virtualization Format):</strong> Vendor-neutral XML + disk packaging standard (<code>.ovf</code> / <code>.ova</code>) allowing virtual appliances created on VMware ESXi, VirtualBox, or KVM to deploy reliably across distinct hypervisors and clouds without manual disk conversion.</li>
+                  <li><strong>CIMI (Cloud Infrastructure Management Interface):</strong> Standardized RESTful model and HTTP API for self-service creation, inspection, and management of IaaS virtual machines, volumes, and network pools across disparate providers.</li>
+                </ul>
+              </li>
+              <li><strong>SNIA (Storage Networking Industry Association) — CDMI:</strong> <strong>Cloud Data Management Interface (<code>CDMI</code>)</strong> defines a functional RESTful data-plane interface enabling applications to create, retrieve, update, delete, tag metadata, and apply retention/access policies on cloud object storage uniformly across storage vendors.</li>
+              <li><strong>OGF (Open Grid Forum) — OCCI:</strong> <strong>Open Cloud Computing Interface (<code>OCCI</code>)</strong> provides a lightweight extensible RESTful API protocol initially created for Grid infrastructure and broadened to provision, monitor, and scale IaaS/PaaS resources dynamically across heterogeneous private and public clouds (supported in OpenStack &amp; OpenNebula).</li>
+              <li><strong>OASIS (Organization for the Advancement of Structured Information Standards):</strong>
+                <ul>
+                  <li><strong>TOSCA (Topology and Orchestration Specification for Cloud Applications):</strong> YAML/XML declarative modeling standard defining application components, dependency graphs, and lifecycle start/stop scripts portably across multiple cloud orchestrators.</li>
+                  <li><strong>SAML 2.0 (Security Assertion Markup Language):</strong> XML single sign-on federation standard letting corporate Identity Providers authenticate enterprise employees cleanly across AWS, Azure, GCP, and SaaS portals.</li>
+                  <li><strong>MQTT &amp; AMQP:</strong> Lightweight standardized publish-subscribe telemetry messaging protocols bridging Edge IoT fleets with cloud ingestion brokers.</li>
+                </ul>
+              </li>
+              <li><strong>IEEE Cloud Working Groups (<code>IEEE P2301</code> &amp; <code>IEEE P2302</code>):</strong>
+                <ul>
+                  <li><code>IEEE P2301</code> specifies ecosystem portability and management profiles across cloud interfaces; <code>IEEE P2302</code> defines architectural topologies and protocols for <strong>Intercloud Interoperability &amp; Federation</strong> (enabling independent clouds to trade excess burst capacity directly).</li>
+                </ul>
+              </li>
+              <li><strong>CNCF &amp; Open De Facto Standards (Modern Multi-Cloud Reality):</strong>
+                <ul>
+                  <li><strong>OCI (Open Container Initiative):</strong> Standardizes Linux container image manifests and runtime interfaces (Docker / containerd) identically across EKS, AKS, GKE, and on-premises clusters.</li>
+                  <li><strong>Kubernetes API, OpenTelemetry &amp; S3 Object API:</strong> De facto portable orchestration, tracing/metrics instrumentation, and REST object storage interfaces adopted nearly universally across public, private, and open-source storage clusters (MinIO, Ceph, R2).</li>
+                </ul>
+              </li>
+            </ol>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 205" width="760" height="205" role="img" aria-label="Open Cloud Standards Interoperability Stack bridging Packaging, Provisioning, Data, Identity, and Orchestration">
+                <rect x="0" y="0" width="760" height="205" fill="#ffffff"/>
+                <rect x="20" y="18" width="720" height="36" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>
+                <text x="380" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Identity, Security &amp; Federation: OASIS SAML 2.0, OIDC / OAuth 2.0, OpenTelemetry</text>
+
+                <rect x="20" y="62" width="720" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="380" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">Orchestration &amp; Control APIs: OASIS TOSCA, OGF OCCI, DMTF CIMI, Kubernetes API</text>
+
+                <rect x="20" y="106" width="350" height="38" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>
+                <text x="195" y="129" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Packaging: DMTF OVF (VMs) &amp; OCI (Containers)</text>
+
+                <rect x="390" y="106" width="350" height="38" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>
+                <text x="565" y="129" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Data Storage APIs: SNIA CDMI &amp; S3-Compatible API</text>
+
+                <rect x="20" y="152" width="720" height="36" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+                <text x="380" y="174" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Reference Taxonomy &amp; Federation: NIST SP 800-145, NIST SP 500-292, IEEE P2301 / P2302</text>
+              </svg>
+              <div class="diagram-caption">Fig 6.1: Open Cloud Standards stack decodes vendor lock-in across packaging, provisioning orchestration, data storage, and identity federation.</div>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Case E6.1 — Designing a Vendor-Neutral Portable Architecture Using Open Standards</summary>
+              <p><strong>Scenario:</strong> A defense-tech contractor runs workloads across both a Private OpenStack cloud and Public Cloud (AWS/GCP), requiring rapid cross-cloud failover without rewriting software.</p>
+              <div class="step">
+                <span class="step-line"><strong>1. Compute Packaging Standard:</strong> Package all services as <code>OCI</code> containers (plus <code>OVF</code> images for legacy appliances) rather than proprietary AMIs or Azure VHDs.</span>
+                <span class="step-line"><strong>2. Orchestration Plane:</strong> Use standard <code>Kubernetes</code> / <code>TOSCA</code> declarative manifests managed via Terraform rather than AWS-only CloudFormation or proprietary PaaS buildpacks.</span>
+                <span class="step-line"><strong>3. Storage &amp; Telemetry Abstraction:</strong> Target standard <code>S3</code>/<code>CDMI</code> object endpoints (MinIO private &harr; S3/GCS public) and export traces via <code>OpenTelemetry</code> rather than proprietary agent SDKs.</span>
+                <span class="step-line"><strong>4. Federated Identity:</strong> Authenticate developers universally via corporate <code>SAML 2.0</code> / OIDC IdPs across all environments cleanly.</span>
+              </div>
+              <div class="final-ans">Result Check: Adopting open standards converts proprietary vendor interfaces into interchangeable multi-cloud dependencies.</div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: PRINTABLE REVISION CHEAT SHEET
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Unit 2 Printable Revision Summary &amp; Quick Matrix</span>
+              <div class="title-meta"><span class="marks-note">10-Minute Revision</span></div>
+            </div>
+
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>Cloud vs. Cluster vs. Grid</h4>
+                <ul>
+                  <li><strong>Cluster:</strong> Homogeneous LAN, single owner, bare-metal HPC/HA.</li>
+                  <li><strong>Grid:</strong> Heterogeneous WAN, multi-institution batch sharing.</li>
+                  <li><strong>Cloud:</strong> Virtualized multi-tenant pool, API self-service, metered SLA.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>5 NIST Traits &amp; Cons</h4>
+                <ul>
+                  <li>Self-service, Broad Network, Pooling, Rapid Elasticity, Measured Service.</li>
+                  <li>Pros: OpEx, Agility, Scale, Multi-AZ DR.</li>
+                  <li>Cons: Lock-in, Egress Bill Shock, WAN Dependency, Noisy Neighbor.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Service Models (XaaS)</h4>
+                <ul>
+                  <li><strong>IaaS:</strong> VMs/Storage/VPC (manage OS+apps).</li>
+                  <li><strong>PaaS / CaaS:</strong> Runtimes/DBs/K8s (manage code).</li>
+                  <li><strong>FaaS / SaaS:</strong> Event functions / Ready end-user UIs.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Deployment Models</h4>
+                <ul>
+                  <li><strong>Public:</strong> Open multi-tenant CSP pool.</li>
+                  <li><strong>Private:</strong> Single org dedicated custody.</li>
+                  <li><strong>Community:</strong> Shared consortium compliance.</li>
+                  <li><strong>Hybrid / Multi:</strong> Private + Public burst / 2+ CSPs.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>AWS vs. Azure vs. GCP</h4>
+                <ul>
+                  <li>Compute: <code>EC2</code> / <code>Azure VMs</code> / <code>Compute Engine</code>.</li>
+                  <li>K8s: <code>EKS</code> / <code>AKS</code> / <code>GKE</code>.</li>
+                  <li>Object: <code>S3</code> / <code>Blob</code> / <code>Cloud Storage</code>.</li>
+                  <li>OLAP: <code>Redshift</code> / <code>Synapse</code> / <code>BigQuery</code>.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Open Cloud Standards</h4>
+                <ul>
+                  <li><strong>DMTF:</strong> <code>OVF</code> (VMs) &amp; <code>CIMI</code> (IaaS REST).</li>
+                  <li><strong>SNIA/OGF:</strong> <code>CDMI</code> (Storage) &amp; <code>OCCI</code> (Compute API).</li>
+                  <li><strong>OASIS/IEEE/CNCF:</strong> <code>TOSCA</code>, <code>SAML</code>, <code>P2301/2302</code>, <code>OCI</code>, <code>K8s</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: PRACTICE PROBLEMS (HIDDEN ANSWERS)
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: Quantitative &amp; Analytical Practice Problems</span>
+              <div class="title-meta"><span class="marks-note">6 Practice Problems</span></div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P1 (Amdahl's Law on a 16-Node Cluster):</strong> A distributed batch analytic job contains a serial fraction <code>s = 10%</code> (<code>0.10</code>) executed across <code>P = 16</code> compute nodes. Compute Speedup <code>S(16)</code> and Parallel Efficiency (%) per node.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u2-pa1" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u2-pa1">
+                <code>S(16) = 1 / [ 0.10 + (0.90 / 16) ] = 1 / (0.10 + 0.05625) = 1 / 0.15625 = <strong>6.40&times;</strong></code>.<br />
+                Parallel Efficiency = <code>(6.40 / 16) &times; 100 = <strong>40.0%</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P2 (Cloud Data Egress Cost Audit):</strong> A streaming API transmits <code>35,000 GB/month</code> outbound to external public clients at an average egress tariff of <code>USD 0.085/GB</code>. Compute monthly and annual outbound data transfer charges.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u2-pa2" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u2-pa2">
+                Monthly Egress = <code>35,000 &times; 0.085 = <strong>USD 2,975.00/month</strong></code>.<br />
+                Annual Egress = <code>2,975.00 &times; 12 = <strong>USD 35,700.00/year</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P3 (PaaS vs. FaaS Cost Crossover Point):</strong> A PaaS container tier costs a flat <code>USD 180.00/month</code>. A Serverless FaaS equivalent averages <code>USD 1.50 per 1 Million requests</code>. Compute the exact monthly request count (in Millions) where PaaS becomes cheaper than FaaS.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u2-pa3" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u2-pa3">
+                Crossover Requests = <code>180.00 / 1.50 = <strong>120 Million requests/month</strong></code>. Above 120M/mo, fixed PaaS wins cleanly.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P4 (Hybrid Cloud Bursting Savings):</strong> Base Private Cloud requires 30 servers at <code>USD 1,000/yr</code> each. A 10-day festive surge (<code>240 hours/yr</code>) needs +50 extra servers (80 peak total). Compare expanding Private infrastructure permanently (+50 owned servers) vs. bursting +50 Public VMs at <code>USD 0.20/hr</code>.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u2-pa4" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u2-pa4">
+                All-Private = <code>80 &times; 1,000 = <strong>USD 80,000/yr</strong></code>.<br />
+                Hybrid Burst = <code>(30 &times; 1,000) + (50 &times; 240 &times; 0.20) = 30,000 + 2,400 = <strong>USD 32,400/yr</strong></code>.<br />
+                Savings = <code>80,000 &minus; 32,400 = USD 47,600/yr (<strong>59.5% saved</strong>)</code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P5 (Series Multi-Service Availability):</strong> A request pipeline depends sequentially (in series, no fallback) on Service A (availability <code>0.999</code>) and Service B (availability <code>0.995</code>). Compute composite end-to-end availability percentage.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u2-pa5" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u2-pa5">
+                <code>A_series = 0.999 &times; 0.995 = 0.994005 = <strong>99.4005%</strong></code> (chaining un-replicated components reduces overall availability below the weakest link!).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P6 (Standardization &amp; Lock-In Audit):</strong> An e-commerce engineering team packages VMs in AWS-only AMIs, stores files exclusively using proprietary vendor metadata calls, and authenticates users via custom single-cloud keys. Recommend three exact Open Cloud Standards to resolve portability and identity lock-in.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u2-pa6" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u2-pa6">
+                Replace proprietary AMIs with <strong><code>DMTF OVF</code></strong> (for VMs) or <strong><code>OCI</code></strong> (for containers) + <strong><code>OASIS TOSCA</code></strong> blueprints; adopt <strong><code>SNIA CDMI</code></strong> (or S3-compatible REST) for storage portability; unify authentication cleanly using <strong><code>OASIS SAML 2.0</code> / OIDC</strong>.
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: 10-MARK EXAM QUESTION BANK (16 COLLAPSIBLE SCAFFOLDS)
+               ============================================================== -->
+          <article class="topic" id="part-9">
+            <div class="topic-title">
+              <span>Part 9: 10-Mark Exam Question Bank (16 Model Answer Scaffolds)</span>
+              <div class="title-meta"><span class="marks-note">16 University Scaffolds</span></div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Distinguish between Distributed Computing and Cloud Computing. Explain why every Cloud relies on distributed systems yet adds distinct utility and multi-tenancy abstractions.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Substantive definitions of Distributed Computing vs. Cloud Computing (3M), 6-criterion comparison table across ownership, virtualization, API elasticity, billing &amp; abstraction (5M), Concrete structural examples (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M): Compare Cloud Computing, Cluster Computing, and Grid Computing with a neat architectural diagram and comparison table.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal characterizations of all 3 paradigms (3M), Draw <strong>Fig 1.1 Cluster vs Grid vs Cloud Topology</strong> (3M), 7-row comparison matrix covering hardware homogeneity, WAN/LAN coupling, ownership, virtualization, scheduling &amp; billing (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M — Numerical): State Amdahl's Law and evaluate Speedup &amp; Parallel Efficiency on a 32-node cluster with serial fraction s = 0.08, contrasting cluster bottlenecks with cloud multiplexing.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> State <code>S(P) = 1 / [s + (1&minus;s)/P]</code> (2M), Full arithmetic solving <code>S(32) = 9.1954&times;</code>, <code>Efficiency = 28.74%</code> &amp; infinite limit <code>12.50&times;</code> per <code>E1.1</code> (5M), Contrast fixed cluster waste with cloud multi-tenant sharing (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M): Explain the five NIST SP 800-145 Essential Characteristics and architectural properties of Cloud Computing with a diagram illustrating resource pooling.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Detailed technical explanation of On-demand self-service, Broad network access, Resource pooling, Rapid elasticity &amp; Measured service (5M), Additional properties: API programmability, fault isolation &amp; statistical multiplexing (3M), Draw <strong>Fig 2.1 Pooling Diagram</strong> (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Critically analyze the Pros (Advantages) and Cons (Disadvantages &amp; Limitations) of Cloud Computing with real operational cost examples.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Five key advantages (CapEx-OpEx, elasticity, global reach, patching, DR) (4M), Five disadvantages (egress bill shock, lock-in, noisy neighbor contention, WAN dependency, compliance custody) (4M), Cite <code>E2.1</code> 50 TB egress example (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Compare Cloud Service Models (IaaS, PaaS, SaaS, CaaS, FaaS) across consumer control boundaries, billing models, scaling speed, and use cases.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Full definitions of IaaS, PaaS, SaaS + XaaS extensions (CaaS, FaaS, DBaaS) (4M), Draw <strong>Fig 3.1 Control-vs-Abstraction Spectrum</strong> (2M), Structured 6-row comparison table &amp; real vendor examples (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M — Numerical): Perform a monthly break-even cost evaluation comparing IaaS VMs, fixed PaaS, and serverless FaaS at 2M vs. 200M API requests/month.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Work out full arithmetic per <code>E3.1</code>: IaaS effective total <code>USD 539</code>, PaaS <code>USD 260</code>, FaaS <code>USD 3.60</code> (2M) vs <code>USD 360</code> (200M) (6M), Derive break-even <code>144.44M req/mo</code> decision boundary (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M): Explain Public, Private, Community, Hybrid, and Multi-Cloud Deployment Models with architectural diagrams, advantages, limitations, and comparison table.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Definitions &amp; security/tenancy models across all deployment types (4M), Draw <strong>Fig 4.1 Topologies &amp; Hybrid Bursting</strong> (2M), 6-factor comparison table + Hybrid cloud bursting use cases (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M — Numerical): Evaluate the economic benefit of Hybrid Cloud Bursting over permanent Private Cloud expansion using a seasonal 15-day burst workload.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Follow <code>E4.1</code> calculations step by step: Pure Private <code>80&times;1200 = USD 96,000</code> (3M), Hybrid Base <code>24,000</code> + Burst <code>60&times;360&times;0.18 = 3,888 &rarr; USD 27,888</code> (5M), Savings = <code>USD 68,112 (70.95%)</code> (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Describe how Hyperscale Cloud Service Providers structure global Regions, Availability Zones (AZs), and Edge Points of Presence (PoPs) to deliver fault-tolerant SLAs.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Define CSP role &amp; SLA guarantees (2M), Detailed architecture of Regions (residency), AZs (independent power/cooling/&lt;2ms fiber), and Edge PoPs/CDN (4M), Draw <strong>Fig 5.1 Multi-AZ Topology</strong> (2M), Contrast series vs. parallel availability (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Compare the architectures, core service offerings, and flagship strengths of AWS, Microsoft Azure, and Google Cloud Platform (GCP).</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Overview of AWS (EC2/S3/Lambda/DynamoDB), Azure (VMs/Entra ID/Azure SQL/Arc), and GCP (GCE/GKE/BigQuery/Spanner/Vertex AI) (6M), 10-service cross-provider equivalence table (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M — Case Study): Recommend optimal primary Cloud Providers (AWS, Azure, or GCP) across an enterprise Active Directory ERP, a petabyte AI data warehouse, and a fast-iterating SaaS startup.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Evaluate organizational alignment &amp; specialized services per <code>E5.1</code> cleanly (Azure for AD/.NET Hybrid Benefit, GCP for BigQuery/GKE/Vertex AI, AWS for broad ecosystem/Graviton/Lambda) with lock-in caveats (10M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): What are Open Cloud Standards, and why are Portability and Interoperability essential in modern Cloud Computing?</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal definition distinguishing Portability vs. Interoperability (3M), How proprietary APIs create switching lock-in across storage/IAM/compute (3M), Draw <strong>Fig 6.1 Standards Stack</strong> (2M), Practical business benefits (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M): Explain the roles and technical specifications of NIST, DMTF (OVF, CIMI), SNIA (CDMI), OGF (OCCI), and OASIS (TOSCA, SAML) in standardizing cloud ecosystems.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Explain <code>NIST SP 800-145/500-292</code>, <code>OVF</code> packaging, <code>CIMI</code> IaaS REST, <code>CDMI</code> cloud storage CRUD, <code>OCCI</code> multi-cloud provisioning, <code>TOSCA</code> YAML topologies &amp; <code>SAML 2.0</code> SSO cleanly (8M), Add <code>IEEE P2301/P2302</code> + CNCF <code>OCI</code>/Kubernetes convergence (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M): Contrast VM-level OVF packaging against Container-level OCI/Kubernetes open standards in achieving zero-lock-in Multi-Cloud operations.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Structural mechanics of <code>OVF</code> (XML descriptor + VM virtual disks) vs. <code>OCI</code> layered container images &amp; K8s API (5M), Compare boot time, portability &amp; hybrid consistency (3M), Reference defense-tech design <code>E6.1</code> (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M): When should an organization select a Community Cloud instead of a Public Cloud or Private Cloud? Analyze cost sharing, governance, and compliance.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal definition &amp; sector triggers (healthcare, financial exchanges, civic/gov) (3M), Governance &amp; shared regulatory cost benefits over isolated Private clouds (4M), Limitations &amp; comparison against Public/Private clouds (3M).</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 10: UNIT 2 INTERACTIVE QUIZ (33 QUESTIONS)
+               ============================================================== -->
+          <section class="quiz-card" id="part-10">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 10: Unit 2 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 conceptual MCQs + 8 fresh verified quantitative numericals = 33 questions (hidden until clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-cc-unit-2">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:58ch; margin:0 auto 1rem;">
+                Test mastery across Distributed vs. Cloud vs. Cluster/Grid, NIST Characteristics &amp; Pros/Cons, Service Models (IaaS/PaaS/SaaS/FaaS), Deployment Models, AWS/GCP/Azure Platforms, and Open Cloud Standards!
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 2 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">↑ Top</a>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. Theme Sync */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      const sidebar = document.getElementById("sidebar");
+      const menuBtn = document.getElementById("menuBtn");
+
+      function setTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        themeBtn.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
+        try { localStorage.setItem("cns_theme", mode); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem("cns_theme");
+        if (saved === "light" || saved === "dark") setTheme(saved);
+        else setTheme("dark");
+      } catch (_) {
+        setTheme("dark");
+      }
+
+      themeBtn.addEventListener("click", () => {
+        setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+      sidebar.addEventListener("click", (e) => {
+        if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
+          sidebar.classList.remove("open");
+        }
+      });
+
+      /* 2. Active Scroll-Spy */
+      const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+      const targets = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                const match = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
+                if (match) match.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+
+      /* 3. Topic Progress Sync (cc_u2_done) */
+      const checks = Array.from(document.querySelectorAll(".topic-check"));
+      const bar = document.getElementById("unitProgressBar");
+      const label = document.getElementById("unitProgressLabel");
+      let doneMap = {};
+      try { doneMap = JSON.parse(localStorage.getItem("cc_u2_done") || "{}"); } catch (_) {}
+
+      function refreshProgress() {
+        const doneCount = checks.filter((c) => c.checked).length;
+        if (bar) bar.style.width = `${(doneCount / Math.max(checks.length, 1)) * 100}%`;
+        if (label) label.textContent = `${doneCount} / ${checks.length} Core Topics Completed`;
+      }
+
+      checks.forEach((c) => {
+        c.checked = Boolean(doneMap[c.dataset.topic]);
+        c.addEventListener("change", () => {
+          doneMap[c.dataset.topic] = c.checked;
+          try { localStorage.setItem("cc_u2_done", JSON.stringify(doneMap)); } catch (_) {}
+          refreshProgress();
+        });
+      });
+      refreshProgress();
+    })();
+  </script>
+  <script src="assets/unit2-interactive.js"></script>
+</body>
+</html>
