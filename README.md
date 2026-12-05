@@ -54,6 +54,14 @@ final_year_BE/
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
+    └── cc/                           # Cloud Computing (IT Branch)
+        ├── index.html                # CC Subject Hub (Unit 1 Live, Units 2–5 Upcoming)
+        ├── unit-1.html               # Unit 1: Computing Trends, History, Business Drivers, Cloud Stack & Migration
+        ├── assets/
+        │   └── unit1-interactive.js  # Practice Reveal & 33-Q Quiz
+        └── _meta/
+            ├── PROGRESS.md
+            └── VERIFICATION.md
 ```
 
 ```text
@@ -61,7 +69,8 @@ Home (index.html)
   ├── Branches
   │     ├── IT (Information Technology)
   │     │     ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
-  │     │     └── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–5 Complete)
+  │     │     ├── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–5 Complete)
+  │     │     └── CC (subjects/cc/index.html) — Cloud Computing (Unit 1 Live)
   │     ├── CSE (Computer Science & Engineering)
   │     │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     └── AIDS (Artificial Intelligence & Data Science)
@@ -75,7 +84,7 @@ Home (index.html)
 
 ## Tech Stack
 
-- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive reveal/copy/quiz engines powered by `subjects/cns/assets/*-interactive.js`, `subjects/dsa/assets/*-interactive.js`, and `interview/assets/webdev-interactive.js`).
+- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive reveal/copy/quiz engines powered by `subjects/cns/assets/*-interactive.js`, `subjects/dsa/assets/*-interactive.js`, `subjects/cc/assets/*-interactive.js`, `interview/assets/webdev-interactive.js`, and `interview/assets/sqldbms-interactive.js`).
 - Shared Dark/Light theme preference via `localStorage` (`cns_theme`), accessible navigation, and Print/PDF-ready stylesheets.
 
 ---
@@ -105,6 +114,18 @@ Home (index.html)
 - **Parts 7–8 (ACID, MVCC & Storage Internals):** Schedule Conflict Cycle Graphs, 4 Anomalies + Write Skew, Postgres `Read Committed` vs MySQL `Repeatable Read`, MVCC `xmin/xmax` SVG, `FOR UPDATE SKIP LOCKED`, Deadlock Lock Ordering, 8KB Slotted Pages, WAL Sequential `fsync` & ARIES (`Analysis -> Redo -> Undo`) Recovery, Autovacuum & XID Wraparound.
 - **Parts 9–11 (Scaling, OLAP/NoSQL & Live SQL Coding Arsenal):** `PgBouncer` Transaction Pooling, Single/Multi/Leaderless (`W+R>N`) Replication, Consistent Hashing Shard Ring SVG, OLTP vs Columnar OLAP SVG, Star vs Snowflake Schema, CAP vs PACELC, Seat-Lock/Double-Entry Ledger Design + 12 Must-Know Solved Patterns (`Islands`, `Cohort Retention`, `Manual Median`, `Elevator Cap`, `Mutual Friends`).
 - **Parts 12–13:** 40 High-Frequency Collapsible Interview Q&As + 40-Question Interactive Interview Self-Test Quiz (`SQLDBMS_QUIZ`) behind `"Start Interview Quiz"`
+
+### Cloud Computing — IT Branch (`subjects/cc/`)
+- **Subject Hub (`subjects/cc/index.html`):** Registered strictly under the **IT** branch in `index.html`.
+- **Unit 1 (`subjects/cc/unit-1.html` + `assets/unit1-interactive.js`):**
+  - Clean minimal layout (no analogies, comprehensive formal definitions, monochrome/single-accent technical diagrams).
+  - **Part 1:** Recent Trends in Computing — Parallel, Distributed, Cluster, Grid, Utility, Virtualization, Containers/Microservices, Edge/Fog, Serverless/FaaS, Green Computing (`E1.1`)
+  - **Part 2:** History & Evolution of Cloud Computing — 1961 Mainframe/Utility → 1972 VM/370 → 1990s VPN/Overcapacity → 1999 SaaS → 2006–2011 AWS/GAE/Azure/NIST → 2013+ Docker/K8s/Serverless/AI (`E2.1`)
+  - **Part 3:** Business Drivers for Adopting Cloud Computing — CapEx-to-OpEx shift, Economies of Scale, Elasticity vs. Over/Under-Provisioning, Agility, Global Reach, DR, Focus & 3-Year TCO / Diurnal Elasticity Numericals (`E3.1`–`E3.2`)
+  - **Part 4:** Cloud Computing Architecture & Cloud Stack — NIST SP 800-145 Definition & 5 Actors, 5-Layer Cloud Stack + Cross-Cutting Governance Plane, Side-by-Side Traditional On-Premises Comparison & Multi-AZ Parallel Availability Numerical (`E4.1`)
+  - **Part 5:** Services Provided at Various Levels — Bare Metal, IaaS, PaaS, FaaS, SaaS, Cross-Cutting IAM/KMS & Shared Responsibility Matrix (`E5.1`)
+  - **Part 6:** Migration to Cloud — Assessment, 7 Rs Strategies (`Rehost`, `Replatform`, `Repurchase`, `Refactor`, `Relocate`, `Retire`, `Retain`), 5-Phase Migration Lifecycle, Strangler Fig Incremental Cutover, Offline vs. Online CDC, Risks & 60 TB WAN Transfer Time Numerical (`E6.1`–`E6.2`)
+  - **Parts 7–10:** Printable Revision Summary & Quick Sheet, 6 Verified Practice Problems (`P1–P6` Reveal), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 1 Quiz"`
 
 ### Data Science & Analytics — IT Branch (`subjects/dsa/`)
 - **Subject Hub (`subjects/dsa/index.html`):** Registered strictly under the **IT** branch in `index.html`.

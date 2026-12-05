@@ -1,0 +1,28 @@
+# Cloud Computing (CC — IT Branch) Build Progress
+
+## Unit Mapping & Build Status
+- **Unit 1 (`unit-1.html`):** VERIFIED &amp; PUBLISHED — Syllabus: Recent trends in Computing, History and Evolution of Cloud Computing, Business drivers for adopting cloud computing, Cloud Computing Architecture (Cloud stack, Comparison with traditional computing architectures, Services provided at various levels), Migration to cloud. (`8` SVG diagrams, `8` solved examples/cases, `6` reveal practice problems, `16` 10-mark scaffolds, `33`-Q quiz)
+- **Unit 2 (`unit-2.html`):** PENDING (Upcoming)
+- **Unit 3 (`unit-3.html`):** PENDING (Upcoming)
+- **Unit 4 (`unit-4.html`):** PENDING (Upcoming)
+- **Unit 5 (`unit-5.html`):** PENDING (Upcoming)
+
+## Unit 1 Part Plan & Syllabus Coverage
+| Part | Title | Syllabus Coverage | Examples |
+|---|---|---|---|
+| Overview | Unit Overview, Syllabus Mapping & Formula Reference | Roadmap & Metrics | — |
+| Part 1 | Recent Trends in Computing | Recent trends in Computing | E1.1 |
+| Part 2 | History and Evolution of Cloud Computing | History and Evolution of Cloud Computing | E2.1 |
+| Part 3 | Business Drivers for Adopting Cloud Computing | Business driver for adopting cloud computing | E3.1, E3.2 |
+| Part 4 | Cloud Architecture, Stack & Traditional Comparison | Cloud Computing Architecture: Cloud stack, Comparison with traditional architectures | E4.1 |
+| Part 5 | Services Provided at Various Levels & Shared Responsibility | Services provided at various levels | E5.1 |
+| Part 6 | Cloud Migration: 7 Rs, Phases & Data Transfer | Migration to cloud | E6.1, E6.2 |
+| Part 7 | Printable Revision Summary & Comparison Sheet | Complete Unit 1 Revision | — |
+| Part 8 | Practice Problems (Hidden Answers) | Applied Practice | P1–P6 |
+| Part 9 | 10-Mark Exam Question Bank (16 Scaffolds) | University Exam Prep | Q1–Q16 |
+| Part 10 | Unit 1 Interactive Quiz (25 MCQs + 8 Numericals) | Self-Assessment | Q1–Q33 |
+
+## Style Overrides Applied
+- Direct, clear technical language (no beginner everyday analogies).
+- Substantive multi-sentence Formal Definitions suitable for 10-mark university answers.
+- Clean neutral/monochrome-plus-single-accent typography without unnecessary multi-colored boxes.
