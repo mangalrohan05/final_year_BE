@@ -1106,7 +1106,8 @@
       }
 
       try {
-        if (window.innerWidth > 920 && localStorage.getItem("cc_sum_sidebar") === "collapsed") {
+        const sbPref = localStorage.getItem("site_sidebar") || localStorage.getItem("cc_sum_sidebar");
+        if (window.innerWidth > 920 && sbPref === "collapsed") {
           document.body.classList.add("sidebar-collapsed");
         }
       } catch (_) {}
@@ -1118,10 +1119,9 @@
         } else {
           document.body.classList.toggle("sidebar-collapsed");
           try {
-            localStorage.setItem(
-              "cc_sum_sidebar",
-              document.body.classList.contains("sidebar-collapsed") ? "collapsed" : "expanded"
-            );
+            const state = document.body.classList.contains("sidebar-collapsed") ? "collapsed" : "expanded";
+            localStorage.setItem("site_sidebar", state);
+            localStorage.setItem("cc_sum_sidebar", state);
           } catch (_) {}
         }
         syncMenuButtonLabel();

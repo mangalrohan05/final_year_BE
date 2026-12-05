@@ -84,7 +84,7 @@
     .btn:hover { background: var(--subtle); border-color: var(--blue); }
     .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
     .btn-primary:hover { filter: brightness(1.08); }
-    .menu-btn { display: none; }
+    .menu-btn { display: inline-flex; }
 
     .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
     .sidebar { width: var(--sidebar-w); position: fixed; top: var(--topbar-h); bottom: 0; left: 0; background: var(--surface); border-right: 1px solid var(--border); padding: 0.9rem 0.85rem 2rem; overflow-y: auto; z-index: 40; transition: transform 0.2s ease; }
@@ -98,8 +98,8 @@
     .nav-link:hover { background: var(--subtle); color: var(--blue); }
     .nav-link.active { background: var(--blue-bg); color: var(--blue); font-weight: 700; border-left-color: var(--blue); }
 
-    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.5rem 1.8rem 4rem; }
-    .container { max-width: 920px; margin: 0 auto; }
+    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.5rem 1.8rem 4rem; min-width: 0; transition: margin-left 0.22s ease; }
+    .container { max-width: 920px; margin: 0 auto; transition: max-width 0.22s ease; }
     .crumb-bar { margin-bottom: 0.85rem; font-size: 0.86rem; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 0.55rem; flex-wrap: wrap; }
     .unit-tabs { display: flex; gap: 0.38rem; flex-wrap: wrap; }
 
@@ -157,17 +157,21 @@
 
     .back-top { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
 
+    body.sidebar-collapsed .sidebar { transform: translateX(-105%); }
+    body.sidebar-collapsed .content { margin-left: 0; }
+    body.sidebar-collapsed .container { max-width: 1040px; }
+
     @media (max-width: 920px) {
       .menu-btn { display: inline-flex; }
       .sidebar { transform: translateX(-105%); }
       .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
-      .content { margin-left: 0; padding: 1.1rem 0.9rem 3.5rem; }
+      .content { margin-left: 0 !important; padding: 1.1rem 0.9rem 3.5rem; }
     }
 
     @media print {
       :root, [data-theme="dark"] { --bg: #ffffff; --surface: #ffffff; --subtle: #f8fafc; --text: #0f172a; --text-soft: #1e293b; --muted: #475569; --border: #cbd5e1; --border-strong: #94a3b8; }
       .topbar, .sidebar, .back-top, .crumb-bar, .done-toggle, .recall-btn { display: none !important; }
-      .content { margin-left: 0; padding: 0; }
+      .content { margin-left: 0 !important; padding: 0; }
       .container { max-width: 100%; }
       .sec, .tcard, .ex-mini { break-inside: avoid; }
       .sec { padding: 0.9rem 1rem; margin-bottom: 0.9rem; }

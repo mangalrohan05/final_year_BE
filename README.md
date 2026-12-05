@@ -95,7 +95,7 @@ Home (index.html)
 ## Tech Stack
 
 - **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive reveal/copy/quiz engines powered by `subjects/cns/assets/*-interactive.js`, `subjects/dsa/assets/*-interactive.js`, `subjects/cc/assets/*-interactive.js`, `interview/assets/webdev-interactive.js`, and `interview/assets/sqldbms-interactive.js`).
-- Shared Dark/Light theme preference via `localStorage` (`cns_theme`), accessible navigation, and Print/PDF-ready stylesheets.
+- Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar` persisted across all 19 unit, summary, and interview pages) via `localStorage`, plus Print/PDF-ready stylesheets.
 
 ---
 

@@ -198,7 +198,7 @@
     .btn:hover { background: var(--subtle); border-color: var(--blue); }
     .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
     .btn-primary:hover { background: var(--blue); filter: brightness(1.08); }
-    .menu-btn { display: none; }
+    .menu-btn { display: inline-flex; }
 
     .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
 
@@ -262,8 +262,8 @@
     .nav-link.active { background: var(--blue-bg); color: var(--blue); font-weight: 700; border-left-color: var(--blue); }
     .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.38rem; }
 
-    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.8rem 2rem 4.5rem; }
-    .container { max-width: 890px; margin: 0 auto; }
+    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.8rem 2rem 4.5rem; min-width: 0; transition: margin-left 0.22s ease; }
+    .container { max-width: 890px; margin: 0 auto; transition: max-width 0.22s ease; }
 
     .crumb-bar {
       margin-bottom: 0.9rem;
@@ -553,16 +553,20 @@
 
     .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
 
+    body.sidebar-collapsed .sidebar { transform: translateX(-105%); }
+    body.sidebar-collapsed .content { margin-left: 0; }
+    body.sidebar-collapsed .container { max-width: 1040px; }
+
     @media (max-width: 920px) {
       .menu-btn { display: inline-flex; }
       .sidebar { transform: translateX(-105%); }
       .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
-      .content { margin-left: 0; padding: 1.2rem 1rem 4rem; }
+      .content { margin-left: 0 !important; padding: 1.2rem 1rem 4rem; }
     }
 
     @media print {
       .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump, .crumb-bar, .quiz-start-panel, .done-toggle, .lab-card { display: none !important; }
-      .content { margin-left: 0; padding: 0; }
+      .content { margin-left: 0 !important; padding: 0; }
       .container { max-width: 100%; }
       .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .topic, details.solved-box, .quiz-card { break-inside: avoid; }
@@ -1760,12 +1764,50 @@ console.log("RFC 7636 PKCE S256:", pkce); // -> E9Melhoa2OwvFrEMTJguCHaoeK1t8URW
         setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
 
-      menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+      function syncMenuButton() {
+        if (!menuBtn || !sidebar) return;
+        const isMobile = window.innerWidth <= 920;
+        if (isMobile) {
+          const open = sidebar.classList.contains("open");
+          menuBtn.textContent = open ? "\u2715 Close" : "\u2630 Parts";
+          menuBtn.setAttribute("aria-expanded", String(open));
+        } else {
+          const collapsed = document.body.classList.contains("sidebar-collapsed");
+          menuBtn.textContent = collapsed ? "\u2630 Show Panel" : "\u2715 Hide Panel";
+          menuBtn.setAttribute("aria-expanded", String(!collapsed));
+        }
+      }
+
+      try {
+        if (window.innerWidth > 920 && localStorage.getItem("site_sidebar") === "collapsed") {
+          document.body.classList.add("sidebar-collapsed");
+        }
+      } catch (_) {}
+      syncMenuButton();
+
+      menuBtn.addEventListener("click", () => {
+        if (window.innerWidth <= 920) {
+          sidebar.classList.toggle("open");
+        } else {
+          document.body.classList.toggle("sidebar-collapsed");
+          try {
+            localStorage.setItem(
+              "site_sidebar",
+              document.body.classList.contains("sidebar-collapsed") ? "collapsed" : "expanded"
+            );
+          } catch (_) {}
+        }
+        syncMenuButton();
+      });
+
       sidebar.addEventListener("click", (e) => {
         if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
           sidebar.classList.remove("open");
+          syncMenuButton();
         }
       });
+
+      window.addEventListener("resize", syncMenuButton);
 
       /* 2. Active Scroll-Spy */
       const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));

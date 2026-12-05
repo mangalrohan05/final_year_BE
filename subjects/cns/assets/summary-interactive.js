@@ -70,9 +70,39 @@
       document.querySelectorAll(".nav-link[href^='#']")
     );
 
+    function syncMenuButton() {
+      if (!menuBtn || !sidebar) return;
+      var isMobile = window.innerWidth <= 920;
+      if (isMobile) {
+        var open = sidebar.classList.contains("open");
+        menuBtn.textContent = open ? "\u2715 Close" : "\u2630 Map";
+        menuBtn.setAttribute("aria-expanded", String(open));
+      } else {
+        var collapsed = document.body.classList.contains("sidebar-collapsed");
+        menuBtn.textContent = collapsed ? "\u2630 Show Panel" : "\u2715 Hide Panel";
+        menuBtn.setAttribute("aria-expanded", String(!collapsed));
+      }
+    }
+
+    try {
+      if (window.innerWidth > 920 && localStorage.getItem("site_sidebar") === "collapsed") {
+        document.body.classList.add("sidebar-collapsed");
+      }
+    } catch (e) {}
+    syncMenuButton();
+
     if (menuBtn && sidebar) {
       menuBtn.addEventListener("click", function () {
-        sidebar.classList.toggle("open");
+        if (window.innerWidth <= 920) {
+          sidebar.classList.toggle("open");
+        } else {
+          document.body.classList.toggle("sidebar-collapsed");
+          safeSet(
+            "site_sidebar",
+            document.body.classList.contains("sidebar-collapsed") ? "collapsed" : "expanded"
+          );
+        }
+        syncMenuButton();
       });
     }
 
@@ -80,9 +110,12 @@
       link.addEventListener("click", function () {
         if (sidebar && window.innerWidth <= 920) {
           sidebar.classList.remove("open");
+          syncMenuButton();
         }
       });
     });
+
+    window.addEventListener("resize", syncMenuButton);
 
     if (typeof IntersectionObserver !== "undefined" && links.length) {
       var sectionMap = {};
