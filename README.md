@@ -54,17 +54,19 @@ final_year_BE/
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
-    └── cc/                           # Cloud Computing (IT Branch)
-        ├── index.html                # CC Subject Hub (Units 1–4 Live, Unit 5 Upcoming)
+    └── cc/                           # Cloud Computing (IT Branch — Complete 5-Unit Suite)
+        ├── index.html                # CC Subject Hub (Units 1–5 Complete)
         ├── unit-1.html               # Unit 1: Computing Trends, History, Business Drivers, Cloud Stack & Migration
         ├── unit-2.html               # Unit 2: Models, Properties, Standards & Introduction to AWS/GCP/Azure
         ├── unit-3.html               # Unit 3: IaaS, Virtualization, Hypervisors, Provisioning & Cloud Storage
         ├── unit-4.html               # Unit 4: PaaS, SOA, SaaS Multi-Tenancy, GAE/PythonAnywhere/DO & Web Services
+        ├── unit-5.html               # Unit 5: SLAs, Billing, Scaling Economics, Data Ops, Private/Public, Security & Green Cloud
         ├── assets/
         │   ├── unit1-interactive.js  # Practice Reveal & 33-Q Quiz
         │   ├── unit2-interactive.js  # Practice Reveal & 33-Q Quiz
         │   ├── unit3-interactive.js  # Practice Reveal & 33-Q Quiz
-        │   └── unit4-interactive.js  # Practice Reveal & 33-Q Quiz
+        │   ├── unit4-interactive.js  # Practice Reveal & 33-Q Quiz
+        │   └── unit5-interactive.js  # Practice Reveal & 33-Q Quiz
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
@@ -76,7 +78,7 @@ Home (index.html)
   │     ├── IT (Information Technology)
   │     │     ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     │     ├── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–5 Complete)
-  │     │     └── CC (subjects/cc/index.html) — Cloud Computing (Units 1–4 Live)
+  │     │     └── CC (subjects/cc/index.html) — Cloud Computing (Units 1–5 Complete)
   │     ├── CSE (Computer Science & Engineering)
   │     │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     └── AIDS (Artificial Intelligence & Data Science)
@@ -157,6 +159,14 @@ Home (index.html)
   - **Part 4:** Software as a Service (`SaaS`) & Multi-Tenancy — Syllabus `(PaaS)` Typo Clarification, Silo vs Bridge vs Pool with RLS Diagram SVG & 1,000-Tenant Cost Reduction Numerical (`E4.1`)
   - **Part 5:** Web Services on Cloud & API Gateways — SOAP/WSDL, REST/OpenAPI, GraphQL, gRPC HTTP/2+Protobuf, Cloud API Gateway Architecture SVG & Protocol Wire Bandwidth Numerical (`E5.1`)
   - **Parts 6–9:** Printable Cheat Sheet, 6 Verified Practice Problems (`P1–P6` Reveal), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 4 Quiz"`
+- **Unit 5 (`subjects/cc/unit-5.html` + `assets/unit5-interactive.js`):**
+  - **Part 0:** Prerequisite Refresher (linking Units 1–4 availability math, CapEx/OpEx & hybrid tenancy boundaries)
+  - **Part 1:** Cloud Service Management, SLAs (`SLI`/`SLO`/`SLA`/`Error Budget`), Billing & FinOps (`Showback`/`Chargeback`) — Governance Loop SVG & SLA Breach Credit Numerical (`E1.1`)
+  - **Part 2:** Hardware Scaling & Economies of Scale ("Benefitting Enormously") — Stepped vs. Elastic SVG, Berkeley 5–7× Economics, Compute/Data/Queue Scalability & Fixed-vs-Elastic Numerical (`E2.1`)
+  - **Part 3:** Managing Data (`ACID`/`BASE`/Sharding/Envelope KMS/Data Gravity), Looking at Data (Telemetry Trio + ELT Warehouses) & Choosing Private vs. Public Clouds — Break-Even VM Numerical (`E3.1`)
+  - **Part 4:** Overview of Security & Trust in Cloud — Zero-Trust Defense Architecture SVG, Confidential Computing Enclaves, BYOK HSM Custody, IMDSv2 & `SOC 2`/`ISO 27001` Attestations (`E4.1`)
+  - **Part 5:** Sustainability Issues with Cloud Computing — Power Flow PUE SVG, GPU Thermal Density, Water (`WUE`), Scope 3 E-Waste, FinOps=GreenOps & PUE `2.0->1.12` Carbon Numerical (`E5.1`)
+  - **Parts 6–9:** Printable Cheat Sheet, 6 Verified Practice Problems (`P1–P6` Reveal), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 5 Quiz"`
 
 ### Data Science & Analytics — IT Branch (`subjects/dsa/`)
 - **Subject Hub (`subjects/dsa/index.html`):** Registered strictly under the **IT** branch in `index.html`.

@@ -53,3 +53,17 @@ All quantitative computations in `subjects/cc/unit-1.html` and `subjects/cc/asse
 | `E5.1` | Payload Size: XML vs. JSON vs. Protobuf | `10^7` calls: `1200B -> 12GB`, `450B -> 4.5GB`, `110B -> 1.1GB` | gRPC cuts **90.83%** vs XML, **75.56%** vs JSON | PASS |
 | `P1–P5` | Practice Problems Numerical Checks | P1 `165->85 (48.48%)`, P2 `150->50 (66.67%)`, P3 GM `85%`, P4 `3GB->0.75GB`, P5 `175+45=220` | `P1=85ms`, `P2=66.67%`, `P3=85%`, `P4=0.75GB`, `P5=USD 220` | PASS |
 | `Q26–Q33` | Quiz Numerical Set (8 Fresh Items) | Q26 SOA par; Q27 metered; Q28 DO App; Q29 Pool unit; Q30 GM%; Q31 PB%; Q32 APIGW; Q33 Seat yr | `Q26=90`, `Q27=40`, `Q28=51`, `Q29=4`, `Q30=85%`, `Q31=80%`, `Q32=80`, `Q33=7200` | PASS |
+
+
+---
+
+## Unit 5 Verified Examples & Practice / Quiz Calculations
+
+| ID | Topic | Verified Inputs & Script Logic | Output Result | Status |
+|---|---|---|---|---|
+| `E1.1` | SLA Error Budget & Credit Payout | 30-day (`43,200` min), `99.95%` SLA; `180` min outage -> `25%` credit on `USD 8,000` | Allowed = **21.6 min**, Actual = **99.5833%**, Credit = **USD 2,000**, Net = **USD 6,000** | PASS |
+| `E2.1` | Stepped Hardware vs. Elastic Scaling | `40` fixed peak nodes vs. `(40×4 + 10×20)×30 = 10,800` node-hrs @ `USD 0.25/hr` | Fixed = **USD 7,200/mo**, Elastic = **USD 2,700/mo** (**62.5% savings**) | PASS |
+| `E3.1` | Private vs. Public Break-Even Count | Private `USD 18,000/mo` vs. Public `0.15 × 720 = USD 108/VM-mo` | Break-even = **166.67 (167 VMs)**; at `250` VMs Private saves **33.33%** | PASS |
+| `E5.1` | Enterprise PUE `2.0` vs. Cloud PUE `1.12` | `100 kW` IT PUE `2.0` (`0.40 t/MWh`) vs. `60 kW` consolidated PUE `1.12` (`0.15 t/MWh`) | Energy **1,752 -> 588.672 MWh** (**66.4% cut**); `CO2` **700.8 -> 88.30 t** (**87.4% cut**) | PASS |
+| `P1–P5` | Practice Problems Numerical Checks | P1 `99.9%`; P2 zombie VMs+EBS; P3 break-even; P4 PUE `1.8->1.2`; P5 coal->hydro | `P1=43.2m / USD 4500`, `P2=USD 2300/mo (27600/yr)`, `P3=134 VMs`, `P4=1200 kW (75% cut)`, `P5=32.5 tCO2 (92.86%)` | PASS |
+| `Q26–Q33` | Quiz Numerical Set (8 Fresh Items) | Q26 SLA min; Q27 credit net; Q28 elastic%; Q29 BE count; Q30 PUE; Q31 FinOps/yr; Q32 cooling USD; Q33 CUE | `Q26=43.2`, `Q27=8500`, `Q28=65%`, `Q29=120`, `Q30=1.2`, `Q31=15000`, `Q32=175200`, `Q33=0.4` | PASS |
