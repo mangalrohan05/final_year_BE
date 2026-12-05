@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CC Unit 4 — PaaS, SOA, App Engine / PythonAnywhere / DigitalOcean, SaaS &amp; Web Services</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #1d4ed8;
+      --accent-bg: rgba(29, 78, 216, 0.06);
+      --accent-border: rgba(29, 78, 216, 0.25);
+
+      --hero: #0f172a;
+      --sidebar-w: 284px;
+      --topbar-h: 56px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+
+      --accent: #60a5fa;
+      --accent-bg: rgba(96, 165, 250, 0.08);
+      --accent-border: rgba(96, 165, 250, 0.28);
+
+      --hero: #020617;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 20px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 0.55rem; line-height: 1.32; color: var(--text); }
+    p { margin: 0 0 0.85rem; color: var(--text-soft); }
+    ul, ol { margin: 0.35rem 0 1rem; padding-left: 1.45rem; color: var(--text-soft); }
+    li { margin-bottom: 0.44rem; }
+    li strong { color: var(--text); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--subtle);
+      color: var(--text);
+      padding: 0.1rem 0.36rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .metric-block {
+      font-family: var(--mono);
+      font-size: 0.91rem;
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      padding: 0.82rem 1.05rem;
+      border-radius: 7px;
+      margin: 0.75rem 0 1rem;
+      line-height: 1.75;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.25rem;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.56rem 0.76rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .table-scroll { overflow-x: auto; margin-bottom: 0.75rem; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      background: var(--subtle);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.82rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    [data-theme="dark"] .btn-primary { color: #0b1120; }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .menu-btn { display: none; }
+
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: var(--topbar-h);
+      bottom: 0;
+      left: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.9rem 2rem;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-group-title {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0.6rem 0.5rem 0.4rem;
+    }
+
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.4rem 0.62rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      margin-bottom: 0.14rem;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover { background: var(--subtle); color: var(--accent); }
+    .nav-link.active { background: var(--accent-bg); color: var(--accent); font-weight: 700; border-left-color: var(--accent); }
+    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.4rem; }
+
+    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.8rem 2rem 4.5rem; }
+    .container { max-width: 890px; margin: 0 auto; }
+
+    .crumb-bar {
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .unit-super-heading {
+      background: var(--hero);
+      color: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.75rem 1.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .unit-label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .unit-super-heading h1 { color: #ffffff; font-size: clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom: 0.45rem; }
+    .unit-super-heading p { color: rgba(248, 250, 252, 0.88); margin-bottom: 1rem; font-size: 0.94rem; }
+
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .jump-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .jump-chip:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .topic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.65rem 1.8rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .topic-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      padding-bottom: 0.72rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-meta { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .marks-note {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+    }
+
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .done-toggle input { accent-color: var(--accent); cursor: pointer; }
+
+    .topic h3 { font-size: 1.08rem; margin-top: 1.4rem; margin-bottom: 0.48rem; color: var(--text); }
+    .topic h4 { font-size: 0.96rem; margin-top: 1rem; margin-bottom: 0.34rem; color: var(--accent); }
+
+    .diagram {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      margin: 0.95rem 0 1.2rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram svg {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 0.35rem;
+    }
+
+    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.42rem; font-weight: 600; }
+
+    details.solved-box {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 0.95rem 1.15rem;
+      margin: 1rem 0 1.15rem;
+    }
+
+    details.solved-box summary.solved-head {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 0.96rem;
+      cursor: pointer;
+      list-style-position: inside;
+      margin-bottom: 0.45rem;
+    }
+
+    .step {
+      margin: 0.45rem 0 0.7rem;
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--border-strong);
+      line-height: 1.76;
+    }
+
+    .step-line { display: block; margin: 0.22rem 0; }
+
+    .final-ans {
+      margin-top: 0.7rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.72;
+    }
+
+    .exam-notes {
+      margin-top: 1.1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.93rem;
+      color: var(--text-soft);
+    }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+    .cheat-card { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.95rem 1.05rem; font-size: 0.89rem; }
+    .cheat-card h4 { margin-top: 0; font-size: 0.95rem; color: var(--accent); }
+
+    .practice-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 1rem 1.15rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .practice-ans { display: none; margin-top: 0.7rem; padding: 0.75rem 0.9rem; background: var(--subtle); border: 1px solid var(--border-strong); border-left: 3px solid var(--accent); border-radius: 7px; font-size: 0.92rem; }
+    .practice-ans.is-revealed { display: block; }
+
+    details.scaffold-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.95rem 1.15rem; margin-bottom: 0.78rem; background: var(--bg); }
+    details.scaffold-card summary { font-weight: 700; color: var(--text); cursor: pointer; font-size: 0.96rem; }
+    .scaffold-list { margin: 0.6rem 0 0; padding-left: 1.35rem; font-size: 0.92rem; }
+
+    .quiz-card { background: var(--surface); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.6rem 1.75rem; margin-top: 1.8rem; }
+    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.8rem; margin-bottom: 1.15rem; border-bottom: 1px solid var(--border); }
+    .score-badge { font-family: var(--mono); font-weight: 800; font-size: 0.86rem; padding: 0.32rem 0.75rem; border-radius: 999px; background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+    .quiz-start-panel { text-align: center; padding: 1.85rem 1.2rem; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 10px; }
+    .is-hidden { display: none !important; }
+    .q-block { border: 1px solid var(--border); border-radius: 8px; padding: 0.95rem 1.05rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .q-block.is-right { border-left: 4px solid var(--accent); background: var(--accent-bg); }
+    .q-block.is-wrong { border-left: 4px solid #64748b; }
+    .q-text { font-weight: 700; margin-bottom: 0.6rem; color: var(--text); }
+    .q-opts { display: flex; flex-direction: column; gap: 0.38rem; }
+    .q-opt { display: flex; align-items: flex-start; gap: 0.52rem; padding: 0.45rem 0.68rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+    .q-opt:hover { border-color: var(--accent); }
+    .q-opt input { margin-top: 0.25rem; accent-color: var(--accent); }
+    .q-input { width: 230px; max-width: 100%; padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 0.95rem; }
+    .q-hint { margin-top: 0.48rem; padding: 0.48rem 0.72rem; border-radius: 6px; background: var(--subtle); border: 1px solid var(--border-strong); font-size: 0.86rem; display: none; }
+    .q-hint.show { display: block; }
+    .q-feedback { margin-top: 0.6rem; padding: 0.55rem 0.78rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 0.89rem; display: none; }
+    .q-feedback.show { display: block; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.1rem; }
+
+    .progress-bar-wrap { background: var(--subtle); border: 1px solid var(--border-strong); border-radius: 999px; height: 10px; overflow: hidden; margin-top: 0.4rem; }
+    .progress-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
+
+    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+
+    @media (max-width: 920px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
+      .content { margin-left: 0; padding: 1.2rem 1rem 4rem; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump, .crumb-bar, .quiz-start-panel, .done-toggle { display: none !important; }
+      .content { margin-left: 0; padding: 0; }
+      .container { max-width: 100%; }
+      .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topic, details.solved-box, .quiz-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">☰ Parts</button>
+      <a href="../../index.html#branch/it" class="btn">← Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">CC</span>
+        <span>Cloud Computing (IT)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">☀️ Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 4 Table of Contents">
+      <div class="nav-group-title">Unit 4 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 4 Overview &amp; Roadmap</a></li>
+        <li><a class="nav-link" href="#part-0">Part 0: Prerequisite Refresher</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: PaaS &amp; Service Oriented Arch (SOA)</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: Platform Management &amp; Pricing</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: GAE, PythonAnywhere &amp; DigitalOcean</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: Introduction to SaaS &amp; Tenancy</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: Web Services on Cloud (REST/SOAP/gRPC)</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: Printable Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Practice Problems (6)</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: 10-Mark Exam Bank (16 Qs)</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: Unit 4 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--accent); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>›</span>
+            <a href="../../index.html#branch/it" style="color:var(--accent); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>›</span>
+            <a href="index.html?branch=it" style="color:var(--accent); text-decoration:none; font-weight:600;">Cloud Computing</a>
+            <span>›</span>
+            <strong style="color:var(--text);">Unit 4</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" href="unit-1.html?branch=it">U1: Architecture &amp; Migration</a>
+            <a class="btn" href="unit-2.html?branch=it">U2: Models, Standards &amp; CSPs</a>
+            <a class="btn" href="unit-3.html?branch=it">U3: IaaS, Virtualization &amp; Storage</a>
+            <a class="btn btn-primary" href="unit-4.html?branch=it">U4: PaaS, SOA, SaaS &amp; Web Svcs</a>
+            <a class="btn" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="unit-4">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 4 • PLATFORM AS A SERVICE (PaaS), SOA, SaaS &amp; CLOUD WEB SERVICES</span>
+            <h1>PaaS Architecture, SOA, GAE / PythonAnywhere / DigitalOcean, SaaS &amp; Web Services</h1>
+            <p>
+              <strong>Unit 4 Syllabus:</strong> Platform as a Service (PaaS): Introduction to PaaS, Service Oriented Architecture (SOA), Cloud Platform and Management, Pricing Models and Examples. Overview of Google App Engine, PythonAnywhere and DigitalOcean services. Introduction to Software as a Service (SaaS), Web services on cloud.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-0">P0: Refresher</a>
+              <a class="jump-chip" href="#part-1">P1: PaaS &amp; SOA</a>
+              <a class="jump-chip" href="#part-2">P2: Management/Price</a>
+              <a class="jump-chip" href="#part-3">P3: GAE / PA / DO</a>
+              <a class="jump-chip" href="#part-4">P4: SaaS Tenancy</a>
+              <a class="jump-chip" href="#part-5">P5: Web Services</a>
+              <a class="jump-chip" href="#part-6">P6: Cheat Sheet</a>
+              <a class="jump-chip" href="#part-7">P7: Practice</a>
+              <a class="jump-chip" href="#part-8">P8: Exam Bank</a>
+              <a class="jump-chip" href="#part-9">P9: Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit 4 Overview, Syllabus Mapping &amp; Quantitative Reference</span>
+              <div class="title-meta"><span class="marks-note">Complete Syllabus Map</span></div>
+            </div>
+
+            <div style="margin-bottom:1rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
+                <span>Unit 4 Reading Progress</span>
+                <span id="unitProgressLabel">0 / 5 Core Topics Completed</span>
+              </div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="unitProgressBar"></div></div>
+            </div>
+
+            <h3>Teaching Order &amp; Syllabus Alignment</h3>
+            <p>
+              Building upward from Unit 3's virtualized IaaS compute and storage primitives, Unit 4 inspects the higher developer and application layers of the cloud stack. It starts with Platform as a Service (PaaS) internals and Service-Oriented Architecture (SOA) principles, examines cloud platform management pipelines and subscription/consumption pricing models, compares three representative PaaS/developer platforms (Google App Engine, PythonAnywhere, DigitalOcean), introduces Software as a Service (SaaS) multi-tenant database architectures, and completes with Cloud Web Services (<code>SOAP</code>, <code>REST</code>, <code>GraphQL</code>, <code>gRPC</code>) orchestrated behind Cloud API Gateways.
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Core Subject Matter</th><th>Exact Syllabus Mapping</th><th>Worked Items</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 0</strong></td><td>Layer 4/5 Abstractions, Shared Responsibility &amp; Service Model Prerequisites</td><td>Prerequisite Refresher</td><td>—</td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>Introduction to PaaS, Buildpacks/Runtimes, SOA Principles, ESB &amp; SOA vs. Microservices</td><td>Introduction to PaaS; Service Oriented Architecture (SOA)</td><td><code>E1.1</code></td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Cloud Platform Management Lifecycle, Blue-Green Rollouts, Pricing Models &amp; Examples</td><td>Cloud Platform &amp; Management; Pricing Models &amp; Examples</td><td><code>E2.1</code></td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>Google App Engine (Standard vs Flexible), PythonAnywhere &amp; DigitalOcean Services</td><td>Overview of Google App Engine, PythonAnywhere &amp; DigitalOcean</td><td><code>E3.1</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Introduction to SaaS, Silo/Bridge/Pool Multi-Tenancy &amp; SaaS Unit Economics</td><td>Introduction to Software as a Service (SaaS)</td><td><code>E4.1</code></td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Web Services on Cloud (<code>SOAP/WSDL</code>, <code>REST</code>, <code>GraphQL</code>, <code>gRPC</code>), API Gateways &amp; Payloads</td><td>Web services on cloud</td><td><code>E5.1</code></td></tr>
+                  <tr><td><strong>Parts 6–9</strong></td><td>Cheat Sheet, 6 Practice Problems, 16 Exam Scaffolds &amp; 33-Q Quiz</td><td>Revision &amp; Assessment</td><td><code>P1–P6</code>, <code>Q1–Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Standard Quantitative Formulas Used in Unit 4</h3>
+            <div class="metric-block">
+              Sequential SOA Latency = &Sigma;(Downstream_Service_Latencies) + ESB_Mediation_Overhead<br />
+              Parallel Orchestrated Latency = max(Downstream_Latencies) + ESB_Mediation_Overhead<br />
+              SaaS Gross Margin (%) = [ (Monthly_Recurring_Revenue &minus; Hosting_Infra_Cost) / MRR ] &times; 100<br />
+              Daily Serialization Bandwidth (GB) = (Requests_Per_Day &times; Avg_Payload_Bytes) / 10&sup9;
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 0: PREREQUISITE REFRESHER
+               ============================================================== -->
+          <article class="topic" id="part-0">
+            <div class="topic-title">
+              <span>Part 0: Prerequisite Refresher (From Units 1–3)</span>
+              <div class="title-meta"><span class="marks-note">Concept Foundation</span></div>
+            </div>
+
+            <ul>
+              <li><strong>PaaS &amp; SaaS Boundary (<a href="unit-1.html?branch=it#part-5" style="color:var(--accent); text-decoration:none;">Unit 1 Part 5</a> &amp; <a href="unit-2.html?branch=it#part-3" style="color:var(--accent); text-decoration:none;">Unit 2 Part 3</a>):</strong> Whereas IaaS leaves guest OS patching and runtime dependencies to the customer, PaaS shifts OS, web servers, language runtime updates, and managed database patching onto the provider; SaaS extends provider ownership up through the application UI and upgrades.</li>
+              <li><strong>Container &amp; VM Packaging (<a href="unit-3.html?branch=it#part-2" style="color:var(--accent); text-decoration:none;">Unit 3 Part 2</a>):</strong> Modern PaaS runtimes execute application artifacts internally inside hardened Linux containers or micro-VMs scheduled seamlessly onto pooled IaaS hosts.</li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: INTRODUCTION TO PaaS & SERVICE ORIENTED ARCHITECTURE (SOA)
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: Platform as a Service (PaaS) &amp; Service-Oriented Architecture (SOA)</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p1" /> Mark Done</label>
+                <span class="marks-note">Top 10M Core Topic</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions</h3>
+            <p>
+              <strong>Platform as a Service (PaaS):</strong> A cloud computing layer positioned directly above IaaS that equips software engineering teams with a pre-integrated, automated environment for building, testing, deploying, routing, and horizontally scaling applications without provisioning or patching operating systems, servers, or network hardware. The PaaS fabric encapsulates language runtimes (Python, Node.js, Java, Go), buildpack compilers, HTTP ingress routers, TLS certificate automation, and managed backing service connectors (SQL/NoSQL databases, caches, queues).
+            </p>
+            <p>
+              <strong>Service-Oriented Architecture (SOA):</strong> An enterprise software engineering architectural paradigm in which complex software capabilities are decomposed into discrete, self-contained, loosely coupled software units ("Services") communicating over standardized network contracts and schemas. Rather than compiling monolithic binaries sharing database tables directly, SOA services expose platform-neutral interfaces published in a service registry and mediated centrally through an Enterprise Service Bus (ESB).
+            </p>
+
+            <h3>1. PaaS Categories &amp; Core Advantages / Limitations</h3>
+            <ul>
+              <li><strong>Four Distinct Flavors of PaaS:</strong>
+                <ul>
+                  <li><strong>Application Delivery PaaS:</strong> Managed web/API app hosting directly from Git push (Google App Engine, Heroku, Render, DigitalOcean App Platform).</li>
+                  <li><strong>Enterprise / Private Open-Source PaaS:</strong> Self-hosted developer platforms installed atop private or multi-cloud Kubernetes/VMs (Cloud Foundry, Red Hat OpenShift, Coolify, Dokku).</li>
+                  <li><strong>Integration PaaS (<code>iPaaS</code>):</strong> Visual/API cloud workflow bridges linking disparate SaaS apps and on-premises ERPs (MuleSoft, Workato, Dell Boomi).</li>
+                  <li><strong>Specialized Data/AI PaaS:</strong> Managed analytics/ML training studios abstracting GPU cluster scheduling (Snowflake, Databricks, Vertex AI).</li>
+                </ul>
+              </li>
+              <li><strong>Benefits &amp; Risks:</strong> Eliminates Linux kernel administration, accelerates CI/CD release frequency, enforces standardized 12-Factor App statelessness—yet constrains root OS customization, enforces opinionated filesystem restrictions (ephemeral local disk resets across restarts!), and introduces platform vendor lock-in.</li>
+            </ul>
+
+            <h3>2. Core SOA Components &amp; Eight Principles</h3>
+            <ul>
+              <li><strong>Three Core SOA Actors:</strong> (1) <strong>Service Provider</strong> (implements business logic and publishes contract metadata such as WSDL/OpenAPI), (2) <strong>Service Registry / Broker</strong> (searchable catalog such as UDDI enabling runtime endpoint discovery), and (3) <strong>Service Consumer</strong> (discovers and invokes exposed service contracts dynamically).</li>
+              <li><strong>Enterprise Service Bus (<code>ESB</code>):</strong> Central middleware backbone performing protocol translation (converting REST JSON to legacy SOAP XML), schema transformation, reliable message queuing, authentication checks, and orchestration routing between heterogeneous enterprise systems.</li>
+              <li><strong>Key SOA Principles:</strong> Standardized Service Contract, Loose Coupling, Abstraction (hides internal DB tables), Reusability across multiple products, Autonomy, Statelessness, Discoverability, and Composability.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 205" width="760" height="205" role="img" aria-label="PaaS Runtime Stack alongside Service-Oriented Architecture ESB Triangle">
+                <rect x="0" y="0" width="760" height="205" fill="#ffffff"/>
+                <!-- Left: PaaS Runtime Platform -->
+                <rect x="18" y="16" width="336" height="172" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="186" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">PaaS Platform Architecture</text>
+                <rect x="34" y="50" width="304" height="32" rx="5" fill="#1d4ed8"/>
+                <text x="186" y="70" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">Git Push / CI Buildpack &rarr; Immutable Slug</text>
+                <rect x="34" y="90" width="146" height="44" rx="5" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="107" y="109" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">HTTP Router + TLS</text>
+                <text x="107" y="123" text-anchor="middle" font-size="8" fill="#475569">Auto-Scale Containers</text>
+                <rect x="192" y="90" width="146" height="44" rx="5" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="265" y="109" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Backing Services</text>
+                <text x="265" y="123" text-anchor="middle" font-size="8" fill="#475569">Managed DB, Cache, MQ</text>
+                <rect x="34" y="144" width="304" height="30" rx="5" fill="#e2e8f0" stroke="#475569"/>
+                <text x="186" y="163" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Underlying Virtualized IaaS Host Pool (Hidden)</text>
+
+                <!-- Right: SOA Bus -->
+                <rect x="372" y="16" width="370" height="172" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="557" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Service-Oriented Architecture (SOA)</text>
+                <rect x="392" y="52" width="136" height="32" rx="5" fill="#ffffff" stroke="#334155"/>
+                <text x="460" y="72" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Service Consumer</text>
+                <rect x="586" y="52" width="136" height="32" rx="5" fill="#ffffff" stroke="#334155"/>
+                <text x="654" y="72" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Service Registry</text>
+                <line x1="528" y1="68" x2="586" y2="68" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 2"/>
+
+                <rect x="392" y="102" width="330" height="30" rx="5" fill="#1d4ed8"/>
+                <text x="557" y="121" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Enterprise Service Bus (ESB): Mediation &amp; Routing</text>
+
+                <line x1="460" y1="84" x2="460" y2="102" stroke="#1d4ed8" stroke-width="1.5"/>
+                <line x1="654" y1="84" x2="654" y2="102" stroke="#1d4ed8" stroke-width="1.5"/>
+
+                <rect x="392" y="144" width="100" height="28" rx="4" fill="#ffffff" stroke="#475569"/><text x="442" y="162" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Billing Svc</text>
+                <rect x="507" y="144" width="100" height="28" rx="4" fill="#ffffff" stroke="#475569"/><text x="557" y="162" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Auth Svc</text>
+                <rect x="622" y="144" width="100" height="28" rx="4" fill="#ffffff" stroke="#475569"/><text x="672" y="162" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">ERP Svc</text>
+              </svg>
+              <div class="diagram-caption">Fig 1.1: PaaS automates code build-to-scale workflows while SOA decouples enterprise systems cleanly through shared ESB service contracts.</div>
+            </div>
+
+            <h3>SOA vs. Cloud-Native Microservices</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Attribute</th><th>Traditional Enterprise SOA</th><th>Cloud-Native Microservices</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Communication Hub</strong></td><td>Smart centralized Enterprise Service Bus (<code>ESB</code>)</td><td>"Smart endpoints, dumb pipes" (HTTP/gRPC + lightweight broker)</td></tr>
+                  <tr><td><strong>Data Isolation</strong></td><td>Frequently shares an enterprise core SQL database</td><td>Strict database-per-service boundary avoiding shared schemas</td></tr>
+                  <tr><td><strong>Scope &amp; Granularity</strong></td><td>Coarse-grained shared enterprise modules</td><td>Fine-grained single bounded business domain capabilities</td></tr>
+                  <tr><td><strong>Primary Protocol</strong></td><td>Heavy SOAP XML + WS-* specs</td><td>RESTful JSON, GraphQL, or binary HTTP/2 gRPC</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E1.1 — SOA Sequential Service Calls vs. Parallel ESB Fan-Out Latency</summary>
+              <p><strong>Given Problem:</strong> A composite checkout page invokes three independent SOA backend providers mediated through an Enterprise Service Bus (<code>ESB</code>): User Profile Service (<code>40 ms</code>), Order History Service (<code>65 ms</code>), and Inventory Check Service (<code>35 ms</code>). ESB parsing, XML mediation, and routing add a combined <code>20 ms</code> overhead. Compare end-to-end latency between (a) sequential synchronous invocation vs. (b) parallel asynchronous fan-out orchestration.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Sequential Latency Sum:</strong> Downstream calls wait one after another:</span>
+                <span class="step-line"><code>T_seq = 40 + 65 + 35 + 20 = 160 ms</code>.</span>
+                <span class="step-line"><strong>Step 2 — Parallel Fan-Out Latency:</strong> Dispatcher triggers all three service contracts simultaneously, completing upon the slowest dependency:</span>
+                <span class="step-line"><code>T_par = max(40, 65, 35) + 20 = 65 + 20 = 85 ms</code>.</span>
+                <span class="step-line"><strong>Step 3 — Improvement Percentage:</strong> <code>(160 &minus; 85) / 160 &times; 100 = (75 / 160) &times; 100 = 46.88%</code> faster response!</span>
+              </div>
+              <div class="final-ans">Result: Parallel SOA fan-out cuts end-to-end checkout response time from 160 ms down to 85 ms (46.88% latency reduction).</div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: CLOUD PLATFORM MANAGEMENT, PRICING MODELS & EXAMPLES
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: Cloud Platform Management, Pricing Models &amp; Real Examples</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p2" /> Mark Done</label>
+                <span class="marks-note">10 Marks Weightage</span>
+              </div>
+            </div>
+
+            <h3>1. Cloud Platform Management Lifecycle (How PaaS Orchestrates Applications)</h3>
+            <p>
+              <strong>Cloud Platform Management:</strong> The automated control-plane machinery inside a PaaS controlling build compilation, dependency caching, deployment rollouts, dynamic routing, health monitoring, and tenant resource governance:
+            </p>
+            <ol>
+              <li><strong>Code Ingestion &amp; Buildpack Compilation:</strong> Detects language manifest (<code>package.json</code>, <code>requirements.txt</code>, <code>pom.xml</code>), resolves packages inside clean sandboxed containers, and creates a read-only immutable deployment image ("slug" or OCI artifact).</li>
+              <li><strong>Environment &amp; Secret Injection (12-Factor Pattern):</strong> Separates configuration cleanly from code by injecting database connection URLs, API tokens, and port bindings exclusively via encrypted runtime environment variables rather than source-code commits.</li>
+              <li><strong>Zero-Downtime Rollouts (Rolling, Blue-Green &amp; Traffic Splitting):</strong> Boots new release containers, waits until HTTP health probes return <code>200 OK</code>, shifts load balancer weights cleanly (for instance, 10% canary test split before 100%), and drains stale instances cleanly.</li>
+              <li><strong>Self-Healing &amp; Observability Telemetry:</strong> Automatically restarts crashed application processes within seconds while aggregating stdout/stderr logs, memory pressure charts, and p95/p99 request latency metrics in a unified console.</li>
+            </ol>
+
+            <h3>2. Cloud Platform Pricing Models &amp; Examples</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Pricing Model</th><th>Billing Mechanics</th><th>Concrete Examples &amp; Suitability</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. Fixed Instance-Hour / Dyno Tier</strong></td><td>Flat predictable monthly/hourly fee per container RAM/vCPU tier whether traffic runs at 1% or 95%</td><td>Heroku Standard Dyno (USD 25–50/mo), DigitalOcean Basic Container (USD 12/mo); ideal for consistent predictable business apps</td></tr>
+                  <tr><td><strong>2. Metered Consumption / Scale-to-Zero</strong></td><td>Bills strictly per active CPU-second, memory GB-second, and request count when handling traffic; zero idle billing</td><td>Google App Engine Standard, Google Cloud Run, AWS Lambda; optimal for sporadic bursts &amp; microservices</td></tr>
+                  <tr><td><strong>3. Freemium Sandbox Tier</strong></td><td>Free monthly compute hours + small DB cap; puts idle containers to sleep after ~15–30 minutes inactivity</td><td>PythonAnywhere Beginner tier, Render Free tier; suited for student projects, prototypes &amp; demos</td></tr>
+                  <tr><td><strong>4. Resource-Bundle Add-On Pricing</strong></td><td>Separate recurring tiers for managed backing PostgreSQL, Redis caches, or Kafka bandwidth quotas</td><td>Managed RDS/Cloud SQL/DO Managed Postgres priced by storage GB, RAM &amp; High-Availability standby replication</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E2.1 — PaaS Cost Modeling: Fixed Dyno Tiers vs. Metered Consumption Auto-Scaling</summary>
+              <p><strong>Given Problem:</strong> An internal university portal experiences heavy student registration load strictly for 4 hours/day over a 30-day month. Compare two PaaS pricing structures:<br />
+              &bull; <strong>Model A (Fixed Instance Tier):</strong> Keep 4 fixed dynos running continuously 24/7 to handle peak bursts at <code>USD 50.00/dyno-month</code>.<br />
+              &bull; <strong>Model B (Elastic Metered PaaS):</strong> Run 1 continuous baseline container at <code>USD 36.00/month</code>, and let auto-scaling spin up 3 additional burst containers strictly for 4 peak hours/day across 30 days at <code>USD 0.08/container-hour</code>.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Fixed Dyno Tier Monthly Bill:</strong> <code>4 dynos &times; USD 50.00 = USD 200.00/month</code>.</span>
+                <span class="step-line"><strong>Step 2 — Elastic Metered Burst Hours:</strong> <code>3 burst containers &times; 4 hrs/day &times; 30 days = 360 container-hours/month</code>.</span>
+                <span class="step-line"><strong>Step 3 — Total Elastic Metered Bill:</strong> Burst fee = <code>360 &times; 0.08 = USD 28.80/mo</code>; Total = <code>36.00 + 28.80 = USD 64.80/month</code>.</span>
+                <span class="step-line"><strong>Step 4 — Net Savings:</strong> <code>200.00 &minus; 64.80 = USD 135.20/month saved</code> &rarr; <code>(135.20 / 200.00) &times; 100 = 67.60%</code> cost reduction!</span>
+              </div>
+              <div class="final-ans">Result: Elastic consumption PaaS drops monthly hosting spend from USD 200.00 to USD 64.80 (67.60% savings) during non-uniform burst workloads.</div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: OVERVIEW OF GAE, PYTHONANYWHERE & DIGITALOCEAN
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: Overview of Google App Engine, PythonAnywhere &amp; DigitalOcean Services</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p3" /> Mark Done</label>
+                <span class="marks-note">Syllabus Platform Focus</span>
+              </div>
+            </div>
+
+            <h3>1. Google App Engine (<code>GAE</code>)</h3>
+            <p>
+              Launched by Google in 2008 as the pioneering commercial PaaS, <strong>Google App Engine</strong> hosts web backends and REST APIs declaratively via a concise <code>app.yaml</code> configuration file with built-in canary traffic splitting (routing e.g. 5% of users to release <code>v2</code> instantly), Cloud IAM integration, and Memcache/Cloud SQL connectors. GAE splits execution into two distinct environments:
+            </p>
+            <ul>
+              <li><strong>GAE Standard Environment:</strong> Runs applications inside tightly restricted language-specific sandboxes (<code>Python</code>, <code>Node.js</code>, <code>Go</code>, <code>Java</code>, <code>PHP</code>, <code>Ruby</code>). Boots instances in milliseconds, offers a free daily quota tier, and <strong>scales automatically down to zero instances</strong> when traffic hits zero—yet disallows custom OS packages or direct background SSH sessions.</li>
+              <li><strong>GAE Flexible Environment:</strong> Packages applications into customizable Docker containers running atop underlying Google Compute Engine VMs. Permits arbitrary binaries, native C extensions, persistent WebSockets, and SSH debugging, while sacrificing instant scale-to-zero (requires at least 1 active running instance continuously).</li>
+            </ul>
+
+            <h3>2. PythonAnywhere</h3>
+            <p>
+              <strong>PythonAnywhere</strong> (operated atop AWS EC2 infrastructure) is an opinionated Python-focused PaaS engineered explicitly to eliminate Linux, Nginx, Gunicorn, and SSL setup overhead for Python web developers, data analysts, and educators:
+            </p>
+            <ul>
+              <li><strong>Managed WSGI Web App Hosting:</strong> Deploys <code>Django</code>, <code>Flask</code>, <code>FastAPI</code>, and <code>Bottle</code> endpoints straight via interactive web controls mapped to automatic HTTPS subdomains.</li>
+              <li><strong>Browser-Native Developer Environment:</strong> Includes integrated in-browser Bash shells, Python REPL notebooks, interactive web code editors, built-in persistent home file directories, and <code>virtualenv</code> isolation without needing external local SSH clients.</li>
+              <li><strong>Background Workers &amp; Bundled Databases:</strong> Provides built-in scheduled Cron jobs, persistent Always-On task queues, and zero-config hosted MySQL/PostgreSQL instances tailored cleanly for rapid academic, scraping, automation, and SaaS MVP projects.</li>
+            </ul>
+
+            <h3>3. DigitalOcean Services (Developer-Friendly Cloud Ecosystem)</h3>
+            <p>
+              <strong>DigitalOcean</strong> differentiates itself from sprawling enterprise clouds by offering predictable flat-rate pricing bundles, clean UI simplicity, and cohesive IaaS + PaaS primitives popular across startups and SMB engineering teams:
+            </p>
+            <ul>
+              <li><strong>DigitalOcean App Platform (<code>PaaS</code>):</strong> Connects directly to GitHub/GitLab repositories, inspects Dockerfiles or language buildpacks automatically, deploys zero-downtime rolling containers with managed automated ACME TLS certificates and bundled CDN, and scales horizontally cleanly.</li>
+              <li><strong>Droplets (<code>IaaS</code>):</strong> SSD-backed KVM virtual machines starting at flat predictable USD 4–6/month tiers bundling generous fixed outbound bandwidth quotas (eliminating surprise hyperscaler egress bill shock!).</li>
+              <li><strong>Managed Databases &amp; Spaces Object Storage:</strong> Turnkey automated clusters for PostgreSQL, MySQL, Redis, MongoDB, and Kafka with automatic standby failover, alongside S3-compatible <code>DigitalOcean Spaces</code> offering flat storage + CDN caching and managed Kubernetes (<code>DOKS</code>) charging zero control-plane fee!</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 185" width="760" height="185" role="img" aria-label="Platform Architecture Comparison of Google App Engine Standard vs Flexible, PythonAnywhere, and DigitalOcean Services">
+                <rect x="0" y="0" width="760" height="185" fill="#ffffff"/>
+                <rect x="16" y="18" width="174" height="148" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="103" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">GAE Standard</text>
+                <text x="103" y="62" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Strict Sandbox Runtimes</text>
+                <text x="103" y="82" text-anchor="middle" font-size="8.8" fill="#475569">Millisecond scale-to-0</text>
+                <text x="103" y="101" text-anchor="middle" font-size="8.8" fill="#475569">Traffic split app.yaml</text>
+                <text x="103" y="122" text-anchor="middle" font-size="8.8" fill="#1d4ed8">Zero custom OS libs</text>
+
+                <rect x="200" y="18" width="174" height="148" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="287" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">GAE Flexible</text>
+                <text x="287" y="62" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Custom Docker on VMs</text>
+                <text x="287" y="82" text-anchor="middle" font-size="8.8" fill="#475569">Any runtime / WebSockets</text>
+                <text x="287" y="101" text-anchor="middle" font-size="8.8" fill="#475569">SSH &amp; native binaries</text>
+                <text x="287" y="122" text-anchor="middle" font-size="8.8" fill="#64748b">Min 1 VM (no scale-to-0)</text>
+
+                <rect x="384" y="18" width="174" height="148" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="471" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">PythonAnywhere</text>
+                <text x="471" y="62" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Managed Python WSGI</text>
+                <text x="471" y="82" text-anchor="middle" font-size="8.8" fill="#475569">Browser Bash + Cron</text>
+                <text x="471" y="101" text-anchor="middle" font-size="8.8" fill="#475569">Django / Flask ready</text>
+                <text x="471" y="122" text-anchor="middle" font-size="8.8" fill="#64748b">Built-in MySQL/Postgres</text>
+
+                <rect x="568" y="18" width="176" height="148" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="656" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">DigitalOcean Stack</text>
+                <text x="656" y="62" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">App Platform + Droplets</text>
+                <text x="656" y="82" text-anchor="middle" font-size="8.8" fill="#0f172a">Spaces S3 + Managed DB</text>
+                <text x="656" y="101" text-anchor="middle" font-size="8.8" fill="#0f172a">DOKS Free Control Plane</text>
+                <text x="656" y="122" text-anchor="middle" font-size="8.8" fill="#1d4ed8">Predictable Flat Bandwidth</text>
+              </svg>
+              <div class="diagram-caption">Fig 3.1: Architectural profiles differentiating GAE Standard/Flexible, PythonAnywhere's Python WSGI workspace, and DigitalOcean's full developer stack.</div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Criterion</th><th>Google App Engine (GAE)</th><th>PythonAnywhere</th><th>DigitalOcean (App Platform / Services)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Language Support</strong></td><td>Python, Node, Go, Java, PHP, Ruby (Custom Docker in Flex)</td><td>Strictly Python-centric (Flask, Django, FastAPI)</td><td>Polyglot Buildpacks + any Dockerfile / Kubernetes pod</td></tr>
+                  <tr><td><strong>Scale-to-Zero Support</strong></td><td>Yes (in GAE Standard)</td><td>No (web workers stay fixed by tier)</td><td>Static sites free; backend app containers minimum fixed or autoscale</td></tr>
+                  <tr><td><strong>Pricing Transparency</strong></td><td>Usage-metered GCP billing (watch variable egress!)</td><td>Simple fixed beginner free &amp; monthly flat tiers</td><td>Flat predictable monthly tiers bundling generous TB egress transfer</td></tr>
+                  <tr><td><strong>Ecosystem Services</strong></td><td>Integrates deeply with BigQuery, Cloud SQL, IAM</td><td>Integrated MySQL/Postgres + Cron scheduler</td><td>Managed DBs, Spaces Object Store, Droplets, Load Balancers &amp; DOKS</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Case E3.1 — Matching Workload Scenarios to GAE, PythonAnywhere, or DigitalOcean</summary>
+              <div class="step">
+                <span class="step-line"><strong>1. A college hackathon Flask chatbot needing instant browser editing, scheduled daily scrapers, and zero local SSH configuration:</strong> <strong>PythonAnywhere</strong> &mdash; browser-based Bash, persistent files, free tier, and native Cron tabs let teams ship in minutes.</span>
+                <span class="step-line"><strong>2. An unpredictable viral student API sitting idle 20 hours/day needing instant 0-to-50 scaling coupled with Google Cloud Firestore/BigQuery:</strong> <strong>Google App Engine Standard</strong> &mdash; zero idle charges via scale-to-zero plus millisecond horizontal elasticity.</span>
+                <span class="step-line"><strong>3. A full-stack startup deploying a Next.js + Node backend, PostgreSQL cluster, and S3 media storage requiring flat predictable bills without egress bill shock:</strong> <strong>DigitalOcean (App Platform + Managed Postgres + Spaces)</strong> &mdash; simple developer UI and generous included bandwidth allowances.</span>
+              </div>
+              <div class="final-ans">Verification: Each platform optimizes a distinct constraint—rapid Python education (PythonAnywhere), GCP hyperscale elasticity (GAE), and predictable full-stack simplicity (DigitalOcean).</div>
+            </details>
+          </article>
+
+
+          <!-- ==============================================================
+               PART 4: INTRODUCTION TO SAAS & MULTI-TENANT ARCHITECTURE
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: Introduction to Software as a Service (SaaS) &amp; Multi-Tenancy</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p4" /> Mark Done</label>
+                <span class="marks-note">Syllabus Note &amp; 10M Core</span>
+              </div>
+            </div>
+
+            <h3>Formal Definition &amp; Syllabus Clarification (PaaS vs. SaaS)</h3>
+            <p>
+              <strong>Software as a Service (SaaS):</strong> A turnkey cloud computing delivery model in which complete, multi-tenant business applications are engineered, hosted, patched, backed up, scaled, and secured entirely by a software vendor over public HTTP/TLS endpoints (browser clients, mobile apps, and public webhooks). End-user organizations neither author source code nor administer PaaS runtime builds, VMs, or storage clusters; administrators strictly configure tenant settings, role-based access control (RBAC), branding, and business data workflows. <em>(Curriculum Clarification: University syllabi sometimes print &ldquo;Introduction to Software as a Service (PaaS)&rdquo; as a clerical typo referencing Software as a Service built atop PaaS substrates; exam answers must clearly define SaaS while contrasting its customer control boundary cleanly against PaaS.)</em>
+            </p>
+
+            <h3>1. PaaS Builder Layer vs. SaaS Consumer Layer</h3>
+            <ul>
+              <li><strong>PaaS vs. SaaS Responsibility Shift:</strong> A PaaS empowers internal developers to build, compile, deploy, and scale custom web applications (for example, deploying a company&rsquo;s Node.js CRM codebase onto Google App Engine or DigitalOcean App Platform). By contrast, SaaS delivers that finished, centrally operated CRM application (Salesforce, Google Workspace, Microsoft 365, Slack, Zoom, Figma) immediately ready for employee logins under per-seat or usage subscriptions.</li>
+              <li><strong>Architectural Relationship:</strong> Modern SaaS products are frequently architected directly <em>on top of</em> PaaS/cloud-native primitives&mdash;using PaaS compute runtimes, cloud API gateways, managed databases, and webhook queues to serve thousands of independent corporate customer organizations (&ldquo;Tenants&rdquo;) simultaneously from shared continuous-deployment releases.</li>
+            </ul>
+
+            <h3>2. SaaS Multi-Tenancy Database Architectures (Silo, Bridge &amp; Pool)</h3>
+            <p>
+              To maximize hardware utilization and push zero-downtime upgrades simultaneously to every customer without running per-client dedicated VMs, SaaS providers select among three structural database tenancy topologies balancing strict data isolation against infrastructure unit cost:
+            </p>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="SaaS Multi-Tenancy Database Models: Silo, Bridge, and Pool">
+                <rect x="0" y="0" width="760" height="225" fill="#ffffff"/>
+                <!-- Column 1: Silo Model -->
+                <rect x="16" y="16" width="228" height="192" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="130" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">1. Silo Model (Max Isolation)</text>
+                <rect x="34" y="52" width="192" height="28" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="130" y="70" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Shared App Tier / Per-Tenant Pod</text>
+                <rect x="34" y="92" width="88" height="44" rx="5" fill="#1d4ed8"/><text x="78" y="112" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">DB Instance A</text><text x="78" y="126" text-anchor="middle" font-size="8" fill="#dbeafe">Tenant A Only</text>
+                <rect x="138" y="92" width="88" height="44" rx="5" fill="#1d4ed8"/><text x="182" y="112" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">DB Instance B</text><text x="182" y="126" text-anchor="middle" font-size="8" fill="#dbeafe">Tenant B Only</text>
+                <text x="130" y="160" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">Zero noisy-neighbor DB risk</text>
+                <text x="130" y="176" text-anchor="middle" font-size="8.5" fill="#475569">Highest cost &amp; schema upgrade tax</text>
+                <text x="130" y="194" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">Healthcare / Banking Enterprise</text>
+
+                <!-- Column 2: Bridge Model -->
+                <rect x="266" y="16" width="228" height="192" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="380" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">2. Bridge Model (Shared Engine)</text>
+                <rect x="284" y="52" width="192" height="28" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="380" y="70" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Stateless Multi-Tenant App Tier</text>
+                <rect x="284" y="92" width="192" height="48" rx="5" fill="#e2e8f0" stroke="#334155"/>
+                <text x="380" y="107" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">One DB Server Cluster</text>
+                <rect x="294" y="114" width="80" height="20" rx="3" fill="#ffffff" stroke="#1d4ed8"/><text x="334" y="127" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">Schema_A</text>
+                <rect x="386" y="114" width="80" height="20" rx="3" fill="#ffffff" stroke="#1d4ed8"/><text x="426" y="127" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">Schema_B</text>
+                <text x="380" y="160" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">Balanced logical table separation</text>
+                <text x="380" y="176" text-anchor="middle" font-size="8.5" fill="#475569">Shared RAM cache / IOPS contention</text>
+                <text x="380" y="194" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">Mid-Market B2B SaaS (100s)</text>
+
+                <!-- Column 3: Pool Model -->
+                <rect x="516" y="16" width="228" height="192" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="630" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">3. Pool Model (Shared Tables)</text>
+                <rect x="534" y="52" width="192" height="28" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="630" y="70" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Shared Compute + Auth Tenant JWT</text>
+                <rect x="534" y="92" width="192" height="48" rx="5" fill="#1d4ed8"/>
+                <text x="630" y="110" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">Unified Tables + Row-Level Security</text>
+                <text x="630" y="126" text-anchor="middle" font-size="8" fill="#dbeafe">SELECT * WHERE tenant_id = 'T_92'</text>
+                <text x="630" y="160" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Lowest cost per tenant (~90% cheaper)</text>
+                <text x="630" y="176" text-anchor="middle" font-size="8.5" fill="#334155">Strict RLS guards prevent leakage</text>
+                <text x="630" y="194" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">Freemium / High-Volume PLG SaaS</text>
+              </svg>
+              <div class="diagram-caption">Fig 4.1 &mdash; Architectural spectrum of SaaS multi-tenancy: Dedicated Silo databases vs. Bridge schemas vs. high-density Pool tables enforced with Tenant ID Row-Level Security.</div>
+            </div>
+
+            <ul>
+              <li><strong>1. Silo Model (Isolated Database per Tenant):</strong> Every customer receives an independent database instance (and occasionally dedicated compute containers). Completely prevents noisy-neighbor disk I/O contention and simplifies custom compliance deletion/backup per customer, yet scales infrastructure bills linearly per tenant and turns schema migrations across 5,000 databases into operational bottlenecks.</li>
+              <li><strong>2. Bridge Model (Shared Database Cluster, Separate Schemas/Namespaces):</strong> Hundreds of tenants share a unified relational engine instance and connection buffer pool while owning isolated schema namespaces (<code>tenant_42.orders</code>, <code>tenant_43.orders</code>). Balances strong logical table isolation and simpler per-tenant export without multiplying OS/DB licensing charges, though memory/CPU contention persists during sudden spikes.</li>
+              <li><strong>3. Pool Model (Shared Database &amp; Shared Tables with <code>tenant_id</code> Partitioning):</strong> Every row across shared tables holds an indexed discriminator key (<code>tenant_id</code>). Database-enforced <strong>Row-Level Security (<code>RLS</code>)</strong> injects automatic session predicates (<code>WHERE tenant_id = current_tenant()</code>) so software bugs inside application SQL queries can never leak cross-tenant rows. Yields maximum multi-tenant economy of scale and instant zero-lag provisioning for millions of freemium/SMB users.</li>
+            </ul>
+
+            <h3>3. SaaS Commercial Mechanics &amp; Trade-Offs</h3>
+            <ul>
+              <li><strong>Key SaaS Pricing Dimensions:</strong> Per-seat / named user license (CRM/workspace tools), active usage/consumption metering (API events, emails sent, GB ingested), tiered feature gating (Free &rarr; Pro &rarr; Enterprise SSO/SAML), and annual pre-paid seat commitments.</li>
+              <li><strong>Advantages vs. Enterprise Trade-Offs:</strong> Eliminates multi-month installation projects, enforces automatic silent security/feature releases, provides cross-device accessibility, and converts upfront software CapEx into predictable OpEx; primary risks remain total vendor lock-in (proprietary data export formats), recurring subscription escalation over multi-year horizons, and dependency on public WAN connectivity.</li>
+            </ul>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E4.1 — SaaS Multi-Tenancy Economics: Silo vs. Pooled Architecture (1,000 Tenants)</summary>
+              <p><strong>Given Scenario:</strong> A B2B invoicing startup serves <code>1,000</code> small-business tenants averaging minimal daytime transaction throughput.<br />
+              &bull; <strong>Option A (Silo Model):</strong> Dedicated managed database node + isolated worker costing <code>USD 40.00/tenant/month</code>.<br />
+              &bull; <strong>Option B (Pool Model with PostgreSQL RLS):</strong> 1 high-availability Multi-AZ shared cluster plus shared application pods holding all 1,000 tenants for <code>USD 4,200/month total</code>.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Monthly Silo Total Cost:</strong> <code>1,000 tenants &times; USD 40.00 = USD 40,000/month</code>.</span>
+                <span class="step-line"><strong>Step 2 — Monthly Pool Unit Cost:</strong> <code>USD 4,200 / 1,000 tenants = USD 4.20/tenant/month</code>.</span>
+                <span class="step-line"><strong>Step 3 — Infrastructure Cost Savings:</strong> <code>((40,000 &minus; 4,200) / 40,000) &times; 100 = (35,800 / 40,000) &times; 100 = 89.5% cost reduction</code>!</span>
+              </div>
+              <div class="final-ans">Result: Shared Pool Multi-Tenancy lowers monthly database infrastructure spend from USD 40,000 down to USD 4,200 (USD 4.20/tenant)—delivering an 89.5% infrastructure cost reduction enabling profitable USD 15–29/month SaaS plans!</div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: WEB SERVICES ON CLOUD (SOAP, REST, GRAPHQL, gRPC & GATEWAYS)
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: Web Services on the Cloud &amp; API Gateways</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p5" /> Mark Done</label>
+                <span class="marks-note">Top Protocol Matrix</span>
+              </div>
+            </div>
+
+            <h3>Formal Definition</h3>
+            <p>
+              <strong>Cloud Web Services:</strong> Network-accessible, platform-independent programmatic software interfaces hosted atop cloud compute/PaaS substrates enabling heterogeneous applications (browsers, mobile SDKs, IoT devices, and backend microservices) to exchange structured requests, trigger workflows, and synchronize state over standard web transports (HTTP/1.1, HTTP/2, TLS). Cloud providers front-load API execution with managed <strong>Cloud API Gateways</strong> enforcing authentication, rate throttling, caching, and distributed telemetry prior to routing payloads onto serverless functions or container backends.
+            </p>
+
+            <h3>1. The Four Modern Web Service Protocols on Cloud</h3>
+            <ul>
+              <li><strong>SOAP / WSDL / UDDI (XML Enterprise Protocol):</strong> Strict, verbose XML envelope messaging (Header + Body) transmitted over HTTP/SMTP. Exposes formal XML machine-readable service contracts via <code>WSDL</code> (Web Services Description Language) and supports WS-Security encryption, WS-ReliableMessaging, and ACID distributed two-phase transactions favored by legacy banking/telecom SOA engines.</li>
+              <li><strong>RESTful Web Services (HTTP + JSON + OpenAPI):</strong> Architectural style treating business entities as uniform URIs (<code>GET /v1/orders/42</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>) mapped cleanly onto standard HTTP verbs and stateless status codes (<code>200</code>, <code>201</code>, <code>404</code>, <code>429</code>). Lightweight JSON payloads integrate natively with browser <code>fetch()</code>, CDN HTTP edge caching, and declarative <code>OpenAPI 3.x / Swagger</code> contracts.</li>
+              <li><strong>GraphQL (Strongly Typed Query Language):</strong> Single unified <code>POST /graphql</code> endpoint allowing frontend web/mobile clients to specify exact nested entity fields required per UI screen in one request—eliminating REST <em>over-fetching</em> (receiving 40 unused fields) and <em>under-fetching</em> (waterfall N+1 REST round trips). Requires query depth/complexity limits at gateways to neutralize denial-of-service nested queries.</li>
+              <li><strong>gRPC (HTTP/2 + Protocol Buffers):</strong> High-performance Google CNCF binary RPC framework compiling strictly typed <code>.proto</code> schema interfaces into binary wire serialization running multiplexed bidirectional streams directly over HTTP/2. Cuts serialization CPU overhead and payload wire bytes by 70–90% compared to text JSON/XML, serving as the industry standard for internal east-west cloud microservice meshes.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 215" width="760" height="215" role="img" aria-label="Cloud API Gateway Routing Requests Across PaaS, FaaS, and Legacy SOA Backends">
+                <rect x="0" y="0" width="760" height="215" fill="#ffffff"/>
+                <defs><marker id="ar5" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#1d4ed8"/></marker></defs>
+
+                <!-- Left: Clients -->
+                <rect x="16" y="28" width="136" height="42" rx="6" fill="#f8fafc" stroke="#334155"/><text x="84" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Web / Mobile App</text><text x="84" y="61" text-anchor="middle" font-size="8" fill="#475569">REST JSON / GraphQL</text>
+                <rect x="16" y="88" width="136" height="42" rx="6" fill="#f8fafc" stroke="#334155"/><text x="84" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Partner B2B ERP</text><text x="84" y="121" text-anchor="middle" font-size="8" fill="#475569">SOAP XML / Mutual TLS</text>
+                <rect x="16" y="148" width="136" height="42" rx="6" fill="#f8fafc" stroke="#334155"/><text x="84" y="168" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Microservice Peer</text><text x="84" y="181" text-anchor="middle" font-size="8" fill="#475569">gRPC HTTP/2 Binary</text>
+
+                <line x1="152" y1="49" x2="218" y2="100" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#ar5)"/>
+                <line x1="152" y1="109" x2="218" y2="109" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#ar5)"/>
+                <line x1="152" y1="169" x2="218" y2="118" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#ar5)"/>
+
+                <!-- Center: Cloud API Gateway -->
+                <rect x="224" y="24" width="234" height="168" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+                <text x="341" y="45" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Cloud API Gateway</text>
+                <text x="341" y="59" text-anchor="middle" font-size="8" fill="#475569">(AWS API GW / Apigee / Azure APIM)</text>
+                <rect x="242" y="70" width="198" height="24" rx="4" fill="#ffffff" stroke="#334155"/><text x="341" y="86" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">1. TLS Termination &amp; JWT / OAuth2 Auth</text>
+                <rect x="242" y="100" width="198" height="24" rx="4" fill="#ffffff" stroke="#334155"/><text x="341" y="116" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">2. Token-Bucket Rate Limit (HTTP 429)</text>
+                <rect x="242" y="130" width="198" height="24" rx="4" fill="#ffffff" stroke="#334155"/><text x="341" y="146" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">3. Protocol Mediation &amp; Response Cache</text>
+                <rect x="242" y="160" width="198" height="24" rx="4" fill="#1d4ed8"/><text x="341" y="176" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">4. Canary Routing &amp; Billing Meter</text>
+
+                <line x1="458" y1="75" x2="524" y2="49" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#ar5)"/>
+                <line x1="458" y1="109" x2="524" y2="109" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#ar5)"/>
+                <line x1="458" y1="143" x2="524" y2="169" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#ar5)"/>
+
+                <!-- Right: Cloud Service Targets -->
+                <rect x="530" y="28" width="212" height="42" rx="6" fill="#f8fafc" stroke="#334155"/><text x="636" y="47" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Serverless FaaS Functions</text><text x="636" y="60" text-anchor="middle" font-size="8" fill="#475569">AWS Lambda / Cloud Functions</text>
+                <rect x="530" y="88" width="212" height="42" rx="6" fill="#f8fafc" stroke="#334155"/><text x="636" y="107" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">PaaS Microservice Fleet</text><text x="636" y="120" text-anchor="middle" font-size="8" fill="#475569">GAE / DO App Platform / ECS</text>
+                <rect x="530" y="148" width="212" height="42" rx="6" fill="#e2e8f0" stroke="#475569"/><text x="636" y="167" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">SOAP-to-REST Adapter</text><text x="636" y="180" text-anchor="middle" font-size="8" fill="#475569">Legacy Banking / ERP Core</text>
+              </svg>
+              <div class="diagram-caption">Fig 5.1 &mdash; Cloud API Gateway front-ending FaaS, PaaS containers, and legacy XML/SOAP cores with unified auth, rate throttling, caching, and usage metering.</div>
+            </div>
+
+            <h3>2. Web Service Architecture Matrix</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Criterion</th><th>SOAP</th><th>REST</th><th>GraphQL</th><th>gRPC</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Wire Format</strong></td><td>XML Envelope (Verbose)</td><td>JSON / Text / Binary</td><td>JSON over POST</td><td>Binary Protocol Buffers</td></tr>
+                  <tr><td><strong>Transport Layer</strong></td><td>HTTP, SMTP, JMS</td><td>HTTP/1.1 or HTTP/2</td><td>HTTP (Single Endpoint)</td><td>Strictly HTTP/2 Multiplexed</td></tr>
+                  <tr><td><strong>Formal Contract</strong></td><td>Strict <code>WSDL</code> + XSD</td><td><code>OpenAPI</code> / Swagger</td><td>Strongly Typed <code>SDL</code></td><td>Mandatory <code>.proto</code> Schema</td></tr>
+                  <tr><td><strong>Native Browser Cache</strong></td><td>No (POST bodies)</td><td><strong>Yes (HTTP GET/ETag)</strong></td><td>Complex (Normalized client cache)</td><td>Requires gRPC-Web Proxy</td></tr>
+                  <tr><td><strong>Primary Cloud Role</strong></td><td>Enterprise Banking / Payment Core</td><td>Public Developer APIs &amp; Web</td><td>Mobile/Web UI Aggregation</td><td>Internal Cloud Microservices</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>3. Cloud API Gateway Responsibilities (AWS API Gateway, Apigee, Azure APIM)</h3>
+            <ul>
+              <li><strong>Edge Enforcement &amp; Protection:</strong> Terminates HTTPS/TLS cleanly, validates OAuth2/JWT tokens or API Keys before backend wakeups, applies token-bucket throttling (returning <code>429 Too Many Requests</code>) to stop brute-force scraping and noisy tenants, and shields internal endpoints from malformed headers.</li>
+              <li><strong>Monetization, Versioning &amp; Canary Traffic Splitting:</strong> Tracks exact per-tenant request counts for metered API billing, exposes zero-downtime URI/header versions (<code>/v1</code> vs <code>/v2</code>), and shifts 5%&rarr;50%&rarr;100% canary traffic smoothly during PaaS releases.</li>
+            </ul>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E5.1 — Protocol Payload &amp; Cloud Egress Comparison: SOAP XML vs. REST JSON vs. gRPC</summary>
+              <p><strong>Given Workload:</strong> A cloud microservice pipeline serves <code>10,000,000</code> (<code>10^7</code>) internal/external telemetry messages daily with identical business data fields:<br />
+              &bull; <strong>SOAP XML Envelope:</strong> <code>1,200 bytes/call</code>.<br />
+              &bull; <strong>REST JSON Payload:</strong> <code>450 bytes/call</code>.<br />
+              &bull; <strong>gRPC Binary Protobuf:</strong> <code>110 bytes/call</code>.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Daily SOAP XML Transfer (Decimal GB = 10^9 B):</strong> <code>10,000,000 &times; 1,200 B = 12,000,000,000 B = <strong>12.0 GB/day</strong></code>.</span>
+                <span class="step-line"><strong>Step 2 — Daily REST JSON Transfer:</strong> <code>10,000,000 &times; 450 B = 4,500,000,000 B = <strong>4.5 GB/day</strong></code>.</span>
+                <span class="step-line"><strong>Step 3 — Daily gRPC Protobuf Transfer:</strong> <code>10,000,000 &times; 110 B = 1,100,000,000 B = <strong>1.1 GB/day</strong></code>.</span>
+                <span class="step-line"><strong>Step 4 — Wire Bandwidth Reductions:</strong></span>
+                <span class="step-line">&bull; gRPC vs. SOAP XML = <code>((12.0 &minus; 1.1) / 12.0) &times; 100 = <strong>90.83% smaller wire traffic</strong></code>!</span>
+                <span class="step-line">&bull; gRPC vs. REST JSON = <code>((4.5 &minus; 1.1) / 4.5) &times; 100 = <strong>75.56% smaller wire traffic</strong></code>!</span>
+              </div>
+              <div class="final-ans">Result: Migrating chatty cloud microservice streams from XML/JSON to gRPC Protobuf drops daily serialized wire volume from 12.0 GB (XML) and 4.5 GB (JSON) down to 1.1 GB—cutting wire traffic by 90.83% and 75.56% while eliminating text parsing CPU drag!</div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: PRINTABLE REVISION CHEAT SHEET
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: Unit 4 Printable Revision Summary &amp; Quick Matrix</span>
+              <div class="title-meta"><span class="marks-note">10-Minute Revision</span></div>
+            </div>
+
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>PaaS &amp; SOA Core</h4>
+                <ul>
+                  <li>PaaS manages OS, runtime buildpacks, ingress routing, TLS &amp; auto-scaling; code + config stays customer-owned.</li>
+                  <li>4 Flavors: App Delivery, Enterprise Private (OpenShift), <code>iPaaS</code>, Data/AI PaaS.</li>
+                  <li>SOA Triangle: Provider (<code>WSDL</code>), Registry (<code>UDDI</code>), Consumer mediated by <code>ESB</code>.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Platform Lifecycle &amp; Pricing</h4>
+                <ul>
+                  <li>12-Factor Rules: Env-var config, stateless processes, disposable containers, stdout logs.</li>
+                  <li>Blue-Green (instant router swap) vs Canary (gradual 5%&rarr;100% traffic split).</li>
+                  <li>Pricing: Fixed Dyno, Usage-Metered Billing, Seat, Bundled Egress, Scale-to-Zero.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Provider Trio</h4>
+                <ul>
+                  <li><strong>GAE Standard:</strong> Sandbox runtimes, millisecond autoscale + scale-to-zero; <strong>Flex:</strong> Custom Docker.</li>
+                  <li><strong>PythonAnywhere:</strong> Browser-first Python hosting, fixed beginner tiers, native Cron tabs.</li>
+                  <li><strong>DigitalOcean:</strong> Predictable flat pricing + Droplets, App Platform, Spaces &amp; DOKS.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>SaaS &amp; Multi-Tenancy</h4>
+                <ul>
+                  <li>SaaS serves finished multi-tenant apps via browser/SSO; built atop PaaS/IaaS substrates.</li>
+                  <li><strong>Silo:</strong> Dedicated DB/tenant (max isolation).</li>
+                  <li><strong>Bridge:</strong> Shared DB server, isolated schemas.</li>
+                  <li><strong>Pool:</strong> Shared tables + indexed <code>tenant_id</code> + Row-Level Security (<code>~90%</code> cheaper).</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Cloud Web Services</h4>
+                <ul>
+                  <li><strong>SOAP:</strong> XML + WSDL + WS-Security (enterprise/banking).</li>
+                  <li><strong>REST:</strong> HTTP verbs + JSON + OpenAPI + CDN GET caching.</li>
+                  <li><strong>GraphQL:</strong> Typed <code>SDL</code> curing N+1 over/under-fetching.</li>
+                  <li><strong>gRPC:</strong> HTTP/2 + Protobuf binary (75–90% smaller).</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Exam Traps to Watch</h4>
+                <ul>
+                  <li>PaaS containers have <strong>ephemeral disks</strong>: put uploads in Object Storage, sessions in Redis!</li>
+                  <li>Microservices use Smart Endpoints + Dumb Pipes vs SOA Centralized Smart ESB.</li>
+                  <li>Syllabus &ldquo;SaaS (PaaS)&rdquo; typo: explain SaaS cleanly AND draw its PaaS distinction!</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: PRACTICE PROBLEMS (HIDDEN ANSWERS)
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Quantitative &amp; Analytical Practice Problems</span>
+              <div class="title-meta"><span class="marks-note">6 Practice Problems</span></div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P1 (Sequential SOA vs. Parallel Fan-Out Latency):</strong> An ESB gateway takes <code>15 ms</code> overhead while routing three enterprise backend services taking <code>50 ms</code>, <code>70 ms</code>, and <code>30 ms</code>. Compute total request latency under strictly sequential execution versus parallel async fan-out, and calculate percentage latency reduction.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u4-pa1" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u4-pa1">
+                Sequential = <code>15 + 50 + 70 + 30 = <strong>165 ms</strong></code>.<br />
+                Parallel Fan-Out = <code>15 + max(50, 70, 30) = 15 + 70 = <strong>85 ms</strong></code>.<br />
+                Latency Reduction = <code>((165 &minus; 85) / 165) &times; 100 = <strong>48.48% faster</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P2 (Fixed PaaS Dynos vs. Scale-to-Zero Consumption):</strong> Running <code>6</code> fixed always-on PaaS containers costs <code>USD 25.00/container/month</code>. Under an identical intermittent traffic pattern on a Scale-to-Zero Serverless PaaS, idle instances suspend cleanly and active execution totals <code>2,000 container-hours</code> over the month billed at <code>USD 0.025/container-hour</code>. Compute monthly cost of both options and exact percentage saved.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u4-pa2" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u4-pa2">
+                Fixed Always-On = <code>6 &times; 25 = <strong>USD 150.00/month</strong></code>.<br />
+                Scale-to-Zero Metered = <code>2,000 active container-hours &times; USD 0.025/hr = <strong>USD 50.00/month</strong></code>.<br />
+                Net Savings = <code>((150 &minus; 50) / 150) &times; 100 = <strong>66.67% reduction</strong></code> (USD 100/mo saved).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P3 (SaaS Tenant Unit Economics &amp; Gross Margin):</strong> A Pool-mode SaaS platform hosts <code>2,000</code> paying subscribers at <code>USD 15.00/month</code> each while total multi-AZ shared cloud infrastructure (compute, Postgres cluster, monitoring) costs <code>USD 4,500/month</code>. Compute Monthly Recurring Revenue (MRR), infrastructure cost per tenant, and Infrastructure Gross Margin percentage (%).<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u4-pa3" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u4-pa3">
+                MRR = <code>2,000 &times; USD 15 = <strong>USD 30,000/month</strong></code>.<br />
+                Infra Cost / Tenant = <code>USD 4,500 / 2,000 = <strong>USD 2.25/tenant/month</strong></code>.<br />
+                Gross Margin = <code>((30,000 &minus; 4,500) / 30,000) &times; 100 = (25,500 / 30,000) &times; 100 = <strong>85%</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P4 (REST JSON vs. gRPC Protobuf Bandwidth Savings):</strong> A backend telemetry webhook handles <code>5,000,000</code> requests/day. Plain JSON messages measure <code>600 bytes/request</code> whereas compiled gRPC Protobuf frames compress identical fields into <code>150 bytes/request</code>. Calculate daily network GB under both formats and total GB saved per day.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u4-pa4" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u4-pa4">
+                REST JSON = <code>5,000,000 &times; 600 B = 3.0 &times; 10^9 B = <strong>3.00 GB/day</strong></code>.<br />
+                gRPC Protobuf = <code>5,000,000 &times; 150 B = 0.75 &times; 10^9 B = <strong>0.75 GB/day</strong></code>.<br />
+                Daily Savings = <code>3.00 &minus; 0.75 = <strong>2.25 GB/day saved</strong></code> (<code>75%</code> payload reduction).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P5 (Managed Cloud API Gateway Monthly Bill):</strong> A public SaaS backend serves <code>50 million</code> REST API calls per month through a managed Cloud API Gateway billed at <code>USD 3.50 per million requests</code>, accompanied by <code>500 GB</code> of monthly public HTTPS data egress billed at <code>USD 0.09/GB</code>. Calculate the total monthly API Gateway + Egress invoice.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u4-pa5" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u4-pa5">
+                API Request Fee = <code>50 &times; USD 3.50 = <strong>USD 175.00</strong></code>.<br />
+                Egress Transfer Fee = <code>500 GB &times; USD 0.09 = <strong>USD 45.00</strong></code>.<br />
+                Total Monthly Bill = <code>175 + 45 = <strong>USD 220.00/month</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P6 (Architecture Triage — PaaS vs. SOA vs. Multi-Tenancy vs. Protocols):</strong> Select the single optimal technical pattern: (a) A 3-person team shipping a Django portal in one evening purely inside a browser terminal without local SSH tools; (b) Two banking microservices requiring binary sub-ms HTTP/2 streaming inside one VPC; (c) A compliance-heavy hospital SaaS requiring physically isolated databases per hospital client.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u4-pa6" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u4-pa6">
+                (a) <strong>PythonAnywhere</strong> (browser bash, native WSGI Python hosting, zero DevOps setup);<br />
+                (b) <strong>gRPC (HTTP/2 + Protobuf)</strong> for binary type-safe low-latency east-west RPC;<br />
+                (c) <strong>SaaS Silo Multi-Tenancy Model</strong> for guaranteed physical DB isolation, audit logs, and custom backup policies per hospital.
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: 10-MARK EXAM QUESTION BANK (16 COLLAPSIBLE SCAFFOLDS)
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: 10-Mark Exam Question Bank (16 Model Answer Scaffolds)</span>
+              <div class="title-meta"><span class="marks-note">16 University Scaffolds</span></div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Define Platform as a Service (PaaS), classify its four delivery flavors, and evaluate its engineering benefits and constraints against IaaS.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal definition &amp; PaaS boundary table vs IaaS (3M), Four flavors (App Delivery, Private OpenShift/Cloud Foundry, iPaaS, Data/AI PaaS) (4M), Pros (CI/CD velocity, zero OS patching, 12-Factor enforcement) &amp; Cons (ephemeral local storage, limited root OS access, vendor lock-in) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M): Explain Service-Oriented Architecture (SOA) with a neat architectural diagram, detailing its three core actors, Enterprise Service Bus (ESB), and eight design principles.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal definition &amp; decoupling rationale (2M), Draw <strong>Fig 1.1 SOA Bus Diagram</strong> (2M), Service Provider / Registry (UDDI) / Consumer lifecycle + ESB mediation duties (3M), List &amp; explain 8 core SOA principles (Contract, Loose Coupling, Abstraction, Reuse, Autonomy, Stateless, Discoverable, Composable) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M — Numerical): Contrast sequential ESB orchestration against parallel asynchronous fan-out in SOA and compute latency savings across multi-service hops.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Explain blocking hop concatenation vs non-blocking scatter-gather ESB execution (3M), Walk through <code>E1.1</code> cleanly showing <code>160 ms</code> sequential vs <code>85 ms</code> parallel (5M), Identify binding critical-path bottleneck (65 ms DB hop) and <code>46.88%</code> savings (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M): Contrast Traditional Monolithic ESB SOA with Cloud-Native Microservices Architecture (&ldquo;Smart Endpoints and Dumb Pipes&rdquo;).</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Compare coupling scope (shared enterprise bus vs bounded independent services) (3M), Compare communication (centralized XML ESB orchestration vs decentralized REST/gRPC events) (4M), Compare database ownership &amp; failure blast radius (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Describe the Cloud Platform &amp; Application Lifecycle Management workflow (Buildpacks, 12-Factor Rules, Blue-Green vs. Canary Deployments, and Ephemeral Disk Risks).</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Git-to-OCI Buildpack pipeline &amp; container telemetry loops (3M), Four essential 12-Factor rules (env vars, stateless processes, port binding, stdout logs) (3M), Contrast zero-downtime Blue-Green cutover vs Canary phased splits + S3/Redis persistence rule (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M — Numerical): Explain five PaaS Pricing Models and calculate monthly cost savings when migrating bursty workloads from Fixed Dynos to Metered Consumption PaaS.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Summarize Fixed Dyno, Metered Consumption, Per-Seat, Bandwidth Bundled, and Scale-to-Zero models (4M), Work out <code>E2.1</code> showing Fixed <code>USD 200/mo</code> vs Metered <code>USD 64.80/mo</code> saving <code>67.6%</code> (4M), Note cold-start vs always-warm trade-off (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Analyze Google App Engine (GAE) contrasting its Standard Environment and Flexible Environment across isolation, language support, scaling speed, and pricing.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> GAE architecture &amp; <code>app.yaml</code> declarative routing (3M), Detailed side-by-side matrix comparing Standard (lightweight sandbox, millisecond scale-to-zero, restricted native C binaries) vs Flex (Dockerized Compute Engine VMs, arbitrary SSH/binaries, slower scaling, minimum 1 always-on VM cost) (5M), Workload selection criteria (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M): Explain the architecture, developer features, and ideal workloads of PythonAnywhere and DigitalOcean Services (Droplets, App Platform, Spaces, DOKS, Managed DBs).</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 3.1 Platform Abstraction Ladder</strong> (2M), PythonAnywhere browser-IDE/WSGI/scheduled task ecosystem &amp; Python scope limitations (4M), DigitalOcean service catalog (IaaS Droplets, PaaS App Platform, S3-compatible Spaces with pooled TB bandwidth, Managed DBs/DOKS) (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): Compare Google App Engine, PythonAnywhere, and DigitalOcean App Platform across five technical criteria with deployment matching scenarios.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> 5-criterion architectural table (Primary Paradigm, Languages, Scale-to-Zero, Pricing Transparency, Ecosystem Services) (6M), Justify optimal platform matches matching <code>E3.1</code> hackathon/enterprise/startup workloads (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Define Software as a Service (SaaS), clarify its relationship and boundary difference against PaaS, and evaluate its enterprise benefits and lock-in risks.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal SaaS definition &amp; clarification of syllabus &ldquo;SaaS (PaaS)&rdquo; distinction (3M), PaaS builder vs SaaS finished consumer matrix (3M), SaaS operational advantages (OpEx, continuous silent updates, instant onboarding) vs long-term fee/lock-in risks (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Explain the three SaaS Multi-Tenancy Database Architectures (Silo, Bridge, Pool with Row-Level Security) with a neat diagram and security/cost trade-offs.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Multi-tenancy rationale (2M), Draw <strong>Fig 4.1 Silo / Bridge / Pool Diagram</strong> (3M), Deep architectural comparison covering Silo per-tenant isolation, Bridge shared cluster/separate schema, Pool shared tables with <code>tenant_id</code> + database <code>RLS</code> security enforcement (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M — Numerical): Evaluate SaaS Silo vs. Pooled multi-tenancy infrastructure economics across 1,000 B2B tenants and calculate unit cost reduction.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Solve <code>E4.1</code> clearly computing <code>1,000 &times; USD 40 = USD 40,000/mo</code> vs shared <code>USD 4,200/mo</code> (<code>USD 4.20/tenant</code>) yielding <code>89.5%</code> reduction (6M), Address database noisy-neighbor protection and RLS guardrails required in Pool tiers (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Classify and compare the four Cloud Web Service architectures: SOAP/WSDL, REST/OpenAPI, GraphQL, and gRPC (HTTP/2 + Protobuf).</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Overview of Cloud Web Services (2M), Technical comparison table contrasting Wire Format, Transport, Contract (WSDL/OpenAPI/SDL/.proto), Browser Cacheability, and Primary Cloud Domain (5M), Discuss N+1 over/under-fetching fixes in GraphQL and gRPC HTTP/2 binary multiplexing (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M): Explain the architecture and critical enforcement roles of a Managed Cloud API Gateway (AWS API Gateway, Apigee, Azure APIM) with a diagram.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 5.1 Cloud API Gateway Diagram</strong> (3M), Four core edge capabilities (TLS + JWT/OAuth2 Auth, Token-Bucket HTTP 429 Throttling, Edge HTTP Caching + SOAP-to-REST mediation, Canary Traffic Splitting &amp; Billing Telemetry) (7M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M — Numerical): Calculate daily serialized network volume across 10 million API calls comparing SOAP XML (1,200 B), REST JSON (450 B), and gRPC Protobuf (110 B).</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Solve <code>E5.1</code> clearly showing <code>12.0 GB/day</code> XML, <code>4.5 GB/day</code> JSON, <code>1.1 GB/day</code> gRPC (6M), Calculate <code>90.83%</code> reduction vs XML and <code>75.56%</code> vs JSON plus explain egress billing impact (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M): Explain why Ephemeral Container Filesystems break stateful PaaS web apps during auto-scaling and design a 12-Factor remediation architecture.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Root cause of immutable container restarts wiping local upload/session files &amp; split-brain replicas (4M), 12-Factor externalization fixes mapping User Media &rarr; Cloud Object Storage (S3/Spaces), HTTP Sessions &rarr; Managed Redis Cache, Relational Records &rarr; Managed PostgreSQL + Structured stdout logging (6M).</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: UNIT 4 INTERACTIVE QUIZ (33 QUESTIONS)
+               ============================================================== -->
+          <section class="quiz-card" id="part-9">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 9: Unit 4 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 conceptual MCQs + 8 fresh verified quantitative numericals = 33 questions (hidden until clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-cc-unit-4">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:58ch; margin:0 auto 1rem;">
+                Test mastery across PaaS Architecture, SOA &amp; ESB vs. Microservices, 12-Factor Lifecycle, PaaS Pricing, Google App Engine, PythonAnywhere, DigitalOcean, SaaS Multi-Tenancy (Silo/Bridge/Pool), and Cloud Web Services (SOAP/REST/GraphQL/gRPC/API Gateways).
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 4 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. Theme Sync */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      const sidebar = document.getElementById("sidebar");
+      const menuBtn = document.getElementById("menuBtn");
+
+      function setTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        themeBtn.textContent = mode === "dark" ? "\u2600\uFE0F Light" : "\uD83C\uDF19 Dark";
+        try { localStorage.setItem("cns_theme", mode); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem("cns_theme");
+        if (saved === "light" || saved === "dark") setTheme(saved);
+        else setTheme("dark");
+      } catch (_) {
+        setTheme("dark");
+      }
+
+      themeBtn.addEventListener("click", () => {
+        setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+      sidebar.addEventListener("click", (e) => {
+        if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
+          sidebar.classList.remove("open");
+        }
+      });
+
+      /* 2. Active Scroll-Spy */
+      const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+      const targets = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                const match = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
+                if (match) match.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+
+      /* 3. Topic Progress Sync (cc_u4_done) */
+      const checks = Array.from(document.querySelectorAll(".topic-check"));
+      const bar = document.getElementById("unitProgressBar");
+      const label = document.getElementById("unitProgressLabel");
+      let doneMap = {};
+      try { doneMap = JSON.parse(localStorage.getItem("cc_u4_done") || "{}"); } catch (_) {}
+
+      function refreshProgress() {
+        const doneCount = checks.filter((c) => c.checked).length;
+        if (bar) bar.style.width = `${(doneCount / Math.max(checks.length, 1)) * 100}%`;
+        if (label) label.textContent = `${doneCount} / ${checks.length} Core Topics Completed`;
+      }
+
+      checks.forEach((c) => {
+        c.checked = Boolean(doneMap[c.dataset.topic]);
+        c.addEventListener("change", () => {
+          doneMap[c.dataset.topic] = c.checked;
+          try { localStorage.setItem("cc_u4_done", JSON.stringify(doneMap)); } catch (_) {}
+          refreshProgress();
+        });
+      });
+      refreshProgress();
+    })();
+  </script>
+  <script src="assets/unit4-interactive.js"></script>
+</body>
+</html>

@@ -40,3 +40,16 @@ All quantitative computations in `subjects/cc/unit-1.html` and `subjects/cc/asse
 | `E5.1` | Spot Compute + Archive Tier Savings | Compute `10×0.10×720` vs `3×0.10×720 + 7×0.03×720`; `100,000 GB` `0.023 -> 0.004` | Compute **49% saved** (`USD 367.20`); Storage **USD 1,900/mo saved** | PASS |
 | `P1–P5` | Practice Problems Numerical Checks | P1 `min(48,32)`; P2 `32s/300ms`; P3 `160%/80%`; P4 `750TB`; P5 `2880->576` | `P1=32`, `P2=32s/300ms`, `P3=160%/80%`, `P4=750TB`, `P5=USD 2304 saved` | PASS |
 | `Q26–Q33` | Quiz Numerical Set (8 Fresh Items) | Q26 CPU VMs; Q27 RAM VMs; Q28 freeze; Q29 sub%; Q30 EC%; Q31 3×rep; Q32 archive; Q33 IOPS MB/s | `Q26=12`, `Q27=15`, `Q28=200ms`, `Q29=400%`, `Q30=33.33%`, `Q31=1800TB`, `Q32=380`, `Q33=64 MB/s` | PASS |
+
+---
+
+## Unit 4 Verified Examples & Practice / Quiz Calculations
+
+| ID | Topic | Verified Inputs & Script Logic | Output Result | Status |
+|---|---|---|---|---|
+| `E1.1` | Sequential SOA vs. Parallel ESB Latency | Hops `40, 65, 35 ms` + ESB `20 ms`; Seq `40+65+35+20` vs. Par `max(40,65,35)+20` | Seq = **160 ms**, Par = **85 ms** (**46.88%** reduction) | PASS |
+| `E2.1` | Fixed Dynos vs. Metered Consumption PaaS | Fixed `4×50 = 200` vs. Base `36 + (3×4×30)×0.08 = 64.80` | Saves **USD 135.20/mo** (**67.6%**) | PASS |
+| `E4.1` | SaaS Multi-Tenant Silo vs. Pool Cost | 1,000 tenants: Silo `1000×40 = 40,000` vs. Pool `4,200` (`4.20/tenant`) | Pool reduces infra cost by **89.5%** | PASS |
+| `E5.1` | Payload Size: XML vs. JSON vs. Protobuf | `10^7` calls: `1200B -> 12GB`, `450B -> 4.5GB`, `110B -> 1.1GB` | gRPC cuts **90.83%** vs XML, **75.56%** vs JSON | PASS |
+| `P1–P5` | Practice Problems Numerical Checks | P1 `165->85 (48.48%)`, P2 `150->50 (66.67%)`, P3 GM `85%`, P4 `3GB->0.75GB`, P5 `175+45=220` | `P1=85ms`, `P2=66.67%`, `P3=85%`, `P4=0.75GB`, `P5=USD 220` | PASS |
+| `Q26–Q33` | Quiz Numerical Set (8 Fresh Items) | Q26 SOA par; Q27 metered; Q28 DO App; Q29 Pool unit; Q30 GM%; Q31 PB%; Q32 APIGW; Q33 Seat yr | `Q26=90`, `Q27=40`, `Q28=51`, `Q29=4`, `Q30=85%`, `Q31=80%`, `Q32=80`, `Q33=7200` | PASS |
