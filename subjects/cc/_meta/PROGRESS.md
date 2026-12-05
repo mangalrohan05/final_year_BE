@@ -3,7 +3,7 @@
 ## Unit Mapping & Build Status
 - **Unit 1 (`unit-1.html`):** VERIFIED &amp; PUBLISHED — Syllabus: Recent trends in Computing, History and Evolution of Cloud Computing, Business drivers for adopting cloud computing, Cloud Computing Architecture (Cloud stack, Comparison with traditional computing architectures, Services provided at various levels), Migration to cloud. (`8` SVG diagrams, `8` solved examples/cases, `6` reveal practice problems, `16` 10-mark scaffolds, `33`-Q quiz)
 - **Unit 2 (`unit-2.html`):** VERIFIED &amp; PUBLISHED — Syllabus: Distributed vs. Cloud Computing, Service Models and Types of Clouds, Deployment Models, Cloud service providers, properties, characteristics & disadvantages, pros and cons of Cloud Computing, Cloud vs. Cluster vs. Grid computing, Open Cloud Standards, Introduction to GCP, AWS and Azure. (`6` SVG diagrams, `6` solved examples/cases, `6` reveal practice problems, `16` 10-mark scaffolds, `33`-Q quiz)
-- **Unit 3 (`unit-3.html`):** PENDING (Upcoming)
+- **Unit 3 (`unit-3.html`):** VERIFIED &amp; PUBLISHED — Syllabus: IaaS, Architecture of Compute & Storage Clouds, Approaches to virtualization, Hypervisors, Machine Image, VM & Resource Virtualization, Provisioning Servers/Storage/Network/VMs, Data Storage & Storage as a Service, Case study of compute & storage providers. (`4` SVG diagrams, `5` solved examples/cases, `6` reveal practice problems, `16` 10-mark scaffolds, `33`-Q quiz)
 - **Unit 4 (`unit-4.html`):** PENDING (Upcoming)
 - **Unit 5 (`unit-5.html`):** PENDING (Upcoming)
 

@@ -26,3 +26,17 @@ All quantitative computations in `subjects/cc/unit-1.html` and `subjects/cc/asse
 | `E4.1` | Hybrid Cloud Bursting Economics | Base 20 Private (`24k`) + Burst 60 VMs × 360h × `0.18` (`3,888`) vs 80 Private (`96k`) | Hybrid = **USD 27,888/yr** vs Private = **USD 96,000/yr** (**70.95% saved**) | PASS |
 | `P1–P5` | Practice Problems Numerical Checks | P1 Amdahl `s=0.1, P=16`; P2 `35000×0.085`; P3 `180/1.5`; P4 Burst `30k+2.4k vs 80k`; P5 Series `0.999×0.995` | `P1=6.4× (40%)`, `P2=USD 2,975/mo`, `P3=120M`, `P4=59.5% saved`, `P5=99.4005%` | PASS |
 | `Q26–Q33` | Quiz Numerical Set (8 Fresh Items) | Q26 Amdahl `s=0.2,P=4`; Q27 egress; Q28 FaaS; Q29 crossover; Q30 burst; Q31 `0.99³`; Q32 pool; Q33 SLA diff | `Q26=2.5`, `Q27=1080`, `Q28=80`, `Q29=120`, `Q30=1800`, `Q31=97.03%`, `Q32=40%`, `Q33=473.04` | PASS |
+
+---
+
+## Unit 3 Verified Examples & Practice / Quiz Calculations
+
+| ID | Topic | Verified Inputs & Script Logic | Output Result | Status |
+|---|---|---|---|---|
+| `E1.1` | Host Overcommit VM Capacity | `64 pCPUs × 3 = 192 vCPUs` (`48 VMs` @ 4 vCPU); RAM `512 - 24 = 488 GB` (`30 VMs` @ 16 GB) | Max Capacity = **30 VMs** (RAM-bound) | PASS |
+| `E2.1` | Live Migration Transfer & Freeze Time | `32 GB` over `10 Gbps` @ 80% (`1 GB/s`); final dirty page burst `250 MB` (`0.25 GB`) | Bulk = **32 s**; Final Freeze = **250 ms** | PASS |
+| `E3.1` | Thin Provisioning Pool Utilization | `20 TB` pool; 12 × `3 TB` Thin LUNs (`36 TB = 180%`); Phase A 40% (`14.4 TB`), Phase B 60% (`21.6 TB`) | Phase A = **72%** (safe); Phase B = **+1.6 TB Deficit** | PASS |
+| `E4.1` | 3× Replication vs. `(10,4)` Erasure Coding | `1,000 TB` data: 3× (`3,000 TB`) vs. `(10+4)/10 = 1.4×` (`1,400 TB`) | Saves **1,600 TB** (**53.33%** less disk) | PASS |
+| `E5.1` | Spot Compute + Archive Tier Savings | Compute `10×0.10×720` vs `3×0.10×720 + 7×0.03×720`; `100,000 GB` `0.023 -> 0.004` | Compute **49% saved** (`USD 367.20`); Storage **USD 1,900/mo saved** | PASS |
+| `P1–P5` | Practice Problems Numerical Checks | P1 `min(48,32)`; P2 `32s/300ms`; P3 `160%/80%`; P4 `750TB`; P5 `2880->576` | `P1=32`, `P2=32s/300ms`, `P3=160%/80%`, `P4=750TB`, `P5=USD 2304 saved` | PASS |
+| `Q26–Q33` | Quiz Numerical Set (8 Fresh Items) | Q26 CPU VMs; Q27 RAM VMs; Q28 freeze; Q29 sub%; Q30 EC%; Q31 3×rep; Q32 archive; Q33 IOPS MB/s | `Q26=12`, `Q27=15`, `Q28=200ms`, `Q29=400%`, `Q30=33.33%`, `Q31=1800TB`, `Q32=380`, `Q33=64 MB/s` | PASS |

@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CC Unit 3 — IaaS, Virtualization, Hypervisors, Provisioning &amp; Storage</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #1d4ed8;
+      --accent-bg: rgba(29, 78, 216, 0.06);
+      --accent-border: rgba(29, 78, 216, 0.25);
+
+      --hero: #0f172a;
+      --sidebar-w: 284px;
+      --topbar-h: 56px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+
+      --accent: #60a5fa;
+      --accent-bg: rgba(96, 165, 250, 0.08);
+      --accent-border: rgba(96, 165, 250, 0.28);
+
+      --hero: #020617;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 20px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 0.55rem; line-height: 1.32; color: var(--text); }
+    p { margin: 0 0 0.85rem; color: var(--text-soft); }
+    ul, ol { margin: 0.35rem 0 1rem; padding-left: 1.45rem; color: var(--text-soft); }
+    li { margin-bottom: 0.44rem; }
+    li strong { color: var(--text); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--subtle);
+      color: var(--text);
+      padding: 0.1rem 0.36rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .metric-block {
+      font-family: var(--mono);
+      font-size: 0.91rem;
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      padding: 0.82rem 1.05rem;
+      border-radius: 7px;
+      margin: 0.75rem 0 1rem;
+      line-height: 1.75;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.25rem;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.56rem 0.76rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .table-scroll { overflow-x: auto; margin-bottom: 0.75rem; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      background: var(--subtle);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.82rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    [data-theme="dark"] .btn-primary { color: #0b1120; }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .menu-btn { display: none; }
+
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: var(--topbar-h);
+      bottom: 0;
+      left: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.9rem 2rem;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-group-title {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0.6rem 0.5rem 0.4rem;
+    }
+
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.4rem 0.62rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      margin-bottom: 0.14rem;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover { background: var(--subtle); color: var(--accent); }
+    .nav-link.active { background: var(--accent-bg); color: var(--accent); font-weight: 700; border-left-color: var(--accent); }
+    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.4rem; }
+
+    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.8rem 2rem 4.5rem; }
+    .container { max-width: 890px; margin: 0 auto; }
+
+    .crumb-bar {
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .unit-super-heading {
+      background: var(--hero);
+      color: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.75rem 1.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .unit-label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .unit-super-heading h1 { color: #ffffff; font-size: clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom: 0.45rem; }
+    .unit-super-heading p { color: rgba(248, 250, 252, 0.88); margin-bottom: 1rem; font-size: 0.94rem; }
+
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .jump-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .jump-chip:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .topic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.65rem 1.8rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .topic-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      padding-bottom: 0.72rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-meta { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .marks-note {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+    }
+
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .done-toggle input { accent-color: var(--accent); cursor: pointer; }
+
+    .topic h3 { font-size: 1.08rem; margin-top: 1.4rem; margin-bottom: 0.48rem; color: var(--text); }
+    .topic h4 { font-size: 0.96rem; margin-top: 1rem; margin-bottom: 0.34rem; color: var(--accent); }
+
+    .diagram {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      margin: 0.95rem 0 1.2rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram svg {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 0.35rem;
+    }
+
+    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.42rem; font-weight: 600; }
+
+    details.solved-box {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 0.95rem 1.15rem;
+      margin: 1rem 0 1.15rem;
+    }
+
+    details.solved-box summary.solved-head {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 0.96rem;
+      cursor: pointer;
+      list-style-position: inside;
+      margin-bottom: 0.45rem;
+    }
+
+    .step {
+      margin: 0.45rem 0 0.7rem;
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--border-strong);
+      line-height: 1.76;
+    }
+
+    .step-line { display: block; margin: 0.22rem 0; }
+
+    .final-ans {
+      margin-top: 0.7rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.72;
+    }
+
+    .exam-notes {
+      margin-top: 1.1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.93rem;
+      color: var(--text-soft);
+    }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+    .cheat-card { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.95rem 1.05rem; font-size: 0.89rem; }
+    .cheat-card h4 { margin-top: 0; font-size: 0.95rem; color: var(--accent); }
+
+    .practice-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 1rem 1.15rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .practice-ans { display: none; margin-top: 0.7rem; padding: 0.75rem 0.9rem; background: var(--subtle); border: 1px solid var(--border-strong); border-left: 3px solid var(--accent); border-radius: 7px; font-size: 0.92rem; }
+    .practice-ans.is-revealed { display: block; }
+
+    details.scaffold-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.95rem 1.15rem; margin-bottom: 0.78rem; background: var(--bg); }
+    details.scaffold-card summary { font-weight: 700; color: var(--text); cursor: pointer; font-size: 0.96rem; }
+    .scaffold-list { margin: 0.6rem 0 0; padding-left: 1.35rem; font-size: 0.92rem; }
+
+    .quiz-card { background: var(--surface); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.6rem 1.75rem; margin-top: 1.8rem; }
+    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.8rem; margin-bottom: 1.15rem; border-bottom: 1px solid var(--border); }
+    .score-badge { font-family: var(--mono); font-weight: 800; font-size: 0.86rem; padding: 0.32rem 0.75rem; border-radius: 999px; background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+    .quiz-start-panel { text-align: center; padding: 1.85rem 1.2rem; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 10px; }
+    .is-hidden { display: none !important; }
+    .q-block { border: 1px solid var(--border); border-radius: 8px; padding: 0.95rem 1.05rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .q-block.is-right { border-left: 4px solid var(--accent); background: var(--accent-bg); }
+    .q-block.is-wrong { border-left: 4px solid #64748b; }
+    .q-text { font-weight: 700; margin-bottom: 0.6rem; color: var(--text); }
+    .q-opts { display: flex; flex-direction: column; gap: 0.38rem; }
+    .q-opt { display: flex; align-items: flex-start; gap: 0.52rem; padding: 0.45rem 0.68rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+    .q-opt:hover { border-color: var(--accent); }
+    .q-opt input { margin-top: 0.25rem; accent-color: var(--accent); }
+    .q-input { width: 230px; max-width: 100%; padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 0.95rem; }
+    .q-hint { margin-top: 0.48rem; padding: 0.48rem 0.72rem; border-radius: 6px; background: var(--subtle); border: 1px solid var(--border-strong); font-size: 0.86rem; display: none; }
+    .q-hint.show { display: block; }
+    .q-feedback { margin-top: 0.6rem; padding: 0.55rem 0.78rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 0.89rem; display: none; }
+    .q-feedback.show { display: block; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.1rem; }
+
+    .progress-bar-wrap { background: var(--subtle); border: 1px solid var(--border-strong); border-radius: 999px; height: 10px; overflow: hidden; margin-top: 0.4rem; }
+    .progress-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
+
+    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+
+    @media (max-width: 920px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
+      .content { margin-left: 0; padding: 1.2rem 1rem 4rem; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump, .crumb-bar, .quiz-start-panel, .done-toggle { display: none !important; }
+      .content { margin-left: 0; padding: 0; }
+      .container { max-width: 100%; }
+      .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topic, details.solved-box, .quiz-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">☰ Parts</button>
+      <a href="../../index.html#branch/it" class="btn">← Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">CC</span>
+        <span>Cloud Computing (IT)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">☀️ Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 3 Table of Contents">
+      <div class="nav-group-title">Unit 3 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 3 Overview &amp; Roadmap</a></li>
+        <li><a class="nav-link" href="#part-0">Part 0: Prerequisite Refresher</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: IaaS, Compute &amp; Storage Clouds</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: Virtualization, Hypervisors &amp; VMs</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: Provisioning Compute, Net &amp; Storage</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: Cloud Data Storage &amp; STaaS</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: Compute &amp; Storage Case Studies</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: Printable Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Practice Problems (6)</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: 10-Mark Exam Bank (16 Qs)</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: Unit 3 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--accent); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>›</span>
+            <a href="../../index.html#branch/it" style="color:var(--accent); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>›</span>
+            <a href="index.html?branch=it" style="color:var(--accent); text-decoration:none; font-weight:600;">Cloud Computing</a>
+            <span>›</span>
+            <strong style="color:var(--text);">Unit 3</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" href="unit-1.html?branch=it">U1: Architecture &amp; Migration</a>
+            <a class="btn" href="unit-2.html?branch=it">U2: Models, Standards &amp; CSPs</a>
+            <a class="btn btn-primary" href="unit-3.html?branch=it">U3: IaaS, Virtualization &amp; Storage</a>
+            <a class="btn" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="unit-3">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 3 • INFRASTRUCTURE AS A SERVICE (IaaS), VIRTUALIZATION &amp; CLOUD STORAGE</span>
+            <h1>IaaS Compute/Storage Architecture, Hypervisors, Provisioning &amp; Storage as a Service</h1>
+            <p>
+              <strong>Unit 3 Syllabus:</strong> Infrastructure as a Service (IaaS): Introduction to IaaS, Architecture of Compute and Storage Clouds. Virtualization: Approaches to virtualization, Hypervisors, Machine Image, Virtual Machine (VM) and Resource Virtualization. Provisioning Servers, Storage, Network and Virtual Machines, Data storage in cloud computing, Storage as a service. Case study of cloud compute and storage providers.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-0">P0: Refresher</a>
+              <a class="jump-chip" href="#part-1">P1: IaaS &amp; Cloud Arch</a>
+              <a class="jump-chip" href="#part-2">P2: Virtualization &amp; VMs</a>
+              <a class="jump-chip" href="#part-3">P3: Provisioning</a>
+              <a class="jump-chip" href="#part-4">P4: Cloud Storage &amp; STaaS</a>
+              <a class="jump-chip" href="#part-5">P5: Provider Case Study</a>
+              <a class="jump-chip" href="#part-6">P6: Cheat Sheet</a>
+              <a class="jump-chip" href="#part-7">P7: Practice</a>
+              <a class="jump-chip" href="#part-8">P8: Exam Bank</a>
+              <a class="jump-chip" href="#part-9">P9: Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit 3 Overview, Syllabus Mapping &amp; Engineering Formulas</span>
+              <div class="title-meta"><span class="marks-note">Complete Syllabus Map</span></div>
+            </div>
+
+            <div style="margin-bottom:1rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
+                <span>Unit 3 Reading Progress</span>
+                <span id="unitProgressLabel">0 / 5 Core Topics Completed</span>
+              </div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="unitProgressBar"></div></div>
+            </div>
+
+            <h3>Teaching Order &amp; Syllabus Alignment</h3>
+            <p>
+              Unit 3 descends below the cloud service boundary to examine how Infrastructure as a Service (IaaS) actually builds programmable virtual datacenters. Starting from the control-plane architecture of Compute and Storage Clouds, the unit investigates virtualization mechanics (CPU protection rings, Full/Para/Hardware-Assisted approaches, Type-1 vs. Type-2 Hypervisors, Machine Images, Memory/CPU/Network/Storage virtualization, and Live Migration), automated resource provisioning workflows, cloud data storage taxonomies (Block, File, Object STaaS, Erasure Coding), and concludes with architectural case studies comparing AWS, GCP, and Microsoft Azure IaaS stacks.
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Core Subject Matter</th><th>Exact Syllabus Mapping</th><th>Worked Items</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 0</strong></td><td>IaaS Control Plane &amp; Hardware Pool Prerequisites from Units 1–2</td><td>Prerequisite Refresher</td><td>—</td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>IaaS Fundamentals, Architecture of Compute Clouds &amp; Distributed Storage Clouds</td><td>Intro to IaaS; Architecture of Compute and Storage Clouds</td><td><code>E1.1</code></td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Virtualization Approaches, Type-1/Type-2 Hypervisors, Machine Images, VMs, Live Migration &amp; Resource Virtualization</td><td>Virtualization: Approaches, Hypervisors, Machine Image, VM &amp; Resource Virtualization</td><td><code>E2.1</code></td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>Provisioning Servers, Storage (Thin vs. Thick), Virtual Networks (VPC/Subnets) &amp; VMs (cloud-init, Auto-Scale)</td><td>Provisioning Servers, Storage, Network and Virtual Machines</td><td><code>E3.1</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Cloud Data Storage, Block vs. File vs. Object Storage, 3&times; Replication vs. Erasure Coding &amp; Storage as a Service</td><td>Data storage in cloud computing, Storage as a service</td><td><code>E4.1</code></td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Provider Case Study: AWS EC2/Nitro/EBS/S3, GCP Compute Engine/PD/GCS &amp; Azure VMs/Managed Disks/Blob</td><td>Case study of cloud compute and storage providers</td><td><code>E5.1</code></td></tr>
+                  <tr><td><strong>Parts 6–9</strong></td><td>Cheat Sheet, 6 Practice Problems, 16 Exam Scaffolds &amp; 33-Q Quiz</td><td>Revision &amp; Assessment</td><td><code>P1–P6</code>, <code>Q1–Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Standard Quantitative Formulas Used in Unit 3</h3>
+            <div class="metric-block">
+              Host VM Capacity = min( floor((pCPUs &times; Overcommit_Ratio) / vCPU_per_VM), floor(Usable_Host_RAM / RAM_per_VM) )<br />
+              Live Migration Freeze Pause (sec) = Residual_Dirty_Bits / Effective_Network_Bandwidth_bps<br />
+              Thin Provisioning Oversubscription (%) = (Sum_Nominal_Allocated / Physical_Pool_Capacity) &times; 100<br />
+              Erasure Coding Raw Disk Footprint (k data, m parity) = Logical_Data &times; [(k + m) / k]<br />
+              Block Storage Max Sequential Throughput (MB/s) = (IOPS &times; IO_Block_Size_KB) / 1000
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 0: PREREQUISITE REFRESHER
+               ============================================================== -->
+          <article class="topic" id="part-0">
+            <div class="topic-title">
+              <span>Part 0: Prerequisite Refresher (From Units 1 &amp; 2)</span>
+              <div class="title-meta"><span class="marks-note">Concept Foundation</span></div>
+            </div>
+
+            <ul>
+              <li><strong>IaaS Boundary (<a href="unit-1.html?branch=it#part-5" style="color:var(--accent); text-decoration:none;">Unit 1 Part 5</a> &amp; <a href="unit-2.html?branch=it#part-3" style="color:var(--accent); text-decoration:none;">Unit 2 Part 3</a>):</strong> Providers control facilities, servers, SAN arrays, networking fabrics, and hypervisors, while Consumers hold root access over Guest OS kernels, middleware, application code, and IAM data access rules.</li>
+              <li><strong>Statistical Multiplexing (<a href="unit-2.html?branch=it#part-2" style="color:var(--accent); text-decoration:none;">Unit 2 Part 2</a>):</strong> Running uncorrelated virtual tenant workloads concurrently on shared physical hosts raises hardware utilization from ~15% in isolated physical silos up toward 65–80%+ in shared pools.</li>
+              <li><strong>Regions &amp; Availability Zones (<a href="unit-2.html?branch=it#part-5" style="color:var(--accent); text-decoration:none;">Unit 2 Part 5</a>):</strong> Compute and storage clouds distribute replication domains across physically isolated fault zones within a geographic region.</li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: INTRODUCTION TO IaaS & COMPUTE/STORAGE ARCHITECTURE
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: Introduction to IaaS &amp; Architecture of Compute and Storage Clouds</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p1" /> Mark Done</label>
+                <span class="marks-note">10 Marks Weightage</span>
+              </div>
+            </div>
+
+            <h3>Formal Definition &amp; Operational Model of IaaS</h3>
+            <p>
+              <strong>Infrastructure as a Service (IaaS):</strong> A foundational cloud computing delivery model in which a Cloud Service Provider exposes virtualized, software-defined compute servers, persistent storage volumes, and programmable private network topologies across RESTful APIs and self-service web portals. Rather than procuring physical hardware assets, consumers dynamically lease virtualized infrastructure capacity on demand with granular hourly or per-second billing while preserving complete OS-level and root configuration autonomy over every deployed virtual instance.
+            </p>
+
+            <h3>1. Architecture of a Compute Cloud</h3>
+            <p>
+              A Compute Cloud (exemplified by OpenStack Nova or AWS EC2 control architectures) separates customer API orchestration from distributed bare-metal execution clusters across five functional layers:
+            </p>
+            <ul>
+              <li><strong>API Gateway &amp; Identity Authentication Plane:</strong> Validates cryptographic signatures, checks RBAC IAM quota limits (maximum allowed vCPUs/VMs), and translates user REST/CLI/Terraform calls into internal scheduling requests.</li>
+              <li><strong>Cloud Scheduler &amp; Placement Engine:</strong> Inspects telemetry across thousands of physical host servers—evaluating free RAM, physical core overcommit limits, GPU availability, network rack anti-affinity rules (ensuring HA replica VMs never land on the same physical host!), and selects an optimal target compute node.</li>
+              <li><strong>Metadata &amp; Image Repository Service:</strong> Stores versioned OS Machine Images (<code>AMI</code> / <code>qcow2</code> / <code>VHD</code>) and serves instance boot customization metadata over link-local non-routable endpoint <code>169.254.169.254</code> so bootstrapping scripts pull SSH keys and temporary IAM credentials securely.</li>
+              <li><strong>Compute Node Pool (Hypervisor Hosts):</strong> Clusters of commodity rack servers executing a Type-1 Hypervisor alongside local agent daemons that pull VM images, attach virtual NICs/disks, and enforce vCPU/memory resource cgroups.</li>
+              <li><strong>Telemetry &amp; Metering Plane:</strong> Continuously samples CPU load, disk I/O, and uptime seconds for auto-scaling triggers and customer billing aggregation.</li>
+            </ul>
+
+            <h3>2. Architecture of a Storage Cloud</h3>
+            <p>
+              A Storage Cloud abstracts raw enterprise disk arrays and commodity HDD/NVMe nodes into fault-tolerant virtual block targets and distributed REST object endpoints:
+            </p>
+            <ul>
+              <li><strong>Access &amp; Protocol Front-End:</strong> Exposes HTTPS REST endpoints for Object Storage (<code>GET/PUT</code>), <code>iSCSI</code> / <code>NVMe-oF</code> target drivers for Virtual Block Disks, and distributed <code>NFS/SMB</code> gateways for shared File Systems.</li>
+              <li><strong>Metadata Management &amp; Placement Controller:</strong> Tracks bucket namespaces, access ACLs, KMS encryption key references, version IDs, and deterministic chunk placement maps (often using CRUSH or Consistent Hashing rings so clients locate exact storage servers without central bottlenecks).</li>
+              <li><strong>Distributed Storage Server Pool &amp; Protection Layer:</strong> Clusters of NVMe SSDs and high-capacity HDDs automatically replicate chunks synchronously across 3 fault zones or slice objects cleanly via Reed-Solomon Erasure Coding, executing background scrubbing daemons to detect and heal silent bit-rot corruption transparently.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Architecture of IaaS Compute Cloud and Storage Cloud connected via Software-Defined Network Fabric">
+                <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+                <!-- Top API/Control Bar -->
+                <rect x="20" y="14" width="720" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="380" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">IaaS Self-Service Portal, REST API Gateway, IAM Quotas &amp; Billing Meter</text>
+
+                <!-- Left: Compute Cloud -->
+                <rect x="20" y="64" width="352" height="140" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="196" y="84" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Compute Cloud Architecture</text>
+                <rect x="36" y="96" width="154" height="36" rx="5" fill="#ffffff" stroke="#64748b"/>
+                <text x="113" y="112" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Scheduler &amp; Placement</text>
+                <text x="113" y="124" text-anchor="middle" font-size="8" fill="#475569">Anti-affinity &amp; Overcommit</text>
+                <rect x="202" y="96" width="154" height="36" rx="5" fill="#ffffff" stroke="#64748b"/>
+                <text x="279" y="112" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Image Store + Metadata</text>
+                <text x="279" y="124" text-anchor="middle" font-size="8" fill="#475569">169.254.169.254 Boot Cfg</text>
+                <rect x="36" y="144" width="320" height="46" rx="5" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="196" y="164" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">Compute Rack Pool (Hypervisor Hosts + Tenant VMs)</text>
+                <text x="196" y="179" text-anchor="middle" font-size="8.5" fill="#0f172a">vCPU/RAM Isolation + Virtual NICs (SDN Overlay)</text>
+
+                <!-- Right: Storage Cloud -->
+                <rect x="388" y="64" width="352" height="140" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="564" y="84" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Storage Cloud Architecture</text>
+                <rect x="404" y="96" width="154" height="36" rx="5" fill="#ffffff" stroke="#64748b"/>
+                <text x="481" y="112" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Protocol Gateways</text>
+                <text x="481" y="124" text-anchor="middle" font-size="8" fill="#475569">REST Object / NVMe-oF / NFS</text>
+                <rect x="570" y="96" width="154" height="36" rx="5" fill="#ffffff" stroke="#64748b"/>
+                <text x="647" y="112" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Metadata &amp; Hash Ring</text>
+                <text x="647" y="124" text-anchor="middle" font-size="8" fill="#475569">Chunk Map, ACLs &amp; KMS</text>
+                <rect x="404" y="144" width="320" height="46" rx="5" fill="#e2e8f0" stroke="#475569"/>
+                <text x="564" y="164" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Distributed Storage Pool (3&times; Replicas / Erasure Coding)</text>
+                <text x="564" y="179" text-anchor="middle" font-size="8.5" fill="#475569">Multi-AZ SSD/HDD Nodes + Background Bit-Rot Scrubber</text>
+
+                <line x1="372" y1="167" x2="388" y2="167" stroke="#1d4ed8" stroke-width="2.2"/>
+              </svg>
+              <div class="diagram-caption">Fig 1.1: Unified IaaS Architecture decoupling Compute Host Scheduling from Distributed Multi-AZ Storage Clouds across SDN fabrics.</div>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E1.1 — Computing Multi-Tenant Host VM Placement Capacity &amp; Bottleneck</summary>
+              <p><strong>Given Hardware &amp; Policy:</strong> An IaaS compute host server contains <code>64</code> physical CPU cores (pCPUs) and <code>512 GB</code> RAM. The hypervisor and host agent reserve <code>24 GB</code> RAM exclusively for control-plane execution. Cloud policy permits a maximum <code>3:1</code> vCPU-to-pCPU overcommit ratio. The scheduler must pack identical VM instances configured as <code>4 vCPUs</code> and <code>16 GB RAM</code> each. Calculate: (a) Usable host RAM, (b) Maximum allocatable vCPUs, (c) CPU-constrained VM limit, (d) RAM-constrained VM limit, and (e) Exact maximum VMs placeable on this host plus the binding bottleneck.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Usable Memory Calculation:</strong> <code>Usable_RAM = 512 GB &minus; 24 GB = 488 GB</code>.</span>
+                <span class="step-line"><strong>Step 2 — Allocatable Virtual CPUs:</strong> <code>Max_vCPUs = 64 pCPUs &times; 3 = 192 vCPUs</code>.</span>
+                <span class="step-line"><strong>Step 3 — CPU-Bound VM Ceiling:</strong> <code>floor(192 / 4) = 48 VMs</code>.</span>
+                <span class="step-line"><strong>Step 4 — RAM-Bound VM Ceiling:</strong> <code>floor(488 / 16) = floor(30.5) = 30 VMs</code>.</span>
+                <span class="step-line"><strong>Step 5 — Binding Constraint Check:</strong> <code>min(48, 30) = 30 VMs</code>! Packing 30 VMs consumes <code>30 &times; 16 = 480 GB RAM</code> (leaving 8 GB unallocatable buffer) and <code>30 &times; 4 = 120 vCPUs</code> (<code>1.875:1</code> actual CPU overcommit).</span>
+              </div>
+              <div class="final-ans">Result: Maximum capacity = 30 VMs per physical host, strictly constrained by host RAM exhaustion rather than CPU overcommit.</div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: VIRTUALIZATION, HYPERVISORS, MACHINE IMAGE & RESOURCES
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: Virtualization Approaches, Hypervisors, Machine Images, VMs &amp; Resource Virtualization</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p2" /> Mark Done</label>
+                <span class="marks-note">Highest Unit 3 Weightage</span>
+              </div>
+            </div>
+
+            <h3>Formal Definition of Virtualization</h3>
+            <p>
+              <strong>System Virtualization:</strong> An architectural abstraction technique that decouples logical computing resources—processors, physical memory frames, block storage devices, and network adapters—from underlying hardware silicon by interposing a software or hardware-assisted control layer (Hypervisor / Virtual Machine Monitor). This layer presents multiple isolated, independently configurable execution contexts (Virtual Machines or Containers) atop one physical host while preserving strict fault, security, and performance isolation among co-resident guests.
+            </p>
+
+            <h3>1. CPU Privilege Rings &amp; The Four Approaches to Virtualization</h3>
+            <p>
+              Traditional x86 processors implement four hardware privilege levels (<code>Ring 0</code> highest kernel privilege down to <code>Ring 3</code> unprivileged user applications). Running an operating system inside a VM poses a challenge because guest OS kernels expect full <code>Ring 0</code> control while the host Hypervisor actually owns physical hardware:
+            </p>
+            <ul>
+              <li><strong>Approach A — Full Virtualization (Dynamic Binary Translation):</strong> The guest OS runs completely unmodified without knowing it is virtualized (for example, legacy VMware ESX pre-VT-x). Because sensitive x86 instructions do not automatically trap when moved out of Ring 0, the hypervisor dynamically scans guest binary instruction streams at runtime and replaces unsafe privileged instructions with safe emulated sequences, adding moderate translation overhead.</li>
+              <li><strong>Approach B — Paravirtualization (Hypercalls):</strong> The guest operating system kernel source code is explicitly modified (such as modified Linux kernels on early Xen) to replace non-virtualizable privileged instructions with explicit API calls known as <strong><code>hypercalls</code></strong> sent straight to the hypervisor. Eliminates binary translation penalties yet prevents running closed unmodified operating systems cleanly.</li>
+              <li><strong>Approach C — Hardware-Assisted Virtualization (<code>Intel VT-x</code> / <code>AMD-V</code> + <code>EPT/NPT</code>):</strong> Modern CPUs introduce a hardware-enforced root operation tier (<code>VMX Root Mode</code> for the Hypervisor and <code>VMX Non-Root Mode</code> for Guest VMs). Unmodified guest OS kernels run safely inside Ring 0 of Non-Root Mode because sensitive hardware operations trigger automatic clean CPU hardware traps (<code>VM-Exit</code>) down to the hypervisor, combined with <strong>Extended Page Tables (EPT)</strong> accelerating memory translation in silicon.</li>
+              <li><strong>Approach D — OS-Level Virtualization (Containerization):</strong> Eliminates hardware emulation and duplicate guest kernels completely. One host OS kernel isolates processes via Linux <strong>Namespaces</strong> (separate PID trees, network stacks, filesystem mounts) and enforces hardware ceilings via <strong>Control Groups (<code>cgroups</code>)</strong>—achieving sub-second startup and near-native performance.</li>
+            </ul>
+
+            <h3>2. Hypervisors: Type-1 (Bare-Metal) vs. Type-2 (Hosted)</h3>
+            <ul>
+              <li><strong>Type-1 Hypervisor (Native / Bare-Metal):</strong> Installs and runs directly atop physical processor hardware without any underlying general-purpose Host OS, scheduling virtual CPU threads and managing physical device drivers directly. Examples: <code>KVM</code> (integrated cleanly into Linux kernel space), <code>Xen</code>, <code>VMware ESXi</code>, <code>Microsoft Hyper-V</code>, and hardware-offloaded <code>AWS Nitro</code>. Preferred universally in production datacenters for minimal attack surface and superior I/O throughput.</li>
+              <li><strong>Type-2 Hypervisor (Hosted):</strong> Installs as a standard application atop a conventional Host Operating System (Windows, macOS, Desktop Linux), delegating physical memory management and device I/O through the Host OS kernel scheduler. Examples: <code>Oracle VirtualBox</code>, <code>VMware Workstation</code>, <code>Parallels</code>. Ideal for local developer sandboxes; unsuitable for high-density multi-tenant production clouds due to extra OS context-switch latency and larger Host OS security footprint.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 215" width="760" height="215" role="img" aria-label="Architectural stacks of Type-1 Bare-Metal Hypervisor, Type-2 Hosted Hypervisor, and OS-Level Containers">
+                <rect x="0" y="0" width="760" height="215" fill="#ffffff"/>
+                <!-- Type 1 -->
+                <rect x="18" y="16" width="228" height="182" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="132" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Type-1 Bare-Metal Hypervisor</text>
+                <rect x="32" y="52" width="94" height="30" rx="4" fill="#ffffff" stroke="#334155"/><text x="79" y="71" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">App A / Libs</text>
+                <rect x="138" y="52" width="94" height="30" rx="4" fill="#ffffff" stroke="#334155"/><text x="185" y="71" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">App B / Libs</text>
+                <rect x="32" y="88" width="94" height="26" rx="4" fill="#f1f5f9" stroke="#475569"/><text x="79" y="105" text-anchor="middle" font-size="8.8" fill="#0f172a">Guest OS (Linux)</text>
+                <rect x="138" y="88" width="94" height="26" rx="4" fill="#f1f5f9" stroke="#475569"/><text x="185" y="105" text-anchor="middle" font-size="8.8" fill="#0f172a">Guest OS (Win)</text>
+                <rect x="32" y="122" width="200" height="30" rx="4" fill="#1d4ed8"/><text x="132" y="141" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Hypervisor (KVM / ESXi / Nitro)</text>
+                <rect x="32" y="160" width="200" height="26" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="132" y="177" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Physical x86/ARM Hardware</text>
+
+                <!-- Type 2 -->
+                <rect x="266" y="16" width="228" height="182" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+                <text x="380" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Type-2 Hosted Hypervisor</text>
+                <rect x="280" y="50" width="94" height="24" rx="4" fill="#ffffff" stroke="#334155"/><text x="327" y="66" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">App A / Libs</text>
+                <rect x="386" y="50" width="94" height="24" rx="4" fill="#ffffff" stroke="#334155"/><text x="433" y="66" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">App B / Libs</text>
+                <rect x="280" y="78" width="94" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/><text x="327" y="93" text-anchor="middle" font-size="8" fill="#0f172a">Guest OS</text>
+                <rect x="386" y="78" width="94" height="22" rx="4" fill="#f1f5f9" stroke="#475569"/><text x="433" y="93" text-anchor="middle" font-size="8" fill="#0f172a">Guest OS</text>
+                <rect x="280" y="106" width="200" height="24" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="380" y="122" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1d4ed8">Hypervisor (VirtualBox)</text>
+                <rect x="280" y="135" width="200" height="22" rx="4" fill="#cbd5e1" stroke="#475569"/><text x="380" y="150" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">Host OS (Windows / macOS)</text>
+                <rect x="280" y="162" width="200" height="24" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="380" y="178" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Physical Hardware</text>
+
+                <!-- OS-Level Containers -->
+                <rect x="514" y="16" width="228" height="182" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="628" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">OS-Level Containers</text>
+                <rect x="528" y="54" width="60" height="58" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="558" y="80" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Pod A</text><text x="558" y="95" text-anchor="middle" font-size="7.8" fill="#475569">App+Bins</text>
+                <rect x="598" y="54" width="60" height="58" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="628" y="80" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Pod B</text><text x="628" y="95" text-anchor="middle" font-size="7.8" fill="#475569">App+Bins</text>
+                <rect x="668" y="54" width="60" height="58" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="698" y="80" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Pod C</text><text x="698" y="95" text-anchor="middle" font-size="7.8" fill="#475569">App+Bins</text>
+                <rect x="528" y="122" width="200" height="30" rx="4" fill="#f1f5f9" stroke="#334155"/><text x="628" y="141" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">Container Engine + Shared Host Kernel</text>
+                <rect x="528" y="160" width="200" height="26" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="628" y="177" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Physical Hardware (Zero Guest OS)</text>
+              </svg>
+              <div class="diagram-caption">Fig 2.1: Structural layer comparison across Type-1 Bare-Metal Hypervisors, Type-2 Hosted Hypervisors, and shared-kernel OS Containers.</div>
+            </div>
+
+            <h3>3. Machine Images, Virtual Machines &amp; Four-Pillar Resource Virtualization</h3>
+            <ul>
+              <li><strong>Machine Image:</strong> An immutable, read-only golden blueprint file (for example, AWS <code>AMI</code>, OpenStack <code>qcow2</code>, Azure <code>VHD</code>) containing a bootable root filesystem, OS kernel, hardened security packages, and initialization hooks (<code>cloud-init</code>). Cloning identical VMs rapidly from pre-baked golden images guarantees reproducible deployments across auto-scaling groups.</li>
+              <li><strong>Virtual Machine (VM) &amp; Live Migration:</strong> An encapsulated software computer instantiated from a Machine Image running isolated CPU, memory, and I/O devices. Through <strong>Pre-Copy Live Migration</strong>, hypervisors copy all active VM RAM pages to a destination host while the VM continues running, iteratively transfer only newly dirtied pages over high-speed links, execute a brief stop-and-copy freeze pause (&lt;1 sec), and seamlessly resume execution on the target host without dropping client TCP sessions!</li>
+              <li><strong>Resource Virtualization Across Core Subsystems:</strong>
+                <ol>
+                  <li><strong>CPU Virtualization:</strong> Time-slicing physical cores across guest virtual CPUs (<code>vCPUs</code>), preventing monopolization via proportional fair scheduling and hardware traps.</li>
+                  <li><strong>Memory Virtualization:</strong> Maintaining two-tier address mapping—Guest Virtual Address (<code>GVA</code>) &rarr; Guest Physical Address (<code>GPA</code>) &rarr; Host Physical Address (<code>HPA</code>)—accelerated natively by hardware Extended Page Tables (<code>EPT</code>/<code>NPT</code>), alongside dynamic <strong>Memory Ballooning</strong> reclaiming unused guest memory back to busy sibling VMs.</li>
+                  <li><strong>Storage Virtualization:</strong> Pooling disparate physical drives into logical virtual volumes supporting thin provisioning, instant copy-on-write snapshots, and live disk resizing.</li>
+                  <li><strong>Network Virtualization:</strong> Creating Virtual NICs (<code>vNICs</code>) plugged into software-defined Virtual Switches (<code>Open vSwitch</code>) encapsulated via <code>VLAN</code> or <code>VXLAN</code> overlays so separate customer VPCs share physical switches cleanly even with overlapping private IP spaces like <code>10.0.0.0/16</code>!</li>
+                </ol>
+              </li>
+            </ul>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E2.1 — Pre-Copy Live VM Migration Transfer &amp; Freeze Pause Time</summary>
+              <p><strong>Given Problem:</strong> A cloud provider performs maintenance on Host A by live-migrating an active <code>32 GB</code> RAM virtual machine (decimal: <code>32 &times; 10&sup9; bytes</code>) onto Host B across a <code>10 Gbps</code> datacenter interconnect operating at <code>80%</code> effective efficiency. After the bulk copy pass completes, residual continuously dirtied memory shrinks to <code>250 MB</code> (<code>0.25 GB</code>) before cutover. Calculate: (a) Effective transfer speed in GB/s, (b) Initial bulk RAM transfer duration, and (c) Final stop-and-copy freeze downtime in milliseconds.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Effective Bandwidth Conversion:</strong> <code>10 Gbps &times; 0.80 = 8 Gbps</code>. Converting bits to bytes (divide by 8): <code>8 Gbps / 8 = 1.0 GB/second</code>.</span>
+                <span class="step-line"><strong>Step 2 — Initial Bulk Transfer Time:</strong> <code>32 GB / 1.0 GB/s = 32.0 seconds</code> (VM continues serving live traffic throughout!).</span>
+                <span class="step-line"><strong>Step 3 — Final Stop-and-Copy Freeze Downtime:</strong> Pause VM briefly to copy final dirty threshold <code>0.25 GB</code>:</span>
+                <span class="step-line"><code>Freeze = 0.25 GB / 1.0 GB/s = 0.25 seconds = 250 milliseconds</code>!</span>
+                <span class="step-line"><strong>Verification:</strong> Check bits directly: <code>0.25 GB = 2 &times; 10&sup9; bits</code>; <code>(2 &times; 10&sup9;) / (8 &times; 10&sup9; bps) = 0.25 s = 250 ms</code>.</span>
+              </div>
+              <div class="final-ans">Result: Bulk background copy finishes in 32 seconds with zero outage, and final cutover freeze pauses client packets for only 250 ms!</div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: PROVISIONING SERVERS, STORAGE, NETWORK & VMs
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: Provisioning Servers, Storage, Network and Virtual Machines</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p3" /> Mark Done</label>
+                <span class="marks-note">10 Marks Weightage</span>
+              </div>
+            </div>
+
+            <h3>Formal Definition &amp; Provisioning Modes</h3>
+            <p>
+              <strong>Cloud Resource Provisioning:</strong> The automated allocation, configuration, binding, and lifecycle initialization of physical bare-metal servers, virtual machines, persistent storage LUNs/buckets, and software-defined network topologies in response to consumer requests. Cloud platforms implement provisioning along three operational tiers: <strong>Static Pre-Provisioning</strong> (manual fixed launch for predictable steady loads), <strong>Dynamic Reactive Auto-Provisioning</strong> (threshold-triggered scaling from CPU/RAM/queue telemetry), and <strong>Declarative Infrastructure as Code (IaC)</strong> (idempotent provisioning pipelines such as Terraform or CloudFormation compiling declarative templates cleanly via dependency graphs).
+            </p>
+
+            <h3>1. Step-by-Step Provisioning Workflows Across Subsystems</h3>
+            <ol>
+              <li><strong>Provisioning Bare-Metal &amp; Compute Servers:</strong> Hardware discovery via IPMI/PXE network boot &rarr; BIOS firmware verification &rarr; automated OS/hypervisor image flash onto bare-metal blades &rarr; joining cluster scheduler capacity pools.</li>
+              <li><strong>Provisioning Virtual Machines (VMs):</strong> Consumer specifies Machine Image (<code>AMI</code>/<code>qcow2</code>), VM Flavor (<code>vCPU</code>/<code>RAM</code>), SSH public key, and initialization script &rarr; Placement Engine verifies IAM quotas and host RAM/anti-affinity &rarr; Hypervisor creates fast Copy-on-Write (CoW) disk clone from the golden image &rarr; attaches <code>vNIC</code> onto virtual switch &rarr; boots OS executing <code>cloud-init</code> reading user metadata from <code>169.254.169.254</code>!</li>
+              <li><strong>Provisioning Cloud Storage (Thick vs. Thin Allocation):</strong>
+                <ul>
+                  <li><strong>Thick Provisioning:</strong> Immediately reserves and commits 100% of requested physical storage blocks up front on disk (either Lazy Zeroed or Eager Zeroed), guaranteeing deterministic performance without oversubscription risk while wasting unused allocated space.</li>
+                  <li><strong>Thin Provisioning:</strong> Presents an arbitrarily large virtual volume size (e.g., <code>3 TB</code> LUN) to the VM while allocating physical storage blocks strictly on demand as actual data writes occur. Permits over-subscription across tenants while requiring strict 70–80% pool utilization alarms!</li>
+                </ul>
+              </li>
+              <li><strong>Provisioning Software-Defined Virtual Networks (<code>VPC</code>):</strong> Allocate private IPv4 CIDR block (such as <code>10.0.0.0/16</code>) &rarr; slice into Public Subnets (routed via Internet Gateway) and Private Subnets (database/internal workers routed outbound strictly via NAT Gateway) &rarr; attach Stateful <strong>Security Groups</strong> (allow return traffic automatically) + Stateless <strong>Network ACLs</strong> &rarr; bind Elastic Public IPs and Load Balancers.</li>
+            </ol>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 190" width="760" height="190" role="img" aria-label="Automated Cloud Provisioning Pipeline across Network VPC, Storage LUN, Scheduler Placement, and cloud-init Boot">
+                <rect x="0" y="0" width="760" height="190" fill="#ffffff"/>
+                <rect x="16" y="24" width="122" height="72" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="77" y="48" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">1. IaC / API Call</text>
+                <text x="77" y="66" text-anchor="middle" font-size="8.8" fill="#0f172a">Flavor, Image,</text>
+                <text x="77" y="80" text-anchor="middle" font-size="8.8" fill="#0f172a">Quota &amp; IAM Auth</text>
+
+                <line x1="138" y1="60" x2="158" y2="60" stroke="#1d4ed8" stroke-width="1.8"/>
+                <rect x="160" y="24" width="126" height="72" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+                <text x="223" y="48" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">2. VPC &amp; SG Bind</text>
+                <text x="223" y="66" text-anchor="middle" font-size="8.8" fill="#475569">CIDR, vNIC, VXLAN,</text>
+                <text x="223" y="80" text-anchor="middle" font-size="8.8" fill="#475569">Firewall Port Rules</text>
+
+                <line x1="286" y1="60" x2="306" y2="60" stroke="#475569" stroke-width="1.6"/>
+                <rect x="308" y="24" width="132" height="72" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+                <text x="374" y="48" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">3. Placement Pick</text>
+                <text x="374" y="66" text-anchor="middle" font-size="8.8" fill="#475569">Filter Host RAM,</text>
+                <text x="374" y="80" text-anchor="middle" font-size="8.8" fill="#475569">vCPU &amp; AZ Balance</text>
+
+                <line x1="440" y1="60" x2="460" y2="60" stroke="#475569" stroke-width="1.6"/>
+                <rect x="462" y="24" width="132" height="72" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+                <text x="528" y="48" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">4. Storage Clone</text>
+                <text x="528" y="66" text-anchor="middle" font-size="8.8" fill="#475569">CoW Golden Image</text>
+                <text x="528" y="80" text-anchor="middle" font-size="8.8" fill="#475569">+ Thin Block Disk</text>
+
+                <line x1="594" y1="60" x2="614" y2="60" stroke="#1d4ed8" stroke-width="1.8"/>
+                <rect x="616" y="24" width="128" height="72" rx="6" fill="#1d4ed8"/>
+                <text x="680" y="48" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">5. cloud-init</text>
+                <text x="680" y="66" text-anchor="middle" font-size="8.8" fill="#dbeafe">SSH Keys, UserData</text>
+                <text x="680" y="80" text-anchor="middle" font-size="8.8" fill="#dbeafe">&rarr; Running State</text>
+
+                <rect x="16" y="116" width="728" height="54" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+                <text x="380" y="139" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Elastic Auto-Scaling Provisioning Triggers</text>
+                <text x="380" y="157" text-anchor="middle" font-size="9.5" fill="#334155">Reactive (CPU &gt; 75% / Queue Depth) &bull; Scheduled (Fixed Calendar Spikes) &bull; Predictive (ML Traffic Forecasting)</text>
+              </svg>
+              <div class="diagram-caption">Fig 3.1: Automated VM and network provisioning orchestrates VPC binding, CoW disk cloning, and cloud-init execution in seconds.</div>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E3.1 — Thin Provisioning Overcommit Ratio &amp; Pool Exhaustion Risk</summary>
+              <p><strong>Given Problem:</strong> A cloud storage cluster has <code>20 TB</code> of actual physical NVMe capacity. Storage administrators assign <code>12</code> application teams a virtual Thin-Provisioned Block LUN of <code>3 TB</code> each. Initially (Phase A), actual written usage averages <code>40%</code> per department. Six months later (Phase B), active database growth pushes average actual usage to <code>60%</code> per department. Compute: (a) Total nominal virtual storage allocated, (b) Oversubscription percentage, (c) Phase A physical utilization %, and (d) Phase B utilization &amp; physical capacity shortfall.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Nominal Allocated Capacity &amp; Oversubscription:</strong></span>
+                <span class="step-line">Total Nominal = <code>12 teams &times; 3 TB = 36 TB</code>.</span>
+                <span class="step-line">Oversubscription Ratio = <code>(36 TB / 20 TB) &times; 100 = 180%</code>.</span>
+                <span class="step-line"><strong>Step 2 — Phase A Usage (40% written):</strong> Each team holds <code>3 &times; 0.40 = 1.2 TB</code>; Total Used = <code>12 &times; 1.2 = 14.4 TB</code>.</span>
+                <span class="step-line">Physical Utilization = <code>(14.4 / 20) &times; 100 = 72.0%</code> (Safe operating headroom = 5.6 TB left).</span>
+                <span class="step-line"><strong>Step 3 — Phase B Surge (60% written):</strong> Total Used = <code>12 &times; (3 &times; 0.60) = 12 &times; 1.8 = 21.6 TB</code>!</span>
+                <span class="step-line">Because <code>21.6 TB &gt; 20 TB</code> physical disk, pool hits 100% exhaustion with a <strong><code>+1.6 TB</code> capacity deficit</strong>—forcing emergency VM write stalls unless threshold alerts triggered disk expansion at 80% (16 TB).</span>
+              </div>
+              <div class="final-ans">Result: 180% oversubscription operates safely at 72% pool utilization during Phase A yet triggers a critical +1.6 TB physical shortfall in Phase B without automated disk expansion.</div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: DATA STORAGE IN CLOUD COMPUTING & STORAGE AS A SERVICE
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: Data Storage in Cloud Computing &amp; Storage as a Service (STaaS)</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p4" /> Mark Done</label>
+                <span class="marks-note">High-Frequency 10M Topic</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions: Cloud Data Storage &amp; STaaS</h3>
+            <p>
+              <strong>Cloud Data Storage &amp; Storage as a Service (STaaS):</strong> A virtualized, multi-tenant infrastructure service model exposing scalable, fault-tolerant persistent data repositories over local virtualization fabrics or public networks billed strictly by stored volume capacity (GB-months), operation request counts (<code>PUT/GET</code>), and I/O throughput tiers. Storage Clouds decouple durability guarantees—typically achieving 99.999999999% ("eleven nines") durability via multi-zone replication or erasure coding—from physical drive lifetimes transparently.
+            </p>
+
+            <h3>1. Three Foundational Cloud Storage Architectures Compared</h3>
+            <ol>
+              <li><strong>Block Storage (<code>EBS</code>, <code>Azure Managed Disks</code>, <code>Persistent Disk</code>):</strong>
+                <ul>
+                  <li>Splits raw disks into uniform fixed-byte blocks (such as 512 B or 4 KB sectors) attached to a VM via high-speed fabric (<code>iSCSI</code> / <code>NVMe-oF</code>). Operating systems format raw block devices with <code>ext4</code>, <code>XFS</code>, or <code>NTFS</code>.</li>
+                  <li><strong>Strengths &amp; Limits:</strong> Sub-millisecond latency allowing instant random byte overwrites—mandatory for transactional ACID databases and boot root partitions—yet typically attaches strictly to one VM at a time (<code>ReadWriteOnce</code>) and has capped provisioned volume sizes.</li>
+                </ul>
+              </li>
+              <li><strong>File Storage (<code>Amazon EFS</code>, <code>Azure Files</code>, <code>Cloud Filestore</code>):</strong>
+                <ul>
+                  <li>Presents an organized hierarchical folder/file directory tree accessed concurrently across hundreds of compute instances via standard network file-system protocols (<code>NFSv4</code>, <code>SMB</code>).</li>
+                  <li><strong>Strengths &amp; Limits:</strong> POSIX lock semantics and native <code>ReadWriteMany</code> sharing for legacy CMS clusters or home directories, though metadata tree locking scales more slowly across massive unstructured datasets than flat object stores.</li>
+                </ul>
+              </li>
+              <li><strong>Object Storage (<code>Amazon S3</code>, <code>Azure Blob</code>, <code>Google Cloud Storage</code>):</strong>
+                <ul>
+                  <li>Eliminates POSIX folders completely in favor of a flat namespace storing self-contained immutable <strong>Objects</strong> consisting of: (1) Binary payload data, (2) Rich key-value metadata, and (3) Globally unique Object Key URI accessed cleanly over stateless HTTP/REST (<code>PUT</code>, <code>GET</code>, <code>DELETE</code>).</li>
+                  <li><strong>Strengths &amp; Limits:</strong> Virtually unlimited exabyte capacity, native multi-AZ 11-nines durability, and automated cost-saving <strong>Lifecycle Storage Classes</strong> (<code>Hot Standard &rarr; Infrequent Access &rarr; Cold Glacier/Archive</code>), though objects cannot be modified in place at a single byte offset (must overwrite the full object).</li>
+                </ul>
+              </li>
+            </ol>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 205" width="760" height="205" role="img" aria-label="Three Cloud Storage Architectures: Block Storage, Shared File System, and Multi-AZ Object Storage">
+                <rect x="0" y="0" width="760" height="205" fill="#ffffff"/>
+                <!-- Block -->
+                <rect x="16" y="16" width="228" height="172" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="130" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">1. Block Storage (SAN)</text>
+                <rect x="44" y="54" width="172" height="30" rx="5" fill="#ffffff" stroke="#475569"/>
+                <text x="130" y="73" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Single VM (OS + DB Engine)</text>
+                <line x1="130" y1="84" x2="130" y2="108" stroke="#1d4ed8" stroke-width="1.8"/>
+                <rect x="34" y="108" width="192" height="36" rx="5" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="130" y="129" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4ed8">4KB Blocks via NVMe-oF / iSCSI</text>
+                <text x="130" y="164" text-anchor="middle" font-size="8.5" fill="#475569">Sub-ms Random Writes | RWO</text>
+
+                <!-- File -->
+                <rect x="264" y="16" width="228" height="172" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="378" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">2. File Storage (NAS)</text>
+                <rect x="282" y="54" width="84" height="30" rx="4" fill="#ffffff" stroke="#475569"/><text x="324" y="73" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">VM 1</text>
+                <rect x="390" y="54" width="84" height="30" rx="4" fill="#ffffff" stroke="#475569"/><text x="432" y="73" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">VM 2</text>
+                <line x1="324" y1="84" x2="365" y2="108" stroke="#475569" stroke-width="1.5"/>
+                <line x1="432" y1="84" x2="391" y2="108" stroke="#475569" stroke-width="1.5"/>
+                <rect x="282" y="108" width="192" height="36" rx="5" fill="#f1f5f9" stroke="#334155"/>
+                <text x="378" y="129" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Shared POSIX Tree (NFS / SMB)</text>
+                <text x="378" y="164" text-anchor="middle" font-size="8.5" fill="#475569">Multi-Node Concurrent Mount | RWX</text>
+
+                <!-- Object -->
+                <rect x="512" y="16" width="232" height="172" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="628" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">3. Object Storage (STaaS)</text>
+                <rect x="530" y="54" width="196" height="30" rx="5" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="628" y="73" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Stateless HTTPS REST (PUT/GET Key)</text>
+                <line x1="628" y1="84" x2="628" y2="108" stroke="#1d4ed8" stroke-width="1.8"/>
+                <rect x="530" y="108" width="196" height="36" rx="5" fill="#1d4ed8"/>
+                <text x="628" y="129" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">Flat Blob + Erasure Coding (AZ 1-3)</text>
+                <text x="628" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Exabyte Scale | 11-Nines Durability</text>
+              </svg>
+              <div class="diagram-caption">Fig 4.1: Choosing Block, File, or Object Cloud Storage matches access protocol, concurrency sharing, and latency vs. scale requirements.</div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Feature</th><th>Block Storage</th><th>File Storage</th><th>Object Storage</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Logical Unit</strong></td><td>Fixed raw byte blocks (no hierarchy)</td><td>Directory folder tree + files</td><td>Flat Key + Binary Blob + Metadata</td></tr>
+                  <tr><td><strong>Protocol Interface</strong></td><td>iSCSI, NVMe-oF, Hypervisor virtual SCSI</td><td>NFS, SMB / CIFS</td><td>HTTPS REST APIs (PUT / GET / DELETE)</td></tr>
+                  <tr><td><strong>Sharing Concurrency</strong></td><td>Usually 1 VM attached (<code>ReadWriteOnce</code>)</td><td>100s of VMs concurrently (<code>ReadWriteMany</code>)</td><td>Unbounded web clients worldwide</td></tr>
+                  <tr><td><strong>In-Place Byte Edits</strong></td><td>Yes (updates 4KB sectors instantly)</td><td>Yes (random file seek edits)</td><td>No (overwrites full object / new version)</td></tr>
+                  <tr><td><strong>Ideal Use Cases</strong></td><td>VM Boot Drives, PostgreSQL/MySQL OLTP DBs</td><td>Shared Web CMS assets, ML training home dirs</td><td>Videos, Backups, Data Lakes (Parquet), SPA sites</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>2. Data Protection: 3&times; Replication vs. Reed-Solomon Erasure Coding</h3>
+            <ul>
+              <li><strong>Triple-Copy Replication (<code>3&times;</code>):</strong> Saves three complete copies across three independent failure zones (<code>200%</code> storage overhead). Offers simplest zero-compute read recovery for hot low-latency block volumes.</li>
+              <li><strong>Reed-Solomon Erasure Coding (<code>k, m</code>):</strong> Splits an object mathematically into <code>k</code> equal data shards and computes <code>m</code> redundant parity shards, distributing all <code>k + m</code> shards across separate drives/zones. Can reconstruct original data cleanly even if ANY <code>m</code> drives fail simultaneously—cutting raw storage overhead dramatically!</li>
+            </ul>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E4.1 — Comparing Physical Disk Overhead: 3&times; Replication vs. (10, 4) Erasure Coding for 1 PB</summary>
+              <p><strong>Given:</strong> A cloud provider stores <code>1 PB</code> (<code>1,000 TB</code>) of customer object data. Compare total raw physical hard-drive capacity consumed under (a) Triple Replication (<code>3&times;</code>) vs. (b) Reed-Solomon Erasure Coding with <code>k = 10</code> data shards and <code>m = 4</code> parity shards.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Triple Replication Disk Footprint:</strong> Every 1 TB stored needs 3 physical copies:</span>
+                <span class="step-line">Raw Physical Disk = <code>1,000 TB &times; 3 = 3,000 TB</code> (<code>200%</code> parity overhead). Tolerates up to 2 simultaneous copy failures.</span>
+                <span class="step-line"><strong>Step 2 — Erasure Coding <code>(10, 4)</code> Multiplier:</strong> Total chunks per stripe = <code>k + m = 10 + 4 = 14 chunks</code> storing <code>10</code> parts user data.</span>
+                <span class="step-line">Storage Amplification Factor = <code>(10 + 4) / 10 = 1.40&times;</code> (only <code>40%</code> parity overhead!).</span>
+                <span class="step-line">Raw Physical Disk = <code>1,000 TB &times; 1.40 = 1,400 TB</code>, while STILL tolerating up to <code>m = 4</code> simultaneous drive failures!</span>
+                <span class="step-line"><strong>Step 3 — Net Disk Capacity Saved:</strong> <code>3,000 TB &minus; 1,400 TB = 1,600 TB saved</code> &rarr; <code>(1,600 / 3,000) &times; 100 = 53.33%</code> less raw physical disk required!</span>
+              </div>
+              <div class="final-ans">Result: Erasure coding (10, 4) reduces physical disk footprint from 3,000 TB down to 1,400 TB (53.33% hardware reduction) while improving fault tolerance from 2 to 4 lost disks!</div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: CASE STUDY OF CLOUD COMPUTE AND STORAGE PROVIDERS
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: Case Study of Cloud Compute and Storage Providers (AWS, GCP &amp; Azure)</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p5" /> Mark Done</label>
+                <span class="marks-note">Architectural Case Study</span>
+              </div>
+            </div>
+
+            <h3>1. Case Study A — Amazon Web Services (EC2, Nitro Hypervisor, EBS &amp; S3)</h3>
+            <ul>
+              <li><strong>Compute Architecture (<code>EC2</code> + <code>AWS Nitro System</code>):</strong> Traditionally, Type-1 hypervisors spent 10–15% of host server CPU running virtual network switches, EBS storage encryption, and hypervisor management. AWS shifted those functions off main x86/ARM CPUs onto dedicated PCIe Nitro hardware ASIC cards paired with a super-minimal stripped hypervisor—unlocking near-100% bare-metal compute and RAM delivery to EC2 guests!</li>
+              <li><strong>EC2 Purchasing Tiers:</strong> <strong>On-Demand</strong> (flexible per-second billing), <strong>Savings Plans / Reserved Instances</strong> (up to ~72% discount for 1–3 year steady commitments), and <strong>Spot Instances</strong> (bidding unused surplus datacenter capacity at up to 90% discount, reclaimable with a 2-minute interruption notice for stateless/batch workers).</li>
+              <li><strong>Storage Architecture (<code>EBS</code> &amp; <code>S3</code>):</strong> <code>EBS gp3</code> decouples provisioned baseline IOPS (3,000 default) and throughput (125 MB/s) independently from disk GB capacity, while <code>io2 Block Express</code> targets extreme OLTP workloads. <code>Amazon S3</code> combines flat buckets across &ge;3 AZs with <strong>S3 Lifecycle Policies</strong> and <strong>Intelligent-Tiering</strong> transitioning aging objects smoothly into <code>S3 Standard-IA</code> and <code>Glacier Deep Archive</code>.</li>
+            </ul>
+
+            <h3>2. Case Study B — Google Cloud Platform (Compute Engine, Live Migration, PD &amp; GCS)</h3>
+            <ul>
+              <li><strong>Compute Architecture (<code>GCE</code> + <code>Transparent Live Migration</code>):</strong> Built over Google's customized KVM hypervisor stack, Compute Engine supports non-disruptive host maintenance by transparently live-migrating active VMs across physical hosts without customer reboots. Custom Machine Shapes allow picking exact arbitrary ratios (such as <code>6 vCPU + 26 GB RAM</code>) instead of forced predefined steps, paired with automatic Sustained Use Discounts and Spot VMs.</li>
+              <li><strong>Storage Architecture (<code>Persistent Disk</code> &amp; <code>Cloud Storage</code>):</strong> Regional Persistent Disks replicate synchronously across two AZs simultaneously for seamless regional HA. Google Cloud Storage (<code>GCS</code>) exposes unified API behavior across four classes (<code>Standard</code>, <code>Nearline</code> 30-day min, <code>Coldline</code> 90-day min, <code>Archive</code> 365-day min) inside one uniform global URL structure.</li>
+            </ul>
+
+            <h3>3. Case Study C — Microsoft Azure (Azure VMs, Hyper-V, Managed Disks &amp; Azure Blob)</h3>
+            <ul>
+              <li><strong>Compute Architecture (<code>Azure VMs</code> + <code>Availability Sets</code>):</strong> Uses customized Microsoft Hyper-V virtualization; in regions without full AZs or inside single-zone HA groups, Availability Sets distribute VMs automatically across separate hardware racks (<strong>Fault Domains</strong> sharing power/network) and rolling patching groups (<strong>Update Domains</strong>) guaranteeing at least one slice stays live during host upgrades.</li>
+              <li><strong>Storage Architecture (<code>Managed Disks</code> &amp; <code>Azure Blob</code>):</strong> Offers Ultra Disks (dynamically tunable IOPS/MBps while running without detach!), Premium SSDs, and Ephemeral OS Disks stored directly on local host cache for ultra-fast stateless scale-set resets; Azure Blob exposes Hot, Cool, Cold, and Archive tiers backed by LRS (3&times; local) and ZRS (multi-AZ) redundancy policies.</li>
+            </ul>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>IaaS Capability</th><th>AWS Compute &amp; Storage</th><th>GCP Compute &amp; Storage</th><th>Azure Compute &amp; Storage</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Hypervisor / Host Engine</strong></td><td>AWS Nitro (Hardware-Offloaded KVM)</td><td>Hardened KVM + Host Live Migration</td><td>Azure Customized Hyper-V</td></tr>
+                  <tr><td><strong>Preemptible / Surplus Compute</strong></td><td>EC2 Spot Instances (2-min warning)</td><td>GCP Spot VMs (30-sec preemption)</td><td>Azure Spot VMs (30-sec eviction)</td></tr>
+                  <tr><td><strong>High-Performance Block</strong></td><td>EBS <code>gp3</code> &amp; <code>io2 Block Express</code></td><td>Hyperdisk Extreme &amp; Regional PD</td><td>Managed Premium SSD v2 &amp; Ultra Disk</td></tr>
+                  <tr><td><strong>Object Storage Archive</strong></td><td>S3 Glacier Instant / Flexible / Deep</td><td>GCS Nearline / Coldline / Archive</td><td>Blob Cool / Cold / Archive Tier</td></tr>
+                  <tr><td><strong>Distinguishing Trait</strong></td><td>Bare-metal Nitro ASIC &amp; decoupled <code>gp3</code></td><td>Rebootless Live Migration &amp; custom shapes</td><td>Fault/Update Domains &amp; Ultra dynamic IOPS</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Case &amp; Numerical E5.1 — Optimizing Compute + Multi-Tier Storage for an EdTech Video Platform</summary>
+              <p><strong>Given Scenario:</strong> An EdTech firm hosts 10 continuous transcoding worker VMs on <code>On-Demand</code> pricing at <code>USD 0.10/hr</code> for <code>720 hours/month</code>, alongside <code>100 TB</code> (<code>100,000 GB</code>) of aging recorded semester lectures sitting unproductively inside Hot Standard Object Storage (<code>USD 0.023/GB-month</code>).<br />
+              <strong>Optimization Applied:</strong> Retain 3 On-Demand base VMs while converting 7 stateless batch transcode workers to <code>Spot Instances</code> (<code>70% discount = USD 0.03/hr</code>), and apply an Object Lifecycle Rule shifting the <code>100,000 GB</code> cold lectures to Archive Tier (<code>USD 0.004/GB-month</code>).</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Original Compute Monthly Cost:</strong> <code>10 &times; 0.10 &times; 720 = USD 720.00/month</code>.</span>
+                <span class="step-line"><strong>Step 2 — Spot-Hybrid Compute Monthly Cost:</strong> <code>(3 &times; 0.10 &times; 720) + (7 &times; 0.03 &times; 720) = 216.00 + 151.20 = USD 367.20/month</code>.</span>
+                <span class="step-line">Compute Savings = <code>(720.00 &minus; 367.20) / 720.00 &times; 100 = 49.0% compute reduction</code>!</span>
+                <span class="step-line"><strong>Step 3 — Storage Archive Lifecycle Savings:</strong> Old = <code>100,000 &times; 0.023 = USD 2,300/mo</code>; New = <code>100,000 &times; 0.004 = USD 400/mo</code> &rarr; saves <code>USD 1,900/month</code>!</span>
+                <span class="step-line"><strong>Total Combined Monthly Savings:</strong> <code>(720 &minus; 367.20) + 1,900 = 352.80 + 1,900 = USD 2,252.80/month</code> saved without sacrificing core reliability.</span>
+              </div>
+              <div class="final-ans">Result: Hybrid Spot compute saves 49% (USD 352.80/mo) and Archive Object Tiering saves USD 1,900/mo—cutting monthly IaaS spend by USD 2,252.80!</div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: PRINTABLE REVISION CHEAT SHEET
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: Unit 3 Printable Revision Summary &amp; Quick Matrix</span>
+              <div class="title-meta"><span class="marks-note">10-Minute Revision</span></div>
+            </div>
+
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>IaaS Compute &amp; Storage</h4>
+                <ul>
+                  <li>Compute Cloud: API &rarr; Placement Scheduler &rarr; Metadata (<code>169.254.169.254</code>) &rarr; Hypervisor Host Pool.</li>
+                  <li>Storage Cloud: REST/iSCSI/NFS frontends &rarr; Consistent Hash/Metadata &rarr; Replicated/EC Pools.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Virtualization Approaches</h4>
+                <ul>
+                  <li>Full Virt (Binary Translation) &bull; Para-Virt (<code>hypercalls</code>) &bull; HW-Assisted (<code>VT-x/AMD-V + EPT</code>) &bull; OS Containers (shared kernel).</li>
+                  <li>Type-1 Bare-Metal (KVM/ESXi/Nitro) vs Type-2 Hosted (VirtualBox).</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>VMs, Images &amp; Migration</h4>
+                <ul>
+                  <li>Machine Image: immutable golden blueprint (<code>AMI/qcow2/VHD</code>).</li>
+                  <li>Pre-Copy Live Migration: copy bulk RAM live &rarr; iterate dirty pages &rarr; brief ms stop-and-copy.</li>
+                  <li>GVA &rarr; GPA &rarr; HPA via hardware EPT + Memory Ballooning.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Provisioning Subsystems</h4>
+                <ul>
+                  <li>IaC (Terraform), CoW cloning, <code>cloud-init</code> startup configs.</li>
+                  <li>Thick vs Thin Storage: Thin oversubscribes physical capacity cleanly until threshold hits 80%+.</li>
+                  <li>VPC CIDR, IGW/NAT, Stateful SGs vs Stateless NACLs.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Cloud Storage (STaaS)</h4>
+                <ul>
+                  <li><strong>Block:</strong> Sub-ms raw sectors, single VM, SQL OLTP.</li>
+                  <li><strong>File:</strong> POSIX directory over NFS/SMB, multi-VM mount.</li>
+                  <li><strong>Object:</strong> Flat URI REST blob, 11-nines, Archive tiers.</li>
+                  <li>Erasure Coding <code>(k,m)</code> drops overhead from 200% down to <code>m/k</code>!</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>AWS / GCP / Azure Case</h4>
+                <ul>
+                  <li>AWS: Nitro ASIC, EC2 Spot, EBS <code>gp3</code>, S3 Glacier.</li>
+                  <li>GCP: Rebootless KVM live migration, Custom shapes, GCS.</li>
+                  <li>Azure: Fault/Update Domains, Ultra Disk, Blob tiers.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: PRACTICE PROBLEMS (HIDDEN ANSWERS)
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Quantitative &amp; Analytical Practice Problems</span>
+              <div class="title-meta"><span class="marks-note">6 Practice Problems</span></div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P1 (Host Overcommit Capacity):</strong> A physical host has <code>48 pCPUs</code> and <code>384 GB</code> usable RAM. Cloud policy allows <code>4:1</code> vCPU overcommit. Each guest VM requires <code>4 vCPUs</code> and <code>12 GB RAM</code>. Compute max CPU-bound VMs, max RAM-bound VMs, and final max host VM capacity.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u3-pa1" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u3-pa1">
+                CPU capacity = <code>floor((48 &times; 4) / 4) = 48 VMs</code>.<br />
+                RAM capacity = <code>floor(384 / 12) = 32 VMs</code>.<br />
+                Final max capacity = <code>min(48, 32) = <strong>32 VMs</strong></code> (RAM-constrained).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P2 (Live VM Migration Transfer &amp; Pause):</strong> A <code>16 GB</code> RAM VM migrates live over a <code>4 Gbps</code> effective link (<code>0.5 GB/s</code>). If residual dirty memory shrinks to <code>150 MB</code> (<code>0.15 GB</code>) right before cutover, compute initial bulk transfer time (seconds) and final stop-and-copy freeze pause (milliseconds).<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u3-pa2" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u3-pa2">
+                Bulk pass = <code>16 GB / 0.5 GB/s = <strong>32 seconds</strong></code>.<br />
+                Final cutover pause = <code>0.15 GB / 0.5 GB/s = 0.30 seconds = <strong>300 milliseconds</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P3 (Thin Provisioning Saturation Check):</strong> A <code>50 TB</code> SAN disk pool supplies <code>10</code> tenant projects each provisioned with an <code>8 TB</code> Thin Block LUN. Currently, actual data written averages <code>50%</code> per LUN. Compute nominal oversubscription percentage (%) and actual physical pool utilization (%).<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u3-pa3" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u3-pa3">
+                Nominal = <code>10 &times; 8 TB = 80 TB</code> &rarr; Oversubscription = <code>(80 / 50) &times; 100 = <strong>160%</strong></code>.<br />
+                Actual Written = <code>10 &times; (8 &times; 0.50) = 40 TB</code> &rarr; Pool Fill = <code>(40 / 50) &times; 100 = <strong>80%</strong></code> (10 TB physical space left).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P4 (Erasure Coding Raw Disk Footprint):</strong> Storing <code>500 TB</code> of scientific datasets uses Reed-Solomon Erasure Coding <code>(k = 8 data, m = 4 parity)</code> instead of Triple Replication (<code>3&times;</code>). Compute total raw disk needed under both methods and total TB saved.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u3-pa4" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u3-pa4">
+                3&times; Replication = <code>500 &times; 3 = <strong>1,500 TB</strong></code>.<br />
+                Erasure Coding (8,4) = <code>500 &times; (12 / 8) = 500 &times; 1.5 = <strong>750 TB</strong></code> (50% overhead).<br />
+                Disk Saved = <code>1,500 &minus; 750 = <strong>750 TB</strong></code> (50% hardware reduction while surviving up to 4 lost disks!).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P5 (Spot Instance Savings Calculation):</strong> A fault-tolerant simulation cluster runs 20 instances for 720 hours/month at On-Demand <code>USD 0.20/hr</code>. Switching entirely to interruptible Spot Instances at an <code>80%</code> discount drops pricing to <code>USD 0.04/hr</code>. Calculate monthly cost before and after plus net savings.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u3-pa5" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u3-pa5">
+                On-Demand = <code>20 &times; 720 &times; 0.20 = <strong>USD 2,880.00/mo</strong></code>.<br />
+                Spot Compute = <code>20 &times; 720 &times; 0.04 = <strong>USD 576.00/mo</strong></code>.<br />
+                Net Savings = <code>2,880 &minus; 576 = <strong>USD 2,304.00/month</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P6 (Storage Selection Triage):</strong> Pick the single optimal Cloud Storage type (Block, File, or Object) for: (a) High-TPS PostgreSQL OLTP database, (b) 100 stateless web servers sharing uploaded corporate PDF templates concurrently over POSIX folders, and (c) Storing 2 billion static user photos with automated 90-day archival.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="cc-u3-pa6" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="cc-u3-pa6">
+                (a) <strong>Block Storage</strong> (EBS gp3/io2) for sub-ms random I/O writes;<br />
+                (b) <strong>File Storage</strong> (EFS/Azure Files NFS) for concurrent shared POSIX directory mounts;<br />
+                (c) <strong>Object Storage</strong> (S3/Blob/GCS) for unbounded key-value blobs with lifecycle archival rules.
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: 10-MARK EXAM QUESTION BANK (16 COLLAPSIBLE SCAFFOLDS)
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: 10-Mark Exam Question Bank (16 Model Answer Scaffolds)</span>
+              <div class="title-meta"><span class="marks-note">16 University Scaffolds</span></div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Define Infrastructure as a Service (IaaS) and explain the internal software architectures of Compute Clouds and Storage Clouds with a diagram.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal definition &amp; IaaS control scope (2M), Compute Cloud 5 subsystems (API, Placement Scheduler, 169.254.169.254 Metadata/Images, Hypervisor Pool, Telemetry) (3M), Storage Cloud 3 planes (Access Protocols, Hash Placement Metadata, Replicated/EC Storage Pools) (3M), Draw <strong>Fig 1.1 IaaS Compute &amp; Storage Diagram</strong> (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M — Numerical): Given physical server cores, RAM, hypervisor overhead, and vCPU overcommit policy, evaluate maximum host VM capacity and identify the binding resource constraint.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> State Host Capacity formula (2M), Execute step-by-step arithmetic matching <code>E1.1</code> cleanly showing Usable RAM <code>488 GB</code>, vCPU limit <code>192</code>, CPU VMs <code>48</code>, RAM VMs <code>30</code> (6M), Identify RAM exhaustion bottleneck and actual effective vCPU ratio (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Explain the four major approaches to virtualization (Full Virtualization, Paravirtualization, Hardware-Assisted VT-x/AMD-V, and OS-Level Containers) referencing x86 CPU protection rings.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Ring 0 Kernel vs Ring 3 User challenge (2M), Binary Translation vs modified kernel Hypercalls vs VMX Root/Non-Root traps + EPT (5M), Linux Namespaces + cgroups containers &amp; comparative summary table (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M): Distinguish Type-1 (Bare-Metal) and Type-2 (Hosted) Hypervisors with neat architectural diagrams, examples, and production vs. desktop suitability.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal definition of Hypervisor (2M), Draw <strong>Fig 2.1 Type-1 vs Type-2 vs Container Stacks</strong> (3M), Compare KVM/Xen/ESXi/Nitro against VirtualBox/Workstation across I/O latency, attack surface, host OS dependency &amp; density (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Explain Resource Virtualization across CPU, Memory (GVA &rarr; GPA &rarr; HPA, EPT &amp; Ballooning), Storage, and Network (vNICs, VXLAN) subsystems.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> CPU vCPU fair time-slicing (2M), Memory 2-stage translation + hardware EPT &amp; Memory Ballooning (3M), Storage pooling + CoW snapshots (2M), Virtual switches, VLAN/VXLAN multi-tenant IP overlap isolation (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Define Machine Images and Virtual Machines. Walk through the Pre-Copy Live VM Migration workflow and calculate freeze-time downtime.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Immutable golden image definition &amp; format examples (AMI/qcow2/VHD) (2M), 3-phase Live Migration trace (Pre-copy iterative dirty pages &rarr; stop-and-copy pause &rarr; destination resume) (4M), Numerical <code>E2.1</code> calculating <code>32s</code> bulk + <code>250ms</code> freeze pause (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Detail the automated workflow for Provisioning Servers, Storage, Virtual Networks (VPC), and Virtual Machines via cloud-init and Infrastructure as Code.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Declarative IaC vs static/reactive provisioning (2M), Step-by-step compute/VPC/CIDR/SG/NACL/IGW/NAT provisioning flow (4M), Draw <strong>Fig 3.1 Provisioning Pipeline</strong> (2M), Explain CoW image cloning &amp; <code>cloud-init</code> role (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M — Numerical): Contrast Thick vs. Thin Storage Provisioning and evaluate oversubscription exhaustion risk across growing tenant workloads.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Define Thick (Eager/Lazy Zeroed) vs Thin (sparse on-demand blocks) (3M), Work out <code>E3.1</code> cleanly showing <code>36 TB / 20 TB = 180%</code> oversubscription, 72% Phase A safe utilization, and <code>+1.6 TB</code> Phase B shortfall (5M), Specify 75–80% telemetry alert mitigation (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): Define Storage as a Service (STaaS) and perform a complete architectural comparison of Cloud Block Storage, File Storage, and Object Storage.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Formal definition &amp; 11-nines durability goal (2M), Draw <strong>Fig 4.1 Block vs File vs Object Diagram</strong> (3M), 5-criterion table contrasting protocols, concurrency (<code>RWO</code> vs <code>RWX</code>), in-place edits &amp; concrete workloads (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M — Numerical): Contrast Triple-Copy Replication (3&times;) against Reed-Solomon (k, m) Erasure Coding in Storage Clouds and compute raw disk savings on 1 PB data.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Explain 3&times; multi-AZ sync vs <code>(k, m)</code> shard parity math (3M), Solve <code>E4.1</code> showing <code>3,000 TB</code> vs <code>1,400 TB (1.4&times;)</code> = <code>1,600 TB saved (53.33%)</code> with 4-disk fault tolerance (5M), Explain CPU reconstruction trade-off for hot vs warm/cold tiers (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Analyze Amazon Web Services' IaaS architecture covering the AWS Nitro Hypervisor, EC2 Spot/Reserved options, EBS gp3 volumes, and S3 Lifecycle tiers.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Nitro hardware-offload removing hypervisor CPU overhead (3M), EC2 purchasing spectrum (On-Demand, Savings/Reserved, Spot 2-min reclaim) (3M), EBS decoupled gp3/io2 vs S3 11-nines + Glacier archival classes (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M): Compare the compute and storage IaaS architectures of AWS, GCP, and Microsoft Azure in a detailed provider case study.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Architectural highlights (AWS Nitro, GCP rebootless KVM Live Migration &amp; custom shapes, Azure Fault/Update Domains &amp; Ultra Disks) (6M), Structured cross-provider compute &amp; storage equivalence table (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M — Case Numerical): Evaluate IaaS compute and tiered storage optimization using Hybrid Spot VMs and Object Archive Lifecycle rules for an EdTech media platform.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Work out <code>E5.1</code> cleanly showing Base Compute <code>USD 720 &rarr; USD 367.20 (49% saved)</code> + 100 TB Storage <code>USD 2,300 &rarr; USD 400 (USD 1,900/mo saved)</code> (8M), Verify Spot interruption resiliency via stateless worker checkpoints (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M): Distinguish Stateful Security Groups from Stateless Network ACLs when provisioning public and private subnets inside a cloud VPC.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Public vs Private subnet routing (IGW vs NAT Gateway) (3M), Stateful return-traffic tracking in Security Groups (instance level, allow rules only) vs Stateless explicit inbound+outbound Network ACLs (subnet level, explicit deny/allow order) (5M), Defense-in-depth multi-tier web+DB example (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M): Explain the differences between IaaS Compute Elastic Scaling Modes (Reactive, Scheduled, and Predictive) and Memory Ballooning resource reclamation.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Reactive alarm lag vs Scheduled cron warm-up vs ML Predictive scaling (5M), Host Memory Ballooning guest driver trick reclaiming idle RAM pages seamlessly under pressure (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M): Why does Object Storage forbid random in-place single-byte overwrites, and why do OLTP databases avoid Object Storage in favor of Block Storage?</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Stateless immutable REST PUT mechanics &amp; distributed hash ring replication (5M), Block storage NVMe-oF sub-ms 4KB random B-Tree page mutability required for ACID WAL/indexes vs HTTP full-object PUT amplification (5M).</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: UNIT 3 INTERACTIVE QUIZ (33 QUESTIONS)
+               ============================================================== -->
+          <section class="quiz-card" id="part-9">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 9: Unit 3 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 conceptual MCQs + 8 fresh verified quantitative numericals = 33 questions (hidden until clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-cc-unit-3">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:58ch; margin:0 auto 1rem;">
+                Test mastery across IaaS Compute/Storage Architecture, Full/Para/HW Virtualization, Type-1/Type-2 Hypervisors, Machine Images, Provisioning (Thin vs Thick, VPC), Block/File/Object Storage, Erasure Coding, and AWS/GCP/Azure Case Studies!
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 3 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">↑ Top</a>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. Theme Sync */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      const sidebar = document.getElementById("sidebar");
+      const menuBtn = document.getElementById("menuBtn");
+
+      function setTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        themeBtn.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
+        try { localStorage.setItem("cns_theme", mode); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem("cns_theme");
+        if (saved === "light" || saved === "dark") setTheme(saved);
+        else setTheme("dark");
+      } catch (_) {
+        setTheme("dark");
+      }
+
+      themeBtn.addEventListener("click", () => {
+        setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      menuBtn.addEventListener("click", () => sidebar.classList.toggle("open"));
+      sidebar.addEventListener("click", (e) => {
+        if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
+          sidebar.classList.remove("open");
+        }
+      });
+
+      /* 2. Active Scroll-Spy */
+      const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+      const targets = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                const match = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
+                if (match) match.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+
+      /* 3. Topic Progress Sync (cc_u3_done) */
+      const checks = Array.from(document.querySelectorAll(".topic-check"));
+      const bar = document.getElementById("unitProgressBar");
+      const label = document.getElementById("unitProgressLabel");
+      let doneMap = {};
+      try { doneMap = JSON.parse(localStorage.getItem("cc_u3_done") || "{}"); } catch (_) {}
+
+      function refreshProgress() {
+        const doneCount = checks.filter((c) => c.checked).length;
+        if (bar) bar.style.width = `${(doneCount / Math.max(checks.length, 1)) * 100}%`;
+        if (label) label.textContent = `${doneCount} / ${checks.length} Core Topics Completed`;
+      }
+
+      checks.forEach((c) => {
+        c.checked = Boolean(doneMap[c.dataset.topic]);
+        c.addEventListener("change", () => {
+          doneMap[c.dataset.topic] = c.checked;
+          try { localStorage.setItem("cc_u3_done", JSON.stringify(doneMap)); } catch (_) {}
+          refreshProgress();
+        });
+      });
+      refreshProgress();
+    })();
+  </script>
+  <script src="assets/unit3-interactive.js"></script>
+</body>
+</html>

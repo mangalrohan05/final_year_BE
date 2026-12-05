@@ -55,12 +55,14 @@ final_year_BE/
             ├── PROGRESS.md
             └── VERIFICATION.md
     └── cc/                           # Cloud Computing (IT Branch)
-        ├── index.html                # CC Subject Hub (Units 1–2 Live, Units 3–5 Upcoming)
+        ├── index.html                # CC Subject Hub (Units 1–3 Live, Units 4–5 Upcoming)
         ├── unit-1.html               # Unit 1: Computing Trends, History, Business Drivers, Cloud Stack & Migration
         ├── unit-2.html               # Unit 2: Models, Properties, Standards & Introduction to AWS/GCP/Azure
+        ├── unit-3.html               # Unit 3: IaaS, Virtualization, Hypervisors, Provisioning & Cloud Storage
         ├── assets/
         │   ├── unit1-interactive.js  # Practice Reveal & 33-Q Quiz
-        │   └── unit2-interactive.js  # Practice Reveal & 33-Q Quiz
+        │   ├── unit2-interactive.js  # Practice Reveal & 33-Q Quiz
+        │   └── unit3-interactive.js  # Practice Reveal & 33-Q Quiz
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
@@ -72,7 +74,7 @@ Home (index.html)
   │     ├── IT (Information Technology)
   │     │     ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     │     ├── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–5 Complete)
-  │     │     └── CC (subjects/cc/index.html) — Cloud Computing (Units 1–2 Live)
+  │     │     └── CC (subjects/cc/index.html) — Cloud Computing (Units 1–3 Live)
   │     ├── CSE (Computer Science & Engineering)
   │     │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     └── AIDS (Artificial Intelligence & Data Science)
@@ -137,6 +139,14 @@ Home (index.html)
   - **Part 5:** Cloud Service Providers (Regions, AZs, Edge PoPs SVG) & Introduction to AWS, Microsoft Azure & GCP with Cross-Platform Service Matrix & Workload Case (`E5.1`)
   - **Part 6:** Open Cloud Standards (`NIST SP 800-145/500-292`, `DMTF OVF/CIMI`, `SNIA CDMI`, `OGF OCCI`, `OASIS TOSCA/SAML`, `IEEE P2301/2302`, `CNCF OCI/K8s/S3`), Interoperability Stack SVG & Zero-Lock-In Design Case (`E6.1`)
   - **Parts 7–10:** Printable Cheat Sheet, 6 Verified Practice Problems (`P1–P6` Reveal), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 2 Quiz"`
+- **Unit 3 (`subjects/cc/unit-3.html` + `assets/unit3-interactive.js`):**
+  - **Part 0:** Prerequisite Refresher (linking Units 1–2 IaaS boundary, multiplexing & Availability Zones)
+  - **Part 1:** IaaS & Compute/Storage Cloud Architecture — API Gateway, Placement Scheduler, IMDS (`169.254.169.254`), Distributed Storage Ring SVG & Host VM Capacity Numerical (`E1.1`)
+  - **Part 2:** Virtualization Approaches, Hypervisors, Machine Images & Resource Virtualization — CPU Rings, Full/Para/VT-x/Containers, Type-1 vs Type-2 SVG, `GVA->GPA->HPA`/EPT/Ballooning/VXLAN & Live Migration Freeze Pause Numerical (`E2.1`)
+  - **Part 3:** Provisioning Servers, Storage, Network & VMs — IaC Pipeline SVG, CoW cloning, `cloud-init`, VPC Subnets/Security Groups/NACLs & Thin Provisioning Overcommit Numerical (`E3.1`)
+  - **Part 4:** Data Storage & Storage as a Service (`STaaS`) — Block vs File vs Object SVG, 11-nines durability & 3× Replication vs `(10,4)` Erasure Coding Disk Savings Numerical (`E4.1`)
+  - **Part 5:** Provider Case Study — AWS (`Nitro/EC2 Spot/EBS gp3/S3`), GCP (`KVM Live Migration/Custom/PD/GCS`) & Azure (`Fault-Update Domains/Ultra Disk/Blob`) + Cost Optimization Numerical (`E5.1`)
+  - **Parts 6–9:** Printable Cheat Sheet, 6 Verified Practice Problems (`P1–P6` Reveal), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 3 Quiz"`
 
 ### Data Science & Analytics — IT Branch (`subjects/dsa/`)
 - **Subject Hub (`subjects/dsa/index.html`):** Registered strictly under the **IT** branch in `index.html`.
