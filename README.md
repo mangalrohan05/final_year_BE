@@ -133,13 +133,13 @@ Home (index.html)
 
 ### Interview — SQL & DBMS (`interview/sql-dbms.html` + `interview/assets/sqldbms-interactive.js`)
 - **Beginner-Friendly Fresher SQL & Database Playbook** tailored for enterprise & financial rounds (e.g., NAV Funds, Jaipur) alongside Web Development on `index.html`.
-- **Overview + Part 1:** SQL Command Families, `DELETE` vs `TRUNCATE` vs `DROP`, Keys Hierarchy (`Super/Candidate/PK/FK/Composite`), Anomalies & Normalization (`1NF -> 2NF -> 3NF -> BCNF` SVG + Denormalization trade-off)
-- **Part 2:** SQL Execution Order & `NULL` Traps (8-Step `FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT` SVG, `WHERE` vs `HAVING`, `UNION` vs `UNION ALL`, `COUNT(*)` vs `COUNT(col)`, `COALESCE`)
-- **Part 3:** Mastering JOINs, Self-Joins & CTEs (Visual JOIN & Anti-Join SVG, `NULL` row-count trap, `LEFT JOIN ON` vs `WHERE` bug, Readable `WITH` CTEs, `NOT EXISTS` vs `NOT IN` NULL poison fix)
-- **Part 4:** Window Functions & Top 10 Fresher SQL Coding Patterns (`ROW_NUMBER` vs `RANK` vs `DENSE_RANK` tie SVG + 10 solved queries: 2nd/Nth Salary, Find & Delete Duplicates, Employee > Manager, Top 3 Per Dept, Running Investor Ledger Balance, Zero-Order Anti-Join, Daily NAV `LAG` change, Single `CASE` Flip, Managers >= 5 Reports)
+- **Overview + Part 1:** SQL Command Families, `DELETE` vs `TRUNCATE` vs `DROP`, Keys Hierarchy & SQL Constraints Table, Anomalies & Step-by-Step Normalization (`1NF -> 2NF -> 3NF` real schema split) + Diagram
+- **Part 2:** SQL Execution Order, Aggregations & `NULL` Traps (`FROM -> LIMIT` SVG, `WHERE` vs `HAVING`, `UNION` vs `UNION ALL`, 4 Solved Queries `A1–A4`: Multi-Aggregate, Conditional `CASE WHEN` Pivot, Wildcard/Date Range, `COALESCE`)
+- **Part 3:** Mastering JOINs, Nested Subqueries & CTEs (Visual JOIN & Anti-Join SVG + 5 Solved Queries `J1–J5`: 3-Table Chain, Zero-Inclusive `LEFT JOIN`, Ledger Reconciliation `FULL OUTER JOIN`, Non-Correlated vs Correlated Nesting, `EXCEPT/NOT EXISTS`)
+- **Part 4:** Window Functions & 16 Classic Coding Patterns (`ROW_NUMBER` vs `RANK` vs `DENSE_RANK` SVG + Queries `1–16`: 2nd/Nth Salary 3 ways + Correlated Count, Find/Delete Duplicates, Employee > Manager, Top 3 Dept, Running Investor Ledger Sum, 3-Day Rising Streak `LAG`, Latest Record, Share `%` Float Fix, Moving Avg)
 - **Part 5:** Transactions, `ACID`, Isolation & Deadlocks (USD 500 Transfer Atomicity/Isolation, Dirty/Non-Repeatable/Phantom Reads, Isolation Levels table, Deadlock sorted lock ordering SVG, Pessimistic `FOR UPDATE` vs Optimistic Version Locks)
-- **Part 6:** Indexing, Views, Stored Procedures, Triggers & NoSQL (B-Tree Reads vs Writes, Clustered vs Non-Clustered Index, Composite Leftmost Prefix rule, 4 Index-Breaking mistakes, Materialized Views, Procedures vs Functions, Audit Triggers & SQL vs NoSQL)
-- **Parts 7–8:** Top 25 Crisp Fresher Q&As (`details.qa-card`) + 25-Question Interactive Self-Test Quiz (`SQLDBMS_QUIZ`)
+- **Part 6:** Indexing, Views, Stored Procedures, Triggers & NoSQL (Clustered vs Non-Clustered Index, Leftmost Prefix, Materialized Views, Real T-SQL Transaction `sp_TransferFunds` Stored Procedure + `AFTER UPDATE` Audit Trigger code & SQL vs NoSQL)
+- **Parts 7–8:** Top 25 Crisp Fresher Q&As (`details.qa-card`) + 30-Question Interactive Self-Test Quiz (`SQLDBMS_QUIZ`)
 
 ### Cloud Computing — IT Branch (`subjects/cc/`)
 - **Subject Hub (`subjects/cc/index.html`):** Registered strictly under the **IT** branch in `index.html`.

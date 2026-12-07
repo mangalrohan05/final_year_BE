@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SQL & DBMS FRESHER SDE INTERVIEW — SELF-TEST QUIZ ENGINE (25 MCQs)
+   SQL & DBMS FRESHER SDE INTERVIEW — SELF-TEST QUIZ ENGINE (30 MCQs)
    Pure client-side static JS (no external deps, works offline via file:// and Vercel)
    ========================================================================== */
 (function () {
@@ -290,6 +290,71 @@
       ],
       ans: 1,
       exp: "Relational databases remain the gold standard whenever multi-row financial correctness, ACID guarantees, and structured reporting matter."
+    },
+    {
+      type: "mcq",
+      q: "26. Which aggregate trick produces a single row per fund showing counts for SETTLED, PENDING, and FAILED trades in separate columns simultaneously?",
+      hint: "Conditional counting inside SUM().",
+      options: [
+        "GROUP BY status only (outputs 3 rows per fund instead of 1)",
+        "SUM(CASE WHEN status = 'SETTLED' THEN 1 ELSE 0 END) inside a GROUP BY fund_id query",
+        "TRUNCATE TABLE Trades",
+        "HAVING COUNT(*) = 3"
+      ],
+      ans: 1,
+      exp: "Conditional aggregation using CASE WHEN turns row categories into clean side-by-side metric columns in one table pass."
+    },
+    {
+      type: "mcq",
+      q: "27. Why does a Correlated Subquery (referencing e1.dept_id inside WHERE e1.salary > (SELECT AVG(e2.salary) FROM Emp e2 WHERE e2.dept_id = e1.dept_id)) behave differently from a Non-Correlated Subquery?",
+      hint: "Can the inner query compute its result independently before reading outer rows?",
+      options: [
+        "Non-correlated runs once globally, whereas Correlated depends on outer row values and compares against each employee's own department average",
+        "Correlated subqueries bypass PRIMARY KEY rules",
+        "Non-correlated subqueries forbid AVG()",
+        "Correlated queries execute only inside DROP TABLE"
+      ],
+      ans: 0,
+      exp: "Correlated subqueries reference outer columns and evaluate dynamically per outer department group."
+    },
+    {
+      type: "mcq",
+      q: "28. Without using Window Functions or LIMIT/TOP, what does SELECT DISTINCT e1.salary FROM Employees e1 WHERE 2 = (SELECT COUNT(DISTINCT e2.salary) FROM Employees e2 WHERE e2.salary > e1.salary) return?",
+      hint: "How many distinct salaries are strictly greater than the salary returned? Exactly 2!",
+      options: [
+        "Lowest salary",
+        "2nd highest salary",
+        "3rd highest salary (since exactly 2 distinct salaries sit strictly above it)",
+        "Company average salary"
+      ],
+      ans: 2,
+      exp: "Count(distinct higher salaries) = N - 1 picks the Nth highest salary cleanly (2 larger salaries = 3rd highest)."
+    },
+    {
+      type: "mcq",
+      q: "29. During daily fund reconciliation, how can one SQL query show unmatched trades missing on EITHER InternalLedger OR BankFeed, plus amount mismatches?",
+      hint: "Include non-matching rows from both left AND right tables.",
+      options: [
+        "INNER JOIN with WHERE l.amount = b.amount",
+        "FULL OUTER JOIN ... WHERE l.tx_ref IS NULL OR b.tx_ref IS NULL OR l.amount <> b.amount",
+        "CROSS JOIN both tables",
+        "LEFT JOIN returning NULLs only from InternalLedger"
+      ],
+      ans: 1,
+      exp: "FULL OUTER JOIN retains rows missing on either side while catching amount discrepancies across matching reference IDs."
+    },
+    {
+      type: "mcq",
+      q: "30. In SQL Server or PostgreSQL, evaluating SELECT SUM(aum) * 100 / TotalAUM across integers suddenly outputs 0 for ratios under 100%. Why, and what fixes it?",
+      hint: "Integer division truncates decimals completely unless at least one factor is decimal/float.",
+      options: [
+        "Multiply by 100.0 (float) or CAST AS DECIMAL instead of plain integer 100",
+        "Replace SUM() with COUNT()",
+        "Remove GROUP BY completely",
+        "Change ORDER BY ASC to DESC"
+      ],
+      ans: 0,
+      exp: "Writing 100.0 promotes arithmetic into decimal division so fractional percentages (e.g., 14.25%) are preserved."
     }
   ];
 

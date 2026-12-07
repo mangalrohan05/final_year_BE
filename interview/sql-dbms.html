@@ -437,14 +437,14 @@
       <div class="nav-group-title">Fresher SQL Roadmap</div>
       <ul class="nav-list" id="sidebarNav">
         <li><a class="nav-link nav-link-unit" href="#overview">Overview &amp; Interview Focus</a></li>
-        <li><a class="nav-link" href="#part-1">1. Keys &amp; Normalization</a></li>
-        <li><a class="nav-link" href="#part-2">2. Execution Order &amp; NULLs</a></li>
-        <li><a class="nav-link" href="#part-3">3. JOINs, Subqueries &amp; CTEs</a></li>
-        <li><a class="nav-link" href="#part-4">4. Window Fns &amp; 10 SQL Queries</a></li>
+        <li><a class="nav-link" href="#part-1">1. Keys, Constraints &amp; Normalization</a></li>
+        <li><a class="nav-link" href="#part-2">2. Execution, Aggregations &amp; NULLs</a></li>
+        <li><a class="nav-link" href="#part-3">3. JOINs, Nested Queries &amp; CTEs</a></li>
+        <li><a class="nav-link" href="#part-4">4. Window Fns &amp; 25 SQL Patterns</a></li>
         <li><a class="nav-link" href="#part-5">5. ACID, Locks &amp; Deadlocks</a></li>
         <li><a class="nav-link" href="#part-6">6. Indexes, Procs &amp; Triggers</a></li>
         <li><a class="nav-link" href="#part-7">7. Top 25 Fresher Q&amp;As</a></li>
-        <li><a class="nav-link" href="#part-8">8. Fresher Self-Test (25 Qs)</a></li>
+        <li><a class="nav-link" href="#part-8">8. Fresher Self-Test (30 Qs)</a></li>
       </ul>
     </aside>
 
@@ -470,18 +470,18 @@
             <span class="unit-label">FRESHER SDE INTERVIEW PREP &bull; PRACTICAL DATABASE PLAYBOOK</span>
             <h1>SQL &amp; DBMS for Fresher SDE Interviews</h1>
             <p>
-              Built specifically for campus and entry-level SDE rounds at enterprise and financial software companies (such as fund-accounting and ledger teams like NAV Funds, Jaipur). Strips out deep database kernel internals and teaches Keys, Normalization, JOINs, Top-10 Whiteboard SQL Queries, ACID Money Transfers, Clustered Indexing, and Stored Procedures in plain, easy-to-follow steps.
+              Built specifically for campus and entry-level SDE rounds at enterprise and financial software companies heavy on SQL (such as fund-accounting and ledger teams like NAV Funds, Jaipur). Teaches Keys, Concrete Normalization (<code>1NF&ndash;3NF</code> with real schemas), Aggregations, Multi-Table JOINs, Correlated Nesting, <strong>25 Solved Whiteboard SQL Queries</strong>, ACID Money Transfers, Clustered Indexing, and Stored Procedures in plain, beginner-friendly steps.
             </p>
             <div class="quick-jump">
               <a class="jump-chip" href="#overview">Focus Map</a>
               <a class="jump-chip" href="#part-1">P1: Keys/Norm</a>
-              <a class="jump-chip" href="#part-2">P2: SQL Clauses</a>
-              <a class="jump-chip" href="#part-3">P3: JOINs/CTEs</a>
-              <a class="jump-chip" href="#part-4">P4: 10 Queries</a>
+              <a class="jump-chip" href="#part-2">P2: Aggr/Clauses</a>
+              <a class="jump-chip" href="#part-3">P3: JOINs/Nested</a>
+              <a class="jump-chip" href="#part-4">P4: SQL Arsenal (25)</a>
               <a class="jump-chip" href="#part-5">P5: ACID/Locks</a>
               <a class="jump-chip" href="#part-6">P6: Index/Procs</a>
               <a class="jump-chip" href="#part-7">P7: 25 Q&amp;As</a>
-              <a class="jump-chip" href="#part-8">P8: Quiz (25)</a>
+              <a class="jump-chip" href="#part-8">P8: Quiz (30)</a>
             </div>
           </div>
 
@@ -558,16 +558,59 @@
               <li><strong>Composite Key:</strong> Primary Key built from 2+ columns together, such as <code>(fund_id, trade_date)</code>.</li>
             </ul>
 
-            <h3>3. Why Normalize Tables? (1NF &rarr; 2NF &rarr; 3NF &rarr; BCNF)</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>SQL Constraint</th><th>Rule Enforced Automatically</th><th>Example Syntax</th></tr></thead>
+                <tbody>
+                  <tr><td><strong><code>NOT NULL</code></strong></td><td>Blocks empty/missing values on critical columns</td><td><code>investor_name VARCHAR(100) NOT NULL</code></td></tr>
+                  <tr><td><strong><code>UNIQUE</code></strong></td><td>Stops duplicate emails/PAN numbers cleanly (allows 1 NULL in most engines)</td><td><code>email VARCHAR(120) UNIQUE</code></td></tr>
+                  <tr><td><strong><code>CHECK</code></strong></td><td>Validates numeric/business conditions automatically</td><td><code>amount DECIMAL(12,2) CHECK (amount &gt; 0)</code></td></tr>
+                  <tr><td><strong><code>DEFAULT</code></strong></td><td>Supplies automatic fallback value if omitted on INSERT</td><td><code>status VARCHAR(20) DEFAULT &apos;PENDING&apos;</code></td></tr>
+                  <tr><td><strong><code>FOREIGN KEY</code></strong></td><td>Enforces parent record existence (<code>ON DELETE RESTRICT</code> blocks unsafe deletion)</td><td><code>FOREIGN KEY (fund_id) REFERENCES Funds(fund_id)</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>3. Why Normalize Tables? (Step-by-Step Real Fund Example: 1NF &rarr; 3NF)</h3>
             <p>
               <strong>Why Normalization Matters:</strong> Storing customer name, email, department head, and order details all in one giant spreadsheet creates three bugs: <strong>Insertion Anomaly</strong> (cannot add a new department without hiring a dummy employee), <strong>Update Anomaly</strong> (changing a manager requires editing 500 rows), and <strong>Deletion Anomaly</strong> (deleting the last order deletes the customer&rsquo;s phone number!).
             </p>
             <ul>
-              <li><strong>1NF (First Normal Form):</strong> Every column holds a single atomic value—no comma-separated lists like <code>&quot;AAPL, MSFT&quot;</code> inside one cell.</li>
+              <li><strong>1NF (First Normal Form):</strong> Every column holds a single atomic value—no comma-separated lists like <code>&quot;AAPL, MSFT&quot;</code> inside one cell. Split repeating items into separate rows!</li>
               <li><strong>2NF (Second Normal Form):</strong> Already in 1NF, plus <strong>no Partial Dependency</strong> (every non-key column must depend on the <em>entire</em> Composite Primary Key, not just half of it!).</li>
               <li><strong>3NF (Third Normal Form):</strong> Already in 2NF, plus <strong>no Transitive Dependency</strong> (non-key column A must not determine non-key column B—move <code>dept_id &rarr; dept_name</code> into a separate <code>Departments</code> table!).</li>
               <li><strong>BCNF (Boyce-Codd Normal Form):</strong> Slightly stricter 3NF: for every dependency <code>X &rarr; Y</code>, the left side <code>X</code> must be a Super Key. (Note: Reporting/analytics tables sometimes intentionally <strong>Denormalize</strong> summaries to avoid heavy multi-table joins!).</li>
             </ul>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Normalization Walkthrough: Turning One Messy Sheet into Clean 3NF Tables</span><span class="solved-badge">1NF &rarr; 2NF &rarr; 3NF</span></div>
+              <p style="margin-bottom:0.45rem;"><strong>Starting Flat Table (Broken):</strong> <code>FlatOrders(order_id, investor_name, investor_email, fund_names_csv, manager_id, manager_name)</code> — fails 1NF (comma CSV list), 2NF (investor depends only on order/investor, not order line), and 3NF (<code>manager_name</code> depends transitively on non-key <code>manager_id</code>).</p>
+<pre><code>-- Clean 3NF Normalized Relational Schema (Zero Duplicate Strings or Anomalies)
+CREATE TABLE Investors (
+  investor_id   INT PRIMARY KEY,
+  investor_name VARCHAR(100) NOT NULL,
+  email         VARCHAR(120) UNIQUE NOT NULL
+);
+
+CREATE TABLE Funds (
+  fund_id       INT PRIMARY KEY,
+  fund_name     VARCHAR(100) NOT NULL,
+  manager_name  VARCHAR(100) NOT NULL -- Removed transitive manager dependency!
+);
+
+CREATE TABLE Orders (
+  order_id      INT PRIMARY KEY,
+  investor_id   INT NOT NULL REFERENCES Investors(investor_id),
+  order_date    DATE NOT NULL DEFAULT CURRENT_DATE
+);
+
+CREATE TABLE OrderItems (
+  order_id      INT REFERENCES Orders(order_id),
+  fund_id       INT REFERENCES Funds(fund_id),
+  units         DECIMAL(10,2) CHECK (units &gt; 0),
+  PRIMARY KEY (order_id, fund_id) -- Clean Composite Key resolving 1NF &amp; 2NF!
+);</code></pre>
+            </div>
 
             <div class="diagram">
               <svg viewBox="0 0 760 154" width="760" height="154" role="img" aria-label="Database Normalization progression from messy combined sheet through 1NF, 2NF, and 3NF clean linked tables">
@@ -636,6 +679,54 @@
                 </ul>
               </li>
             </ul>
+
+            <h3>3. Essential Aggregation &amp; Filtering Practice Queries (<code>A1&ndash;A4</code>)</h3>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Query A1: Multi-Aggregate Summary With Pre-Filter (<code>WHERE</code>) &amp; Group Filter (<code>HAVING</code>)</span><span class="solved-badge">GROUP BY + HAVING</span></div>
+<pre><code>-- Find departments with average active salary strictly above 60,000 and at least 3 staff
+SELECT dept_id,
+       COUNT(*) AS headcount,
+       ROUND(AVG(salary), 2) AS avg_sal,
+       MAX(salary) AS top_sal
+FROM Employees
+WHERE status = 'ACTIVE'       -- Filter raw rows BEFORE grouping
+GROUP BY dept_id
+HAVING COUNT(*) &gt;= 3          -- Filter aggregated buckets AFTER grouping
+   AND AVG(salary) &gt; 60000;</code></pre>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Query A2: Row-to-Column Pivot Counts in One Pass Using <code>CASE WHEN</code></span><span class="solved-badge">Conditional Aggregation</span></div>
+<pre><code>-- Count SETTLED vs. PENDING vs. FAILED trades side by side per fund_id
+SELECT fund_id,
+       COUNT(*) AS total_trades,
+       SUM(CASE WHEN status = 'SETTLED' THEN 1 ELSE 0 END) AS settled_cnt,
+       SUM(CASE WHEN status = 'PENDING' THEN 1 ELSE 0 END) AS pending_cnt,
+       SUM(CASE WHEN status = 'FAILED'  THEN amount ELSE 0 END) AS failed_amount
+FROM Trades
+GROUP BY fund_id;</code></pre>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Query A3: Pattern Matching (<code>LIKE</code>), Ranges (<code>BETWEEN</code>) &amp; Index-Safe Dates</span><span class="solved-badge">Filters + Wildcards</span></div>
+<pre><code>-- Names starting with 'Nav' (case-insensitive ILIKE/LOWER) for Q1 2025 keeping index alive
+SELECT investor_id, investor_name, signup_date
+FROM Investors
+WHERE investor_name LIKE 'Nav%'
+  AND signup_date &gt;= '2025-01-01' AND signup_date &lt; '2025-04-01'
+  AND tier IN ('GOLD', 'PLATINUM');</code></pre>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Query A4: Safe Arithmetic &amp; Aggregations Over <code>NULL</code> Columns</span><span class="solved-badge">NULL Safety</span></div>
+<pre><code>-- Compute true total compensation &amp; compare COUNT(*) vs COUNT(bonus)
+SELECT emp_id,
+       salary + COALESCE(bonus, 0) AS total_pay,
+       COUNT(*) OVER () AS all_staff_cnt,
+       COUNT(bonus) OVER () AS bonus_eligible_cnt
+FROM Employees;</code></pre>
+            </div>
           </article>
 
           <!-- ==============================================================
@@ -668,6 +759,65 @@
               <li><strong>Subqueries vs. CTEs (<code>WITH</code>):</strong> A <strong>CTE (Common Table Expression)</strong> acts like a clean named temporary table scoped cleanly to one query (<code>WITH ranked AS (...) SELECT ...</code>), making multi-step financial calculations far easier to read and debug than deeply nested subqueries.</li>
               <li><strong><code>IN</code> vs. <code>EXISTS</code> (plus the <code>NOT IN</code> NULL Trap!):</strong> If a subquery returns even ONE <code>NULL</code> row, <code>WHERE id NOT IN (SELECT mgr_id FROM Emp)</code> returns <strong>zero rows</strong>! Always prefer <code>WHERE NOT EXISTS (SELECT 1 FROM ... WHERE ...)</code> which handles NULLs safely and exits fast on first match.</li>
             </ul>
+
+            <h3>2. Multi-Table JOINs, Nested Subqueries &amp; Audit Queries (<code>J1&ndash;J5</code>)</h3>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Query J1: 3-Table <code>INNER JOIN</code> Chain Total Portfolio Summary</span><span class="solved-badge">Multi-Table JOIN</span></div>
+<pre><code>SELECT i.investor_name, f.fund_name, SUM(o.units * f.nav_price) AS holding_value
+FROM Investors i
+INNER JOIN TradeOrders o ON i.investor_id = o.investor_id
+INNER JOIN Funds f       ON o.fund_id = f.fund_id
+WHERE o.side = 'BUY'
+GROUP BY i.investor_name, f.fund_name
+ORDER BY holding_value DESC;</code></pre>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Query J2: <code>LEFT JOIN</code> Showing Inactive Investors as 0 Safely</span><span class="solved-badge">Zero-Inclusive Report</span></div>
+<pre><code>-- Investors with zero orders still appear with 0 instead of disappearing!
+SELECT i.investor_id, i.investor_name, COALESCE(SUM(o.amount), 0) AS total_invested
+FROM Investors i
+LEFT JOIN TradeOrders o ON i.investor_id = o.investor_id AND o.status = 'SETTLED'
+GROUP BY i.investor_id, i.investor_name;</code></pre>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Query J3: Back-Office Ledger vs. Bank Audit Mismatch (<code>FULL OUTER JOIN</code>)</span><span class="solved-badge">NAV Reconciliation</span></div>
+<pre><code>-- Spot transactions present in Internal Ledger OR Bank Feed that fail to match!
+SELECT COALESCE(l.tx_ref, b.tx_ref) AS tx_ref,
+       l.amount AS ledger_amt,
+       b.amount AS bank_amt
+FROM InternalLedger l
+FULL OUTER JOIN BankFeed b ON l.tx_ref = b.tx_ref
+WHERE l.tx_ref IS NULL OR b.tx_ref IS NULL OR l.amount &lt;&gt; b.amount;</code></pre>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Query J4: Non-Correlated vs. Correlated Nested Subqueries</span><span class="solved-badge">Nested Subqueries</span></div>
+<pre><code>-- A) Non-Correlated (inner runs ONCE): above entire company average salary
+SELECT name, salary FROM Employees
+WHERE salary &gt; (SELECT AVG(salary) FROM Employees);
+
+-- B) Correlated (inner runs PER employee row): above own department's average salary!
+SELECT e1.dept_id, e1.name, e1.salary
+FROM Employees e1
+WHERE e1.salary &gt; (
+  SELECT AVG(e2.salary) FROM Employees e2 WHERE e2.dept_id = e1.dept_id
+);</code></pre>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Query J5: Set Difference &amp; Intersection — Active in Jan Yet Silent in Feb</span><span class="solved-badge">EXCEPT / EXISTS</span></div>
+<pre><code>-- Investors who bought in Jan 2025 but made zero trades in Feb 2025
+SELECT DISTINCT investor_id FROM TradeOrders
+WHERE trade_date &gt;= '2025-01-01' AND trade_date &lt; '2025-02-01'
+  AND NOT EXISTS (
+    SELECT 1 FROM TradeOrders t2
+    WHERE t2.investor_id = TradeOrders.investor_id
+      AND t2.trade_date &gt;= '2025-02-01' AND t2.trade_date &lt; '2025-03-01'
+  );</code></pre>
+            </div>
           </article>
 
           <!-- ==============================================================
@@ -699,15 +849,19 @@
               <div class="diagram-caption">Fig 4: Exact tie handling across ROW_NUMBER, RANK, and DENSE_RANK (always use DENSE_RANK for 2nd/Nth Highest!).</div>
             </div>
 
-            <h3>2. Top 10 Fresher SQL Coding Patterns (Ready for Whiteboard)</h3>
+            <h3>2. Sixteen Classic Window &amp; Whiteboard SQL Queries (Completing All 25 Patterns)</h3>
 
             <div class="solved-card">
-              <div class="solved-head"><span>Query 1: Find the 2nd (or Nth) Highest Salary Safely With Ties</span><span class="solved-badge">Window + CTE</span></div>
-<pre><code>WITH Ranked AS (
-  SELECT name, salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk
-  FROM Employees
+              <div class="solved-head"><span>Query 1: Find the 2nd Highest Salary (3 Common Interview Ways!)</span><span class="solved-badge">Window + Subquery</span></div>
+<pre><code>-- Method A (Best with ties): CTE + DENSE_RANK
+WITH Ranked AS (
+  SELECT name, salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk FROM Employees
 )
-SELECT name, salary FROM Ranked WHERE rnk = 2;</code></pre>
+SELECT name, salary FROM Ranked WHERE rnk = 2;
+
+-- Method B (Pure nested aggregate max):
+SELECT MAX(salary) AS second_highest FROM Employees
+WHERE salary &lt; (SELECT MAX(salary) FROM Employees);</code></pre>
             </div>
 
             <div class="solved-card">
@@ -781,6 +935,70 @@ FROM Employees e
 JOIN Employees m ON e.manager_id = m.id
 GROUP BY m.id, m.name
 HAVING COUNT(e.id) &gt;= 5;</code></pre>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Query 11: Find Nth Highest Salary WITHOUT Window Functions or LIMIT</span><span class="solved-badge">Correlated Count</span></div>
+<pre><code>-- Change N (e.g., 3 for 3rd highest) inside (N - 1): counts distinct larger salaries!
+SELECT DISTINCT e1.salary
+FROM Employees e1
+WHERE 2 = (
+  SELECT COUNT(DISTINCT e2.salary) FROM Employees e2 WHERE e2.salary &gt; e1.salary
+);</code></pre>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Query 12: Consecutive 3-Day Rising Fund NAV Streak</span><span class="solved-badge">LAG(1) &amp; LAG(2)</span></div>
+<pre><code>WITH Streaks AS (
+  SELECT fund_id, nav_date, nav_price,
+         LAG(nav_price, 1) OVER (PARTITION BY fund_id ORDER BY nav_date) AS d1,
+         LAG(nav_price, 2) OVER (PARTITION BY fund_id ORDER BY nav_date) AS d2
+  FROM DailyNAV
+)
+SELECT DISTINCT fund_id FROM Streaks WHERE nav_price &gt; d1 AND d1 &gt; d2;</code></pre>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Query 13: Fetch Latest Transaction / NAV Row Per Fund Safely</span><span class="solved-badge">Latest Per Group</span></div>
+<pre><code>WITH Latest AS (
+  SELECT fund_id, nav_date, nav_price,
+         ROW_NUMBER() OVER (PARTITION BY fund_id ORDER BY nav_date DESC) AS rn
+  FROM DailyNAV
+)
+SELECT fund_id, nav_date, nav_price FROM Latest WHERE rn = 1;</code></pre>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Query 14: Category Share % (Avoiding SQL Integer Division Trap!)</span><span class="solved-badge">Share Percent * 100.0</span></div>
+<pre><code>-- Multiply by 100.0 (float), NEVER 100! Integer division 25/100 returns 0 in SQL!
+SELECT fund_type,
+       SUM(aum) AS category_aum,
+       ROUND(SUM(aum) * 100.0 / SUM(SUM(aum)) OVER (), 2) AS aum_pct
+FROM Funds
+GROUP BY fund_type;</code></pre>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Query 15: Moving 3-Day Average Fund Price (Rolling Window Frame)</span><span class="solved-badge">ROWS PRECEDING</span></div>
+<pre><code>SELECT fund_id, nav_date, nav_price,
+       ROUND(AVG(nav_price) OVER (
+         PARTITION BY fund_id ORDER BY nav_date
+         ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+       ), 2) AS rolling_3day_avg
+FROM DailyNAV;</code></pre>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Query 16: Highest Salary Department Name Using Multi-Table Window + JOIN</span><span class="solved-badge">Dept Top Earner</span></div>
+<pre><code>WITH DeptRanked AS (
+  SELECT dept_id, name, salary,
+         DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk
+  FROM Employees
+)
+SELECT d.dept_name, dr.name AS star_employee, dr.salary
+FROM DeptRanked dr
+JOIN Departments d ON dr.dept_id = d.dept_id
+WHERE dr.rnk = 1;</code></pre>
             </div>
           </article>
 
@@ -879,6 +1097,35 @@ HAVING COUNT(e.id) &gt;= 5;</code></pre>
                 </tbody>
               </table>
             </div>
+
+            <h3>3. Clean Stored Procedure &amp; Audit Trigger Code Examples</h3>
+            <div class="solved-card">
+              <div class="solved-head"><span>Stored Procedure + Safe Transaction (<code>sp_TransferFunds</code>) &amp; Audit Trigger</span><span class="solved-badge">SQL Server / T-SQL Style</span></div>
+<pre><code>-- Atomic Stored Procedure (locks in sorted order &amp; rolls back on error)
+CREATE PROCEDURE sp_TransferFunds @fromId INT, @toId INT, @amt DECIMAL(12,2)
+AS BEGIN
+  BEGIN TRANSACTION;
+  BEGIN TRY
+    UPDATE Accounts SET balance = balance - @amt WHERE acc_id = @fromId AND balance &gt;= @amt;
+    IF @@ROWCOUNT = 0 THROW 50001, 'Insufficient funds', 1;
+    UPDATE Accounts SET balance = balance + @amt WHERE acc_id = @toId;
+    COMMIT TRANSACTION;
+  END TRY
+  BEGIN CATCH
+    IF @@TRANCOUNT &gt; 0 ROLLBACK TRANSACTION;
+    THROW;
+  END CATCH
+END;
+
+-- Lightweight AFTER UPDATE Audit Trigger tracking balance changes
+CREATE TRIGGER trg_AuditBalance ON Accounts AFTER UPDATE
+AS BEGIN
+  INSERT INTO AuditLog(acc_id, old_bal, new_bal, changed_at)
+  SELECT i.acc_id, d.balance, i.balance, GETDATE()
+  FROM inserted i JOIN deleted d ON i.acc_id = d.acc_id
+  WHERE i.balance &lt;&gt; d.balance;
+END;</code></pre>
+            </div>
           </article>
 
           <!-- ==============================================================
@@ -923,9 +1170,9 @@ HAVING COUNT(e.id) &gt;= 5;</code></pre>
           <section class="quiz-card" id="part-8">
             <div class="quiz-top">
               <div>
-                <h2 style="margin:0;">Part 8: Fresher SQL &amp; DBMS Self-Test (25 Questions)</h2>
+                <h2 style="margin:0;">Part 8: Fresher SQL &amp; DBMS Self-Test (30 Questions)</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  25 practical interview scenarios with hints and explanations (hidden until clicked).
+                  30 practical SQL coding, nesting, join &amp; DBMS interview scenarios (hidden until clicked).
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -935,10 +1182,10 @@ HAVING COUNT(e.id) &gt;= 5;</code></pre>
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:56ch; margin:0 auto 1rem;">
-                Test readiness across Normalization, SQL Execution Order, JOIN &amp; NULL Traps, Window Ranking, ACID/Deadlocks, Clustered Indexes, and Stored Procedures!
+                Test readiness across Normalization (1NF&ndash;3NF), Aggregations, Conditional <code>CASE</code>, JOINs &amp; Reconciliation, Correlated Subqueries, Window Ranking, ACID/Deadlocks, Clustered Indexes &amp; Stored Procedures!
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
-                Start Interview Quiz (25 Questions)
+                Start Interview Quiz (30 Questions)
               </button>
             </div>
 
