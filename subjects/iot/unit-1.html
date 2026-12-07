@@ -480,6 +480,7 @@
             <a class="btn" id="u3Tab" href="unit-3.html?branch=it">U3: Protocols &amp; M2M</a>
             <a class="btn" id="u4Tab" href="unit-4.html?branch=it">U4: Arduino &amp; RPi</a>
             <a class="btn" id="u5Tab" href="unit-5.html?branch=it">U5: Cloud &amp; IIoT</a>
+            <a class="btn" id="sumTab" href="summary.html?branch=it">Summary</a>
             <a class="btn" id="hubTab" href="index.html?branch=it">Subject Hub</a>
           </div>
         </div>
@@ -1406,6 +1407,7 @@
       const u3Tab = document.getElementById("u3Tab");
       const u4Tab = document.getElementById("u4Tab");
       const u5Tab = document.getElementById("u5Tab");
+      const sumTab = document.getElementById("sumTab");
       const hubTab = document.getElementById("hubTab");
 
       if (homeTop) homeTop.href = `../../index.html#branch/${safeKey}`;
@@ -1419,6 +1421,7 @@
       if (u3Tab) u3Tab.href = `unit-3.html?branch=${safeKey}`;
       if (u4Tab) u4Tab.href = `unit-4.html?branch=${safeKey}`;
       if (u5Tab) u5Tab.href = `unit-5.html?branch=${safeKey}`;
+      if (sumTab) sumTab.href = `summary.html?branch=${safeKey}`;
       if (hubTab) hubTab.href = `index.html?branch=${safeKey}`;
 
       /* 1. Theme Sync & Collapsible Desktop / Mobile Sidebar */

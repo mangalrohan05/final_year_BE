@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Complete One-Go Exam Revision Summary — Units 1 to 5 (IT &amp; AI Branches)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #1d4ed8;
+      --accent-bg: rgba(29, 78, 216, 0.06);
+      --accent-border: rgba(29, 78, 216, 0.25);
+
+      --hero: #0f172a;
+      --sidebar-w: 288px;
+      --topbar-h: 56px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+
+      --accent: #60a5fa;
+      --accent-bg: rgba(96, 165, 250, 0.08);
+      --accent-border: rgba(96, 165, 250, 0.28);
+
+      --hero: #020617;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 18px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15.5px;
+      line-height: 1.66;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 0.5rem; line-height: 1.3; color: var(--text); }
+    p { margin: 0 0 0.78rem; color: var(--text-soft); }
+    ul, ol { margin: 0.3rem 0 0.9rem; padding-left: 1.4rem; color: var(--text-soft); }
+    li { margin-bottom: 0.38rem; }
+    li strong { color: var(--text); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.87em;
+      background: var(--subtle);
+      color: var(--text);
+      padding: 0.08rem 0.34rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .metric-block {
+      font-family: var(--mono);
+      font-size: 0.89rem;
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      padding: 0.82rem 1.05rem;
+      border-radius: 7px;
+      margin: 0.7rem 0 1rem;
+      line-height: 1.72;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.65rem 0 1.15rem;
+      font-size: 0.89rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.52rem 0.72rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .table-scroll { overflow-x: auto; margin-bottom: 0.65rem; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.2rem;
+      z-index: 50;
+      gap: 0.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      background: var(--subtle);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.52rem;
+      border-radius: 6px;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 0.48rem; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.4rem 0.78rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    [data-theme="dark"] .btn-primary { color: #0b1120; }
+    .btn-primary:hover { filter: brightness(1.06); }
+
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: var(--topbar-h);
+      bottom: 0;
+      left: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.85rem 2rem;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.22s ease;
+    }
+
+    .nav-group-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0.7rem 0.48rem 0.34rem;
+    }
+
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.38rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      margin-bottom: 0.12rem;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover { background: var(--subtle); color: var(--accent); }
+    .nav-link.active { background: var(--accent-bg); color: var(--accent); font-weight: 700; border-left-color: var(--accent); }
+    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.35rem; }
+
+    .content {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 1.65rem 2rem 4.5rem;
+      min-width: 0;
+      transition: margin-left 0.22s ease;
+    }
+
+    .container { max-width: 940px; margin: 0 auto; transition: max-width 0.22s ease; }
+
+    body.sidebar-collapsed .sidebar { transform: translateX(-105%); }
+    body.sidebar-collapsed .content { margin-left: 0; }
+    body.sidebar-collapsed .container { max-width: 1060px; }
+
+    .crumb-bar {
+      margin-bottom: 0.9rem;
+      font-size: 0.87rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .unit-super-heading {
+      background: var(--hero);
+      color: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.65rem 1.9rem;
+      margin-bottom: 1.45rem;
+    }
+
+    .unit-label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .unit-super-heading h1 { color: #ffffff; font-size: clamp(1.42rem, 2.5vw, 1.92rem); margin-bottom: 0.42rem; }
+    .unit-super-heading p { color: rgba(248, 250, 252, 0.88); margin-bottom: 0.95rem; font-size: 0.93rem; }
+
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .jump-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .jump-chip:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .topic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.55rem 1.75rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .topic-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      padding-bottom: 0.68rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-meta { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .marks-note {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+    }
+
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .done-toggle input { accent-color: var(--accent); cursor: pointer; }
+
+    .unit-link {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .unit-link:hover { text-decoration: underline; }
+
+    .topic h3 {
+      font-size: 1.06rem;
+      margin-top: 1.35rem;
+      margin-bottom: 0.45rem;
+      padding-bottom: 0.22rem;
+      border-bottom: 1px dashed var(--border);
+      color: var(--text);
+    }
+
+    .diagram {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      margin: 0.9rem 0 1.1rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram svg {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 0.32rem;
+    }
+
+    .diagram-caption { font-size: 0.81rem; color: var(--muted); margin-top: 0.4rem; font-weight: 600; }
+
+    .diagram-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 0.9rem;
+      margin: 0.9rem 0 1.15rem;
+    }
+    .diagram-row .diagram { margin: 0; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 0.85rem;
+      margin: 0.85rem 0 1.1rem;
+    }
+
+    .calc-card {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .calc-card h4 { margin: 0 0 0.35rem; font-size: 0.93rem; color: var(--accent); }
+
+    .recall-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.82rem 1rem;
+      margin-bottom: 0.65rem;
+      background: var(--bg);
+      font-size: 0.92rem;
+    }
+
+    .recall-ans {
+      display: none;
+      margin-top: 0.52rem;
+      padding: 0.58rem 0.82rem;
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.89rem;
+    }
+
+    .recall-ans.is-revealed { display: block; }
+
+    .progress-bar-wrap { background: var(--subtle); border: 1px solid var(--border-strong); border-radius: 999px; height: 9px; overflow: hidden; margin-top: 0.36rem; }
+    .progress-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
+
+    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+
+    @media (max-width: 920px) {
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.28); }
+      .content { margin-left: 0 !important; padding: 1.2rem 1rem 4rem; }
+    }
+
+    @media print {
+      :root, [data-theme="dark"] { --bg: #ffffff; --surface: #ffffff; --subtle: #f8fafc; --text: #0f172a; --text-soft: #1e293b; --muted: #475569; --border: #cbd5e1; --border-strong: #94a3b8; }
+      .topbar, .sidebar, .back-top, .quick-jump, .crumb-bar, .done-toggle, .recall-toggle-row { display: none !important; }
+      .content { margin-left: 0 !important; padding: 0; }
+      .container { max-width: 100% !important; }
+      .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topic, .calc-card { break-inside: avoid; }
+      .recall-ans { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.55rem;">
+      <button class="btn" id="menuBtn" type="button" aria-label="Toggle navigation side panel" aria-expanded="true">&#9776; Hide Panel</button>
+      <a id="homeTopBtn" href="../../index.html#branch/it" class="btn">&larr; Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">IoT</span>
+        <span>Complete Summary (Units 1&ndash;5)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" onclick="window.print()" type="button">Print / PDF</button>
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Complete Summary Navigation">
+      <div class="nav-group-title">One-Go Exam Navigation</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#sum-overview">Roadmap &amp; Master Formulas</a></li>
+        <li><a class="nav-link" href="#sum-u1">Unit 1: Basics, Arch &amp; WSN</a></li>
+        <li><a class="nav-link" href="#sum-u2">Unit 2: Sensors &amp; Actuators</a></li>
+        <li><a class="nav-link" href="#sum-u3">Unit 3: Networks, Protocols &amp; M2M</a></li>
+        <li><a class="nav-link" href="#sum-u4">Unit 4: Arduino, RPi &amp; REST</a></li>
+        <li><a class="nav-link" href="#sum-u5">Unit 5: SDN, Cloud &amp; Industry 4.0</a></li>
+        <li><a class="nav-link nav-link-unit" href="#sum-numericals">Numerical Formula Playbook</a></li>
+        <li><a class="nav-link nav-link-unit" href="#master-recall">10M Blueprint &amp; 15 Recall Checks</a></li>
+      </ul>
+
+      <div class="nav-group-title">Jump to Deep Unit Pages</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" id="sideU1Link" href="unit-1.html?branch=it">Unit 1 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideU2Link" href="unit-2.html?branch=it">Unit 2 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideU3Link" href="unit-3.html?branch=it">Unit 3 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideU4Link" href="unit-4.html?branch=it">Unit 4 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideU5Link" href="unit-5.html?branch=it">Unit 5 Full Chapter</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--accent); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>&rsaquo;</span>
+            <a id="branchCrumb" href="../../index.html#branch/it" style="color:var(--accent); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>&rsaquo;</span>
+            <a id="subjCrumb" href="index.html?branch=it" style="color:var(--accent); text-decoration:none; font-weight:600;">Internet of Things</a>
+            <span>&rsaquo;</span>
+            <strong style="color:var(--text);">Complete Summary</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" id="u1Tab" href="unit-1.html?branch=it">U1</a>
+            <a class="btn" id="u2Tab" href="unit-2.html?branch=it">U2</a>
+            <a class="btn" id="u3Tab" href="unit-3.html?branch=it">U3</a>
+            <a class="btn" id="u4Tab" href="unit-4.html?branch=it">U4</a>
+            <a class="btn" id="u5Tab" href="unit-5.html?branch=it">U5</a>
+            <a class="btn btn-primary" id="sumTab" href="summary.html?branch=it">Complete Summary</a>
+            <a class="btn" id="hubTab" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="iot-summary">
+          <div class="unit-super-heading">
+            <span class="unit-label" id="heroLabel">INTERNET OF THINGS (IT &amp; AI) &bull; SELF-CONTAINED ONE-GO EXAM PLAYBOOK</span>
+            <h1>Internet of Things Complete Syllabus Summary (Units 1 to 5)</h1>
+            <p>
+              Built for clear pre-exam reading, even on a student&rsquo;s very first pass. Every topic opens in simple beginner English and embeds official exam keywords right beside the intuition, backed by 10 inline diagrams, 9 comparison tables, 12 verified numerical templates, a 10-mark blueprint, and 15 active recall checks.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#sum-overview">Formulas</a>
+              <a class="jump-chip" href="#sum-u1">Unit 1</a>
+              <a class="jump-chip" href="#sum-u2">Unit 2</a>
+              <a class="jump-chip" href="#sum-u3">Unit 3</a>
+              <a class="jump-chip" href="#sum-u4">Unit 4</a>
+              <a class="jump-chip" href="#sum-u5">Unit 5</a>
+              <a class="jump-chip" href="#sum-numericals">Numericals</a>
+              <a class="jump-chip" href="#master-recall">10M Strategy &amp; Recall</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               OVERVIEW & MASTER FORMULAS
+               ============================================================== -->
+          <article class="topic" id="sum-overview">
+            <div class="topic-title">
+              <span>Syllabus Architecture Map &amp; Master Equation Sheet</span>
+              <div class="title-meta"><span class="marks-note">One-Go Framework</span></div>
+            </div>
+
+            <div style="margin-bottom:0.95rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; color:var(--text-soft);">
+                <span>Pre-Exam Summary Completion</span>
+                <span id="sumProgressLabel">0 / 5 Units Reviewed</span>
+              </div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="sumProgressBar"></div></div>
+            </div>
+
+            <ul>
+              <li><strong>Unit 1 &mdash; Foundations, Architecture &amp; WSN:</strong> Explains how physical sensors turn everyday objects into smart IP nodes, organizes layers cleanly across <strong>3-Layer</strong>, <strong>5-Layer</strong>, and <strong>Cisco 7-Level</strong> architectures, covers battery duty-cycling &amp; security design principles, contrasts sensors vs. actuators, and separates <strong>IoT</strong> from closed <strong>WSNs</strong>.</li>
+              <li><strong>Unit 2 &mdash; Sensor Taxonomy &amp; Actuators:</strong> Surveys all five syllabus sensor classes&mdash;<strong>Motion</strong>, <strong>Environmental</strong>, <strong>Chemical</strong>, <strong>Physical</strong>, and <strong>Perception</strong>&mdash;alongside rotary/linear <strong>Motors</strong> (DC, Servo, Stepper, Linear), isolated <strong>Relays</strong>, and <strong>Solenoids</strong> with flyback diode protection.</li>
+              <li><strong>Unit 3 &mdash; Networking, Wireless &amp; Data Protocols, M2M &amp; Interop:</strong> Bridges hardware into cloud networks via <strong>Topologies</strong>, <strong>TCP/UDP</strong>, <strong>IPv6/6LoWPAN</strong>, <strong>Smart Gateways</strong>, wireless links (<strong>BLE</strong>, <strong>Wi-Fi</strong>, <strong>ZigBee</strong>, <strong>LoRaWAN</strong>, <strong>NFC</strong>), lightweight data protocols (<strong>MQTT</strong>, <strong>AMQP</strong>, <strong>CoAP</strong>, <strong>XMPP</strong>), <strong>M2M</strong>, and 4-tier <strong>Interoperability</strong>.</li>
+              <li><strong>Unit 4 &mdash; Arduino, Raspberry Pi, Python &amp; REST Servers:</strong> Moves from microcontroller C++ programming (<code>setup()</code>/<code>loop()</code>, 10-bit <code>analogRead</code>, PWM, <code>L298N</code>/Servo wiring) up to the Linux <strong>Raspberry Pi</strong> computer (3.3 V GPIO limits, voltage dividers, headless SSH/Wi-Fi, <code>gpiozero</code> + <code>systemd</code> Python) and stateless <strong>Client-Server RESTful APIs</strong>.</li>
+              <li><strong>Unit 5 &mdash; SDN, Cloud/XaaS, Energy/QoS/QoE, Analytics &amp; Industry 4.0:</strong> Scales IoT through programmable <strong>SDN OpenFlow</strong>, <strong>Edge–Fog–Cloud</strong> &amp; <strong>XaaS</strong>, battery efficiency vs. <strong>QoS/QoE</strong>, <strong>Structured vs. Unstructured Storage</strong> &amp; search/analytics, and <strong>Industry 4.0 / IIoT</strong> across factories, food, healthcare, power, inventory, and safety.</li>
+            </ul>
+
+            <div class="metric-block">
+              [U1] Battery Life (hrs) = (Cap_mAh &times; Efficiency) &divide; I_avg &nbsp;|&nbsp; I_avg = (T_on &times; I_on + T_sleep &times; I_sleep) &divide; T_cyc<br />
+              [U1&ndash;U2] ADC Step = V_ref &divide; 2<sup>n</sup> &nbsp;|&nbsp; Ultrasonic Distance (cm) = (Speed_cm/&micro;s &times; RTT_&micro;s) &divide; 2 &nbsp;|&nbsp; Stepper Pulses = Angle &divide; (Step_Deg &times; Microstep)<br />
+              [U3] Header Compression (%) = (Saved_B &divide; Orig_B) &times; 100 &nbsp;|&nbsp; Max LoRa EU868 Pkts/hr = (36,000 ms) &divide; Airtime_ms<br />
+              [U4] LED Resistor R_min = (V_s &minus; V_f) &divide; I_f &nbsp;|&nbsp; Level-Shift Divider V_out = V_in &times; R2 &divide; (R1 + R2) &nbsp;|&nbsp; PWM Duty (%) = (Val &divide; 255) &times; 100<br />
+              [U5] OEE = Availability &times; Performance &times; Quality &nbsp;|&nbsp; PDR (%) = 100 &minus; Loss% &nbsp;|&nbsp; Payback (Mo) = CapEx &divide; Monthly_Net_Savings
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               UNIT 1 COMPLETE BULLETED SYNTHESIS
+               ============================================================== -->
+          <article class="topic" id="sum-u1">
+            <div class="topic-title">
+              <span>Unit 1: IoT Foundations, Architectures, Design Principles, Sensing &amp; WSN</span>
+              <div class="title-meta">
+                <a class="unit-link" id="u1FullLink" href="unit-1.html?branch=it">Open Full Unit 1 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="sum-check" data-unit="u1" /> Done</label>
+              </div>
+            </div>
+
+            <h3>1. Introduction to IoT, Physical vs. Logical Design &amp; Characteristics</h3>
+            <ul>
+              <li><strong>What IoT Actually Means:</strong> A global network uniting uniquely addressable physical "things" embedded with sensors, actuators, processors, and radios that observe conditions, exchange data automatically over the internet, and take smart actions without continuous human typing.</li>
+              <li><strong>Physical vs. Logical Design:</strong> <strong>Physical Design</strong> refers to tangible boards, GPIO connectors, sensor probes, SPI/I2C/UART serial wires, and power rails. <strong>Logical Design</strong> describes abstract software building blocks: Functional Blocks (Device, Communication, Services, Management, Security, Application), REST/WebSocket models, and Pub-Sub messaging.</li>
+              <li><strong>Six Key IoT Characteristics:</strong> <strong>Dynamic &amp; Self-Adapting</strong> (wakes, sleeps, adjusts transmit rates automatically), <strong>Self-Configuring</strong> (auto-discovers gateways and downloads updates), <strong>Interoperable Protocols</strong>, <strong>Unique Identity</strong> (IPv6 / MAC / URI), <strong>Integrated Network</strong>, and <strong>Context-Aware Intelligence</strong>.</li>
+            </ul>
+
+            <h3>2. IoT Architectural Reference Models (3-Layer, 5-Layer &amp; Cisco 7-Level)</h3>
+            <ul>
+              <li><strong>Three-Layer Base Model:</strong> <strong>1. Perception Layer</strong> (physical sensors &amp; actuators) &rarr; <strong>2. Network Layer</strong> (Wi-Fi/BLE/LoRa links + IP gateways) &rarr; <strong>3. Application Layer</strong> (dashboards, alerts, smart homes).</li>
+              <li><strong>Five-Layer Business Model:</strong> Inserts <strong>Processing / Middleware Layer</strong> (databases, event rules, filtering between Network and Application) plus <strong>Business Layer</strong> at the very top (billing models, charts, compliance analytics).</li>
+              <li><strong>Cisco Seven-Level Reference Model:</strong> Granular enterprise breakdown: (1) Edge Things &rarr; (2) Connectivity &rarr; (3) Edge/Fog Computing &rarr; (4) Data Accumulation (Storage) &rarr; (5) Data Abstraction (Schema cleanup) &rarr; (6) Application &rarr; (7) Collaboration &amp; Business Processes.</li>
+            </ul>
+
+            <div class="diagram-row">
+              <div class="diagram">
+                <svg viewBox="0 0 760 206" width="760" height="206" role="img" aria-label="Unit 1 Summary Diagram: 5-Layer IoT Reference Stack">
+                  <rect x="0" y="0" width="760" height="206" fill="#ffffff"/>
+                  <rect x="28" y="14" width="704" height="32" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="380" y="34" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">5. Business Layer &mdash; Billing, ROI Graphs, Decision Policies, Privacy Governance</text>
+                  <rect x="28" y="50" width="704" height="32" rx="5" fill="#f8fafc" stroke="#334155"/><text x="380" y="70" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">4. Application Layer &mdash; Smart Healthcare, Smart Home, Smart Grid &amp; Factory UI</text>
+                  <rect x="28" y="86" width="704" height="32" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="380" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">3. Processing / Middleware Layer &mdash; Cloud DB, Edge Rules, MQTT Broker, Analytics</text>
+                  <rect x="28" y="122" width="704" height="32" rx="5" fill="#f8fafc" stroke="#334155"/><text x="380" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">2. Network Layer &mdash; Gateways, Wi-Fi, BLE, ZigBee, LoRaWAN, 5G &amp; IPv6/6LoWPAN</text>
+                  <rect x="28" y="158" width="704" height="34" rx="5" fill="#e2e8f0" stroke="#475569"/><text x="380" y="179" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">1. Perception Layer &mdash; Physical Transducers, Sensors, Relays, Motors &amp; RFID</text>
+                </svg>
+                <div class="diagram-caption">Fig S1a &mdash; Five-Layer IoT Reference Stack mapping raw physical transducers up to enterprise business value.</div>
+              </div>
+
+              <div class="diagram">
+                <svg viewBox="0 0 760 206" width="760" height="206" role="img" aria-label="Unit 1 Summary Diagram: Closed-Loop Sensing, ADC Processing, and Actuation Cycle">
+                  <defs><marker id="arS1b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                  <rect x="0" y="0" width="760" height="206" fill="#ffffff"/>
+                  <rect x="24" y="48" width="145" height="90" rx="6" fill="#f8fafc" stroke="#334155"/><text x="96" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Sensor</text><text x="96" y="102" text-anchor="middle" font-size="8" fill="#475569">Physical &rarr; Voltage</text><text x="96" y="120" text-anchor="middle" font-size="7.5" fill="#1d4ed8">Transducer Signal</text>
+                  <line x1="169" y1="93" x2="205" y2="93" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arS1b)"/>
+                  <rect x="209" y="48" width="145" height="90" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="281" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">Condition + ADC</text><text x="281" y="102" text-anchor="middle" font-size="8" fill="#0f172a">10-bit / 12-bit</text><text x="281" y="120" text-anchor="middle" font-size="7.5" fill="#475569">Digital Numbers</text>
+                  <line x1="354" y1="93" x2="390" y2="93" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arS1b)"/>
+                  <rect x="394" y="48" width="152" height="90" rx="6" fill="#1d4ed8"/><text x="470" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Controller + AI</text><text x="470" y="102" text-anchor="middle" font-size="8" fill="#dbeafe">Compare Threshold</text><text x="470" y="120" text-anchor="middle" font-size="7.5" fill="#ffffff">Issue Command</text>
+                  <line x1="546" y1="93" x2="582" y2="93" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arS1b)"/>
+                  <rect x="586" y="48" width="148" height="90" rx="6" fill="#f8fafc" stroke="#334155"/><text x="660" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Driver + Actuator</text><text x="660" y="102" text-anchor="middle" font-size="8" fill="#475569">PWM / Relay Coil</text><text x="660" y="120" text-anchor="middle" font-size="7.5" fill="#1d4ed8">Mechanical Work</text>
+                  <path d="M 660 138 L 660 176 L 96 176 L 96 138" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arS1b)"/>
+                  <text x="380" y="168" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">Closed Feedback Loop: Altered Room / Machine Environment Measured Again</text>
+                </svg>
+                <div class="diagram-caption">Fig S1b &mdash; Closed-Loop Sensing, ADC Quantization, Controller Decision &amp; Protected Physical Actuation.</div>
+              </div>
+            </div>
+
+            <h3>3. Design Principles, Needed Capabilities, Sensing vs. Actuation &amp; WSN vs. IoT</h3>
+            <ul>
+              <li><strong>Key Design Principles &amp; Capabilities:</strong> Design for <strong>Ultra-Low Power Sleep</strong> (duty-cycling stretches battery life <code>50x+</code>), <strong>Edge Filtering</strong> (process bursts near devices instead of wasting WAN upload fees), <strong>Security by Design</strong> (unique X.509/TLS keys, signed OTA firmware updates, disabled default passwords), <strong>Fault Resilience</strong> (local fallback when Wi-Fi drops), and <strong>Elastic Cloud Scalability</strong>.</li>
+              <li><strong>Sensing vs. Actuation &amp; ADC/DAC:</strong> A <strong>Sensor</strong> converts physical phenomena (heat, pressure, light) into electrical voltage for an <strong>ADC (Analog-to-Digital Converter)</strong> to read. An <strong>Actuator</strong> converts digital controller pulses (via <strong>DAC/PWM</strong> and heavy-current transistors/relays) into real-world motion, heat, or switching.</li>
+              <li><strong>Six IoT Application Sectors:</strong> Smart Homes (HVAC, locks), Smart Cities (streetlights, air/parking), Smart Agriculture (soil moisture valves), Smart Healthcare/IoMT, Logistics/Supply Chain (cold trucks), and Smart Industrial Grids.</li>
+            </ul>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Criterion</th><th>Wireless Sensor Network (WSN)</th><th>Internet of Things (IoT)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Network Scope</strong></td><td>Local closed sensor islands routing to one sink PC</td><td>Globally addressable IPv6/Cloud endpoints connected everywhere</td></tr>
+                  <tr><td><strong>Direction &amp; Control</strong></td><td>Primarily one-way passive monitoring (sense &amp; log)</td><td>Full bidirectional sense + Cloud AI + remote actuation</td></tr>
+                  <tr><td><strong>Hardware Diversity</strong></td><td>Mostly homogeneous battery motes running one protocol</td><td>Heterogeneous mix: RFID, Arduino, RPi, smartphones, PLCs</td></tr>
+                  <tr><td><strong>Analytics Tier</strong></td><td>Simple local logging/averaging at sink node</td><td>Real-time stream pipelines, mobile apps &amp; predictive ML</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               UNIT 2 COMPLETE BULLETED SYNTHESIS
+               ============================================================== -->
+          <article class="topic" id="sum-u2">
+            <div class="topic-title">
+              <span>Unit 2: IoT Sensors (All 5 Classes) &amp; IoT Actuators (Motors, Relays, Solenoids)</span>
+              <div class="title-meta">
+                <a class="unit-link" id="u2FullLink" href="unit-2.html?branch=it">Open Full Unit 2 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="sum-check" data-unit="u2" /> Done</label>
+              </div>
+            </div>
+
+            <h3>1. Five Core Syllabus Sensor Families</h3>
+            <ul>
+              <li><strong>1. Motion Sensors (Location, Acceleration, Direction &amp; Orientation):</strong>
+                <ul>
+                  <li><strong>Location:</strong> <code>GPS</code> satellites (outdoor meters, fails indoors), <code>UWB</code> ultra-wideband beacons (sub-30 cm indoor), Wi-Fi/BLE trilateration.</li>
+                  <li><strong>Acceleration &amp; Tilt:</strong> 3-axis <strong>MEMS Accelerometer</strong> measures static gravity tilt and dynamic vibration/crash shocks (<code>m/s&sup2;</code> or <code>g</code>).</li>
+                  <li><strong>Orientation &amp; Direction:</strong> <strong>Gyroscope</strong> measures angular rotation speed (<code>deg/s</code>, clean short-term yet drifts over time); <strong>Magnetometer</strong> acts as a 3D digital compass. <strong>IMU Sensor Fusion</strong> (Complementary / Kalman filter) fuses Accelerometer + Gyroscope cleanly (e.g., <code>98% Gyro + 2% Accel</code>) eliminating drift.</li>
+                </ul>
+              </li>
+              <li><strong>2. Environmental Sensors (Temperature, Humidity &amp; Pressure):</strong>
+                <ul>
+                  <li><strong>Temperature:</strong> <strong>NTC Thermistors</strong> (cheap curved analog divider), <strong>LM35 / DS18B20</strong> (calibrated linear <code>10 mV/&deg;C</code> or digital <code>1-Wire</code>), <strong>PT100 RTD</strong> (platinum industrial precision up to 600+ &deg;C), and <strong>Thermocouples</strong> (1,000+ &deg;C kilns).</li>
+                  <li><strong>Humidity &amp; Pressure:</strong> <strong>Capacitive Humidity</strong> probes (<code>DHT11/DHT22/BME280</code> dielectric polymer); <strong>Barometric MEMS</strong> piezoresistive chips (<code>BMP280</code>, ~<code>0.12 hPa</code> drop per meter climb).</li>
+                </ul>
+              </li>
+              <li><strong>3. Chemical Sensors (Water Quality &amp; Gas Detection):</strong>
+                <ul>
+                  <li><strong>Water Quality:</strong> Glass <strong>pH electrode</strong> (Nernst millivolts ~<code>59.16 mV</code> per pH unit around neutral pH 7), <strong>TDS/EC</strong> metal probes (dissolved salts in ppm), optical <strong>Turbidity (NTU)</strong>, and optical/membrane <strong>Dissolved Oxygen (DO)</strong>.</li>
+                  <li><strong>Gas Detection:</strong> <strong>MQ Metal-Oxide (MOS)</strong> heater sensors (<code>MQ-2</code> LPG/smoke, <code>MQ-135</code> CO2/ammonia—cheap yet hot <code>150+ mA</code> battery drain!), <strong>Electrochemical</strong> cells (precise toxic CO ppm), and <strong>NDIR Infrared</strong> optical cells (maintenance-free CO2 selectivity).</li>
+                </ul>
+              </li>
+              <li><strong>4. Physical Sensors (Proximity, Smoke, Water Level &amp; Reed Switch):</strong>
+                <ul>
+                  <li><strong>Proximity:</strong> <strong>Ultrasonic</strong> (<code>HC-SR04</code> 40 kHz sound pulses, non-contact water tank &amp; bumper ranging), <strong>Inductive</strong> (detects ferrous metals through grease), <strong>Capacitive</strong> (detects plastics/liquids through bottle walls), and <strong>Laser ToF</strong> (<code>VL53L0X</code> millimeter speed-of-light distance).</li>
+                  <li><strong>Safety &amp; Level:</strong> <strong>Photoelectric Smoke</strong> (infrared light scatters onto photodiode—best for slow smoldering fires) vs. <strong>Ionization Smoke</strong> (best for fast flaming fires); <strong>Water Level</strong> float switches vs. ultrasonic non-contact; <strong>Magnetic Reed Switch</strong> (hermetic glass switch snapped shut by a window magnet, drawing zero standby current!).</li>
+                </ul>
+              </li>
+              <li><strong>5. Perception Sensors (Optical, Infrared &amp; Auditory):</strong>
+                <ul>
+                  <li><strong>Optical:</strong> <strong>LDR</strong> slow resistive dusk switches, fast linear <strong>Photodiodes / BH1750 Lux IC</strong>, and <strong>CMOS Cameras</strong> (ESP32-CAM / RPi vision AI).</li>
+                  <li><strong>Infrared &amp; Auditory:</strong> <strong>PIR</strong> pyroelectric body-heat motion behind faceted Fresnel lenses (detects <em>moving</em> warm bodies), <strong>Active IR</strong> (38 kHz modulated break-beam/TV remote), <strong>IR Thermopile</strong> (non-contact fever scan), and <strong>MEMS/Electret Microphones</strong> (factory bearing acoustics &amp; wake words).</li>
+                </ul>
+              </li>
+            </ul>
+
+            <div class="diagram-row">
+              <div class="diagram">
+                <svg viewBox="0 0 760 206" width="760" height="206" role="img" aria-label="Unit 2 Sensor Taxonomy Summary Across Motion, Environmental, Chemical, Physical, and Perception Categories">
+                  <rect x="0" y="0" width="760" height="206" fill="#ffffff"/>
+                  <rect x="20" y="14" width="720" height="30" rx="5" fill="#1d4ed8"/><text x="380" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Five Syllabus IoT Sensor Families (Physical World &rarr; Calibrated Digital Telemetry)</text>
+                  <rect x="20" y="56" width="136" height="134" rx="6" fill="#f8fafc" stroke="#334155"/><text x="88" y="78" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">1. Motion</text><text x="88" y="100" text-anchor="middle" font-size="7.5" fill="#475569">GPS / UWB</text><text x="88" y="118" text-anchor="middle" font-size="7.5" fill="#475569">Accelerometer</text><text x="88" y="136" text-anchor="middle" font-size="7.5" fill="#475569">Gyro + Mag</text><text x="88" y="160" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1d4ed8">9-Axis IMU Fusion</text>
+                  <rect x="166" y="56" width="136" height="134" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="234" y="78" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1d4ed8">2. Environmental</text><text x="234" y="100" text-anchor="middle" font-size="7.5" fill="#0f172a">Thermistor / PT100</text><text x="234" y="118" text-anchor="middle" font-size="7.5" fill="#0f172a">LM35 / DS18B20</text><text x="234" y="136" text-anchor="middle" font-size="7.5" fill="#0f172a">Humidity %RH</text><text x="234" y="160" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1d4ed8">BMP Barometer</text>
+                  <rect x="312" y="56" width="136" height="134" rx="6" fill="#f8fafc" stroke="#334155"/><text x="380" y="78" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">3. Chemical</text><text x="380" y="100" text-anchor="middle" font-size="7.5" fill="#475569">pH Glass / TDS</text><text x="380" y="118" text-anchor="middle" font-size="7.5" fill="#475569">Turbidity / DO</text><text x="380" y="136" text-anchor="middle" font-size="7.5" fill="#475569">MQ MOS Heater</text><text x="380" y="160" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1d4ed8">NDIR / Electrochem</text>
+                  <rect x="458" y="56" width="136" height="134" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="526" y="78" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1d4ed8">4. Physical</text><text x="526" y="100" text-anchor="middle" font-size="7.5" fill="#0f172a">Ultrasonic / ToF</text><text x="526" y="118" text-anchor="middle" font-size="7.5" fill="#0f172a">Inductive / Cap</text><text x="526" y="136" text-anchor="middle" font-size="7.5" fill="#0f172a">Photo Smoke</text><text x="526" y="160" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1d4ed8">Float &amp; Reed Sw</text>
+                  <rect x="604" y="56" width="136" height="134" rx="6" fill="#f8fafc" stroke="#334155"/><text x="672" y="78" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">5. Perception</text><text x="672" y="100" text-anchor="middle" font-size="7.5" fill="#475569">LDR / BH1750 Lux</text><text x="672" y="118" text-anchor="middle" font-size="7.5" fill="#475569">CMOS Vision Cam</text><text x="672" y="136" text-anchor="middle" font-size="7.5" fill="#475569">PIR / 38kHz IR</text><text x="672" y="160" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1d4ed8">MEMS Audio Mic</text>
+                </svg>
+                <div class="diagram-caption">Fig S2a &mdash; Master Sensor Taxonomy Map across all five Unit 2 categories.</div>
+              </div>
+
+              <div class="diagram">
+                <svg viewBox="0 0 760 206" width="760" height="206" role="img" aria-label="Unit 2 Actuator Protection Circuit: GPIO Logic Driving Optocoupler Relay or MOSFET with Flyback Diode and External Power">
+                  <defs><marker id="arS2b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                  <rect x="0" y="0" width="760" height="206" fill="#ffffff"/>
+                  <rect x="20" y="42" width="144" height="92" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="92" y="72" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">MCU / RPi GPIO</text><text x="92" y="92" text-anchor="middle" font-size="7.8" fill="#0f172a">Weak Logic Pin</text><text x="92" y="110" text-anchor="middle" font-size="7.5" fill="#475569">3.3V / 5V (&lt;20 mA)</text>
+                  <line x1="164" y1="88" x2="212" y2="88" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arS2b)"/>
+                  <rect x="216" y="42" width="176" height="92" rx="6" fill="#f8fafc" stroke="#334155"/><text x="304" y="72" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Driver Stage</text><text x="304" y="92" text-anchor="middle" font-size="7.8" fill="#475569">H-Bridge L298N / MOSFET</text><text x="304" y="110" text-anchor="middle" font-size="7.5" fill="#1d4ed8">Opto-Isolated Relay</text>
+                  <line x1="392" y1="88" x2="442" y2="88" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arS2b)"/>
+                  <rect x="446" y="42" width="146" height="92" rx="6" fill="#1d4ed8"/><text x="519" y="72" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Flyback Diode</text><text x="519" y="92" text-anchor="middle" font-size="7.8" fill="#dbeafe">1N4007 Reverse Clamp</text><text x="519" y="110" text-anchor="middle" font-size="7.5" fill="#ffffff">Absorbs Inductive Kick</text>
+                  <line x1="592" y1="88" x2="624" y2="88" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arS2b)"/>
+                  <rect x="628" y="42" width="112" height="92" rx="6" fill="#f8fafc" stroke="#334155"/><text x="684" y="72" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">12V/240V Load</text><text x="684" y="92" text-anchor="middle" font-size="7.8" fill="#475569">Motor / Pump</text><text x="684" y="110" text-anchor="middle" font-size="7.5" fill="#475569">Solenoid Valve</text>
+                  <rect x="20" y="154" width="720" height="34" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="380" y="175" text-anchor="middle" font-size="8.1" font-weight="700" fill="#0f172a">Mandatory Actuator Rule: Never power motors off MCU 5V rail directly; tie Common GND + Flyback Diode cleanly!</text>
+                </svg>
+                <div class="diagram-caption">Fig S2b &mdash; Safe MCU Actuator Isolation using H-Bridge/Opto-Relay drivers, Common GND, and Flyback Diodes.</div>
+              </div>
+            </div>
+
+            <h3>2. IoT Actuators (Motors, Relays &amp; Solenoids) Comparison</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Actuator Type</th><th>How It Moves / Switches</th><th>Electrical Driver &amp; Signal</th><th>Ideal IoT Use Case</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>DC Motor</strong></td><td>Continuous high-RPM rotation (forward/reverse)</td><td><code>H-Bridge (L298N / TB6612)</code> + PWM speed</td><td>Cooling fans, conveyor belts, wheeled delivery carts</td></tr>
+                  <tr><td><strong>Servo Motor</strong></td><td>Closed-loop angular angle (<code>0&ndash;180&deg;</code>)</td><td>Internal potentiometer + <code>50 Hz PWM</code> (<code>1&ndash;2 ms</code> pulse)</td><td>Smart door latches, solar panel tilts, robot grippers</td></tr>
+                  <tr><td><strong>Stepper Motor</strong></td><td>Open-loop discrete microsteps (<code>200/rev</code>+microstep)</td><td><code>A4988 / TMC2209</code> step-direction pulses</td><td>3D printers, CNC routers, syringe fluid pumps</td></tr>
+                  <tr><td><strong>Linear Actuator</strong></td><td>Converts rotary motor spin into push/pull rod via lead-screw</td><td>12 V/24 V H-Bridge + end limit switches</td><td>Motorized greenhouse vents, hospital bed lifts</td></tr>
+                  <tr><td><strong>Relays (EMR / SSR)</strong></td><td>Electromechanical arm (<code>COM/NO/NC</code>) vs. silent opto-triac (<code>SSR</code>)</td><td>5 V optocoupler + <strong>Flyback Diode</strong> across coil</td><td>Controlling 240 V AC heaters, lamps &amp; AC pumps</td></tr>
+                  <tr><td><strong>Solenoid Valve</strong></td><td>Magnetic plunger snaps water/gas valve or lock open/shut</td><td>12 V/24 V MOSFET + mandatory <code>1N4007</code> flyback diode</td><td>Smart drip irrigation pipes, instant safety gas shutoffs</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               UNIT 3 COMPLETE BULLETED SYNTHESIS
+               ============================================================== -->
+          <article class="topic" id="sum-u3">
+            <div class="topic-title">
+              <span>Unit 3: Networking, Gateways, Communication &amp; Data Protocols, M2M &amp; Interoperability</span>
+              <div class="title-meta">
+                <a class="unit-link" id="u3FullLink" href="unit-3.html?branch=it">Open Full Unit 3 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="sum-check" data-unit="u3" /> Done</label>
+              </div>
+            </div>
+
+            <h3>1. Basics of Networking, Constrained Devices (RFC 7228) &amp; Smart Gateways</h3>
+            <ul>
+              <li><strong>Star vs. Mesh Topology:</strong> <strong>Star Topology</strong> (Wi-Fi, LoRaWAN, BLE) connects sensors straight to one gateway (ultra-low battery draw, single gateway point of failure). <strong>Mesh Topology</strong> (ZigBee, Thread) hops traffic across neighbor routers, healing broken links around thick concrete walls at slightly higher relay power.</li>
+              <li><strong>TCP vs. UDP &amp; IPv6 / 6LoWPAN:</strong> <code>TCP</code> delivers reliable ordered streams (<code>HTTP/MQTT</code>) with 3-way handshakes; <code>UDP</code> removes handshake overhead for low-power battery burst packets (<code>CoAP/DNS</code>). <strong>IPv6</strong> assigns 128-bit unique addresses across trillions of things, and <strong>6LoWPAN</strong> squeezes bulky <code>48 B</code> IPv6+UDP headers down into ~<code>6 B</code> (<code>87.5%</code> compression) to fit tiny <code>127 B</code> IEEE 802.15.4 frames!</li>
+              <li><strong>RFC 7228 Constrained Node Classes:</strong> <strong>Class 0</strong> (&lt;10 KB RAM, tiny BLE tags—requires Gateway proxy), <strong>Class 1</strong> (~10 KB RAM, runs CoAP/LwM2M without TLS bloat), and <strong>Class 2</strong> (~50 KB RAM, ESP32 running full TCP/TLS/MQTT directly).</li>
+              <li><strong>Six Roles of a Smart Gateway:</strong> Protocol Translation (ZigBee/BLE &rarr; IP/MQTT), TLS Certificate Offload for Class 0/1 nodes, Local Sub-20 ms Safety Rules, SD Flash Offline Buffering when WAN drops, Payload Aggregation/Filtering, and Signed Firmware OTA Cache.</li>
+            </ul>
+
+            <div class="diagram-row">
+              <div class="diagram">
+                <svg viewBox="0 0 760 206" width="760" height="206" role="img" aria-label="Unit 3 Summary Diagram: Smart Gateway Bridging Class 0 and Class 1 Radios into TLS Cloud Links">
+                  <defs><marker id="arS3a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                  <rect x="0" y="0" width="760" height="206" fill="#ffffff"/>
+                  <rect x="20" y="24" width="194" height="156" rx="7" fill="#f8fafc" stroke="#334155"/><text x="117" y="48" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">RFC 7228 Class 0/1</text><text x="117" y="72" text-anchor="middle" font-size="7.8" fill="#475569">BLE Beacons (Star)</text><text x="117" y="92" text-anchor="middle" font-size="7.8" fill="#475569">ZigBee 802.15.4 (Mesh)</text><text x="117" y="112" text-anchor="middle" font-size="7.8" fill="#475569">NFC &bull; 6LoWPAN Nodes</text><rect x="34" y="130" width="166" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1"/><text x="117" y="150" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0f172a">Short Radio &bull; No TLS CPU</text>
+                  <line x1="214" y1="102" x2="262" y2="102" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arS3a)"/>
+                  <rect x="266" y="24" width="232" height="156" rx="7" fill="#1d4ed8"/><text x="382" y="48" text-anchor="middle" font-size="9.8" font-weight="800" fill="#ffffff">Multi-Protocol Smart Gateway</text><text x="382" y="74" text-anchor="middle" font-size="7.8" fill="#dbeafe">1. Protocol Translate &bull; 2. TLS Offload</text><text x="382" y="94" text-anchor="middle" font-size="7.8" fill="#dbeafe">3. Edge Filtering &bull; 4. SD Offline Queue</text><text x="382" y="114" text-anchor="middle" font-size="7.8" fill="#dbeafe">5. Local Rules &bull; 6. Local OTA Cache</text><rect x="284" y="132" width="196" height="30" rx="4" fill="#eff6ff"/><text x="382" y="151" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1d4ed8">Wi-Fi / Ethernet / 4G LTE Backhaul</text>
+                  <line x1="498" y1="102" x2="544" y2="102" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arS3a)"/>
+                  <rect x="548" y="24" width="192" height="156" rx="7" fill="#eff6ff" stroke="#1d4ed8"/><text x="644" y="48" text-anchor="middle" font-size="9.2" font-weight="800" fill="#1d4ed8">Cloud Broker / Server</text><text x="644" y="76" text-anchor="middle" font-size="7.8" fill="#0f172a">MQTT over TLS 1.3</text><text x="644" y="96" text-anchor="middle" font-size="7.8" fill="#0f172a">HTTPS REST &bull; CoAP</text><text x="644" y="116" text-anchor="middle" font-size="7.8" fill="#475569">W3C WoT / Matter</text><rect x="562" y="132" width="164" height="30" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="644" y="151" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1d4ed8">IPv6 Addressable Cloud</text>
+                </svg>
+                <div class="diagram-caption">Fig S3a &mdash; Smart Gateway translating short-range constrained Class 0/1 radios securely into IPv6/TLS Cloud streams.</div>
+              </div>
+
+              <div class="diagram">
+                <svg viewBox="0 0 760 206" width="760" height="206" role="img" aria-label="Unit 3 Summary Diagram: MQTT Pub-Sub Broker vs CoAP Direct UDP REST">
+                  <defs><marker id="arS3b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                  <rect x="0" y="0" width="760" height="206" fill="#ffffff"/>
+                  <rect x="18" y="18" width="350" height="170" rx="7" fill="#f8fafc" stroke="#334155"/><text x="193" y="40" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">MQTT (Brokered TCP Pub-Sub, 2 B Header)</text>
+                  <rect x="34" y="64" width="90" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1"/><text x="79" y="88" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">Publisher</text><text x="79" y="100" text-anchor="middle" font-size="7" fill="#475569">Sensor Node</text>
+                  <line x1="124" y1="86" x2="148" y2="86" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arS3b)"/>
+                  <rect x="150" y="56" width="92" height="60" rx="5" fill="#1d4ed8"/><text x="196" y="82" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">MQTT Broker</text><text x="196" y="98" text-anchor="middle" font-size="6.8" fill="#dbeafe">QoS 0/1/2 + LWT</text>
+                  <line x1="242" y1="86" x2="264" y2="86" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arS3b)"/>
+                  <rect x="266" y="64" width="88" height="44" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="310" y="88" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1d4ed8">Subscribers</text><text x="310" y="100" text-anchor="middle" font-size="7" fill="#0f172a">App / DB</text>
+                  <text x="193" y="156" text-anchor="middle" font-size="7.5" fill="#475569">Decouples senders &amp; listeners completely</text>
+
+                  <rect x="392" y="18" width="350" height="170" rx="7" fill="#eff6ff" stroke="#1d4ed8"/><text x="567" y="40" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">CoAP (Direct UDP Request-Response, 4 B)</text>
+                  <rect x="412" y="64" width="110" height="48" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="467" y="86" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1d4ed8">CoAP Client</text><text x="467" y="100" text-anchor="middle" font-size="7" fill="#475569">GET/PUT + CON/NON</text>
+                  <line x1="522" y1="78" x2="612" y2="78" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#arS3b)"/>
+                  <line x1="612" y1="98" x2="522" y2="98" stroke="#334155" stroke-width="1.6" marker-end="url(#arS3b)"/>
+                  <rect x="616" y="64" width="110" height="48" rx="4" fill="#ffffff" stroke="#334155"/><text x="671" y="86" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0f172a">CoAP Node</text><text x="671" y="100" text-anchor="middle" font-size="7" fill="#475569">Observe + DTLS</text>
+                  <text x="567" y="156" text-anchor="middle" font-size="7.5" fill="#0f172a">Tiny REST-like packets over UDP + 6LoWPAN</text>
+                </svg>
+                <div class="diagram-caption">Fig S3b &mdash; Brokered MQTT Pub-Sub decouples many clients cleanly, while UDP CoAP brings REST verbs down to battery sensors.</div>
+              </div>
+            </div>
+
+            <h3>2. Communication Protocols &amp; Data Protocols Matrices</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Wireless Link</th><th>Range / Data Rate / Power</th><th>Key Architecture Trait</th><th>Ideal Application</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>NFC</strong> (13.56 MHz)</td><td>&lt;10 cm / 106&ndash;424 kbps / Passive zero-battery tags</td><td>Inductive field wakes passive RFID tags</td><td>Tap-to-pay, transit passes, instant BLE pairing</td></tr>
+                  <tr><td><strong>BLE</strong> (2.4 GHz)</td><td>10&ndash;50 m / 1&ndash;2 Mbps / Coin-cell years</td><td>3 advertising ch (37/38/39) + <strong>GATT</strong> characteristics</td><td>Smartwatches, health oximeters, indoor beacons</td></tr>
+                  <tr><td><strong>Wi-Fi</strong> (2.4/5 GHz)</td><td>30&ndash;100 m / Tens&ndash;Gbps / High mains battery cost</td><td>Direct IP access via router AP (<code>802.11n/ax/ah</code>)</td><td>Mains-powered RPi gateways, IP video cameras</td></tr>
+                  <tr><td><strong>ZigBee</strong> (802.15.4)</td><td>10&ndash;100 m (Mesh) / 250 kbps / Very low power</td><td>Self-healing Coordinator&ndash;Router&ndash;End-Device mesh</td><td>Smart home bulbs, HVAC relays &amp; switches</td></tr>
+                  <tr><td><strong>LoRaWAN</strong> (Sub-GHz)</td><td>2&ndash;15 km / 0.3&ndash;50 kbps / 10-yr battery</td><td>Chirp Spread Spectrum <code>SF7&ndash;SF12</code>; Classes A/B/C; <code>1%</code> duty</td><td>City water meters, soil probes, cattle geofences</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Data Protocol</th><th>Transport &amp; Messaging Pattern</th><th>Header Size &amp; Standout Feature</th><th>Best Use Case</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>MQTT</strong></td><td>TCP &bull; Publish&ndash;Subscribe Broker</td><td><strong>2-byte</strong> fixed header; <code>QoS 0/1/2</code> &amp; Last Will (<code>LWT</code>)</td><td>Telemetry upload fans-out &amp; instant device control</td></tr>
+                  <tr><td><strong>AMQP</strong></td><td>TCP &bull; Exchange-to-Queue Broker</td><td>Enterprise transactions, routing keys &amp; persistent queues</td><td>Cloud microservices, bank &amp; industrial backbones</td></tr>
+                  <tr><td><strong>CoAP</strong></td><td>UDP &bull; Direct Request&ndash;Response</td><td><strong>4-byte</strong> header; REST verbs + <code>CON/NON</code> + <code>Observe</code></td><td>Ultra-constrained 8-bit/Class 1 nodes on 6LoWPAN</td></tr>
+                  <tr><td><strong>XMPP</strong></td><td>TCP &bull; Federated XML Stream</td><td>Presence status (Online/Offline) &amp; Extensible <code>JID</code> routing</td><td>Smart appliance chat commands &amp; presence status</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>3. Machine-to-Machine (M2M) vs. IoT &amp; Four-Tier Interoperability</h3>
+            <ul>
+              <li><strong>ETSI M2M vs. Modern IoT:</strong> Early cellular <strong>M2M</strong> built closed point-to-point <em>vertical silos</em> (fixed telecom modems talking directly to one proprietary fleet dashboard). Modern <strong>IoT</strong> shifts onto open <em>horizontal IP/Cloud fabrics</em> where cross-vendor apps share unified REST/MQTT data feeds.</li>
+              <li><strong>Four Interoperability Tiers:</strong> <strong>1. Technical</strong> (physical radios agree: IPv6/BLE/Wi-Fi), <strong>2. Syntactic</strong> (message formats agree: JSON/CBOR/Protobuf), <strong>3. Semantic</strong> (shared unit/meaning vocabularies like <strong>W3C Web of Things Thing Descriptions</strong>, <strong>IPSO 3303</strong> Celsius, <strong>oneM2M</strong>, and smart-home <strong>Matter</strong>), and <strong>4. Organizational</strong> (cross-company governance &amp; data access contracts).</li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               UNIT 4 COMPLETE BULLETED SYNTHESIS
+               ============================================================== -->
+          <article class="topic" id="sum-u4">
+            <div class="topic-title">
+              <span>Unit 4: Arduino Programming, Raspberry Pi, Python Automation &amp; RESTful Servers</span>
+              <div class="title-meta">
+                <a class="unit-link" id="u4FullLink" href="unit-4.html?branch=it">Open Full Unit 4 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="sum-check" data-unit="u4" /> Done</label>
+              </div>
+            </div>
+
+            <h3>1. Arduino Hardware, Sketch Lifecycle &amp; Sensor / Actuator Integration</h3>
+            <ul>
+              <li><strong>Arduino UNO Hardware Core:</strong> An 8-bit <strong>ATmega328P</strong> microcontroller running at <code>16 MHz</code> with <code>32 KB Flash</code> (program), <code>2 KB SRAM</code> (variables), and <code>1 KB EEPROM</code>. Provides <code>14</code> digital I/O pins (<code>D0&ndash;D13</code>; 6 PWM channels marked <code>~</code> outputting <code>0&ndash;255</code>), plus <code>6</code> analog inputs (<code>A0&ndash;A5</code>, 10-bit ADC <code>0&ndash;1,023</code>).</li>
+              <li><strong>Execution Lifecycle &amp; Non-Blocking Timing:</strong> <code>setup()</code> executes strictly <strong>once</strong> at power-on (configuring <code>pinMode(pin, INPUT_PULLUP | OUTPUT)</code> and <code>Serial.begin(9600)</code>); <code>loop()</code> repeats forever cleanly. Use <code>millis()</code> timestamp subtraction instead of blocking <code>delay()</code> calls so emergency stop buttons still trigger immediately!</li>
+              <li><strong>Sensor &amp; Actuator Interfacing Rules:</strong> Read analog voltages via <code>analogRead()</code>, measure ultrasonic round-trip sound via <code>pulseIn()</code>, talk to OLEDs/BME280 chips over I2C (<code>A4 SDA / A5 SCL</code>), handle fast triggers on Interrupts (<code>D2/D3</code>), size current-limiting LED resistors via Ohm&rsquo;s law, and always isolate heavy servos/L298N DC motors/solenoids with external power, a tied <strong>Common <code>GND</code></strong>, and <strong>1N4007 flyback diodes</strong>.</li>
+            </ul>
+
+            <h3>2. Raspberry Pi Architecture, Linux OS, 3.3 V GPIO &amp; Internet / Python Setup</h3>
+            <ul>
+              <li><strong>Raspberry Pi Single-Board Computer (SBC):</strong> Quad-core 64-bit ARM SoC running multi-user <strong>Debian Linux</strong> off microSD storage, featuring gigabytes of RAM, HDMI, USB, Ethernet/Wi-Fi, and a <strong>40-pin GPIO header</strong>. Runs <code>sudo poweroff</code> before unplugging power to avoid SD corruption.</li>
+              <li><strong>Critical RPi Hardware Warnings:</strong> GPIO operates strictly at <strong><code>3.3 V</code> logic</strong> (wiring <code>5.0 V</code> ultrasonic Echo pins directly ruins the CPU&mdash;step down to <code>3.00 V</code> using a <code>2.2 k&Omega; + 3.3 k&Omega;</code> divider!) and RPi has <strong>ZERO onboard ADC pins</strong>, requiring external I2C/SPI converter boards like <code>ADS1115</code> (16-bit) or <code>MCP3008</code> (10-bit).</li>
+              <li><strong>Internet Connectivity &amp; Python Production Setup:</strong> Preconfigure Wi-Fi + SSH (Port 22) via Raspberry Pi Imager; connect via wired <code>eth0</code>, Wi-Fi <code>wlan0</code> (<code>nmcli</code>), 4G LTE dongle, or USB smartphone tethering. Isolate packages in <code>python3 -m venv env</code>, drive BCM GPIO pins cleanly with <code>gpiozero</code>, pause loops with <code>time.sleep()</code>, catch offline dropouts inside <code>try/except</code>, and auto-launch on boot via <code>systemd</code> services or scheduled <code>cron</code> jobs.</li>
+            </ul>
+
+            <div class="diagram-row">
+              <div class="diagram">
+                <svg viewBox="0 0 760 206" width="760" height="206" role="img" aria-label="Unit 4 Summary Diagram: Hybrid Arduino Real-Time MCU Paired with Raspberry Pi Linux Edge Gateway">
+                  <defs><marker id="arS4a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                  <rect x="0" y="0" width="760" height="206" fill="#ffffff"/>
+                  <rect x="20" y="26" width="212" height="148" rx="7" fill="#eff6ff" stroke="#1d4ed8"/><text x="126" y="50" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">Arduino UNO (Real-Time MCU)</text><text x="126" y="72" text-anchor="middle" font-size="7.8" fill="#0f172a">C++ setup()/loop() (No OS)</text><text x="126" y="92" text-anchor="middle" font-size="7.8" fill="#475569">5V Logic &bull; 10-bit ADC (A0&ndash;A5)</text><text x="126" y="112" text-anchor="middle" font-size="7.8" fill="#475569">Exact PWM / Stepper / Sonar</text><rect x="36" y="130" width="180" height="30" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="126" y="149" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1d4ed8">microsecond Timing Determinism</text>
+                  <line x1="232" y1="100" x2="292" y2="100" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arS4a)"/><text x="262" y="88" text-anchor="middle" font-size="7.3" font-weight="700" fill="#0f172a">USB UART</text>
+                  <rect x="296" y="26" width="232" height="148" rx="7" fill="#1d4ed8"/><text x="412" y="50" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Raspberry Pi (Linux SBC)</text><text x="412" y="72" text-anchor="middle" font-size="7.8" fill="#dbeafe">3.3V GPIO (Needs Div/ADS1115)</text><text x="412" y="92" text-anchor="middle" font-size="7.8" fill="#dbeafe">Python gpiozero + systemd</text><text x="412" y="112" text-anchor="middle" font-size="7.8" fill="#dbeafe">SQLite Queue &bull; Vision &bull; Wi-Fi</text><rect x="312" y="130" width="200" height="30" rx="4" fill="#ffffff"/><text x="412" y="149" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0f172a">TLS + Internet Edge Gateway</text>
+                  <line x1="528" y1="100" x2="564" y2="100" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arS4a)"/>
+                  <rect x="568" y="26" width="172" height="148" rx="7" fill="#f8fafc" stroke="#334155"/><text x="654" y="50" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Cloud APIs</text><text x="654" y="74" text-anchor="middle" font-size="7.8" fill="#475569">HTTPS REST JSON</text><text x="654" y="94" text-anchor="middle" font-size="7.8" fill="#475569">MQTT Push Control</text><text x="654" y="114" text-anchor="middle" font-size="7.8" fill="#475569">Flask / FastAPI / DB</text><rect x="582" y="130" width="144" height="30" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="654" y="149" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1d4ed8">Web &amp; Mobile UI</text>
+                </svg>
+                <div class="diagram-caption">Fig S4a &mdash; Hybrid Field Pattern pairing deterministic 5 V Arduino hardware I/O over USB with 3.3 V Linux Raspberry Pi cloud gateways.</div>
+              </div>
+
+              <div class="diagram">
+                <svg viewBox="0 0 760 206" width="760" height="206" role="img" aria-label="Unit 4 Summary Diagram: Stateless HTTP Client-Server REST Architecture">
+                  <defs><marker id="arS4b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                  <rect x="0" y="0" width="760" height="206" fill="#ffffff"/>
+                  <rect x="20" y="34" width="174" height="128" rx="6" fill="#f8fafc" stroke="#334155"/><text x="107" y="58" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">IoT Client</text><text x="107" y="78" text-anchor="middle" font-size="7.8" fill="#475569">RPi Python requests</text><rect x="34" y="92" width="146" height="30" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="107" y="111" text-anchor="middle" font-size="7.4" font-weight="700" fill="#1d4ed8">POST /telemetry JSON</text><text x="107" y="144" text-anchor="middle" font-size="7.2" fill="#475569">Stateless X-API-Key Header</text>
+                  <line x1="194" y1="84" x2="250" y2="84" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arS4b)"/><text x="222" y="76" text-anchor="middle" font-size="7.3" font-weight="700" fill="#1d4ed8">HTTP/S</text>
+                  <line x1="250" y1="112" x2="194" y2="112" stroke="#334155" stroke-width="1.6" marker-end="url(#arS4b)"/><text x="222" y="128" text-anchor="middle" font-size="7.3" font-weight="700" fill="#0f172a">201 OK</text>
+                  <rect x="254" y="26" width="236" height="144" rx="7" fill="#1d4ed8"/><text x="372" y="50" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">REST Server (Flask / FastAPI)</text><text x="372" y="72" text-anchor="middle" font-size="7.8" fill="#dbeafe">POST (201) &bull; GET (200) &bull; PUT/DELETE</text><rect x="272" y="88" width="200" height="32" rx="4" fill="#eff6ff"/><text x="372" y="108" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1d4ed8">Noun URIs + Uniform Interface</text><text x="372" y="144" text-anchor="middle" font-size="7.3" fill="#ffffff">Zero Session RAM on Server</text>
+                  <line x1="490" y1="74" x2="544" y2="62" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arS4b)"/>
+                  <line x1="490" y1="122" x2="544" y2="134" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arS4b)"/>
+                  <rect x="548" y="30" width="192" height="58" rx="5" fill="#f8fafc" stroke="#334155"/><text x="644" y="54" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0f172a">SQL / Time-Series DB</text><text x="644" y="72" text-anchor="middle" font-size="7.4" fill="#475569">400 Bad JSON / 401 Auth</text>
+                  <rect x="548" y="106" width="192" height="58" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="644" y="130" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1d4ed8">Dashboard Web App</text><text x="644" y="148" text-anchor="middle" font-size="7.4" fill="#0f172a">GET /latest + MQTT Push</text>
+                </svg>
+                <div class="diagram-caption">Fig S4b &mdash; Client-Server REST pipeline enforcing Statelessness, Noun URIs, and standard HTTP status codes.</div>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Criterion</th><th>Arduino UNO (Microcontroller)</th><th>Raspberry Pi 4/5 (Single-Board Computer)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>CPU &amp; Memory</strong></td><td>8-bit 16 MHz AVR; 2 KB SRAM, 32 KB Flash</td><td>64-bit Quad ARM Cortex; 1&ndash;8 GB RAM, GB microSD</td></tr>
+                  <tr><td><strong>Operating System</strong></td><td>None (bare-metal single C++ sketch loop)</td><td>Multi-user Debian Linux running concurrent Python services</td></tr>
+                  <tr><td><strong>GPIO Voltage &amp; ADC</strong></td><td><strong>5.0 V</strong> logic; built-in 6&times; 10-bit ADC (<code>A0&ndash;A5</code>)</td><td><strong>3.3 V strict</strong> logic; zero internal ADC (needs <code>ADS1115</code>)</td></tr>
+                  <tr><td><strong>Real-Time Determinism</strong></td><td>Exact microsecond timing for servos/steppers</td><td>OS interrupts cause slight jitter (offload tight PWM to MCU)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>3. Connecting with Server Components (Client-Server &amp; RESTful APIs)</h3>
+            <ul>
+              <li><strong>Six REST Constraints (Roy Fielding):</strong> Client&ndash;Server separation, <strong>Statelessness</strong> (every packet carries full auth headers, enabling effortless server load balancing), Cacheability, Uniform Interface (clean Noun endpoints like <code>/api/v1/devices/node1/telemetry</code> + HTTP verbs), Layered System, and optional Code-on-Demand.</li>
+              <li><strong>CRUD Verb &amp; Status Code Contract:</strong> <code>POST</code> creates records (<code>201 Created</code>), <code>GET</code> reads telemetry safely (<code>200 OK</code>), <code>PUT/PATCH</code> updates configs (<code>200 OK</code>), <code>DELETE</code> decommissions nodes (<code>204 No Content</code>). Error checks return <code>400 Bad Request</code>, <code>401 Unauthorized</code>, <code>404 Not Found</code>, or <code>429 Too Many Requests</code>. Pair REST queries with <strong>MQTT/WebSockets</strong> to avoid wasteful constant HTTP GET polling!</li>
+            </ul>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>HTTP Verb</th><th>Sample IoT REST URI</th><th>Status Codes</th><th>IoT Action</th></tr></thead>
+                <tbody>
+                  <tr><td><strong><code>POST</code></strong></td><td><code>/api/v1/devices/n1/telemetry</code></td><td><code>201 / 400 / 401</code></td><td>Pushes new JSON telemetry record into backend DB</td></tr>
+                  <tr><td><strong><code>GET</code></strong></td><td><code>/api/v1/devices/n1/latest</code></td><td><code>200 / 404</code></td><td>Fetches latest sensor readings for dashboards</td></tr>
+                  <tr><td><strong><code>PUT / PATCH</code></strong></td><td><code>/api/v1/devices/n1/config</code></td><td><code>200 / 400</code></td><td>Updates remote thermostat or relay trigger threshold</td></tr>
+                  <tr><td><strong><code>DELETE</code></strong></td><td><code>/api/v1/devices/n1</code></td><td><code>204 / 404</code></td><td>Deregisters retired field sensor credentials</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               UNIT 5 COMPLETE BULLETED SYNTHESIS
+               ============================================================== -->
+          <article class="topic" id="sum-u5">
+            <div class="topic-title">
+              <span>Unit 5: SDN, Cloud Architectures, QoS/QoE, Analytics, Industry 4.0 &amp; IIoT</span>
+              <div class="title-meta">
+                <a class="unit-link" id="u5FullLink" href="unit-5.html?branch=it">Open Full Unit 5 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="sum-check" data-unit="u5" /> Done</label>
+              </div>
+            </div>
+
+            <h3>1. SDN for IoT, Cloud Architectures &amp; Everything as a Service (XaaS)</h3>
+            <ul>
+              <li><strong>Software-Defined Networking (SDN):</strong> Separates the smart <strong>Control Plane</strong> (one central Controller holding the whole network map: ONOS/OpenDaylight/Ryu) from fast <strong>Data Plane</strong> switches carrying Flow Tables. Apps push intents downward via <strong>Northbound REST APIs</strong>; controllers install <code>FlowMod</code> paths upon <code>Packet-In</code> misses via <strong>Southbound OpenFlow</strong>—quarantining rogue IoT botnets in milliseconds.</li>
+              <li><strong>Edge–Fog–Cloud &amp; Five Cloud Ingestion Stages:</strong> Keep urgent interlocks under 20 ms at Edge/Fog gateways (dropping 98%+ noise before WAN upload), passing real insights upward into Cloud (1) Gateway X.509 Auth &rarr; (2) Kafka Streams &rarr; (3) Hybrid Storage &rarr; (4) Analytics &amp; Device Shadow &rarr; (5) Applications.</li>
+              <li><strong>XaaS Spectrum:</strong> Vendors layer utilities from <strong>IaaS</strong> (raw VMs) &rarr; <strong>PaaS</strong> (managed AWS IoT Core) &rarr; <strong>SaaS</strong> (turnkey dashboards) &rarr; <strong>SenaaS</strong> (Sensing as a Service renting shared city/air-quality APIs) &rarr; <strong>DaaS / AaaS</strong> (cleaned telemetry and predictive fault-scoring APIs).</li>
+            </ul>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>XaaS Model</th><th>Supplied by Provider</th><th>IoT Usage Example</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>IaaS / PaaS</strong></td><td>Cloud VMs vs. Managed MQTT Broker &amp; Rules</td><td>Hosting self-managed Mosquitto (IaaS) vs. AWS IoT Core (PaaS)</td></tr>
+                  <tr><td><strong>SaaS / SenaaS</strong></td><td>Turnkey fleet dashboards vs. Multi-tenant sensor APIs</td><td>Cold-chain web portal (SaaS) vs. rented smart-city air APIs (SenaaS)</td></tr>
+                  <tr><td><strong>DaaS / AaaS</strong></td><td>Normalized historical datasets vs. Fault-prediction ML APIs</td><td>Predicting CNC bearing failure via paid Cloud REST queries</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>2. Energy Efficiency, QoS, QoE &amp; Storage / Searching / Analytics</h3>
+            <ul>
+              <li><strong>Energy Efficiency vs. QoS vs. QoE:</strong> Save power via MCU sleep cycling, radio slot scheduling (BLE/LoRa A), delta CBOR payloads, and green SDN routing. Distinguish objective <strong>QoS</strong> (Latency, Jitter, Throughput, <code>PDR = 100% &minus; Loss%</code>) from human-perceived <strong>QoE</strong> (<strong>MOS 1&ndash;5</strong>, zero nuisance false alarms, snappy UI response).</li>
+              <li><strong>Structured vs. Unstructured Storage &amp; Search:</strong> Store numeric sensor rows cleanly in structured <strong>Time-Series/SQL</strong> engines (InfluxDB/TimescaleDB—tiny bytes, sub-ms <strong>Time B-Tree</strong> and <strong>Spatial Geohash</strong> searches). Store heavy camera/audio blobs in <strong>Unstructured Object Lakes</strong> (S3/HDFS) indexed cleanly by metadata URLs and vision AI.</li>
+              <li><strong>Analytics Execution &amp; Tiers:</strong> Use sliding-window <strong>Stream Processing</strong> (Kafka/Flink) for second-level boil-over alarms and deep historical <strong>Batch Processing</strong> for ML training across 4 stages: <strong>Descriptive</strong> (KPI plots) &rarr; <strong>Diagnostic</strong> (root cause) &rarr; <strong>Predictive</strong> (FFT wear warning 14 days ahead) &rarr; <strong>Prescriptive</strong> (automated work orders).</li>
+            </ul>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Metric Focus</th><th>Quality of Service (QoS)</th><th>Quality of Experience (QoE)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Measurement View</strong></td><td>Objective wire/broker stats (Latency, Jitter, PDR %)</td><td>Subjective human perception (MOS 1&ndash;5, UI smoothness)</td></tr>
+                  <tr><td><strong>Failure Example</strong></td><td>Packets delayed &gt;500 ms or 8% packet loss</td><td>Packets arrive fast yet noisy sensor triggers false alarms</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="diagram-row">
+              <div class="diagram">
+                <svg viewBox="0 0 760 206" width="760" height="206" role="img" aria-label="Unit 5 Summary Diagram: Three-Plane SDN Architecture and Edge-Fog-Cloud Hierarchy">
+                  <defs><marker id="arS5a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                  <rect x="0" y="0" width="760" height="206" fill="#ffffff"/>
+                  <rect x="20" y="16" width="350" height="44" rx="5" fill="#f8fafc" stroke="#334155"/><text x="195" y="42" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">SDN App Plane (QoS Shaper / Security IDS)</text>
+                  <line x1="195" y1="60" x2="195" y2="82" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arS5a)"/><text x="278" y="74" font-size="7" font-weight="700" fill="#1d4ed8">Northbound REST</text>
+                  <rect x="20" y="84" width="350" height="46" rx="5" fill="#1d4ed8"/><text x="195" y="106" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">SDN Controller (Control Plane Brain)</text><text x="195" y="121" text-anchor="middle" font-size="7.2" fill="#dbeafe">Packet-In Lookup &rarr; Push FlowMod</text>
+                  <line x1="195" y1="130" x2="195" y2="152" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arS5a)"/><text x="278" y="144" font-size="7" font-weight="700" fill="#1d4ed8">Southbound OpenFlow</text>
+                  <rect x="20" y="154" width="350" height="36" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="195" y="176" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8">Data Plane Switches (Wire-Speed Flow Tables)</text>
+
+                  <rect x="392" y="16" width="348" height="174" rx="7" fill="#f8fafc" stroke="#334155"/><text x="566" y="38" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Edge &rarr; Fog &rarr; Cloud + Hybrid DB</text>
+                  <rect x="410" y="52" width="136" height="50" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="478" y="72" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">Fog Filter</text><text x="478" y="88" text-anchor="middle" font-size="7" fill="#0f172a">Cuts 98%+ WAN</text>
+                  <line x1="546" y1="77" x2="576" y2="77" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arS5a)"/>
+                  <rect x="580" y="52" width="144" height="50" rx="4" fill="#1d4ed8"/><text x="652" y="72" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">Cloud + XaaS</text><text x="652" y="88" text-anchor="middle" font-size="7" fill="#dbeafe">Time-Series + S3</text>
+                  <rect x="410" y="116" width="314" height="56" rx="4" fill="#ffffff" stroke="#cbd5e1"/><text x="567" y="138" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">Analytics: Stream (Instant) vs Batch (ML)</text><text x="567" y="156" text-anchor="middle" font-size="7.3" fill="#1d4ed8">Descriptive &rarr; Diagnostic &rarr; Predictive &rarr; Prescriptive</text>
+                </svg>
+                <div class="diagram-caption">Fig S5a &mdash; Decoupled SDN Control/Data Planes alongside Edge-Fog-Cloud filtering and Hybrid Analytics.</div>
+              </div>
+
+              <div class="diagram">
+                <svg viewBox="0 0 760 206" width="760" height="206" role="img" aria-label="Unit 5 Summary Diagram: Industry 4.0 Digital Twin Stack and Six Industrial Domains">
+                  <rect x="0" y="0" width="760" height="206" fill="#ffffff"/>
+                  <rect x="20" y="16" width="720" height="44" rx="6" fill="#1d4ed8"/><text x="380" y="36" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Industry 1.0 (Steam) &rarr; 2.0 (Assembly) &rarr; 3.0 (PLC) &rarr; 4.0 (IIoT + CPS + Digital Twin + OEE AI)</text><text x="380" y="51" text-anchor="middle" font-size="7.5" fill="#dbeafe">Rugged IP67 Nodes &bull; OPC UA / Modbus / TSN &bull; OEE = Availability &times; Performance &times; Quality</text>
+                  <rect x="20" y="74" width="232" height="54" rx="5" fill="#f8fafc" stroke="#334155"/><text x="136" y="96" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0f172a">1. Factories &amp; Assembly</text><text x="136" y="114" text-anchor="middle" font-size="7.3" fill="#475569">Spindle FFT, Cobots, AGVs</text>
+                  <rect x="264" y="74" width="232" height="54" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="380" y="96" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1d4ed8">2. Food Cold-Chain</text><text x="380" y="114" text-anchor="middle" font-size="7.3" fill="#0f172a">HACCP Thermal, Spoilage Gas</text>
+                  <rect x="508" y="74" width="232" height="54" rx="5" fill="#f8fafc" stroke="#334155"/><text x="624" y="96" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0f172a">3. Healthcare (IoMT)</text><text x="624" y="114" text-anchor="middle" font-size="7.3" fill="#475569">ECG / SpO2, Vaccine Fridges</text>
+                  <rect x="20" y="138" width="232" height="54" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="136" y="160" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1d4ed8">4. Power Plants &amp; Grid</text><text x="136" y="178" text-anchor="middle" font-size="7.3" fill="#0f172a">Boiler Stress, PMU Phase Sync</text>
+                  <rect x="264" y="138" width="232" height="54" rx="5" fill="#f8fafc" stroke="#334155"/><text x="380" y="160" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0f172a">5. Inventory &amp; Quality</text><text x="380" y="178" text-anchor="middle" font-size="7.3" fill="#475569">UHF RFID Gates, CNN Vision</text>
+                  <rect x="508" y="138" width="232" height="54" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="624" y="160" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1d4ed8">6. Plant Safety &amp; OT Sec</text><text x="624" y="178" text-anchor="middle" font-size="7.3" fill="#0f172a">H2S Shutoff, UWB, SDN Zone</text>
+                </svg>
+                <div class="diagram-caption">Fig S5b &mdash; Industry 4.0 Digital Twin foundations powering all six syllabus IIoT application domains.</div>
+              </div>
+            </div>
+
+            <h3>3. Industry 4.0, Industrial IoT (IIoT) &amp; Six Core Domain Summaries</h3>
+            <ul>
+              <li><strong>Industry 1.0 &rarr; 4.0 &amp; Nine Pillars:</strong> Steam (1.0) &rarr; Electric Conveyors (2.0) &rarr; Isolated PLCs (3.0) &rarr; <strong>Cyber-Physical Systems + IIoT + Cloud AI + Digital Twins (4.0)</strong> alongside Big Data, Cobots, Additive 3D Printing, AR, Horizontal/Vertical Integration, and OT Cybersecurity.</li>
+              <li><strong>Consumer IoT vs. IIoT:</strong> IIoT demands <code>&minus;40..+85 &deg;C</code> IP67 ruggedness, deterministic sub-ms <code>OPC UA / Modbus / TSN</code> timing, 15&ndash;25 year lifecycles, and strict safety failsafes tracked via <strong>OEE = Availability &times; Performance &times; Quality</strong> (85% world-class).</li>
+            </ul>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Industrial Sector</th><th>Field Hardware &amp; Sensors</th><th>Smart Outcome / Exam Keyword</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Factories &amp; Assembly</strong></td><td>MEMS accelerometers, current CTs, AGV encoders</td><td>Predictive spindle FFT catches wear early; boosts <code>OEE</code></td></tr>
+                  <tr><td><strong>Food Industry</strong></td><td>Food PT100 probes, humidity, spoilage gas, RFID</td><td>Automated <code>HACCP</code> digital cold-chain compliance &amp; zero spoilage</td></tr>
+                  <tr><td><strong>Healthcare (IoMT)</strong></td><td>Wearable SpO2/ECG patches, BLE infusion pumps</td><td>Encrypted ward vitals, early arrhythmia detection, vaccine fridges</td></tr>
+                  <tr><td><strong>Power Plants</strong></td><td>Steam pressure sensors, transformer DGA, GPS <code>PMUs</code></td><td>Grid renewable phase sync, blackout prevention &amp; turbine health</td></tr>
+                  <tr><td><strong>Inventory &amp; Quality</strong></td><td>UHF RFID dock gates, load bins, CNN optical cameras</td><td>Auto bulk stock counting + line-speed defect ejection</td></tr>
+                  <tr><td><strong>Plant Safety &amp; Security</strong></td><td>H2S/LEL gas sensors, solenoid shutoffs, UWB badges</td><td>Instant toxic gas valves, forklift geofences &amp; OT zero-trust SDN</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               CONSOLIDATED NUMERICAL PLAYBOOK (12 SOLVED TEMPLATES)
+               ============================================================== -->
+          <article class="topic" id="sum-numericals">
+            <div class="topic-title">
+              <span>All-Units Numerical Formula Playbook (12 Ready-to-Write Templates)</span>
+              <div class="title-meta"><span class="marks-note">Verified Exam Arithmetic</span></div>
+            </div>
+
+            <div class="calc-grid">
+              <div class="calc-card">
+                <h4>1. Edge Bandwidth Offload (U1)</h4>
+                <code>Saved(%) = ((Raw &minus; Edge) &divide; Raw) &times; 100</code><br />
+                <code>100</code> sensors @ <code>50 Hz &times; 200 B</code> send <code>86.4 GB/day</code> raw vs. <code>1 summary/min</code> = <code>28.8 MB/day</code> &rarr; saves <strong>99.97% WAN traffic</strong>.
+              </div>
+              <div class="calc-card">
+                <h4>2. Sleep Duty-Cycle Battery Life (U1)</h4>
+                <code>I_avg = (T_on&times;I_on + T_slp&times;I_slp) &divide; T_cyc</code><br />
+                <code>2,125 mAh</code> usable cell: always-on <code>30 mA</code> lasts <code>70.83 h</code>; sleeping <code>59s/60s @ 0.02 mA</code> yields <code>0.5197 mA</code> = <strong>4,089.16 h (170.38 d, 57.73&times;)</strong>.
+              </div>
+              <div class="calc-card">
+                <h4>3. ADC Resolution &amp; Temp Conversion (U1)</h4>
+                <code>Step = V_ref &divide; 2<sup>n</sup></code> &nbsp;|&nbsp; <code>V = Count &times; Step</code><br />
+                10-bit <code>5.0 V</code> gives <code>4.88 mV/step</code>; 12-bit <code>3.3 V</code> gives <code>0.81 mV/step</code>. Count <code>512</code> (<code>2.50 V</code>) at <code>0.10 V/&deg;C</code> equals <strong>25.0 &deg;C</strong>.
+              </div>
+              <div class="calc-card">
+                <h4>4. Complementary IMU Angle Fusion (U2)</h4>
+                <code>theta_fused = 0.98&times;(theta + w&times;dt) + 0.02&times;theta_acc</code><br />
+                Pairs fast gyro rotation (<code>10 + 150&times;0.02 = 13&deg;</code>) with steady gravity tilt (<code>14&deg;</code>): <code>0.98(13)+0.02(14)</code> = <strong>13.02&deg;</strong> cleanly without drift.
+              </div>
+              <div class="calc-card">
+                <h4>5. Ultrasonic Tank Depth &amp; Volume (U2)</h4>
+                <code>Air_Gap = (0.034 cm/us &times; RTT_us) &divide; 2</code><br />
+                <code>5,000 us</code> round trip = <code>85 cm</code> air gap inside a <code>200 cm</code> tank (<code>2 m&sup2;</code> base): Water depth = <code>115 cm (57.5%)</code> = <strong>2,300 Liters</strong>.
+              </div>
+              <div class="calc-card">
+                <h4>6. Stepper Pulses &amp; Servo PWM (U2)</h4>
+                <code>Pulses = Angle &divide; (Step_Deg &divide; Microstep)</code><br />
+                <code>1.8&deg;</code> motor at <code>1/8</code> microstepping needs <code>1,600 pulses/rev</code> (<strong>400 pulses</strong> per 90&deg;). Servo <code>1.5 ms / 20 ms</code> equals <strong>7.5% duty</strong>.
+              </div>
+              <div class="calc-card">
+                <h4>7. 6LoWPAN &amp; LoRa EU868 Duty Limit (U3)</h4>
+                <code>Max_Pkts/hr = 36,000 ms &divide; Airtime_ms</code><br />
+                6LoWPAN shrinks <code>48 B &rarr; 6 B</code> (<strong>87.5%</strong> saved). LoRa <code>1%</code> air limit fits <strong>600 SF7/hr</strong> (<code>60 ms</code>) vs. only <strong>24 SF12/hr</strong> (<code>1,500 ms</code>).
+              </div>
+              <div class="calc-card">
+                <h4>8. MQTT Persistent vs. HTTP Savings (U3)</h4>
+                <code>Saved(%) = ((HTTP_B &minus; MQTT_B) &divide; HTTP_B) &times; 100</code><br />
+                Sending 100 updates: HTTP <code>320 B/msg</code> uses <code>32,000 B</code>; MQTT <code>32 B/msg</code> uses <code>3,200 B</code> &rarr; <strong>90.0% bandwidth saved</strong>.
+              </div>
+              <div class="calc-card">
+                <h4>9. Arduino LED, PWM &amp; analogRead (U4)</h4>
+                <code>R_min = (V_s &minus; V_f) &divide; I_f</code> &nbsp;|&nbsp; <code>Duty = Val &divide; 255</code><br />
+                <code>(5&minus;2)/0.015 = 200 &Omega;</code> (<code>220 &Omega;</code> standard). <code>analogWrite(153)</code> = <strong>60.0% (3.00 V)</strong>; <code>analogRead(768)</code> = <strong>3.75 V</strong>.
+              </div>
+              <div class="calc-card">
+                <h4>10. RPi 3.3 V Divider &amp; REST Polling Cut (U4)</h4>
+                <code>V_out = V_in &times; R2 &divide; (R1 + R2)</code><br />
+                <code>5.0 &times; 3.3 / (2.2 + 3.3) = 3.00 V</code> safe pin voltage. Event <code>POST</code> cuts 2-s polling <code>17.28 MB/d &rarr; 14.4 KB/d</code> (<strong>99.92% saved</strong>).
+              </div>
+              <div class="calc-card">
+                <h4>11. SDN Control, Fog &amp; 30-Day Storage (U5)</h4>
+                <code>Ovh(%) = Ctrl_B &divide; Flow_B</code> &nbsp;|&nbsp; <code>DB = Nodes&times;Msg&times;B&times;30</code><br />
+                SDN <code>288 B / 120 KB = 0.24%</code>. Fog saves <strong>98.75% WAN</strong>. 30-day data: <code>648 MB</code> JSON telemetry vs. <code>9.00 GB</code> camera stills (<strong>13.89&times;</strong>).
+              </div>
+              <div class="calc-card">
+                <h4>12. Industry 4.0 OEE &amp; ROI Payback (U5)</h4>
+                <code>OEE = Avail &times; Perf &times; Qual</code> &nbsp;|&nbsp; <code>Payback = CapEx &divide; Net/mo</code><br />
+                <code>0.80 &times; 0.90 &times; 0.95 = 68.4% OEE</code>. Saving <code>USD 120,000/yr net</code> on <code>USD 30,000 CapEx</code> pays back in <strong>3.0 months</strong> (<code>USD 90k Y1 profit</code>).
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               10M EXAM WRITING BLUEPRINT & 15 RECALL CHECKS
+               ============================================================== -->
+          <section class="topic" id="master-recall">
+            <div class="topic-title">
+              <span>10-Mark Exam Answer Blueprint &amp; 15 Rapid Self-Check Cards</span>
+              <div class="title-meta recall-toggle-row" style="gap:0.45rem;">
+                <button class="btn" id="revealAllBtn" type="button">Reveal All</button>
+                <button class="btn" id="hideAllBtn" type="button">Hide All</button>
+              </div>
+            </div>
+
+            <h3>Fast 4-Step Structure to Turn Any Syllabus Topic into a 10-Mark Answer</h3>
+            <ul>
+              <li><strong>Step 1 (2 Marks) &mdash; Crisp Definition + Layer Role:</strong> Open cleanly with an exact definition in plain English and state which IoT tier handles it (Perception Sensor/Actuator, Gateway/Network, Edge/Fog, or Cloud/Application).</li>
+              <li><strong>Step 2 (2 Marks) &mdash; Clean Block Diagram:</strong> Sketch the matching architecture flow (<code>Fig S1&ndash;S5</code>) with labeled boxes and explicit arrows showing signal/control vs. data payload direction.</li>
+              <li><strong>Step 3 (4 Marks) &mdash; Step-by-Step Operation or Comparison Table:</strong> Walk through 4&ndash;6 chronological steps (or write a crisp 4-row table like Arduino vs. RPi, MQTT vs. CoAP, or Structured vs. Unstructured storage).</li>
+              <li><strong>Step 4 (2 Marks) &mdash; Engineering Pitfall + Verified Metric:</strong> Mention one real wiring/security safeguard (e.g., Flyback Diode, <code>3.3 V</code> RPi divider, Common <code>GND</code>, Non-blocking <code>millis()</code>) and cite one verified efficiency number (<code>87.5%</code> 6LoWPAN, <code>90.0%</code> MQTT, <code>68.4%</code> OEE).</li>
+            </ul>
+
+            <h3>Rapid-Fire Pre-Exam Recall Checks (Click Reveal or Print/PDF)</h3>
+            <div class="recall-card">
+              <div><strong>R1 (U1):</strong> Contrast 3-Layer, 5-Layer, and Cisco 7-Level IoT Architectures. <button class="btn recall-btn" data-recall-target="iot-sum-r1" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="iot-sum-r1"><strong>3-Layer:</strong> Perception &rarr; Network &rarr; Application. <strong>5-Layer:</strong> Inserts Processing/Middleware and Business layers for DB analytics &amp; ROI. <strong>Cisco 7-Level:</strong> Splits Edge Computing, Data Accumulation, and Data Abstraction explicitly for industrial enterprises.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R2 (U1):</strong> Contrast Wireless Sensor Networks (WSN) and IoT across scope, direction, and IP addressing. <button class="btn recall-btn" data-recall-target="iot-sum-r2" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="iot-sum-r2"><strong>WSN</strong> links local homogeneous sensing motes to a single passive sink node. <strong>IoT</strong> assigns global IPv6 addresses to heterogeneous smart objects with bidirectional Cloud AI analytics and physical remote actuation.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R3 (U2):</strong> Why fuse an Accelerometer + Gyroscope inside a 9-axis IMU rather than trusting either alone? <button class="btn recall-btn" data-recall-target="iot-sum-r3" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="iot-sum-r3">Accelerometers pick up vibrational motor shake noise; Gyroscopes give smooth instantaneous angular rates yet drift steadily over minutes. Complementary filtering blends 98% short-term Gyro + 2% gravity Accelerometer cleanly.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R4 (U2):</strong> Distinguish Ultrasonic, Inductive, and Capacitive proximity sensors + Photoelectric vs. Ionization smoke detectors. <button class="btn recall-btn" data-recall-target="iot-sum-r4" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="iot-sum-r4"><strong>Ultrasonic</strong> sends sound waves for liquids/long distance; <strong>Inductive</strong> senses strictly metals cleanly through oil; <strong>Capacitive</strong> detects non-metals/liquids inside plastic bottles. <strong>Photoelectric</strong> catches slow smoldering fires via scattered IR light; <strong>Ionization</strong> catches fast flames quickly.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R5 (U2):</strong> Contrast Servo, Stepper, and DC Motors, and explain why relays/solenoids demand a Flyback Diode. <button class="btn recall-btn" data-recall-target="iot-sum-r5" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="iot-sum-r5"><strong>DC</strong> spins freely at speed (L298N H-bridge); <strong>Servo</strong> holds precise angles via <code>50 Hz</code> PWM; <strong>Stepper</strong> advances exact step increments openly. When inductor coils turn off abruptly, a huge reverse inductive voltage kick forms; a reverse-parallel <code>1N4007</code> diode clamps that spike before frying transistors.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R6 (U3):</strong> Name the three RFC 7228 device classes and list 4 key Smart Gateway responsibilities. <button class="btn recall-btn" data-recall-target="iot-sum-r6" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="iot-sum-r6"><strong>Class 0</strong> (&lt;10 KB RAM proxy needed), <strong>Class 1</strong> (~10 KB RAM CoAP/LwM2M), <strong>Class 2</strong> (~50 KB RAM full IP/TLS). Gateways perform <strong>Protocol Translation</strong>, <strong>TLS Offload</strong>, <strong>Offline Flash Buffering</strong>, <strong>Local Edge Rules</strong>, and <strong>Data Aggregation</strong>.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R7 (U3):</strong> Compare BLE, Wi-Fi, ZigBee, LoRaWAN, and NFC at a glance. <button class="btn recall-btn" data-recall-target="iot-sum-r7" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="iot-sum-r7"><strong>NFC:</strong> &lt;10 cm passive tap. <strong>BLE:</strong> coin-cell personal wearables (10 m). <strong>Wi-Fi:</strong> mains high-bandwidth IP gateways/video. <strong>ZigBee:</strong> low-power indoor self-healing mesh. <strong>LoRaWAN:</strong> multi-kilometer sub-GHz low-rate farms/cities (1% EU duty cycle).</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R8 (U3):</strong> Differentiate MQTT, CoAP, AMQP, and XMPP in one crisp sentence each. <button class="btn recall-btn" data-recall-target="iot-sum-r8" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="iot-sum-r8"><strong>MQTT:</strong> 2-byte TCP brokered Pub-Sub with QoS 0/1/2 + LWT. <strong>CoAP:</strong> 4-byte UDP REST requests + CON/Observe for battery Class 1 nodes. <strong>AMQP:</strong> enterprise transactional exchange queuing. <strong>XMPP:</strong> federated XML chat streams with online presence.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R9 (U3):</strong> Separate Technical, Syntactic, Semantic, and Organizational Interoperability (naming 2 standards). <button class="btn recall-btn" data-recall-target="iot-sum-r9" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="iot-sum-r9"><strong>Technical:</strong> compatible bits/radios (IPv6/BLE). <strong>Syntactic:</strong> matching serialization (JSON/CBOR). <strong>Semantic:</strong> shared meaning models like <strong>W3C WoT</strong>, <strong>IPSO 3303</strong>, or <strong>Matter</strong> so all vendors agree on temperature units. <strong>Organizational:</strong> cross-firm privacy &amp; SLAs.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R10 (U4):</strong> Why does non-blocking <code>millis()</code> beat <code>delay()</code> inside Arduino sketches, and why must external motor supplies share <code>GND</code>? <button class="btn recall-btn" data-recall-target="iot-sum-r10" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="iot-sum-r10"><code>delay(5000)</code> freezes the entire CPU so emergency stops fail, whereas <code>millis()</code> allows buttons to poll continuously while waiting. Shared <strong>Common Ground (GND)</strong> gives PWM and gate signals a common zero-volt electrical reference across Arduino and 12 V batteries.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R11 (U4):</strong> Contrast Arduino UNO and Raspberry Pi on GPIO voltage, built-in ADC, OS, and Python automation. <button class="btn recall-btn" data-recall-target="iot-sum-r11" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="iot-sum-r11"><strong>Arduino:</strong> 5.0 V logic, built-in 10-bit ADC (<code>A0&ndash;A5</code>), no OS, exact microsecond timing. <strong>Raspberry Pi:</strong> strict <strong>3.3 V GPIO</strong> (use <code>2.2k/3.3k</code> divider on 5V sensors!), zero onboard ADC (needs <code>ADS1115/MCP3008</code>), full Debian Linux running <code>gpiozero</code> Python scripts as <code>systemd</code> services.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R12 (U4):</strong> State Fielding&rsquo;s 6 REST Constraints and explain why constant HTTP GET polling harms IoT devices. <button class="btn recall-btn" data-recall-target="iot-sum-r12" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="iot-sum-r12">Constraints: Client&ndash;Server, <strong>Stateless</strong> (auth in every header), Cacheable, Uniform Noun Interface, Layered System, optional Code-on-Demand. Constant <code>GET /commands</code> polling drains batteries and bandwidth checking empty queues; pair REST with <strong>MQTT/WebSockets</strong> for reverse push commands.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R13 (U5):</strong> Define SDN decoupling and contrast Network QoS against Human QoE cleanly. <button class="btn recall-btn" data-recall-target="iot-sum-r13" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="iot-sum-r13"><strong>SDN</strong> moves path routing into one central software Controller speaking Southbound <strong>OpenFlow</strong> to lightweight Flow switches. <strong>QoS</strong> measures wire-level Latency, Jitter, and PDR (%), while <strong>QoE</strong> captures human perception (<strong>MOS 1&ndash;5</strong>, zero false alarms, fast app response).</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R14 (U5):</strong> Compare Structured Time-Series Storage against Unstructured Object Lakes and list the 4 Analytics Tiers. <button class="btn recall-btn" data-recall-target="iot-sum-r14" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="iot-sum-r14">Numeric metrics go into <strong>Time-Series/SQL DBs</strong> (small, sub-ms time B-Tree/Geohash search); video/images sit in <strong>Object Lakes (S3/HDFS)</strong>. Analytics progresses from <strong>Descriptive</strong> (past charts) &rarr; <strong>Diagnostic</strong> (why) &rarr; <strong>Predictive</strong> (upcoming failure) &rarr; <strong>Prescriptive</strong> (auto dispatch).</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R15 (U5):</strong> Name the three OEE factors and give one sensor + outcome pair for all 6 IIoT syllabus sectors. <button class="btn recall-btn" data-recall-target="iot-sum-r15" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="iot-sum-r15"><code>OEE = Availability &times; Performance &times; Quality</code>. <strong>Factories:</strong> FFT vibration stops breakdowns; <strong>Food:</strong> PT100/spoilage gas ensures HACCP cold-chain; <strong>Healthcare:</strong> SpO2/ECG remote alerts; <strong>Power:</strong> PMUs prevent blackouts; <strong>Inventory/QC:</strong> RFID + CNN cameras catch defects; <strong>Plant Safety:</strong> H2S shutoff + UWB geofences + SDN OT zero-trust.</div>
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 0. Dynamic Branch Breadcrumb & Switcher Tabs (?branch=it | aids | cse) */
+      const LABELS = {
+        it: "IT (Information Technology)",
+        aids: "AIDS (AI & Data Science)",
+        cse: "CSE (Computer Science)"
+      };
+      const params = new URLSearchParams(window.location.search);
+      const rawKey = (params.get("branch") || "it").toLowerCase();
+      const safeKey = LABELS[rawKey] ? rawKey : "it";
+
+      const idMap = {
+        homeTopBtn: `../../index.html#branch/${safeKey}`,
+        branchCrumb: `../../index.html#branch/${safeKey}`,
+        subjCrumb: `index.html?branch=${safeKey}`,
+        u1Tab: `unit-1.html?branch=${safeKey}`,
+        u2Tab: `unit-2.html?branch=${safeKey}`,
+        u3Tab: `unit-3.html?branch=${safeKey}`,
+        u4Tab: `unit-4.html?branch=${safeKey}`,
+        u5Tab: `unit-5.html?branch=${safeKey}`,
+        sumTab: `summary.html?branch=${safeKey}`,
+        hubTab: `index.html?branch=${safeKey}`,
+        sideU1Link: `unit-1.html?branch=${safeKey}`,
+        sideU2Link: `unit-2.html?branch=${safeKey}`,
+        sideU3Link: `unit-3.html?branch=${safeKey}`,
+        sideU4Link: `unit-4.html?branch=${safeKey}`,
+        sideU5Link: `unit-5.html?branch=${safeKey}`,
+        u1FullLink: `unit-1.html?branch=${safeKey}`,
+        u2FullLink: `unit-2.html?branch=${safeKey}`,
+        u3FullLink: `unit-3.html?branch=${safeKey}`,
+        u4FullLink: `unit-4.html?branch=${safeKey}`,
+        u5FullLink: `unit-5.html?branch=${safeKey}`
+      };
+
+      Object.keys(idMap).forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = idMap[id];
+      });
+      const bc = document.getElementById("branchCrumb");
+      if (bc) bc.textContent = LABELS[safeKey];
+      const hl = document.getElementById("heroLabel");
+      if (hl) {
+        const bTag = safeKey === "aids" ? "INTERNET OF THINGS (AIDS)" : "INTERNET OF THINGS (IT)";
+        hl.textContent = `${bTag} \u2022 SELF-CONTAINED ONE-GO EXAM PLAYBOOK`;
+      }
+
+      /* 1. Theme Sync */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+
+      function setTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        if (themeBtn) themeBtn.textContent = mode === "dark" ? "\u2600\uFE0F Light" : "\uD83C\uDF19 Dark";
+        try { localStorage.setItem("cns_theme", mode); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem("cns_theme");
+        if (saved === "light" || saved === "dark") setTheme(saved);
+        else setTheme("dark");
+      } catch (_) {
+        setTheme("dark");
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+      }
+
+      /* 2. Collapsible Side Panel (Desktop Responsive & Mobile Overlay) */
+      const sidebar = document.getElementById("sidebar");
+      const menuBtn = document.getElementById("menuBtn");
+
+      function syncMenuButtonLabel() {
+        if (!menuBtn || !sidebar) return;
+        const isMobile = window.innerWidth <= 920;
+        if (isMobile) {
+          const isOpen = sidebar.classList.contains("open");
+          menuBtn.textContent = isOpen ? "\u2715 Close Map" : "\u2630 Study Map";
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
+        } else {
+          const isCollapsed = document.body.classList.contains("sidebar-collapsed");
+          menuBtn.textContent = isCollapsed ? "\u2630 Show Panel" : "\u2715 Hide Panel";
+          menuBtn.setAttribute("aria-expanded", String(!isCollapsed));
+        }
+      }
+
+      try {
+        const sbPref = localStorage.getItem("site_sidebar") || localStorage.getItem("iot_sum_sidebar");
+        if (window.innerWidth > 920 && sbPref === "collapsed") {
+          document.body.classList.add("sidebar-collapsed");
+        }
+      } catch (_) {}
+      syncMenuButtonLabel();
+
+      if (menuBtn && sidebar) {
+        menuBtn.addEventListener("click", () => {
+          if (window.innerWidth <= 920) {
+            sidebar.classList.toggle("open");
+          } else {
+            document.body.classList.toggle("sidebar-collapsed");
+            try {
+              const state = document.body.classList.contains("sidebar-collapsed") ? "collapsed" : "expanded";
+              localStorage.setItem("site_sidebar", state);
+              localStorage.setItem("iot_sum_sidebar", state);
+            } catch (_) {}
+          }
+          syncMenuButtonLabel();
+        });
+
+        sidebar.addEventListener("click", (e) => {
+          if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
+            sidebar.classList.remove("open");
+            syncMenuButtonLabel();
+          }
+        });
+
+        window.addEventListener("resize", syncMenuButtonLabel);
+      }
+
+      /* 3. Active Scroll-Spy */
+      const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+      const targets = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                const match = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
+                if (match) match.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script>
+  <script src="assets/summary-interactive.js"></script>
+</body>
+</html>

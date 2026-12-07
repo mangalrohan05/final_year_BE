@@ -72,14 +72,16 @@ final_year_BE/
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
-    └── iot/                          # Internet of Things (IT & AIDS Branches — Units 1–5 Complete)
+    └── iot/                          # Internet of Things (IT & AIDS Branches — Units 1–5 + Summary Complete)
         ├── index.html                # IoT Subject Hub (Dynamic IT / AIDS Breadcrumbs & Progress)
+        ├── summary.html              # Complete One-Go Exam Summary (Units 1–5 + 15 Recall Cards)
         ├── unit-1.html               # Unit 1: Intro, Architecture, Design Principles, Applications, Sensing & WSN
         ├── unit-2.html               # Unit 2: Motion/Environmental/Chemical/Physical/Perception Sensors & Actuators
         ├── unit-3.html               # Unit 3: Networking, Gateways, Wireless & Data Protocols, M2M & Interop
         ├── unit-4.html               # Unit 4: Arduino Programming, Raspberry Pi, Python IoT & RESTful Server APIs
         ├── unit-5.html               # Unit 5: SDN, Cloud/Fog/XaaS, Energy/QoS/QoE, Storage/Analytics & Industry 4.0
         ├── assets/
+        │   ├── summary-interactive.js # Progress & 15 Active Recall Toggle Engine
         │   ├── unit1-interactive.js  # Practice Reveal & 33-Q Quiz
         │   ├── unit2-interactive.js  # Practice Reveal & 33-Q Quiz
         │   ├── unit3-interactive.js  # Practice Reveal & 33-Q Quiz
@@ -97,12 +99,12 @@ Home (index.html)
   │     │     ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     │     ├── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–5 Complete)
   │     │     ├── CC (subjects/cc/index.html) — Cloud Computing (Units 1–5 Complete)
-  │     │     └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–5 Complete)
+  │     │     └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–5 + Complete Summary)
   │     ├── CSE (Computer Science & Engineering)
   │     │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     └── AIDS (Artificial Intelligence & Data Science)
   │           ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
-  │           └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–5 Complete)
+  │           └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–5 + Complete Summary)
   └── Interview
         ├── Web Development (interview/web-dev.html) — Deep Architectural Interview Prep
         └── SQL & DBMS (interview/sql-dbms.html) — Deep DBMS Internals & Solved SQL Prep
@@ -113,7 +115,7 @@ Home (index.html)
 ## Tech Stack
 
 - **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive reveal/copy/quiz engines powered by `subjects/cns/assets/*-interactive.js`, `subjects/dsa/assets/*-interactive.js`, `subjects/cc/assets/*-interactive.js`, `subjects/iot/assets/*-interactive.js`, `interview/assets/webdev-interactive.js`, and `interview/assets/sqldbms-interactive.js`).
-- Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar` persisted across all 24 unit, summary, and interview pages) via `localStorage`, plus Print/PDF-ready stylesheets.
+- Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar` persisted across all 25 unit, summary, and interview pages) via `localStorage`, plus Print/PDF-ready stylesheets.
 
 ---
 
@@ -238,6 +240,8 @@ Home (index.html)
   - **Part 5:** Introduction to Industry 4.0 & Industrial IoT (`IIoT`) — Revolutions 1.0–4.0, 9 Pillars, Digital Twins, Consumer IoT vs. `IIoT` (`OPC UA`/`Modbus`/`TSN`) + CNC `OEE` (`68.4%`) Numerical (`E5.1` + `Fig 5.1` SVG).
   - **Part 6:** IIoT Applications Across 6 Domains — Factories & Assembly Lines, Food Cold-Chain (`HACCP`), Healthcare (`IoMT`), Power Plants (`PMU`), Inventory & CNN Vision QC, Plant Safety (`H2S`/UWB) & OT Zero-Trust + `3.0-Month` ROI Payback Numerical (`USD 120,000/yr` net, `E6.1` + `Fig 6.1` SVG).
   - **Parts 7–10:** Printable Cheat Sheet (6 cards), 6 Verified Reveal Practice Problems (`P1–P6`), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 5 Quiz (33 Questions)"`.
+- **Complete One-Go Exam Summary (`subjects/iot/summary.html` + `assets/summary-interactive.js`):**
+  - Self-contained one-page pre-exam synthesis spanning **Units 1–5** in beginner-friendly bullet points, **10 inline SVG diagrams**, **9 comparison tables**, **12 verified numerical formula templates**, a **4-step 10-mark exam writing blueprint**, **15 active recall cards** (`Reveal All` / `Hide All` + Print/PDF auto-expand), `iot_sum_done` unit review tracker, dynamic `?branch=` linking, and responsive desktop/mobile collapsible sidebar (`site_sidebar`).
 
 ### Data Science & Analytics — IT Branch (`subjects/dsa/`)
 - **Subject Hub (`subjects/dsa/index.html`):** Registered strictly under the **IT** branch in `index.html`.
