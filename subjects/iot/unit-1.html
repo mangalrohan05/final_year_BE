@@ -15,32 +15,12 @@
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
 
-      --blue: #1d4ed8;
-      --blue-bg: #eff6ff;
-      --blue-border: #bfdbfe;
+      --accent: #1d4ed8;
+      --accent-bg: rgba(29, 78, 216, 0.06);
+      --accent-border: rgba(29, 78, 216, 0.25);
 
-      --teal: #0f766e;
-      --teal-bg: #f0fdfa;
-      --teal-border: #99f6e4;
-
-      --amber: #b45309;
-      --amber-bg: #fffbeb;
-      --amber-border: #fde68a;
-
-      --green: #047857;
-      --green-bg: #ecfdf5;
-      --green-border: #a7f3d0;
-
-      --red: #b91c1c;
-      --red-bg: #fef2f2;
-      --red-border: #fecaca;
-
-      --purple: #6d28d9;
-      --purple-bg: #f5f3ff;
-      --purple-border: #ddd6fe;
-
-      --hero: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
-      --sidebar-w: 288px;
+      --hero: #0f172a;
+      --sidebar-w: 284px;
       --topbar-h: 56px;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       --mono: "Cascadia Code", Consolas, "Courier New", monospace;
@@ -56,31 +36,11 @@
       --border: #1f2937;
       --border-strong: #334155;
 
-      --blue: #60a5fa;
-      --blue-bg: rgba(37, 99, 235, 0.14);
-      --blue-border: rgba(96, 165, 250, 0.35);
+      --accent: #60a5fa;
+      --accent-bg: rgba(96, 165, 250, 0.08);
+      --accent-border: rgba(96, 165, 250, 0.28);
 
-      --teal: #2dd4bf;
-      --teal-bg: rgba(20, 184, 166, 0.13);
-      --teal-border: rgba(45, 212, 191, 0.3);
-
-      --amber: #fbbf24;
-      --amber-bg: rgba(245, 158, 11, 0.12);
-      --amber-border: rgba(251, 191, 36, 0.3);
-
-      --green: #34d399;
-      --green-bg: rgba(16, 185, 129, 0.14);
-      --green-border: rgba(52, 211, 153, 0.32);
-
-      --red: #f87171;
-      --red-bg: rgba(239, 68, 68, 0.14);
-      --red-border: rgba(248, 113, 113, 0.32);
-
-      --purple: #a78bfa;
-      --purple-bg: rgba(139, 92, 246, 0.14);
-      --purple-border: rgba(167, 139, 250, 0.35);
-
-      --hero: linear-gradient(135deg, #020617 0%, #172554 55%, #1e40af 100%);
+      --hero: #020617;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -98,37 +58,38 @@
     h1, h2, h3, h4 { margin: 0 0 0.55rem; line-height: 1.32; color: var(--text); }
     p { margin: 0 0 0.85rem; color: var(--text-soft); }
     ul, ol { margin: 0.35rem 0 1rem; padding-left: 1.45rem; color: var(--text-soft); }
-    li { margin-bottom: 0.4rem; }
+    li { margin-bottom: 0.44rem; }
+    li strong { color: var(--text); }
 
-    code, .math {
+    code {
       font-family: var(--mono);
-      font-size: 0.89em;
+      font-size: 0.88em;
       background: var(--subtle);
-      color: var(--blue);
-      padding: 0.1rem 0.38rem;
+      color: var(--text);
+      padding: 0.1rem 0.36rem;
       border-radius: 4px;
       border: 1px solid var(--border);
     }
 
-    .formula {
+    .metric-block {
       font-family: var(--mono);
-      font-size: 0.93rem;
+      font-size: 0.91rem;
       background: var(--subtle);
       color: var(--text);
-      border: 1px solid var(--blue-border);
-      border-left: 4px solid var(--blue);
-      padding: 0.85rem 1.05rem;
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      padding: 0.82rem 1.05rem;
       border-radius: 7px;
       margin: 0.75rem 0 1rem;
+      line-height: 1.75;
       overflow-x: auto;
-      line-height: 1.78;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 0.8rem 0 1.25rem;
-      font-size: 0.91rem;
+      margin: 0.75rem 0 1.25rem;
+      font-size: 0.9rem;
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
@@ -143,7 +104,7 @@
 
     th { background: var(--subtle); font-weight: 700; color: var(--text); }
     tr:last-child td { border-bottom: none; }
-    .table-scroll { overflow-x: auto; margin-bottom: 0.7rem; }
+    .table-scroll { overflow-x: auto; margin-bottom: 0.75rem; }
 
     .topbar {
       position: fixed;
@@ -161,19 +122,20 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--text);
       text-decoration: none;
     }
 
     .brand-tag {
-      background: var(--hero);
-      color: #fff;
+      background: var(--subtle);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
       font-family: var(--mono);
-      font-size: 0.78rem;
-      padding: 0.25rem 0.55rem;
+      font-size: 0.76rem;
+      padding: 0.22rem 0.55rem;
       border-radius: 6px;
     }
 
@@ -195,9 +157,10 @@
       gap: 0.35rem;
     }
 
-    .btn:hover { background: var(--subtle); border-color: var(--blue); }
-    .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
-    .btn-primary:hover { background: var(--blue); filter: brightness(1.08); }
+    .btn:hover { background: var(--subtle); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    [data-theme="dark"] .btn-primary { color: #0b1120; }
+    .btn-primary:hover { filter: brightness(1.06); }
     .menu-btn { display: inline-flex; }
 
     .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
@@ -217,7 +180,7 @@
     }
 
     .nav-group-title {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -234,13 +197,13 @@
       font-size: 0.83rem;
       color: var(--text-soft);
       text-decoration: none;
-      margin-bottom: 0.12rem;
+      margin-bottom: 0.14rem;
       border-left: 3px solid transparent;
     }
 
-    .nav-link:hover { background: var(--subtle); color: var(--blue); }
-    .nav-link.active { background: var(--blue-bg); color: var(--blue); font-weight: 700; border-left-color: var(--blue); }
-    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.38rem; }
+    .nav-link:hover { background: var(--subtle); color: var(--accent); }
+    .nav-link.active { background: var(--accent-bg); color: var(--accent); font-weight: 700; border-left-color: var(--accent); }
+    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.4rem; }
 
     .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.8rem 2rem 4.5rem; min-width: 0; transition: margin-left 0.22s ease; }
     .container { max-width: 890px; margin: 0 auto; transition: max-width 0.22s ease; }
@@ -260,54 +223,55 @@
 
     .unit-super-heading {
       background: var(--hero);
-      color: #fff;
-      border-radius: 14px;
-      padding: 1.85rem 2rem;
+      color: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.75rem 1.9rem;
       margin-bottom: 1.5rem;
     }
 
     .unit-label {
       display: inline-block;
       font-family: var(--mono);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 0.22rem 0.65rem;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.2rem 0.62rem;
       border-radius: 999px;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.6rem;
     }
 
-    .unit-super-heading h1 { color: #fff; font-size: clamp(1.48rem, 2.6vw, 2rem); margin-bottom: 0.45rem; }
-    .unit-super-heading p { color: rgba(248, 250, 252, 0.92); margin-bottom: 1rem; font-size: 0.95rem; }
+    .unit-super-heading h1 { color: #ffffff; font-size: clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom: 0.45rem; }
+    .unit-super-heading p { color: rgba(248, 250, 252, 0.88); margin-bottom: 1rem; font-size: 0.94rem; }
 
-    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .jump-chip {
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      color: #fff;
-      background: rgba(15, 23, 42, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.22rem 0.6rem;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.2rem 0.58rem;
       border-radius: 6px;
       text-decoration: none;
     }
-    .jump-chip:hover { background: rgba(255, 255, 255, 0.2); }
+    .jump-chip:hover { background: rgba(255, 255, 255, 0.18); }
 
     .topic {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.7rem 1.85rem;
-      margin-bottom: 1.85rem;
+      padding: 1.65rem 1.8rem;
+      margin-bottom: 1.75rem;
     }
 
     .topic-title {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 800;
-      padding-bottom: 0.75rem;
-      margin-bottom: 1.05rem;
+      padding-bottom: 0.72rem;
+      margin-bottom: 1rem;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -316,53 +280,36 @@
       gap: 0.6rem;
     }
 
-    .title-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .title-meta { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
     .marks-note {
-      font-size: 0.77rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      color: var(--amber);
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      padding: 0.16rem 0.58rem;
+      color: var(--muted);
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      padding: 0.16rem 0.56rem;
       border-radius: 999px;
     }
 
-    .topic h3 { font-size: 1.08rem; margin-top: 1.45rem; margin-bottom: 0.5rem; color: var(--text); }
-    .topic h4 { font-size: 0.98rem; margin-top: 1rem; margin-bottom: 0.35rem; color: var(--blue); }
-
-    .callout {
-      border-radius: 8px;
-      padding: 0.92rem 1.1rem;
-      margin: 0.95rem 0 1.15rem;
-      border: 1px solid var(--border);
-      border-left-width: 4px;
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      cursor: pointer;
     }
+    .done-toggle input { accent-color: var(--accent); cursor: pointer; }
 
-    .callout-head {
-      display: block;
-      font-size: 0.81rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 0.3rem;
-    }
-
-    .simple-box { background: var(--teal-bg); border-color: var(--teal-border); border-left-color: var(--teal); }
-    .simple-box .callout-head { color: var(--teal); }
-    .def-box, .remember-box { background: var(--purple-bg); border-color: var(--purple-border); border-left-color: var(--purple); }
-    .def-box .callout-head, .remember-box .callout-head { color: var(--purple); }
-    .exam-box { background: var(--amber-bg); border-color: var(--amber-border); border-left-color: var(--amber); }
-    .exam-box .callout-head { color: var(--amber); }
-    .mistake-box { background: var(--red-bg); border-color: var(--red-border); border-left-color: var(--red); }
-    .mistake-box .callout-head { color: var(--red); }
-    .check-box { background: var(--green-bg); border-color: var(--green-border); border-left-color: var(--green); }
-    .check-box .callout-head { color: var(--green); }
+    .topic h3 { font-size: 1.08rem; margin-top: 1.4rem; margin-bottom: 0.48rem; color: var(--text); }
+    .topic h4 { font-size: 0.96rem; margin-top: 1rem; margin-bottom: 0.34rem; color: var(--accent); }
 
     .diagram {
       background: var(--subtle);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.95rem;
+      padding: 0.9rem;
       margin: 0.95rem 0 1.2rem;
       text-align: center;
       overflow-x: auto;
@@ -376,88 +323,90 @@
       padding: 0.35rem;
     }
 
-    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.45rem; font-weight: 600; }
+    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.42rem; font-weight: 600; }
 
     details.solved-box {
-      background: var(--blue-bg);
-      border: 1px solid var(--blue-border);
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
-      margin: 1.15rem 0;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 0.95rem 1.15rem;
+      margin: 1rem 0 1.15rem;
     }
 
     details.solved-box summary.solved-head {
       font-weight: 800;
-      color: var(--blue);
-      font-size: 0.98rem;
+      color: var(--text);
+      font-size: 0.96rem;
       cursor: pointer;
       list-style-position: inside;
-      margin-bottom: 0.55rem;
-    }
-
-    .solved-problem {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 0.78rem 0.98rem;
-      margin: 0.55rem 0 0.85rem;
-      font-weight: 500;
-      color: var(--text);
+      margin-bottom: 0.45rem;
     }
 
     .step {
-      margin-bottom: 0.75rem;
-      padding-left: 0.88rem;
-      border-left: 2px solid var(--blue-border);
-      line-height: 1.82;
+      margin: 0.45rem 0 0.7rem;
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--border-strong);
+      line-height: 1.76;
     }
 
-    .step-line { display: block; margin: 0.2rem 0; }
+    .step-line { display: block; margin: 0.22rem 0; }
 
     .final-ans {
-      margin-top: 0.85rem;
-      padding: 0.75rem 0.95rem;
-      background: var(--green-bg);
-      border: 1px solid var(--green-border);
-      border-radius: 7px;
+      margin-top: 0.7rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
       font-weight: 700;
-      color: var(--green);
-      line-height: 1.8;
+      color: var(--text);
+      line-height: 1.72;
+    }
+
+    .exam-notes {
+      margin-top: 1.1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.93rem;
+      color: var(--text-soft);
     }
 
     .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
-    .cheat-card { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.9rem 1.05rem; font-size: 0.89rem; }
-    .cheat-card h4 { margin-top: 0; font-size: 0.95rem; color: var(--blue); }
+    .cheat-card { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.95rem 1.05rem; font-size: 0.89rem; }
+    .cheat-card h4 { margin-top: 0; font-size: 0.95rem; color: var(--accent); }
 
     .practice-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 1rem 1.15rem; margin-bottom: 0.9rem; background: var(--bg); }
-    .practice-ans { display: none; margin-top: 0.7rem; padding: 0.75rem 0.9rem; background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 7px; font-size: 0.92rem; }
+    .practice-ans { display: none; margin-top: 0.7rem; padding: 0.75rem 0.9rem; background: var(--subtle); border: 1px solid var(--border-strong); border-left: 3px solid var(--accent); border-radius: 7px; font-size: 0.92rem; }
     .practice-ans.is-revealed { display: block; }
 
-    details.scaffold-card { border: 1px solid var(--border-strong); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 0.85rem; background: var(--bg); }
-    details.scaffold-card summary { font-weight: 800; color: var(--text); cursor: pointer; font-size: 0.98rem; }
+    details.scaffold-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.95rem 1.15rem; margin-bottom: 0.78rem; background: var(--bg); }
+    details.scaffold-card summary { font-weight: 700; color: var(--text); cursor: pointer; font-size: 0.96rem; }
     .scaffold-list { margin: 0.6rem 0 0; padding-left: 1.35rem; font-size: 0.92rem; }
 
-    .quiz-card { background: var(--surface); border: 2px solid var(--blue-border); border-radius: 12px; padding: 1.65rem 1.8rem; margin-top: 2rem; }
-    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.85rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
-    .score-badge { font-family: var(--mono); font-weight: 800; font-size: 0.88rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
-    .quiz-start-panel { text-align: center; padding: 2rem 1.25rem; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 10px; }
+    .quiz-card { background: var(--surface); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.6rem 1.75rem; margin-top: 1.8rem; }
+    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.8rem; margin-bottom: 1.15rem; border-bottom: 1px solid var(--border); }
+    .score-badge { font-family: var(--mono); font-weight: 800; font-size: 0.86rem; padding: 0.32rem 0.75rem; border-radius: 999px; background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+    .quiz-start-panel { text-align: center; padding: 1.85rem 1.2rem; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 10px; }
     .is-hidden { display: none !important; }
-    .q-block { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.1rem; margin-bottom: 1rem; background: var(--bg); }
-    .q-block.is-right { background: var(--green-bg); border-color: var(--green-border); }
-    .q-block.is-wrong { background: var(--red-bg); border-color: var(--red-border); }
-    .q-text { font-weight: 700; margin-bottom: 0.65rem; color: var(--text); }
-    .q-opts { display: flex; flex-direction: column; gap: 0.4rem; }
-    .q-opt { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.48rem 0.7rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
-    .q-opt:hover { border-color: var(--blue); }
-    .q-opt input { margin-top: 0.25rem; accent-color: var(--blue); }
+    .q-block { border: 1px solid var(--border); border-radius: 8px; padding: 0.95rem 1.05rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .q-block.is-right { border-left: 4px solid var(--accent); background: var(--accent-bg); }
+    .q-block.is-wrong { border-left: 4px solid #64748b; }
+    .q-text { font-weight: 700; margin-bottom: 0.6rem; color: var(--text); }
+    .q-opts { display: flex; flex-direction: column; gap: 0.38rem; }
+    .q-opt { display: flex; align-items: flex-start; gap: 0.52rem; padding: 0.45rem 0.68rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+    .q-opt:hover { border-color: var(--accent); }
+    .q-opt input { margin-top: 0.25rem; accent-color: var(--accent); }
     .q-input { width: 230px; max-width: 100%; padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 0.95rem; }
-    .q-hint { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; background: var(--amber-bg); border: 1px solid var(--amber-border); font-size: 0.87rem; display: none; }
+    .q-hint { margin-top: 0.48rem; padding: 0.48rem 0.72rem; border-radius: 6px; background: var(--subtle); border: 1px solid var(--border-strong); font-size: 0.86rem; display: none; }
     .q-hint.show { display: block; }
-    .q-feedback { margin-top: 0.65rem; padding: 0.6rem 0.8rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 0.9rem; display: none; }
+    .q-feedback { margin-top: 0.6rem; padding: 0.55rem 0.78rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 0.89rem; display: none; }
     .q-feedback.show { display: block; }
-    .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.1rem; }
 
-    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .progress-bar-wrap { background: var(--subtle); border: 1px solid var(--border-strong); border-radius: 999px; height: 10px; overflow: hidden; margin-top: 0.4rem; }
+    .progress-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
+
+    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
 
     body.sidebar-collapsed .sidebar { transform: translateX(-105%); }
     body.sidebar-collapsed .content { margin-left: 0; }
@@ -471,7 +420,7 @@
     }
 
     @media print {
-      .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump, .crumb-bar, .quiz-start-panel { display: none !important; }
+      .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump, .crumb-bar, .quiz-start-panel, .done-toggle { display: none !important; }
       .content { margin-left: 0 !important; padding: 0; }
       .container { max-width: 100%; }
       .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -487,7 +436,7 @@
       <a id="homeTopBtn" href="../../index.html#branch/it" class="btn">&larr; Home</a>
       <a href="#top" class="brand">
         <span class="brand-tag">IoT</span>
-        <span>Internet of Things</span>
+        <span>Internet of Things (IT &amp; AI)</span>
       </a>
     </div>
     <div class="top-actions">
@@ -500,15 +449,14 @@
       <div class="nav-group-title">Unit 1 Study Map</div>
       <ul class="nav-list" id="sidebarNav">
         <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 1 Overview &amp; Roadmap</a></li>
-        <li><a class="nav-link" href="#part-0">Part 0: Basic IoT Terms &amp; Units</a></li>
         <li><a class="nav-link" href="#part-1">Part 1: Introduction to IoT</a></li>
-        <li><a class="nav-link" href="#part-2">Part 2: Architectural Overview</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: IoT Architectural Overview</a></li>
         <li><a class="nav-link" href="#part-3">Part 3: Design Principles &amp; Capabilities</a></li>
         <li><a class="nav-link" href="#part-4">Part 4: IoT Applications</a></li>
         <li><a class="nav-link" href="#part-5">Part 5: Sensing &amp; Actuation</a></li>
         <li><a class="nav-link" href="#part-6">Part 6: IoT vs. Wireless Sensor Networks</a></li>
-        <li><a class="nav-link" href="#part-7">Part 7: Unit 1 Cheat Sheet</a></li>
-        <li><a class="nav-link" href="#part-8">Part 8: Practice Problems</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Printable Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: Practice Problems (6)</a></li>
         <li><a class="nav-link" href="#part-9">Part 9: 10-Mark Exam Bank (16 Qs)</a></li>
         <li><a class="nav-link" href="#part-10">Part 10: Unit 1 Quiz (33 Qs)</a></li>
       </ul>
@@ -518,35 +466,34 @@
       <div class="container">
         <div class="crumb-bar">
           <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
-            <a href="../../index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <a href="../../index.html" style="color:var(--accent); text-decoration:none; font-weight:600;">Home (Branches)</a>
             <span>&rsaquo;</span>
-            <a id="branchCrumb" href="../../index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <a id="branchCrumb" href="../../index.html#branch/it" style="color:var(--accent); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
             <span>&rsaquo;</span>
-            <a id="subjCrumb" href="index.html?branch=it" style="color:var(--blue); text-decoration:none; font-weight:600;">IoT</a>
+            <a id="subjCrumb" href="index.html?branch=it" style="color:var(--accent); text-decoration:none; font-weight:600;">Internet of Things</a>
             <span>&rsaquo;</span>
             <strong style="color:var(--text);">Unit 1</strong>
           </div>
           <div class="unit-tabs">
-            <a class="btn btn-primary" id="u1Tab" href="unit-1.html?branch=it">U1: Foundations/WSN</a>
+            <a class="btn btn-primary" id="u1Tab" href="unit-1.html?branch=it">U1: Architecture &amp; WSN</a>
             <a class="btn" id="hubTab" href="index.html?branch=it">Subject Hub</a>
           </div>
         </div>
 
         <section id="unit-1">
           <div class="unit-super-heading">
-            <span class="unit-label">UNIT 1 &bull; INTRODUCTION TO IoT, ARCHITECTURES, SENSING &amp; WSN</span>
-            <h1>Introduction to IoT, Architectural Overview, Design Principles, Applications, Sensing &amp; WSN</h1>
+            <span class="unit-label">UNIT 1 &bull; IoT FOUNDATIONS, ARCHITECTURES, SENSING &amp; WSN</span>
+            <h1>Introduction to IoT, Architecture, Design Principles, Sensing &amp; Actuation</h1>
             <p>
               <strong>Unit 1 Syllabus:</strong> Introduction to IoT, Architectural Overview, Design principles and needed capabilities, IoT Applications. Sensing and Actuation. IoT vs. Wireless Sensor Networks.
             </p>
             <div class="quick-jump">
               <a class="jump-chip" href="#unit-overview">Overview</a>
-              <a class="jump-chip" href="#part-0">P0: Terms</a>
-              <a class="jump-chip" href="#part-1">P1: Intro</a>
+              <a class="jump-chip" href="#part-1">P1: Intro to IoT</a>
               <a class="jump-chip" href="#part-2">P2: Architecture</a>
-              <a class="jump-chip" href="#part-3">P3: Principles</a>
+              <a class="jump-chip" href="#part-3">P3: Design Rules</a>
               <a class="jump-chip" href="#part-4">P4: Applications</a>
-              <a class="jump-chip" href="#part-5">P5: Sensing/Actuation</a>
+              <a class="jump-chip" href="#part-5">P5: Sensing &amp; Actuation</a>
               <a class="jump-chip" href="#part-6">P6: IoT vs. WSN</a>
               <a class="jump-chip" href="#part-7">P7: Cheat Sheet</a>
               <a class="jump-chip" href="#part-8">P8: Practice</a>
@@ -560,67 +507,57 @@
                ============================================================== -->
           <article class="topic" id="unit-overview">
             <div class="topic-title">
-              <span>Unit Overview, Syllabus Mapping &amp; Consistent Notation</span>
-              <div class="title-meta">
-                <span class="marks-note">Complete Syllabus Guide</span>
+              <span>Unit Overview, Syllabus Mapping &amp; Key Evaluation Metrics</span>
+              <div class="title-meta"><span class="marks-note">Complete Syllabus Map</span></div>
+            </div>
+
+            <div style="margin-bottom:1rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
+                <span>Unit 1 Reading Progress</span>
+                <span id="unitProgressLabel">0 / 6 Core Topics Completed</span>
               </div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="unitProgressBar"></div></div>
             </div>
 
-            <div class="callout simple-box">
-              <span class="callout-head">How Unit 1 Builds From Everyday Objects to Smart Networks</span>
-              Unit 1 introduces how ordinary physical machines get small electronic eyes (<strong>sensors</strong>), low-power brains (<strong>microcontrollers</strong>), wireless radios, and electronic muscles (<strong>actuators</strong>). Each concept starts with a short <strong>Beginner Analogy</strong>, gives crisp exam definitions, shows a clear block diagram, and solves step-by-step engineering calculations for edge data savings, battery life, and analog-to-digital conversion.
-            </div>
+            <h3>Teaching Order &amp; Syllabus Alignment</h3>
+            <p>
+              Unit 1 begins by showing what turns ordinary hardware objects into connected IoT systems with unique network identities, embedded controllers, and closed-loop feedback. It then organizes end-to-end systems using standard <strong>3-Layer</strong>, <strong>5-Layer</strong>, and <strong>Cisco 7-Level</strong> architectures. Next, it covers core engineering rules for low-power battery operation, offline recovery, and security, maps sensors and actuators across major real-world industries, explains analog-to-digital conversion and motor drivers, and closes by distinguishing full IoT ecosystems from local Wireless Sensor Networks (<strong>WSN</strong>).
+            </p>
 
-            <h3>Syllabus-to-Part Mapping</h3>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Part</th><th>Syllabus Topics Covered</th><th>Worked Examples</th></tr></thead>
+                <thead><tr><th>Part</th><th>Core Subject Matter</th><th>Exact Syllabus Mapping</th><th>Worked Items</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Part 0</strong></td><td>Beginner Hardware &amp; Units Vocabulary (Analog/Digital, ADC, GPIO, MCU vs. SBC, Duty Cycle)</td><td>&mdash;</td></tr>
-                  <tr><td><strong>Part 1</strong></td><td>Introduction to IoT, Milestones, 7 Core Characteristics, Physical vs. Logical Design</td><td><code>E1.1</code></td></tr>
-                  <tr><td><strong>Part 2</strong></td><td>Architectural Overview (3-Layer, 4/5-Layer &amp; Cisco 7-Level Models, Edge vs. Cloud)</td><td><code>E2.1</code></td></tr>
-                  <tr><td><strong>Part 3</strong></td><td>Design Principles &amp; Needed Capabilities (8 Rules, OTA, Zero-Trust Security, Battery Math)</td><td><code>E3.1</code></td></tr>
-                  <tr><td><strong>Part 4</strong></td><td>IoT Applications (Smart Home, Cities, Agriculture, IoMT Health, Smart Grid, Retail, IIoT)</td><td><code>E4.1</code></td></tr>
-                  <tr><td><strong>Part 5</strong></td><td>Sensing &amp; Actuation (Transducers, Sensor Types, Accuracy vs. Precision, ADC, Actuators &amp; Drivers)</td><td><code>E5.1</code></td></tr>
-                  <tr><td><strong>Part 6</strong></td><td>IoT vs. Wireless Sensor Networks (Multi-hop Sink WSN vs. Bidirectional IP Cloud, 9-Axis Table)</td><td><code>E6.1</code></td></tr>
-                  <tr><td><strong>Parts 7&ndash;10</strong></td><td>Cheat Sheet, 6 Practice Problems, 16 Exam Scaffolds, 33-Q Quiz</td><td><code>P1&ndash;P6</code>, <code>Q1&ndash;Q33</code></td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>IoT Definition, Historical Milestones, 7 Core Characteristics, Physical vs. Logical Design</td><td>Introduction to IoT</td><td><code>E1.1</code></td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>3-Layer, 5-Layer &amp; Cisco 7-Level Models, Edge vs. Cloud Processing &amp; Bandwidth Savings</td><td>Architectural Overview</td><td><code>E2.1</code></td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>8 Engineering Design Principles, 4 Platform Capabilities, OTA Updates &amp; Duty-Cycle Battery Math</td><td>Design principles and needed capabilities</td><td><code>E3.1</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Smart Homes, Cities, Precision Agriculture, Healthcare (<code>IoMT</code>), Smart Grid, Cold-Chain &amp; Industrial IoT</td><td>IoT Applications</td><td><code>E4.1</code></td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Transducers, Passive/Active &amp; Analog/Digital Sensors, ADC Quantization, Nyquist Rate, Actuators &amp; Drivers</td><td>Sensing and Actuation</td><td><code>E5.1</code></td></tr>
+                  <tr><td><strong>Part 6</strong></td><td>Multi-Hop Sink WSNs vs. Global IP IoT Clouds, Integration Gateway &amp; 9-Axis Comparison Table</td><td>IoT vs. Wireless Sensor Networks</td><td><code>E6.1</code></td></tr>
+                  <tr><td><strong>Parts 7&ndash;10</strong></td><td>Printable Cheat Sheet, 6 Practice Problems, 16 Ten-Mark Exam Scaffolds &amp; 33-Question Quiz</td><td>Revision &amp; Assessment</td><td><code>P1&ndash;P6</code>, <code>Q1&ndash;Q33</code></td></tr>
                 </tbody>
               </table>
             </div>
-          </article>
 
-          <!-- ==============================================================
-               PART 0: BEGINNER TERMS & ELECTRONICS TOOLKIT
-               ============================================================== -->
-          <article class="topic" id="part-0">
-            <div class="topic-title">
-              <span>Part 0: Beginner&rsquo;s Hardware, Units &amp; IoT Vocabulary Guide</span>
-              <div class="title-meta">
-                <span class="marks-note">Read First</span>
-              </div>
-            </div>
-
-            <h3>1. In Plain Words</h3>
-            <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              Think of an IoT board like the human body. Smooth heat or light outside is like sights and sounds; a <strong>Sensor</strong> acts as eyes and ears, the <strong>ADC</strong> turns continuous sights into clear numbers the brain reads, the <strong>Microcontroller (MCU)</strong> is the small fast brain deciding what to do, <strong>Battery <code>mAh</code></strong> is the food energy stored for the day, and an <strong>Actuator</strong> is the hand that pushes a switch or turns a water tap!
-            </div>
-
-            <h3>2. Core Terms &amp; Units Table</h3>
+            <h3>Essential Hardware Units &amp; Standard Formulas Used Across Unit 1</h3>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Term / Unit</th><th>Plain Meaning</th><th>Concrete IoT Example</th></tr></thead>
+                <thead><tr><th>Hardware Term / Unit</th><th>Simple Technical Meaning</th><th>Practical Example</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Analog vs. Digital Signal</strong></td><td>Analog changes smoothly through every decimal value; Digital jumps cleanly using only discrete <code>0</code>s and <code>1</code>s.</td><td><code>27.34 &deg;C</code> room warmth vs. binary <code>01101100</code></td></tr>
-                  <tr><td><strong>ADC (Analog-to-Digital Converter)</strong></td><td>Built-in circuit that slices an incoming analog voltage into integer numbers a chip can store.</td><td>10-bit Arduino ADC gives numbers <code>0&ndash;1023</code></td></tr>
-                  <tr><td><strong>GPIO Pin</strong></td><td>General-Purpose Input/Output copper pin on a board used to read a switch or send an on/off signal.</td><td>Checking a door reed switch or blinking an LED</td></tr>
-                  <tr><td><strong>Voltage (<code>V</code>), Current (<code>mA</code>) &amp; <code>mAh</code></strong></td><td>Voltage pushes electricity, Current measures flow speed, and <code>mAh</code> measures how much total energy a battery holds.</td><td><code>3.3 V</code> board, <code>30 mA</code> radio send, <code>2,500 mAh</code> cell</td></tr>
-                  <tr><td><strong>Microcontroller (MCU)</strong></td><td>Small low-cost chip running one focused loop program with kilobytes of RAM (no full OS).</td><td>ESP32, Arduino Uno (ATmega328P)</td></tr>
-                  <tr><td><strong>Single-Board Computer (SBC)</strong></td><td>Tiny full Linux computer with gigabytes of RAM for heavier local cameras, scripts, or web dashboards.</td><td>Raspberry Pi 4 / 5</td></tr>
-                  <tr><td><strong>IoT Gateway</strong></td><td>Middleman hub collecting short-range low-power sensor packets and sending them over Wi-Fi/4G to the cloud.</td><td>Smart home hub translating ZigBee to Ethernet</td></tr>
-                  <tr><td><strong>Sampling Rate (<code>Hz</code>) &amp; Duty Cycle</strong></td><td><code>Hz</code> counts sensor readings per second; Duty Cycle is the percentage of time a battery device stays awake.</td><td><code>50 Hz</code> = 50 reads/sec; <code>2%</code> awake extends battery</td></tr>
+                  <tr><td><strong>Analog vs. Digital</strong></td><td>Continuous real-world voltage versus binary integers stored inside memory</td><td><code>27.34 &deg;C</code> analog warmth vs. <code>01101100</code></td></tr>
+                  <tr><td><strong>ADC (<code>2^n</code> Levels)</strong></td><td>Analog-to-Digital Converter slicing smooth input voltage into discrete integer steps</td><td>10-bit ADC gives <code>0&ndash;1,023</code> counts</td></tr>
+                  <tr><td><strong>GPIO Pin</strong></td><td>General-Purpose Input/Output copper pin reading switches or switching external relays</td><td>Reading a door contact or driving an LED</td></tr>
+                  <tr><td><strong><code>V</code>, <code>mA</code> &amp; <code>mAh</code></strong></td><td>Voltage electrical push (<code>V</code>), current flow rate (<code>mA</code>), and stored battery capacity (<code>mAh</code>)</td><td><code>3.3 V</code> MCU, <code>30 mA</code> radio burst, <code>2,500 mAh</code> cell</td></tr>
+                  <tr><td><strong>MCU vs. SBC</strong></td><td>Microcontroller (kilobytes RAM, real-time loop) vs. Single-Board Computer (full Linux OS)</td><td>Arduino/ESP32 (MCU) vs. Raspberry Pi (SBC)</td></tr>
                 </tbody>
               </table>
+            </div>
+
+            <div class="metric-block">
+              Daily Telemetry Volume (B/day) = Sensors &times; Packets_per_Sensor_per_Day &times; Packet_Bytes<br />
+              WAN Bandwidth Reduction (%) = [ (Raw_Daily &minus; Edge_Daily) &divide; Raw_Daily ] &times; 100<br />
+              Duty-Cycled Avg Current (I_avg) = [ (T_sleep &times; I_sleep) + (T_active &times; I_active) ] &divide; (T_sleep + T_active) &nbsp;|&nbsp; Battery_Life (hrs) = Usable_mAh &divide; I_avg<br />
+              ADC Step Size (LSB) = V_ref &divide; 2^n &nbsp;|&nbsp; Measured_V = Raw_ADC_Count &times; Step_Size &nbsp;|&nbsp; Nyquist Minimum Rate: f_s &ge; 2 &times; f_max
             </div>
           </article>
 
@@ -629,34 +566,32 @@
                ============================================================== -->
           <article class="topic" id="part-1">
             <div class="topic-title">
-              <span>Part 1: Introduction to IoT, Characteristics, Physical &amp; Logical Design</span>
+              <span>Part 1: Introduction to IoT — Definition, Characteristics &amp; Design Views</span>
               <div class="title-meta">
-                <span class="marks-note">Syllabus: Intro to IoT (E1.1)</span>
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p1" /> Mark Done</label>
+                <span class="marks-note">10 Marks Weightage</span>
               </div>
             </div>
 
-            <h3>1. In Plain Words</h3>
-            <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              An ordinary ceiling fan or water pump sits completely blind until a person walks across the room and flips a plastic switch. Now attach tiny electronic eyes (<strong>sensors</strong>), a finger-sized chip, a Wi-Fi/radio antenna, and electronic hands (<strong>actuators</strong>) to that pump. Suddenly, soil probes in a farm check dryness themselves, send a short update to a cloud dashboard, and turn drip valves on automatically only when plants get thirsty—saving water, electricity, and human effort.
-            </div>
+            <h3>Formal Definition &amp; Theoretical Scope</h3>
+            <p>
+              <strong>Internet of Things (IoT):</strong> According to ITU-T and IEEE standards, the Internet of Things is a global network infrastructure linking physical and virtual &ldquo;Things&rdquo; together using interoperable communication protocols and globally unique digital identities (such as <code>IPv6</code> addresses, <code>MAC</code> IDs, or <code>RFID</code> codes). Unlike standalone appliances that wait passively for human switches, IoT devices carry embedded microcontrollers, physical sensors, network radios, and controlled actuators. These components collect live measurements from the real world, forward structured packets across gateways and cloud platforms for storage and rule processing, and automatically send physical actions back to the environment—closing a continuous autonomous control loop.
+            </p>
 
-            <h3>2. Formal Definition &amp; Evolution</h3>
-            <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definition (IEEE / ITU-T Perspective)</span>
-              <strong>Internet of Things (IoT):</strong> A global network infrastructure linking physical and virtual &ldquo;Things&rdquo; together using standard communication protocols and unique digital identities (IPv6 addresses or RFID codes). Connected things sense real-world conditions, share data across gateways and cloud analytics platforms, and trigger physical actions or smart user notifications automatically.
-            </div>
-
+            <h3>Key Milestones &amp; Seven Core Characteristics of IoT</h3>
             <ul>
-              <li><strong>1982 (CMU Coke Machine):</strong> Computer science students wired micro-switches inside a vending machine onto ARPANET so researchers could check cold stock from their desks.</li>
-              <li><strong>1999 (Kevin Ashton Coins &ldquo;Internet of Things&rdquo;):</strong> MIT Auto-ID researcher Kevin Ashton proposed putting RFID tags onto supply cartons so computers track physical stock without manual scanning.</li>
-              <li><strong>2008&ndash;2010 (Global Tipping Point):</strong> Connected objects worldwide outnumbered the total human population on Earth for the first time.</li>
-              <li><strong>2014&ndash;Present (IPv6, LPWAN &amp; AIoT):</strong> Huge IPv6 address space, cheap Wi-Fi chips (ESP32), long-range battery radios (LoRaWAN/NB-IoT), and TinyML allow billions of smart sensors everywhere.</li>
+              <li><strong>Early Milestones:</strong> In <strong>1982</strong>, Carnegie Mellon University engineers connected a campus Coca-Cola machine to ARPANET using micro-switches to report bottle stock remotely. In <strong>1999</strong>, MIT Auto-ID researcher <strong>Kevin Ashton</strong> coined the term &ldquo;Internet of Things&rdquo; while proposing RFID-tagged supply cartons. Between <strong>2008 and 2010</strong>, connected devices surpassed Earth's human population, expanding rapidly after IPv6 and cheap Wi-Fi microcontrollers (such as ESP32) arrived.</li>
+              <li><strong>1. Dynamic &amp; Self-Adapting:</strong> Connected nodes modify their operating state as surroundings shift—for instance, a smart street camera automatically toggles from daytime color recording to infrared night vision at dusk.</li>
+              <li><strong>2. Self-Configuring:</strong> Large field deployments discover nearby gateways, fetch network addresses, and apply software patches automatically without technicians cabling every device by hand.</li>
+              <li><strong>3. Interoperable Communication Protocols:</strong> Hardware built by different manufacturers exchanges messages cleanly using shared standards such as IEEE 802.11 Wi-Fi, Bluetooth Low Energy, MQTT, and IPv6.</li>
+              <li><strong>4. Unique Identity:</strong> Every thing carries a distinct digital identifier (<code>IPv6</code> address, UUID, or RFID serial) so cloud servers route telemetry queries and control instructions unambiguously.</li>
+              <li><strong>5. Integrated into Information Networks:</strong> Individual IoT units aggregate their readings with external cloud data streams—such as a smart sprinkler pulling online weather forecasts before opening valves.</li>
+              <li><strong>6. Context-Awareness:</strong> Instead of streaming meaningless raw digits, devices tag sensor values with geographic position, timestamp, and operating status to infer situational meaning.</li>
+              <li><strong>7. Hardware Heterogeneity:</strong> Enterprise IoT spans wildly different machines, uniting tiny 8-bit coin-cell sensors alongside Linux gateways, industrial PLCs, and mobile phones over shared APIs.</li>
             </ul>
 
-            <h3>3. Diagram: Closed-Loop IoT System Flow</h3>
             <div class="diagram">
-              <svg viewBox="0 0 760 198" width="760" height="198" role="img" aria-label="End-to-End IoT Closed-Loop Architecture from Physical Things to Cloud Analytics and Actuation">
+              <svg viewBox="0 0 760 198" width="760" height="198" role="img" aria-label="End-to-End Closed-Loop IoT System linking Sensing, Controller, Network, Cloud, and Actuation Feedback">
                 <defs><marker id="arIot1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#1d4ed8"/></marker></defs>
                 <rect x="0" y="0" width="760" height="198" fill="#ffffff"/>
 
@@ -690,41 +625,39 @@
                 <text x="663" y="80" text-anchor="middle" font-size="8.5" fill="#dbeafe">Rule Engine / AI Alert</text>
                 <text x="663" y="96" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">Mobile &amp; Web UI</text>
 
-                <path d="M 663 108 L 663 148 L 90 148 L 90 113" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arIot1)"/>
-                <rect x="240" y="134" width="280" height="28" rx="5" fill="#f0fdfa" stroke="#0f766e"/>
-                <text x="380" y="152" text-anchor="middle" font-size="9" font-weight="800" fill="#0f766e">Feedback Action &rarr; Actuators (Motors, Valves, Relays, Alarms)</text>
+                <path d="M 663 108 L 663 148 L 90 148 L 90 113" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arIot1)"/>
+                <rect x="235" y="134" width="290" height="28" rx="5" fill="#f1f5f9" stroke="#475569"/>
+                <text x="380" y="152" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">Feedback Action &rarr; Actuators (Motors, Valves, Relays)</text>
                 <text x="380" y="182" text-anchor="middle" font-size="8.2" font-weight="700" fill="#475569">Closed-Loop Intelligence: Physical World &rarr; Data &rarr; Decision &rarr; Physical Action</text>
               </svg>
-              <div class="diagram-caption">Fig 1.1 &mdash; Complete Closed-Loop IoT System linking sensing, microcontrollers, network transport, cloud logic, and actuation feedback.</div>
+              <div class="diagram-caption">Fig 1.1: Complete closed-loop IoT system connecting physical sensing, microcontrollers, network routing, cloud software, and actuation feedback.</div>
             </div>
 
-            <h3>4. Seven Core Characteristics &amp; Physical vs. Logical Design</h3>
-            <ul>
-              <li><strong>Dynamic &amp; Self-Adapting:</strong> Devices adjust automatically as surroundings shift (for instance, a security camera switches from color video to infrared night mode at sunset).</li>
-              <li><strong>Self-Configuring:</strong> Sensor fleets discover nearby gateways, fetch network settings, and install firmware updates automatically without manual cable work.</li>
-              <li><strong>Interoperable Protocols:</strong> Devices from different makers talk smoothly over open rules like Wi-Fi, Bluetooth, MQTT, and IPv6.</li>
-              <li><strong>Unique Identity:</strong> Every thing has its own address or ID (IPv6, MAC address, or RFID code) so clouds send commands to the exact unit.</li>
-              <li><strong>Integrated into Information Networks:</strong> Nodes share combined summaries with other cloud services (e.g., farm valves reading local rain forecasts).</li>
-              <li><strong>Context-Awareness:</strong> Nodes combine sensor readings with location and time of day rather than sending meaningless raw digits.</li>
-              <li><strong>Hardware Heterogeneity:</strong> Tiny 8-bit battery switches and powerful Linux gateways cooperate on one unified platform.</li>
-            </ul>
-            <p><strong>Physical Design vs. Logical Design:</strong> <em>Physical Design</em> describes real circuit board pieces inside the &ldquo;Thing&rdquo; (microcontroller CPU, sensor/actuator pins, memory chips, and <code>UART/I2C/SPI/USB/RF</code> ports). <em>Logical Design</em> describes abstract software blocks independent of chip brands (Device, Communication, Services, Management, Security, and Application) plus communication styles such as <strong>Request-Response</strong> (HTTP REST), <strong>Publish-Subscribe</strong> (MQTT broker), <strong>Push-Pull</strong> queues, and <strong>Exclusive Pair</strong> (persistent WebSockets).</p>
+            <h3>Physical Design vs. Logical Design of IoT</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Design View</th><th>Core Building Elements</th><th>Engineering Focus</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Physical Design (Hardware Things)</strong></td><td>Microcontroller CPU, Flash/SD storage, GPIO/ADC pins, external Relay/Motor drivers, hardware ports (<code>UART</code>, <code>I2C</code>, <code>SPI</code>, USB, Ethernet), and RF antennas</td><td>Tangible circuit interfaces connecting physical sensors, power supplies, and actuators onto the controller board</td></tr>
+                  <tr><td><strong>Logical Design (Software &amp; Comms)</strong></td><td>Six abstract functional blocks (<strong>Device, Communication, Services, Management, Security, Application</strong>) plus models: <em>Request-Response</em> (HTTP REST), <em>Publish-Subscribe</em> (MQTT broker), <em>Push-Pull</em> queues, and <em>Exclusive Pair</em> (WebSockets)</td><td>Hardware-independent software workflow explaining how entities exchange commands, store state, and enforce access control</td></tr>
+                </tbody>
+              </table>
+            </div>
 
-            <details open class="solved-box">
-              <summary class="solved-head">E1.1 &mdash; Tracing a Smart Campus Streetlight Across Physical &amp; Logical Layers</summary>
-              <div class="solved-problem">
-                <strong>Scenario:</strong> A university upgrades 200 walkway streetlights so lamps dim automatically on empty paths and alert electricians whenever a bulb burns out.
-              </div>
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Case E1.1 — Tracing a Smart Campus Streetlight Across Physical &amp; Logical Layers</summary>
+              <p><strong>Scenario:</strong> A university upgrades 200 walkway streetlights so bulbs dim automatically when paths are empty and alert electricians immediately whenever a lamp burns out.</p>
               <div class="step">
-                <span class="step-line">1. <strong>Physical Design:</strong> Each pole houses an <code>LDR light sensor</code> (detects dusk), a <code>PIR motion sensor</code> (detects walkers), a current sensor, an <code>ESP32 MCU</code>, and a <code>PWM dimmer relay</code> (actuator) wired over Wi-Fi/LoRaWAN.</span>
-                <span class="step-line">2. <strong>Logical Communication:</strong> Using <strong>Publish-Subscribe</strong>, poles publish short status JSON packets every 15 minutes onto a cloud broker; if bulb current reads <code>0 A</code> at night, a fault alert pushes immediately to the maintenance screen.</span>
-                <span class="step-line">3. <strong>Autonomous Closed Loop:</strong> At midnight with zero motion, local pole logic dims LEDs to <code>25%</code> brightness, jumping back to <code>100%</code> within <code>100 ms</code> as soon as footsteps trigger the PIR detector.</span>
+                <span class="step-line"><strong>Step 1 — Physical Design Hardware:</strong> Each pole houses an <code>LDR light sensor</code> (detects dusk), a <code>PIR motion sensor</code> (detects pedestrians), a current probe (checks lamp health), an <code>ESP32 microcontroller</code>, and a <code>PWM dimmer relay</code> wired over Wi-Fi/LoRaWAN.</span>
+                <span class="step-line"><strong>Step 2 — Logical Communication Flow:</strong> Using <strong>Publish-Subscribe</strong> messaging, poles publish small JSON health status packets every 15 minutes onto a central MQTT broker; if current drops to <code>0 A</code> at night, a fault notice pushes straight onto the technician portal.</span>
+                <span class="step-line"><strong>Step 3 — Closed-Loop Autonomous Action:</strong> After midnight with zero motion, local pole logic dims LED brightness smoothly to <code>25%</code>, jumping back to <code>100%</code> within <code>100 ms</code> whenever footsteps trigger the PIR detector.</span>
               </div>
-              <div class="final-ans">
-                <div>Result: Satisfies every element of IoT—sensing, unique pole ID, broker messaging, health analytics, and automatic LED actuation</div>
-                <div>Check: Works both locally for fast dimming and through cloud dashboards for bulb maintenance &check;</div>
-              </div>
+              <div class="final-ans">Result: Every component of standard IoT is demonstrated—physical sensing, unique node identities, brokered messaging, fault analytics, and closed-loop dimming actuation.</div>
             </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> For introductory IoT questions, begin with the formal ITU-T/IEEE definition, sketch <strong>Fig 1.1 Closed-Loop Flow</strong> (2M), cover all 7 characteristics with brief concrete instances (4M), and contrast Physical vs. Logical Design using a 2-row comparison (2M) plus a real-world trace such as <code>E1.1</code> (2M). A frequent mistake is describing IoT solely as &ldquo;devices on the internet&rdquo; while omitting unique device IDs and physical actuation feedback.
+            </div>
           </article>
 
           <!-- ==============================================================
@@ -734,24 +667,16 @@
             <div class="topic-title">
               <span>Part 2: IoT Architectural Overview (3-Layer, 5-Layer &amp; Cisco 7-Level Models)</span>
               <div class="title-meta">
-                <span class="marks-note">Syllabus: Architecture (E2.1)</span>
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p2" /> Mark Done</label>
+                <span class="marks-note">Most Asked 10M Diagram</span>
               </div>
             </div>
 
-            <h3>1. In Plain Words</h3>
-            <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              A busy restaurant never asks one cook to farm vegetables, drive delivery trucks, wash dishes, cook food, and manage accounting books at the same time. Instead, work splits cleanly into stations. In the exact same way, IoT Architecture splits software and hardware into stacked <strong>layers</strong>: bottom layers read sensors, middle layers carry network packets and clean data at the Edge, and top layers show charts on mobile screens.
-            </div>
+            <h3>Formal Definition &amp; Layer Modularity</h3>
+            <p>
+              <strong>IoT Reference Architecture:</strong> An IoT reference architecture is a standardized, modular blueprint organizing embedded sensors, communication radios, edge gateways, cloud storage engines, security policies, and end-user applications into clear stacked layers. Separating responsibilities by layer ensures hardware and software teams can upgrade one tier independently—for example, swapping Wi-Fi for cellular 5G at the connectivity tier without rewriting mobile dashboard screens on top. Different standards present three progressive views: the foundational <strong>3-Layer Model</strong>, the expanded <strong>5-Layer Model</strong> adding storage and business logic, and Cisco&rsquo;s <strong>7-Level Reference Architecture</strong> separating fast local Edge streams from cloud databases.
+            </p>
 
-            <h3>2. Formal Definitions</h3>
-            <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">&bull; <strong>IoT Reference Architecture:</strong> A modular layered blueprint organizing heterogeneous sensors, wireless networks, edge gateways, cloud databases, security, and end-user apps so any single layer can evolve independently without breaking the rest of the system.</span>
-              <span class="step-line">&bull; <strong>Edge / Fog Computing Layer:</strong> Local compute placed inside routers or gateways right beside factory machines/sensors so alarms trigger in milliseconds and bulky raw noise gets summarized before crossing slow, expensive wide-area internet links.</span>
-            </div>
-
-            <h3>3. Diagram: 3-Layer, 5-Layer &amp; Cisco 7-Level Models</h3>
             <div class="diagram">
               <svg viewBox="0 0 760 248" width="760" height="248" role="img" aria-label="Comparison of 3-Layer, 5-Layer, and Cisco 7-Level IoT Reference Architectures">
                 <rect x="0" y="0" width="760" height="248" fill="#ffffff"/>
@@ -774,62 +699,50 @@
                 <text x="622" y="37" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">C. Cisco 7-Level Reference</text>
                 <rect x="514" y="46" width="216" height="22" rx="3" fill="#0f172a"/><text x="622" y="61" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">7. Collaboration &amp; Processes (People)</text>
                 <rect x="514" y="72" width="216" height="22" rx="3" fill="#1d4ed8"/><text x="622" y="87" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">6. Application (Reporting &amp; Control)</text>
-                <rect x="514" y="98" width="216" height="22" rx="3" fill="#ffffff" stroke="#1d4ed8"/><text x="622" y="113" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1d4ed8">5. Data Abstraction (Cleaning/Normalize)</text>
+                <rect x="514" y="98" width="216" height="22" rx="3" fill="#ffffff" stroke="#1d4ed8"/><text x="622" y="113" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1d4ed8">5. Data Abstraction (Clean/Normalize)</text>
                 <rect x="514" y="124" width="216" height="22" rx="3" fill="#ffffff" stroke="#334155"/><text x="622" y="139" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">4. Data Accumulation (Storage / DB)</text>
                 <rect x="514" y="150" width="216" height="22" rx="3" fill="#eff6ff" stroke="#1d4ed8"/><text x="622" y="165" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">3. Edge / Fog Computing (Local Filter)</text>
                 <rect x="514" y="176" width="216" height="22" rx="3" fill="#ffffff" stroke="#475569"/><text x="622" y="191" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">2. Connectivity (Switches / Gateways)</text>
                 <rect x="514" y="202" width="216" height="22" rx="3" fill="#e2e8f0" stroke="#475569"/><text x="622" y="217" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">1. Physical Devices &amp; Controllers</text>
               </svg>
-              <div class="diagram-caption">Fig 2.1 &mdash; Comparison of 3-Layer, 5-Layer, and Cisco 7-Level IoT Reference Architectures.</div>
+              <div class="diagram-caption">Fig 2.1: Progression across 3-Layer, 5-Layer, and Cisco 7-Level IoT Reference Architectures.</div>
             </div>
 
-            <h3>4. Layer Breakdown &amp; Architecture Comparison</h3>
+            <h3>Layer Responsibilities &amp; Data-in-Motion Boundary</h3>
             <ol>
-              <li><strong>Perception / Physical Layer (L1):</strong> Sensors, RFID tags, cameras, and actuators converting physical warmth, gas, or movement into raw electrical bits.</li>
-              <li><strong>Network / Transport Layer (L2):</strong> Carries readings cleanly over short-range radios (BLE, ZigBee), long-range IoT links (LoRaWAN, NB-IoT), Wi-Fi, 4G/5G, and internet fiber.</li>
-              <li><strong>Processing / Middleware Layer (L3 in 4/5-Layer):</strong> Cleans noisy frames, stores huge time-series histories inside databases, and runs alert/AI engines so top apps only see clean APIs.</li>
-              <li><strong>Application &amp; Business Layers (L4&ndash;L5):</strong> Delivers user dashboards (smart home, healthcare alerts) while managing billing KPIs, ROI, and privacy compliance on top.</li>
-              <li><strong>Cisco Level 3 Edge &amp; Data-in-Motion Boundary:</strong> In Cisco&rsquo;s 7-level blueprint, Levels 1&ndash;3 process fast <em>Data-in-Motion</em> locally near machines, whereas Levels 4&ndash;7 store and analyze slower <em>Data-at-Rest</em> inside cloud databases and team workflows.</li>
+              <li><strong>Perception / Physical Layer (Level 1):</strong> Sensors, RFID readers, and mechanical actuators interfacing directly with surrounding temperature, gas, pressure, light, or motion, converting real properties into electrical signals.</li>
+              <li><strong>Network / Connectivity Layer (Level 2):</strong> Carries encrypted packets safely between local nodes, protocol gateways, and cloud networks using Wi-Fi, Bluetooth Low Energy, ZigBee, LoRaWAN, cellular 4G/5G, and internet routing.</li>
+              <li><strong>Edge / Fog Computing Layer (Cisco Level 3):</strong> Runs filtering, data shrinkage, and threshold alarm triggers inside nearby gateways before bulky raw data enters wide-area internet lines, reacting inside sub-10 ms even during internet outages.</li>
+              <li><strong>Processing, Accumulation &amp; Abstraction Layers (5-Layer L3 / Cisco L4&ndash;L5):</strong> Receives streaming events into cloud time-series databases (shifting fast <em>Data-in-Motion</em> at Levels 1&ndash;3 into stored <em>Data-at-Rest</em> at Levels 4&ndash;7), removes duplicates, and exposes clean schemas.</li>
+              <li><strong>Application, Business &amp; Collaboration Layers (L4&ndash;L5 / Cisco L6&ndash;L7):</strong> Renders live mobile charts, schedules maintenance workflows, enforces privacy rules, and evaluates commercial business KPIs and ROI.</li>
             </ol>
 
             <div class="table-scroll">
               <table>
                 <thead><tr><th>Architecture Model</th><th>Layer Count</th><th>Key Upgrade Added</th><th>Best Exam Usage</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>3-Layer Model</strong></td><td>3 (Perception, Network, App)</td><td>Simplest intuitive starting stack</td><td>Short 5M questions introducing basic IoT layers</td></tr>
-                  <tr><td><strong>4-Layer / 5-Layer Model</strong></td><td>4 or 5 (+ Processing &amp; Business)</td><td>Separates cloud storage/analytics and business KPIs</td><td>Standard 10M university architecture questions</td></tr>
-                  <tr><td><strong>Cisco 7-Level Reference</strong></td><td>7 (+ Edge, Accumulation, People)</td><td>Explicitly inserts <strong>Edge/Fog filtering</strong> + human workflows</td><td>IIoT, low-latency safety, and bandwidth reduction</td></tr>
+                  <tr><td><strong>3-Layer Model</strong></td><td>3 (Perception, Network, Application)</td><td>Simplest baseline model separating sensing, transmission, and user display</td><td>Short 5-mark overview questions</td></tr>
+                  <tr><td><strong>5-Layer Model</strong></td><td>5 (+ Processing/Middleware &amp; Business)</td><td>Adds cloud storage/analytics processing and enterprise business KPI logic</td><td>Standard 10-mark university architecture comparisons</td></tr>
+                  <tr><td><strong>Cisco 7-Level Reference</strong></td><td>7 (+ Edge Computing, Accumulation &amp; People)</td><td>Inserts explicit <strong>Level-3 Edge/Fog</strong> filtering separating Data-in-Motion vs. Data-at-Rest</td><td>Industrial IoT, low-latency safety &amp; WAN savings cases</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <div class="formula">
-              <strong>Telemetry Traffic Sizing Formula:</strong><br />
-              Daily_Data (bytes/day) = Sensors &times; Packets_per_Sensor_per_Day &times; Packet_Bytes<br />
-              Bandwidth_Saved (%) = [ (Raw_Daily &minus; Edge_Daily) &divide; Raw_Daily ] &times; 100<br />
-              <strong>In Simple Words:</strong> Instead of mailing 50 tiny raw vibration packets per second across paid mobile data, an Edge box summarizes normal readings locally and uploads just one tiny health summary per minute, slashing cellular traffic by over 99%.
-            </div>
-
-            <details open class="solved-box">
-              <summary class="solved-head">E2.1 &mdash; Bandwidth Savings Using Level-3 Edge Filtering vs. Naive Raw Cloud Upload</summary>
-              <div class="solved-problem">
-                <strong>Given:</strong> A factory mounts <code>100</code> vibration sensors sampling at <code>50 Hz</code> (<code>50 packets/sec</code>), with each packet holding <code>200 bytes</code>. Compare daily cloud WAN traffic (decimal <code>1 GB = 10<sup>9</sup> B</code>, <code>86,400 sec/day</code>) for (a) raw upload of every sample vs. (b) Cisco Level-3 Edge summarization sending only <code>1</code> summary packet (<code>200 bytes</code>) per sensor every <code>60 seconds</code> (<code>1,440/day</code>).
-              </div>
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E2.1 — WAN Bandwidth Savings Using Level-3 Edge Filtering</summary>
+              <p><strong>Given Problem:</strong> A factory mounts <code>100</code> machine vibration sensors each generating <code>50 packets/second</code> (<code>50 Hz</code>), with every packet measuring <code>200 bytes</code>. Compare total daily cellular WAN volume (using decimal <code>1 GB = 10^9 B</code> and <code>86,400 sec/day</code>) between: (a) raw upload of every sample directly to the cloud, and (b) Cisco Level-3 Edge summarization transmitting strictly <code>1</code> compressed <code>200-byte</code> health summary per sensor every <code>60 seconds</code> (<code>1,440 packets/day</code>).</p>
               <div class="step">
-                <span class="step-line">1. <strong>Raw Upload Volume:</strong> <code>100 &times; 50 pkt/s &times; 200 B = 1,000,000 B/s = 1 MB/s</code>.</span>
-                <span class="step-line">Daily Raw Traffic = <code>1,000,000 B/s &times; 86,400 s = 86,400,000,000 B = <strong>86.40 GB/day</strong></code>.</span>
-                <span class="step-line">2. <strong>Edge-Filtered Volume:</strong> <code>100 &times; 1,440 summaries/day &times; 200 B = 28,800,000 B/day = <strong>28.80 MB/day</strong></code> (<code>0.0288 GB/day</code>).</span>
-                <span class="step-line">3. <strong>Traffic Reduction:</strong> <code>((86.40 &minus; 0.0288) &divide; 86.40) &times; 100 = <strong>99.97% WAN traffic saved</strong></code>.</span>
+                <span class="step-line"><strong>Step 1 — Naive Raw Upload Volume:</strong> Instantaneous rate = <code>100 sensors &times; 50 pkt/s &times; 200 B = 1,000,000 B/s = 1 MB/s</code>.</span>
+                <span class="step-line">Daily Raw Traffic = <code>1,000,000 B/s &times; 86,400 sec = 86,400,000,000 B = 86.40 GB/day</code>.</span>
+                <span class="step-line"><strong>Step 2 — Edge-Filtered Summary Volume:</strong> Daily Edge Traffic = <code>100 sensors &times; 1,440 summary pkts/day &times; 200 B = 28,800,000 B/day = 28.80 MB/day</code> (<code>0.0288 GB/day</code>).</span>
+                <span class="step-line"><strong>Step 3 — Percentage WAN Traffic Saved:</strong> <code>((86.40 &minus; 0.0288) / 86.40) &times; 100 = 99.97%</code> cellular traffic eliminated.</span>
+                <span class="step-line"><strong>Verification:</strong> Packet count ratio = <code>1,440 / (50 &times; 86,400) = 1 / 3,000 = 0.0333%</code> retained, leaving <code>100% &minus; 0.0333% = 99.97%</code> saved.</span>
               </div>
-              <div class="final-ans">
-                <div>Result: Edge filtering cuts daily WAN cellular upload from 86.40 GB/day to 28.80 MB/day (99.97% saved)</div>
-                <div>Check: 1,440 / (50 &times; 86,400) = 1 / 3,000 &rarr; 99.97% reduction &check;</div>
-              </div>
+              <div class="final-ans">Answer: Level-3 Edge summarization reduces daily WAN traffic from 86.40 GB/day down to 28.80 MB/day, saving 99.97% of cellular data fees.</div>
             </details>
 
-            <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (Part 2)</span>
-              Whenever an exam asks for &ldquo;IoT Architecture,&rdquo; draw <strong>Fig 2.1 (at least 5-Layer or Cisco 7-Level)</strong> clearly, explain what sits inside Perception, Transport, Edge, Cloud Processing, and Application, and highlight how Edge filtering prevents slow cloud round-trips.
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Draw <strong>Fig 2.1</strong> showing at least the 5-Layer and Cisco 7-Level stacks side-by-side (3M), explain the job of every layer clearly (4M), highlight why 5-Layer improved upon 3-Layer by separating cloud Processing and Business rules (1.5M), and explain Cisco&rsquo;s <em>Data-in-Motion</em> (L1&ndash;L3) vs. <em>Data-at-Rest</em> (L4&ndash;L7) split (1.5M). Avoid treating Level-3 Edge Computing as optional storage—its main role is real-time local filtering and low-latency reaction before cloud ingestion.
             </div>
           </article>
 
@@ -840,36 +753,28 @@
             <div class="topic-title">
               <span>Part 3: IoT Design Principles &amp; Needed Technical Capabilities</span>
               <div class="title-meta">
-                <span class="marks-note">Syllabus: Principles &amp; Capabilities (E3.1)</span>
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p3" /> Mark Done</label>
+                <span class="marks-note">10 Marks Engineering Core</span>
               </div>
             </div>
 
-            <h3>1. In Plain Words</h3>
-            <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              Building an IoT gadget is like packing a small space probe rather than coding a phone app. A weather sensor tied to a remote pine tree runs on one small battery, has tiny RAM, suffers dropouts during heavy rain, and cannot have a technician plug in a USB laptop every week. Good <strong>Design Principles</strong> make devices sleep 98% of the day, store readings locally whenever Wi-Fi vanishes, update software safely over radio waves, and keep hackers out permanently.
-            </div>
+            <h3>Formal Definitions &amp; Field Engineering Constraints</h3>
+            <p>
+              <strong>IoT Design Principles &amp; Needed Capabilities:</strong> IoT design principles are strict engineering guidelines addressing hardware memory scarcity, tight battery power budgets, unreliable field connectivity, device security threats, and remote fleet upgrades across multi-year deployments. Unlike consumer smartphones charged nightly inside reliable broadband coverage, unattended field sensors often have only kilobytes of RAM, face seasonal weather dropouts, and cannot be serviced physically by technicians. Supporting such fleets reliably demands four core platform capabilities: <strong>Automated Device &amp; OTA Management</strong>, <strong>Multi-Protocol Connectivity Bridging</strong>, <strong>Stream &amp; Rule Analytics</strong>, and <strong>Zero-Trust Security</strong>.
+            </p>
 
-            <h3>2. Formal Definitions</h3>
-            <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">&bull; <strong>IoT Design Principles:</strong> Core engineering rules governing tiny memory efficiency, sleep duty cycling, offline buffering, horizontal scale, open protocols, security-by-design, wireless Over-The-Air (OTA) updates, and manual local safety fallbacks.</span>
-              <span class="step-line">&bull; <strong>Needed Technical Capabilities:</strong> The four essential platform building blocks required to manage real IoT fleets: <strong>Device &amp; OTA Management</strong>, <strong>Multi-Protocol Connectivity</strong>, <strong>Stream &amp; Rule Analytics</strong>, and <strong>Zero-Trust Device Security</strong>.</span>
-            </div>
-
-            <h3>3. Eight Essential IoT Design Principles</h3>
+            <h3>Eight Essential IoT Design Principles</h3>
             <ol>
-              <li><strong>Design for Resource Constraints:</strong> Small nodes have kilobytes of RAM and slow CPUs; write lean firmware using compact MQTT/binary frames instead of heavy desktop XML.</li>
-              <li><strong>Design for Low Power &amp; Duty Cycling:</strong> Turning on a wireless radio uses <code>100&times;&ndash;1,000&times;</code> more current than deep sleep. Wake up briefly for 1 second, send data, and sleep cleanly right back down!</li>
-              <li><strong>Offline Resilience (Store-and-Forward):</strong> Keep unsent timestamps inside local Flash/SD queues when cellular/Wi-Fi drops, replaying backlog points cleanly once signal returns.</li>
-              <li><strong>Horizontal Scalability:</strong> Message brokers (MQTT) and cloud worker pools must expand effortlessly from 10 lab kits to 1,000,000+ customer devices.</li>
-              <li><strong>Interoperability via Open Standards:</strong> Standard JSON/MQTT/REST formats allow mixed hardware and apps from different companies to connect without proprietary lock-in.</li>
-              <li><strong>Security &amp; Privacy by Design:</strong> Require unique per-device X.509 certificates, TLS/DTLS encryption, and signed bootloaders—banning default passwords like <code>admin/admin</code>.</li>
-              <li><strong>Automated Dual-Bank OTA Updates:</strong> Store firmware across two Flash slots so a failed power flicker mid-download safely falls back to the previous working software copy.</li>
-              <li><strong>Human-Safe Manual Fallback:</strong> Wall switches, door keyholes, and mechanical emergency valves must still respond locally if home Wi-Fi or the cloud goes offline.</li>
+              <li><strong>Design for Resource Constraints:</strong> Small embedded microcontrollers carry kilobytes of RAM and limited Flash storage. Firmware must rely on efficient binary or compact JSON payloads (MQTT/CoAP) rather than heavy desktop XML libraries.</li>
+              <li><strong>Design for Low Power &amp; Duty Cycling:</strong> Wireless radio transmission pulls <code>100&times;&ndash;1,000&times;</code> higher current than hardware deep sleep. Field nodes remain asleep 98%+ of the time and wake briefly for milliseconds strictly to sample and transmit.</li>
+              <li><strong>Connectivity Resilience &amp; Store-and-Forward:</strong> Remote wireless signals drop periodically. Reliable firmware caches unsent timestamped points in local Flash or SD storage queues and uploads backlogs safely in sequence once signal returns.</li>
+              <li><strong>Horizontal Scalability &amp; Loose Coupling:</strong> Architectures tested with 10 lab kits collapse at 1,000,000 commercial units unless cloud message brokers (MQTT) and stateless worker pools distribute load horizontally.</li>
+              <li><strong>Interoperability via Open Standards:</strong> Exposing standard REST APIs, MQTT topics, and documented data schemas instead of proprietary binary protocols lets sensors and dashboards from different vendors cooperate cleanly.</li>
+              <li><strong>Security &amp; Privacy by Design:</strong> Devices must authenticate using unique per-unit X.509 certificates, encrypt transport with TLS/DTLS, verify signed firmware images, and enforce first-boot setup—banning shared default passwords like <code>admin/admin</code>.</li>
+              <li><strong>Automated Dual-Bank Over-The-Air (<code>OTA</code>) Updates:</strong> Dividing Flash memory into two bootable banks allows nodes to download wireless security patches safely into the inactive slot and automatically roll back to the working slot if power cuts or self-checks fail.</li>
+              <li><strong>Human-Safe Context &amp; Manual Fallback:</strong> Critical physical systems—home door locks, lighting panels, medical monitors, and industrial shutoff valves—must obey local wall switches and physical bypasses immediately even if cloud Wi-Fi goes offline.</li>
             </ol>
 
-            <h3>4. Diagram: Duty-Cycling Profile &amp; Needed Capabilities</h3>
             <div class="diagram">
               <svg viewBox="0 0 760 205" width="760" height="205" role="img" aria-label="IoT Power Duty-Cycling Envelope and Four Needed Capabilities Pillars">
                 <rect x="0" y="0" width="760" height="205" fill="#ffffff"/>
@@ -879,10 +784,10 @@
                 <line x1="48" y1="52" x2="48" y2="148" stroke="#64748b" stroke-width="1.4"/>
                 <text x="34" y="102" text-anchor="middle" font-size="8" font-weight="700" fill="#475569" transform="rotate(-90 34 102)">Current (mA)</text>
                 <polyline points="48,144 170,144 170,115 192,115 192,66 226,66 226,144 345,144" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
-                <text x="108" y="138" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f766e">Deep Sleep (~20 uA)</text>
+                <text x="108" y="138" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Deep Sleep (~20 uA)</text>
                 <text x="181" y="108" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0f172a">Sense</text>
                 <rect x="180" y="48" width="110" height="16" rx="3" fill="#eff6ff" stroke="#1d4ed8"/><text x="235" y="59" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1d4ed8">Radio TX (~30 mA, 1s)</text>
-                <text x="199" y="170" text-anchor="middle" font-size="8.2" font-weight="700" fill="#475569">98% Sleep + 2% Active Burst = 50x+ Battery Extension!</text>
+                <text x="199" y="170" text-anchor="middle" font-size="8.2" font-weight="700" fill="#475569">98%+ Sleep + Short Active Burst Extends Battery Life 50x+</text>
 
                 <rect x="392" y="18" width="352" height="168" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
                 <text x="568" y="38" text-anchor="middle" font-size="10.8" font-weight="800" fill="#1d4ed8">Four Needed Capabilities in an IoT Platform</text>
@@ -891,35 +796,29 @@
                 <rect x="408" y="114" width="154" height="54" rx="5" fill="#ffffff" stroke="#1d4ed8"/><text x="485" y="132" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1d4ed8">3. Stream &amp; Rule Engine</text><text x="485" y="147" text-anchor="middle" font-size="7.6" fill="#475569">Time-Series Ingest,</text><text x="485" y="159" text-anchor="middle" font-size="7.6" fill="#475569">Edge Analytics &amp; Alerts</text>
                 <rect x="574" y="114" width="154" height="54" rx="5" fill="#1d4ed8"/><text x="651" y="132" text-anchor="middle" font-size="8.8" font-weight="800" fill="#ffffff">4. Zero-Trust Security</text><text x="651" y="147" text-anchor="middle" font-size="7.6" fill="#dbeafe">X.509 Device Keys, TLS,</text><text x="651" y="159" text-anchor="middle" font-size="7.6" fill="#dbeafe">Data Privacy Access</text>
               </svg>
-              <div class="diagram-caption">Fig 3.1 &mdash; Duty-Cycling battery power curve alongside the 4 essential platform capabilities.</div>
+              <div class="diagram-caption">Fig 3.1: Low-power Duty-Cycling waveform paired with the four needed technical capabilities in production IoT platforms.</div>
             </div>
 
-            <div class="formula">
-              <strong>Battery Duty-Cycle Equations:</strong><br />
+            <div class="metric-block">
               I_avg = [ (T_sleep &times; I_sleep) + (T_active &times; I_active) ] &divide; (T_sleep + T_active)<br />
-              Battery_Life (hrs) = Usable_Battery_mAh &divide; I_avg &nbsp;(where Usable_mAh &approx; 0.85 &times; Rated_mAh)<br />
-              <strong>In Simple Words:</strong> Average current is just the time-weighted average between tiny deep-sleep trickle and quick 1-second radio bursts. Dividing usable cell capacity by that small average predicts battery runtime cleanly.
+              Battery_Life (hrs) = Usable_Battery_mAh &divide; I_avg &nbsp;(where Usable_mAh &approx; 0.85 &times; Rated_mAh)
             </div>
 
-            <details open class="solved-box">
-              <summary class="solved-head">E3.1 &mdash; Battery Lifetime Gain from Sleep Duty Cycling</summary>
-              <div class="solved-problem">
-                <strong>Given:</strong> A soil sensor node carries a <code>2,500 mAh</code> Li-ion cell (usable = <code>85% = 2,125 mAh</code>). Active Wi-Fi sending draws <code>30 mA</code>, while deep sleep draws <code>0.02 mA</code> (<code>20 &mu;A</code>). Compare (a) Always-On <code>30 mA</code> vs. (b) Duty-Cycled waking <code>1 sec</code> per <code>60 sec</code> minute (<code>59 sec</code> sleep + <code>1 sec</code> active).
-              </div>
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E3.1 — Calculating Battery Runtime Gain from Sleep Duty Cycling</summary>
+              <p><strong>Given Hardware:</strong> An agricultural soil moisture node uses a <code>2,500 mAh</code> Li-ion battery (<code>85%</code> usable capacity = <code>2,125 mAh</code>). Active sensing plus Wi-Fi upload pulls <code>30 mA</code>, while hardware deep sleep draws <code>0.02 mA</code> (<code>20 &mu;A</code>). Compare continuous operating runtime between: (a) <strong>Always-On Mode</strong> at <code>30 mA</code>, and (b) <strong>Duty-Cycled Mode</strong> waking strictly <code>1 second</code> every <code>60 seconds</code> (<code>59 sec</code> sleeping + <code>1 sec</code> active).</p>
               <div class="step">
-                <span class="step-line">1. <strong>Always-On Runtime:</strong> <code>2,125 mAh &divide; 30 mA = <strong>70.83 hours</strong></code> (<code>2.95 days</code>—dead under 3 days!).</span>
-                <span class="step-line">2. <strong>Duty-Cycled Average Current:</strong> <code>I_avg = [ (59 &times; 0.02) + (1 &times; 30) ] &divide; 60 = 31.18 &divide; 60 = <strong>0.5197 mA</strong></code>.</span>
-                <span class="step-line">3. <strong>Duty-Cycled Runtime:</strong> <code>2,125 &divide; (31.18 / 60) = <strong>4,089.16 hours</strong></code> &rarr; <code><strong>170.38 days</strong></code> (~5.7 months!).</span>
+                <span class="step-line"><strong>Step 1 — Usable Capacity &amp; Always-On Lifetime:</strong> <code>Usable = 2,500 &times; 0.85 = 2,125 mAh</code>.</span>
+                <span class="step-line">Always-On Runtime = <code>2,125 mAh &divide; 30 mA = 70.83 hours</code> (<code>70.83 &divide; 24 = 2.95 days</code>).</span>
+                <span class="step-line"><strong>Step 2 — Duty-Cycled Average Current:</strong> <code>I_avg = [ (59 &times; 0.02) + (1 &times; 30) ] &divide; 60 = (1.18 + 30) &divide; 60 = 31.18 &divide; 60 = 0.5197 mA</code>.</span>
+                <span class="step-line"><strong>Step 3 — Duty-Cycled Lifetime:</strong> <code>2,125 mAh &divide; (31.18 / 60 mA) = 4,089.16 hours</code> &rarr; <code>4,089.16 &divide; 24 = 170.38 days</code> (~5.7 months).</span>
+                <span class="step-line"><strong>Verification:</strong> Gain factor = <code>4,089.16 / 70.83 = 57.73&times;</code>, matching the current ratio <code>30 / 0.51967 = 57.73&times;</code>.</span>
               </div>
-              <div class="final-ans">
-                <div>Result: Always-on = 2.95 days (70.83 hrs) vs. Duty-cycled = 170.38 days (4,089.16 hrs) — 57.73&times; longer battery!</div>
-                <div>Check: 4,089.16 / 70.83 = 57.73&times; matches 30 / 0.51967 = 57.73&times; &check;</div>
-              </div>
+              <div class="final-ans">Answer: Always-on operation drains the battery in 2.95 days (70.83 hrs), whereas 1-second-per-minute duty cycling runs 170.38 days (4,089.16 hrs)—a 57.73&times; improvement.</div>
             </details>
 
-            <div class="callout mistake-box">
-              <span class="callout-head">Common Mistake — Shipping Shared Default Passwords</span>
-              Never leave hardcoded universal credentials (<code>admin/admin</code>) or unencrypted HTTP OTA updates on mass devices. Automated scanners hijack huge fleets rapidly into DDoS botnets (such as Mirai-style attacks).
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Present the 8 IoT design principles alongside the 4 technical capabilities and <strong>Fig 3.1</strong> (Duty-Cycling waveform + Platform Pillars). A frequent engineering mistake and high-value exam point is shipping mass IoT cameras or routers with hardcoded universal default credentials (like <code>admin/admin</code>) or unverified HTTP firmware flashes, enabling Mirai-style botnet hijacking and bricked field units.
             </div>
           </article>
 
@@ -928,33 +827,27 @@
                ============================================================== -->
           <article class="topic" id="part-4">
             <div class="topic-title">
-              <span>Part 4: Real-World IoT Applications Across Domains</span>
+              <span>Part 4: Real-World IoT Applications Across Industry Domains</span>
               <div class="title-meta">
-                <span class="marks-note">Syllabus: IoT Applications (E4.1)</span>
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p4" /> Mark Done</label>
+                <span class="marks-note">High-Yield Case Questions</span>
               </div>
             </div>
 
-            <h3>1. In Plain Words</h3>
-            <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              Putting sensors on farm crops, hospital wristbands, warehouse boxes, or factory motors works just like putting a fitness tracker and smoke alarm on an entire city. Instead of waiting until a pipe bursts, a crop dries out, or a factory motor breaks down mid-shift, smart dashboards notice small early warning signs and trigger automatic valves or repairs in time.
-            </div>
+            <h3>Formal Definition &amp; Vertical Application Scope</h3>
+            <p>
+              <strong>IoT Application Domains:</strong> IoT application domains represent real-world industry verticals—including Consumer Smart Homes, Municipal Smart Cities, Precision Agriculture, Medical Healthcare (<code>IoMT</code>), Smart Energy Grids (<code>AMI</code>), Cold-Chain Supply Logistics, and Industrial Manufacturing (<code>IIoT</code>)—where closed-loop sensing and automated control replace manual monitoring. Across every domain, systems connect physical measurement sensors to wireless networks, apply automated threshold or predictive rules in edge gateways or clouds, and trigger physical actuators or operator alerts. Rather than deploying technology for novelty, successful IoT deployments deliver measurable reductions in resource consumption, early fault detection, safety compliance, and predictive maintenance savings.
+            </p>
 
-            <h3>2. Formal Classification &amp; Domain Matrix</h3>
-            <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Summary Definition</span>
-              <strong>IoT Application Domains:</strong> Vertical industry sectors—covering Smart Homes, Smart Cities, Precision Agriculture, Healthcare (<code>IoMT</code>), Smart Energy Grids (<code>AMI</code>), Retail/Cold-Chain Logistics, and Industrial Manufacturing (<code>IIoT</code>)—where closed-loop sensing, cloud analytics, and physical actuators cut resource waste and manual errors.
-            </div>
-
-            <h3>3. Diagram: Seven Major IoT Deployment Domains</h3>
             <div class="diagram">
-              <svg viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Seven Major IoT Application Domains Matrix">
+              <svg viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Seven Core IoT Application Domains Matrix">
                 <defs>
                   <marker id="arIot4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/>
                   </marker>
                 </defs>
                 <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+
                 <rect x="292" y="76" width="176" height="68" rx="9" fill="#1d4ed8"/>
                 <text x="380" y="103" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Unified IoT Platform</text>
                 <text x="380" y="121" text-anchor="middle" font-size="8.2" fill="#dbeafe">Sensing + Network + Rules + Actuation</text>
@@ -962,60 +855,96 @@
 
                 <rect x="16" y="16" width="218" height="44" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="125" y="34" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">1. Smart Homes &amp; Buildings</text><text x="125" y="49" text-anchor="middle" font-size="7.8" fill="#334155">HVAC, Smart Locks, Gas Alerts</text>
                 <rect x="16" y="70" width="218" height="44" rx="6" fill="#f8fafc" stroke="#334155"/><text x="125" y="88" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">2. Smart Cities &amp; Traffic</text><text x="125" y="103" text-anchor="middle" font-size="7.8" fill="#475569">Parking, Smart Bins, Signals</text>
-                <rect x="16" y="124" width="218" height="44" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="125" y="142" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">3. Precision Agriculture</text><text x="125" y="157" text-anchor="middle" font-size="7.8" fill="#334155">Soil Moisture, Drip Valves</text>
-                <rect x="16" y="176" width="218" height="34" rx="6" fill="#f0fdfa" stroke="#0f766e"/><text x="125" y="197" text-anchor="middle" font-size="9" font-weight="800" fill="#0f766e">4. Healthcare (IoMT): ECG, CGM</text>
+                <rect x="16" y="124" width="218" height="44" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="125" y="142" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">3. Precision Agriculture</text><text x="125" y="157" text-anchor="middle" font-size="7.8" fill="#334155">Soil Moisture, Drip Valves, Drones</text>
+                <rect x="16" y="176" width="218" height="34" rx="6" fill="#f8fafc" stroke="#475569"/><text x="125" y="197" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">4. Healthcare (IoMT): ECG, CGM</text>
 
-                <rect x="526" y="16" width="218" height="44" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="635" y="34" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">5. Smart Grid &amp; Energy</text><text x="635" y="49" text-anchor="middle" font-size="7.8" fill="#334155">AMI Meters, Solar, Load Shift</text>
-                <rect x="526" y="70" width="218" height="44" rx="6" fill="#f8fafc" stroke="#334155"/><text x="635" y="88" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">6. Retail &amp; Cold-Chain</text><text x="635" y="103" text-anchor="middle" font-size="7.8" fill="#475569">RFID Stock, Vaccine Probes</text>
+                <rect x="526" y="16" width="218" height="44" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="635" y="34" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">5. Smart Grid &amp; Energy</text><text x="635" y="49" text-anchor="middle" font-size="7.8" fill="#334155">AMI Meters, Load Shift, Solar</text>
+                <rect x="526" y="70" width="218" height="44" rx="6" fill="#f8fafc" stroke="#334155"/><text x="635" y="88" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">6. Retail &amp; Cold-Chain</text><text x="635" y="103" text-anchor="middle" font-size="7.8" fill="#475569">RFID Inventory, Cold Tracking</text>
                 <rect x="526" y="124" width="218" height="44" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="635" y="142" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">7. Industrial IoT (IIoT)</text><text x="635" y="157" text-anchor="middle" font-size="7.8" fill="#334155">Vibration Check, Digital Twins</text>
-                <rect x="526" y="176" width="218" height="34" rx="6" fill="#fffbeb" stroke="#b45309"/><text x="635" y="197" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">Impact: Less Waste &amp; Downtime</text>
+                <rect x="526" y="176" width="218" height="34" rx="6" fill="#f1f5f9" stroke="#334155"/><text x="635" y="197" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">Outcome: Less Waste &amp; Downtime</text>
 
                 <line x1="234" y1="38" x2="290" y2="92" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arIot4)"/>
                 <line x1="234" y1="92" x2="290" y2="106" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arIot4)"/>
                 <line x1="234" y1="146" x2="290" y2="118" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arIot4)"/>
-                <line x1="234" y1="193" x2="290" y2="132" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arIot4)"/>
+                <line x1="234" y1="193" x2="290" y2="132" stroke="#334155" stroke-width="1.4" marker-end="url(#arIot4)"/>
                 <line x1="526" y1="38" x2="470" y2="92" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arIot4)"/>
                 <line x1="526" y1="92" x2="470" y2="106" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arIot4)"/>
                 <line x1="526" y1="146" x2="470" y2="118" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arIot4)"/>
               </svg>
-              <div class="diagram-caption">Fig 4.1 &mdash; Seven core IoT application domains linking field sensors to automated actuators.</div>
+              <div class="diagram-caption">Fig 4.1: Seven vertical IoT application domains built over one shared sensing, networking, and actuation platform.</div>
             </div>
 
-            <h3>4. Domain Sensor-to-Actuator Breakdown</h3>
+            <h3>Domain-by-Domain Sensor, Network &amp; Actuation Breakdown</h3>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Domain</th><th>Sensors Used</th><th>Actuators / System Response</th><th>Measured Benefit</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>Application Domain</th>
+                    <th>Representative Sensors</th>
+                    <th>Actuators / System Response</th>
+                    <th>Measurable Operational Impact</th>
+                  </tr>
+                </thead>
                 <tbody>
-                  <tr><td><strong>Smart Homes</strong></td><td>PIR motion, LDR light, DHT22 temp, LPG gas detector</td><td>Smart light relays, HVAC speed, door locks, safety buzzers</td><td>Cuts electricity waste 20&ndash;35% and prevents gas accidents</td></tr>
-                  <tr><td><strong>Smart Cities</strong></td><td>Ultrasonic parking spots, PM2.5 air dust, bin level</td><td>Adaptive green lights, dimmed LED poles, truck schedules</td><td>Shorter traffic queues and cleaner fuel-saving trash pickup</td></tr>
-                  <tr><td><strong>Precision Agriculture</strong></td><td>Capacitive soil moisture, NPK nutrients, leaf wetness</td><td>12 V solenoid drip valves, greenhouse roof vents, pumps</td><td>Targeted root watering saves 30&ndash;50% water and raises yield</td></tr>
-                  <tr><td><strong>Healthcare (<code>IoMT</code>)</strong></td><td>Heart-rate PPG, SpO2 blood oxygen, glucose patch</td><td>Insulin micro-pumps, nurse emergency pages, pill reminders</td><td>Continuous remote elderly care and early cardiac alerts</td></tr>
-                  <tr><td><strong>Smart Grid (<code>AMI</code>)</strong></td><td>Current Transformers, voltage meters, line thermal tags</td><td>Remote smart meter breakers, peak solar net balancing</td><td>Spots power theft immediately and balances peak loads</td></tr>
-                  <tr><td><strong>Cold-Chain Retail</strong></td><td>UHF RFID pallet tags, GPS, shock &amp; freezer temp probes</td><td>Warehouse conveyor diverters, reefer cooling alarms</td><td>Instant whole-truck inventory and zero spoiled vaccines</td></tr>
-                  <tr><td><strong>Industrial IoT (<code>IIoT</code>)</strong></td><td>3-axis MEMS vibration, ultrasonic bearing, thermal IR</td><td>Predictive work orders, machine slow-down, shutoff valves</td><td>Replaces sudden mid-shift breakdowns with planned repairs</td></tr>
+                  <tr>
+                    <td><strong>1. Smart Homes &amp; Automation</strong></td>
+                    <td>PIR motion, LDR light, temperature/humidity (DHT22), LPG/smoke detectors</td>
+                    <td>Smart relays, HVAC compressors, motorized door strikes, alarm buzzers</td>
+                    <td>Occupancy-based HVAC and lighting cuts household electricity waste by 20&ndash;35% and flags leaks early</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Smart Cities &amp; Mobility</strong></td>
+                    <td>Ultrasonic parking bays, PM2.5 air monitors, traffic cameras, bin fill probes</td>
+                    <td>Adaptive traffic signals, dimmable street LED poles, dynamic garbage collection routes</td>
+                    <td>Reduces intersection idling, cuts unnecessary waste-truck mileage, and maps urban pollution</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Precision Agriculture</strong></td>
+                    <td>Capacitive soil moisture, NPK nutrients, leaf wetness, micro-weather</td>
+                    <td>12 V solenoid drip-irrigation valves, fertilizer dosing pumps, exhaust fans</td>
+                    <td>Watering based on root moisture cuts freshwater waste by 30&ndash;50% and improves crop health</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Healthcare (<code>IoMT</code>)</strong></td>
+                    <td>PPG heart rate, SpO2 blood oxygen, wearable single-lead ECG, continuous glucose patches</td>
+                    <td>Closed-loop insulin micro-pumps, nurse emergency alerts, pill dispensers</td>
+                    <td>Enables continuous out-of-hospital patient tracking and fast alerts for cardiac or glucose swings</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. Smart Grid &amp; Metering (<code>AMI</code>)</strong></td>
+                    <td>Current transformers (CT), line voltage monitors, smart meters, transformer heat probes</td>
+                    <td>Two-way breaker switches, peak demand load-shedding relays, solar net-metering</td>
+                    <td>Isolates substation overloads rapidly, tracks energy theft, and balances rooftop solar feeds</td>
+                  </tr>
+                  <tr>
+                    <td><strong>6. Retail &amp; Cold-Chain Logistics</strong></td>
+                    <td>Passive UHF RFID tags, GPS trackers, impact accelerometers, vaccine temperature probes</td>
+                    <td>Warehouse diverter gates, refrigeration boost alarms, audit compliance flags</td>
+                    <td>Automates bulk carton counting and prevents spoilage during cold-storage transport</td>
+                  </tr>
+                  <tr>
+                    <td><strong>7. Industrial IoT (<code>IIoT</code>)</strong></td>
+                    <td>MEMS 3-axis vibration, ultrasonic bearing sensors, thermal IR, pressure gauges</td>
+                    <td>Predictive repair tickets, PLC motor slow-down, emergency pneumatic shutoff valves</td>
+                    <td>Shifts plants from expensive breakdown repairs to scheduled predictive maintenance</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
 
-            <details open class="solved-box">
-              <summary class="solved-head">E4.1 &mdash; Designing a Closed-Loop Smart Greenhouse System</summary>
-              <div class="solved-problem">
-                <strong>Scenario:</strong> A rural polyhouse grows tomatoes needing air warmth between <code>20 &deg;C&ndash;26 &deg;C</code> and soil moisture above <code>40%</code> across 1 km of land with weak mobile signal inside shaded glasshouses.
-              </div>
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Case E4.1 — Designing a Closed-Loop Smart Greenhouse System</summary>
+              <p><strong>Scenario:</strong> A commercial farm grows vegetables inside a polyhouse requiring air temperature held between <code>20 &deg;C&ndash;26 &deg;C</code> and soil moisture above <code>40%</code> across 1 km of rural fields lacking indoor broadband coverage.</p>
               <div class="step">
-                <span class="step-line">1. <strong>Sensing &amp; Actuation Hardware:</strong> Install capacitive soil moisture probes and shielded air temperature sensors paired with three actuators: a <code>12 V solenoid drip valve</code>, <code>roof shade stepper motor</code>, and <code>exhaust fan relay</code>.</span>
-                <span class="step-line">2. <strong>Rural Link + Edge Failover:</strong> Battery nodes transmit via long-range sub-GHz radio to a wired gateway running local safety threshold rules—so exhaust fans still spin immediately even if internet drops!</span>
-                <span class="step-line">3. <strong>Hysteresis Automation:</strong> Open drip lines whenever moisture falls under <code>40%</code> and hold shut cleanly once readings recover to <code>55%</code>, logging daily liters to the cloud dashboard.</span>
+                <span class="step-line"><strong>Step 1 — Perception Layer Selection:</strong> Deploy waterproof capacitive soil moisture sensors, shaded air temperature probes, and light sensors. Connect three physical actuators: a <code>12 V solenoid drip valve</code>, a <code>roof shade-net stepper motor</code>, and a <code>ventilation exhaust fan relay</code>.</span>
+                <span class="step-line"><strong>Step 2 — Connectivity &amp; Offline Edge Safety:</strong> Battery soil nodes transmit every 5 minutes using low-power long-range sub-GHz radios toward a wired roof gateway. Emergency cooling rules run locally on the gateway so fans still start automatically even if internet backhaul disconnects.</span>
+                <span class="step-line"><strong>Step 3 — Hysteresis Control Logic:</strong> When <code>soil moisture &lt; 40%</code>, open the solenoid drip valve; keep it open until moisture reaches <code>55%</code> (avoiding rapid on-off valve chatter around 40%) and record total liters applied on the farm dashboard.</span>
               </div>
-              <div class="final-ans">
-                <div>Result: Complete 4-part design (Sensors + Long-range link + Local fallback rules + Solenoid/Fan actuators)</div>
-                <div>Check: Survives rural internet outages while preventing both root dry-out and valve chatter &check;</div>
-              </div>
+              <div class="final-ans">Result: Combines exact domain sensors, rural radio coverage, offline local gateway rules, and hysteresis valve control to automate irrigation reliably.</div>
             </details>
 
-            <div class="callout exam-box">
-              <span class="callout-head">Exam Tip (Part 4)</span>
-              Never write vague lines like &ldquo;Smart farming helps crops.&rdquo; For every application domain described, explicitly name four things: <strong>Sensor + Network Link + Decision Rule + Actuator</strong>.
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Never write generic descriptions such as &ldquo;IoT makes agriculture smarter.&rdquo; Full-mark domain answers always specify <strong>(1) Exact Sensor</strong>, <strong>(2) Communication Network</strong>, <strong>(3) Decision / Hysteresis Rule</strong>, and <strong>(4) Physical Actuator</strong> (plus sketch <strong>Fig 4.1</strong>). Missing the actuator or safety rule turns a complete IoT answer into passive monitoring only.
             </div>
           </article>
 
@@ -1026,25 +955,16 @@
             <div class="topic-title">
               <span>Part 5: Sensing &amp; Actuation (Transducers, ADC Conversion &amp; Actuators)</span>
               <div class="title-meta">
-                <span class="marks-note">Syllabus: Sensing &amp; Actuation (E5.1)</span>
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p5" /> Mark Done</label>
+                <span class="marks-note">Core Hardware + Numericals</span>
               </div>
             </div>
 
-            <h3>1. In Plain Words</h3>
-            <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              A computer chip understands only electrical <code>0</code>s and <code>1</code>s inside copper pins, NOT hot steam or heavy water. A <strong>Sensor</strong> acts like electronic eyes—turning room heat into smooth voltage—while an <strong>ADC</strong> slices that smooth voltage into whole numbers like <code>512</code>. Going the opposite direction, an <strong>Actuator</strong> acts like electronic muscles—turning a weak chip pin signal (via a driver switch) into spinning motors, clicked relays, or water valves!
-            </div>
+            <h3>Formal Definitions &amp; Signal Flow</h3>
+            <p>
+              <strong>Transducers, Sensors &amp; Actuators:</strong> A <strong>transducer</strong> is any physical component that converts one form of energy—thermal, mechanical, optical, chemical, or acoustic—into another energy form, establishing the hardware bridge between physical environments and digital microcontrollers. A <strong>sensor (input transducer)</strong> detects environmental variables such as temperature, pressure, gas concentration, or vibration and converts them into measurable voltages, currents, resistance shifts, or structured digital packets. An <strong>actuator (output transducer)</strong> performs the reverse operation: it receives low-power logical control pulses from a controller via an amplifier or driver circuit and produces mechanical rotation, relay contact closure, valve opening, or physical heat.
+            </p>
 
-            <h3>2. Formal Definitions</h3>
-            <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">&bull; <strong>Transducer:</strong> Any physical device converting one form of energy (heat, motion, light, pressure) into another form (usually electricity or mechanical movement). Both sensors and actuators are transducers.</span>
-              <span class="step-line">&bull; <strong>Sensor (Input Transducer):</strong> Measures an external physical property and turns it into a proportional voltage, resistance change, or digital packet.</span>
-              <span class="step-line">&bull; <strong>Actuator (Output Transducer):</strong> Receives low-power commands from a microcontroller and produces physical motion, switching, valves, or sound in the real world.</span>
-            </div>
-
-            <h3>3. Diagram: End-to-End Sensing, ADC Quantization &amp; Actuator Driver Loop</h3>
             <div class="diagram">
               <svg viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="End-to-End Sensing, ADC Quantization, MCU Processing, and Actuator Driver Loop">
                 <defs>
@@ -1053,6 +973,7 @@
                   </marker>
                 </defs>
                 <rect x="0" y="0" width="760" height="225" fill="#ffffff"/>
+
                 <rect x="16" y="20" width="132" height="72" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
                 <text x="82" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Physical Property</text>
                 <text x="82" y="60" text-anchor="middle" font-size="8" fill="#475569">Heat, Pressure, Light,</text>
@@ -1077,65 +998,68 @@
                 <rect x="524" y="20" width="220" height="72" rx="7" fill="#1d4ed8"/>
                 <text x="634" y="42" text-anchor="middle" font-size="9.8" font-weight="800" fill="#ffffff">Microcontroller / Edge Logic</text>
                 <text x="634" y="60" text-anchor="middle" font-size="8.2" fill="#dbeafe">Reads Raw Count, Computes Value,</text>
-                <text x="634" y="74" text-anchor="middle" font-size="8.2" fill="#ffffff">Compares Setpoint Threshold</text>
+                <text x="634" y="74" text-anchor="middle" font-size="8.2" fill="#ffffff">Checks Setpoint Threshold</text>
 
-                <path d="M 634 92 L 634 134 L 494 134" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arIot5)"/>
+                <path d="M 634 92 L 634 134 L 494 134" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arIot5)"/>
 
-                <rect x="342" y="114" width="148" height="74" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
-                <text x="416" y="135" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">DAC / PWM Signal</text>
-                <text x="416" y="153" text-anchor="middle" font-size="8" fill="#0f172a">Digital &rarr; Control Pulse</text>
-                <text x="416" y="167" text-anchor="middle" font-size="8" fill="#475569">MOSFET / Opto-Driver</text>
+                <rect x="342" y="114" width="148" height="74" rx="7" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+                <text x="416" y="135" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">DAC / PWM &amp; Driver</text>
+                <text x="416" y="153" text-anchor="middle" font-size="8" fill="#334155">Control Pulse &rarr; Load</text>
+                <text x="416" y="167" text-anchor="middle" font-size="8" fill="#475569">MOSFET + Flyback Diode</text>
 
-                <line x1="342" y1="151" x2="310" y2="151" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arIot5)"/>
+                <line x1="342" y1="151" x2="310" y2="151" stroke="#334155" stroke-width="1.8" marker-end="url(#arIot5)"/>
 
-                <rect x="164" y="114" width="142" height="74" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
-                <text x="235" y="135" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">Actuator Hardware</text>
-                <text x="235" y="153" text-anchor="middle" font-size="8" fill="#0f172a">Relay, Servo, Stepper,</text>
+                <rect x="164" y="114" width="142" height="74" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+                <text x="235" y="135" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Actuator Hardware</text>
+                <text x="235" y="153" text-anchor="middle" font-size="8" fill="#334155">Relay, Servo, Stepper,</text>
                 <text x="235" y="167" text-anchor="middle" font-size="8" fill="#475569">Solenoid, Linear Valve</text>
 
-                <line x1="164" y1="151" x2="82" y2="96" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arIot5)"/>
-                <text x="380" y="208" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">Driver Stage Needed: MCU pins deliver ~20 mA, whereas motors &amp; valves demand high external power!</text>
+                <line x1="164" y1="151" x2="82" y2="96" stroke="#334155" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arIot5)"/>
+                <text x="380" y="208" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">Safety Rule: MCU GPIO pins supply ~20 mA, so motors and coils require external driver power plus a flyback diode.</text>
               </svg>
-              <div class="diagram-caption">Fig 5.1 &mdash; Signal flow from physical world through ADC quantization, MCU decision, and driver-protected actuation.</div>
+              <div class="diagram-caption">Fig 5.1: Closed-loop signal chain from physical phenomenon and ADC quantization to MCU logic and protected power-driver actuation.</div>
             </div>
 
-            <h3>4. Sensor Types, Characteristics &amp; Actuator Categories</h3>
+            <h3>Sensor Taxonomy, Performance Specs &amp; Actuator Categories</h3>
             <ul>
-              <li><strong>Active vs. Passive Sensors:</strong> <em>Passive sensors</em> generate voltage straight from incoming energy without outside power (thermocouples, photodiodes, piezoelectric knock sensors). <em>Active sensors</em> shoot out their own probe signal and read echoes, needing outside power (Ultrasonic HC-SR04 sonar, LiDAR, radar).</li>
-              <li><strong>Analog vs. Digital Sensors:</strong> <em>Analog sensors</em> send smooth voltages (e.g., LM35 at <code>10 mV/&deg;C</code>) requiring an ADC pin. <em>Digital sensors</em> pack an internal ADC inside the probe and send clean numbers over wires (<code>DHT22</code>, <code>BMP280</code> via I2C/SPI).</li>
-              <li><strong>Key Static &amp; Dynamic Specifications:</strong> <em>Range</em> (min&ndash;max limits), <em>Accuracy</em> (how close to true reference), <em>Precision</em> (repeatability across identical tries), <em>Sensitivity/Resolution</em> (smallest detectable step <code>&Delta;V/&Delta;T</code>), and <em>Response Time &amp; Calibration Drift</em>.</li>
-              <li><strong>Electrical Actuators:</strong> <em>Relays</em> (switch heavy AC bulbs safely), <em>DC Motors</em> (continuous rotation), <em>Servo Motors</em> (exact <code>0&deg;&ndash;180&deg;</code> angle using PWM pulses), <em>Stepper Motors</em> (exact step increments for 3D printers), and <em>Solenoid Valves</em> (electromagnet pulling a water/lock plunger cleanly).</li>
-              <li><strong>Pneumatic &amp; Hydraulic Actuators:</strong> <em>Pneumatics</em> run on compressed air (fast, clean, spark-safe inside chemical plants); <em>Hydraulics</em> pump pressurized oil (massive force lifting excavators and heavy factory presses).</li>
+              <li><strong>Active vs. Passive Sensors:</strong> <em>Passive sensors</em> generate signals directly from measured input energy without external power excitation (thermocouples, photodiodes, piezoelectric vibration elements). <em>Active sensors</em> transmit probing energy into the scene and measure reflected echoes, requiring external excitation power (Ultrasonic HC-SR04 sonar, LiDAR, radar).</li>
+              <li><strong>Analog vs. Digital Sensors:</strong> <em>Analog sensors</em> produce continuous varying voltage or resistance read via an MCU ADC pin (such as LM35 at <code>10 mV/&deg;C</code> or LDR photoresistors). <em>Digital sensors</em> house internal ADCs and transfer calibrated numbers directly over serial buses (DHT22 single-wire or BMP280 over <code>I2C/SPI</code>).</li>
+              <li><strong>Static &amp; Dynamic Sensor Metrics:</strong>
+                <ul>
+                  <li><em>Range / Span:</em> Bounded limits between lowest and highest supported measurement (e.g., <code>-40 &deg;C</code> to <code>+125 &deg;C</code>).</li>
+                  <li><em>Accuracy vs. Precision:</em> <strong>Accuracy</strong> reflects closeness to the true standard value; <strong>Precision</strong> reflects tight repeatability across consecutive readings even when consistently shifted by calibration offset.</li>
+                  <li><em>Resolution, Sensitivity &amp; Response Time:</em> <strong>Resolution</strong> is the smallest detectable step change; <strong>Sensitivity</strong> equals output change over input change (<code>&Delta;V / &Delta;T</code>); <strong>Response Time</strong> measures how fast output settles to <code>63.2%</code> or <code>90%</code> of a step jump.</li>
+                </ul>
+              </li>
+              <li><strong>IoT Actuator Families:</strong>
+                <ul>
+                  <li><strong>Electrical Actuators:</strong> <em>Relays</em> isolate and switch high-voltage AC loads safely; <em>DC Motors</em> rotate continuously; <em>Servo Motors</em> align precisely to commanded angles (<code>0&deg;&ndash;180&deg;</code>) using <code>PWM</code> timing pulses; <em>Stepper Motors</em> step by exact shaft fractions without drift; <em>Solenoid Valves</em> pull iron plungers magnetically to snap pipes open or shut.</li>
+                  <li><strong>Pneumatic &amp; Hydraulic Actuators:</strong> <em>Pneumatics</em> run fast linear grippers safely on compressed air in spark-sensitive chemical zones; <em>Hydraulics</em> pump incompressible pressurized oil to deliver heavy lifting forces inside cranes and industrial presses.</li>
+                </ul>
+              </li>
             </ul>
 
-            <div class="formula">
-              <strong>ADC Resolution &amp; Nyquist Sampling Laws:</strong><br />
-              Resolution_Levels = 2^n &nbsp;(10-bit &rarr; 1,024 levels; 12-bit &rarr; 4,096 levels)<br />
-              Step_Size (LSB) = V_ref &divide; 2^n &nbsp;|&nbsp; Measured_V = Raw_ADC_Count &times; Step_Size<br />
-              Nyquist Minimum Sampling Rate: f_s &ge; 2 &times; f_max<br />
-              <strong>In Simple Words:</strong> Adding bits to an ADC cuts the reference voltage into finer digital slices so small shifts do not get rounded away. Sampling at twice the fastest physical wiggle avoids ghost signals (aliasing).
+            <div class="metric-block">
+              Quantization_Levels = 2^n &nbsp;|&nbsp; Step_Size (LSB) = V_ref &divide; 2^n &nbsp;|&nbsp; Measured_V = Raw_ADC_Count &times; Step_Size<br />
+              Nyquist Minimum Sampling Frequency: f_s &ge; 2 &times; f_max &nbsp;(avoids aliasing ghost frequencies)
             </div>
 
-            <div class="callout mistake-box">
-              <span class="callout-head">Common Beginner Mistake &mdash; Connecting Motors Straight to GPIO Pins</span>
-              A typical microcontroller GPIO pin safely delivers only <code>12&ndash;40 mA</code>. Wiring a heavy <code>500 mA</code> solenoid or motor straight to a GPIO pin fries the chip—and collapsing magnetic coils send reverse voltage spikes backward! Always place a MOSFET/relay driver plus a reverse <strong>Flyback Diode</strong> across inductive loads.
-            </div>
-
-            <details open class="solved-box">
-              <summary class="solved-head">E5.1 &mdash; Comparing 10-Bit vs. 12-Bit ADC Resolution &amp; Decoding Temperature</summary>
-              <div class="solved-problem">
-                <strong>Given:</strong> Compare (a) a <code>10-bit</code> Arduino UNO ADC with <code>V_ref = 5.0 V</code> against (b) a <code>12-bit</code> ESP32 ADC with <code>V_ref = 3.3 V</code> when reading a conditioned linear temperature sensor outputting <code>0.10 V/&deg;C</code> (<code>0 V = 0 &deg;C</code>). Also decode raw count <code>512</code> on the 10-bit board.
-              </div>
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E5.1 — Comparing 10-Bit vs. 12-Bit ADC Resolution &amp; Sensor Temperature Decoding</summary>
+              <p><strong>Given Hardware:</strong> Evaluate an industrial conditioned temperature sensor with linear sensitivity <code>0.10 V/&deg;C</code> (<code>0 V = 0 &deg;C</code>) connected to two microcontrollers: (a) a <code>10-bit</code> Arduino UNO using <code>V_ref = 5.0 V</code>, and (b) a <code>12-bit</code> ESP32 using <code>V_ref = 3.3 V</code>. Also decode raw integer reading <code>512</code> read from the <code>10-bit</code> board.</p>
               <div class="step">
-                <span class="step-line">1. <strong>10-Bit Step Size (<code>2^10 = 1,024</code>):</strong> <code>Step_10 = 5.0 V &divide; 1,024 = 0.0048828 V = <strong>4.88 mV</strong></code>.</span>
-                <span class="step-line">2. <strong>12-Bit Step Size (<code>2^12 = 4,096</code>):</strong> <code>Step_12 = 3.3 V &divide; 4,096 = 0.0008057 V = <strong>0.81 mV</strong></code> (~<code>6&times;</code> finer steps!).</span>
-                <span class="step-line">3. <strong>Decode Count <code>512</code> on 10-Bit Board:</strong> <code>V_measured = 512 &times; (5.0 &divide; 1,024) = <strong>2.50 V</strong></code> &rarr; <code>Temperature = 2.50 &divide; 0.10 = <strong>25.0 &deg;C</strong></code>.</span>
+                <span class="step-line"><strong>Step 1 — 10-Bit Step Size (<code>2^10 = 1,024</code> levels):</strong> <code>Step_10 = 5.0 V &divide; 1,024 = 0.0048828 V = 4.88 mV/step</code>.</span>
+                <span class="step-line"><strong>Step 2 — 12-Bit Step Size (<code>2^12 = 4,096</code> levels):</strong> <code>Step_12 = 3.3 V &divide; 4,096 = 0.0008057 V = 0.81 mV/step</code> (~<code>6&times;</code> finer precision).</span>
+                <span class="step-line"><strong>Step 3 — Decode Raw Count <code>512</code> on 10-Bit <code>5.0 V</code> Board:</strong> <code>V_measured = 512 &times; (5.0 &divide; 1,024) = 0.5 &times; 5.0 = 2.50 V</code>.</span>
+                <span class="step-line"><strong>Step 4 — Convert Voltage to Temperature:</strong> <code>Temperature = 2.50 V &divide; 0.10 V/&deg;C = 25.0 &deg;C</code>.</span>
+                <span class="step-line"><strong>Verification:</strong> Count <code>512</code> is half of <code>1,024</code>, corresponding to half of <code>5.0 V = 2.50 V</code>, confirming <code>25.0 &deg;C</code> cleanly.</span>
               </div>
-              <div class="final-ans">
-                <div>Result: 10-bit step = 4.88 mV, 12-bit step = 0.81 mV, and raw reading 512 = 2.50 V = 25.0 &deg;C</div>
-                <div>Check: 512 / 1,024 = exactly half of 5.0 V = 2.50 V &check;</div>
-              </div>
+              <div class="final-ans">Answer: 10-bit 5.0 V step = 4.88 mV; 12-bit 3.3 V step = 0.81 mV; raw count 512 converts to 2.50 V (25.0 &deg;C).</div>
             </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Always explain why microcontrollers cannot wire motors or solenoids straight to GPIO ports: MCU pins deliver around <code>12&ndash;40 mA</code> max, whereas heavy coils require an external <strong>MOSFET/Relay Driver Stage</strong> plus a reverse <strong>Flyback Diode</strong> so collapsing magnetic fields do not send destructive high-voltage spikes back into the chip. For ADC questions, write out <code>Step = V_ref / 2^n</code> explicitly alongside Nyquist sampling (<code>f_s &ge; 2 f_max</code>).
+            </div>
           </article>
 
           <!-- ==============================================================
@@ -1145,24 +1069,16 @@
             <div class="topic-title">
               <span>Part 6: IoT vs. Wireless Sensor Networks (WSN)</span>
               <div class="title-meta">
-                <span class="marks-note">Syllabus: IoT vs. WSN (E6.1)</span>
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p6" /> Mark Done</label>
+                <span class="marks-note">Guaranteed 5M&ndash;10M Comparison</span>
               </div>
             </div>
 
-            <h3>1. In Plain Words</h3>
-            <div class="callout simple-box">
-              <span class="callout-head">Beginner Analogy</span>
-              A <strong>Wireless Sensor Network (WSN)</strong> works like a private group of identical forest rangers carrying local walkie-talkies: every outer ranger measures wind and passes messages hop-by-hop strictly back to one cabin desk laptop—and stops there. <strong>IoT</strong> connects everything to the entire global internet: WSNs act as just one small sensing corner alongside smartphones, cloud AI servers, mobile apps, and remote actuators worldwide.
-            </div>
+            <h3>Formal Definitions &amp; Structural Distinction</h3>
+            <p>
+              <strong>Wireless Sensor Network (WSN) vs. Internet of Things (IoT):</strong> A <strong>Wireless Sensor Network (WSN)</strong> is a self-organizing network of spatially distributed, battery-powered homogeneous sensor motes working together to monitor a localized physical area. Motes forward readings hop-by-hop over low-power ad-hoc radio links toward one central <strong>Sink / Coordinator Node</strong> and do not require native global Internet access or physical actuators. By contrast, the <strong>Internet of Things (IoT)</strong> is a broader global ecosystem that unites heterogeneous hardware (WSNs, RFID tags, cameras, smart appliances, actuators) over Internet protocols (<code>IPv6</code>, <code>MQTT</code>, <code>HTTP</code>, <code>TLS</code>), linking cloud AI analytics with mobile interfaces and two-way remote hardware control. A WSN commonly plugs into an IoT cloud via an IP translation gateway as its perception-layer data collector.
+            </p>
 
-            <h3>2. Formal Definitions</h3>
-            <div class="callout def-box">
-              <span class="callout-head">Exam-Ready Definitions</span>
-              <span class="step-line">&bull; <strong>Wireless Sensor Network (WSN):</strong> A localized, self-organizing multi-hop ad-hoc network of similar battery-powered sensor motes passing environmental logs toward one local Sink/Coordinator PC without requiring global Internet access.</span>
-              <span class="step-line">&bull; <strong>Relationship to IoT:</strong> WSN is a foundational <em>sensing subsystem</em>; bridging its local Sink node through an IP Translation Gateway turns that private WSN into part of a heterogeneous, bidirectional cloud IoT deployment.</span>
-            </div>
-
-            <h3>3. Diagram: Standalone Multi-Hop WSN vs. Global Bidirectional IoT</h3>
             <div class="diagram">
               <svg viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Structural Comparison between Isolated Multi-Hop WSN and IP-Enabled Cloud IoT Architecture">
                 <defs>
@@ -1186,159 +1102,219 @@
                 <rect x="392" y="16" width="352" height="188" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
                 <text x="568" y="37" text-anchor="middle" font-size="10.8" font-weight="800" fill="#1d4ed8">B. Full IoT (IP + Cloud + Control Loop)</text>
                 <rect x="408" y="56" width="90" height="44" rx="5" fill="#ffffff" stroke="#334155"/><text x="453" y="75" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">WSN + Smart</text><text x="453" y="88" text-anchor="middle" font-size="7.5" fill="#475569">Cameras / RFID</text>
-                <rect x="408" y="118" width="90" height="44" rx="5" fill="#f0fdfa" stroke="#0f766e"/><text x="453" y="138" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f766e">Actuators</text><text x="453" y="151" text-anchor="middle" font-size="7.5" fill="#475569">Valves, Motors</text>
+                <rect x="408" y="118" width="90" height="44" rx="5" fill="#f1f5f9" stroke="#334155"/><text x="453" y="138" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">Actuators</text><text x="453" y="151" text-anchor="middle" font-size="7.5" fill="#475569">Valves, Motors</text>
                 <rect x="526" y="76" width="84" height="68" rx="6" fill="#ffffff" stroke="#1d4ed8"/><text x="568" y="102" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8">IP Gateway</text><text x="568" y="116" text-anchor="middle" font-size="7.5" fill="#475569">IPv6 / MQTT</text><text x="568" y="129" text-anchor="middle" font-size="7.5" fill="#0f172a">Bidirectional</text>
                 <rect x="634" y="66" width="96" height="88" rx="7" fill="#1d4ed8"/><text x="682" y="96" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">Global Cloud</text><text x="682" y="114" text-anchor="middle" font-size="7.6" fill="#dbeafe">AI Rules + API</text><text x="682" y="130" text-anchor="middle" font-size="7.6" fill="#ffffff">Mobile Apps</text>
 
                 <line x1="498" y1="78" x2="524" y2="96" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arIot6)"/>
-                <line x1="526" y1="126" x2="498" y2="140" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arIot6)"/>
+                <line x1="526" y1="126" x2="498" y2="140" stroke="#334155" stroke-width="1.6" marker-end="url(#arIot6)"/>
                 <line x1="610" y1="100" x2="632" y2="100" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#arIot6)"/>
-                <line x1="632" y1="122" x2="610" y2="122" stroke="#0f766e" stroke-width="1.7" marker-end="url(#arIot6)"/>
+                <line x1="632" y1="122" x2="610" y2="122" stroke="#334155" stroke-width="1.7" marker-end="url(#arIot6)"/>
                 <text x="568" y="188" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1d4ed8">Two-Way Cloud Control &bull; Global Internet &bull; Heterogeneous</text>
               </svg>
-              <div class="diagram-caption">Fig 6.1 &mdash; Architectural difference: local multi-hop WSN reporting to one Sink PC vs. global two-way Cloud IoT.</div>
+              <div class="diagram-caption">Fig 6.1: Standalone multi-hop WSN reporting to one local Sink versus a bidirectional IP-based IoT architecture.</div>
             </div>
 
-            <h3>4. Nine-Axis Exam Comparison: IoT vs. Wireless Sensor Networks</h3>
+            <h3>Nine-Axis Comparison: Wireless Sensor Networks vs. Internet of Things</h3>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Comparison Criterion</th><th>Wireless Sensor Network (WSN)</th><th>Internet of Things (IoT)</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>Comparison Dimension</th>
+                    <th>Wireless Sensor Network (WSN)</th>
+                    <th>Internet of Things (IoT)</th>
+                  </tr>
+                </thead>
                 <tbody>
-                  <tr><td><strong>1. Core Relationship</strong></td><td>A localized sensing subset often plugged beneath IoT</td><td>Global ecosystem connecting smart physical things over Internet</td></tr>
-                  <tr><td><strong>2. Internet Dependency</strong></td><td>Optional—works offline inside standalone local radio meshes</td><td>Essential—relies on <code>IPv6 / TLS / MQTT / HTTP</code> cloud links</td></tr>
-                  <tr><td><strong>3. Device Addressing</strong></td><td>Local short radio/MAC IDs inside one private mesh</td><td>Globally unique addresses (<code>IPv6 / UUID / EPC</code>)</td></tr>
-                  <tr><td><strong>4. Hardware Type</strong></td><td>Mostly <em>homogeneous</em> uniform low-power motes</td><td>Highly <em>heterogeneous</em> (RFID, MCUs, Linux gateways, robots)</td></tr>
-                  <tr><td><strong>5. Routing Topology</strong></td><td>Multi-hop ad-hoc forwarding toward one central Sink</td><td>Direct Wi-Fi/5G or Gateway star-plus-cloud routing</td></tr>
-                  <tr><td><strong>6. Packet Direction</strong></td><td>Primarily <em>one-way</em> passive data gathering toward a Sink</td><td><em>Bidirectional</em> closed-loop control firing remote actuators</td></tr>
-                  <tr><td><strong>7. Compute &amp; Analytics</strong></td><td>Minimal local averages or raw SD logging</td><td>Cloud time-series databases, AI anomaly alerts, Digital Twins</td></tr>
-                  <tr><td><strong>8. User Interface</strong></td><td>Specialist console logs on one base station</td><td>Mobile apps, web dashboards, voice control, and REST APIs</td></tr>
-                  <tr><td><strong>9. Clear Example</strong></td><td>Volcano seismic motes logging to an offline research tent</td><td>Smart grid meters + solar inverters managed over city cloud</td></tr>
+                  <tr>
+                    <td><strong>1. System Scope</strong></td>
+                    <td>Localized sensing subnet; frequently operates beneath IoT as a perception feeder</td>
+                    <td>Broad global ecosystem tying sensors, gateways, clouds, apps, and actuators together</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Internet Dependency</strong></td>
+                    <td>Optional; operates smoothly offline inside standalone local radio meshes</td>
+                    <td>Essential; uses standard Internet protocols (<code>IPv6 / MQTT / HTTP / TLS</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Device Addressing</strong></td>
+                    <td>Short local radio/MAC identifiers meaningful inside one isolated mesh</td>
+                    <td>Globally unique digital addresses (<code>IPv6 / UUID / EPC</code>) reachable remotely</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Node Hardware Uniformity</strong></td>
+                    <td>Typically <em>homogeneous</em> clusters of nearly identical battery motes</td>
+                    <td>Highly <em>heterogeneous</em>—uniting RFID tags, MCUs, smart meters, gateways &amp; robots</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. Communication Topology</strong></td>
+                    <td>Multi-hop ad-hoc wireless relay toward one central local Sink node</td>
+                    <td>Direct Wi-Fi/5G or star-gateway upload directly into distributed cloud endpoints</td>
+                  </tr>
+                  <tr>
+                    <td><strong>6. Data Flow &amp; Actuation</strong></td>
+                    <td>Primarily <em>one-way</em> passive data collection toward a logging computer</td>
+                    <td><em>Bidirectional</em> closed-loop feedback commanding valves, locks, and relays remotely</td>
+                  </tr>
+                  <tr>
+                    <td><strong>7. Storage &amp; Analytics</strong></td>
+                    <td>Limited raw logs or lightweight local neighbor averaging</td>
+                    <td>Massive cloud time-series databases, AI anomaly detection, and Digital Twins</td>
+                  </tr>
+                  <tr>
+                    <td><strong>8. User Interaction</strong></td>
+                    <td>Local field PC or technical serial console inspection</td>
+                    <td>Multi-user web dashboards, mobile apps, notifications, and REST APIs</td>
+                  </tr>
+                  <tr>
+                    <td><strong>9. Representative Example</strong></td>
+                    <td>Forest acoustic motes or glacier temperature loggers forwarding to a camp laptop</td>
+                    <td>Automated smart irrigation controlled via satellite rainfall APIs and phone apps</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
 
-            <details open class="solved-box">
-              <summary class="solved-head">E6.1 &mdash; Choosing WSN vs. Full IoT Across Two Real Deployments</summary>
-              <div class="solved-problem">
-                <strong>Scenarios:</strong> <strong>Case A:</strong> Biologists place 60 identical battery bird-call motes inside an offline rainforest passing logs hop-by-hop to one cabin PC with zero reverse actions. <strong>Case B:</strong> A city links 50,000 home electric meters, solar inverters, and transformer breaker switches to a remote utility portal.
-              </div>
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Case E6.1 — Selecting WSN vs. Complete IoT Architecture</summary>
+              <p><strong>Scenarios:</strong><br />
+              <strong>Deployment A:</strong> Forest ecologists scatter 60 uniform battery acoustic motes across an off-grid canopy to log bird vocalizations onto one ranger cabin computer with zero internet backhaul and zero motorized actuators.<br />
+              <strong>Deployment B:</strong> A city power utility connects 50,000 household smart meters, solar inverters, and transformer breaker switches across town so billing runs automatically and grid operators isolate failing substations remotely.</p>
               <div class="step">
-                <span class="step-line">1. <strong>Case A &rarr; Standalone WSN:</strong> Identical homogeneous motes route multi-hop packets to one offline local Sink with zero IP addressing and zero hardware actuation.</span>
-                <span class="step-line">2. <strong>Case B &rarr; Full Cloud IoT:</strong> Mixed heterogeneous devices exchange global IP/cellular encrypted telemetry, update billing databases, and execute two-way remote circuit trips.</span>
+                <span class="step-line"><strong>Evaluation for Deployment A (Standalone WSN):</strong> Homogeneous motes route audio metrics across multi-hop local radio links strictly to one isolated Sink computer, operate without public IPv6 addressing or remote actuators—a classic <strong>Wireless Sensor Network</strong>.</span>
+                <span class="step-line"><strong>Evaluation for Deployment B (Full IoT):</strong> Integrates mixed hardware (smart meters, inverters, remote circuit breakers), secure global cellular/IP transport, cloud billing software, and two-way breaker control—requiring a complete <strong>IoT architecture</strong>.</span>
               </div>
-              <div class="final-ans">
-                <div>Result: Case A = Standalone WSN; Case B = Global Bidirectional IoT System</div>
-                <div>Check: Passive offline local sink matches WSN; mixed IP-connected cloud actuation defines IoT &check;</div>
-              </div>
+              <div class="final-ans">Decision Rule: Local multi-hop passive sensing toward one collector without global IP/actuation equals WSN; global IP transport + mixed hardware + cloud intelligence + physical actuation equals IoT.</div>
             </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Draw <strong>Fig 6.1</strong> showing both architectures side by side (3M), present all 9 table rows contrasting Internet dependency, hardware uniformity, routing topology, and control direction (5M), and conclude cleanly with how an <strong>IP Translation Gateway</strong> bridges a standalone WSN Sink into an IoT cloud (2M). Never claim that WSN and IoT are mutually exclusive opposites—WSN is widely deployed as an underlying subset inside IoT.
+            </div>
           </article>
 
           <!-- ==============================================================
-               PART 7: UNIT 1 CHEAT SHEET
+               PART 7: PRINTABLE REVISION SUMMARY & QUICK SHEET
                ============================================================== -->
           <article class="topic" id="part-7">
             <div class="topic-title">
-              <span>Part 7: Unit 1 Quick Revision Cheat Sheet</span>
-              <div class="title-meta">
-                <span class="marks-note">Formula &amp; Concept Recap</span>
-              </div>
+              <span>Part 7: Unit 1 Printable Revision Summary &amp; Quick Sheet</span>
+              <div class="title-meta"><span class="marks-note">10-Minute Revision</span></div>
             </div>
 
             <div class="cheat-grid">
               <div class="cheat-card">
-                <h4>1. IoT Identity &amp; Characteristics</h4>
-                <span class="step-line"><strong>Loop:</strong> Sense &rarr; Process &rarr; Network &rarr; Cloud AI &rarr; Actuate.</span>
-                <span class="step-line"><strong>7 Traits:</strong> Dynamic, Self-Config, Interoperable, Unique ID, Networked, Context-Aware, Heterogeneous.</span>
-                <span class="step-line"><strong>Design Split:</strong> Physical (pins/radios) vs. Logical (Publish-Subscribe / Request-Response).</span>
+                <h4>1. IoT Identity &amp; Design Views</h4>
+                <ul>
+                  <li><strong>Loop:</strong> Sense &rarr; Process &rarr; Network &rarr; Cloud Rules &rarr; Actuate.</li>
+                  <li><strong>7 Traits:</strong> Dynamic, Self-Config, Interoperable, Unique ID, Info-Network Integrated, Context-Aware, Heterogeneous.</li>
+                  <li><strong>Physical vs. Logical:</strong> Hardware pins/buses (<code>UART/I2C/SPI</code>) vs. abstract Device/Comm/Services/Security models.</li>
+                </ul>
               </div>
               <div class="cheat-card">
-                <h4>2. Layered Reference Models</h4>
-                <span class="step-line"><strong>3-Layer:</strong> Perception &rarr; Network &rarr; Application.</span>
-                <span class="step-line"><strong>5-Layer:</strong> + Processing (Cloud/Edge) &amp; Business (KPIs).</span>
-                <span class="step-line"><strong>Cisco 7-Level:</strong> Data-in-Motion (L1&ndash;L3 Edge) vs. Data-at-Rest (L4&ndash;L7).</span>
+                <h4>2. Reference Architectures</h4>
+                <ul>
+                  <li><strong>3-Layer:</strong> Perception &rarr; Network &rarr; Application.</li>
+                  <li><strong>5-Layer:</strong> + Processing (Cloud/DB) &amp; Business (KPIs).</li>
+                  <li><strong>Cisco 7-Level:</strong> Things &rarr; Connectivity &rarr; <strong>Edge/Fog</strong> &rarr; Accumulation &rarr; Abstraction &rarr; App &rarr; People.</li>
+                </ul>
               </div>
               <div class="cheat-card">
-                <h4>3. Design Principles &amp; Battery Math</h4>
-                <span class="step-line"><strong>8 Rules:</strong> Lean RAM, Duty Cycle, Store &amp; Forward, Scale, Open APIs, TLS Security, Dual-Bank OTA, Manual Fallback.</span>
-                <span class="step-line"><code>I_avg = (T_s&times;I_s + T_a&times;I_a) &divide; T_total</code></span>
-                <span class="step-line"><code>Life (h) = (0.85 &times; Rated_mAh) &divide; I_avg</code></span>
+                <h4>3. Design Rules &amp; Battery Math</h4>
+                <ul>
+                  <li>Lean RAM/Flash, Sleep Duty Cycle, Offline Store-and-Forward, Horizontal Scale, Open APIs, TLS/X.509, Dual-Bank OTA, Manual Fallback.</li>
+                  <li><code>I_avg = (T_s&times;I_s + T_a&times;I_a) &divide; T_total</code>.</li>
+                  <li><code>Life (h) = (0.85 &times; Rated_mAh) &divide; I_avg</code>.</li>
+                </ul>
               </div>
               <div class="cheat-card">
-                <h4>4. Vertical Applications (4-Part Rule)</h4>
-                <span class="step-line">Always cite: <strong>Sensor + Network + Rule + Actuator</strong>.</span>
-                <span class="step-line"><strong>Sectors:</strong> Smart Home (PIR/Relay), City (Bin/Signal), Agri (Moisture/Solenoid), IoMT, Smart Grid, Cold-Chain, IIoT.</span>
+                <h4>4. Vertical Applications</h4>
+                <ul>
+                  <li>Cite every domain as: <strong>Sensor + Link + Rule + Actuator</strong>.</li>
+                  <li><strong>7 Domains:</strong> Smart Home, Smart City, Precision Agri, IoMT Healthcare, Smart Grid AMI, RFID Cold-Chain, IIoT Maintenance.</li>
+                </ul>
               </div>
               <div class="cheat-card">
                 <h4>5. Sensing, ADC &amp; Actuators</h4>
-                <span class="step-line"><strong>Sensors:</strong> Active vs. Passive; Analog vs. Digital (I2C/SPI).</span>
-                <span class="step-line"><code>Step = V_ref &divide; 2^n</code>; <code>Nyquist f_s &ge; 2 f_max</code></span>
-                <span class="step-line"><strong>Actuators:</strong> Relay, DC, Servo (PWM), Stepper, Solenoid, Pneumatic, Hydraulic (+ Flyback Diode!).</span>
+                <ul>
+                  <li><strong>Sensor:</strong> Passive vs. Active; Analog vs. Digital; Accuracy vs. Precision.</li>
+                  <li><code>Step = V_ref &divide; 2^n</code>; <code>Nyquist f_s &ge; 2 f_max</code>.</li>
+                  <li><strong>Drivers:</strong> Use MOSFET/Relay + Flyback Diode between ~20 mA MCU GPIO and motors/solenoids.</li>
+                </ul>
               </div>
               <div class="cheat-card">
                 <h4>6. IoT vs. WSN Snapshot</h4>
-                <span class="step-line"><strong>WSN:</strong> Homogeneous motes, multi-hop to local Sink, offline OK, one-way sensing.</span>
-                <span class="step-line"><strong>IoT:</strong> Heterogeneous things, global IPv6/MQTT cloud, two-way actuation &amp; multi-user UI.</span>
+                <ul>
+                  <li><strong>WSN:</strong> Homogeneous motes, multi-hop to local Sink, optional Internet, one-way sensing.</li>
+                  <li><strong>IoT:</strong> Heterogeneous hardware, global IPv6/MQTT cloud, two-way remote actuation.</li>
+                  <li><strong>Bridge:</strong> WSN Sink + IP Gateway feeds the IoT cloud.</li>
+                </ul>
               </div>
             </div>
           </article>
 
           <!-- ==============================================================
-               PART 8: PRACTICE PROBLEMS
+               PART 8: PRACTICE PROBLEMS (HIDDEN ANSWERS)
                ============================================================== -->
           <article class="topic" id="part-8">
             <div class="topic-title">
-              <span>Part 8: Practice Problems</span>
-              <div class="title-meta">
-                <span class="marks-note">6 Problems</span>
-              </div>
+              <span>Part 8: Quantitative &amp; Analytical Practice Problems</span>
+              <div class="title-meta"><span class="marks-note">6 Practice Problems</span></div>
             </div>
 
-            <h3>A. Six Practice Problems (Answers Hidden Until Reveal)</h3>
             <div class="practice-card">
-              <strong>P1 (Daily Payload Size):</strong> A warehouse tracks <code>50</code> pallet tags. Each tag uploads <code>96</code> packets/day of <code>150 bytes</code> each. Compute total daily telemetry data in decimal Kilobytes (<code>1 KB = 1,000 bytes</code>).<br/>
-              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="iot-u1-pa1" type="button">Reveal Answer</button>
+              <strong>P1 (Daily Payload Bandwidth Calculation):</strong> A warehouse tracks <code>50</code> pallet tags. Each tag uploads <code>96</code> telemetry packets per day, and each packet measures <code>150 bytes</code>. Compute total daily data volume in decimal Kilobytes (<code>1 KB = 1,000 bytes</code>).<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u1-pa1" type="button">Reveal Answer</button>
               <div class="practice-ans" id="iot-u1-pa1">
-                Packets/day = <code>50 &times; 96 = 4,800</code>. Bytes/day = <code>4,800 &times; 150 = 720,000 B</code> = <strong>720 KB/day</strong> (<code>703.13 KiB</code> binary).
+                Packets/day = <code>50 &times; 96 = 4,800 packets/day</code>.<br />
+                Total bytes = <code>4,800 &times; 150 = 720,000 bytes</code> &rarr; <code>720,000 &divide; 1,000 = <strong>720 KB/day</strong></code> (or <code>703.13 KiB</code> binary).
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P2 (Duty-Cycled Battery Lifetime):</strong> A remote valve node holds <code>1,000 mAh</code> usable energy. Every <code>20-second</code> cycle sleeps <code>19 s</code> at <code>0.05 mA</code> and transmits <code>1 s</code> at <code>19.05 mA</code>. Compute average current and battery lifetime in hours &amp; days.<br/>
-              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="iot-u1-pa2" type="button">Reveal Answer</button>
+              <strong>P2 (Duty-Cycled Battery Lifetime):</strong> A remote valve node holds <code>1,000 mAh</code> of usable battery energy. Every <code>20-second</code> cycle spends <code>19 seconds</code> sleeping at <code>0.05 mA</code> and <code>1 second</code> actively sampling and transmitting at <code>19.05 mA</code>. Compute average current and runtime in hours and days.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u1-pa2" type="button">Reveal Answer</button>
               <div class="practice-ans" id="iot-u1-pa2">
-                <code>I_avg = ((19 &times; 0.05) + (1 &times; 19.05)) &divide; 20 = 20.00 &divide; 20 = <strong>1.00 mA</strong></code>. Lifetime = <code>1,000 &divide; 1.00 = <strong>1,000 hours</strong></code> (<strong>41.67 days</strong>).
+                Weighted sum = <code>(19 &times; 0.05) + (1 &times; 19.05) = 0.95 + 19.05 = 20.00 mA&middot;s</code>.<br />
+                Average current <code>I_avg = 20.00 &divide; 20 = <strong>1.00 mA</strong></code>.<br />
+                Runtime = <code>1,000 mAh &divide; 1.00 mA = <strong>1,000 hours</strong></code> (<code>1,000 &divide; 24 = <strong>41.67 days</strong></code>).
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P3 (10-Bit ADC Step &amp; Voltage Decoding):</strong> An MCU uses a <code>10-bit ADC</code> (<code>1,024</code> levels) with reference <code>V_ref = 5.12 V</code>. Compute the voltage step size (mV) and the analog voltage for raw count <code>300</code>.<br/>
-              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="iot-u1-pa3" type="button">Reveal Answer</button>
+              <strong>P3 (10-Bit ADC Step &amp; Voltage Decoding):</strong> An embedded controller runs a <code>10-bit ADC</code> with reference voltage <code>V_ref = 5.12 V</code>. Compute its voltage step size (LSB in <code>mV</code>) and the true input voltage represented by raw integer reading <code>300</code>.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u1-pa3" type="button">Reveal Answer</button>
               <div class="practice-ans" id="iot-u1-pa3">
-                Step = <code>5.12 V &divide; 1,024 = 0.005 V = <strong>5 mV</strong></code>. Raw count <code>300</code> &rarr; <code>300 &times; 5 mV = <strong>1.50 V</strong></code>.
+                Quantization levels = <code>2^10 = 1,024</code>.<br />
+                Step size = <code>5.12 V &divide; 1,024 = 0.005 V = <strong>5 mV</strong></code>.<br />
+                Measured voltage = <code>300 &times; 0.005 V = <strong>1.50 V</strong></code> (<code>1,500 mV</code>).
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P4 (Nyquist Vibration Sampling Rate):</strong> A bearing sensor measures spindle wobble up to <code>180 Hz</code>. Calculate the minimum ADC sampling frequency (Hz) to avoid signal aliasing.<br/>
-              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="iot-u1-pa4" type="button">Reveal Answer</button>
+              <strong>P4 (Nyquist Minimum Vibration Sampling):</strong> A spindle bearing vibration monitor must capture mechanical frequencies up to <code>180 Hz</code> cleanly without aliasing. Compute the minimum required ADC sampling rate.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u1-pa4" type="button">Reveal Answer</button>
               <div class="practice-ans" id="iot-u1-pa4">
-                Nyquist requires <code>f_s &ge; 2 &times; f_max = 2 &times; 180 = <strong>360 Hz</strong></code> (at least 360 samples/sec).
+                Nyquist criterion states <code>f_s &ge; 2 &times; f_max</code>.<br />
+                Minimum sampling rate = <code>2 &times; 180 Hz = <strong>360 Hz</strong></code> (at least <code>360 samples/sec</code>).
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P5 (Smart-Relay Actuator Energy):</strong> A farm pump controlled by an IoT relay runs at <code>240 V</code> drawing <code>5 A</code> steadily for <code>4 hours/day</code>. Compute active power (kW) and daily electrical energy in <code>kWh</code>.<br/>
-              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="iot-u1-pa5" type="button">Reveal Answer</button>
+              <strong>P5 (Actuator Power &amp; Daily Energy Load):</strong> A farm pump controlled by a smart relay operates at <code>240 V</code> drawing <code>5 A</code> (unity power factor) for <code>4 hours</code> per day. Compute active pump power (Watts / kW) and daily electrical consumption in <code>kWh</code>.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u1-pa5" type="button">Reveal Answer</button>
               <div class="practice-ans" id="iot-u1-pa5">
-                Power = <code>240 V &times; 5 A = 1,200 W = <strong>1.2 kW</strong></code>. Daily Energy = <code>1.2 kW &times; 4 h = <strong>4.8 kWh/day</strong></code>.
+                Active power <code>P = 240 V &times; 5 A = 1,200 W = <strong>1.2 kW</strong></code>.<br />
+                Daily energy = <code>1.2 kW &times; 4 hours = <strong>4.8 kWh/day</strong></code>.
               </div>
             </div>
 
             <div class="practice-card">
-              <strong>P6 (System &amp; Actuator Selection Triage):</strong> A student wires an automated door lock triggered by both an RFID card reader and a remote mobile app using an <code>ESP32</code>. Identify (a) WSN vs. IoT, (b) Solenoid vs. Stepper actuator, and (c) essential pin protection hardware.<br/>
-              <button class="btn" style="margin-top:0.5rem;" data-reveal-target="iot-u1-pa6" type="button">Reveal Answer</button>
+              <strong>P6 (Architecture &amp; Actuator Triage):</strong> A student builds an automated door lock triggered either by a wall RFID badge or a remote mobile app using an <code>ESP32</code> board. State (a) whether it is WSN or IoT, (b) whether the bolt should use a Stepper or Solenoid actuator, and (c) one essential hardware protection block between MCU GPIO and latch coil.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u1-pa6" type="button">Reveal Answer</button>
               <div class="practice-ans" id="iot-u1-pa6">
-                <strong>(a)</strong> <strong>IoT</strong> (mobile IP cloud + heterogeneous readers + bidirectional lock actuation); <strong>(b)</strong> <strong>12 V Electric Solenoid Lock</strong>; <strong>(c)</strong> <strong>MOSFET/Relay Driver + Flyback Diode</strong> protecting the 3.3 V GPIO pin.
+                <strong>(a) Classification:</strong> True <strong>IoT</strong>—combines mobile cloud API access, heterogeneous hardware (RFID + smartphone + lock), and bidirectional actuation.<br />
+                <strong>(b) Actuator:</strong> <strong>12 V Electric Solenoid Bolt</strong>—executes clean linear open/lock snap motion.<br />
+                <strong>(c) Protection:</strong> A <strong>MOSFET / Relay Driver Module + Flyback Diode</strong> shielding the 3.3 V GPIO pin from coil current and inductive kickback spikes.
               </div>
             </div>
           </article>
@@ -1348,28 +1324,26 @@
                ============================================================== -->
           <article class="topic" id="part-9">
             <div class="topic-title">
-              <span>Part 9: Exam Question Bank (16 &times; 10-Mark Answer Scaffolds)</span>
-              <div class="title-meta">
-                <span class="marks-note">16 Model Scaffolds</span>
-              </div>
+              <span>Part 9: 10-Mark Exam Question Bank (16 Model Answer Scaffolds)</span>
+              <div class="title-meta"><span class="marks-note">16 University Scaffolds</span></div>
             </div>
 
-            <details class="scaffold-card"><summary>Q1 (10M): Define Internet of Things (IoT) and explain its 7 core characteristics with examples.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> IEEE/ITU-T definition (2M), <strong>Fig 1.1 Closed-Loop Block Diagram</strong> (3M), All 7 traits with crisp device examples (5M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q2 (10M): Distinguish between Physical Design and Logical Design of IoT with communication models.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Physical board hardware &amp; interfaces (3M), 6 Logical software blocks (3M), Request-Response vs. Publish-Subscribe vs. Push-Pull + Case <code>E1.1</code> (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q3 (10M): Compare 3-Layer and 5-Layer IoT Reference Architectures in detail.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> <strong>Fig 2.1 Side-by-Side Architecture Diagram</strong> (4M), Layer duties from Perception to Business (4M), Comparison table showing Processing &amp; Business upgrades (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q4 (10M): Explain the Cisco 7-Level IoT Reference Model showing Data-in-Motion vs. Data-at-Rest.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Full Level 1 to Level 7 ladder diagram (4M), Edge Computing (L3) role &amp; Data-in-Motion vs. Stored Accumulation (L4) boundary (4M), Worked check <code>E2.1</code> (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q5 (10M): Why do enterprise IoT systems place Edge/Fog Gateways ahead of distant clouds? Prove with bandwidth math.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> WAN latency, outages &amp; cellular cost bottlenecks (3M), Local safety threshold filtering (3M), Numerical proof cutting 86.4 GB to 28.8 MB (<code>99.97%</code>, <code>E2.1</code>) (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q6 (10M): Explain any 8 foundational IoT Design Principles for field reliability.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Resource constraints, low-power sleep, Store-and-Forward buffering, horizontal scale (5M), Open APIs, X.509/TLS security, dual-bank OTA, manual local fallback (5M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q7 (10M): Discuss the 4 Needed Technical Capabilities of an enterprise IoT software platform.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> <strong>Fig 3.1 Four Capabilities Diagram</strong> (3M), Device &amp; OTA Management, Multi-Protocol Gateway Bridge, Stream Analytics Engine, Zero-Trust Security (7M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q8 (10M &mdash; Numerical): Explain sleep Duty Cycling and calculate battery lifetime improvement.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> <strong>Fig 3.1 Power Pulse Wave</strong> (3M), Weighted average equation <code>I_avg</code> &amp; usable capacity factor (3M), Solved numerical <code>E3.1</code> comparing 2.95 d vs. 170.38 d (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q9 (10M): Describe 6 IoT Application Domains highlighting exact Sensors, Links, Rules, and Actuators.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> <strong>Fig 4.1 Domain Map</strong> (3M), Structured table covering Homes, Cities, Agriculture, IoMT, Smart Grid &amp; IIoT with measurable impacts (7M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q10 (10M): Design a complete closed-loop Precision Agriculture Smart Greenhouse deployment.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Moisture/temp sensing + 12 V solenoid drip &amp; fan actuators (4M), Long-range radio + offline gateway control rules (<code>E4.1</code>) (4M), Hysteresis dry-out/chatter prevention (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q11 (10M): Define Transducers and classify Sensors (Active/Passive, Analog/Digital) with 5 performance metrics.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Transducer energy definition (2M), Passive vs. Active + Analog vs. Digital examples (4M), Range, Accuracy vs. Precision, Sensitivity, Drift &amp; Response Time (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q12 (10M &mdash; Numerical): Trace the Sensing-ADC-MCU pipeline, Nyquist sampling limit, and 10-bit vs. 12-bit resolution.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> <strong>Fig 5.1 Sensing Signal Flow</strong> (3M), <code>Step = V_ref / 2^n</code> &amp; Nyquist aliasing rule (3M), Solved calculation <code>E5.1</code> (<code>4.88 mV</code> vs. <code>0.81 mV</code>) (4M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q13 (10M): Classify IoT Actuators (Electrical, Pneumatic, Hydraulic) and justify MOSFET driver &amp; Flyback Diode stages.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Relay, DC, Servo (PWM), Stepper &amp; Solenoid comparison (5M), Pneumatic air vs. hydraulic oil applications (2M), GPIO pin current limits &amp; inductive kickback diode protection (3M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q14 (10M): Compare IoT and Wireless Sensor Networks (WSN) across 8 architectural and operational axes.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> <strong>Fig 6.1 WSN vs. IoT Topologies Diagram</strong> (4M), 8-row comparison matrix covering IP, homogeneity, multi-hop Sink vs. Star cloud &amp; one-way vs. two-way actuation (6M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q15 (10M): Explain how an isolated WSN integrates into a cloud IoT platform using an IP Translation Gateway.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Protocol gap between battery motes and cloud HTTP/MQTT brokers (3M), Gateway duties: address translation, framing, TLS encryption, offline shadow cache (5M), Example <code>E6.1</code> (2M).</li></ul></details>
-            <details class="scaffold-card"><summary>Q16 (10M): Analyze common consumer IoT security failures and design 5 mandatory device/network defenses.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Weaknesses: global default passwords, plaintext links, unsigned firmware, physical tampering (4M), 5 Defenses: unique X.509 device keys, TLS/DTLS, signed dual-bank OTA, disabled debug ports, VLAN segmentation (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q1 (10M): Define the Internet of Things (IoT) and explain its 7 core characteristics with real-world examples and a closed-loop diagram.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> ITU-T / IEEE formal definition emphasizing unique IDs and autonomous feedback (2M), Draw <strong>Fig 1.1 Closed-Loop IoT System</strong> (2M), Explain all 7 traits: Dynamic, Self-Configuring, Interoperable, Unique ID, Info-Network Integrated, Context-Aware, Heterogeneous (4M), Illustrate with Smart Streetlight case <code>E1.1</code> (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M): Distinguish between Physical Design and Logical Design of IoT across hardware interfaces and logical communication models.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Physical Design hardware blocks—MCU CPU, GPIO/ADC pins, memory, UART/I2C/SPI/USB/RF ports (4M), Six abstract Logical blocks—Device, Comm, Services, Management, Security, App (3M), Compare Request-Response, Publish-Subscribe, Push-Pull, and Exclusive Pair communication models (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Compare the 3-Layer and 5-Layer IoT Reference Architectures with a clean layered diagram and protocol examples.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 2.1</strong> side-by-side stacks (3M), Layer duties across Perception, Network/Transport, Processing/Middleware, Application &amp; Business (5M), Explain why 5-Layer resolves missing cloud middleware and enterprise ROI modeling (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M): Explain the Cisco 7-Level IoT Reference Architecture detailing data movement from Level 1 to Level 7.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw Cisco 7-Level stack (2M), Detail Levels 1&ndash;7 in exact sequence: Physical Things, Connectivity, Edge/Fog, Data Accumulation, Abstraction, Application, Collaboration (5M), Contrast fast real-time Data-in-Motion (L1&ndash;L3) vs. stored Data-at-Rest (L4&ndash;L7) plus reverse commands 7&rarr;1 (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M &mdash; Numerical): Why is Level-3 Edge / Fog Computing inserted ahead of cloud storage, and how much cellular WAN bandwidth does it save?</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Explain sub-10 ms safety latency, offline fallback, and cellular bandwidth cost bottlenecks (3M), Present <code>E2.1</code> daily data calculations step-by-step contrasting <code>86.40 GB/day</code> raw vs. <code>28.80 MB/day</code> summarized = <code>99.97%</code> WAN saved (5M), Verify packet reduction ratio <code>1 / 3,000</code> (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Discuss the 8 essential IoT Design Principles engineers enforce for multi-year unattended field reliability.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Explain Resource Constraints, Duty Cycling, Store-and-Forward buffering &amp; Horizontal Scale (4M), Explain Open Standards, Security by Design, Dual-Bank OTA Rollback &amp; Human-Safe Manual Fallback (4M), Cite real failure mode from default hardcoded credentials (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Describe the 4 Needed Technical Capabilities of an enterprise IoT Platform across device onboarding through OTA updates.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 3.1 Platform Pillars</strong> (2M), Detail Device/OTA Management, Multi-Protocol Connectivity Bridging, Stream/Rule Analytics, and Zero-Trust Security (6M), Explain Dual-Bank Flash rollback and Device Shadow state sync for sleeping nodes (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M &mdash; Numerical): Derive battery lifetime improvement under Duty Cycling with a current waveform and solved comparison.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Sketch duty-cycling pulse graph contrasting deep sleep microamps vs. radio TX milliamp spike (2M), State <code>I_avg</code> weighted average and usable <code>85%</code> capacity formulas (2M), Solve <code>E3.1</code> comparing <code>70.83 hrs (2.95 d)</code> always-on vs. <code>4,089.16 hrs (170.38 d)</code> duty-cycled = <code>57.73&times;</code> gain (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): Explain 7 major IoT Application Domains highlighting exact Sensors, Networks, Rules, and Actuators per vertical.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 4.1 7-Domain Diagram</strong> (2M), Structured comparison covering Smart Homes, Smart Cities, Precision Agriculture, IoMT Healthcare, Smart Grid AMI, Cold-Chain RFID &amp; Industrial IIoT (6M), Emphasize predictive maintenance vs. reactive breakdowns (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M &mdash; Case Study): Design a complete closed-loop Smart Greenhouse IoT architecture for an off-broadband rural farm.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Match hardware (capacitive moisture/temp sensors, solenoid drip valve, shade stepper, fan relay) (3M), Design low-power sub-GHz radio + gateway link with offline fan failover rules matching <code>E4.1</code> (4M), Specify hysteresis valve control preventing rapid cycling around <code>40%</code> (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Define Transducers and classify Sensors across Active/Passive and Analog/Digital categories with 5 key performance metrics.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Transducer definition contrasting input vs. output conversion (2M), Contrast Passive vs. Active (e.g., thermocouple vs. ultrasonic) and Analog vs. Digital buses (<code>I2C/SPI</code>) (4M), Define Range, Accuracy vs. Precision, Resolution/Sensitivity &amp; Response Time (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M &mdash; Numerical): Trace the Sensing-to-ADC-to-MCU chain and compare 10-bit 5.0 V vs. 12-bit 3.3 V ADC resolution.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Draw <strong>Fig 5.1 Forward Sensing Chain</strong> &amp; explain signal conditioning + Nyquist rate (<code>f_s &ge; 2 f_max</code>) (4M), Solve <code>E5.1</code> step sizes (<code>4.88 mV</code> vs. <code>0.81 mV</code>) and convert raw count <code>512</code> into <code>2.50 V = 25.0 &deg;C</code> (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Classify IoT Actuators (Electrical, Pneumatic, Hydraulic) and explain why MCU pins require drivers and flyback diodes.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Compare Relay, DC Motor, PWM Servo, Stepper &amp; Solenoid Valve uses (4M), Contrast compressed-air Pneumatics vs. pressurized-oil Hydraulics (2M), Explain ~20 mA GPIO pin limits, MOSFET/Relay driver stages, and reverse inductive kickback suppression via flyback diode (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M): Compare IoT and Wireless Sensor Networks (WSN) across 9 architectural and operational criteria with diagrams.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 6.1 Side-by-Side Architecture</strong> (3M), Write full comparison covering Scope, Internet reliance, Addressing, Hardware homogeneity, Routing topology, Bidirectional actuation, Analytics, UI &amp; Examples (5M), Explain how WSNs integrate via an IP gateway (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M): Explain the role of an IP Translation Gateway bridging a localized multi-hop WSN into an enterprise IoT Cloud platform.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Identify protocol/addressing gap between low-power motes and cloud HTTP/MQTT brokers (3M), Trace Sink-to-Gateway steps: frame translation, aggregation, TLS encryption &amp; store-and-forward buffering (5M), Cite forest monitoring vs. utility grid case <code>E6.1</code> (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M): Analyze primary Security-by-Design threats in unattended IoT deployments and specify 5 mandatory engineering defenses.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Identify threats: default shared passwords, plaintext traffic sniffing, physical flash extraction &amp; Mirai-style DDoS botnets (4M), Detail defenses: per-device X.509 certificates, TLS/DTLS, cryptographically signed dual-bank OTA updates, disabled JTAG ports &amp; segmented VLAN isolation (6M).</li></ul></details>
           </article>
 
           <!-- ==============================================================
@@ -1380,7 +1354,7 @@
               <div>
                 <h2 style="margin:0;">Part 10: Unit 1 Comprehensive Exam Quiz</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  25 conceptual MCQs + 8 fresh verified numericals = 33 questions (hidden until clicked).
+                  25 concept questions + 8 step-by-step numericals = 33 questions (revealed when clicked).
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -1389,8 +1363,8 @@
             </div>
 
             <div class="quiz-start-panel" id="quizStartPanel">
-              <p style="max-width:56ch; margin:0 auto 1rem;">
-                Check understanding of IoT Foundations, 3/5/Cisco-7 Architectures, Design Principles, Applications, Sensing/ADC Math, Actuation, and WSN vs. IoT.
+              <p style="max-width:58ch; margin:0 auto 1rem;">
+                Check understanding across IoT Foundations, 3/5/Cisco-7 Architectures, Design Principles &amp; Duty Cycling, Industry Applications, Sensing/ADC Math, Actuation Drivers, and IoT vs. WSN!
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
                 Start Unit 1 Quiz (33 Questions)
@@ -1410,32 +1384,30 @@
     (function () {
       "use strict";
 
-      /* 0. Branch Breadcrumb & Switcher Tabs (?branch=it|aids|cse) */
-      (function initNavContext() {
-        const LABELS = {
-          it: "IT (Information Technology)",
-          aids: "AIDS (AI & Data Science)",
-          cse: "CSE (Computer Science)"
-        };
-        const params = new URLSearchParams(window.location.search);
-        const key = (params.get("branch") || "it").toLowerCase();
-        const safeKey = LABELS[key] ? key : "it";
+      /* 0. Dynamic Branch Breadcrumb & Switcher Tabs (?branch=it | aids | cse) */
+      const LABELS = {
+        it: "IT (Information Technology)",
+        aids: "AIDS (AI & Data Science)",
+        cse: "CSE (Computer Science)"
+      };
+      const params = new URLSearchParams(window.location.search);
+      const rawKey = (params.get("branch") || "it").toLowerCase();
+      const safeKey = LABELS[rawKey] ? rawKey : "it";
 
-        const homeTop = document.getElementById("homeTopBtn");
-        if (homeTop) homeTop.href = `../../index.html#branch/${safeKey}`;
-        const crumb = document.getElementById("branchCrumb");
-        if (crumb) {
-          crumb.textContent = LABELS[safeKey];
-          crumb.href = `../../index.html#branch/${safeKey}`;
-        }
-        const sc = document.getElementById("subjCrumb");
-        if (sc) sc.href = `index.html?branch=${safeKey}`;
-        const ids = [["u1Tab", "unit-1.html"], ["hubTab", "index.html"]];
-        ids.forEach(([id, file]) => {
-          const el = document.getElementById(id);
-          if (el) el.href = `${file}?branch=${safeKey}`;
-        });
-      })();
+      const homeTop = document.getElementById("homeTopBtn");
+      const branchCrumb = document.getElementById("branchCrumb");
+      const subjCrumb = document.getElementById("subjCrumb");
+      const u1Tab = document.getElementById("u1Tab");
+      const hubTab = document.getElementById("hubTab");
+
+      if (homeTop) homeTop.href = `../../index.html#branch/${safeKey}`;
+      if (branchCrumb) {
+        branchCrumb.textContent = LABELS[safeKey];
+        branchCrumb.href = `../../index.html#branch/${safeKey}`;
+      }
+      if (subjCrumb) subjCrumb.href = `index.html?branch=${safeKey}`;
+      if (u1Tab) u1Tab.href = `unit-1.html?branch=${safeKey}`;
+      if (hubTab) hubTab.href = `index.html?branch=${safeKey}`;
 
       /* 1. Theme Sync & Collapsible Desktop / Mobile Sidebar */
       const root = document.documentElement;
@@ -1528,6 +1500,29 @@
         );
         targets.forEach((el) => observer.observe(el));
       }
+
+      /* 3. Topic Progress Sync (iot_u1_done) */
+      const checks = Array.from(document.querySelectorAll(".topic-check"));
+      const bar = document.getElementById("unitProgressBar");
+      const label = document.getElementById("unitProgressLabel");
+      let doneMap = {};
+      try { doneMap = JSON.parse(localStorage.getItem("iot_u1_done") || "{}"); } catch (_) {}
+
+      function refreshProgress() {
+        const doneCount = checks.filter((c) => c.checked).length;
+        if (bar) bar.style.width = `${(doneCount / Math.max(checks.length, 1)) * 100}%`;
+        if (label) label.textContent = `${doneCount} / ${checks.length} Core Topics Completed`;
+      }
+
+      checks.forEach((c) => {
+        c.checked = Boolean(doneMap[c.dataset.topic]);
+        c.addEventListener("change", () => {
+          doneMap[c.dataset.topic] = c.checked;
+          try { localStorage.setItem("iot_u1_done", JSON.stringify(doneMap)); } catch (_) {}
+          refreshProgress();
+        });
+      });
+      refreshProgress();
     })();
   </script>
   <script src="assets/unit1-interactive.js"></script>

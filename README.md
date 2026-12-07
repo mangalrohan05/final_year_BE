@@ -185,8 +185,8 @@ Home (index.html)
 ### Internet of Things (IoT) — IT & AI Branches (`subjects/iot/`)
 - **Subject Hub (`subjects/iot/index.html`):** Registered under both **IT** and **AIDS** branches in `index.html` with dynamic `?branch=` breadcrumb rewriting.
 - **Unit 1 (`subjects/iot/unit-1.html` + `assets/unit1-interactive.js`):**
-  - Beginner-friendly plain-English instruction combined with CNS-style exam rigor (`In Plain Words`, `Formal Definition`, `Exam Tip`, `Common Mistakes` boxes, collapsible desktop/mobile side panel via `site_sidebar`).
-  - **Part 0:** IoT Symbols, Units & Basic Electronics Quick Guide (ADC Bits, Voltage `V`, Current `mA`, Battery `mAh`, Duty Cycle, Hz/Nyquist).
+  - Built in the Cloud Computing (`CC`) format: clean monochrome + single-accent layout (`--accent`), beginner-friendly plain English without boxed analogies or multi-colored callout cards, rich unboxed formal definitions, `.metric-block` equations, `.exam-notes` 10-mark strategy footers, 6-topic completion tracker (`iot_u1_done`), and desktop/mobile collapsible side panel (`site_sidebar`).
+  - **Unit Overview:** Syllabus map, Essential Hardware Terms & Units reference (`Analog/Digital`, `ADC`, `GPIO`, `V/mA/mAh`, `MCU vs. SBC`), and Standard Unit 1 Quantitative Formulas.
   - **Part 1:** Introduction to IoT, 7 Core Characteristics, Physical vs. Logical Design & Smart Streetlight Closed-Loop Case (`E1.1` + `Fig 1.1` SVG).
   - **Part 2:** IoT Architectural Overview — 3-Layer, 5-Layer & Cisco 7-Level Models, Edge vs. Cloud Filtering & `86.40 GB -> 28.80 MB` (`99.97%` savings) Numerical (`E2.1` + `Fig 2.1` SVG).
   - **Part 3:** IoT Design Principles, 4 Needed Technical Capabilities, Signed Dual-Bank OTA & Battery Duty-Cycling Numerical (`2.95 days -> 170.38 days`, `E3.1` + `Fig 3.1` SVG).

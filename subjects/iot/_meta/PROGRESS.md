@@ -10,8 +10,7 @@
 ## Unit 1 Part Plan & Syllabus Coverage
 | Part | Title | Exact Syllabus Coverage | Worked Items |
 |---|---|---|---|
-| Overview | Unit 1 Overview, Syllabus Map & Quantitative Formula Reference | Roadmap & Metrics | — |
-| Part 0 | IoT Symbols, Units & Basic Electronics Quick Guide | Beginner Prerequisites | — |
+| Overview | Unit 1 Overview, Syllabus Mapping, Key Hardware Terms & Standard Formulas | Roadmap & Metrics | — |
 | Part 1 | Introduction to IoT, Characteristics, Physical & Logical Design | Introduction to IoT | E1.1 |
 | Part 2 | IoT Architectural Overview (3-Layer, 5-Layer & Cisco 7-Level Models) | Architectural Overview | E2.1 |
 | Part 3 | IoT Design Principles, Needed Capabilities & Battery Duty-Cycling | Design principles and needed capabilities | E3.1 |
@@ -24,4 +23,4 @@
 | Part 10 | Unit 1 Interactive Quiz (25 MCQs + 8 Numericals) | Complete Assessment | Q1–Q33 |
 
 ## Style Standards Applied
-- Matches latest CNS format (post `ac3dd22` / `c9eaa8e` / `6384835`): clean UI without progress trackers or Mark-Done checkboxes, teal `Beginner Analogy` callouts, purple `Exam-Ready Definitions` boxes, blue collapsible `solved-box` with `.solved-problem` cards, amber `.marks-note` badges, plain beginner-friendly English, and desktop/mobile collapsible navigation (`site_sidebar`).
+- Matches Cloud Computing (`CC` commit `a4b3060`) format: clean monochrome + single-accent (`--accent`) UI, unboxed formal definitions written in beginner-friendly English (no analogy boxes or multi-colored callouts), `.metric-block` formula bars, 6-topic `iot_u1_done` reading progress tracker, `.exam-notes` strategy footers, single-accent SVGs, 16 mark-allocated `Q1 (10M)` scaffolds, and desktop/mobile collapsible navigation (`site_sidebar`).
