@@ -122,14 +122,14 @@ Home (index.html)
 ## Current Subject Coverage
 
 ### Interview — Web Development (`interview/web-dev.html` + `interview/assets/webdev-interactive.js`)
-- **Beginner-Friendly Fresher SDE Playbook** streamlined for entry-level & enterprise/fintech interviews (e.g., NAV Funds, Jaipur) under the **Interview** section on `index.html`.
-- **Overview + Part 1:** Topic Priority Map & Browser Foundations (URL-to-Pixels DNS/TCP/TLS/DOM/Paint SVG, Semantic HTML, `defer` vs `async`, Box Model, Flexbox vs Grid, `display` vs `visibility` vs `opacity`, Cookies vs `localStorage`)
-- **Part 2:** Core JavaScript & Event Loop (`var`/`let`/`const` TDZ, `==` vs `===`, `structuredClone`, Private Closure example, Microtask `Promise` vs Macrotask `setTimeout` Event Loop SVG, Arrow `this`, `Promise.all`/`allSettled`, Debounce vs Throttle)
-- **Part 3:** React Fundamentals (Virtual DOM & why index `key` breaks dynamic rows, Props vs State updater callback, Controlled vs Uncontrolled inputs, Render + `useEffect` Cleanup SVG & Hooks cheat table)
-- **Part 4:** HTTP, REST APIs & CORS (`GET/POST/PUT/PATCH/DELETE`, Idempotency, `401` vs `403` & core status codes, Cursor vs Offset Pagination, why Postman skips browser CORS)
-- **Part 5:** Authentication, Financial Security & JWT (Base64 Encoding vs `bcrypt` Hashing vs AES Encryption, Stateful `HttpOnly` Sessions vs Stateless Signed JWT SVG, Parameterized SQLi prevention, XSS, CSRF & Brute-Force Rate Limits)
-- **Part 6:** Caching, Real-Time & Fresher Mini-Design (Short Polling vs SSE tickers vs WebSockets, Redis Cache-Aside SVG, plus Fund Report Portal API & URL Shortener walkthroughs)
-- **Parts 7–8:** Top 25 Crisp Fresher Q&As (`details.qa-card`) + 25-Question Interactive Self-Test Quiz (`WEBDEV_QUIZ`)
+- **Beginner-Friendly Deep-Core Fresher SDE Playbook** crafted for campus & enterprise/fintech interviews (e.g., NAV Funds, Jaipur) under the **Interview** section on `index.html`.
+- **Overview + Part 1:** Topic Priority Map & Browser Internals (URL-to-Pixels DNS/TCP 3-way/TLS 1.3/DOM+CSSOM SVG, Reflow vs Paint vs GPU `transform`/`opacity` Compositing, Event Delegation `e.target.closest()`, CSS Specificity `(A,B,C,D)`, `border-box`, Positioning, Cookies vs `localStorage` vs `sessionStorage`)
+- **Part 2:** Core JavaScript Internals & Event Loop (Creation vs Execution Phases & TDZ, Lexical Scope Chain & `var`/`let` Loop Closures, 4 `this` Precedence Rules & Arrow lexical `this`, Prototypal Inheritance, Coercion & `structuredClone`, Microtask `Promise`/`async-await` vs Macrotask Event Loop SVG, Promise Combinators & runnable `debounce()`)
+- **Part 3:** React Internals & Hooks Mechanics (O(n) VDOM Reconciliation & Shifting Array Index `key` bug, Immutability `Object.is` & Batching `prev => prev + 1`, Hooks Call-Order Linked-List rule, Render + `useEffect` `AbortController` Cleanup SVG & Cheat Table)
+- **Part 4:** HTTP Mechanics, REST APIs & CORS (HTTP/1.1 HoL vs HTTP/2 Multiplexing, Idempotency + `Idempotency-Key` retry guard on `POST`, Complete Status Codes & `401` vs `403`, Middleware pipeline, Cursor vs `OFFSET` Pagination, CORS Preflight `OPTIONS` & `Allow-Credentials`)
+- **Part 5:** Authentication, Financial Security & Threat Defenses (Base64 Encoding vs Salted `bcrypt`/`Argon2` Hashing vs AES/RSA Encryption, Stateful `HttpOnly` Sessions vs Short Access JWT + Refresh Rotation SVG, 6 Production Defenses: Parameterized `SQLi`, `XSS` + CSP, `CSRF` `SameSite`, SQL **IDOR/BOLA** Ownership Checks, User Enumeration + `429` Rate Limit, MitM `HTTPS`/`HSTS`)
+- **Part 6:** Caching, Real-Time, Performance & Mini-Designs (`Cache-Control: no-cache` `ETag 304` vs `no-store`, Redis Cache-Aside + Stampede Guard SVG, Polling vs SSE vs WebSockets, Core Web Vitals `LCP`/`INP`/`CLS`, plus Multi-User Investor Portal & 3.5T Base62 URL Shortener `301`/`302` walkthroughs)
+- **Parts 7–8:** Top 30 Core Fresher Q&As (`details.qa-card`) + 30-Question Interactive Self-Test Quiz (`WEBDEV_QUIZ`)
 
 ### Interview — SQL & DBMS (`interview/sql-dbms.html` + `interview/assets/sqldbms-interactive.js`)
 - **Beginner-Friendly Fresher SQL & Database Playbook** tailored for enterprise & financial rounds (e.g., NAV Funds, Jaipur) alongside Web Development on `index.html`.

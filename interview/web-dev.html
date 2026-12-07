@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Web Development — Fresher SDE Interview Guide</title>
+  <title>Web Development — Thorough Fresher SDE Interview Playbook</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -51,14 +51,14 @@
       background: var(--bg);
       color: var(--text);
       font-size: 16px;
-      line-height: 1.7;
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
     }
 
     h1, h2, h3, h4 { margin: 0 0 0.55rem; line-height: 1.32; color: var(--text); }
     p { margin: 0 0 0.85rem; color: var(--text-soft); }
     ul, ol { margin: 0.35rem 0 1rem; padding-left: 1.45rem; color: var(--text-soft); }
-    li { margin-bottom: 0.42rem; }
+    li { margin-bottom: 0.44rem; }
     li strong { color: var(--text); }
 
     code {
@@ -87,18 +87,38 @@
 
     pre code { background: transparent; border: none; padding: 0; font-size: inherit; color: inherit; }
 
-    .metric-block {
-      font-family: var(--mono);
-      font-size: 0.9rem;
-      background: var(--subtle);
-      color: var(--text);
+    .solved-card {
+      background: var(--bg);
       border: 1px solid var(--border-strong);
       border-left: 3px solid var(--accent);
-      padding: 0.8rem 1.05rem;
-      border-radius: 7px;
-      margin: 0.75rem 0 1rem;
-      line-height: 1.72;
-      overflow-x: auto;
+      border-radius: 9px;
+      padding: 0.95rem 1.1rem;
+      margin: 0.9rem 0 1.15rem;
+    }
+
+    .solved-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.42rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .solved-badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
     }
 
     table {
@@ -425,14 +445,14 @@
       <div class="nav-group-title">Fresher SDE Roadmap</div>
       <ul class="nav-list" id="sidebarNav">
         <li><a class="nav-link nav-link-unit" href="#overview">Overview &amp; Interview Focus</a></li>
-        <li><a class="nav-link" href="#part-1">1. Browser, HTML &amp; CSS Basics</a></li>
-        <li><a class="nav-link" href="#part-2">2. Core JavaScript &amp; Event Loop</a></li>
-        <li><a class="nav-link" href="#part-3">3. React &amp; Frontend State</a></li>
+        <li><a class="nav-link" href="#part-1">1. Browser, DOM, CSS &amp; Storage</a></li>
+        <li><a class="nav-link" href="#part-2">2. JS Core, Closures &amp; Event Loop</a></li>
+        <li><a class="nav-link" href="#part-3">3. React Internals, Hooks &amp; State</a></li>
         <li><a class="nav-link" href="#part-4">4. HTTP, REST APIs &amp; CORS</a></li>
-        <li><a class="nav-link" href="#part-5">5. Auth, Security &amp; JWT</a></li>
-        <li><a class="nav-link" href="#part-6">6. Caching, Real-Time &amp; Mini-Design</a></li>
-        <li><a class="nav-link" href="#part-7">7. Top 25 Fresher Q&amp;As</a></li>
-        <li><a class="nav-link" href="#part-8">8. Fresher Self-Test (25 Qs)</a></li>
+        <li><a class="nav-link" href="#part-5">5. Auth, Security &amp; Defenses</a></li>
+        <li><a class="nav-link" href="#part-6">6. Caching, Real-Time &amp; Perf</a></li>
+        <li><a class="nav-link" href="#part-7">7. Top 30 Core Interview Q&amp;As</a></li>
+        <li><a class="nav-link" href="#part-8">8. Core Self-Test (30 Qs)</a></li>
       </ul>
     </aside>
 
@@ -455,21 +475,21 @@
 
         <section id="webdev-interview">
           <div class="unit-super-heading">
-            <span class="unit-label">FRESHER SDE INTERVIEW PREP &bull; SIMPLIFIED STEP-BY-STEP PLAYBOOK</span>
-            <h1>Web Development for Fresher SDE Interviews</h1>
+            <span class="unit-label">FRESHER SDE INTERVIEW PREP &bull; CORE MECHANICS &amp; CODE TRACE PLAYBOOK</span>
+            <h1>Web Development Deep-Core Fresher SDE Guide</h1>
             <p>
-              Streamlined specifically for campus and entry-level SDE roles at enterprise and fintech software teams (such as fund-accounting dashboards and REST APIs at companies like NAV Funds, Jaipur). Explains core concepts in plain English without senior-level clutter, backed by 5 clean diagrams, comparison tables, 25 crisp spoken Q&amp;As, and a 25-question self-test.
+              Designed for campus and entry-level SDE roles at enterprise and fintech software companies (such as fund-accounting portals and web APIs at companies like NAV Funds, Jaipur). Explains every concept from its internal core &mdash; WHY it exists, HOW it executes under the hood, and exact runnable code traces &mdash; written in plain, beginner-friendly English with 6 diagrams, comparison tables, 30 detailed Q&amp;As, and a 30-question quiz.
             </p>
             <div class="quick-jump">
               <a class="jump-chip" href="#overview">Focus Map</a>
-              <a class="jump-chip" href="#part-1">P1: Web/CSS</a>
-              <a class="jump-chip" href="#part-2">P2: JavaScript</a>
-              <a class="jump-chip" href="#part-3">P3: React</a>
-              <a class="jump-chip" href="#part-4">P4: REST/HTTP</a>
+              <a class="jump-chip" href="#part-1">P1: Browser/DOM/CSS</a>
+              <a class="jump-chip" href="#part-2">P2: JS Internals</a>
+              <a class="jump-chip" href="#part-3">P3: React Core</a>
+              <a class="jump-chip" href="#part-4">P4: HTTP/REST/CORS</a>
               <a class="jump-chip" href="#part-5">P5: Auth/Security</a>
-              <a class="jump-chip" href="#part-6">P6: Perf/Design</a>
-              <a class="jump-chip" href="#part-7">P7: 25 Q&amp;As</a>
-              <a class="jump-chip" href="#part-8">P8: Quiz (25)</a>
+              <a class="jump-chip" href="#part-6">P6: Cache/Real-Time</a>
+              <a class="jump-chip" href="#part-7">P7: 30 Q&amp;As</a>
+              <a class="jump-chip" href="#part-8">P8: Quiz (30)</a>
             </div>
           </div>
 
@@ -478,8 +498,8 @@
                ============================================================== -->
           <article class="topic" id="overview">
             <div class="topic-title">
-              <span>Overview: What Entry-Level &amp; Fintech SDE Interviewers Actually Ask</span>
-              <div class="title-meta"><span class="marks-note">Fresher Weighting</span></div>
+              <span>Overview: How Technical Panels Probe Beyond Memorized Definitions</span>
+              <div class="title-meta"><span class="marks-note">NAV Funds / Fresher Core</span></div>
             </div>
 
             <div style="margin-bottom:0.95rem;">
@@ -491,389 +511,518 @@
             </div>
 
             <p>
-              Fresher interviewers do <strong>not</strong> expect candidates to configure Kubernetes meshes or explain compiler assembly internals. Instead, panels test whether a new graduate understands <strong>how data safely travels from a browser form &rarr; HTTP REST API &rarr; backend controller &rarr; SQL database</strong> without breaking state, leaking financial data, or freezing the UI.
+              Strong fresher interviews rarely stop after a one-sentence definition. After a candidate defines a <strong>Closure</strong>, <strong>Event Loop</strong>, <strong>React Key</strong>, <strong>JWT</strong>, or <strong>CORS</strong>, interviewers immediately ask follow-up questions: <em>&ldquo;What happens internally in memory?&rdquo;</em>, <em>&ldquo;Why did this snippet print 3 instead of 0, 1, 2?&rdquo;</em>, or <em>&ldquo;How do backends prevent a user from reading another client&rsquo;s invoice URL?&rdquo;</em> Each part below unpacks the exact internal mechanism in simple words plus a working trace.
             </p>
 
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Part</th><th>Focus Area</th><th>Why Interviewers Ask It</th><th>Priority</th></tr></thead>
+                <thead><tr><th>Part</th><th>Core Topics Unpacked</th><th>Key Follow-Up Questions Tested</th><th>Priority</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Part 1</strong></td><td>URL-to-Page Flow, HTML5 &amp; CSS Basics</td><td>Opening warm-up questions on Flexbox, Box Model &amp; Cookies</td><td>Medium</td></tr>
-                  <tr><td><strong>Part 2</strong></td><td>Core JS: Closures, Hoisting &amp; Event Loop</td><td>Top JS screening round across product and enterprise teams</td><td>Very High</td></tr>
-                  <tr><td><strong>Part 3</strong></td><td>React Virtual DOM, Props/State &amp; Hooks</td><td>Checks if candidates prevent infinite loops and key bugs</td><td>High</td></tr>
-                  <tr><td><strong>Part 4</strong></td><td>HTTP Verbs, Status Codes, REST &amp; CORS</td><td>Core API intuition needed by .NET / Node / Java teams</td><td>Very High</td></tr>
-                  <tr><td><strong>Part 5</strong></td><td>Auth (Cookies vs. JWT), Hashing &amp; OWASP</td><td>Critical for financial and client-portal data protection</td><td>Very High</td></tr>
-                  <tr><td><strong>Part 6</strong></td><td>Caching (Redis), Polling vs. WebSockets &amp; Mini-Design</td><td>Tests clear practical architecture thinking cleanly</td><td>Medium</td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>URL-to-Pixels, Reflow/Paint, DOM Bubbling/Delegation, CSS Specificity &amp; Positions, Storage</td><td>Why CSS blocks paint, Event Delegation, Position table, <code>localStorage</code> vs <code>Cookie</code></td><td>High</td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Execution Context (Creation/Exec), Closures, 4 <code>this</code> Rules, Prototypes, Coercion, Event Loop &amp; Promises</td><td>Dry-run output order, <code>call/apply/bind</code>, shallow vs deep copy, write <code>debounce()</code></td><td>Very High</td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>VDOM Diffing, Batching &amp; State Immutability, Hooks Linked-List Rule, <code>AbortController</code>, <code>useMemo/Callback</code></td><td>Why hooks cannot live inside <code>if()</code>, race condition cleanup, index keys bug</td><td>High</td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>HTTP/1.1 vs HTTP/2, Request Anatomy, REST &amp; Idempotency Keys, All Status Families, Middleware &amp; CORS Preflight</td><td><code>401</code> vs <code>403</code> vs <code>409</code>, why double-clicking Submit creates 2 orders, <code>Access-Control</code> credentials</td><td>Very High</td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Salted <code>bcrypt</code> vs AES vs Base64, Refresh Token Rotation, SQLi, Stored/DOM XSS, CSRF &amp; IDOR/BOLA</td><td>JWT payload leak trap, preventing invoice ID tampering (IDOR), preventing MitM</td><td>Very High</td></tr>
+                  <tr><td><strong>Part 6</strong></td><td>HTTP <code>ETag/no-cache</code> vs <code>no-store</code>, Redis Cache-Aside &amp; Stampede, SSE vs WebSockets, Core Vitals &amp; 2 Mini-Designs</td><td>Bank balance caching rules, <code>301</code> vs <code>302</code> URL shortener, WebSockets vs SSE</td><td>High</td></tr>
                 </tbody>
               </table>
             </div>
           </article>
 
           <!-- ==============================================================
-               PART 1: BROWSER FLOW, HTML5 & CSS ESSENTIALS
+               PART 1: BROWSER FLOW, DOM EVENTS, CSS & STORAGE
                ============================================================== -->
           <article class="topic" id="part-1">
             <div class="topic-title">
-              <span>Part 1: How the Browser Works, HTML5 &amp; CSS Essentials</span>
+              <span>Part 1: Browser Critical Rendering Path, DOM Events, CSS Cascade &amp; Storage</span>
               <div class="title-meta">
                 <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="p1" /> Mark Done</label>
-                <span class="marks-note">Warm-Up Round</span>
+                <span class="marks-note">Browser Core</span>
               </div>
             </div>
 
-            <h3>1. Step-by-Step: What Happens When Typing a URL and Pressing Enter?</h3>
+            <h3>1. URL-to-Pixels Pipeline &amp; Reflow vs. Repaint</h3>
             <p>
-              <strong>Browser Request Lifecycle:</strong> Every time a user opens an app (such as an investor portal at <code>https://portal.example.com</code>), the browser locates the server, creates a secure encrypted channel, downloads HTML/CSS, and draws interactive pixels through six simple steps:
+              <strong>How Browsers Load &amp; Draw Pages:</strong> Entering <code>https://portal.example.com</code> launches a strict networking-to-rendering sequence:
             </p>
             <ol>
-              <li><strong>DNS Lookup:</strong> Checks browser cache, OS cache, and DNS servers to convert the readable domain name into an IP address (e.g., <code>203.0.113.42</code>).</li>
-              <li><strong>TCP + TLS Handshake:</strong> Opens a reliable connection (TCP 3-way handshake) and negotiates encryption keys (<code>HTTPS / TLS</code>) so logins and financial balances stay encrypted over the wire.</li>
-              <li><strong>HTTP Request &amp; Response:</strong> Browser sends <code>GET /dashboard</code>; server replies with HTML markup and status <code>200 OK</code>.</li>
-              <li><strong>DOM &amp; CSSOM Parsing:</strong> Browser converts HTML tags into a <strong>DOM Tree</strong> and CSS styles into a <strong>CSSOM Tree</strong>.</li>
-              <li><strong>Render Tree &amp; Layout:</strong> Merges DOM + CSSOM (skipping invisible <code>display: none</code> items) and calculates exact box sizes and screen coordinates.</li>
-              <li><strong>Paint &amp; Composite:</strong> Draws pixels, text, shadows, and scrollable layers onto the monitor.</li>
+              <li><strong>DNS Resolution:</strong> Browser checks local cache &rarr; OS hosts/cache &rarr; Router &rarr; ISP recursive DNS resolver &rarr; Root/TLD/Authoritative servers until turning the domain string into an IPv4/IPv6 server address.</li>
+              <li><strong>TCP 3-Way Handshake + TLS Negotiation:</strong> Client and server exchange <code>SYN / SYN-ACK / ACK</code> packets, then verify server X.509 SSL certificates and agree on symmetric <code>AES</code> session keys (via TLS 1.3 handshake) before sending application data.</li>
+              <li><strong>HTTP Request &amp; Streaming HTML:</strong> Browser sends <code>GET / HTTP/2</code> with headers; server responds with HTML byte chunks.</li>
+              <li><strong>DOM + CSSOM Parsing:</strong> HTML bytes become tokens &rarr; <strong>DOM Tree</strong>. CSS bytes parse into the <strong>CSSOM Tree</strong>. <em>Important Core Detail:</em> CSS is <strong>Render-Blocking</strong> (the browser delays painting until CSS parses so the user does not see unstyled flashes), while default <code>&lt;script&gt;</code> tags are <strong>Parser-Blocking</strong> (HTML parsing halts until JS finishes executing)!</li>
+              <li><strong>Render Tree, Layout (Reflow) &amp; Paint:</strong> Merges visible DOM nodes with CSSOM styles (omitting <code>display: none</code>), calculates box geometry (<strong>Layout / Reflow</strong>), fills colors/text/shadows onto layer bitmaps (<strong>Paint</strong>), and blends layers on the GPU (<strong>Composite</strong>).</li>
             </ol>
+            <ul>
+              <li><strong>Reflow vs. Repaint Optimization:</strong> Changing <code>width</code>, <code>height</code>, <code>margin</code>, or <code>top/left</code> forces expensive geometry recalculation across parent/child elements (<strong>Reflow</strong>, which also forces Paint). Changing <code>color</code> or <code>background-color</code> triggers Paint only. Animating GPU properties (<strong><code>transform</code></strong> or <strong><code>opacity</code></strong>) runs straight on the GPU compositor with zero Reflow or Repaint—giving buttery 60 FPS animations!</li>
+            </ul>
 
             <div class="diagram">
-              <svg viewBox="0 0 760 156" width="760" height="156" role="img" aria-label="Browser URL to Pixels Pipeline: DNS, TCP TLS, HTTP GET, DOM CSSOM, Layout and Paint">
+              <svg viewBox="0 0 760 166" width="760" height="166" role="img" aria-label="Browser Critical Rendering Path: HTML to DOM and CSS to CSSOM merging into Render Tree, Layout, Paint and GPU Composite">
                 <defs><marker id="arWD1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
-                <rect x="0" y="0" width="760" height="156" fill="#ffffff"/>
-                <rect x="14" y="34" width="110" height="72" rx="6" fill="#f8fafc" stroke="#334155"/><text x="69" y="64" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0f172a">1. DNS</text><text x="69" y="82" text-anchor="middle" font-size="7.3" fill="#475569">Domain &rarr; IP</text>
-                <line x1="124" y1="70" x2="140" y2="70" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arWD1)"/>
-                <rect x="144" y="34" width="110" height="72" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="199" y="64" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1d4ed8">2. TCP + TLS</text><text x="199" y="82" text-anchor="middle" font-size="7.3" fill="#0f172a">Encrypted Pipe</text>
-                <line x1="254" y1="70" x2="270" y2="70" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arWD1)"/>
-                <rect x="274" y="34" width="110" height="72" rx="6" fill="#1d4ed8"/><text x="329" y="64" text-anchor="middle" font-size="8.6" font-weight="800" fill="#ffffff">3. HTTP GET</text><text x="329" y="82" text-anchor="middle" font-size="7.3" fill="#dbeafe">200 OK HTML</text>
-                <line x1="384" y1="70" x2="400" y2="70" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arWD1)"/>
-                <rect x="404" y="34" width="110" height="72" rx="6" fill="#f8fafc" stroke="#334155"/><text x="459" y="64" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0f172a">4. DOM+CSSOM</text><text x="459" y="82" text-anchor="middle" font-size="7.3" fill="#475569">Parse Trees</text>
-                <line x1="514" y1="70" x2="530" y2="70" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arWD1)"/>
-                <rect x="534" y="34" width="102" height="72" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="585" y="64" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1d4ed8">5. Layout</text><text x="585" y="82" text-anchor="middle" font-size="7.3" fill="#0f172a">Box Coords</text>
-                <line x1="636" y1="70" x2="652" y2="70" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arWD1)"/>
-                <rect x="656" y="34" width="90" height="72" rx="6" fill="#f8fafc" stroke="#334155"/><text x="701" y="64" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0f172a">6. Paint</text><text x="701" y="82" text-anchor="middle" font-size="7.3" fill="#475569">Screen Pixels</text>
-                <text x="380" y="134" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">Tip: Use &lt;script defer&gt; so JavaScript downloads quietly without pausing Step 4 HTML parsing!</text>
+                <rect x="0" y="0" width="760" height="166" fill="#ffffff"/>
+                <rect x="16" y="18" width="128" height="44" rx="5" fill="#f8fafc" stroke="#334155"/><text x="80" y="44" text-anchor="middle" font-size="8.4" font-weight="800" fill="#0f172a">HTML &rarr; DOM</text>
+                <rect x="16" y="76" width="128" height="44" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="80" y="102" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1d4ed8">CSS &rarr; CSSOM</text>
+                <line x1="144" y1="40" x2="188" y2="62" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arWD1)"/>
+                <line x1="144" y1="98" x2="188" y2="76" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arWD1)"/>
+                <rect x="192" y="34" width="126" height="68" rx="6" fill="#1d4ed8"/><text x="255" y="64" text-anchor="middle" font-size="8.6" font-weight="800" fill="#ffffff">Render Tree</text><text x="255" y="82" text-anchor="middle" font-size="7" fill="#dbeafe">Drops display:none</text>
+                <line x1="318" y1="68" x2="346" y2="68" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arWD1)"/>
+                <rect x="350" y="34" width="122" height="68" rx="6" fill="#f8fafc" stroke="#334155"/><text x="411" y="64" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0f172a">Layout / Reflow</text><text x="411" y="82" text-anchor="middle" font-size="7" fill="#475569">Exact X, Y, W, H</text>
+                <line x1="472" y1="68" x2="500" y2="68" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arWD1)"/>
+                <rect x="504" y="34" width="108" height="68" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="558" y="64" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1d4ed8">Paint</text><text x="558" y="82" text-anchor="middle" font-size="7" fill="#0f172a">Pixels &amp; Text</text>
+                <line x1="612" y1="68" x2="638" y2="68" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arWD1)"/>
+                <rect x="642" y="34" width="102" height="68" rx="6" fill="#1d4ed8"/><text x="693" y="64" text-anchor="middle" font-size="8.6" font-weight="800" fill="#ffffff">Composite</text><text x="693" y="82" text-anchor="middle" font-size="7" fill="#dbeafe">GPU Layers</text>
+                <rect x="16" y="128" width="728" height="26" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="380" y="145" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">Use &lt;script defer&gt; to prevent parser blocking + animate CSS transform/opacity to avoid Reflow lag!</text>
               </svg>
-              <div class="diagram-caption">Fig 1: Complete step-by-step lifecycle from entering a URL to painted screen pixels.</div>
+              <div class="diagram-caption">Fig 1: Browser Critical Rendering Path distinguishing Reflow (geometry), Paint, and GPU Composite layers.</div>
             </div>
 
-            <h3>2. Must-Know HTML &amp; CSS Interview Questions</h3>
+            <h3>2. DOM Event Flow &amp; Event Delegation (Classic Live Coding Ask)</h3>
             <ul>
-              <li><strong>Semantic HTML (Why Use <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;button&gt;</code> over <code>&lt;div&gt;</code>?):</strong> Semantic tags explain UI meaning directly to screen readers (accessibility), enable built-in keyboard shortcuts (<code>Tab/Enter</code> works natively on <code>&lt;button&gt;</code>), and improve SEO.</li>
-              <li><strong><code>&lt;script&gt;</code> Loading (<code>default</code> vs. <code>async</code> vs. <code>defer</code>):</strong> Default blocks HTML parsing while fetching and running. <code>async</code> fetches in parallel and executes right when ready (out of order—best for analytics). <strong><code>defer</code></strong> fetches in parallel and runs strictly <em>in order once HTML parsing finishes</em> (best for app JS).</li>
-              <li><strong>CSS Box Model (<code>content-box</code> vs. <code>border-box</code>):</strong> Every box holds Content + Padding + Border + Margin. Adding <code>box-sizing: border-box</code> keeps total width locked at the declared width even when adding padding or borders.</li>
-              <li><strong><code>display: none</code> vs. <code>visibility: hidden</code> vs. <code>opacity: 0</code>:</strong> <code>display: none</code> removes the box completely (0 space); <code>visibility: hidden</code> hides paint while holding empty layout space; <code>opacity: 0</code> stays invisible yet still catches mouse clicks.</li>
-              <li><strong>Flexbox vs. CSS Grid:</strong> Use <strong>Flexbox</strong> for 1D alignment (one navbar row or column); use <strong>CSS Grid</strong> for 2D page layouts managing rows and columns together.</li>
-              <li><strong>Browser Storage Comparison:</strong> <code>Cookies</code> (~4 KB, auto-sent on HTTP requests, supports <code>HttpOnly</code> security), <code>localStorage</code> (~5 MB, stays saved after closing the browser), and <code>sessionStorage</code> (~5 MB, clears cleanly when the tab closes).</li>
+              <li><strong>Three Phases of Every Click:</strong> (1) <strong>Capturing Phase</strong> travels downward from <code>window &rarr; document &rarr; body &rarr; button</code>; (2) <strong>Target Phase</strong> strikes the clicked element; (3) <strong>Bubbling Phase</strong> travels back upward through every ancestor (<code>button &rarr; tr &rarr; table &rarr; body</code>).</li>
+              <li><strong><code>e.preventDefault()</code> vs. <code>e.stopPropagation()</code>:</strong> <code>preventDefault()</code> stops the browser&rsquo;s built-in action (e.g., stopping <code>&lt;form&gt;</code> submit from reloading the whole page). <code>stopPropagation()</code> stops the click from bubbling upward to parent handlers.</li>
+              <li><strong>Event Delegation (Why Attaching 1 Listener Beats 1,000):</strong> Instead of calling <code>addEventListener</code> on 1,000 dynamically added table rows (which consumes RAM and misses future rows!), attach <strong>ONE listener on the parent <code>&lt;tbody&gt;</code></strong> and check <code>e.target.closest(&quot;tr&quot;)</code> as clicks bubble up!</li>
             </ul>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Core Pattern: Event Delegation on a 500-Row Investor Table</span><span class="solved-badge">Memory-Safe DOM</span></div>
+<pre><code>document.getElementById("tradesBody").addEventListener("click", (e) =&gt; {
+  const btn = e.target.closest("button[data-trade-id]");
+  if (!btn) return; // Ignore clicks outside action buttons cleanly!
+  console.log("Selected trade ID:", btn.dataset.tradeId);
+});</code></pre>
+            </div>
+
+            <h3>3. CSS Cascade, Specificity, Positioning &amp; Browser Storage Tables</h3>
+            <ul>
+              <li><strong>CSS Specificity Score <code>(A, B, C, D)</code>:</strong> Rules clash and the higher tuple wins from left to right: <strong>A</strong> Inline styles (<code>1,0,0,0</code>) &gt; <strong>B</strong> IDs (<code>#nav = 0,1,0,0</code>) &gt; <strong>C</strong> Classes / Attributes / Pseudo-classes (<code>.btn:hover = 0,0,1,0</code>) &gt; <strong>D</strong> Elements / Pseudo-elements (<code>div = 0,0,0,1</code>). Equal specificity applies whichever rule appeared last! (Avoid <code>!important</code> since it breaks predictable cascading.)</li>
+              <li><strong><code>box-sizing: border-box</code> Math:</strong> With default <code>content-box</code>, setting <code>width: 200px; padding: 20px; border: 2px solid</code> produces an actual element width of <code>244px</code> (breaking 2-column 50% widths!). Setting <code>border-box</code> keeps total rendered width strictly <code>200px</code>.</li>
+            </ul>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Position Mode</th><th>Stays in Flow?</th><th>Positioned Relative To</th><th>Common UI Use</th></tr></thead>
+                <tbody>
+                  <tr><td><strong><code>static</code></strong> (Default)</td><td>Yes</td><td>Normal page document flow (ignores <code>top/left</code>)</td><td>Normal paragraphs &amp; grid blocks</td></tr>
+                  <tr><td><strong><code>relative</code></strong></td><td>Yes (keeps old space!)</td><td>Its own normal position</td><td>Anchoring an inner <code>absolute</code> badge</td></tr>
+                  <tr><td><strong><code>absolute</code></strong></td><td>No (removed)</td><td>Nearest parent with non-<code>static</code> position (or viewport)</td><td>Notification dot, dropdown menu</td></tr>
+                  <tr><td><strong><code>fixed</code></strong></td><td>No (removed)</td><td>Browser screen viewport (ignores scroll!)</td><td>Top navigation bar, Back-to-Top button</td></tr>
+                  <tr><td><strong><code>sticky</code></strong></td><td>Yes, then fixes!</td><td>Normal flow until scroll threshold, then sticks cleanly</td><td>Sticky table headers on scrollable ledgers</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Browser Storage</th><th>Max Capacity</th><th>Lifetime</th><th>Sent on Every HTTP Call?</th><th>Primary Use &amp; Risk</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Cookies</strong></td><td>~<code>4 KB</code></td><td>Session or <code>Max-Age</code> expiry</td><td><strong>Yes</strong> (automatically attached!)</td><td>Auth tokens (guard with <code>HttpOnly; Secure; SameSite</code> against XSS &amp; CSRF)</td></tr>
+                  <tr><td><strong><code>localStorage</code></strong></td><td>~<code>5&ndash;10 MB</code></td><td>Permanent until deleted</td><td>No (JS reads explicitly)</td><td>UI preferences (dark theme, sidebar state). Avoid raw secrets if XSS risk!</td></tr>
+                  <tr><td><strong><code>sessionStorage</code></strong></td><td>~<code>5&ndash;10 MB</code></td><td>Cleared when tab closes</td><td>No (isolated per tab)</td><td>Multi-step form drafts isolated across duplicate open tabs</td></tr>
+                </tbody>
+              </table>
+            </div>
           </article>
 
           <!-- ==============================================================
-               PART 2: CORE JAVASCRIPT & EVENT LOOP
+               PART 2: JAVASCRIPT CORE INTERNALS & ASYNC EXECUTION
                ============================================================== -->
           <article class="topic" id="part-2">
             <div class="topic-title">
-              <span>Part 2: Core JavaScript, Closures &amp; The Event Loop</span>
+              <span>Part 2: JavaScript Execution Context, Closures, <code>this</code> &amp; Event Loop</span>
               <div class="title-meta">
                 <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="p2" /> Mark Done</label>
-                <span class="marks-note">#1 Screening Topic</span>
+                <span class="marks-note">#1 Screening Round</span>
               </div>
             </div>
 
-            <h3>1. Variables, Hoisting, Scope &amp; Equality</h3>
-            <div class="table-scroll">
-              <table>
-                <thead><tr><th>Keyword</th><th>Scope</th><th>Reassign?</th><th>Hoisting Behavior (Before Declaration Runs)</th></tr></thead>
-                <tbody>
-                  <tr><td><strong><code>var</code></strong></td><td>Function scope (ignores <code>if/for</code> blocks)</td><td>Yes</td><td>Hoisted and initialized to <code>undefined</code></td></tr>
-                  <tr><td><strong><code>let</code></strong></td><td>Block scope (<code>{ ... }</code>)</td><td>Yes</td><td>Hoisted inside <strong>Temporal Dead Zone (TDZ)</strong> &rarr; throws <code>ReferenceError</code></td></tr>
-                  <tr><td><strong><code>const</code></strong></td><td>Block scope (<code>{ ... }</code>)</td><td>No (binding fixed)</td><td>Same TDZ rule; note properties inside a <code>const obj</code> can still be updated!</td></tr>
-                </tbody>
-              </table>
+            <h3>1. How JS Runs Code: Execution Context (Creation vs. Execution Phase)</h3>
+            <p>
+              <strong>Execution Context Internals:</strong> Whenever the JavaScript engine launches a script or calls any function, it builds an <strong>Execution Context</strong> in two passes:
+            </p>
+            <ol>
+              <li><strong>Creation Phase (Memory Allocation / Hoisting):</strong> Scans the scope before running a single line: <code>function</code> declarations store their entire function body cleanly (callable early!); <code>var</code> variables allocate space initialized to <code>undefined</code>; <code>let</code> and <code>const</code> allocate space <em>uninitialized</em> inside the <strong>Temporal Dead Zone (TDZ)</strong> (reading them before initialization throws <code>ReferenceError</code>!).</li>
+              <li><strong>Execution Phase:</strong> Executes statements top-to-bottom, fills real values into variables, creates nested function contexts on the <strong>Call Stack</strong>, and pops finished contexts off.</li>
+            </ol>
+
+            <h3>2. Scope Chain &amp; Closures Inside Out (With Classic Loop Bug!)</h3>
+            <p>
+              <strong>Why Closures Exist:</strong> Normally, once an outer function finishes executing, its Call Stack frame pops and its local variables are freed. However, if an inner function references an outer variable and is returned (or passed into <code>setTimeout</code> / an event click handler), JS keeps those referenced variables alive inside a heap-backed <strong>Closure</strong> linked via the <strong>Lexical Scope Chain</strong>!
+            </p>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Classic Interview Bug: Why <code>for (var i)</code> Prints <code>3, 3, 3</code> &amp; Two Fixes</span><span class="solved-badge">Scope + Closure</span></div>
+<pre><code>// BUG: var is function-scoped (only ONE 'i' box exists in memory!)
+for (var i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log("var:", i), 50); // Prints 3, 3, 3!
+}
+
+// FIX A: let creates a brand new block-scoped 'i' per loop iteration
+for (let i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log("let:", i), 50); // Prints 0, 1, 2!
+}
+
+// FIX B (Old JS IIFE trick): capture current i inside a fresh function parameter
+for (var i = 0; i &lt; 3; i++) {
+  ((captured) =&gt; setTimeout(() =&gt; console.log("IIFE:", captured), 50))(i);
+}</code></pre>
             </div>
+
+            <h3>3. Mastering <code>this</code> Binding, <code>call/apply/bind</code> &amp; Prototypes</h3>
             <ul>
-              <li><strong><code>==</code> vs. <code>===</code>:</strong> Loose equality (<code>==</code>) performs hidden type conversion (<code>0 == false</code> &rarr; <code>true</code>, <code>"5" == 5</code> &rarr; <code>true</code>). Strict equality (<code>===</code>) checks both <strong>type AND value</strong> directly—always use <code>===</code>!</li>
-              <li><strong>Shallow Copy vs. Deep Copy:</strong> <code>{ ...obj }</code> or <code>Object.assign()</code> copies top-level properties yet still shares nested object links. Use <code>structuredClone(obj)</code> for a true deep independent copy.</li>
-              <li><strong>Closures (Most Asked JS Question):</strong> A <strong>Closure</strong> occurs whenever an inner function remembers variables from its outer parent function <em>even after the parent has finished returning</em>. Used for private balances, counters, and debouncing.</li>
+              <li><strong>Four Rules Deciding <code>this</code> Inside Regular Functions (Strict Priority Order):</strong>
+                <ol>
+                  <li><strong><code>new Foo()</code>:</strong> Creates a fresh empty object linked to <code>Foo.prototype</code> and binds <code>this</code> to that new object.</li>
+                  <li><strong>Explicit Binding (<code>fn.call(obj, a, b)</code> / <code>fn.apply(obj, [a, b])</code> / <code>fn.bind(obj)</code>):</strong> <code>call</code> takes comma args and runs immediately; <code>apply</code> takes an <em>array</em> of args and runs immediately; <strong><code>bind</code> returns a permanent new bound function</strong> to run later!</li>
+                  <li><strong>Implicit Method Call (<code>user.greet()</code>):</strong> Look immediately left of the dot at call time—<code>this = user</code>! (Watch out: copying <code>const g = user.greet; g();</code> loses the dot, resetting <code>this</code> to <code>window</code> or <code>undefined</code> in strict mode!)</li>
+                  <li><strong>Default Call:</strong> Inside strict ES modules/functions, bare <code>fn()</code> sets <code>this = undefined</code>.</li>
+                </ol>
+              </li>
+              <li><strong>Arrow Function Exception:</strong> Arrow functions have <strong>zero <code>this</code> binding of their own</strong>; they capture outer <code>this</code> lexically when defined and ignore <code>call/apply/bind</code> completely (great inside React class/setTimeout handlers, bad for object methods needing dynamic <code>this</code>!).</li>
+              <li><strong>Prototypal Inheritance:</strong> JS objects inherit methods through a hidden chain link (<code>[[Prototype]]</code>) rather than C++/Java class copying. When accessing <code>arr.map</code>, JS checks <code>arr</code> &rarr; <code>Array.prototype</code> &rarr; <code>Object.prototype</code> &rarr; <code>null</code>. Modern JS <code>class Animal {}</code> is clean syntactic sugar directly over prototype delegation!</li>
             </ul>
 
-<pre><code>// Classic Closure Interview Snippet (Private Bank Account Balance)
-function createAccount(initialBalance) {
-  let balance = initialBalance; // Hidden cleanly inside closure scope
-  return {
-    deposit(amount) { balance += amount; return balance; },
-    getBalance() { return balance; }
-  };
-}
-const acc = createAccount(1000);
-acc.deposit(500); // Returns 1500; external code cannot tamper with balance directly!</code></pre>
+            <h3>4. Equality Coercion, Pass-by-Value/Reference &amp; Shallow vs. Deep Copy</h3>
+            <ul>
+              <li><strong><code>==</code> vs. <code>===</code> &amp; <code>NaN</code>:</strong> Strict equality (<code>===</code>) compares type + value cleanly. Loose <code>==</code> coerces strings/booleans into numbers (<code>&quot;&quot; == 0</code> is <code>true</code>, <code>null == undefined</code> is <code>true</code>). Never check <code>x === NaN</code> (always <code>false</code>!); use <code>Number.isNaN(x)</code>.</li>
+              <li><strong>Pass-by-Value vs. Reference Sharing:</strong> Primitives (numbers, strings, booleans) copy values directly. Assigning or passing an object copies its <strong>memory address pointer</strong>—so mutating <code>param.name = "X"</code> modifies the caller&rsquo;s object too!</li>
+              <li><strong>Shallow vs. Deep Copy:</strong> <code>{ ...user }</code> or <code>Object.assign({}, user)</code> clones only top-level properties; nested objects like <code>user.address</code> remain shared pointers! Use native <code>structuredClone(user)</code> for deep copies (preserving Dates, Maps, arrays safely unlike the old <code>JSON.parse(JSON.stringify())</code> hack which loses functions &amp; Dates!).</li>
+            </ul>
 
-            <h3>2. The Event Loop (Microtasks vs. Macrotasks)</h3>
+            <h3>5. Event Loop Internals, Promises &amp; Complete Debounce Code</h3>
             <p>
-              <strong>Single-Threaded JS + Async Execution:</strong> JavaScript executes code inside <strong>one single Call Stack</strong> step by step. Slow tasks (network <code>fetch()</code>, timers like <code>setTimeout</code>) run outside JS inside browser Web APIs. When done, callbacks queue up, and the <strong>Event Loop</strong> moves tasks onto the empty Call Stack by strict priority: <strong>1. Synchronous Call Stack &rarr; 2. ALL Microtasks (<code>Promise.then</code> / <code>await</code>) &rarr; 3. One Macrotask (<code>setTimeout</code>) &rarr; repeat</strong>!
+              <strong>Under the Hood of Async JavaScript:</strong> Because JS runs user code on one thread (<strong>Call Stack</strong>), async jobs offload to Web APIs. When completed, callbacks split into two queues with strict priority: <strong>Microtask Queue (<code>Promise.then</code>, <code>catch</code>, <code>finally</code>, <code>async/await</code> continuations, <code>queueMicrotask</code>)</strong> drains <strong>100% empty</strong> after every synchronous Call Stack step BEFORE <strong>one single callback</strong> from the <strong>Macrotask Queue (<code>setTimeout</code>, <code>setInterval</code>, DOM UI events)</strong> gets popped! Inside any Microtask, queueing another Microtask still executes before <code>setTimeout(0)</code>!
             </p>
 
             <div class="diagram">
-              <svg viewBox="0 0 760 198" width="760" height="198" role="img" aria-label="JavaScript Event Loop: Sync Call Stack, Web APIs, Priority Microtask Queue, and Macrotask Queue">
+              <svg viewBox="0 0 760 202" width="760" height="202" role="img" aria-label="JS Runtime Memory and Event Loop: Heap Objects, Single Call Stack, Web APIs, Exhaustive Microtask Queue, Macrotask Queue">
                 <defs><marker id="arWD2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
-                <rect x="0" y="0" width="760" height="198" fill="#ffffff"/>
-                <rect x="20" y="24" width="176" height="114" rx="7" fill="#1d4ed8"/><text x="108" y="50" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">1. Call Stack</text><text x="108" y="72" text-anchor="middle" font-size="7.8" fill="#dbeafe">Single Thread</text><text x="108" y="92" text-anchor="middle" font-size="7.8" fill="#ffffff">console.log(&apos;A&apos;, &apos;D&apos;)</text><text x="108" y="114" text-anchor="middle" font-size="7.5" fill="#dbeafe">Runs Sync First!</text>
-                <line x1="196" y1="68" x2="254" y2="68" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arWD2)"/>
-                <rect x="258" y="24" width="186" height="114" rx="7" fill="#f8fafc" stroke="#334155"/><text x="351" y="50" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Browser Web APIs</text><text x="351" y="74" text-anchor="middle" font-size="7.8" fill="#475569">setTimeout(cb, 0)</text><text x="351" y="94" text-anchor="middle" font-size="7.8" fill="#475569">fetch() / Promises</text><text x="351" y="116" text-anchor="middle" font-size="7.5" fill="#1d4ed8">Waits Non-Blocking</text>
-                <line x1="444" y1="54" x2="500" y2="54" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arWD2)"/>
-                <line x1="444" y1="108" x2="500" y2="108" stroke="#475569" stroke-width="1.6" marker-end="url(#arWD2)"/>
-                <rect x="504" y="24" width="236" height="52" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/><text x="622" y="46" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1d4ed8">2. Microtask Queue (HIGH)</text><text x="622" y="64" text-anchor="middle" font-size="7.4" fill="#0f172a">Promise.then &bull; async/await (&apos;C&apos;)</text>
-                <rect x="504" y="86" width="236" height="52" rx="6" fill="#f8fafc" stroke="#334155"/><text x="622" y="108" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">3. Macrotask Queue (NEXT)</text><text x="622" y="126" text-anchor="middle" font-size="7.4" fill="#475569">setTimeout &bull; DOM clicks (&apos;B&apos;)</text>
-                <rect x="20" y="154" width="720" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="380" y="173" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">Classic Interview Print Order: console.log(&apos;A&apos;) &rarr; setTimeout(&apos;B&apos;) &rarr; Promise(&apos;C&apos;) &rarr; log(&apos;D&apos;) outputs: A &rarr; D &rarr; C &rarr; B!</text>
+                <rect x="0" y="0" width="760" height="202" fill="#ffffff"/>
+                <rect x="18" y="20" width="144" height="122" rx="6" fill="#f8fafc" stroke="#334155"/><text x="90" y="44" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">Memory Heap</text><text x="90" y="68" text-anchor="middle" font-size="7.4" fill="#475569">Objects, Functions</text><text x="90" y="88" text-anchor="middle" font-size="7.4" fill="#1d4ed8">Preserved Closures</text><text x="90" y="108" text-anchor="middle" font-size="7.2" fill="#475569">Garbage Collected</text>
+                <rect x="176" y="20" width="154" height="122" rx="6" fill="#1d4ed8"/><text x="253" y="44" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">1. Call Stack</text><text x="253" y="68" text-anchor="middle" font-size="7.4" fill="#dbeafe">Creation &amp; Exec</text><text x="253" y="88" text-anchor="middle" font-size="7.4" fill="#ffffff">Sync Logs First</text><text x="253" y="108" text-anchor="middle" font-size="7.2" fill="#dbeafe">LIFO Frames</text>
+                <line x1="330" y1="68" x2="364" y2="68" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arWD2)"/>
+                <rect x="368" y="20" width="144" height="122" rx="6" fill="#f8fafc" stroke="#334155"/><text x="440" y="44" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">Browser APIs</text><text x="440" y="68" text-anchor="middle" font-size="7.4" fill="#475569">fetch() / Timers</text><text x="440" y="88" text-anchor="middle" font-size="7.4" fill="#475569">DOM Listeners</text><text x="440" y="108" text-anchor="middle" font-size="7.2" fill="#1d4ed8">Non-Blocking I/O</text>
+                <line x1="512" y1="50" x2="544" y2="50" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#arWD2)"/>
+                <line x1="512" y1="112" x2="544" y2="112" stroke="#475569" stroke-width="1.6" marker-end="url(#arWD2)"/>
+                <rect x="548" y="20" width="196" height="54" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="646" y="42" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1d4ed8">2. Microtask Queue (ALL)</text><text x="646" y="59" text-anchor="middle" font-size="7.2" fill="#0f172a">Promise.then &bull; async/await</text>
+                <rect x="548" y="88" width="196" height="54" rx="6" fill="#f8fafc" stroke="#334155"/><text x="646" y="110" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0f172a">3. Macrotask Queue (1/Tick)</text><text x="646" y="127" text-anchor="middle" font-size="7.2" fill="#475569">setTimeout &bull; Click Events</text>
+                <rect x="18" y="156" width="726" height="32" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="381" y="176" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Output Trace Rule: Sync Stack &rarr; Empty 100% of Microtask Queue &rarr; Render Check &rarr; Run 1 Macrotask &rarr; Repeat</text>
               </svg>
-              <div class="diagram-caption">Fig 2: JS Event Loop ensuring Microtasks (Promises) drain completely before the next Macrotask (setTimeout).</div>
+              <div class="diagram-caption">Fig 2: JS Runtime Memory Heap (Closures), Call Stack, Web APIs, and Microtask-first Event Loop.</div>
             </div>
 
-            <ul>
-              <li><strong><code>this</code> Keyword &amp; Arrow Functions:</strong> Regular functions set <code>this</code> dynamically by <em>who calls them</em> (<code>obj.fn()</code> sets <code>this = obj</code>; <code>call/apply/bind</code> override it). <strong>Arrow functions (<code>=&gt;</code>)</strong> lack their own <code>this</code> and permanently inherit the outer lexical <code>this</code>.</li>
-              <li><strong><code>async/await</code> &amp; <code>Promise.all</code> vs. <code>Promise.allSettled</code>:</strong> Run independent requests concurrently via <code>await Promise.all([api1(), api2()])</code> instead of slow one-by-one <code>await</code>! <code>Promise.all</code> fails fast if any promise rejects, whereas <code>Promise.allSettled</code> returns all outcomes even if one endpoint fails.</li>
-              <li><strong>Debounce vs. Throttle:</strong> <strong>Debounce</strong> waits until typing stops for <code>300 ms</code> before firing search queries; <strong>Throttle</strong> enforces running at most once every <code>200 ms</code> during continuous scroll events.</li>
-            </ul>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Promise Combinator</th><th>When It Resolves</th><th>When It Rejects</th><th>Real Fintech Usage</th></tr></thead>
+                <tbody>
+                  <tr><td><strong><code>Promise.all([p1, p2])</code></strong></td><td>When ALL resolve (returns array in order)</td><td>Fails fast immediately if ANY single one rejects</td><td>Loading required user profile + fund settings in parallel</td></tr>
+                  <tr><td><strong><code>Promise.allSettled([...])</code></strong></td><td>Always resolves cleanly once ALL finish (with status objects)</td><td>Never rejects!</td><td>Fetching 10 optional portfolio widgets where 1 crash should not hide the other 9</td></tr>
+                  <tr><td><strong><code>Promise.race([...])</code></strong></td><td>Settles identically to whichever promise finishes FIRST (pass or fail)</td><td>If the first finisher rejects</td><td>Adding a 3-second request timeout guard alongside a slow API call!</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Whiteboard Coding: Implement Working <code>debounce(fn, delay)</code> Using a Closure</span><span class="solved-badge">Frequently Asked Live</span></div>
+<pre><code>function debounce(fn, delay) {
+  let timerId = null; // Preserved quietly across keystrokes via Closure!
+  return function (...args) {
+    clearTimeout(timerId); // Cancel earlier pending timer on every new keystroke
+    timerId = setTimeout(() =&gt; fn.apply(this, args), delay);
+  };
+}
+const onSearch = debounce((q) =&gt; fetch(`/api/funds?q=${q}`), 300);</code></pre>
+            </div>
           </article>
 
           <!-- ==============================================================
-               PART 3: REACT & FRONTEND STATE
+               PART 3: REACT INTERNALS, RECONCILIATION & HOOKS
                ============================================================== -->
           <article class="topic" id="part-3">
             <div class="topic-title">
-              <span>Part 3: React Fundamentals, Hooks &amp; Performance Basics</span>
+              <span>Part 3: React Internals, Virtual DOM, State Batching &amp; Hooks Architecture</span>
               <div class="title-meta">
                 <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="p3" /> Mark Done</label>
-                <span class="marks-note">Frontend Practical</span>
+                <span class="marks-note">Frontend Core</span>
               </div>
             </div>
 
-            <h3>1. Virtual DOM, Keys &amp; Props vs. State</h3>
+            <h3>1. Why Virtual DOM Diffing Works &amp; Exact <code>key</code> Reconciliation Rules</h3>
+            <p>
+              <strong>Virtual DOM &amp; O(n) Heuristic Reconciliation:</strong> Updating browser DOM layouts directly on every click triggers cascading Reflows. Instead, React builds lightweight JS trees representing UI state, runs a fast linear diff comparing old vs. new nodes, and applies only exact DOM differences during the Commit phase using two simple assumptions: (1) Different element tags (<code>&lt;div&gt;</code> &rarr; <code>&lt;section&gt;</code>) tear down and rebuild the entire child subtree cleanly (resetting state!), and (2) Sibling list items use unique <code>key</code> attributes to track moves safely across renders.
+            </p>
             <ul>
-              <li><strong>Why React Uses Virtual DOM:</strong> Updating heavy real browser DOM nodes directly is slow. React compares lightweight JS tree objects (<strong>Diffing</strong>) and paints strictly the minimal changed nodes onto the real screen.</li>
-              <li><strong>Why Never Use Array Index as <code>key</code> on Mutable Lists:</strong> If rows in a fund holdings grid are inserted, deleted, or re-sorted, index keys (<code>0, 1, 2</code>) keep stale input state attached to the wrong fund! Always use unique stable database IDs (<code>key={item.id}</code>).</li>
-              <li><strong>Props vs. State:</strong> <strong>Props</strong> are read-only values passed from Parent &rarr; Child. <strong>State</strong> is private mutable data owned inside the component (using functional updates like <code>setCount(prev =&gt; prev + 1)</code> avoids stale closure counts).</li>
-              <li><strong>Controlled vs. Uncontrolled Inputs:</strong> <strong>Controlled inputs</strong> bind <code>value={amount}</code> + <code>onChange</code> to React state (ideal for instant live currency validation). <strong>Uncontrolled inputs</strong> inspect the DOM value on submit via <code>useRef()</code>.</li>
+              <li><strong>Immutability Rule (Why <code>arr.push()</code> Fails to Trigger Re-Renders):</strong> React checks if state changed using fast shallow identity comparison (<code>Object.is(oldState, newState)</code>). Pushing straight onto an existing array keeps the <em>exact same memory reference</em>, so React thinks nothing changed and skips rendering! Always create fresh immutable copies (<code>[...items, newItem]</code> or <code>items.filter(...)</code>).</li>
+              <li><strong>State Batching &amp; Stale Closure Bug:</strong> Calling <code>setCount(count + 1)</code> twice in one click handler reads the <em>identical current render snapshot</em> twice, incrementing by only 1! Passing a functional updater <code>setCount(prev =&gt; prev + 1)</code> queues updates safely over latest pending state.</li>
             </ul>
 
             <div class="diagram">
-              <svg viewBox="0 0 760 176" width="760" height="176" role="img" aria-label="React Render Cycle: State Change to Virtual DOM Diff, Real DOM Commit, and useEffect Cleanup">
+              <svg viewBox="0 0 760 176" width="760" height="176" role="img" aria-label="React Render Phase vs Commit Phase: Immutable State Update, Diffing Keys, Paint Commit, and Effect Cleanup">
                 <defs><marker id="arWD3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
                 <rect x="0" y="0" width="760" height="176" fill="#ffffff"/>
-                <rect x="20" y="34" width="160" height="82" rx="6" fill="#f8fafc" stroke="#334155"/><text x="100" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">1. State / Props</text><text x="100" y="84" text-anchor="middle" font-size="7.6" fill="#475569">setState(prev + 1)</text>
+                <rect x="20" y="34" width="160" height="82" rx="6" fill="#f8fafc" stroke="#334155"/><text x="100" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">1. Immutable Set</text><text x="100" y="84" text-anchor="middle" font-size="7.6" fill="#475569">[...arr, item] / prev+1</text>
                 <line x1="180" y1="75" x2="208" y2="75" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#arWD3)"/>
-                <rect x="212" y="34" width="168" height="82" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="296" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">2. VDOM Diff</text><text x="296" y="84" text-anchor="middle" font-size="7.6" fill="#0f172a">Compare via Stable Keys</text>
+                <rect x="212" y="34" width="168" height="82" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="296" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">2. VDOM Key Diff</text><text x="296" y="84" text-anchor="middle" font-size="7.6" fill="#0f172a">Match Unique item.id</text>
                 <line x1="380" y1="75" x2="408" y2="75" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#arWD3)"/>
-                <rect x="412" y="34" width="154" height="82" rx="6" fill="#f8fafc" stroke="#334155"/><text x="489" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">3. Commit DOM</text><text x="489" y="84" text-anchor="middle" font-size="7.6" fill="#475569">Minimal Screen Paint</text>
+                <rect x="412" y="34" width="154" height="82" rx="6" fill="#f8fafc" stroke="#334155"/><text x="489" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">3. Commit DOM</text><text x="489" y="84" text-anchor="middle" font-size="7.6" fill="#475569">Sync minimal mutations</text>
                 <line x1="566" y1="75" x2="594" y2="75" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#arWD3)"/>
-                <rect x="598" y="34" width="144" height="82" rx="6" fill="#1d4ed8"/><text x="670" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">4. useEffect</text><text x="670" y="84" text-anchor="middle" font-size="7.4" fill="#dbeafe">Run Cleanup &rarr; Fetch</text>
-                <rect x="20" y="132" width="722" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="380" y="151" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Cleanup Rule: Return () =&gt; clearInterval(id) / abort() in useEffect so old requests never corrupt new pages!</text>
+                <rect x="598" y="34" width="144" height="82" rx="6" fill="#1d4ed8"/><text x="670" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">4. Effects + Clean</text><text x="670" y="84" text-anchor="middle" font-size="7.4" fill="#dbeafe">Cleanup &rarr; Abort / Fetch</text>
+                <rect x="20" y="132" width="722" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="380" y="151" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Hooks Linked-List Rule: Never call Hooks inside if() or loops—React relies on identical call order per render!</text>
               </svg>
-              <div class="diagram-caption">Fig 3: React render, Virtual DOM key diffing, paint commit, and useEffect cleanup pipeline.</div>
+              <div class="diagram-caption">Fig 3: React immutable state trigger, key-guided Virtual DOM diffing, DOM commit, and Effect cleanup.</div>
             </div>
 
-            <h3>2. Core React Hooks Table</h3>
+            <h3>2. Hooks Architecture, Race-Condition Fix &amp; Custom Hooks</h3>
+            <ul>
+              <li><strong>Why Hooks Follow Strict Top-Level Order:</strong> React stores a component&rsquo;s hook values internally inside an ordered array/linked list by call position (<code>Hook #1 = state</code>, <code>Hook #2 = effect</code>). Wrapping a hook in <code>if (loggedIn)</code> shifts indexes whenever <code>loggedIn</code> flips, corrupting all hooks!</li>
+              <li><strong>Preventing Race Conditions Inside <code>useEffect</code>:</strong> If a user selects Fund A (slow 3-second API response) and immediately switches to Fund B (fast 0.2-second response), Fund A&rsquo;s slow reply could arrive later and overwrite Fund B on screen! Pass an <strong><code>AbortController</code></strong> in the cleanup return to cancel stale requests safely.</li>
+            </ul>
+
+            <div class="solved-card">
+              <div class="solved-head"><span>Production Pattern: Race-Free Async Fetch + Cleanup in <code>useEffect</code></span><span class="solved-badge">React Hook Safety</span></div>
+<pre><code>useEffect(() =&gt; {
+  const controller = new AbortController();
+  async function loadFund() {
+    try {
+      const res = await fetch(`/api/funds/${fundId}`, { signal: controller.signal });
+      setFund(await res.json());
+    } catch (err) {
+      if (err.name !== "AbortError") setError("Failed to load fund");
+    }
+  }
+  loadFund();
+  return () =&gt; controller.abort(); // Cancels stale Fund A request on rapid switch!
+}, [fundId]);</code></pre>
+            </div>
+
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Hook</th><th>Simple Purpose</th><th>Most Common Fresher Pitfall</th></tr></thead>
+                <thead><tr><th>React Concept</th><th>Core Purpose &amp; Rule</th><th>Common Mistake / Fix</th></tr></thead>
                 <tbody>
-                  <tr><td><strong><code>useState</code></strong></td><td>Stores reactive UI variables triggering re-renders</td><td>Mutating arrays in place (<code>arr.push()</code>) instead of creating a fresh copy</td></tr>
-                  <tr><td><strong><code>useEffect</code></strong></td><td>Runs side effects after render (API fetches, timers)</td><td>Missing dependency array (runs every render!) or forgetting cleanup return</td></tr>
-                  <tr><td><strong><code>useRef</code></strong></td><td>Holds mutable value or DOM element silently</td><td>Expecting changing <code>ref.current</code> to re-render the screen (it stays silent)</td></tr>
-                  <tr><td><strong><code>useMemo / useCallback</code></strong></td><td>Caches heavy derived values or stable functions</td><td>Adding unnecessary wrappers around cheap math—adds memory overhead</td></tr>
-                  <tr><td><strong><code>useContext</code></strong></td><td>Shares Theme/Auth state skipping deep prop drilling</td><td>Storing rapidly changing form inputs in Context re-renders every listener</td></tr>
+                  <tr><td><strong>Props vs. State</strong></td><td>Props flow down read-only; State is component-owned &amp; triggers render</td><td>Lift shared state up to nearest common parent when siblings share data</td></tr>
+                  <tr><td><strong>Controlled vs. Uncontrolled</strong></td><td>Controlled reads/sets every character in state; Uncontrolled uses <code>useRef</code></td><td>Use Controlled inputs for live currency format validation &amp; disable buttons</td></tr>
+                  <tr><td><strong><code>useRef</code></strong></td><td>Stores mutable values cleanly WITHOUT triggering a UI re-render</td><td>Ideal for DOM focus (<code>inputRef.current.focus()</code>) and holding timer IDs</td></tr>
+                  <tr><td><strong><code>useMemo / useCallback</code></strong></td><td>Memoizes heavy filter sorts or stable function references across renders</td><td>Pair with <code>React.memo(Child)</code>; skip on cheap expressions</td></tr>
+                  <tr><td><strong>Prop Drilling &amp; Context</strong></td><td><code>useContext</code> jumps deep trees cleanly for Auth/Theme globals</td><td>Split fast-changing form contexts away from static user auth contexts</td></tr>
                 </tbody>
               </table>
             </div>
           </article>
 
           <!-- ==============================================================
-               PART 4: HTTP, REST APIS & CORS
+               PART 4: HTTP MECHANICS, REST APIs & CORS DEEP DIVE
                ============================================================== -->
           <article class="topic" id="part-4">
             <div class="topic-title">
-              <span>Part 4: HTTP, RESTful APIs &amp; CORS</span>
+              <span>Part 4: HTTP Internals, RESTful Architecture, Middleware &amp; CORS</span>
               <div class="title-meta">
                 <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="p4" /> Mark Done</label>
                 <span class="marks-note">Backend API Core</span>
               </div>
             </div>
 
-            <h3>1. RESTful API Verbs, Idempotency &amp; Status Codes</h3>
-            <p>
-              <strong>What Idempotent Means:</strong> An API call is <strong>Idempotent</strong> if repeating the exact same request 10 times produces the exact same database state as running it once (<code>GET</code>, <code>PUT</code>, and <code>DELETE</code> are idempotent; <strong><code>POST</code> is NOT idempotent</strong> because calling it twice creates two duplicate orders or transfers unless protected by an Idempotency Key!).
-            </p>
+            <h3>1. Inside HTTP/1.1 vs HTTP/2 &amp; Request Parameter Choices</h3>
+            <ul>
+              <li><strong>HTTP/1.1 vs. HTTP/2:</strong> HTTP/1.1 opened ~6 TCP connections per domain and blocked responses serially per socket (<strong>Head-of-Line Blocking</strong>). <strong>HTTP/2</strong> multiplexes dozens of parallel JS/CSS/API streams over <strong>one encrypted TCP socket</strong> with compressed headers (<code>HPACK</code>), boosting load speed sharply.</li>
+              <li><strong>Where Data Rides in HTTP Calls:</strong> <strong>Path Params</strong> identify specific resource IDs (<code>/api/funds/104</code>), <strong>Query Strings</strong> sort, filter, or paginate collections (<code>?status=OPEN&amp;limit=20</code>), <strong>Headers</strong> carry metadata &amp; auth (<code>Authorization: Bearer ...</code>, <code>Content-Type: application/json</code>), and <strong>JSON Request Body</strong> sends structured create/update payloads cleanly on <code>POST/PUT/PATCH</code>.</li>
+            </ul>
+
+            <h3>2. REST Methods, Idempotency Keys &amp; Complete Status Code Families</h3>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Method</th><th>Purpose</th><th>Idempotent?</th><th>Success Codes</th></tr></thead>
+                <thead><tr><th>Method</th><th>Safe?</th><th>Idempotent?</th><th>Core API Semantics &amp; Retry Behavior</th></tr></thead>
                 <tbody>
-                  <tr><td><strong><code>GET</code></strong></td><td>Read data cleanly with zero server side-effects</td><td>Yes (Safe)</td><td><code>200 OK</code></td></tr>
-                  <tr><td><strong><code>POST</code></strong></td><td>Create new resource (new order, user, transfer)</td><td><strong>No</strong></td><td><code>201 Created</code></td></tr>
-                  <tr><td><strong><code>PUT</code></strong></td><td>Replace complete resource object cleanly at known URI</td><td>Yes</td><td><code>200 OK</code> / <code>204</code></td></tr>
-                  <tr><td><strong><code>PATCH</code></strong></td><td>Modify only specific fields (e.g., phone number only)</td><td>Depends</td><td><code>200 OK</code></td></tr>
-                  <tr><td><strong><code>DELETE</code></strong></td><td>Remove specified resource</td><td>Yes</td><td><code>204 No Content</code></td></tr>
+                  <tr><td><strong><code>GET</code></strong></td><td>Yes</td><td>Yes</td><td>Reads resource with zero server changes (<code>200 OK</code>)</td></tr>
+                  <tr><td><strong><code>POST</code></strong></td><td>No</td><td><strong>No</strong></td><td>Creates new entity (<code>201 Created</code>). Retrying without an <strong>Idempotency-Key</strong> creates duplicate orders!</td></tr>
+                  <tr><td><strong><code>PUT</code></strong></td><td>No</td><td>Yes</td><td>Replaces complete resource cleanly (<code>200 / 204</code>). Missing fields reset to defaults</td></tr>
+                  <tr><td><strong><code>PATCH</code></strong></td><td>No</td><td>Depends</td><td>Updates only supplied fields cleanly (<code>200 OK</code>)</td></tr>
+                  <tr><td><strong><code>DELETE</code></strong></td><td>No</td><td>Yes</td><td>Deletes target entity (<code>204 No Content</code>)</td></tr>
                 </tbody>
               </table>
             </div>
             <ul>
-              <li><strong>Essential Error Status Codes (Ask-Every-Time Question):</strong>
+              <li><strong>Solving Duplicate Fund Transfers With <code>Idempotency-Key</code>:</strong> When a user clicks Pay on slow mobile Wi-Fi, the browser might retry the <code>POST /transfers</code> request twice. Generating one UUID header (<code>Idempotency-Key: req-991a</code>) allows the server to check Redis/DB before executing: the second retry sees key <code>req-991a</code> already ran and returns the saved receipt without debiting twice!</li>
+              <li><strong>Essential Status Codes Breakdown:</strong>
                 <ul>
-                  <li><code>400 Bad Request</code>: Malformed JSON or failed field validation.</li>
-                  <li><strong><code>401 Unauthorized</code> vs. <code>403 Forbidden</code>:</strong> <code>401</code> means unauthenticated (<em>Who is calling? Missing/expired login token</em>). <code>403</code> means logged in, <em>yet lacking permission/role</em> to access that record!</li>
-                  <li><code>404 Not Found</code>: Record missing. &bull; <code>409 Conflict</code>: Duplicate email or version conflict. &bull; <code>429 Too Many Requests</code>: Rate limit hit. &bull; <code>500</code>: Unhandled backend crash.</li>
+                  <li><strong>2xx Success:</strong> <code>200 OK</code> (read/update), <code>201 Created</code> (new record + URI), <code>204 No Content</code> (delete/no body).</li>
+                  <li><strong>3xx Redirect/Cache:</strong> <code>301 Moved Permanently</code> (browser/SEO caches permanently), <code>302/307 Temporary Redirect</code>, <code>304 Not Modified</code> (cached ETag still valid—zero body sent!).</li>
+                  <li><strong>4xx Client Errors:</strong> <code>400 Bad Request</code> (syntax/validation error), <strong><code>401 Unauthorized</code></strong> (not logged in / invalid token) vs. <strong><code>403 Forbidden</code></strong> (logged in, yet lacks role permission), <code>404 Not Found</code>, <code>409 Conflict</code> (duplicate email/optimistic lock mismatch), <code>429 Too Many Requests</code> (rate limit).</li>
+                  <li><strong>5xx Server Errors:</strong> <code>500 Internal Error</code> (unhandled crash), <code>502 Bad Gateway</code> (reverse proxy Nginx got broken response from backend app), <code>503 Service Unavailable</code> (overloaded / maintenance), <code>504 Gateway Timeout</code> (slow DB stalled upstream proxy).</li>
                 </ul>
               </li>
-              <li><strong>Pagination for Large Financial Grids:</strong> Never query all 100,000 ledger rows at once! Use Offset pagination (<code>page=2&amp;limit=20</code>) for small tables, or <strong>Cursor Pagination</strong> (<code>?after_id=500&amp;limit=20</code>, fast indexed B-Tree seek!) for large scrolling feeds.</li>
-              <li><strong>What CORS Really Is:</strong> <strong>CORS (Cross-Origin Resource Sharing)</strong> is a <em>browser safety check</em> blocking JS on <code>localhost:3000</code> from calling <code>api.example.com</code> unless the backend returns matching <code>Access-Control-Allow-Origin</code> headers (triggered after an <code>OPTIONS</code> preflight check for JSON + Auth tokens). Postman ignores CORS because CORS protects browser tabs only!</li>
+            </ul>
+
+            <h3>3. Middleware Pipeline, Cursor Pagination &amp; Deep CORS Preflight</h3>
+            <ul>
+              <li><strong>How Backend Middleware Pipelines Work:</strong> Every incoming HTTP call passes sequentially through modular filters (<code>Logger &rarr; Rate Limiter &rarr; Auth Guard &rarr; Validation Schema &rarr; Business Controller &rarr; Global Error Catcher</code>). Any middleware can stop early (returning <code>401</code>) or forward cleanly (<code>next()</code> in Express / <code>await _next()</code> in .NET Core).</li>
+              <li><strong>Offset vs. Cursor Pagination Performance:</strong> <code>SELECT ... OFFSET 100000 LIMIT 20</code> forces SQL to scan and throw away 100,000 rows first—getting slower on every deeper page! <strong>Cursor Pagination</strong> (<code>GET /trades?after_id=85000&amp;limit=20</code> &rarr; <code>WHERE id &gt; 85000 ORDER BY id LIMIT 20</code>) uses the B-Tree Primary Index cleanly for constant <code>1 ms</code> lookup speed at page 1 or page 10,000!</li>
+              <li><strong>Deep Mechanics of CORS (Why <code>OPTIONS</code> Runs First):</strong> Two URLs share an Origin only when <strong>Scheme (<code>https</code>) + Host (<code>example.com</code>) + Port (<code>:443</code>)</strong> all match! Calling <code>https://api.example.com</code> from <code>http://localhost:3000</code> with custom JSON headers (<code>Authorization</code> + <code>Content-Type: application/json</code>) prompts Chrome to fire an automatic <strong>Preflight <code>OPTIONS</code> check</strong> first. The backend MUST respond with matching <code>Access-Control-Allow-Origin: http://localhost:3000</code>, <code>Access-Control-Allow-Methods</code>, and <code>Access-Control-Allow-Credentials: true</code> (note: browsers forbid wildcard <code>*</code> origin when cookies/credentials are sent!).</li>
             </ul>
           </article>
 
           <!-- ==============================================================
-               PART 5: AUTHENTICATION, FINANCIAL SECURITY & JWT
+               PART 5: AUTHENTICATION, CRYPTO BASICS & WEB SECURITY DEFENSES
                ============================================================== -->
           <article class="topic" id="part-5">
             <div class="topic-title">
-              <span>Part 5: Authentication, Cookies vs. JWT &amp; Core Web Security</span>
+              <span>Part 5: Authentication, Hashing vs. Encryption &amp; Financial Security</span>
               <div class="title-meta">
                 <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="p5" /> Mark Done</label>
-                <span class="marks-note">Security Must-Know</span>
+                <span class="marks-note">Security Core</span>
               </div>
             </div>
 
-            <h3>1. Encoding vs. Hashing vs. Encryption (Zero Confusion!)</h3>
+            <h3>1. Encoding vs. Salted Password Hashing vs. Encryption</h3>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Technique</th><th>Reversible?</th><th>Key/Salt?</th><th>Practical Web Usage</th></tr></thead>
+                <thead><tr><th>Technique</th><th>Reversible?</th><th>Key / Salt?</th><th>Core Internals &amp; Exact Usage</th></tr></thead>
                 <tbody>
-                  <tr><td><strong>Encoding</strong> (Base64 / URL)</td><td>Yes (by anyone!)</td><td>No key</td><td>Safely sending binary/JSON text inside headers (NOT security!)</td></tr>
-                  <tr><td><strong>Hashing</strong> (<code>bcrypt</code> / SHA-256)</td><td><strong>No (One-Way)</strong></td><td>Random Salt</td><td>Storing user passwords in SQL databases cleanly</td></tr>
-                  <tr><td><strong>Encryption</strong> (AES / TLS)</td><td>Yes (with key)</td><td>Secret Key</td><td>Encrypting data on the wire (HTTPS) or sensitive banking IDs</td></tr>
+                  <tr><td><strong>Encoding</strong> (Base64 / URL)</td><td>Yes (Zero secrets!)</td><td>None</td><td>Converts raw bytes into safe ASCII text. <strong>Never hides secrets!</strong></td></tr>
+                  <tr><td><strong>Salted Hashing</strong> (<code>bcrypt</code> / <code>Argon2</code>)</td><td><strong>No (One-Way)</strong></td><td>Random per-user <strong>Salt</strong></td><td>Adds unique salt + intentional work factor slowing brute-force guesses cleanly. Note: plain <code>SHA-256</code> is too fast for passwords without salt/stretching!</td></tr>
+                  <tr><td><strong>Symmetric Encryption</strong> (<code>AES-256</code>)</td><td>Yes (Same secret key)</td><td>Secret Key</td><td>Fast bulk encryption encrypting PAN/account numbers at rest or TLS channel payloads</td></tr>
+                  <tr><td><strong>Asymmetric Encryption</strong> (<code>RSA / ECDSA</code>)</td><td>Public locks &rarr; Private unlocks</td><td>Public + Private Keys</td><td>Used in HTTPS TLS certificates &amp; signing <code>RS256</code> JWT tokens cleanly</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <h3>2. Session Cookies vs. JWT Tokens</h3>
+            <h3>2. Session Cookies vs. JWT Access + Refresh Rotation</h3>
             <ul>
-              <li><strong>Stateful Session Cookies:</strong> Server creates a random <code>session_id</code> inside server memory/Redis and drops an <code>HttpOnly; Secure; SameSite=Lax</code> cookie into the browser. Instant logout invalidation (<code>DEL session_id</code>)!</li>
-              <li><strong>Stateless JWT (<code>Header.Payload.Signature</code>):</strong> Server signs a JSON token with a secret key so load-balanced APIs verify identity locally without hitting a session DB. <strong>Fresher Warning:</strong> The Payload is merely <em>Base64 encoded</em> (readable by anyone!), so never store secret keys or passwords inside JWTs, and keep expiry short (15 min Access Token + 7-day <code>HttpOnly</code> Refresh Cookie).</li>
+              <li><strong>Stateful Session Cookies:</strong> On login, server writes a random cryptographically secure <code>session_id</code> into Redis/DB and returns <code>Set-Cookie: sid=xyz; HttpOnly; Secure; SameSite=Lax</code>. <code>HttpOnly</code> blocks JavaScript (<code>document.cookie</code>) from stealing it via XSS; <code>Secure</code> sends over HTTPS only; deleting from Redis revokes access instantly.</li>
+              <li><strong>Stateless Signed JWT (<code>Header.Payload.Signature</code>) &amp; Refresh Rotation:</strong> Any backend API verifies the HMAC/RSA Signature locally without hitting a session table! <strong>Two Crucial Core Rules:</strong> (1) Anyone can Base64-decode the Payload (never store passwords or secret tax IDs inside JWT!), and (2) Keep Access Tokens short (<strong>15 min</strong> in memory) paired with a rotating <strong>7-day <code>HttpOnly</code> Refresh Cookie</strong> so compromised tokens expire fast and stolen refresh tokens trigger instant session invalidation.</li>
             </ul>
 
             <div class="diagram">
-              <svg viewBox="0 0 760 176" width="760" height="176" role="img" aria-label="Session Cookie Auth vs Stateless JWT Signed Header Payload Signature Flow">
+              <svg viewBox="0 0 760 182" width="760" height="182" role="img" aria-label="Stateful HttpOnly Session Cookie Flow vs Stateless Signed JWT Access and Refresh Token Flow">
                 <defs><marker id="arWD4" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
-                <rect x="0" y="0" width="760" height="176" fill="#ffffff"/>
-                <rect x="20" y="20" width="350" height="136" rx="7" fill="#f8fafc" stroke="#334155"/><text x="195" y="42" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">A. Session Cookie (Stateful Server Lookup)</text>
-                <rect x="34" y="56" width="118" height="44" rx="4" fill="#ffffff" stroke="#cbd5e1"/><text x="93" y="76" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">Browser</text><text x="93" y="90" text-anchor="middle" font-size="7" fill="#475569">HttpOnly Cookie</text>
-                <line x1="152" y1="78" x2="196" y2="78" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arWD4)"/>
-                <rect x="200" y="56" width="154" height="44" rx="4" fill="#1d4ed8"/><text x="277" y="76" text-anchor="middle" font-size="7.6" font-weight="800" fill="#ffffff">API + Redis Store</text><text x="277" y="90" text-anchor="middle" font-size="6.8" fill="#dbeafe">Instant Revoke on Logout</text>
-                <text x="195" y="130" text-anchor="middle" font-size="7.4" fill="#475569">JS cannot steal HttpOnly tokens via XSS!</text>
+                <rect x="0" y="0" width="760" height="182" fill="#ffffff"/>
+                <rect x="20" y="20" width="350" height="142" rx="7" fill="#f8fafc" stroke="#334155"/><text x="195" y="42" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">A. Stateful Session Cookie Flow</text>
+                <rect x="34" y="56" width="118" height="48" rx="4" fill="#ffffff" stroke="#cbd5e1"/><text x="93" y="76" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">Browser Tab</text><text x="93" y="92" text-anchor="middle" font-size="6.9" fill="#475569">HttpOnly; SameSite</text>
+                <line x1="152" y1="80" x2="196" y2="80" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arWD4)"/>
+                <rect x="200" y="56" width="154" height="48" rx="4" fill="#1d4ed8"/><text x="277" y="76" text-anchor="middle" font-size="7.6" font-weight="800" fill="#ffffff">API + Redis Store</text><text x="277" y="92" text-anchor="middle" font-size="6.9" fill="#dbeafe">DEL sid = Instant Ban</text>
+                <text x="195" y="136" text-anchor="middle" font-size="7.4" fill="#475569">Blocks JS document.cookie XSS theft completely</text>
 
-                <rect x="390" y="20" width="350" height="136" rx="7" fill="#eff6ff" stroke="#1d4ed8"/><text x="565" y="42" text-anchor="middle" font-size="9.2" font-weight="800" fill="#1d4ed8">B. Signed JWT (Stateless API Verify)</text>
-                <rect x="406" y="56" width="318" height="44" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="565" y="76" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1d4ed8">Header (Alg) . Payload (Base64!) . HMAC Signature</text><text x="565" y="90" text-anchor="middle" font-size="6.9" fill="#0f172a">Any server verifies Signature with Secret Key locally</text>
-                <text x="565" y="130" text-anchor="middle" font-size="7.4" fill="#0f172a">Great for mobile/microservices; keep lifetime short!</text>
+                <rect x="390" y="20" width="350" height="142" rx="7" fill="#eff6ff" stroke="#1d4ed8"/><text x="565" y="42" text-anchor="middle" font-size="9.2" font-weight="800" fill="#1d4ed8">B. Short Access JWT + HttpOnly Refresh</text>
+                <rect x="406" y="56" width="318" height="48" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="565" y="76" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1d4ed8">Header . Base64 Payload (Readable!) . HMAC Sig</text><text x="565" y="92" text-anchor="middle" font-size="6.9" fill="#0f172a">15m Access Header + 7d HttpOnly Refresh Cookie</text>
+                <text x="565" y="136" text-anchor="middle" font-size="7.4" fill="#0f172a">Stateless verification across clustered API nodes</text>
               </svg>
-              <div class="diagram-caption">Fig 4: Stateful Session Cookies vs. Stateless Signed JWT Tokens across API servers.</div>
+              <div class="diagram-caption">Fig 4: Comparing Stateful HttpOnly Redis Sessions against Short-Lived Stateless JWTs with Refresh Rotation.</div>
             </div>
 
-            <h3>3. Top 4 Security Risks Freshers Must Prevent</h3>
+            <h3>3. Six Major Security Vulnerabilities &amp; Exact Server Defenses</h3>
             <ul>
-              <li><strong>SQL Injection (<code>SQLi</code>):</strong> Attackers inject SQL like <code>&apos; OR 1=1 --</code> into login forms if queries concatenate strings directly. <strong>Fix:</strong> Strictly use <strong>Parameterized Queries / Prepared Statements</strong> (<code>WHERE email = @email</code>)!</li>
-              <li><strong>Cross-Site Scripting (<code>XSS</code>):</strong> Injecting malicious JS into comments or names to hijack accounts. <strong>Fix:</strong> Auto-escape HTML output (React escapes JSX automatically; avoid <code>dangerouslySetInnerHTML</code>) and lock tokens inside <code>HttpOnly</code> cookies.</li>
-              <li><strong>Cross-Site Request Forgery (<code>CSRF</code>):</strong> Trick site submits a hidden fund transfer form using the victim&rsquo;s existing cookies. <strong>Fix:</strong> Set <code>SameSite=Lax/Strict</code> cookies plus anti-CSRF request tokens.</li>
-              <li><strong>Brute Force &amp; Missing Rate Limits:</strong> Lock repeated wrong password attempts via Redis counters returning <code>429 Too Many Requests</code>, and serve strictly over <code>HTTPS</code>.</li>
+              <li><strong>1. SQL Injection (<code>SQLi</code>):</strong> Joining strings like <code>&quot;SELECT * FROM Users WHERE email = &apos;&quot; + input + &quot;&apos;&quot;</code> allows attackers to send <code>&apos; OR 1=1 --</code> to bypass login or dump tables! <strong>Exact Fix:</strong> Always use <strong>Parameterized Queries / Prepared Statements</strong> (<code>WHERE email = @email</code>) separating query logic from input strings.</li>
+              <li><strong>2. Cross-Site Scripting (<code>XSS</code> &mdash; Stored &amp; DOM):</strong> Malicious <code>&lt;script&gt;</code> saved inside a profile bio executes in every admin&rsquo;s browser. <strong>Exact Fix:</strong> Escape/sanitize user HTML cleanly (React escapes JSX strings natively; never dump raw input into <code>innerHTML / dangerouslySetInnerHTML</code>), keep secrets inside <code>HttpOnly</code> cookies, and enforce a <strong>CSP (<code>Content-Security-Policy</code>)</strong> header.</li>
+              <li><strong>3. Cross-Site Request Forgery (<code>CSRF</code>):</strong> Tricking a logged-in victim browser on <code>evil.com</code> to submit a hidden form to <code>bank.com/transfer</code> carrying the victim&rsquo;s automatic cookies. <strong>Exact Fix:</strong> Set <code>SameSite=Strict/Lax</code> cookies plus verify server anti-CSRF header tokens.</li>
+              <li><strong>4. IDOR / Broken Object Level Access (Classic Fintech Fail!):</strong> User #101 modifies <code>GET /api/statements/902</code> to <code>903</code> and reads another client&rsquo;s confidential statement! <strong>Exact Fix:</strong> Never authorize by URL ID alone—verify server-side SQL ownership in the query itself: <code>WHERE statement_id = @id AND user_id = @tokenUserId</code>!</li>
+              <li><strong>5. User Enumeration &amp; Missing Rate Limits:</strong> Returning <code>&quot;Email not found&quot;</code> vs. <code>&quot;Wrong password&quot;</code> reveals valid client emails. Always return a single generic <code>401 Invalid credentials</code> plus rate-limit login IPs (<code>429 Too Many Requests</code>).</li>
+              <li><strong>6. Man-in-the-Middle (MitM):</strong> Enforcing <code>HTTPS (TLS)</code> + <code>HSTS</code> header prevents Wi-Fi eavesdroppers from reading traffic cleanly.</li>
             </ul>
           </article>
 
           <!-- ==============================================================
-               PART 6: CACHING, REAL-TIME & MINI-DESIGN
+               PART 6: CACHING, REAL-TIME, PERFORMANCE & MINI-DESIGNS
                ============================================================== -->
           <article class="topic" id="part-6">
             <div class="topic-title">
-              <span>Part 6: Caching, Real-Time Feeds &amp; Fresher Mini-Design</span>
+              <span>Part 6: HTTP/Redis Caching, Real-Time Feeds, Core Web Vitals &amp; Mini-Designs</span>
               <div class="title-meta">
                 <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="p6" /> Mark Done</label>
-                <span class="marks-note">Practical Scaling</span>
+                <span class="marks-note">Perf &amp; Architecture</span>
               </div>
             </div>
 
-            <h3>1. Live Updates &amp; Cache-Aside Pattern</h3>
-            <div class="table-scroll">
-              <table>
-                <thead><tr><th>Real-Time Technique</th><th>Connection Direction</th><th>Ideal Interview Use Case</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>Short Polling</strong></td><td>Client hits <code>GET /status</code> every 5 s</td><td>Tiny admin progress checks (high empty traffic waste)</td></tr>
-                  <tr><td><strong>Server-Sent Events (SSE)</strong></td><td>One-way Server &rarr; Browser push over HTTP</td><td>Live stock/NAV price tickers, order notifications</td></tr>
-                  <tr><td><strong>WebSockets</strong></td><td>Full two-way open TCP tunnel</td><td>Live chat apps, collaborative cursors, trading desks</td></tr>
-                </tbody>
-              </table>
-            </div>
+            <h3>1. Browser HTTP Caching: <code>no-cache</code> vs. <code>no-store</code> &amp; <code>ETag</code></h3>
             <ul>
-              <li><strong>Redis Cache-Aside Pattern:</strong> On read, backend checks fast in-memory <strong>Redis</strong> first. <strong>Cache Hit:</strong> returns in ~<code>1 ms</code> skipping SQL! <strong>Cache Miss:</strong> reads SQL DB (~<code>20 ms</code>), saves result in Redis with a Time-To-Live (<code>TTL = 60 s</code>), and returns cleanly. On database update/delete, invalidate the stale Redis key immediately!</li>
+              <li><strong><code>Cache-Control: max-age=31536000, immutable</code>:</strong> Perfect for hashed JS/CSS bundles (<code>app.9b21c.js</code>)—browser caches locally for a year without even pinging the server!</li>
+              <li><strong><code>no-cache</code> vs. <code>no-store</code> (Classic Interview Trick!):</strong> Contrary to its name, <code>no-cache</code> <em>DOES store the copy</em>, yet asks the server via <strong><code>ETag</code></strong> before reusing it (returning lightweight <code>304 Not Modified</code> if unchanged). <strong><code>no-store</code></strong> completely forbids disk caching—mandatory for sensitive banking balances and fund PDFs!</li>
+            </ul>
+
+            <h3>2. Redis Cache-Aside Pattern &amp; Invalidation</h3>
+            <ul>
+              <li><strong>How Cache-Aside Saves SQL Load:</strong> Read checks RAM-backed <strong>Redis (~1 ms)</strong> first. On <strong>Cache Miss</strong>, API fetches SQL DB (~20 ms), stores the JSON with a short expiry <strong>TTL</strong> (<code>SET key val EX 60</code>), and replies. On DB <code>UPDATE/DELETE</code>, API immediately runs <code>DEL key</code> so users never see stale financial prices! Guard popular expired keys from slamming SQL together (<strong>Cache Stampede</strong>) via staggered TTLs or a brief lock.</li>
             </ul>
 
             <div class="diagram">
-              <svg viewBox="0 0 760 166" width="760" height="166" role="img" aria-label="Cache-Aside Pattern: API checks Redis Memory first, queries SQL DB only on Cache Miss">
+              <svg viewBox="0 0 760 170" width="760" height="170" role="img" aria-label="Redis Cache-Aside Read Hit/Miss Flow and Immediate Write Invalidation">
                 <defs><marker id="arWD5" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
-                <rect x="0" y="0" width="760" height="166" fill="#ffffff"/>
-                <rect x="20" y="34" width="176" height="82" rx="6" fill="#1d4ed8"/><text x="108" y="64" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">Web API Server</text><text x="108" y="84" text-anchor="middle" font-size="7.5" fill="#dbeafe">GET /fund/nav/101</text>
-                <line x1="196" y1="60" x2="274" y2="60" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arWD5)"/><text x="235" y="52" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1d4ed8">1. Check</text>
-                <rect x="278" y="24" width="204" height="72" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="380" y="52" text-anchor="middle" font-size="9.2" font-weight="800" fill="#1d4ed8">Redis RAM Cache (~1 ms)</text><text x="380" y="72" text-anchor="middle" font-size="7.4" fill="#0f172a">Hit &rarr; Instant Return + TTL</text>
-                <line x1="482" y1="60" x2="554" y2="60" stroke="#334155" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arWD5)"/><text x="518" y="52" text-anchor="middle" font-size="7" font-weight="700" fill="#475569">2. Miss</text>
-                <rect x="558" y="24" width="182" height="72" rx="6" fill="#f8fafc" stroke="#334155"/><text x="649" y="52" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">SQL Database</text><text x="649" y="72" text-anchor="middle" font-size="7.4" fill="#475569">Fetch Row &amp; Populate Redis</text>
-                <rect x="20" y="118" width="720" height="32" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="380" y="138" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Also Speeds UI: Gzip/Brotli compression, CDN static files, SQL indexes &amp; cursor pagination!</text>
+                <rect x="0" y="0" width="760" height="170" fill="#ffffff"/>
+                <rect x="20" y="28" width="176" height="84" rx="6" fill="#1d4ed8"/><text x="108" y="60" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">Web API Server</text><text x="108" y="80" text-anchor="middle" font-size="7.5" fill="#dbeafe">Read / Update Nav</text>
+                <line x1="196" y1="54" x2="274" y2="54" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arWD5)"/><text x="235" y="46" text-anchor="middle" font-size="7" font-weight="700" fill="#1d4ed8">1. GET/DEL Key</text>
+                <rect x="278" y="20" width="204" height="76" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="380" y="50" text-anchor="middle" font-size="9.2" font-weight="800" fill="#1d4ed8">Redis RAM (~1 ms)</text><text x="380" y="70" text-anchor="middle" font-size="7.3" fill="#0f172a">Hit &rarr; Instant JSON Return</text>
+                <line x1="482" y1="54" x2="554" y2="54" stroke="#334155" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arWD5)"/><text x="518" y="46" text-anchor="middle" font-size="7" font-weight="700" fill="#475569">2. Miss Only</text>
+                <rect x="558" y="20" width="182" height="76" rx="6" fill="#f8fafc" stroke="#334155"/><text x="649" y="50" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">SQL Database</text><text x="649" y="70" text-anchor="middle" font-size="7.3" fill="#475569">Query &amp; Warm Cache (TTL)</text>
+                <rect x="20" y="118" width="720" height="36" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/><text x="380" y="140" text-anchor="middle" font-size="7.9" font-weight="700" fill="#0f172a">Core Web Vitals Targets: LCP &lt; 2.5s (Loading) &bull; INP &lt; 200ms (Click Response) &bull; CLS &lt; 0.1 (Zero Jump)</text>
               </svg>
-              <div class="diagram-caption">Fig 5: Redis Cache-Aside flow protecting SQL databases under heavy read traffic.</div>
+              <div class="diagram-caption">Fig 5: Redis Cache-Aside flow paired with browser Core Web Vitals optimization targets.</div>
             </div>
 
-            <h3>2. Two 3-Minute Fresher System Design Walkthroughs</h3>
+            <h3>3. Real-Time Updates &amp; End-to-End Mini-System Designs</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Real-Time Mode</th><th>Direction &amp; Protocol</th><th>How It Works &amp; Best Case</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Short Polling</strong></td><td>Client &rarr; Server repeat timers</td><td>Simple timer every 5 s; wastes empty headers under high user counts</td></tr>
+                  <tr><td><strong>Long Polling</strong></td><td>Client waits; Server holds HTTP open</td><td>Legacy chat workaround—server replies as soon as new event fires</td></tr>
+                  <tr><td><strong>SSE (<code>EventSource</code>)</strong></td><td>One-way Server &rarr; Client (HTTP)</td><td>Auto-reconnecting text stream—ideal for live stock/NAV price tickers!</td></tr>
+                  <tr><td><strong>WebSockets (<code>wss://</code>)</strong></td><td>Full Two-Way Persistent TCP</td><td>Handshake upgrades HTTP &rarr; open frame tunnel for trading desks &amp; live chat</td></tr>
+                </tbody>
+              </table>
+            </div>
+
             <ul>
-              <li><strong>Walkthrough A &mdash; Fund / Employee Report Portal API:</strong> User signs in (<code>POST /login</code> &rarr; bcrypt verify &rarr; sets <code>HttpOnly</code> cookie). Client requests sorted report pages via cursor pagination (<code>GET /api/reports?after_id=50&amp;limit=20</code>) using parameterized SQL queries, indexed filters, and Redis caching for summary counts.</li>
-              <li><strong>Walkthrough B &mdash; Clean URL Shortener:</strong> Client posts long URL &rarr; server assigns unique auto-increment integer ID converted to Base62 (e.g., <code>1000 &rarr; g8</code>), saves <code>(short_code, long_url)</code> in SQL with unique index + Redis cache. Redirect <code>GET /g8</code> reads Redis (&lt;1 ms) and returns <code>302 Found</code> cleanly!</li>
+              <li><strong>Walkthrough A &mdash; Multi-User Investor Portal &amp; Report Downloads:</strong> Users sign in via <code>bcrypt</code> + short Access JWT / <code>HttpOnly</code> Refresh cookie. Reports load paginated pages cleanly (<code>WHERE id &gt; after_id</code>) with strict SQL IDOR ownership checks (<code>AND investor_id = @tokenUid</code>), parameterized filters, Redis summary caching, and <code>Cache-Control: no-store</code> on sensitive PDF downloads.</li>
+              <li><strong>Walkthrough B &mdash; Scalable URL Shortener:</strong> Convert unique SQL auto-increment IDs into 7-char <strong>Base62</strong> strings (<code>0&ndash;9, a&ndash;z, A&ndash;Z</code> holds <code>62<sup>7</sup> = 3.5 Trillion</code> codes!). Save with Unique Index in SQL + Redis Cache. Redirect via <code>302 Found</code> if every click must pass through the backend for live analytics tracking, or <code>301 Moved Permanently</code> if minimizing redirect traffic matters most!</li>
             </ul>
           </article>
 
           <!-- ==============================================================
-               PART 7: TOP 25 FRESHER INTERVIEW Q&As
+               PART 7: TOP 30 CORE FRESHER WEB Q&As
                ============================================================== -->
           <article class="topic" id="part-7">
             <div class="topic-title">
-              <span>Part 7: Top 25 Fresher Web Development Questions &amp; Crisp Spoken Answers</span>
-              <div class="title-meta"><span class="marks-note">Rapid Revision</span></div>
+              <span>Part 7: Top 30 Core Fresher Web Questions &amp; Thorough Spoken Answers</span>
+              <div class="title-meta"><span class="marks-note">Complete Verbal Prep</span></div>
             </div>
 
-            <details class="qa-card"><summary>1. What happens when a user enters a URL in a browser?</summary><div class="qa-body">DNS resolves the domain to an IP, TCP and TLS open an encrypted channel, the browser sends HTTP GET, receives HTML, parses DOM and CSSOM trees, combines them into a Render Tree for layout coordinates, and paints pixels to screen.</div></details>
-            <details class="qa-card"><summary>2. Compare normal, async, and defer script attributes.</summary><div class="qa-body">Normal pauses HTML parsing while loading and running. <code>async</code> downloads in parallel and executes right when ready (out of order). <code>defer</code> downloads in parallel without pausing HTML and runs strictly in order right after parsing finishes.</div></details>
-            <details class="qa-card"><summary>3. Explain display: none vs. visibility: hidden vs. opacity: 0.</summary><div class="qa-body"><code>display: none</code> omits the element completely (zero space). <code>visibility: hidden</code> hides visuals while preserving layout space. <code>opacity: 0</code> makes pixels transparent yet still triggers click events.</div></details>
-            <details class="qa-card"><summary>4. When should layouts use Flexbox vs. CSS Grid?</summary><div class="qa-body">Use Flexbox for 1-dimensional alignment (centering items along a row or navbar column). Use CSS Grid for 2-dimensional layouts controlling rows and columns together.</div></details>
-            <details class="qa-card"><summary>5. Compare var, let, and const plus Temporal Dead Zone (TDZ).</summary><div class="qa-body"><code>var</code> is function-scoped and hoisted as <code>undefined</code>. <code>let</code> and <code>const</code> are block-scoped and stay inside the Temporal Dead Zone before their declaration line runs, throwing a <code>ReferenceError</code> if read early.</div></details>
-            <details class="qa-card"><summary>6. Why does == behave differently from === in JavaScript?</summary><div class="qa-body"><code>==</code> triggers implicit type conversion (coercion), so <code>0 == false</code> becomes <code>true</code>. <code>===</code> checks exact type and value directly with zero hidden coercion bugs.</div></details>
-            <details class="qa-card"><summary>7. What is a JavaScript Closure and give one practical use?</summary><div class="qa-body">A closure happens when an inner function remembers variables from its outer parent scope even after the parent returned. Used for private counters, module privacy, and debounced search timers.</div></details>
-            <details class="qa-card"><summary>8. Explain Event Loop priority: Call Stack, Microtasks &amp; Macrotasks.</summary><div class="qa-body">JS runs synchronous Call Stack statements first, then drains the entire Microtask Queue (<code>Promise.then</code> / <code>await</code>) before running a single callback from the Macrotask Queue (<code>setTimeout</code> / UI events).</div></details>
-            <details class="qa-card"><summary>9. How does an Arrow function treat the this keyword differently?</summary><div class="qa-body">Regular functions receive <code>this</code> dynamically from their caller (<code>call/apply/bind</code>). Arrow functions lack own <code>this</code> and always capture the surrounding outer lexical <code>this</code> permanently.</div></details>
-            <details class="qa-card"><summary>10. Distinguish Promise.all() from Promise.allSettled().</summary><div class="qa-body"><code>Promise.all()</code> fails immediately if any input promise rejects. <code>Promise.allSettled()</code> waits for every request to complete and returns an array detailing each resolved value or rejection reason.</div></details>
-            <details class="qa-card"><summary>11. Contrast Debouncing vs. Throttling.</summary><div class="qa-body">Debouncing resets a quiet wait timer on every keystroke and fires only after typing stops (ideal for search inputs). Throttling limits execution to once every fixed millisecond window (ideal for scroll handlers).</div></details>
-            <details class="qa-card"><summary>12. How do React Props differ from Component State?</summary><div class="qa-body">Props are read-only parameters passed downward by a parent component. State is private mutable data owned and updated inside a component via setters, triggering a UI re-render.</div></details>
-            <details class="qa-card"><summary>13. Why must list items use stable IDs as key instead of array index?</summary><div class="qa-body">Inserting, deleting, or sorting rows shifts array indexes, causing React to attach old row input state to the wrong item! Stable unique IDs match elements accurately across re-renders.</div></details>
-            <details class="qa-card"><summary>14. Why add cleanup functions inside useEffect?</summary><div class="qa-body">Returning a cleanup callback cancels active intervals, WebSockets, or <code>AbortController</code> fetches when a component unmounts or re-runs, preventing memory leaks and stale state updates.</div></details>
-            <details class="qa-card"><summary>15. Distinguish Controlled vs. Uncontrolled React form inputs.</summary><div class="qa-body">Controlled inputs store value directly inside React state via <code>onChange</code> for instant validation. Uncontrolled inputs read current values from the DOM on submit using <code>useRef</code>.</div></details>
-            <details class="qa-card"><summary>16. Compare HTTP PUT vs. PATCH, and explain Idempotency.</summary><div class="qa-body">An idempotent operation produces identical server state even if repeated multiple times (<code>GET</code>, <code>PUT</code>, <code>DELETE</code>). <code>PUT</code> replaces a full record cleanly; <code>PATCH</code> updates only selected fields; <code>POST</code> is non-idempotent.</div></details>
-            <details class="qa-card"><summary>17. Explain HTTP 401 Unauthorized vs. 403 Forbidden cleanly.</summary><div class="qa-body"><code>401</code> means unauthenticated—valid login credentials are missing or expired. <code>403</code> means the server verified identity yet blocks access because the user lacks required permissions or admin role.</div></details>
-            <details class="qa-card"><summary>18. What causes CORS errors in React and why does Postman skip them?</summary><div class="qa-body">CORS is a browser security restriction blocking JavaScript on one origin from reading responses from another unless the backend sends matching <code>Access-Control-Allow-Origin</code> headers. Postman is not a browser, so it bypasses browser CORS enforcement.</div></details>
-            <details class="qa-card"><summary>19. Contrast Offset Pagination vs. Cursor Pagination.</summary><div class="qa-body">Offset pagination (<code>OFFSET 10000</code>) forces databases to count and skip 10,000 rows slowly. Cursor pagination (<code>WHERE id &gt; last_id LIMIT 20</code>) jumps directly via primary index at steady high speed.</div></details>
-            <details class="qa-card"><summary>20. Contrast Encoding, Hashing, and Encryption.</summary><div class="qa-body">Encoding (Base64) formats text reversibly without keys. Hashing (<code>bcrypt</code>) creates a one-way salted fingerprint for stored passwords. Encryption (AES/TLS) scrambles data reversibly using secret keys.</div></details>
-            <details class="qa-card"><summary>21. Compare Stateful Session Cookies vs. Stateless JWTs.</summary><div class="qa-body">Session Cookies store session IDs in server/Redis RAM (easy instant revocation). JWTs hold signed JSON claims verified without DB reads (Payload is Base64-readable—never store secrets inside!).</div></details>
-            <details class="qa-card"><summary>22. How do Parameterized Queries completely block SQL Injection?</summary><div class="qa-body">Parameterized queries send SQL code structure and raw user strings separately to the database engine, so malicious quotes (<code>&apos; OR 1=1</code>) are evaluated strictly as literal text, never executable SQL commands.</div></details>
-            <details class="qa-card"><summary>23. Contrast XSS and CSRF attacks plus primary browser defenses.</summary><div class="qa-body">XSS runs injected JavaScript inside user browsers (prevent via output escaping and <code>HttpOnly</code> cookies). CSRF tricks browsers into firing unauthorized requests using existing cookies (prevent via <code>SameSite</code> cookies + CSRF tokens).</div></details>
-            <details class="qa-card"><summary>24. Compare Polling, Server-Sent Events (SSE), and WebSockets.</summary><div class="qa-body">Polling hits APIs repeatedly on a timer. SSE streams continuous one-way updates from server to browser cleanly over HTTP (ideal for price tickers). WebSockets maintain full two-way tunnels for live chat.</div></details>
-            <details class="qa-card"><summary>25. Explain the Redis Cache-Aside read and write invalidation rule.</summary><div class="qa-body">On read, check Redis first; on a Cache Miss, read SQL DB and populate Redis with a TTL expiry. Whenever SQL data changes on UPDATE/DELETE, immediately delete the stale Redis cache key.</div></details>
+            <details class="qa-card"><summary>1. Trace what happens internally when entering a URL in Chrome.</summary><div class="qa-body">DNS resolves hostname to IP; TCP completes a 3-way SYN/ACK handshake followed by TLS key agreement for HTTPS; the browser fires HTTP GET, parses received HTML into DOM and CSS into CSSOM (render-blocking), merges them into a Render Tree omitting <code>display: none</code>, runs Layout geometry, paints bitmaps, and composites GPU layers.</div></details>
+            <details class="qa-card"><summary>2. Why is CSS called Render-Blocking while normal &lt;script&gt; is Parser-Blocking?</summary><div class="qa-body">Browsers hold painting pixels until CSSOM builds so users never flash raw unstyled HTML. Default <code>&lt;script&gt;</code> tags halt HTML parsing outright because JS might call <code>document.write</code> or read DOM sizes—solved cleanly by <code>&lt;script defer&gt;</code> running asynchronously in order post-parse.</div></details>
+            <details class="qa-card"><summary>3. Contrast Reflow (Layout), Repaint, and GPU Compositing.</summary><div class="qa-body">Changing geometric dimensions like <code>width</code>, <code>height</code>, or <code>top</code> triggers expensive Reflow across affected boxes plus Repaint. Changing colors triggers Paint only. Animating <code>transform</code> or <code>opacity</code> bypasses both on the GPU compositor for smooth 60 FPS motion.</div></details>
+            <details class="qa-card"><summary>4. Explain Event Capturing, Event Bubbling, and Event Delegation.</summary><div class="qa-body">Clicks propagate top-down through Capturing, strike Target, and Bubble upward through ancestors. Event Delegation exploits Bubbling by attaching ONE listener on a parent container (<code>tbody</code>) and inspecting <code>e.target.closest(&quot;tr&quot;)</code>, saving memory across thousands of dynamic rows.</div></details>
+            <details class="qa-card"><summary>5. Contrast e.preventDefault() and e.stopPropagation().</summary><div class="qa-body"><code>preventDefault()</code> cancels default browser behaviors (stopping a form submission page reload or link navigation). <code>stopPropagation()</code> stops the event from bubbling upward to parent listeners cleanly while keeping default action intact.</div></details>
+            <details class="qa-card"><summary>6. Calculate CSS Specificity and contrast static, relative, absolute, fixed &amp; sticky.</summary><div class="qa-body">Specificity scores tuples <code>(Inline, ID, Class/Attr/Pseudo, Element)</code> left to right. <code>relative</code> stays in flow offsetting itself and anchoring nested <code>absolute</code> children; <code>fixed</code> anchors to the viewport; <code>sticky</code> scrolls normally then pins at a threshold.</div></details>
+            <details class="qa-card"><summary>7. Contrast Cookies, localStorage, and sessionStorage.</summary><div class="qa-body">Cookies hold ~4 KB, support expiry, travel automatically on HTTP requests, and lock tokens from JS using <code>HttpOnly</code>. <code>localStorage</code> persists ~5 MB forever per origin across browser restarts. <code>sessionStorage</code> holds ~5 MB strictly until the single tab closes.</div></details>
+            <details class="qa-card"><summary>8. Walk through the two phases inside every JS Execution Context.</summary><div class="qa-body">During Creation Phase, functions hoist completely, <code>var</code> allocates <code>undefined</code>, and <code>let/const</code> enter the uninitialized Temporal Dead Zone (throwing <code>ReferenceError</code> if touched early). During Execution Phase, statements assign real values line by line on the Call Stack.</div></details>
+            <details class="qa-card"><summary>9. Define JavaScript Closures internally and trace the var vs. let loop bug.</summary><div class="qa-body">Closures occur when inner functions keep heap references to enclosing outer lexical variables after the outer frame pops. In <code>for (var i = 0; i &lt; 3; i++)</code>, all three timeout closures reference one shared function-scoped <code>i = 3</code>; <code>let</code> fixes it by allocating a new block binding per iteration.</div></details>
+            <details class="qa-card"><summary>10. List all four rules resolving the this keyword plus Arrow behavior.</summary><div class="qa-body">Precedence: 1) <code>new</code> fresh instance object, 2) explicit <code>call/apply/bind</code>, 3) implicit caller left of dot (<code>obj.fn()</code>), 4) default global or strict <code>undefined</code>. Arrow functions have zero own <code>this</code>, locking lexical outer <code>this</code> permanently at definition time.</div></details>
+            <details class="qa-card"><summary>11. Contrast call(), apply(), and bind() cleanly.</summary><div class="qa-body">All three explicitly assign <code>this</code>: <code>fn.call(obj, a, b)</code> takes comma arguments and invokes immediately; <code>fn.apply(obj, [a, b])</code> accepts an argument array and invokes immediately; <code>fn.bind(obj)</code> returns a bound copy function to execute later.</div></details>
+            <details class="qa-card"><summary>12. How does Prototypal Inheritance work behind JavaScript objects and classes?</summary><div class="qa-body">Objects point via hidden <code>[[Prototype]]</code> links to parent prototype objects. Missing property lookups climb the chain up to <code>Object.prototype &rarr; null</code>. ES6 <code>class</code> syntax cleanly wraps prototype linking rather than classical memory copying.</div></details>
+            <details class="qa-card"><summary>13. Contrast Shallow Copy ({...obj}) vs. Deep Copy (structuredClone) &amp; Reference Passing.</summary><div class="qa-body">Passing JS objects passes a copy of the memory pointer address, so mutating nested keys alters original objects. Spread/<code>Object.assign</code> clone only outer top-level keys cleanly sharing nested objects; <code>structuredClone()</code> builds a true deep independent clone.</div></details>
+            <details class="qa-card"><summary>14. Trace JS Event Loop priority: Sync Stack, Microtasks &amp; Macrotasks.</summary><div class="qa-body">JavaScript empties the synchronous Call Stack first, drains 100% of queued Microtasks (<code>Promise.then</code> / <code>await</code> continuations, including chained ones!), checks screen paint, and pops strictly one Macrotask (<code>setTimeout</code> / UI click) per tick.</div></details>
+            <details class="qa-card"><summary>15. Compare Promise.all(), Promise.allSettled(), and Promise.race().</summary><div class="qa-body"><code>Promise.all</code> resolves all results in array order or fails fast if any rejects. <code>Promise.allSettled</code> waits for all and reports individual pass/fail outcomes cleanly. <code>Promise.race</code> finishes identically to the fastest settled promise (great for API timeouts).</div></details>
+            <details class="qa-card"><summary>16. Explain how Debouncing and Throttling use closures and timers.</summary><div class="qa-body">Debouncing clears and restarts a timer stored in an enclosing closure on every call, running once after quiet delay (search bars). Throttling tracks a cooldown boolean/timestamp in a closure executing at most once per fixed interval (scroll handlers).</div></details>
+            <details class="qa-card"><summary>17. How does React Virtual DOM Diffing use keys internally, and why avoid array indexes?</summary><div class="qa-body">React diffs new vs. previous lightweight element trees using stable <code>key</code> tags to track sibling reordering cleanly. Using array indexes (<code>0, 1, 2</code>) shifts keys upon deletion or sort, causing old input/checkbox states to bind to wrong shifted rows!</div></details>
+            <details class="qa-card"><summary>18. Why does mutating arrays (arr.push) fail to update React, and why avoid hooks inside if()?</summary><div class="qa-body">React compares state with <code>Object.is</code>; in-place <code>push</code> keeps the exact same array pointer so React skips re-rendering! Hooks cannot sit inside conditionals because React maps each hook slot sequentially by identical call order per render.</div></details>
+            <details class="qa-card"><summary>19. How does AbortController fix useEffect fetch race conditions?</summary><div class="qa-body">When switching rapidly from Fund A (slow response) to Fund B (fast response), the cleanup return <code>() =&gt; controller.abort()</code> aborts Fund A&rsquo;s older in-flight network request before its late arrival overwrites Fund B&rsquo;s fresh UI state.</div></details>
+            <details class="qa-card"><summary>20. Contrast Controlled Inputs vs. Uncontrolled Inputs and useMemo vs. useRef.</summary><div class="qa-body">Controlled inputs synchronize UI text with React state per keystroke for instant currency validation; Uncontrolled reads DOM via <code>useRef</code> on submit. <code>useRef</code> stores silent mutable boxes without re-renders; <code>useMemo</code> caches heavy derived computations across renders.</div></details>
+            <details class="qa-card"><summary>21. How does HTTP/2 speed up websites compared to HTTP/1.1?</summary><div class="qa-body">HTTP/1.1 limits ~6 serial connections per domain causing Head-of-Line blocking waits. HTTP/2 multiplexes dozens of compressed binary streams simultaneously over a single shared encrypted TCP connection.</div></details>
+            <details class="qa-card"><summary>22. How do Idempotency Keys prevent double fund charges on HTTP POST retries?</summary><div class="qa-body">Because <code>POST</code> is naturally non-idempotent, flaky network retries create duplicate entries. Including a unique client UUID header (<code>Idempotency-Key</code>) allows servers to record completed operations in Redis/SQL and return the saved result instead of charging twice.</div></details>
+            <details class="qa-card"><summary>23. Differentiate 401 vs. 403, 409 Conflict, and 502 vs. 504 errors.</summary><div class="qa-body"><code>401</code> = missing/invalid authentication token; <code>403</code> = authenticated user lacks permission role; <code>409</code> = unique duplicate or optimistic lock conflict; <code>502</code> = reverse proxy received invalid response; <code>504</code> = backend timed out upstream.</div></details>
+            <details class="qa-card"><summary>24. Explain CORS Preflight OPTIONS headers and why Allow-Credentials bans wildcard *.</summary><div class="qa-body">When cross-origin JS sends non-simple headers like JSON + <code>Authorization</code>, Chrome sends an automatic <code>OPTIONS</code> preflight first. Browsers require an explicit matching origin (not <code>*</code>) whenever cookies/<code>Allow-Credentials: true</code> are enabled to prevent cross-site data leaks.</div></details>
+            <details class="qa-card"><summary>25. Contrast Encoding, Salted Hashing (bcrypt), Symmetric AES, and Asymmetric RSA.</summary><div class="qa-body">Base64 encodes readable formats without secrecy. <code>bcrypt</code> appends random salts + slow stretching for unrecoverable password storage. Symmetric AES encrypts/decrypts bulk secrets with one shared key. Asymmetric RSA pairs public encryption/verification keys with private signing keys.</div></details>
+            <details class="qa-card"><summary>26. Explain JWT Refresh Token Rotation and why payload data stays readable.</summary><div class="qa-body">Signing proves no tampering occurred yet leaves the Base64 JSON payload completely readable by anyone. Best practice keeps Access Tokens ultra-short (15 min) paired with a rotating single-use <code>HttpOnly</code> Refresh Cookie in Redis for fast revocation.</div></details>
+            <details class="qa-card"><summary>27. What is IDOR / BOLA in fintech APIs and how do servers eliminate it completely?</summary><div class="qa-body">IDOR enables malicious users to increment record IDs in URLs (e.g., <code>/invoices/902 &rarr; 903</code>) to steal neighbors&rsquo; files. Servers fix it cleanly by enforcing ownership checks directly against the verified server session user ID inside SQL <code>WHERE id = @id AND owner_id = @userId</code>.</div></details>
+            <details class="qa-card"><summary>28. Contrast Cache-Control: no-cache (ETag 304) vs. no-store.</summary><div class="qa-body"><code>no-cache</code> caches responses locally yet revalidates <code>ETag</code> freshness with the backend (receiving compact <code>304 Not Modified</code>). <code>no-store</code> forbids saving any disk copy completely—strictly required on sensitive financial or medical views.</div></details>
+            <details class="qa-card"><summary>29. Define Core Web Vitals (LCP, INP, CLS) cleanly.</summary><div class="qa-body"><code>LCP</code> (Largest Contentful Paint &lt; 2.5 s) measures main loading speed; <code>INP</code> (Interaction to Next Paint &lt; 200 ms) measures click responsiveness; <code>CLS</code> (Cumulative Layout Shift &lt; 0.1) ensures zero annoying page jumps as images or fonts load.</div></details>
+            <details class="qa-card"><summary>30. In a URL Shortener design, why choose 302 vs. 301 Redirect and Base62 encoding?</summary><div class="qa-body">Base62 packs compact 7-char codes across 3.5 trillion IDs safely inside URLs without symbols. Choosing <code>302 Found</code> forces browsers to revisit the backend per click (enabling analytics tracking), while <code>301 Permanent</code> caches locally in browsers cutting backend load.</div></details>
           </article>
 
           <!-- ==============================================================
-               PART 8: FRESHER SELF-TEST QUIZ (25 QUESTIONS)
+               PART 8: FRESHER SELF-TEST QUIZ (30 QUESTIONS)
                ============================================================== -->
           <section class="quiz-card" id="part-8">
             <div class="quiz-top">
               <div>
-                <h2 style="margin:0;">Part 8: Fresher Web Development Self-Test (25 Questions)</h2>
+                <h2 style="margin:0;">Part 8: Core Web Development Self-Test (30 Questions)</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  25 practical scenario questions with hints and explanations (hidden until clicked).
+                  30 practical deep-core interview scenarios with hints and explanations (hidden until clicked).
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -882,11 +1031,11 @@ acc.deposit(500); // Returns 1500; external code cannot tamper with balance dire
             </div>
 
             <div class="quiz-start-panel" id="quizStartPanel">
-              <p style="max-width:56ch; margin:0 auto 1rem;">
-                Test readiness across Browser Rendering, JavaScript Event Loop &amp; Closures, React Keys/Hooks, REST Verbs/CORS, Cookies/JWT, Security (SQLi/XSS/CSRF), and Redis Caching!
+              <p style="max-width:58ch; margin:0 auto 1rem;">
+                Test deep mastery of Critical Rendering &amp; Reflow, Event Delegation, JS Execution Context &amp; Closures, <code>this</code> &amp; Prototypes, Microtask Event Loop, React Batching &amp; AbortController, REST Idempotency &amp; CORS, JWT/IDOR Security, and HTTP/Redis Caching!
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
-                Start Interview Quiz (25 Questions)
+                Start Interview Quiz (30 Questions)
               </button>
             </div>
 

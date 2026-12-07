@@ -1,5 +1,5 @@
 /* ==========================================================================
-   WEB DEVELOPMENT FRESHER SDE INTERVIEW — SELF-TEST QUIZ ENGINE (25 MCQs)
+   WEB DEVELOPMENT FRESHER SDE INTERVIEW — SELF-TEST QUIZ ENGINE (30 MCQs)
    Pure client-side static JS (no external deps, works offline via file:// and Vercel)
    ========================================================================== */
 (function () {
@@ -202,7 +202,7 @@
       q: "18. For loading pages 1..500 across a 1-million row transaction table, why is Cursor Pagination (?after_id=500) much faster than OFFSET 10000?",
       hint: "Counting 10,000 skipped rows vs direct indexed B-Tree lookup.",
       options: [
-        "OFFSET scans and discards thousands of skipped rows cleanly avoiding indexes, whereas Cursor jumps directly via indexed WHERE id > 500",
+        "OFFSET scans and skips thousands of earlier rows sequentially on every page, whereas Cursor jumps directly via indexed WHERE id > 500",
         "Cursor pagination bypasses SQL authentication",
         "OFFSET deletes earlier table pages",
         "Cursor turns SQL into XML"
@@ -295,6 +295,71 @@
       ],
       ans: 0,
       exp: "Combining persistent SQL constraints for durable integrity with Redis in-memory reads handles both correctness and speed."
+    },
+    {
+      type: "mcq",
+      q: "26. Why does Event Delegation attach ONE listener on a parent table or list (using e.target.closest()) instead of binding listeners on 500 individual rows?",
+      hint: "Uses DOM event bubbling to save memory and cover newly added rows.",
+      options: [
+        "Bubbling delivers child clicks up to one parent handler, cutting listener memory AND automatically supporting dynamically added rows",
+        "Individual row buttons cannot emit DOM click events",
+        "closest() cancels CSS inheritance inside browsers",
+        "JavaScript caps total DOM elements at 100"
+      ],
+      ans: 0,
+      exp: "Event Delegation exploits the Bubbling phase so one stable parent handles clicks for existing and future child rows via e.target.closest()."
+    },
+    {
+      type: "mcq",
+      q: "27. Why do CSS transform and opacity animations run much smoother at 60 FPS than animating width or top/left?",
+      hint: "Compare expensive Layout/Reflow + Paint stages against GPU Compositing.",
+      options: [
+        "width and left trigger expensive Layout Reflow and Paint cycles, whereas transform and opacity run directly on GPU Compositor layers",
+        "transform skips HTTPS TLS handshakes",
+        "opacity converts DOM trees into JSON strings",
+        "browsers disable CSS Grid whenever width animates"
+      ],
+      ans: 0,
+      exp: "Animating geometry forces the browser to recompute coordinates (Reflow) and redraw pixels (Paint); transform and opacity composite on the GPU."
+    },
+    {
+      type: "mcq",
+      q: "28. When a user taps 'Transfer' on flaky mobile Wi-Fi, how does an Idempotency-Key HTTP header prevent duplicate POST fund charges?",
+      hint: "Servers track completed client UUID keys before executing mutations.",
+      options: [
+        "The server checks the UUID key in Redis/SQL first: if already processed, it replays the saved receipt without executing the transfer twice",
+        "The header converts HTTP POST into HTTP GET automatically",
+        "The browser encrypts SQL rows before sending packets",
+        "HTTP 200 blocks all future POST calls globally"
+      ],
+      ans: 0,
+      exp: "Because POST is non-idempotent, storing each client-generated Idempotency-Key alongside its result ensures safe retries on network timeouts."
+    },
+    {
+      type: "mcq",
+      q: "29. An authenticated user edits a URL from /api/statements/901 to /api/statements/902 and views another client's PDF. How do backends eliminate this IDOR flaw?",
+      hint: "Never rely on record IDs alone; tie authorization to the verified session user ID inside data queries.",
+      options: [
+        "Enforce ownership directly against the verified server session or JWT user ID inside the SQL predicate (WHERE id = @id AND owner_id = @tokenUserId)",
+        "Hide record numbers using Base64 encoding on the frontend",
+        "Move the PDF link into sessionStorage",
+        "Return HTTP 201 instead of HTTP 200"
+      ],
+      ans: 0,
+      exp: "Authorization belongs on the server: checking row ownership against the server-verified caller ID closes Insecure Direct Object Reference (IDOR)."
+    },
+    {
+      type: "mcq",
+      q: "30. For a sensitive bank statement endpoint, what is the critical difference between Cache-Control: no-cache and Cache-Control: no-store?",
+      hint: "One validates a stored copy with ETag/304; the other forbids saving any copy at all.",
+      options: [
+        "no-cache still caches locally and revalidates with the server via ETag (304), whereas no-store forbids writing any copy to browser disk or memory",
+        "no-store caches permanently offline for 30 days",
+        "no-cache deletes HttpOnly session cookies immediately",
+        "Both headers disable HTTPS compression identically"
+      ],
+      ans: 0,
+      exp: "Despite its name, no-cache permits caching with mandatory server revalidation; sensitive financial/personal documents require no-store."
     }
   ];
 
