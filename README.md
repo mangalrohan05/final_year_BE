@@ -106,8 +106,8 @@ Home (index.html)
   │           ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │           └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–5 + Complete Summary)
   └── Interview
-        ├── Web Development (interview/web-dev.html) — Deep Architectural Interview Prep
-        └── SQL & DBMS (interview/sql-dbms.html) — Deep DBMS Internals & Solved SQL Prep
+        ├── Web Development (interview/web-dev.html) — Fresher SDE & Fintech Interview Prep
+        └── SQL & DBMS (interview/sql-dbms.html) — Fresher SDE & Enterprise SQL Interview Prep
 ```
 
 ---
@@ -122,28 +122,24 @@ Home (index.html)
 ## Current Subject Coverage
 
 ### Interview — Web Development (`interview/web-dev.html` + `interview/assets/webdev-interactive.js`)
-- **Minimal Low-Color SDE-Weighted Playbook** added under the **Interview** section below Branches on `index.html`.
-- **Part 1:** Web Foundations (Compact Tier-3 Essentials — Semantic HTML, `async` vs `defer`, CSS Box Model/Specificity/Flex vs Grid, Core JS TDZ & `===`)
-- **Part 2:** JS Runtime Internals, GC & Async Concurrency (Execution Context, Closures, `this` 4-rule binding, Prototypes, Microtask vs Macrotask Event Loop Diagram, Promise Combinators, GC Mark-and-Sweep/Leaks/`WeakMap`, CJS vs ESM, `structuredClone`, Debounce/Throttle)
-- **Part 3:** Browser Internals, Client–Server, Sockets & Web Perf (URL → Pixels DNS/TCP/TLS/CRP steps, HTTP/1.1 vs HTTP/2 vs HTTP/3, Caching `no-cache` vs `no-store`, CORS Preflight, Polling vs SSE vs WebSockets + Redis Pub/Sub scaling, Resource Hints, Brotli vs Gzip, Core Web Vitals `LCP`/`INP`/`CLS`)
-- **Part 4:** React Internals, State Taxonomy & Server Queries (Virtual DOM `O(n)` Diffing & Keys, React Fiber Render vs Commit Diagram, Hooks Linked List, `useEffect` vs `useLayoutEffect` & `AbortController`, UI vs Global vs Server State `TanStack Query`/`SWR`, 4-Step Optimistic Rollback, Error Boundary Blind Spots, Portals, Controlled/Uncontrolled)
-- **Part 5:** Next.js Architecture, RSC & Edge (CSR/SSR/SSG/ISR/Streaming, Hydration Mismatch debugging, App Router Server Components vs `"use client"` boundary & `children` Composition, `generateStaticParams`, Parallel `@slot`/Intercepting `(.)` Routes, Server Actions security, Edge vs Node constraints, `next/image`/`next/font`)
-- **Part 6:** Node.js, Express.js & Database Architecture (libuv I/O vs CPU starvation, Middleware & 4-arg Error Handler Diagram, HTTP Idempotency & `401` vs `403`, REST vs GraphQL vs gRPC, B-Tree & Leftmost Prefix Rule, N+1/DataLoader, ACID & Optimistic vs Pessimistic Locks, PgBouncer Pooling, Read Replicas vs Sharding, Payment `Idempotency-Key`, Rate Limiting)
-- **Part 7:** Authentication, JWT Step-by-Step, OAuth & OWASP Security (7-Step Access + HttpOnly Refresh Rotation & Reuse Detection, Stateful Sessions vs Stateless JWT, 6-Step OAuth 2.0 + PKCE flow, IDOR/BOLA, Mass Assignment + Zod, SSRF, Helmet headers, RBAC vs ABAC, WebAuthn Passkeys, XSS vs CSRF vs SQLi)
-- **Part 8:** TypeScript Deep Type System & Bundler Pipeline (`any`/`unknown`/`never` Exhaustive Checks, Structural Typing, Discriminated Unions, Built-in Utilities, Compile-Time Erasure & Zod, Webpack vs Vite Dev Architecture SVG, Tree-Shaking, Code Splitting & Content-Hash Cache Busting)
-- **Part 9:** Multi-Tier Caching Architecture, Message Queues & Microfrontends (5-Tier Caching Hierarchy SVG, Cache-Aside vs Write-Through vs Write-Behind, Redis Stampede/Penetration/Avalanche, BullMQ/SQS Exponential Backoff & DLQs, Microfrontends Module Federation & CSS Isolation)
-- **Part 10:** Testing Strategy, Multi-Stage Docker, Zero-Downtime CI/CD & Observability (Full-Stack Testing Pyramid + RTL/MSW/Testcontainers/Playwright, Multi-Stage Docker Slim Image SVG & Layer Caching, Rolling/Blue-Green/Canary, 3-Step Expand-and-Contract DB Migrations, Correlation IDs, `p99` Latency & OpenTelemetry)
-- **Part 11:** Full-Stack System Design Playbook (5-Step SDE Blueprint, Direct S3 Presigned Media Upload + Multi-Server Redis Pub/Sub Chat SVG, Cursor vs `OFFSET` Pagination, Hybrid Fan-Out on Write vs Read)
-- **Parts 12–13:** 40 High-Frequency Collapsible Interview Q&As + 40-Question Interactive Interview Self-Test Quiz (`WEBDEV_QUIZ`) behind `"Start Interview Quiz"`
+- **Beginner-Friendly Fresher SDE Playbook** streamlined for entry-level & enterprise/fintech interviews (e.g., NAV Funds, Jaipur) under the **Interview** section on `index.html`.
+- **Overview + Part 1:** Topic Priority Map & Browser Foundations (URL-to-Pixels DNS/TCP/TLS/DOM/Paint SVG, Semantic HTML, `defer` vs `async`, Box Model, Flexbox vs Grid, `display` vs `visibility` vs `opacity`, Cookies vs `localStorage`)
+- **Part 2:** Core JavaScript & Event Loop (`var`/`let`/`const` TDZ, `==` vs `===`, `structuredClone`, Private Closure example, Microtask `Promise` vs Macrotask `setTimeout` Event Loop SVG, Arrow `this`, `Promise.all`/`allSettled`, Debounce vs Throttle)
+- **Part 3:** React Fundamentals (Virtual DOM & why index `key` breaks dynamic rows, Props vs State updater callback, Controlled vs Uncontrolled inputs, Render + `useEffect` Cleanup SVG & Hooks cheat table)
+- **Part 4:** HTTP, REST APIs & CORS (`GET/POST/PUT/PATCH/DELETE`, Idempotency, `401` vs `403` & core status codes, Cursor vs Offset Pagination, why Postman skips browser CORS)
+- **Part 5:** Authentication, Financial Security & JWT (Base64 Encoding vs `bcrypt` Hashing vs AES Encryption, Stateful `HttpOnly` Sessions vs Stateless Signed JWT SVG, Parameterized SQLi prevention, XSS, CSRF & Brute-Force Rate Limits)
+- **Part 6:** Caching, Real-Time & Fresher Mini-Design (Short Polling vs SSE tickers vs WebSockets, Redis Cache-Aside SVG, plus Fund Report Portal API & URL Shortener walkthroughs)
+- **Parts 7–8:** Top 25 Crisp Fresher Q&As (`details.qa-card`) + 25-Question Interactive Self-Test Quiz (`WEBDEV_QUIZ`)
 
 ### Interview — SQL & DBMS (`interview/sql-dbms.html` + `interview/assets/sqldbms-interactive.js`)
-- **Minimal Low-Color SDE-Weighted Playbook** added alongside Web Development under the **Interview** section on `index.html`.
-- **Parts 1–2 (Foundations, Keys & Normalization):** 3-Schema Architecture SVG, Super/Candidate/PK/Alternate/FK hierarchy, `UUIDv7` vs `UUIDv4`, `DELETE`/`TRUNCATE`/`DROP`, Functional Dependencies, Attribute Closure `X+`, 1NF–BCNF–4NF Normalization Ladder SVG & Solved FD Decompositions.
-- **Parts 3–4 (SQL Execution Order, JOINs, CTEs & Window Functions):** 8-Stage Execution Pipeline SVG, All JOIN bounds, `LEFT JOIN ON` vs `WHERE` trap, `NULL` 3VL & `NOT IN` poison fix, `GROUP BY` vs `OVER()` SVG, `DENSE_RANK`/`LAG`/`ROWS vs RANGE`, Recursive Org-Chart CTE & Gaps-and-Islands Streaks Solved Problems.
-- **Parts 5–6 (Indexing & Query Plans):** B+ Tree Routing + Linked Leaves SVG, Clustered (InnoDB) vs Heap (Postgres), Composite Leftmost Prefix & Equality-Before-Range, Covering/Partial/Expression Indexes, Physical Joins (Nested Loop/Hash/Sort-Merge SVG), `EXPLAIN ANALYZE` Triage & Keyset Cursor Pagination.
-- **Parts 7–8 (ACID, MVCC & Storage Internals):** Schedule Conflict Cycle Graphs, 4 Anomalies + Write Skew, Postgres `Read Committed` vs MySQL `Repeatable Read`, MVCC `xmin/xmax` SVG, `FOR UPDATE SKIP LOCKED`, Deadlock Lock Ordering, 8KB Slotted Pages, WAL Sequential `fsync` & ARIES (`Analysis -> Redo -> Undo`) Recovery, Autovacuum & XID Wraparound.
-- **Parts 9–11 (Scaling, OLAP/NoSQL & Live SQL Coding Arsenal):** `PgBouncer` Transaction Pooling, Single/Multi/Leaderless (`W+R>N`) Replication, Consistent Hashing Shard Ring SVG, OLTP vs Columnar OLAP SVG, Star vs Snowflake Schema, CAP vs PACELC, Seat-Lock/Double-Entry Ledger Design + 12 Must-Know Solved Patterns (`Islands`, `Cohort Retention`, `Manual Median`, `Elevator Cap`, `Mutual Friends`).
-- **Parts 12–13:** 40 High-Frequency Collapsible Interview Q&As + 40-Question Interactive Interview Self-Test Quiz (`SQLDBMS_QUIZ`) behind `"Start Interview Quiz"`
+- **Beginner-Friendly Fresher SQL & Database Playbook** tailored for enterprise & financial rounds (e.g., NAV Funds, Jaipur) alongside Web Development on `index.html`.
+- **Overview + Part 1:** SQL Command Families, `DELETE` vs `TRUNCATE` vs `DROP`, Keys Hierarchy (`Super/Candidate/PK/FK/Composite`), Anomalies & Normalization (`1NF -> 2NF -> 3NF -> BCNF` SVG + Denormalization trade-off)
+- **Part 2:** SQL Execution Order & `NULL` Traps (8-Step `FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT` SVG, `WHERE` vs `HAVING`, `UNION` vs `UNION ALL`, `COUNT(*)` vs `COUNT(col)`, `COALESCE`)
+- **Part 3:** Mastering JOINs, Self-Joins & CTEs (Visual JOIN & Anti-Join SVG, `NULL` row-count trap, `LEFT JOIN ON` vs `WHERE` bug, Readable `WITH` CTEs, `NOT EXISTS` vs `NOT IN` NULL poison fix)
+- **Part 4:** Window Functions & Top 10 Fresher SQL Coding Patterns (`ROW_NUMBER` vs `RANK` vs `DENSE_RANK` tie SVG + 10 solved queries: 2nd/Nth Salary, Find & Delete Duplicates, Employee > Manager, Top 3 Per Dept, Running Investor Ledger Balance, Zero-Order Anti-Join, Daily NAV `LAG` change, Single `CASE` Flip, Managers >= 5 Reports)
+- **Part 5:** Transactions, `ACID`, Isolation & Deadlocks (USD 500 Transfer Atomicity/Isolation, Dirty/Non-Repeatable/Phantom Reads, Isolation Levels table, Deadlock sorted lock ordering SVG, Pessimistic `FOR UPDATE` vs Optimistic Version Locks)
+- **Part 6:** Indexing, Views, Stored Procedures, Triggers & NoSQL (B-Tree Reads vs Writes, Clustered vs Non-Clustered Index, Composite Leftmost Prefix rule, 4 Index-Breaking mistakes, Materialized Views, Procedures vs Functions, Audit Triggers & SQL vs NoSQL)
+- **Parts 7–8:** Top 25 Crisp Fresher Q&As (`details.qa-card`) + 25-Question Interactive Self-Test Quiz (`SQLDBMS_QUIZ`)
 
 ### Cloud Computing — IT Branch (`subjects/cc/`)
 - **Subject Hub (`subjects/cc/index.html`):** Registered strictly under the **IT** branch in `index.html`.
