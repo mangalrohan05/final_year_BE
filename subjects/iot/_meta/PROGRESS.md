@@ -4,7 +4,7 @@
 - **Unit 1 (`unit-1.html`):** VERIFIED & PUBLISHED — 6 inline SVG diagrams, 6 worked examples/cases (`E1.1`–`E6.1`), 6 reveal practice problems (`P1`–`P6`), 16 10-mark exam scaffolds (`Q1`–`Q16`), and 33-question interactive quiz (`25 MCQs + 8 numericals`). Syllabus: Introduction to IoT, Architectural Overview, Design principles and needed capabilities, IoT Applications, Sensing and Actuation, IoT vs. Wireless Sensor Networks.
 - **Unit 2 (`unit-2.html`):** VERIFIED & PUBLISHED — 6 inline SVG diagrams, 6 worked examples/numericals (`E1.1`–`E6.1`), 6 reveal practice problems (`P1`–`P6`), 16 10-mark exam scaffolds (`Q1`–`Q16`), and 33-question interactive quiz (`25 MCQs + 8 numericals`). Syllabus: Motion, Environmental, Chemical, Physical & Perception Sensors; Motors (Servo, Stepper, DC, Linear), Relays & Solenoids.
 - **Unit 3 (`unit-3.html`):** VERIFIED & PUBLISHED — 6 inline SVG diagrams, 6 worked examples/numericals (`E1.1`–`E6.1`), 6 reveal practice problems (`P1`–`P6`), 16 10-mark exam scaffolds (`Q1`–`Q16`), and 33-question interactive quiz (`25 MCQs + 8 numericals`). Syllabus: Basics of Networking, Devices & Gateways, BLE/WiFi/ZigBee/LoRa/NFC, MQTT/AMQP/CoAP/XMPP, M2M & Interoperability.
-- **Unit 4 (`unit-4.html`):** PENDING — Syllabus: Arduino Programming, Sensor/Actuator Integration, Raspberry Pi Python/Internet/REST & Client-Server.
+- **Unit 4 (`unit-4.html`):** VERIFIED & PUBLISHED — 6 inline SVG diagrams, 6 worked examples/numericals (`E1.1`–`E6.1`), 6 reveal practice problems (`P1`–`P6`), 16 10-mark exam scaffolds (`Q1`–`Q16`), and 33-question interactive quiz (`25 MCQs + 8 numericals`). Syllabus: Arduino Programming, Sensor/Actuator Integration, Raspberry Pi Python/Internet/REST & Client-Server.
 - **Unit 5 (`unit-5.html`):** PENDING — Syllabus: SDN, Cloud Architectures for IoT, Energy Efficiency, QoS/QoE, XaaS, Structured/Unstructured Data & Analytics, Industry 4.0 & IIoT Applications.
 
 ## Unit 1 Part Plan & Syllabus Coverage
@@ -53,6 +53,22 @@
 | Part 8 | Practice Problems (6 Hidden Answers) | Self-Test Drills | P1–P6 |
 | Part 9 | 10-Mark Exam Question Bank (16 Scaffolds) | University Exam Prep | Q1–Q16 |
 | Part 10 | Unit 3 Interactive Quiz (25 MCQs + 8 Numericals) | Complete Assessment | Q1–Q33 |
+
+## Unit 4 Part Plan & Syllabus Coverage
+| Part | Title | Exact Syllabus Coverage | Worked Items |
+|---|---|---|---|
+| Overview | Unit 4 Overview, Syllabus Mapping & Quantitative Metrics | Roadmap & Formulas | — |
+| Part 0 | Prerequisite Refresher (From Units 1–3) | MCU vs. SBC, GPIO Limits & REST Links | — |
+| Part 1 | Introduction to Arduino Programming — Hardware, Sketch Lifecycle & Digital/PWM I/O | Arduino Programming | E1.1 |
+| Part 2 | Integration of Sensors and Actuators with Arduino — ADC, Ultrasonic, I2C/SPI & Motor Drivers | Sensors & Actuators on Arduino | E2.1 |
+| Part 3 | Introduction to Raspberry Pi — SBC Architecture, OS Setup & 40-Pin GPIO Header | Introduction to Raspberry Pi | E3.1 |
+| Part 4 | Implementation of IoT Systems & Connecting Raspberry Pi to the Internet | RPi Systems & Internet Connectivity | E4.1 |
+| Part 5 | Running Python Programs on Raspberry Pi — `gpiozero`, Sensor Loops, `systemd` & `cron` | Running Python Programs on RPi | E5.1 |
+| Part 6 | Connecting with Server Components — Client-Server & RESTful Architectures | Client-Server & RESTful APIs | E6.1 |
+| Part 7 | Printable Revision Summary & Quick Sheet | Quick Revision | — |
+| Part 8 | Practice Problems (6 Hidden Answers) | Self-Test Drills | P1–P6 |
+| Part 9 | 10-Mark Exam Question Bank (16 Scaffolds) | University Exam Prep | Q1–Q16 |
+| Part 10 | Unit 4 Interactive Quiz (25 MCQs + 8 Numericals) | Complete Assessment | Q1–Q33 |
 
 ## Style Standards Applied
 - Matches Cloud Computing (`CC` commit `a4b3060`) format: clean monochrome + single-accent (`--accent`) UI, unboxed formal definitions written in beginner-friendly English (no analogy boxes or multi-colored callouts), `.metric-block` formula bars, 6-topic `iot_u1_done` reading progress tracker, `.exam-notes` strategy footers, single-accent SVGs, 16 mark-allocated `Q1 (10M)` scaffolds, and desktop/mobile collapsible navigation (`site_sidebar`).

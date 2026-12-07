@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Unit 4 — Arduino Programming, Raspberry Pi, Python IoT &amp; Client-Server REST Architecture</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #1d4ed8;
+      --accent-bg: rgba(29, 78, 216, 0.06);
+      --accent-border: rgba(29, 78, 216, 0.25);
+
+      --hero: #0f172a;
+      --sidebar-w: 284px;
+      --topbar-h: 56px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+
+      --accent: #60a5fa;
+      --accent-bg: rgba(96, 165, 250, 0.08);
+      --accent-border: rgba(96, 165, 250, 0.28);
+
+      --hero: #020617;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 20px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 0.55rem; line-height: 1.32; color: var(--text); }
+    p { margin: 0 0 0.85rem; color: var(--text-soft); }
+    ul, ol { margin: 0.35rem 0 1rem; padding-left: 1.45rem; color: var(--text-soft); }
+    li { margin-bottom: 0.44rem; }
+    li strong { color: var(--text); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--subtle);
+      color: var(--text);
+      padding: 0.1rem 0.36rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    pre {
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.9rem 1.05rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      line-height: 1.58;
+      margin: 0.7rem 0 1.1rem;
+    }
+
+    pre code { background: transparent; border: none; padding: 0; font-size: inherit; color: inherit; }
+
+    .metric-block {
+      font-family: var(--mono);
+      font-size: 0.91rem;
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      padding: 0.82rem 1.05rem;
+      border-radius: 7px;
+      margin: 0.75rem 0 1rem;
+      line-height: 1.75;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.25rem;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.56rem 0.76rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .table-scroll { overflow-x: auto; margin-bottom: 0.75rem; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      background: var(--subtle);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.82rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    [data-theme="dark"] .btn-primary { color: #0b1120; }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .menu-btn { display: inline-flex; }
+
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: var(--topbar-h);
+      bottom: 0;
+      left: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.9rem 2rem;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-group-title {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0.6rem 0.5rem 0.4rem;
+    }
+
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.4rem 0.62rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      margin-bottom: 0.14rem;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover { background: var(--subtle); color: var(--accent); }
+    .nav-link.active { background: var(--accent-bg); color: var(--accent); font-weight: 700; border-left-color: var(--accent); }
+    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.4rem; }
+
+    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.8rem 2rem 4.5rem; min-width: 0; transition: margin-left 0.22s ease; }
+    .container { max-width: 890px; margin: 0 auto; transition: max-width 0.22s ease; }
+
+    .crumb-bar {
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .unit-super-heading {
+      background: var(--hero);
+      color: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.75rem 1.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .unit-label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .unit-super-heading h1 { color: #ffffff; font-size: clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom: 0.45rem; }
+    .unit-super-heading p { color: rgba(248, 250, 252, 0.88); margin-bottom: 1rem; font-size: 0.94rem; }
+
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .jump-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .jump-chip:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .topic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.65rem 1.8rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .topic-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      padding-bottom: 0.72rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-meta { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .marks-note {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+    }
+
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .done-toggle input { accent-color: var(--accent); cursor: pointer; }
+
+    .topic h3 { font-size: 1.08rem; margin-top: 1.4rem; margin-bottom: 0.48rem; color: var(--text); }
+    .topic h4 { font-size: 0.96rem; margin-top: 1rem; margin-bottom: 0.34rem; color: var(--accent); }
+
+    .diagram {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      margin: 0.95rem 0 1.2rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram svg {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 0.35rem;
+    }
+
+    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.42rem; font-weight: 600; }
+
+    details.solved-box {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 0.95rem 1.15rem;
+      margin: 1rem 0 1.15rem;
+    }
+
+    details.solved-box summary.solved-head {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 0.96rem;
+      cursor: pointer;
+      list-style-position: inside;
+      margin-bottom: 0.45rem;
+    }
+
+    .step {
+      margin: 0.45rem 0 0.7rem;
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--border-strong);
+      line-height: 1.76;
+    }
+
+    .step-line { display: block; margin: 0.22rem 0; }
+
+    .final-ans {
+      margin-top: 0.7rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.72;
+    }
+
+    .exam-notes {
+      margin-top: 1.1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.93rem;
+      color: var(--text-soft);
+    }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+    .cheat-card { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.95rem 1.05rem; font-size: 0.89rem; }
+    .cheat-card h4 { margin-top: 0; font-size: 0.95rem; color: var(--accent); }
+
+    .practice-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 1rem 1.15rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .practice-ans { display: none; margin-top: 0.7rem; padding: 0.75rem 0.9rem; background: var(--subtle); border: 1px solid var(--border-strong); border-left: 3px solid var(--accent); border-radius: 7px; font-size: 0.92rem; }
+    .practice-ans.is-revealed { display: block; }
+
+    details.scaffold-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.95rem 1.15rem; margin-bottom: 0.78rem; background: var(--bg); }
+    details.scaffold-card summary { font-weight: 700; color: var(--text); cursor: pointer; font-size: 0.96rem; }
+    .scaffold-list { margin: 0.6rem 0 0; padding-left: 1.35rem; font-size: 0.92rem; }
+
+    .quiz-card { background: var(--surface); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.6rem 1.75rem; margin-top: 1.8rem; }
+    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.8rem; margin-bottom: 1.15rem; border-bottom: 1px solid var(--border); }
+    .score-badge { font-family: var(--mono); font-weight: 800; font-size: 0.86rem; padding: 0.32rem 0.75rem; border-radius: 999px; background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+    .quiz-start-panel { text-align: center; padding: 1.85rem 1.2rem; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 10px; }
+    .is-hidden { display: none !important; }
+    .q-block { border: 1px solid var(--border); border-radius: 8px; padding: 0.95rem 1.05rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .q-block.is-right { border-left: 4px solid var(--accent); background: var(--accent-bg); }
+    .q-block.is-wrong { border-left: 4px solid #64748b; }
+    .q-text { font-weight: 700; margin-bottom: 0.6rem; color: var(--text); }
+    .q-opts { display: flex; flex-direction: column; gap: 0.38rem; }
+    .q-opt { display: flex; align-items: flex-start; gap: 0.52rem; padding: 0.45rem 0.68rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+    .q-opt:hover { border-color: var(--accent); }
+    .q-opt input { margin-top: 0.25rem; accent-color: var(--accent); }
+    .q-input { width: 230px; max-width: 100%; padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 0.95rem; }
+    .q-hint { margin-top: 0.48rem; padding: 0.48rem 0.72rem; border-radius: 6px; background: var(--subtle); border: 1px solid var(--border-strong); font-size: 0.86rem; display: none; }
+    .q-hint.show { display: block; }
+    .q-feedback { margin-top: 0.6rem; padding: 0.55rem 0.78rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 0.89rem; display: none; }
+    .q-feedback.show { display: block; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.1rem; }
+
+    .progress-bar-wrap { background: var(--subtle); border: 1px solid var(--border-strong); border-radius: 999px; height: 10px; overflow: hidden; margin-top: 0.4rem; }
+    .progress-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
+
+    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+
+    body.sidebar-collapsed .sidebar { transform: translateX(-105%); }
+    body.sidebar-collapsed .content { margin-left: 0; }
+    body.sidebar-collapsed .container { max-width: 1040px; }
+
+    @media (max-width: 920px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
+      .content { margin-left: 0 !important; padding: 1.2rem 1rem 4rem; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump, .crumb-bar, .quiz-start-panel, .done-toggle { display: none !important; }
+      .content { margin-left: 0 !important; padding: 0; }
+      .container { max-width: 100%; }
+      .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topic, details.solved-box, .quiz-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">&#9776; Parts</button>
+      <a id="homeTopBtn" href="../../index.html#branch/it" class="btn">&larr; Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">IoT</span>
+        <span>Internet of Things (IT &amp; AI)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 4 Table of Contents">
+      <div class="nav-group-title">Unit 4 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 4 Overview &amp; Roadmap</a></li>
+        <li><a class="nav-link" href="#part-0">Part 0: Prerequisite Refresher</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: Arduino Programming</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: Arduino Sensors &amp; Actuators</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: Introduction to Raspberry Pi</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: RPi IoT &amp; Internet Setup</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: Python on Raspberry Pi</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: Server &amp; RESTful APIs</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Printable Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: Practice Problems (6)</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: 10-Mark Exam Bank (16 Qs)</a></li>
+        <li><a class="nav-link" href="#part-10">Part 10: Unit 4 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--accent); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>&rsaquo;</span>
+            <a id="branchCrumb" href="../../index.html#branch/it" style="color:var(--accent); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>&rsaquo;</span>
+            <a id="subjCrumb" href="index.html?branch=it" style="color:var(--accent); text-decoration:none; font-weight:600;">Internet of Things</a>
+            <span>&rsaquo;</span>
+            <strong style="color:var(--text);">Unit 4</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" id="u1Tab" href="unit-1.html?branch=it">U1: Basics &amp; WSN</a>
+            <a class="btn" id="u2Tab" href="unit-2.html?branch=it">U2: Sensors &amp; Actuators</a>
+            <a class="btn" id="u3Tab" href="unit-3.html?branch=it">U3: Protocols &amp; M2M</a>
+            <a class="btn btn-primary" id="u4Tab" href="unit-4.html?branch=it">U4: Arduino &amp; RPi</a>
+            <a class="btn" id="hubTab" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="unit-4">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 4 &bull; EMBEDDED PROTOTYPING, ARDUINO, RASPBERRY PI &amp; REST ARCHITECTURES</span>
+            <h1>Arduino Programming, Raspberry Pi Systems, Python Automation &amp; RESTful Servers</h1>
+            <p>
+              <strong>Unit 4 Syllabus:</strong> Introduction to Arduino Programming, Integration of Sensors and Actuators with Arduino. Introduction to Raspberry Pi. Implementation of IoT systems using Raspberry Pi. Connecting RPi to internet. Running Python programs on RPi. Connecting with Server Components &ndash; Client-Server and RESTful architectures.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-0">P0: Recap</a>
+              <a class="jump-chip" href="#part-1">P1: Arduino C++</a>
+              <a class="jump-chip" href="#part-2">P2: Arduino I/O</a>
+              <a class="jump-chip" href="#part-3">P3: RPi Board</a>
+              <a class="jump-chip" href="#part-4">P4: RPi Net &amp; IoT</a>
+              <a class="jump-chip" href="#part-5">P5: RPi Python</a>
+              <a class="jump-chip" href="#part-6">P6: Client-REST</a>
+              <a class="jump-chip" href="#part-7">P7: Cheat Sheet</a>
+              <a class="jump-chip" href="#part-8">P8: Practice</a>
+              <a class="jump-chip" href="#part-9">P9: Exam Bank</a>
+              <a class="jump-chip" href="#part-10">P10: Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit 4 Overview, Syllabus Mapping &amp; Quantitative Metrics</span>
+              <div class="title-meta"><span class="marks-note">Complete Syllabus Map</span></div>
+            </div>
+
+            <div style="margin-bottom:1rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
+                <span>Unit 4 Reading Progress</span>
+                <span id="unitProgressLabel">0 / 6 Core Topics Completed</span>
+              </div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="unitProgressBar"></div></div>
+            </div>
+
+            <h3>Teaching Sequence &amp; Syllabus Alignment</h3>
+            <p>
+              Unit 4 moves from understanding IoT concepts into hands-on hardware implementation and backend web integration. It starts by teaching the <strong>Arduino</strong> microcontroller lifecycle (<code>setup()</code> vs. <code>loop()</code>, digital/analog GPIO, and non-blocking timers) before wiring real sensors and protected motor/relay actuators onto the board. It then transitions up to the Linux-powered <strong>Raspberry Pi</strong> computer, explaining its <code>3.3 V</code> 40-pin GPIO rules, headless internet setup, background Python control using <code>gpiozero</code>, and scalable <strong>Client-Server / RESTful API</strong> backends built with HTTP methods and JSON payloads.
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Core Subject Matter</th><th>Exact Syllabus Mapping</th><th>Worked Items</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 0</strong></td><td>MCU vs. SBC Roles, ADC Resolution &amp; Relay Driver Safety Recap</td><td>Prerequisite refresher from Units 1&ndash;3</td><td>&mdash;</td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>Arduino UNO Hardware, <code>setup()/loop()</code>, Digital/PWM/Serial APIs &amp; <code>millis()</code></td><td>Introduction to Arduino Programming</td><td><code>E1.1</code></td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Wiring Ultrasonic, Analog, I2C Sensors &amp; Servo/H-Bridge/Solenoid Drivers with Code</td><td>Integration of Sensors and Actuators with Arduino</td><td><code>E2.1</code></td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>Raspberry Pi SoC Hardware, OS, BCM vs. Physical Pins, <code>3.3 V</code> Logic &amp; UNO vs. RPi Table</td><td>Introduction to Raspberry Pi</td><td><code>E3.1</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Headless SSH, Wi-Fi/Ethernet/4G Internet Setup &amp; RPi Edge Gateway IoT Deployment</td><td>Implementation of IoT using RPi; Connecting RPi to internet</td><td><code>E4.1</code></td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Running Python in Virtual Environments, <code>gpiozero</code>, I2C <code>ADS1115</code> &amp; <code>systemd</code> Boot Services</td><td>Running Python programs on RPi</td><td><code>E5.1</code></td></tr>
+                  <tr><td><strong>Part 6</strong></td><td>Client-Server Model, 6 REST Constraints, CRUD URIs, Flask Server &amp; Polling Bandwidth Math</td><td>Connecting with Server Components &ndash; Client-Server &amp; RESTful</td><td><code>E6.1</code></td></tr>
+                  <tr><td><strong>Parts 7&ndash;10</strong></td><td>Printable Cheat Sheet, 6 Practice Problems, 16 Ten-Mark Exam Scaffolds &amp; 33-Q Quiz</td><td>Revision &amp; Assessment</td><td><code>P1&ndash;P6</code>, <code>Q1&ndash;Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Standard Quantitative Formulas Used Across Unit 4</h3>
+            <div class="metric-block">
+              Series LED Limiting Resistor: R_min = (V_supply &minus; V_LED) &divide; I_target &nbsp;|&nbsp; 8-Bit analogWrite PWM Duty (%) = (Val &divide; 255) &times; 100<br />
+              Level-Shift Voltage Divider (5V &rarr; 3.3V): V_out = V_in &times; R2 &divide; (R1 + R2) &nbsp;|&nbsp; 10-Bit analogRead Voltage: V = Count &times; (5.0 &divide; 1024)<br />
+              RPi Storage Budget (MB/day) = [ (Rows_per_Day &times; Row_B) + (Images_per_Day &times; Image_B) ] &divide; 10^6<br />
+              REST Bandwidth Savings (%) = [ (Polling_Bytes &minus; Event_Bytes) &divide; Polling_Bytes ] &times; 100
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 0: PREREQUISITE REFRESHER
+               ============================================================== -->
+          <article class="topic" id="part-0">
+            <div class="topic-title">
+              <span>Part 0: Prerequisite Refresher (From Units 1&ndash;3)</span>
+              <div class="title-meta"><span class="marks-note">Quick Concept Bridge</span></div>
+            </div>
+
+            <ul>
+              <li><strong>Core Concepts Applied Here from <a id="u1RefLink" href="unit-1.html?branch=it" style="color:var(--accent); font-weight:700; text-decoration:none;">Unit 1</a>, <a id="u2RefLink" href="unit-2.html?branch=it" style="color:var(--accent); font-weight:700; text-decoration:none;">Unit 2</a> &amp; <a id="u3RefLink" href="unit-3.html?branch=it" style="color:var(--accent); font-weight:700; text-decoration:none;">Unit 3</a>:</strong>
+                <ul>
+                  <li><strong>ADC Quantization &amp; Ultrasonic Timing (<a id="u1p5Link" href="unit-1.html?branch=it#part-5" style="color:var(--accent); text-decoration:none;">U1 P5</a> &amp; <a id="u2p4Link" href="unit-2.html?branch=it#part-4" style="color:var(--accent); text-decoration:none;">U2 P4</a>):</strong> Arduino reads continuous <code>0&ndash;5 V</code> probes into 10-bit integer numbers (<code>0&ndash;1,023</code>) via <code>analogRead()</code> and computes tank distance using <code>pulseIn()</code> ultrasonic round-trip timing.</li>
+                  <li><strong>External Actuator Drivers &amp; Flyback Protection (<a id="u2p6Link" href="unit-2.html?branch=it#part-6" style="color:var(--accent); text-decoration:none;">U2 P6</a>):</strong> Neither Arduino nor Raspberry Pi GPIO ports can power spinning motors or water solenoids straight off logic pins; external supplies, MOSFETs/H-bridges, and reverse flyback diodes prevent chip failure.</li>
+                  <li><strong>Smart Gateway &amp; HTTP REST Alignment (<a id="u3p2Link" href="unit-3.html?branch=it#part-2" style="color:var(--accent); text-decoration:none;">U3 P2</a> &amp; <a id="u3p4Link" href="unit-3.html?branch=it#part-4" style="color:var(--accent); text-decoration:none;">U3 P4</a>):</strong> Raspberry Pi routinely operates as the Edge Gateway translating nearby sensors into encrypted HTTPS JSON REST calls onto backend servers.</li>
+                </ul>
+              </li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: INTRODUCTION TO ARDUINO PROGRAMMING
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: Introduction to Arduino Programming &amp; Hardware Lifecycle</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p1" /> Mark Done</label>
+                <span class="marks-note">10 Marks Hardware + Syntax</span>
+              </div>
+            </div>
+
+            <h3>Formal Definition &amp; Microcontroller Architecture</h3>
+            <p>
+              <strong>Arduino Platform:</strong> Arduino is an open-source hardware and C/C++ microcontroller programming platform built to execute deterministic, real-time input/output loops reliably without needing a heavy operating system. On the flagship <strong>Arduino UNO</strong>, an 8-bit <strong>ATmega328P</strong> processor runs at <code>16 MHz</code> with <code>32 KB Flash</code> (program storage), <code>2 KB SRAM</code> (live runtime variables), and <code>1 KB EEPROM</code> (permanent settings). Because no desktop OS interrupts timing, sketches interact directly with <code>5 V</code> digital pins, <code>PWM</code> outputs, and 10-bit <code>ADC</code> inputs within microseconds.
+            </p>
+
+            <h3>1. Hardware Pinouts &amp; Essential Arduino C++ APIs</h3>
+            <ul>
+              <li><strong>Board I/O Banks:</strong>
+                <ul>
+                  <li><strong>14 Digital Pins (<code>D0&ndash;D13</code>):</strong> Read/write <code>LOW (0 V)</code> or <code>HIGH (5 V)</code>. Pins <code>D0/D1</code> handle serial TX/RX USB upload; pins <code>3, 5, 6, 9, 10, 11</code> marked <code>~</code> generate <strong>8-bit PWM</strong> square waves (<code>0&ndash;255</code>).</li>
+                  <li><strong>6 Analog Input Pins (<code>A0&ndash;A5</code>):</strong> Feed a shared <strong>10-bit ADC</strong> converting <code>0&ndash;5 V</code> voltages into integers <code>0&ndash;1,023</code>. Pins <code>A4 (SDA)</code> and <code>A5 (SCL)</code> also handle <code>I2C</code> sensor buses.</li>
+                </ul>
+              </li>
+              <li><strong>Sketch Structure (Mandatory Two Functions):</strong>
+                <ul>
+                  <li><strong><code>void setup()</code>:</strong> Executes strictly <strong>once</strong> at power-on or reset—configures pins (<code>pinMode</code>), opens USB diagnostics (<code>Serial.begin(9600)</code>), and initializes sensors.</li>
+                  <li><strong><code>void loop()</code>:</strong> Runs continuously forever top-to-bottom as a fast polling cycle reading inputs, updating flags, and controlling outputs.</li>
+                </ul>
+              </li>
+              <li><strong>Core Built-In Functions:</strong> <code>pinMode(pin, INPUT | INPUT_PULLUP | OUTPUT)</code>, <code>digitalRead(pin)</code>, <code>digitalWrite(pin, HIGH | LOW)</code>, <code>analogRead(A0)</code>, <code>analogWrite(pwmPin, 0..255)</code>, and <code>Serial.println()</code>.</li>
+              <li><strong>Blocking <code>delay()</code> vs. Non-Blocking <code>millis()</code>:</strong> Calling <code>delay(5000)</code> freezes the entire CPU for 5 seconds so emergency stop buttons stop responding! Experienced IoT firmware tracks elapsed clock milliseconds via <code>millis()</code> instead so timers never freeze button checks or telemetry parsing.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 212" width="760" height="212" role="img" aria-label="Arduino UNO Hardware Architecture, Pin Functions, and setup to endless loop Execution Cycle">
+                <defs><marker id="arU4_1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="212" fill="#ffffff"/>
+
+                <rect x="16" y="18" width="440" height="176" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="236" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Arduino UNO Hardware Blocks (5V Logic)</text>
+                <rect x="34" y="54" width="124" height="58" rx="5" fill="#ffffff" stroke="#334155"/><text x="96" y="76" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">USB-Serial / Boot</text><text x="96" y="92" text-anchor="middle" font-size="7.5" fill="#475569">9600 bps Monitor</text>
+                <rect x="174" y="54" width="136" height="58" rx="5" fill="#1d4ed8"/><text x="242" y="76" text-anchor="middle" font-size="8.6" font-weight="800" fill="#ffffff">ATmega328P MCU</text><text x="242" y="92" text-anchor="middle" font-size="7.4" fill="#dbeafe">16 MHz | 32K Flash | 2K RAM</text>
+                <rect x="326" y="54" width="114" height="58" rx="5" fill="#ffffff" stroke="#1d4ed8"/><text x="383" y="76" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">Digital D0&ndash;D13</text><text x="383" y="92" text-anchor="middle" font-size="7.5" fill="#475569">6 PWM ~ Pins (0..255)</text>
+                <rect x="34" y="124" width="194" height="52" rx="5" fill="#ffffff" stroke="#334155"/><text x="131" y="146" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">Power Jack / 5V Regulator</text><text x="131" y="162" text-anchor="middle" font-size="7.5" fill="#475569">7&ndash;12V In &rarr; 5V &amp; 3.3V Pins</text>
+                <rect x="244" y="124" width="196" height="52" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="342" y="146" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">Analog A0&ndash;A5 (10-bit)</text><text x="342" y="162" text-anchor="middle" font-size="7.5" fill="#475569">0..1023 + I2C (A4/A5)</text>
+
+                <rect x="476" y="18" width="268" height="176" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="610" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">Arduino Sketch Flow</text>
+                <rect x="524" y="52" width="172" height="32" rx="5" fill="#ffffff" stroke="#334155"/><text x="610" y="72" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">Power-On / Compile .hex</text>
+                <line x1="610" y1="84" x2="610" y2="98" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arU4_1)"/>
+                <rect x="524" y="100" width="172" height="32" rx="5" fill="#ffffff" stroke="#1d4ed8"/><text x="610" y="120" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1d4ed8">setup() &mdash; Runs ONCE</text>
+                <line x1="610" y1="132" x2="610" y2="146" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arU4_1)"/>
+                <rect x="524" y="148" width="172" height="34" rx="5" fill="#1d4ed8"/><text x="610" y="169" text-anchor="middle" font-size="8.4" font-weight="800" fill="#ffffff">loop() &mdash; Repeats Forever</text>
+              </svg>
+              <div class="diagram-caption">Fig 1.1: Arduino UNO functional pin banks paired with the deterministic setup-then-infinite-loop lifecycle.</div>
+            </div>
+
+<pre><code>// Non-blocking Arduino Sketch: Dimmed LED + Instant Stop Button
+const int LED_PIN = 9;    // ~ PWM output pin
+const int BTN_PIN = 2;    // Input with internal pull-up resistor
+unsigned long prevMs = 0;
+bool dimmed = false;
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  pinMode(BTN_PIN, INPUT_PULLUP); // Pressed button reads LOW
+  Serial.begin(9600);
+}
+
+void loop() {
+  if (digitalRead(BTN_PIN) == LOW) {
+    analogWrite(LED_PIN, 0);      // Instant safety off (never blocked!)
+    return;
+  }
+  if (millis() - prevMs >= 1000) {
+    prevMs = millis();
+    dimmed = !dimmed;
+    analogWrite(LED_PIN, dimmed ? 153 : 255); // 60% or 100% PWM brightness
+    Serial.println(dimmed ? "Dim 60%" : "Full 100%");
+  }
+}</code></pre>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E1.1 — Sizing an LED Current-Limiting Resistor &amp; <code>analogWrite()</code> PWM Duty</summary>
+              <p><strong>Given Hardware:</strong> A student drives a standard red indicator LED (forward voltage drop <code>V_LED = 2.0 V</code>) from a <code>5.0 V</code> Arduino UNO GPIO pin capped cleanly at target current <code>I_target = 15 mA</code> (<code>0.015 A</code>). Also, firmware calls <code>analogWrite(9, 153)</code> on a PWM pin. Compute (a) exact minimum series resistor value, nearest safe <code>220 &Omega;</code> current, and (b) resulting PWM Duty Cycle percentage and average pin voltage.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Series Limiting Resistor:</strong> Voltage dropped across resistor = <code>5.0 V &minus; 2.0 V = 3.0 V</code> &rarr; <code>R_min = 3.0 V &divide; 0.015 A = 200 &Omega;</code>. Picking a common <code>220 &Omega;</code> resistor limits current safely to <code>3.0 &divide; 220 = 13.64 mA</code> (well inside the <code>20 mA</code> safe UNO pin limit).</span>
+                <span class="step-line"><strong>Step 2 — 8-Bit PWM Duty Cycle:</strong> <code>analogWrite()</code> takes <code>0&ndash;255</code>, so value <code>153</code> yields <code>Duty = (153 &divide; 255) &times; 100 = 60.0%</code>.</span>
+                <span class="step-line"><strong>Step 3 — Average Equivalent DC Voltage:</strong> <code>V_avg = 5.0 V &times; 0.60 = 3.00 V</code>.</span>
+                <span class="step-line"><strong>Verification:</strong> Notice <code>153 = 3 &times; 51</code> and <code>255 = 5 &times; 51</code>, so fraction <code>153/255 = 3/5 = 0.60</code> cleanly.</span>
+              </div>
+              <div class="final-ans">Answer: Minimum series resistor = 200 ohm (220 ohm gives 13.64 mA); analogWrite(9, 153) delivers 60.0% PWM duty (3.00 V average).</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Explain Arduino UNO specs (<code>ATmega328P</code>, <code>16 MHz</code>, <code>32 KB</code> Flash, <code>2 KB</code> SRAM), list digital/PWM (<code>~</code>) and 10-bit analog pins alongside <strong>Fig 1.1</strong>, write a clean C++ sketch using <code>setup()</code> and <code>loop()</code>, and warn why blocking <code>delay()</code> breaks button responsiveness compared to non-blocking <code>millis()</code>. Always draw a series limiting resistor with any LED (<code>V_supply &minus; V_f</code>).
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: INTEGRATION OF SENSORS & ACTUATORS WITH ARDUINO
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: Integrating Sensors &amp; Actuators with Arduino</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p2" /> Mark Done</label>
+                <span class="marks-note">Applied Wiring + Code</span>
+              </div>
+            </div>
+
+            <h3>Formal Scope &amp; Safe Embedded Interfacing</h3>
+            <p>
+              <strong>Hardware Integration on Arduino:</strong> Integrating external transducers onto Arduino requires matching electrical signal formats to pin capabilities: continuous resistance/voltage dividers feed <strong>Analog inputs (<code>A0&ndash;A5</code>)</strong>, ultrasonic pulse echo timers connect to <strong>Digital timing inputs</strong> via <code>pulseIn()</code>, multi-sensor smart probes share two-wire <strong>I2C buses (<code>A4 SDA / A5 SCL</code>)</strong>, and fast edge triggers (such as rain-gauge reed switches) wire to <strong>External Interrupts (<code>D2 / D3</code>)</strong>. Meanwhile, mechanical actuators—<strong>Servos</strong> (<code>Servo.h</code>), <strong>DC motors</strong> (<code>L298N H-Bridge</code>), and <strong>Relays/Solenoids</strong> (<code>MOSFET + Flyback Diode</code>)—must pull coil power from separate external power rails while sharing a common circuit <strong>Ground (<code>GND</code>)</strong>.
+            </p>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 218" width="760" height="218" role="img" aria-label="Arduino Integrated Control Circuit: Soil Analog + Ultrasonic Sensors triggering MOSFET Flyback Solenoid Valve and Servo">
+                <defs><marker id="arU4_2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="218" fill="#ffffff"/>
+
+                <rect x="16" y="22" width="184" height="72" rx="6" fill="#f8fafc" stroke="#334155"/><text x="108" y="45" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">Analog Moisture Sensor</text><text x="108" y="64" text-anchor="middle" font-size="8" fill="#475569">0&ndash;5V &rarr; Pin A0 (analogRead)</text>
+                <rect x="16" y="114" width="184" height="72" rx="6" fill="#f8fafc" stroke="#334155"/><text x="108" y="137" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">HC-SR04 Ultrasonic</text><text x="108" y="156" text-anchor="middle" font-size="8" fill="#475569">Trig D7 / Echo D8 (pulseIn)</text>
+
+                <line x1="200" y1="58" x2="254" y2="88" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arU4_2)"/>
+                <line x1="200" y1="150" x2="254" y2="122" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arU4_2)"/>
+
+                <rect x="258" y="34" width="212" height="142" rx="8" fill="#1d4ed8"/>
+                <text x="364" y="66" text-anchor="middle" font-size="10.8" font-weight="800" fill="#ffffff">Arduino UNO</text>
+                <text x="364" y="92" text-anchor="middle" font-size="8.2" fill="#dbeafe">Reads A0 + Tank Echo</text>
+                <text x="364" y="112" text-anchor="middle" font-size="8.2" fill="#dbeafe">D9 &rarr; Servo PWM (50Hz)</text>
+                <text x="364" y="132" text-anchor="middle" font-size="8.2" fill="#ffffff">D4 &rarr; MOSFET Valve Drive</text>
+                <text x="364" y="156" text-anchor="middle" font-size="7.6" font-weight="700" fill="#dbeafe">Common Ground (GND Tied!)</text>
+
+                <line x1="470" y1="74" x2="526" y2="56" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#arU4_2)"/>
+                <line x1="470" y1="132" x2="526" y2="148" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#arU4_2)"/>
+
+                <rect x="530" y="22" width="214" height="72" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="637" y="45" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">5V External Servo Vent</text><text x="637" y="64" text-anchor="middle" font-size="8" fill="#0f172a">Servo.h write(0..180 deg)</text>
+                <rect x="530" y="114" width="214" height="72" rx="6" fill="#f1f5f9" stroke="#334155"/><text x="637" y="137" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">12V Pump Solenoid Valve</text><text x="637" y="156" text-anchor="middle" font-size="8" fill="#1d4ed8" font-weight="700">MOSFET + 1N4007 Flyback</text>
+                <text x="380" y="204" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">Mandatory Rule: External 12V &amp; 5V actuator rails share ONLY GND with Arduino—never draw motor current from UNO 5V pin!</text>
+              </svg>
+              <div class="diagram-caption">Fig 2.1: Complete closed-loop Arduino interfacing diagram combining sensor inputs with isolated external actuator rails.</div>
+            </div>
+
+<pre><code>#include &lt;Servo.h&gt;
+Servo ventServo;
+const int TRIG = 7, ECHO = 8, SOIL_PIN = A0, VALVE_PIN = 4;
+
+void setup() {
+  pinMode(TRIG, OUTPUT); pinMode(ECHO, INPUT);
+  pinMode(VALVE_PIN, OUTPUT);
+  ventServo.attach(9);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(TRIG, LOW); delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  long dur = pulseIn(ECHO, HIGH, 30000);
+  float distCm = (dur * 0.034) / 2.0;
+
+  int soilRaw = analogRead(SOIL_PIN);      // 0..1023
+  if (soilRaw &gt; 700 &amp;&amp; distCm &lt; 100.0) {   // Dry soil AND water present in tank
+    digitalWrite(VALVE_PIN, HIGH);         // Open 12V solenoid via MOSFET
+    ventServo.write(90);
+  } else {
+    digitalWrite(VALVE_PIN, LOW);
+    ventServo.write(0);
+  }
+  delay(2000);
+}</code></pre>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E2.1 — Decoding <code>analogRead(768)</code> &amp; Ultrasonic <code>pulseIn(1500 &mu;s)</code></summary>
+              <p><strong>Given Telemetry:</strong> Using the integration sketch above on a <code>5.0 V</code> Arduino UNO (<code>10-bit</code> ADC = <code>1,024</code> levels), an analog moisture probe reads raw integer <code>768</code>, while the ultrasonic Echo pin stays HIGH for <code>1,500 &mu;s</code> (sound speed <code>0.034 cm/&mu;s</code>). Calculate (a) pin input voltage <code>V_in</code> and (b) one-way tank distance in centimeters.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Convert Raw ADC Count <code>768</code>:</strong> <code>Step_Size = 5.0 V &divide; 1,024</code> &rarr; <code>V_in = 768 &times; (5.0 &divide; 1,024) = 0.75 &times; 5.0 = 3.75 V</code> (<code>75%</code> of full range).</span>
+                <span class="step-line"><strong>Step 2 — Convert Echo Time <code>1,500 &mu;s</code>:</strong> <code>Distance = (1,500 &mu;s &times; 0.034 cm/&mu;s) &divide; 2 = 51.0 &divide; 2 = 25.5 cm</code>.</span>
+                <span class="step-line"><strong>Verification:</strong> Dividing <code>768 / 1,024</code> equals <code>3/4 = 0.75</code>, confirming <code>3.75 V</code>; doubling <code>25.5 cm</code> gives <code>51.0 cm</code> round trip divided by <code>0.034 cm/&mu;s = 1,500 &mu;s</code>.</span>
+              </div>
+              <div class="final-ans">Answer: analogRead(768) represents 3.75 V (75% dry soil trigger > 700), and pulseIn(1,500 &mu;s) measures 25.5 cm water gap.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Draw <strong>Fig 2.1</strong>, write a clean complete sketch combining <code>analogRead()</code>, <code>pulseIn()</code>, and actuator library calls (such as <code>Servo.h</code>), and state two critical wiring rules explicitly: (1) Always connect a <strong>Common Ground (<code>GND</code>)</strong> between Arduino and external 12 V / 5 V actuator power supplies so gate/PWM voltages share a reference; and (2) Wire heavy servos/solenoids off external supplies with a flyback diode rather than Arduino&rsquo;s weak onboard regulator.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: INTRODUCTION TO RASPBERRY PI
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: Introduction to Raspberry Pi (Architecture, 3.3 V GPIO &amp; Arduino Comparison)</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p3" /> Mark Done</label>
+                <span class="marks-note">Guaranteed 10M Comparison</span>
+              </div>
+            </div>
+
+            <h3>Formal Definition &amp; Single-Board Computer Hardware</h3>
+            <p>
+              <strong>Raspberry Pi (<code>RPi</code> Single-Board Computer):</strong> Unlike a bare-metal microcontroller executing one compiled loop on kilobytes of RAM, a Raspberry Pi (e.g., Raspberry Pi 4 Model B or Pi 5) is a complete credit-card <strong>Linux Single-Board Computer (<code>SBC</code>)</strong> built around a multi-core 64-bit ARM Cortex-A System-on-Chip (<code>SoC</code>), <code>1&ndash;8 GB LPDDR4 RAM</code>, Gigabit Ethernet, Dual-Band Wi-Fi, Bluetooth, USB 3.0 ports, HDMI display outputs, and microSD/NVMe disk booting <strong>Raspberry Pi OS (Debian Linux)</strong>. Its signature <strong>40-pin GPIO header</strong> supports digital I/O, <code>I2C</code>, <code>SPI</code>, <code>UART</code>, and hardware <code>PWM</code> strictly at <strong><code>3.3 V</code> logic levels</strong>—and unlike Arduino, it includes <strong>zero built-in analog ADC pins</strong>.
+            </p>
+
+            <h3>1. Essential Hardware Rules on Raspberry Pi</h3>
+            <ul>
+              <li><strong><code>BCM GPIO</code> vs. Physical Board Numbering:</strong> Physical board pin numbering counts <code>1&ndash;40</code> zig-zag across the header, whereas standard Python libraries (<code>gpiozero</code>) prefer Broadcom chip names (<code>GPIO17</code>, <code>GPIO27</code> — e.g., <code>GPIO17</code> sits physically on Pin 11). Mixing numbering modes triggers wrong-pin bugs immediately.</li>
+              <li><strong>Strict <code>3.3 V</code> Unbuffered Logic Ceiling:</strong> Feeding a <code>5.0 V</code> sensor signal directly into a Raspberry Pi input pin permanently damages the unbuffered ARM SoC port! Always use a bi-directional logic level shifter or resistive voltage divider stepping <code>5.0 V</code> down safely below <code>3.3 V</code>.</li>
+              <li><strong>No Onboard Analog Pins:</strong> To read analog soil probes or LDR voltage dividers on Raspberry Pi, engineers wire external SPI/I2C ADC converter chips such as the 10-bit <code>MCP3008</code> (SPI) or 16-bit <code>ADS1115</code> (I2C).</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 208" width="760" height="208" role="img" aria-label="Raspberry Pi Quad-Core Linux SBC Architecture vs Arduino 8-bit MCU Architecture">
+                <rect x="0" y="0" width="760" height="208" fill="#ffffff"/>
+
+                <rect x="16" y="18" width="352" height="172" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="192" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">A. Arduino UNO (Real-Time MCU)</text>
+                <rect x="34" y="52" width="316" height="42" rx="4" fill="#ffffff" stroke="#334155"/><text x="192" y="77" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">ATmega328P (16 MHz, 2 KB RAM, Single Loop)</text>
+                <rect x="34" y="102" width="152" height="44" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="110" y="128" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">Built-in 10b ADC (A0&ndash;5)</text>
+                <rect x="198" y="102" width="152" height="44" rx="4" fill="#ffffff" stroke="#334155"/><text x="274" y="128" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">5V Logic GPIOs (~50mA)</text>
+                <text x="192" y="172" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">No OS &bull; Deterministic Microsecond Control</text>
+
+                <rect x="392" y="18" width="352" height="172" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="568" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">B. Raspberry Pi 4/5 (Linux SBC Gateway)</text>
+                <rect x="410" y="52" width="316" height="42" rx="4" fill="#1d4ed8"/><text x="568" y="77" text-anchor="middle" font-size="8.4" font-weight="800" fill="#ffffff">Quad ARM Cortex-A + 4&ndash;8 GB RAM + Linux OS</text>
+                <rect x="410" y="102" width="152" height="44" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="486" y="128" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">Eth / Wi-Fi / USB / HDMI</text>
+                <rect x="574" y="102" width="152" height="44" rx="4" fill="#ffffff" stroke="#334155"/><text x="650" y="128" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">40-Pin 3.3V GPIO (No ADC)</text>
+                <text x="568" y="172" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1d4ed8">Runs Python Servers, MQTT, AI &amp; Databases</text>
+              </svg>
+              <div class="diagram-caption">Fig 3.1: Structural contrast between real-time 5 V Arduino microcontrollers and Linux-powered 3.3 V Raspberry Pi SBCs.</div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Comparison Metric</th><th>Arduino UNO (Microcontroller)</th><th>Raspberry Pi 4 / 5 (Single-Board Computer)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Core Processor &amp; RAM</strong></td><td>8-bit AVR (<code>16 MHz</code>), <code>2 KB SRAM</code></td><td>Quad-Core 64-bit ARM (<code>1.5&ndash;2.4 GHz</code>), <code>1&ndash;8 GB RAM</code></td></tr>
+                  <tr><td><strong>Operating System</strong></td><td>None (bare-metal single C++ sketch)</td><td>Full multitasking Debian Linux (<code>Raspberry Pi OS</code>)</td></tr>
+                  <tr><td><strong>GPIO Logic Voltage</strong></td><td><strong><code>5.0 V</code></strong> tolerant I/O</td><td>Strictly <strong><code>3.3 V</code></strong> (5 V destroys pins!)</td></tr>
+                  <tr><td><strong>Analog Input Pins</strong></td><td>Built-in <strong>6 pins (10-bit ADC)</strong></td><td><strong>None built-in</strong> (needs external SPI/I2C ADC)</td></tr>
+                  <tr><td><strong>Primary Programming</strong></td><td>C / C++ (<code>setup()</code> &amp; <code>loop()</code>)</td><td>Python, Node.js, Bash, C++, Docker containers</td></tr>
+                  <tr><td><strong>Internet Connectivity</strong></td><td>Requires external Wi-Fi/Eth shield</td><td>Built-in Gigabit Ethernet, Wi-Fi &amp; Bluetooth</td></tr>
+                  <tr><td><strong>Power &amp; Safe Shutdown</strong></td><td>~<code>40&ndash;50 mA</code>; safe sudden unplug</td><td>~<code>600&ndash;1,500 mA</code> (USB-C <code>5V/3A</code>); needs <code>sudo shutdown</code></td></tr>
+                  <tr><td><strong>Best IoT Architecture Role</strong></td><td>Ultra-reliable sensor acquisition &amp; real-time motor timing</td><td>Smart Edge Gateway, local MQTT broker, Edge AI &amp; Web API</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E3.1 — Sizing a 5 V-to-3.3 V Voltage Divider to Protect Raspberry Pi GPIO</summary>
+              <p><strong>Given Hardware:</strong> A student connects a <code>5.0 V</code> ultrasonic Echo signal into a Raspberry Pi <code>GPIO24</code> input pin limited strictly to <code>3.3 V</code> max. Using a resistor voltage divider with top resistor <code>R1 = 2.2 k&Omega;</code> (between Echo and GPIO24) and bottom resistor <code>R2 = 3.3 k&Omega;</code> (between GPIO24 and GND), compute exact divider output voltage <code>V_out</code> reaching Raspberry Pi.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Apply Voltage Divider Rule:</strong> <code>V_out = V_in &times; R2 &divide; (R1 + R2)</code>.</span>
+                <span class="step-line"><strong>Step 2 — Substitute Exact Values:</strong> <code>V_out = 5.0 V &times; 3.3 k&Omega; &divide; (2.2 k&Omega; + 3.3 k&Omega;) = 16.5 &divide; 5.5 = 3.00 V</code>.</span>
+                <span class="step-line"><strong>Step 3 — Logic Safety Check:</strong> <code>3.00 V</code> sits safely below the <code>3.3 V</code> damage ceiling while staying comfortably above the ~<code>2.0 V</code> digital HIGH threshold!</span>
+                <span class="step-line"><strong>Verification:</strong> Total divider current = <code>5.0 V &divide; 5.5 k&Omega; = 0.91 mA</code>, draining negligible power from the ultrasonic Echo pin.</span>
+              </div>
+              <div class="final-ans">Answer: The 2.2 kOhm / 3.3 kOhm divider drops 5.0 V cleanly to 3.00 V, protecting the 3.3 V Raspberry Pi GPIO pin.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Present <strong>Fig 3.1</strong> alongside the 8-row Arduino vs. Raspberry Pi table, highlighting three high-value hardware points: (1) <strong>3.3 V vs. 5 V</strong> pin level shifting (<code>E3.1</code>); (2) Raspberry Pi&rsquo;s lack of built-in analog ADCs (<code>ADS1115/MCP3008</code> needed); and (3) SD card corruption risks from pulling USB-C power on Linux without running <code>sudo halt / shutdown -h now</code>.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: IMPLEMENTATION OF IoT USING RPi & CONNECTING TO INTERNET
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: Implementing RPi IoT Systems &amp; Connecting to the Internet</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p4" /> Mark Done</label>
+                <span class="marks-note">Linux Setup + Networking</span>
+              </div>
+            </div>
+
+            <h3>Formal Scope &amp; Headless Edge System Workflow</h3>
+            <p>
+              <strong>Implementing IoT Systems on Raspberry Pi:</strong> In real deployments, Raspberry Pi typically operates <strong>headless</strong>—without any keyboard, mouse, or monitor attached—acting as a smart campus gateway, camera node, or automated greenhouse controller. Engineers prepare the microSD OS image with pre-filled Wi-Fi credentials and remote terminal access (<strong>SSH</strong> on Port <code>22</code>) using <strong>Raspberry Pi Imager</strong>, enable hardware interfaces (<code>I2C</code>, <code>SPI</code>, <code>Camera</code>) via <code>sudo raspi-config</code>, lock down local static IPs or <code>mDNS</code> hostnames (<code>raspberrypi.local</code>), configure reliable internet uplinks (Ethernet, Wi-Fi, 4G dongle, or USB tethering), and schedule background telemetry scripts to launch automatically on boot.
+            </p>
+
+            <h3>1. Four Methods to Connect Raspberry Pi to the Internet</h3>
+            <ul>
+              <li><strong>1. Wired Ethernet (<code>eth0</code> RJ45 Cable):</strong> Highest stability and zero radio interference inside factory floors or server cabinets. Plugging into an office router pulls an IP via <code>DHCP</code> automatically (or assign a fixed IP via <code>nmcli</code> / NetworkManager so dashboards reach the gateway predictably).</li>
+              <li><strong>2. Wireless Wi-Fi (<code>wlan0</code> Built-In Dual-Band):</strong> Ideal when running LAN cables is impractical. Configured pre-boot inside Raspberry Pi Imager (or via <code>nmcli device wifi connect "SSID" password "PASS"</code>), then verified with <code>ip a</code> and <code>ping -c 4 8.8.8.8</code>.</li>
+              <li><strong>3. Cellular 4G/LTE USB Modem or Pi HAT (<code>wwan0 / ppp0</code>):</strong> Supplies mobile internet backhaul on moving delivery trucks or remote agricultural fields where broadband Wi-Fi does not exist.</li>
+              <li><strong>4. Smartphone USB Tethering / Mobile Hotspot (<code>usb0</code>):</strong> Plugging a phone via USB and toggling USB Tethering grants instant Linux IP routing during field demos without extra SIM modems.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 212" width="760" height="212" role="img" aria-label="Headless Raspberry Pi IoT Deployment linking Field Sensors through Internet Uplinks to Cloud Dashboards">
+                <defs><marker id="arU4_4" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="212" fill="#ffffff"/>
+
+                <rect x="16" y="22" width="174" height="168" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="103" y="44" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Field Sensors &amp; Relays</text>
+                <rect x="30" y="58" width="146" height="32" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="103" y="78" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">I2C (BME280 / ADS1115)</text>
+                <rect x="30" y="98" width="146" height="32" rx="4" fill="#ffffff" stroke="#334155"/><text x="103" y="118" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">CSI / USB Camera Snap</text>
+                <rect x="30" y="138" width="146" height="32" rx="4" fill="#ffffff" stroke="#334155"/><text x="103" y="158" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">3.3V Opto-Relay Output</text>
+
+                <line x1="190" y1="106" x2="232" y2="106" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU4_4)"/>
+
+                <rect x="236" y="22" width="236" height="168" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="354" y="44" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1d4ed8">Headless Raspberry Pi OS</text>
+                <rect x="252" y="56" width="204" height="34" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="354" y="77" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">SSH (Port 22) + raspi-config I2C/SPI</text>
+                <rect x="252" y="96" width="204" height="34" rx="4" fill="#ffffff" stroke="#334155"/><text x="354" y="117" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Local SQLite DB + SD Snapshots</text>
+                <rect x="252" y="136" width="204" height="34" rx="4" fill="#1d4ed8"/><text x="354" y="157" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">systemd Auto-Boot Python Service</text>
+
+                <line x1="472" y1="106" x2="514" y2="106" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU4_4)"/>
+
+                <rect x="518" y="22" width="226" height="168" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="631" y="44" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Internet Uplink Options</text>
+                <rect x="534" y="58" width="194" height="28" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="631" y="76" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1d4ed8">1. eth0 Wired Ethernet (Best Stability)</text>
+                <rect x="534" y="92" width="194" height="28" rx="4" fill="#ffffff" stroke="#334155"/><text x="631" y="110" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">2. wlan0 Wi-Fi (nmcli / Imager)</text>
+                <rect x="534" y="126" width="194" height="28" rx="4" fill="#ffffff" stroke="#334155"/><text x="631" y="144" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">3. 4G LTE Dongle / 4. USB Tether</text>
+                <text x="631" y="176" text-anchor="middle" font-size="7.4" font-weight="700" fill="#475569">Test: ip a | ping 8.8.8.8 | curl API</text>
+              </svg>
+              <div class="diagram-caption">Fig 4.1: End-to-end headless Raspberry Pi edge deployment connecting hardware sensors through Linux daemons onto internet uplinks.</div>
+            </div>
+
+<pre><code># Common Headless Raspberry Pi Internet &amp; System Setup Commands
+ssh pi@raspberrypi.local                       # Connect remotely over LAN (SSH port 22)
+sudo raspi-config                              # Interfacing Options -> Enable I2C, SPI, Camera
+sudo nmcli device wifi list                    # Scan local 2.4 / 5 GHz SSIDs
+sudo nmcli device wifi connect "LabWiFi" password "SecretKey"
+ip -4 addr show wlan0                          # Verify assigned IPv4 LAN address
+ping -c 4 8.8.8.8                              # Verify live outbound Internet connectivity</code></pre>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E4.1 — Sizing a 30-Day Raspberry Pi Local Logger &amp; Snapshot Buffer</summary>
+              <p><strong>Given Scenario:</strong> A headless Raspberry Pi 4 field station logs <code>1</code> JSON telemetry record (<code>200 bytes</code>) onto local SQLite every <code>10 seconds</code> (<code>8,640 rows/day</code>) AND captures <code>1</code> JPEG inspection frame (<code>500,000 bytes</code>) every hour (<code>24 images/day</code>) for offline backup. Compute daily SD storage growth and total storage consumed over <code>30 days</code> in decimal Megabytes (<code>1 MB = 10^6 bytes</code>).</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Daily Telemetry Table Growth:</strong> Rows/day = <code>86,400 sec &divide; 10 sec = 8,640 rows</code> &rarr; <code>8,640 &times; 200 B = 1,728,000 B/day = 1.728 MB/day</code>.</span>
+                <span class="step-line"><strong>Step 2 — Daily Image Snapshot Growth:</strong> <code>24 images &times; 500,000 B = 12,000,000 B/day = 12.00 MB/day</code>.</span>
+                <span class="step-line"><strong>Step 3 — Combined 30-Day Storage Total:</strong> Daily rate = <code>1.728 + 12.00 = 13.728 MB/day</code> &rarr; 30 days = <code>13.728 &times; 30 = 411.84 MB</code>.</span>
+                <span class="step-line"><strong>Verification:</strong> A modest 32 GB microSD card allocates ~25 GB free space after Raspberry Pi OS, holding ~<code>411.84 MB</code> monthly effortlessly for years if rotated cleanly!</span>
+              </div>
+              <div class="final-ans">Answer: Daily storage consumption is 13.728 MB/day (1.728 MB logs + 12.00 MB snapshots), totaling 411.84 MB per 30 days.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> List all four internet backhaul choices (Ethernet <code>eth0</code>, Wi-Fi <code>wlan0</code>, 4G LTE dongle, USB tethering), sketch <strong>Fig 4.1</strong>, and walk cleanly through headless SSH provisioning plus enabling <code>I2C/SPI</code> via <code>raspi-config</code>. Remember to note two major operational practices: securing remote SSH with key auth (never leaving default passwords open on public Wi-Fi) and rotating old log/image files so the microSD card never fills to <code>100%</code> and locks up Linux!
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: RUNNING PYTHON PROGRAMS ON RASPBERRY PI
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: Running Python Programs on Raspberry Pi &amp; Background Services</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p5" /> Mark Done</label>
+                <span class="marks-note">Applied Python + Linux</span>
+              </div>
+            </div>
+
+            <h3>Formal Scope &amp; Modern Raspberry Pi Python Runtime</h3>
+            <p>
+              <strong>Python Execution on Raspberry Pi OS:</strong> Python serves as the primary scripting engine on Raspberry Pi thanks to native OS pre-installation, fast development, rich networking packages (<code>requests</code>, <code>paho-mqtt</code>, <code>flask</code>), and clean hardware libraries. On modern Debian-based Raspberry Pi OS (Bookworm and newer), PEP 668 protects system packages—so developers install external libraries safely inside an isolated <strong>Python Virtual Environment (<code>venv</code>)</strong> and drive digital pins cleanly through <strong><code>gpiozero</code></strong> (which wraps <code>lgpio / libgpiod</code> kernel drivers seamlessly on Pi 4 and Pi 5). For unattended operation, Python scripts launch at boot using <strong><code>systemd</code> service units</strong> or <strong><code>crontab</code></strong> timers rather than dying when an SSH window closes!
+            </p>
+
+            <h3>1. Step-by-Step Python Workflow on Raspberry Pi</h3>
+            <ol>
+              <li><strong>Create Isolated Virtual Environment (Once):</strong> Run <code>python3 -m venv iot_env --system-site-packages</code> and activate via <code>source iot_env/bin/activate</code> before running <code>pip install requests paho-mqtt adafruit-circuitpython-ads1x15</code>.</li>
+              <li><strong>Modern Hardware Control via <code>gpiozero</code>:</strong> Clean object-oriented Python classes (<code>LED</code>, <code>Button</code>, <code>MotionSensor</code>, <code>OutputDevice</code>, <code>Servo</code>) automatically reference Broadcom <code>BCM GPIO</code> numbers and restore pin states cleanly on exit.</li>
+              <li><strong>Event Callbacks vs. Sleeping Loops:</strong> Use <code>time.sleep()</code> between periodic sensor reads so CPU utilization stays below <code>1%</code> (preventing <code>100%</code> tight while-loop heating), or attach non-blocking edge callbacks (<code>btn.when_pressed = toggle_relay</code>).</li>
+              <li><strong>Background Auto-Start (<code>systemd</code> vs. <code>cron</code>):</strong> A <strong><code>systemd</code> unit</strong> in <code>/etc/systemd/system/sensor.service</code> with <code>Restart=always</code> revives Python automatically after boot or crashes; <strong><code>cron</code></strong> (<code>*/5 * * * *</code>) launches periodic batch uploads every 5 minutes cleanly.</li>
+            </ol>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 198" width="760" height="198" role="img" aria-label="Python Runtime Pipeline on Raspberry Pi from systemd Boot through venv and gpiozero to 3.3V Pins">
+                <defs><marker id="arU4_5" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="198" fill="#ffffff"/>
+
+                <rect x="18" y="34" width="152" height="82" rx="6" fill="#f8fafc" stroke="#334155"/><text x="94" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">1. Boot Daemon</text><text x="94" y="80" text-anchor="middle" font-size="8" fill="#475569">systemd / cron</text><text x="94" y="96" text-anchor="middle" font-size="7.5" fill="#1d4ed8">Auto-Restart on Fail</text>
+                <line x1="170" y1="75" x2="202" y2="75" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU4_5)"/>
+
+                <rect x="206" y="34" width="160" height="82" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/><text x="286" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">2. Python venv</text><text x="286" y="80" text-anchor="middle" font-size="8" fill="#0f172a">iot_env/bin/python3</text><text x="286" y="96" text-anchor="middle" font-size="7.5" fill="#475569">requests + paho-mqtt</text>
+                <line x1="366" y1="75" x2="398" y2="75" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU4_5)"/>
+
+                <rect x="402" y="34" width="154" height="82" rx="6" fill="#f8fafc" stroke="#334155"/><text x="479" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">3. gpiozero / I2C</text><text x="479" y="80" text-anchor="middle" font-size="8" fill="#475569">lgpio / smbus2 Kernel</text><text x="479" y="96" text-anchor="middle" font-size="7.5" fill="#1d4ed8">BCM Pin Mapping</text>
+                <line x1="556" y1="75" x2="588" y2="75" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU4_5)"/>
+
+                <rect x="592" y="34" width="150" height="82" rx="6" fill="#1d4ed8"/><text x="667" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">4. Physical Pins</text><text x="667" y="80" text-anchor="middle" font-size="8" fill="#dbeafe">3.3V GPIOs &amp; Relays</text><text x="667" y="96" text-anchor="middle" font-size="7.5" fill="#ffffff">ADS1115 Analog I2C</text>
+
+                <rect x="18" y="136" width="724" height="40" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="380" y="160" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">CPU Safeguard: Insert time.sleep(interval) or Event Callbacks so background polling uses &lt; 1% CPU!</text>
+              </svg>
+              <div class="diagram-caption">Fig 5.1: Production Python execution path on Raspberry Pi linking systemd boot control, virtual environments, gpiozero, and 3.3 V pins.</div>
+            </div>
+
+<pre><code># rpi_monitor.py — Modern gpiozero Motion Alert + REST JSON Upload
+import time
+import requests
+from gpiozero import MotionSensor, OutputDevice
+
+pir = MotionSensor(17)                 # BCM GPIO17 (Physical Pin 11)
+relay = OutputDevice(27, active_high=False, initial_value=False)
+API_URL = "http://192.168.1.50:5000/api/v1/events"
+
+try:
+    while True:
+        occupied = pir.motion_detected
+        relay.on() if occupied else relay.off()
+        payload = {"device": "rpi-lab-01", "motion": occupied, "ts": int(time.time())}
+        try:
+            requests.post(API_URL, json=payload, timeout=3)
+        except requests.RequestException as err:
+            print("Server unreachable (queued locally):", err)
+        time.sleep(10)                 # 10s interval keeps CPU load tiny
+except KeyboardInterrupt:
+    print("Cleanly shut down.")
+finally:
+    relay.close()
+    pir.close()</code></pre>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E5.1 — Reading an External I2C <code>ADS1115</code> Analog Converter &amp; Loop CPU Duty</summary>
+              <p><strong>Given Hardware:</strong> Since Raspberry Pi lacks internal analog inputs, Python reads an external <code>ADS1115</code> I2C ADC set at full-scale range <code>&plusmn;4.096 V</code> where each single digital step equals <code>0.125 mV</code> (<code>0.000125 V/count</code>). (a) When Python fetches raw integer count <code>16,000</code>, what exact sensor voltage is present? (b) If sensing + JSON building takes <code>10 ms</code> followed by <code>time.sleep(9.99)</code> (<code>10.0 s</code> total cycle = <code>10,000 ms</code>), compute Python loop active CPU duty percentage.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Decode <code>ADS1115</code> Integer Output:</strong> <code>Voltage = 16,000 &times; 0.000125 V = 2.00 V</code>.</span>
+                <span class="step-line"><strong>Step 2 — Loop Active Duty Percentage:</strong> <code>Active_Duty = (10 ms &divide; 10,000 ms) &times; 100 = 0.001 &times; 100 = 0.10%</code> (CPU sleeps <code>99.90%</code> of the cycle!).</span>
+                <span class="step-line"><strong>Verification:</strong> Doubling <code>16,000</code> counts approaches <code>32,768</code> (~<code>4.096 V</code>), confirming <code>16,000</code> is right near <code>2.00 V</code> cleanly.</span>
+              </div>
+              <div class="final-ans">Answer: ADS1115 reading 16,000 corresponds to 2.00 V input; time.sleep(9.99) reduces active Python loop duty to just 0.10%.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Present the 4-stage Python workflow (<code>venv</code>, <code>gpiozero</code> BCM numbering, non-blocking sleep/callbacks, <code>systemd</code> service persistence) alongside <strong>Fig 5.1</strong> and the clean Python snippet above. Two high-yield troubleshooting points stand out on exams: always guard network <code>requests.post()</code> calls inside <code>try/except</code> timeouts (otherwise one offline server crashes the whole Python monitor), and always release pins cleanly inside <code>finally</code> blocks.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: SERVER COMPONENTS — CLIENT-SERVER & RESTful ARCHITECTURES
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: Connecting with Server Components &mdash; Client-Server &amp; RESTful Architectures</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p6" /> Mark Done</label>
+                <span class="marks-note">Must-Know Backend Design</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions &amp; Six REST Constraints</h3>
+            <p>
+              <strong>Client&ndash;Server &amp; RESTful IoT Architectures:</strong> In the <strong>Client&ndash;Server Architecture</strong>, distributed field boards (Raspberry Pi gateways or Wi-Fi MCUs acting as <em>Clients</em>) initiate network connections toward centralized always-on backend machines (Flask, FastAPI, Node.js, or Django <em>Servers</em> backed by SQLite/PostgreSQL/InfluxDB databases) that validate requests, persist sensor logs, and respond cleanly to web dashboards. <strong>REST (Representational State Transfer)</strong> standardizes Client&ndash;Server communication cleanly over standard <code>HTTP/HTTPS</code> URLs using six architectural constraints defined by Roy Fielding: <strong>Client&ndash;Server separation</strong>, <strong>Statelessness</strong> (each HTTP packet contains full authentication/context so servers store zero session RAM per device), <strong>Cacheability</strong>, <strong>Uniform Interface</strong> (nouns as URLs + HTTP verbs), <strong>Layered System</strong> (proxies/load balancers), and optional <strong>Code-on-Demand</strong>.
+            </p>
+
+            <h3>1. REST Resource Design, HTTP Methods &amp; Status Codes</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>HTTP Verb</th><th>IoT REST Resource URI</th><th>Server Action &amp; Sample Code</th><th>IoT Operation Role</th></tr></thead>
+                <tbody>
+                  <tr><td><strong><code>POST</code></strong></td><td><code>/api/v1/devices/node1/telemetry</code></td><td>Creates new JSON DB row (<code>201 Created</code>)</td><td>Edge RPi pushes new temperature/humidity readings upstream</td></tr>
+                  <tr><td><strong><code>GET</code></strong></td><td><code>/api/v1/devices/node1/latest</code></td><td>Reads state JSON safely (<code>200 OK</code>)</td><td>Mobile/Web UI fetches latest dashboard value (idempotent)</td></tr>
+                  <tr><td><strong><code>PUT / PATCH</code></strong></td><td><code>/api/v1/devices/node1/config</code></td><td>Updates setpoint threshold (<code>200 OK</code>)</td><td>Admin updates remote fan trigger threshold from 30 C to 28 C</td></tr>
+                  <tr><td><strong><code>DELETE</code></strong></td><td><code>/api/v1/devices/node1</code></td><td>Deregisters retired hardware (<code>204 No Content</code>)</td><td>Decommissions broken device keys &amp; metadata cleanly</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul>
+              <li><strong>Key HTTP Status Codes:</strong> <code>200 OK</code> (Success), <code>201 Created</code> (Telemetry saved), <code>400 Bad Request</code> (Malformed JSON), <code>401 Unauthorized</code> (Missing/Invalid API token), <code>404 Not Found</code> (Unknown device ID), <code>429 Too Many Requests</code> (Rate-limit flood), <code>500 Internal Server Error</code>.</li>
+              <li><strong>REST Polling Bottleneck vs. Hybrid Push:</strong> Because standard HTTP REST requests strictly originate from Clients toward the Server, a dashboard wanting instant LED commands on a sleeping IoT board via REST must poll <code>GET /commands</code> continuously—wasting bandwidth and battery. Production backends therefore pair <strong>RESTful HTTP APIs</strong> (for dashboard queries, onboarding &amp; bulk uploads) alongside persistent <strong>MQTT Publish&ndash;Subscribe / WebSockets</strong> for instant reverse server-to-device actuation!</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 212" width="760" height="212" role="img" aria-label="IoT Client-Server and RESTful Architecture bridging Raspberry Pi Client, Flask REST Backend, Time-Series DB, and Web UI">
+                <defs><marker id="arU4_6" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="212" fill="#ffffff"/>
+
+                <rect x="16" y="34" width="166" height="128" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="99" y="58" text-anchor="middle" font-size="9.8" font-weight="800" fill="#0f172a">IoT Edge Client</text>
+                <text x="99" y="78" text-anchor="middle" font-size="8" fill="#475569">RPi Python / ESP32</text>
+                <rect x="30" y="94" width="138" height="28" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="99" y="112" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1d4ed8">POST /telemetry (JSON)</text>
+                <text x="99" y="144" text-anchor="middle" font-size="7.4" fill="#475569">X-API-Key Header (Stateless)</text>
+
+                <line x1="182" y1="88" x2="236" y2="88" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU4_6)"/>
+                <line x1="236" y1="114" x2="182" y2="114" stroke="#334155" stroke-width="1.6" marker-end="url(#arU4_6)"/>
+                <text x="209" y="80" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1d4ed8">HTTPS</text>
+                <text x="209" y="128" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0f172a">201 OK</text>
+
+                <rect x="240" y="24" width="246" height="148" rx="8" fill="#1d4ed8"/>
+                <text x="363" y="48" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">RESTful API Server</text>
+                <text x="363" y="66" text-anchor="middle" font-size="8" fill="#dbeafe">Flask / FastAPI / Node Express</text>
+                <rect x="256" y="80" width="214" height="32" rx="4" fill="#eff6ff"/><text x="363" y="100" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1d4ed8">Auth + Validate JSON + Route Verbs</text>
+                <rect x="256" y="120" width="214" height="34" rx="4" fill="#ffffff"/><text x="363" y="141" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">GET / POST / PUT / DELETE</text>
+
+                <line x1="486" y1="74" x2="538" y2="58" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#arU4_6)"/>
+                <line x1="486" y1="126" x2="538" y2="142" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#arU4_6)"/>
+
+                <rect x="542" y="24" width="202" height="68" rx="6" fill="#f8fafc" stroke="#334155"/><text x="643" y="50" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">Database Store</text><text x="643" y="68" text-anchor="middle" font-size="7.8" fill="#475569">InfluxDB / Postgres / SQLite</text>
+                <rect x="542" y="106" width="202" height="68" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="643" y="132" text-anchor="middle" font-size="9.2" font-weight="800" fill="#1d4ed8">Web / Mobile Client</text><text x="643" y="150" text-anchor="middle" font-size="7.8" fill="#0f172a">GET /latest Plots &amp; Alerts</text>
+                <text x="380" y="196" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">Design Pattern: REST Handles Historical DB Queries Cleanly; Pair MQTT for Instant Push Control!</text>
+              </svg>
+              <div class="diagram-caption">Fig 6.1: Stateless HTTP RESTful Client-Server pipeline storing edge telemetry and serving web clients.</div>
+            </div>
+
+<pre><code># Minimal Python Flask REST Server Endpoint receiving Raspberry Pi POSTs
+from flask import Flask, request, jsonify
+app = Flask(__name__)
+records = []
+
+@app.route("/api/v1/devices/&lt;dev_id&gt;/telemetry", methods=["POST"])
+def ingest_telemetry(dev_id):
+    data = request.get_json(silent=True) or {}
+    if "temp" not in data:
+        return jsonify({"error": "Missing temp reading"}), 400
+    entry = {"device": dev_id, "temp": data["temp"]}
+    records.append(entry)
+    return jsonify({"status": "stored", "entry": entry}), 201
+
+@app.route("/api/v1/devices/&lt;dev_id&gt;/latest", methods=["GET"])
+def read_latest(dev_id):
+    matches = [r for r in records if r["device"] == dev_id]
+    if not matches:
+        return jsonify({"error": "Device not found"}), 404
+    return jsonify(matches[-1]), 200</code></pre>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E6.1 — Continuous REST Polling Bandwidth vs. Event-Driven REST Reporting</summary>
+              <p><strong>Given Problem:</strong> A mobile app checks a Raspberry Pi door lock continuously using naive <code>HTTP GET</code> polling every <code>2 seconds</code> (<code>86,400 &divide; 2 = 43,200 requests/day</code>), with each round-trip header + JSON body averaging <code>400 bytes</code>. Compare daily WAN traffic against an event-driven architecture transmitting <code>POST</code> requests strictly when the door actually unlocks (<code>12 events/day</code>) plus <code>1</code> hourly health heartbeat (<code>24/day</code> = <code>36 requests/day</code> at <code>400 bytes</code> each).</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Naive 2-Second Polling Volume:</strong> <code>43,200 req/day &times; 400 B = 17,280,000 bytes/day = 17.28 MB/day</code>.</span>
+                <span class="step-line"><strong>Step 2 — Event-Driven Upload Volume:</strong> <code>(12 + 24) &times; 400 B = 36 &times; 400 = 14,400 bytes/day = 14.40 KB/day</code> (<code>0.0144 MB/day</code>).</span>
+                <span class="step-line"><strong>Step 3 — Daily Traffic Eliminated:</strong> <code>((17,280,000 &minus; 14,400) &divide; 17,280,000) &times; 100 = 99.92%</code> wasted REST polling traffic eliminated!</span>
+                <span class="step-line"><strong>Verification:</strong> Request count fell from <code>43,200</code> down to <code>36</code> (<code>1,200&times;</code> fewer packets), leaving <code>1 / 1200 = 0.083%</code> used (<code>99.92%</code> saved).</span>
+              </div>
+              <div class="final-ans">Answer: Switching from 2-second REST polling to event-driven POSTs slashes daily WAN data from 17.28 MB/day down to 14.40 KB/day (99.92% saved).</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Explain Client&ndash;Server roles, write out Fielding&rsquo;s 6 REST rules (highlighting <strong>Statelessness</strong> and <strong>Uniform Resource Nouns</strong>), map all 4 HTTP methods + status codes cleanly alongside <strong>Fig 6.1</strong> and Flask server code, and conclude with why constant HTTP GET polling should be swapped for event-driven POSTs or MQTT push notifications. Never embed HTTP verbs inside REST resource URLs (e.g., avoid <code>/getDeviceTemp</code>; use <code>GET /devices/node1/latest</code>).
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: PRINTABLE REVISION SUMMARY & QUICK SHEET
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Unit 4 Printable Revision Summary &amp; Quick Sheet</span>
+              <div class="title-meta"><span class="marks-note">10-Minute Revision</span></div>
+            </div>
+
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>1. Arduino C++ Core</h4>
+                <ul>
+                  <li><strong>UNO Specs:</strong> ATmega328P, 16 MHz, 32K Flash, 2K SRAM, 5V I/O, D0&ndash;13 (6 ~ PWM), A0&ndash;5 (10-bit ADC).</li>
+                  <li><strong>Lifecycle:</strong> <code>setup()</code> runs once; <code>loop()</code> loops forever; prefer <code>millis()</code> over blocking <code>delay()</code>.</li>
+                  <li><strong>LED Safe Resistor:</strong> <code>R = (5V &minus; V_LED) &divide; I_f</code>.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>2. Arduino Sensors &amp; Actuators</h4>
+                <ul>
+                  <li><strong>Inputs:</strong> <code>analogRead()</code> (0..1023), ultrasonic <code>pulseIn()</code>, I2C <code>A4/A5</code>, interrupts <code>D2/D3</code>.</li>
+                  <li><strong>Outputs:</strong> <code>Servo.h</code>, H-bridge <code>L298N</code>, MOSFET + 1N4007 Flyback Diode.</li>
+                  <li><strong>Mandatory Rule:</strong> Separate motor supply + tied Common <code>GND</code>.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>3. Raspberry Pi Basics</h4>
+                <ul>
+                  <li><strong>SBC:</strong> Quad ARM SoC + Linux OS + 1&ndash;8 GB RAM + Eth/Wi-Fi/USB/HDMI.</li>
+                  <li><strong>GPIO Limits:</strong> Strictly <strong>3.3 V</strong>; NO internal analog ADC (use <code>MCP3008 / ADS1115</code>).</li>
+                  <li><strong>Divider (5V&rarr;3V):</strong> <code>2.2 k&Omega;</code> top + <code>3.3 k&Omega;</code> bottom; shutdown via <code>sudo halt</code>.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>4. Headless RPi &amp; Internet</h4>
+                <ul>
+                  <li><strong>Interfaces:</strong> <code>eth0</code> Wired, <code>wlan0</code> Wi-Fi (<code>nmcli</code>), 4G Dongle, USB Tether.</li>
+                  <li><strong>Access:</strong> Enable SSH (Port 22) + I2C/SPI in <code>sudo raspi-config</code>; test via <code>ip a</code> &amp; <code>ping</code>.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>5. RPi Python Automation</h4>
+                <ul>
+                  <li><strong>Setup:</strong> <code>python3 -m venv env</code> + <code>gpiozero</code> (uses <code>BCM</code> GPIO numbers!).</li>
+                  <li><strong>Resilience:</strong> Wrap <code>requests.post()</code> in <code>try/except</code>, add <code>time.sleep()</code>, auto-boot via <code>systemd</code>.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>6. Client-Server &amp; REST APIs</h4>
+                <ul>
+                  <li><strong>Constraints:</strong> Client-Server, <strong>Stateless</strong>, Cacheable, Uniform Nouns, Layered.</li>
+                  <li><strong>Verbs:</strong> <code>POST</code> (201), <code>GET</code> (200), <code>PUT/PATCH</code> (200), <code>DELETE</code> (204).</li>
+                  <li><strong>Anti-Pattern:</strong> Avoid continuous HTTP GET polling; push via events or MQTT.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: PRACTICE PROBLEMS (HIDDEN ANSWERS)
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: Quantitative &amp; Analytical Practice Problems</span>
+              <div class="title-meta"><span class="marks-note">6 Practice Problems</span></div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P1 (Arduino LED Current-Limiting Resistor):</strong> A <code>5.0 V</code> Arduino UNO digital output drives a green indicator LED with forward drop <code>V_f = 2.2 V</code> at safe current <code>14 mA</code> (<code>0.014 A</code>). Compute the exact minimum limiting resistor value in ohms.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u4-pa1" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u4-pa1">
+                Voltage across resistor = <code>5.0 &minus; 2.2 = 2.8 V</code>.<br />
+                <code>R = 2.8 V &divide; 0.014 A = <strong>200 ohms</strong></code> (use standard <code>220 &Omega;</code> for extra safety).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P2 (Arduino 8-Bit <code>analogWrite()</code> Output):</strong> Firmware calls <code>analogWrite(5, 204)</code> on a <code>5.0 V</code> Arduino pin. Compute the exact PWM Duty Cycle percentage and average equivalent DC voltage delivered.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u4-pa2" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u4-pa2">
+                Duty cycle = <code>(204 &divide; 255) &times; 100 = <strong>80.0%</strong></code>.<br />
+                Average voltage = <code>5.0 V &times; 0.80 = <strong>4.00 V</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P3 (Protecting 3.3 V Raspberry Pi Input):</strong> A <code>5.0 V</code> digital sensor feeds a divider built with top resistor <code>R1 = 10 k&Omega;</code> and grounded bottom resistor <code>R2 = 15 k&Omega;</code> before entering Raspberry Pi <code>GPIO23</code>. Verify the resulting pin voltage in Volts.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u4-pa3" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u4-pa3">
+                <code>V_out = 5.0 &times; 15 &divide; (10 + 15) = 75 &divide; 25 = <strong>3.00 V</strong></code> (safe below the <code>3.3 V</code> RPi ceiling!).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P4 (External <code>ADS1115</code> Python Sensor Readout):</strong> A Raspberry Pi Python script polls an external <code>ADS1115</code> I2C ADC set to <code>0.125 mV</code> (<code>0.000125 V</code>) per integer step and reads raw count <code>24,000</code>. Compute the exact sensor voltage in Volts.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u4-pa4" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u4-pa4">
+                <code>V_in = 24,000 &times; 0.000125 V = <strong>3.00 V</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P5 (REST Server Daily Ingestion Traffic):</strong> A Flask REST server receives JSON telemetry posts of <code>250 bytes</code> from <code>120</code> Raspberry Pi kiosks every <code>60 seconds</code> (<code>1,440 uploads/day</code> per kiosk). Compute total daily REST payload volume in decimal Megabytes (<code>1 MB = 10^6 bytes</code>).<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u4-pa5" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u4-pa5">
+                Total requests/day = <code>120 &times; 1,440 = 172,800 posts/day</code>.<br />
+                Total bytes = <code>172,800 &times; 250 B = 43,200,000 B = <strong>43.2 MB/day</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P6 (Board &amp; Architecture Debugging Triage):</strong> Identify and fix three broken student builds: (a) A Linux Raspberry Pi script tries calling <code>analogRead(A0)</code> natively inside Python; (b) An Arduino sketch waits with <code>delay(10000)</code> inside <code>loop()</code> causing missed emergency stop presses; and (c) A REST server URL was designed as <code>POST /api/deleteSensor?id=5</code>.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u4-pa6" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u4-pa6">
+                <strong>(a) Missing ADC:</strong> Raspberry Pi has no onboard analog pins; add an external <code>ADS1115</code> (I2C) or <code>MCP3008</code> (SPI) chip.<br />
+                <strong>(b) Blocking Delay:</strong> Replace <code>delay(10000)</code> with non-blocking <code>millis()</code> timing checks or a hardware pin interrupt.<br />
+                <strong>(c) Unrestful URI:</strong> Replace verbs in URLs with resource nouns + proper HTTP method: <code>DELETE /api/v1/sensors/5</code>.
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: 10-MARK EXAM QUESTION BANK (16 COLLAPSIBLE SCAFFOLDS)
+               ============================================================== -->
+          <article class="topic" id="part-9">
+            <div class="topic-title">
+              <span>Part 9: 10-Mark Exam Question Bank (16 Model Answer Scaffolds)</span>
+              <div class="title-meta"><span class="marks-note">16 University Scaffolds</span></div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Explain the Arduino UNO hardware architecture and trace the setup() and loop() sketch lifecycle with a non-blocking millis() example.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Describe ATmega328P CPU, 32K Flash, 2K SRAM, 14 digital (~ PWM), 6 ADC pins &amp; Serial port (<strong>Fig 1.1</strong>) (4M), Explain <code>setup()</code> vs. infinite <code>loop()</code> execution &amp; pin APIs (3M), Contrast blocking <code>delay()</code> against non-blocking <code>millis()</code> with code (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M &mdash; Numerical): Compute an LED series current-limiting resistor and 8-bit analogWrite() duty cycle plus average output voltage.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Draw LED GPIO loop showing anode, resistor, LED &amp; GND (2M), State <code>R = (V_s &minus; V_f) / I</code> and <code>(Val / 255) &times; 100</code> formulas (2M), Solve <code>E1.1</code> cleanly yielding <code>200 &Omega;</code> (<code>220 &Omega; = 13.64 mA</code>), <code>60.0%</code> duty, and <code>3.00 V</code> (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Explain how Analog, Ultrasonic (pulseIn), I2C, and Interrupt sensors integrate safely with Servo, H-Bridge, and Solenoid actuators on Arduino.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 2.1 Closed-Loop Integration Schematic</strong> (3M), Detail sensor pin bindings (A0, pulseIn, A4/A5 I2C, D2/D3 interrupts) (3M), Write full conditional Arduino sketch integrating ultrasonic check + Servo/MOSFET valve with tied Common Ground &amp; Flyback Diode (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M &mdash; Numerical): Decode Arduino 10-bit analogRead() values and ultrasonic pulseIn() round-trip echo times inside an irrigation loop.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> State 10-bit resolution (<code>5.0 V / 1024</code>) and echo <code>1/2</code> factor formulas (2M), Solve <code>E2.1</code> showing count <code>768 = 3.75 V</code> and <code>1,500 &mu;s = 25.5 cm</code> gap (6M), Add verification arithmetic (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Explain Raspberry Pi hardware architecture, Debian Linux OS, BCM vs. Physical GPIO numbering, and 3.3 V / Analog limitations.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Describe quad-core ARM SoC, GBs RAM, HDMI/USB/Wi-Fi, and 40-pin GPIO header (<strong>Fig 3.1B</strong>) (4M), Contrast BCM (<code>GPIO17</code>) vs. Physical Pin numbering (3M), Explain 3.3 V ceiling &amp; external SPI/I2C ADC need (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Compare Arduino UNO (Microcontroller) and Raspberry Pi (Single-Board Computer) across 8 hardware, OS, I/O &amp; application criteria.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 3.1 Side-by-Side Architecture</strong> (2M), Present complete 8-row comparison table (CPU, OS, 5V vs 3.3V, built-in ADC, real-time speed, power draw, safe shutdown, IoT tier role) (6M), Summarize when both pair cleanly together via USB/UART (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M &mdash; Numerical): Design and calculate a resistive voltage divider shifting a 5.0 V ultrasonic Echo pin safely down to 3.3 V Raspberry Pi GPIO logic.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Explain risk of overvoltage burning unbuffered SoC GPIO gates (2M), State divider equation <code>V_out = V_in &times; R2 / (R1 + R2)</code> (2M), Solve <code>E3.1</code> with <code>R1 = 2.2 k&Omega;</code> and <code>R2 = 3.3 k&Omega;</code> yielding safe <code>3.00 V</code> and <code>0.91 mA</code> draw (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M): Explain headless Raspberry Pi IoT system deployment and four practical ways to connect RPi to the Internet.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 4.1 Headless Deployment Architecture</strong> (2M), Walk through Imager Wi-Fi setup, SSH Port 22 &amp; <code>raspi-config</code> I2C/SPI activation (3M), Compare <code>eth0</code> Ethernet, <code>wlan0</code> Wi-Fi (<code>nmcli</code>), 4G LTE dongle, and USB smartphone tethering cleanly (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M &mdash; Numerical): Calculate 30-day microSD storage consumption for a Raspberry Pi station logging JSON telemetry plus hourly snapshots.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Show daily row count (<code>8,640/day &times; 200 B = 1.728 MB</code>) (4M), Show snapshot storage (<code>24 &times; 500 KB = 12.00 MB</code>) (3M), Compute 30-day total <code>411.84 MB</code> matching <code>E4.1</code> and explain log rotation safety (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Explain the workflow for running Python programs reliably on Raspberry Pi (venv, gpiozero, time.sleep, and systemd auto-start).</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 5.1 Python Execution Stack</strong> (2M), Explain PEP 668 isolated <code>venv</code> setup and <code>gpiozero</code> vs. legacy libraries (4M), Explain persistent background launching via <code>systemd</code> services (<code>Restart=always</code>) and cron jobs (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Write a clean Raspberry Pi Python program reading a PIR sensor, toggling an opto-relay, and posting JSON securely to a remote REST endpoint.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Show proper <code>gpiozero</code> object creation with BCM pin numbers (3M), Implement endless loop with <code>requests.post()</code> wrapped in <code>try/except</code> timeout resilience &amp; <code>time.sleep()</code> (5M), Add <code>try/finally</code> clean GPIO release (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M &mdash; Numerical): Interface an external I2C ADS1115 ADC from Python on Raspberry Pi and evaluate reading scaling plus sleep loop CPU duty.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Explain why RPi connects external <code>ADS1115</code> / <code>MCP3008</code> converters over I2C/SPI (3M), Solve <code>E5.1</code> raw count <code>16,000 &times; 0.125 mV = 2.00 V</code> and <code>10 ms / 10,000 ms = 0.10%</code> CPU duty (7M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Explain Client&ndash;Server Architecture and Fielding&rsquo;s 6 RESTful Architecture Constraints in IoT web backends.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 6.1 Client-Server REST Pipeline</strong> (2M), Define Client vs. Server responsibilities (2M), Explain all 6 REST constraints—especially Statelessness, Uniform Interface, and Cacheability—within IoT deployments (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M): Design a clean RESTful API endpoint table mapping CRUD verbs (POST, GET, PUT/PATCH, DELETE) and HTTP status codes for IoT telemetry + implement a minimal Flask server.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Define noun-based REST resource URIs (no verbs inside URLs) + status codes <code>200, 201, 400, 401, 404, 429</code> (5M), Write clean Flask ingest + latest read Python server routes cleanly matching Part 6 (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M &mdash; Numerical): Compare continuous HTTP REST polling bandwidth against event-driven REST POST uploads, explaining hybrid REST+MQTT integration.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Solve <code>E6.1</code> proving <code>43,200 req/day = 17.28 MB/day</code> polling drops to <code>14.40 KB/day</code> (<code>99.92%</code> saved) under events (6M), Explain why REST pairs cleanly with MQTT brokers for reverse cloud-to-device commands (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M &mdash; Hybrid Architecture): Propose when a factory solution should combine BOTH Arduino AND Raspberry Pi together over USB serial instead of choosing only one board.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Assign deterministic microsecond PWM motor timing + 10-bit analog sensor scans onto Arduino MCU front-end (4M), Connect UNO via USB serial (<code>/dev/ttyACM0</code>) onto Raspberry Pi Linux Edge Gateway (3M), Assign RPi local SQLite logging, TLS/MQTT/REST uploads &amp; camera AI (3M).</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 10: UNIT 4 INTERACTIVE QUIZ (33 QUESTIONS)
+               ============================================================== -->
+          <section class="quiz-card" id="part-10">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 10: Unit 4 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 concept questions + 8 step-by-step numericals = 33 questions (revealed when clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-iot-unit-4">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:58ch; margin:0 auto 1rem;">
+                Check understanding of Arduino C++ Lifecycle, Sensor/Actuator Wiring, Raspberry Pi 3.3 V GPIO &amp; Networking, Python Automation (gpiozero/systemd), and Client-Server RESTful APIs!
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 4 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 0. Dynamic Branch Breadcrumb & Switcher Tabs (?branch=it | aids | cse) */
+      const LABELS = {
+        it: "IT (Information Technology)",
+        aids: "AIDS (AI & Data Science)",
+        cse: "CSE (Computer Science)"
+      };
+      const params = new URLSearchParams(window.location.search);
+      const rawKey = (params.get("branch") || "it").toLowerCase();
+      const safeKey = LABELS[rawKey] ? rawKey : "it";
+
+      const homeTop = document.getElementById("homeTopBtn");
+      const branchCrumb = document.getElementById("branchCrumb");
+      const subjCrumb = document.getElementById("subjCrumb");
+      const u1Tab = document.getElementById("u1Tab");
+      const u2Tab = document.getElementById("u2Tab");
+      const u3Tab = document.getElementById("u3Tab");
+      const u4Tab = document.getElementById("u4Tab");
+      const hubTab = document.getElementById("hubTab");
+      const u1Ref = document.getElementById("u1RefLink");
+      const u2Ref = document.getElementById("u2RefLink");
+      const u3Ref = document.getElementById("u3RefLink");
+      const u1p5 = document.getElementById("u1p5Link");
+      const u2p4 = document.getElementById("u2p4Link");
+      const u2p6 = document.getElementById("u2p6Link");
+      const u3p2 = document.getElementById("u3p2Link");
+      const u3p4 = document.getElementById("u3p4Link");
+
+      if (homeTop) homeTop.href = `../../index.html#branch/${safeKey}`;
+      if (branchCrumb) {
+        branchCrumb.textContent = LABELS[safeKey];
+        branchCrumb.href = `../../index.html#branch/${safeKey}`;
+      }
+      if (subjCrumb) subjCrumb.href = `index.html?branch=${safeKey}`;
+      if (u1Tab) u1Tab.href = `unit-1.html?branch=${safeKey}`;
+      if (u2Tab) u2Tab.href = `unit-2.html?branch=${safeKey}`;
+      if (u3Tab) u3Tab.href = `unit-3.html?branch=${safeKey}`;
+      if (u4Tab) u4Tab.href = `unit-4.html?branch=${safeKey}`;
+      if (hubTab) hubTab.href = `index.html?branch=${safeKey}`;
+      if (u1Ref) u1Ref.href = `unit-1.html?branch=${safeKey}`;
+      if (u2Ref) u2Ref.href = `unit-2.html?branch=${safeKey}`;
+      if (u3Ref) u3Ref.href = `unit-3.html?branch=${safeKey}`;
+      if (u1p5) u1p5.href = `unit-1.html?branch=${safeKey}#part-5`;
+      if (u2p4) u2p4.href = `unit-2.html?branch=${safeKey}#part-4`;
+      if (u2p6) u2p6.href = `unit-2.html?branch=${safeKey}#part-6`;
+      if (u3p2) u3p2.href = `unit-3.html?branch=${safeKey}#part-2`;
+      if (u3p4) u3p4.href = `unit-3.html?branch=${safeKey}#part-4`;
+
+      /* 1. Theme Sync & Collapsible Desktop / Mobile Sidebar */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      const sidebar = document.getElementById("sidebar");
+      const menuBtn = document.getElementById("menuBtn");
+
+      function setTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        if (themeBtn) themeBtn.textContent = mode === "dark" ? "\u2600\uFE0F Light" : "\uD83C\uDF19 Dark";
+        try { localStorage.setItem("cns_theme", mode); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem("cns_theme");
+        if (saved === "light" || saved === "dark") setTheme(saved);
+        else setTheme("dark");
+      } catch (_) {
+        setTheme("dark");
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+      }
+
+      function syncMenuButton() {
+        if (!menuBtn || !sidebar) return;
+        const isMobile = window.innerWidth <= 920;
+        if (isMobile) {
+          const open = sidebar.classList.contains("open");
+          menuBtn.textContent = open ? "\u2715 Close" : "\u2630 Parts";
+          menuBtn.setAttribute("aria-expanded", String(open));
+        } else {
+          const collapsed = document.body.classList.contains("sidebar-collapsed");
+          menuBtn.textContent = collapsed ? "\u2630 Show Panel" : "\u2715 Hide Panel";
+          menuBtn.setAttribute("aria-expanded", String(!collapsed));
+        }
+      }
+
+      try {
+        if (window.innerWidth > 920 && localStorage.getItem("site_sidebar") === "collapsed") {
+          document.body.classList.add("sidebar-collapsed");
+        }
+      } catch (_) {}
+      syncMenuButton();
+
+      if (menuBtn && sidebar) {
+        menuBtn.addEventListener("click", () => {
+          if (window.innerWidth <= 920) {
+            sidebar.classList.toggle("open");
+          } else {
+            document.body.classList.toggle("sidebar-collapsed");
+            try {
+              localStorage.setItem(
+                "site_sidebar",
+                document.body.classList.contains("sidebar-collapsed") ? "collapsed" : "expanded"
+              );
+            } catch (_) {}
+          }
+          syncMenuButton();
+        });
+
+        sidebar.addEventListener("click", (e) => {
+          if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
+            sidebar.classList.remove("open");
+            syncMenuButton();
+          }
+        });
+
+        window.addEventListener("resize", syncMenuButton);
+      }
+
+      /* 2. Active Scroll-Spy */
+      const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+      const targets = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                const match = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
+                if (match) match.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+
+      /* 3. Topic Progress Sync (iot_u4_done) */
+      const checks = Array.from(document.querySelectorAll(".topic-check"));
+      const bar = document.getElementById("unitProgressBar");
+      const label = document.getElementById("unitProgressLabel");
+      let doneMap = {};
+      try { doneMap = JSON.parse(localStorage.getItem("iot_u4_done") || "{}"); } catch (_) {}
+
+      function refreshProgress() {
+        const doneCount = checks.filter((c) => c.checked).length;
+        if (bar) bar.style.width = `${(doneCount / Math.max(checks.length, 1)) * 100}%`;
+        if (label) label.textContent = `${doneCount} / ${checks.length} Core Topics Completed`;
+      }
+
+      checks.forEach((c) => {
+        c.checked = Boolean(doneMap[c.dataset.topic]);
+        c.addEventListener("change", () => {
+          doneMap[c.dataset.topic] = c.checked;
+          try { localStorage.setItem("iot_u4_done", JSON.stringify(doneMap)); } catch (_) {}
+          refreshProgress();
+        });
+      });
+      refreshProgress();
+    })();
+  </script>
+  <script src="assets/unit4-interactive.js"></script>
+</body>
+</html>

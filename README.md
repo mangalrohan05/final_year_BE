@@ -72,15 +72,17 @@ final_year_BE/
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
-    └── iot/                          # Internet of Things (IT & AIDS Branches — Units 1–3 Live)
+    └── iot/                          # Internet of Things (IT & AIDS Branches — Units 1–4 Live)
         ├── index.html                # IoT Subject Hub (Dynamic IT / AIDS Breadcrumbs & Progress)
         ├── unit-1.html               # Unit 1: Intro, Architecture, Design Principles, Applications, Sensing & WSN
         ├── unit-2.html               # Unit 2: Motion/Environmental/Chemical/Physical/Perception Sensors & Actuators
         ├── unit-3.html               # Unit 3: Networking, Gateways, Wireless & Data Protocols, M2M & Interop
+        ├── unit-4.html               # Unit 4: Arduino Programming, Raspberry Pi, Python IoT & RESTful Server APIs
         ├── assets/
         │   ├── unit1-interactive.js  # Practice Reveal & 33-Q Quiz
         │   ├── unit2-interactive.js  # Practice Reveal & 33-Q Quiz
-        │   └── unit3-interactive.js  # Practice Reveal & 33-Q Quiz
+        │   ├── unit3-interactive.js  # Practice Reveal & 33-Q Quiz
+        │   └── unit4-interactive.js  # Practice Reveal & 33-Q Quiz
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
@@ -93,12 +95,12 @@ Home (index.html)
   │     │     ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     │     ├── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–5 Complete)
   │     │     ├── CC (subjects/cc/index.html) — Cloud Computing (Units 1–5 Complete)
-  │     │     └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–3 Live)
+  │     │     └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–4 Live)
   │     ├── CSE (Computer Science & Engineering)
   │     │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     └── AIDS (Artificial Intelligence & Data Science)
   │           ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
-  │           └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–3 Live)
+  │           └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–4 Live)
   └── Interview
         ├── Web Development (interview/web-dev.html) — Deep Architectural Interview Prep
         └── SQL & DBMS (interview/sql-dbms.html) — Deep DBMS Internals & Solved SQL Prep
@@ -109,7 +111,7 @@ Home (index.html)
 ## Tech Stack
 
 - **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive reveal/copy/quiz engines powered by `subjects/cns/assets/*-interactive.js`, `subjects/dsa/assets/*-interactive.js`, `subjects/cc/assets/*-interactive.js`, `subjects/iot/assets/*-interactive.js`, `interview/assets/webdev-interactive.js`, and `interview/assets/sqldbms-interactive.js`).
-- Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar` persisted across all 22 unit, summary, and interview pages) via `localStorage`, plus Print/PDF-ready stylesheets.
+- Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar` persisted across all 23 unit, summary, and interview pages) via `localStorage`, plus Print/PDF-ready stylesheets.
 
 ---
 
@@ -216,6 +218,15 @@ Home (index.html)
   - **Part 5:** Machine-to-Machine (`M2M`) — ETSI 3-Domain Model, Vertical Silos vs. Horizontal IoT Cloud & `1.44 GB -> 57.6 MB` (`96.0%` savings) Cellular Batching Numerical (`E5.1` + `Fig 5.1` SVG).
   - **Part 6:** Interoperability in IoT — Technical, Syntactic, Semantic (`W3C WoT`, `IPSO 3303`, `oneM2M`, `Matter`) & Organizational tiers + Multi-Vendor ICU Fix Case (`E6.1` + `Fig 6.1` SVG).
   - **Parts 7–10:** Printable Cheat Sheet (6 cards), 6 Verified Reveal Practice Problems (`P1–P6`), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 3 Quiz (33 Questions)"`.
+- **Unit 4 (`subjects/iot/unit-4.html` + `assets/unit4-interactive.js`):**
+  - **Part 0:** Prerequisite Refresher (linking Units 1–3 MCU vs. SBC boundary, `5 V`/`3.3 V` GPIO limits & `HTTP` REST bandwidth vs. `MQTT`).
+  - **Part 1:** Introduction to Arduino Programming — ATmega328P Architecture, `setup()`/`loop()` Lifecycle, Digital I/O & `8-bit` `490 Hz` PWM + LED Resistor (`200 Ω` / `220 Ω`) & PWM (`60.0%` / `3.00 V`) Numerical (`E1.1` + `Fig 1.1` SVG).
+  - **Part 2:** Integration of Sensors & Actuators with Arduino — `10-bit` ADC (`0–1023`), `HC-SR04` `pulseIn()`, `I2C`/`SPI`, `L298N` H-Bridge, Relay Optocouplers & `DHT11`/`LCD` + `ADC 768` (`3.75 V`) & `1,500 µs` (`25.5 cm`) Numerical (`E2.1` + `Fig 2.1` SVG).
+  - **Part 3:** Introduction to Raspberry Pi — Broadcom `BCM2711` Quad-Core SoC, `Raspberry Pi OS`, MicroSD `EXT4` Boot, Headless SSH/VNC & `40-Pin` `3.3 V` GPIO Header + `5 V -> 3.00 V` Voltage Divider Numerical (`2.2 kΩ / 3.3 kΩ`, `E3.1` + `Fig 3.1` SVG).
+  - **Part 4:** Implementation of IoT Systems & Connecting RPi to the Internet — `eth0`/`wlan0`, `wpa_supplicant`/`nmcli`, DHCP vs. Static IP, `NTP` Clock Sync, SSH/SFTP & 30-Day Local Flash Budget (`411.84 MB`, `E4.1` + `Fig 4.1` SVG).
+  - **Part 5:** Running Python Programs on Raspberry Pi — `gpiozero`, `venv`, `smbus2`/`spidev`, `ADS1115` `16-bit` I2C ADC, `Flask` & `systemd` Auto-Start Services + `ADS1115 16,000` (`2.00 V`) & `0.10%` CPU Duty Numerical (`E5.1` + `Fig 5.1` SVG).
+  - **Part 6:** Connecting with Server Components — Request-Response Client-Server Architecture, Stateless REST Principles, HTTP Verbs (`GET/POST/PUT/DELETE`), JSON Payloads, Status Codes & API Auth + `99.92%` REST Bandwidth Savings (`17.28 MB/d -> 14.40 KB/d`) Numerical (`E6.1` + `Fig 6.1` SVG).
+  - **Parts 7–10:** Printable Cheat Sheet (6 cards), 6 Verified Reveal Practice Problems (`P1–P6`), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 4 Quiz (33 Questions)"`.
 
 ### Data Science & Analytics — IT Branch (`subjects/dsa/`)
 - **Subject Hub (`subjects/dsa/index.html`):** Registered strictly under the **IT** branch in `index.html`.

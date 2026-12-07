@@ -36,3 +36,16 @@ All quantitative calculations in `subjects/iot/unit-1.html` and `subjects/iot/as
 | `E5.1` | Cellular M2M Fleet vs. Edge-Batched IoT | `1,000` meters: `500 B × 96/d × 30d` vs. `80 B × 24/d × 30d` | `1.44 GB/mo` -> `57.6 MB/mo` (**96.0% traffic saved**) | PASS |
 | `P1–P5` | Practice Problems Numerical Checks | P1 6LoWPAN; P2 buf; P3 LoRa; P4 CoAP vs HTTP; P5 ZigBee | `42 B / 87.5%`; `1.44 MB`; `120 pkt/hr`; `90%`; `4 ms` | PASS |
 | `Q26–Q33` | Quiz Numerical Set (8 Fresh Items) | IPv6 bits; 6LoWPAN%; buf MB; LoRa; BLE ms; MQTT B; CoAP%; M2M | `128`, `87.5%`, `4 MB`, `90`, `2 ms`, `2 B`, `90%`, `0.30 GB` | PASS |
+
+## Unit 4 Verified Examples, Practice Problems & Quiz Numericals
+
+| ID | Topic | Verified Inputs & Logic | Output Result | Status |
+|---|---|---|---|---|
+| `E1.1` | Arduino LED Resistor & 8-Bit PWM Duty | `(5.0 - 2.0)/0.015 A`; `analogWrite(9, 153)` (`153/255`) | `R_min = 200 Ω` (`220 Ω -> 13.64 mA`); **60.0% duty = 3.00 V** | PASS |
+| `E2.1` | Arduino `analogRead(768)` & `pulseIn(1500 us)` | `768*(5/1024)`; `(0.034 * 1500)/2` | **3.75 V** (`75%` full scale); **25.5 cm** obstacle distance | PASS |
+| `E3.1` | 5V-to-3.3V Raspberry Pi Level Divider | `5.0 * 3.3 / (2.2 + 3.3)` (`2.2k` top, `3.3k` bottom) | **3.00 V** safe HIGH logic level (`< 3.3 V`) | PASS |
+| `E4.1` | RPi 30-Day Edge SQLite + Snapshot SD Storage | `8,640*200 B` (`1.728 MB/d`) + `24*500 KB` (`12 MB/d`) × 30 | `13.728 MB/day` × 30 = **411.84 MB** | PASS |
+| `E5.1` | Python `ADS1115` Readout & Loop CPU Duty | `16,000 * 0.125 mV` (`4.096 V`); `10 ms / 10,000 ms` sleep | **2.00 V** input; **0.1% loop active duty** | PASS |
+| `E6.1` | REST Polling Waste vs. Event-Driven POST | `43,200 req/d * 400 B` vs. `36 req/d * 400 B` | `17.28 MB/d -> 14.4 KB/d` (**99.92% bandwidth saved**) | PASS |
+| `P1–P5` | Practice Problems Numerical Checks | P1 LED R; P2 `analogWrite(204)`; P3 RPi div; P4 ADS; P5 REST | `200 Ω`; `80% / 4.00 V`; `3.00 V`; `3.00 V`; `43.2 MB/day` | PASS |
+| `Q26–Q33` | Quiz Numerical Set (8 Fresh Items) | max 8b; LED mA; PWM%; RPi V; div V; RPi KB/hr; REST code; poll% | `255`, `10 mA`, `20%`, `3.3 V`, `3.0 V`, `216 KB`, `201`, `95%` | PASS |
