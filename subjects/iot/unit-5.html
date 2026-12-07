@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Unit 5 — SDN, Cloud Architectures, QoS/QoE, XaaS, Data Analytics &amp; Industry 4.0</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #1d4ed8;
+      --accent-bg: rgba(29, 78, 216, 0.06);
+      --accent-border: rgba(29, 78, 216, 0.25);
+
+      --hero: #0f172a;
+      --sidebar-w: 284px;
+      --topbar-h: 56px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+
+      --accent: #60a5fa;
+      --accent-bg: rgba(96, 165, 250, 0.08);
+      --accent-border: rgba(96, 165, 250, 0.28);
+
+      --hero: #020617;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 20px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 0.55rem; line-height: 1.32; color: var(--text); }
+    p { margin: 0 0 0.85rem; color: var(--text-soft); }
+    ul, ol { margin: 0.35rem 0 1rem; padding-left: 1.45rem; color: var(--text-soft); }
+    li { margin-bottom: 0.44rem; }
+    li strong { color: var(--text); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--subtle);
+      color: var(--text);
+      padding: 0.1rem 0.36rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    pre {
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.9rem 1.05rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      line-height: 1.58;
+      margin: 0.7rem 0 1.1rem;
+    }
+
+    pre code { background: transparent; border: none; padding: 0; font-size: inherit; color: inherit; }
+
+    .metric-block {
+      font-family: var(--mono);
+      font-size: 0.91rem;
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      padding: 0.82rem 1.05rem;
+      border-radius: 7px;
+      margin: 0.75rem 0 1rem;
+      line-height: 1.75;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.25rem;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.56rem 0.76rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .table-scroll { overflow-x: auto; margin-bottom: 0.75rem; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      background: var(--subtle);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.82rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    [data-theme="dark"] .btn-primary { color: #0b1120; }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .menu-btn { display: inline-flex; }
+
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: var(--topbar-h);
+      bottom: 0;
+      left: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.9rem 2rem;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-group-title {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0.6rem 0.5rem 0.4rem;
+    }
+
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.4rem 0.62rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      margin-bottom: 0.14rem;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover { background: var(--subtle); color: var(--accent); }
+    .nav-link.active { background: var(--accent-bg); color: var(--accent); font-weight: 700; border-left-color: var(--accent); }
+    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.4rem; }
+
+    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.8rem 2rem 4.5rem; min-width: 0; transition: margin-left 0.22s ease; }
+    .container { max-width: 890px; margin: 0 auto; transition: max-width 0.22s ease; }
+
+    .crumb-bar {
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .unit-super-heading {
+      background: var(--hero);
+      color: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.75rem 1.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .unit-label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .unit-super-heading h1 { color: #ffffff; font-size: clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom: 0.45rem; }
+    .unit-super-heading p { color: rgba(248, 250, 252, 0.88); margin-bottom: 1rem; font-size: 0.94rem; }
+
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .jump-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .jump-chip:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .topic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.65rem 1.8rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .topic-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      padding-bottom: 0.72rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-meta { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .marks-note {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+    }
+
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .done-toggle input { accent-color: var(--accent); cursor: pointer; }
+
+    .topic h3 { font-size: 1.08rem; margin-top: 1.4rem; margin-bottom: 0.48rem; color: var(--text); }
+    .topic h4 { font-size: 0.96rem; margin-top: 1rem; margin-bottom: 0.34rem; color: var(--accent); }
+
+    .diagram {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      margin: 0.95rem 0 1.2rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram svg {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 0.35rem;
+    }
+
+    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.42rem; font-weight: 600; }
+
+    details.solved-box {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 0.95rem 1.15rem;
+      margin: 1rem 0 1.15rem;
+    }
+
+    details.solved-box summary.solved-head {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 0.96rem;
+      cursor: pointer;
+      list-style-position: inside;
+      margin-bottom: 0.45rem;
+    }
+
+    .step {
+      margin: 0.45rem 0 0.7rem;
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--border-strong);
+      line-height: 1.76;
+    }
+
+    .step-line { display: block; margin: 0.22rem 0; }
+
+    .final-ans {
+      margin-top: 0.7rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.72;
+    }
+
+    .exam-notes {
+      margin-top: 1.1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.93rem;
+      color: var(--text-soft);
+    }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+    .cheat-card { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.95rem 1.05rem; font-size: 0.89rem; }
+    .cheat-card h4 { margin-top: 0; font-size: 0.95rem; color: var(--accent); }
+
+    .practice-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 1rem 1.15rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .practice-ans { display: none; margin-top: 0.7rem; padding: 0.75rem 0.9rem; background: var(--subtle); border: 1px solid var(--border-strong); border-left: 3px solid var(--accent); border-radius: 7px; font-size: 0.92rem; }
+    .practice-ans.is-revealed { display: block; }
+
+    details.scaffold-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.95rem 1.15rem; margin-bottom: 0.78rem; background: var(--bg); }
+    details.scaffold-card summary { font-weight: 700; color: var(--text); cursor: pointer; font-size: 0.96rem; }
+    .scaffold-list { margin: 0.6rem 0 0; padding-left: 1.35rem; font-size: 0.92rem; }
+
+    .quiz-card { background: var(--surface); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.6rem 1.75rem; margin-top: 1.8rem; }
+    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.8rem; margin-bottom: 1.15rem; border-bottom: 1px solid var(--border); }
+    .score-badge { font-family: var(--mono); font-weight: 800; font-size: 0.86rem; padding: 0.32rem 0.75rem; border-radius: 999px; background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+    .quiz-start-panel { text-align: center; padding: 1.85rem 1.2rem; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 10px; }
+    .is-hidden { display: none !important; }
+    .q-block { border: 1px solid var(--border); border-radius: 8px; padding: 0.95rem 1.05rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .q-block.is-right { border-left: 4px solid var(--accent); background: var(--accent-bg); }
+    .q-block.is-wrong { border-left: 4px solid #64748b; }
+    .q-text { font-weight: 700; margin-bottom: 0.6rem; color: var(--text); }
+    .q-opts { display: flex; flex-direction: column; gap: 0.38rem; }
+    .q-opt { display: flex; align-items: flex-start; gap: 0.52rem; padding: 0.45rem 0.68rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+    .q-opt:hover { border-color: var(--accent); }
+    .q-opt input { margin-top: 0.25rem; accent-color: var(--accent); }
+    .q-input { width: 230px; max-width: 100%; padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 0.95rem; }
+    .q-hint { margin-top: 0.48rem; padding: 0.48rem 0.72rem; border-radius: 6px; background: var(--subtle); border: 1px solid var(--border-strong); font-size: 0.86rem; display: none; }
+    .q-hint.show { display: block; }
+    .q-feedback { margin-top: 0.6rem; padding: 0.55rem 0.78rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 0.89rem; display: none; }
+    .q-feedback.show { display: block; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.1rem; }
+
+    .progress-bar-wrap { background: var(--subtle); border: 1px solid var(--border-strong); border-radius: 999px; height: 10px; overflow: hidden; margin-top: 0.4rem; }
+    .progress-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
+
+    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+
+    body.sidebar-collapsed .sidebar { transform: translateX(-105%); }
+    body.sidebar-collapsed .content { margin-left: 0; }
+    body.sidebar-collapsed .container { max-width: 1040px; }
+
+    @media (max-width: 920px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
+      .content { margin-left: 0 !important; padding: 1.2rem 1rem 4rem; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump, .crumb-bar, .quiz-start-panel, .done-toggle { display: none !important; }
+      .content { margin-left: 0 !important; padding: 0; }
+      .container { max-width: 100%; }
+      .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topic, details.solved-box, .quiz-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">&#9776; Parts</button>
+      <a id="homeTopBtn" href="../../index.html#branch/it" class="btn">&larr; Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">IoT</span>
+        <span>Internet of Things (IT &amp; AI)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 5 Table of Contents">
+      <div class="nav-group-title">Unit 5 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 5 Overview &amp; Roadmap</a></li>
+        <li><a class="nav-link" href="#part-0">Part 0: Prerequisite Refresher</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: SDN for IoT</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: Cloud &amp; XaaS</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: Energy, QoS &amp; QoE</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: Storage, Search &amp; Analytics</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: Industry 4.0 &amp; IIoT</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: IIoT Applications</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Printable Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: Practice Problems (6)</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: 10-Mark Exam Bank (16 Qs)</a></li>
+        <li><a class="nav-link" href="#part-10">Part 10: Unit 5 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--accent); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>&rsaquo;</span>
+            <a id="branchCrumb" href="../../index.html#branch/it" style="color:var(--accent); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>&rsaquo;</span>
+            <a id="subjCrumb" href="index.html?branch=it" style="color:var(--accent); text-decoration:none; font-weight:600;">Internet of Things</a>
+            <span>&rsaquo;</span>
+            <strong style="color:var(--text);">Unit 5</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" id="u1Tab" href="unit-1.html?branch=it">U1: Basics &amp; WSN</a>
+            <a class="btn" id="u2Tab" href="unit-2.html?branch=it">U2: Sensors &amp; Actuators</a>
+            <a class="btn" id="u3Tab" href="unit-3.html?branch=it">U3: Protocols &amp; M2M</a>
+            <a class="btn" id="u4Tab" href="unit-4.html?branch=it">U4: Arduino &amp; RPi</a>
+            <a class="btn btn-primary" id="u5Tab" href="unit-5.html?branch=it">U5: Cloud &amp; IIoT</a>
+            <a class="btn" id="hubTab" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="unit-5">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 5 &bull; SDN, CLOUD IoT ARCHITECTURES, ANALYTICS &amp; INDUSTRY 4.0</span>
+            <h1>SDN, Cloud Architectures, Energy Efficiency, QoS/QoE, Data Analytics &amp; IIoT Applications</h1>
+            <p>
+              <strong>Unit 5 Syllabus:</strong> Introduction to SDN, Cloud Architectures for IoT. Concepts of Energy Efficiency, QoS, QoE and Everything as a Service (XaaS). Unstructured vs Structured Data Storage. Searching and Data Analytics in IoT. Introduction to Industry 4.0 and Industrial IoT. Application in the areas of Factories and Assembly Line, Food Industry, Healthcare, Power Plants, Inventory Management &amp; Quality Control, Plant Safety and Security etc.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-0">P0: Recap</a>
+              <a class="jump-chip" href="#part-1">P1: SDN</a>
+              <a class="jump-chip" href="#part-2">P2: Cloud &amp; XaaS</a>
+              <a class="jump-chip" href="#part-3">P3: Energy &amp; QoS/QoE</a>
+              <a class="jump-chip" href="#part-4">P4: Storage &amp; Analytics</a>
+              <a class="jump-chip" href="#part-5">P5: Industry 4.0</a>
+              <a class="jump-chip" href="#part-6">P6: IIoT Domains</a>
+              <a class="jump-chip" href="#part-7">P7: Cheat Sheet</a>
+              <a class="jump-chip" href="#part-8">P8: Practice</a>
+              <a class="jump-chip" href="#part-9">P9: Exam Bank</a>
+              <a class="jump-chip" href="#part-10">P10: Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit 5 Overview, Syllabus Mapping &amp; Quantitative Metrics</span>
+              <div class="title-meta"><span class="marks-note">Complete Syllabus Map</span></div>
+            </div>
+
+            <div style="margin-bottom:1rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
+                <span>Unit 5 Reading Progress</span>
+                <span id="unitProgressLabel">0 / 6 Core Topics Completed</span>
+              </div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="unitProgressBar"></div></div>
+            </div>
+
+            <h3>Teaching Sequence &amp; Syllabus Alignment</h3>
+            <p>
+              Unit 5 scales single-board IoT prototypes up into nationwide cloud infrastructure and industrial automation. It opens by showing how <strong>Software-Defined Networking (SDN)</strong> manages millions of shifting sensor streams through a central software controller, before connecting Edge/Fog gateways into scalable <strong>Cloud Architectures</strong> and <strong>Everything-as-a-Service (XaaS)</strong> models. It next examines how large fleets sustain multi-year runtime via <strong>Energy Efficiency</strong> while satisfying strict network <strong>QoS</strong> and human <strong>QoE</strong> targets, contrasts <strong>Structured vs. Unstructured Storage</strong> paired with fast <strong>Searching and Data Analytics</strong>, and closes with <strong>Industry 4.0 / IIoT</strong> deployments across factories, food processing, healthcare, power plants, warehouses, and plant safety.
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Core Subject Matter</th><th>Exact Syllabus Mapping</th><th>Worked Items</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 0</strong></td><td>REST/MQTT Uplinks, Gateway Compression &amp; Duty-Cycle Linkages</td><td>Prerequisite refresher from Units 1&ndash;4</td><td>&mdash;</td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>SDN Control vs. Data Plane, OpenFlow, North/Southbound APIs &amp; IoT Routing</td><td>Introduction to SDN</td><td><code>E1.1</code></td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Edge&ndash;Fog&ndash;Cloud Pipelines, Ingestion/Broker/Analytics &amp; XaaS Models</td><td>Cloud Architectures for IoT; Everything as a Service (XaaS)</td><td><code>E2.1</code></td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>Hardware/MAC/Cloud Energy Saving, QoS Metrics, QoE MOS &amp; SLA Tuning</td><td>Concepts of Energy Efficiency, QoS, QoE</td><td><code>E3.1</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Structured SQL/Time-Series vs. Unstructured NoSQL Lakes, Search &amp; 4 Analytics Tiers</td><td>Unstructured vs Structured Storage; Searching &amp; Data Analytics</td><td><code>E4.1</code></td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Revolutions 1.0&ndash;4.0, 9 Pillars, Digital Twins, OPC-UA, Consumer vs. IIoT &amp; OEE</td><td>Introduction to Industry 4.0 and Industrial IoT</td><td><code>E5.1</code></td></tr>
+                  <tr><td><strong>Part 6</strong></td><td>Factories, Food Cold-Chain, Healthcare, Power Plants, Inventory/QC &amp; Safety/Security</td><td>Application in 6 Industrial Sectors</td><td><code>E6.1</code></td></tr>
+                  <tr><td><strong>Parts 7&ndash;10</strong></td><td>Printable Cheat Sheet, 6 Practice Problems, 16 Ten-Mark Exam Scaffolds &amp; 33-Q Quiz</td><td>Revision &amp; Assessment</td><td><code>P1&ndash;P6</code>, <code>Q1&ndash;Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Standard Quantitative Formulas Used Across Unit 5</h3>
+            <div class="metric-block">
+              SDN Control Overhead (%) = [ (Packet_In_B + FlowMod_B) &divide; Total_Flow_Payload_B ] &times; 100<br />
+              Fog Bandwidth Saved (%) = [ (Raw_Cloud_GB &minus; Fog_Filtered_GB) &divide; Raw_Cloud_GB ] &times; 100<br />
+              Duty-Cycled Current I_avg = [ (T_on &times; I_on) + (T_sleep &times; I_sleep) ] &divide; T_cycle &nbsp;|&nbsp; PDR (%) = 100 &minus; Packet_Loss (%)<br />
+              30-Day Storage Size (B) = Nodes &times; Messages_per_Day &times; Bytes_per_Message &times; 30<br />
+              Industry 4.0 OEE = Availability &times; Performance &times; Quality &nbsp;|&nbsp; Payback (Months) = CapEx &divide; Monthly_Net_Savings
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 0: PREREQUISITE REFRESHER
+               ============================================================== -->
+          <article class="topic" id="part-0">
+            <div class="topic-title">
+              <span>Part 0: Prerequisite Refresher (From Units 1&ndash;4)</span>
+              <div class="title-meta"><span class="marks-note">Quick Concept Bridge</span></div>
+            </div>
+
+            <ul>
+              <li><strong>Core Foundations Carried Forward from <a id="u1RefLink" href="unit-1.html?branch=it" style="color:var(--accent); font-weight:700; text-decoration:none;">Unit 1</a>, <a id="u2RefLink" href="unit-2.html?branch=it" style="color:var(--accent); font-weight:700; text-decoration:none;">Unit 2</a>, <a id="u3RefLink" href="unit-3.html?branch=it" style="color:var(--accent); font-weight:700; text-decoration:none;">Unit 3</a> &amp; <a id="u4RefLink" href="unit-4.html?branch=it" style="color:var(--accent); font-weight:700; text-decoration:none;">Unit 4</a>:</strong>
+                <ul>
+                  <li><strong>Edge vs. Cloud Bandwidth Filtering (<a id="u1p2Link" href="unit-1.html?branch=it#part-2" style="color:var(--accent); text-decoration:none;">U1 P2</a> &amp; <a id="u3p2Link" href="unit-3.html?branch=it#part-2" style="color:var(--accent); text-decoration:none;">U3 P2</a>):</strong> Smart gateways aggregate raw bursts locally rather than streaming every noisy frame over expensive wide-area networks. Unit 5 formalizes this split as <strong>Edge &rarr; Fog &rarr; Cloud</strong> hierarchies managed through <strong>SDN</strong> controllers.</li>
+                  <li><strong>Battery Duty-Cycling (<a id="u1p3Link" href="unit-1.html?branch=it#part-3" style="color:var(--accent); text-decoration:none;">U1 P3</a>):</strong> Wireless sensors survive months only by keeping radios asleep 98% of the time—an engineering pillar expanded into network-wide <strong>Energy Efficiency</strong> vs. latency <strong>QoS</strong> trade-offs in Part 3.</li>
+                  <li><strong>RESTful &amp; MQTT Server Ingestion (<a id="u3p4Link" href="unit-3.html?branch=it#part-4" style="color:var(--accent); text-decoration:none;">U3 P4</a> &amp; <a id="u4p6Link" href="unit-4.html?branch=it#part-6" style="color:var(--accent); text-decoration:none;">U4 P6</a>):</strong> JSON telemetry uploaded by Raspberry Pi gateways enters Cloud message brokers, splits into structured/unstructured storage, and feeds predictive IIoT machine-learning pipelines.</li>
+                </ul>
+              </li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: INTRODUCTION TO SDN FOR IOT
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: Introduction to Software-Defined Networking (SDN) for IoT</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p1" /> Mark Done</label>
+                <span class="marks-note">10 Marks Core Networking</span>
+              </div>
+            </div>
+
+            <h3>Formal Definition &amp; Motivation</h3>
+            <p>
+              <strong>Software-Defined Networking (SDN):</strong> SDN is a modern programmable network architecture that cleanly separates the intelligent <strong>Control Plane</strong> (the central software brain deciding where packets should go) from the high-speed <strong>Data Plane</strong> (the hardware switches that simply forward packets along installed rules). In traditional networking, every switch and router embeds its own local control firmware—requiring manual reconfiguration box by box when campus sensors scale or traffic spikes. SDN moves all routing intelligence into a centralized software <strong>SDN Controller</strong> using standardized APIs so network engineers write global traffic, priority, and security policies in code once and push rules automatically across hundreds of switches in milliseconds.
+            </p>
+
+            <h3>1. Three SDN Planes &amp; Standard Interfaces</h3>
+            <ul>
+              <li><strong>Application Plane (Top Tier):</strong> Runs IoT management software such as intrusion-detection dashboards, QoS traffic shapers, energy-aware routing schedulers, and load balancers. Communicates requests downward over <strong>Northbound APIs</strong> (commonly <code>REST JSON</code> endpoints exposed by the controller).</li>
+              <li><strong>Control Plane (Middle Brain — SDN Controller):</strong> Maintains a single real-time global topology map of every switch, sensor gateway, link congestion level, and packet drop rate (examples: <code>ONOS</code>, <code>OpenDaylight</code>, <code>Ryu</code>). Translates application intents into exact match-action forwarding entries.</li>
+              <li><strong>Data / Infrastructure Plane (Bottom Hardware):</strong> Consists of lightweight SDN switches, access points, and edge gateways holding fast TCAM <strong>Flow Tables</strong>. Switches forward packets at wire speed without running heavy routing algorithms themselves, taking instructions downward from the controller via <strong>Southbound APIs</strong>—most famously the <strong>OpenFlow</strong> protocol.</li>
+              <li><strong>How an Unknown Packet Flows (Reactive Mode):</strong> When a switch receives an incoming packet matching no existing flow entry, it sends a compact <code>Packet-In</code> summary upward to the SDN Controller over OpenFlow. The controller computes the best low-latency or low-energy path, sends a <code>FlowMod</code> rule back downward to all switches along that path, and every subsequent packet travels straight through hardware at line speed without waking the controller again.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 228" width="760" height="228" role="img" aria-label="Three-Plane SDN Architecture showing Application Plane with Northbound REST API, Central SDN Controller, Southbound OpenFlow API, and Data Plane Flow Switches">
+                <defs><marker id="arU5_1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="228" fill="#ffffff"/>
+
+                <rect x="30" y="14" width="700" height="44" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+                <text x="115" y="34" font-size="9.5" font-weight="800" fill="#0f172a">APPLICATION PLANE</text>
+                <text x="115" y="48" font-size="7.8" fill="#475569">Network Apps in Python / Java</text>
+                <rect x="300" y="21" width="130" height="30" rx="4" fill="#ffffff" stroke="#cbd5e1"/><text x="365" y="40" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">QoS Shaper</text>
+                <rect x="444" y="21" width="130" height="30" rx="4" fill="#ffffff" stroke="#cbd5e1"/><text x="509" y="40" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">Firewall IDS</text>
+                <rect x="588" y="21" width="128" height="30" rx="4" fill="#ffffff" stroke="#cbd5e1"/><text x="652" y="40" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">Load Balancer</text>
+
+                <line x1="380" y1="58" x2="380" y2="86" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU5_1)"/>
+                <text x="515" y="75" font-size="8" font-weight="800" fill="#1d4ed8">Northbound API (REST / JSON)</text>
+
+                <rect x="30" y="90" width="700" height="52" rx="7" fill="#1d4ed8"/>
+                <text x="380" y="112" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">CONTROL PLANE &mdash; Centralized SDN Controller (ONOS / Ryu / OpenDaylight)</text>
+                <text x="380" y="130" text-anchor="middle" font-size="8" fill="#dbeafe">Global Network Map &bull; Shortest-Path Routing &bull; Packet-In / FlowMod Policy Engine</text>
+
+                <line x1="250" y1="142" x2="250" y2="170" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU5_1)"/>
+                <line x1="510" y1="142" x2="510" y2="170" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU5_1)"/>
+                <text x="380" y="160" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">Southbound API (OpenFlow Protocol)</text>
+
+                <rect x="30" y="174" width="700" height="44" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+                <text x="48" y="200" font-size="9.5" font-weight="800" fill="#0f172a">DATA PLANE:</text>
+                <rect x="148" y="182" width="166" height="28" rx="4" fill="#ffffff" stroke="#334155"/><text x="231" y="200" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">SDN Switch S1 (Flow Table)</text>
+                <line x1="314" y1="196" x2="352" y2="196" stroke="#334155" stroke-width="1.6"/>
+                <rect x="352" y="182" width="166" height="28" rx="4" fill="#ffffff" stroke="#334155"/><text x="435" y="200" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">SDN Gateway GW2 (Rules)</text>
+                <line x1="518" y1="196" x2="554" y2="196" stroke="#334155" stroke-width="1.6"/>
+                <rect x="554" y="182" width="160" height="28" rx="4" fill="#ffffff" stroke="#334155"/><text x="634" y="200" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">Edge Sensors / Drones</text>
+              </svg>
+              <div class="diagram-caption">Fig 1.1: Decoupled Three-Plane SDN Architecture automating IoT QoS routing and flow tables via OpenFlow.</div>
+            </div>
+
+            <h3>2. Traditional Networking vs. SDN in IoT</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Comparison Criterion</th><th>Traditional IP Hardware Networking</th><th>Software-Defined Networking (SDN)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Control Location</strong></td><td>Embedded inside every individual router/switch OS</td><td>Centralized in one software controller (logical view)</td></tr>
+                  <tr><td><strong>IoT Scaling Effort</strong></td><td>Manual CLI edits on each switch per VLAN or sensor rule</td><td>One global Python/REST script updates entire fabric instantly</td></tr>
+                  <tr><td><strong>Quarantine Speed</strong></td><td>Slow manual ACL deployment during botnet compromise</td><td>Controller pushes OpenFlow <code>DROP</code> rule in milliseconds</td></tr>
+                  <tr><td><strong>Priority Slicing</strong></td><td>Coarse port-based static DiffServ queues</td><td>Per-flow prioritization (emergency alarm jumps video queue)</td></tr>
+                  <tr><td><strong>Hardware Lock-In</strong></td><td>High (proprietary vendor CLI &amp; chips)</td><td>Open hardware switches managed by standardized OpenFlow</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E1.1 — SDN OpenFlow Setup Latency &amp; Control Overhead</summary>
+              <p><strong>Given Parameters:</strong> An IoT campus network sends telemetry flows through an OpenFlow switch. For a brand-new flow, Packet #1 triggers a <code>128-byte Packet-In</code> request to the controller plus a <code>160-byte FlowMod</code> reply rule installed for <code>300 seconds</code>, taking <code>2.5 ms</code> control-plane processing time. Every packet traversing the hardware data plane takes <code>0.4 ms</code>. Over that 5-minute window, <code>1,200</code> sensor frames of <code>100 bytes</code> each travel cleanly along the cached path. Compute (a) Packet #1 latency vs. steady-state Packet #2..1200 latency, and (b) control-plane byte overhead percentage.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Packet #1 vs. Cached Data-Plane Latency:</strong> First packet pays control setup + switch forward = <code>2.5 ms + 0.4 ms = 2.9 ms</code>; Packets #2..1,200 bypass the controller completely at <code>0.4 ms</code>.</span>
+                <span class="step-line"><strong>Step 2 — Total Control Bytes Exchanged:</strong> <code>128 B (Packet-In) + 160 B (FlowMod) = 288 bytes</code> once per 5-minute flow.</span>
+                <span class="step-line"><strong>Step 3 — Total Sensor Payload &amp; Overhead Ratio:</strong> <code>Payload = 1,200 &times; 100 B = 120,000 bytes</code> &rarr; <code>Overhead = (288 &divide; 120,000) &times; 100 = 0.24%</code>.</span>
+                <span class="step-line"><strong>Verification:</strong> Dividing <code>288 / 1,200 = 0.24 B</code> of control cost amortized across each <code>100 B</code> payload packet confirms <code>0.24%</code> overhead.</span>
+              </div>
+              <div class="final-ans">Answer: First-packet setup incurs 2.9 ms (steady packets run in 0.4 ms), and amortized OpenFlow control traffic adds just 0.24% overhead across the 1,200-frame flow.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Draw <strong>Fig 1.1</strong> clearly labeling <strong>Application, Control, and Data Planes</strong> along with <strong>Northbound (REST)</strong> and <strong>Southbound (OpenFlow)</strong> APIs, state why decoupling Control from Data solves large-scale IoT reconfiguration and botnet isolation, and include the 5-row comparison table. Avoid calling SDN "cloud hosting"—SDN strictly governs programmable <em>network routing and flow switches</em>.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: CLOUD ARCHITECTURES FOR IOT & XaaS
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: Cloud Architectures for IoT &amp; Everything as a Service (XaaS)</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p2" /> Mark Done</label>
+                <span class="marks-note">Cloud + Edge + Fog</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions: Edge–Fog–Cloud &amp; XaaS</h3>
+            <p>
+              <strong>Cloud Architecture for IoT:</strong> Cloud architecture is an elastic, usage-based distributed computing stack (such as AWS IoT Core, Azure IoT Hub, or Google Cloud IoT) designed to authenticate millions of concurrent devices, ingest telemetry streams through message brokers, archive massive time-series and media datasets, train AI models, and push over-the-air (<code>OTA</code>) updates globally. Because shipping every millisecond camera frame to a distant cloud wastes bandwidth and creates lag, modern IoT pairs remote <strong>Cloud data centers</strong> with nearby <strong>Fog Gateways</strong> and <strong>Edge nodes</strong>. <strong>Everything as a Service (XaaS)</strong> extends classic Cloud <code>IaaS/PaaS/SaaS</code> to IoT hardware and data streams—letting startups rent sensors, device management, analytics, or entire smart-building dashboards without buying servers or deploying physical sensor grids themselves.
+            </p>
+
+            <h3>1. Five-Stage Cloud IoT Ingestion &amp; Processing Stack</h3>
+            <ul>
+              <li><strong>Stage 1 — Edge &amp; Fog Pre-Processing Tier:</strong> Devices send encrypted <code>MQTT/HTTPS</code> streams into local Fog servers or factory Raspberry Pi gateways that drop redundant noise, run <code>&lt; 20 ms</code> local safety stop rules, and aggregate readings.</li>
+              <li><strong>Stage 2 — Device Gateway &amp; Identity Registry:</strong> Cloud front-door cluster terminating <code>TLS 1.3</code> mutual X.509 certificates, rate-limiting rogue nodes, and dispatching MQTT topics into downstream pipelines.</li>
+              <li><strong>Stage 3 — Stream Ingestion &amp; Rules Engine (Kafka / Kinesis):</strong> Absorbs millions of burst messages per second without dropping writes, splitting high-priority alerts instantly away from archival batch paths.</li>
+              <li><strong>Stage 4 — Hybrid Hot &amp; Cold Storage Tier:</strong> Routes timestamped scalar readings into fast time-series databases (Hot) while spilling raw imagery/logs into low-cost object buckets (Cold).</li>
+              <li><strong>Stage 5 — Analytics, Digital Twins &amp; User Apps:</strong> Triggers machine-learning fault predictions, stores a virtual <strong>Device Shadow</strong> reflecting latest desired/reported state, and serves REST/GraphQL plots to web and mobile users.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Edge-Fog-Cloud IoT Architecture and Everything as a Service XaaS model">
+                <defs><marker id="arU5_2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+
+                <rect x="16" y="30" width="150" height="122" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+                <text x="91" y="54" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">1. Edge Layer</text>
+                <text x="91" y="74" text-anchor="middle" font-size="7.8" fill="#475569">Sensors / Arduino</text>
+                <text x="91" y="90" text-anchor="middle" font-size="7.8" fill="#475569">Microsecond Loops</text>
+                <rect x="30" y="106" width="122" height="30" rx="4" fill="#ffffff" stroke="#cbd5e1"/><text x="91" y="125" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0f172a">Lat &lt; 1 ms (Local)</text>
+
+                <line x1="166" y1="91" x2="198" y2="91" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU5_2)"/>
+
+                <rect x="202" y="30" width="170" height="122" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="287" y="54" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">2. Fog / Gateway</text>
+                <text x="287" y="74" text-anchor="middle" font-size="7.8" fill="#0f172a">RPi / Industrial Box</text>
+                <text x="287" y="90" text-anchor="middle" font-size="7.8" fill="#475569">Filter, Aggregate, Buffer</text>
+                <rect x="216" y="106" width="142" height="30" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="287" y="125" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1d4ed8">Lat 5&ndash;20 ms (LAN)</text>
+
+                <line x1="372" y1="91" x2="404" y2="91" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU5_2)"/>
+
+                <rect x="408" y="18" width="336" height="146" rx="8" fill="#1d4ed8"/>
+                <text x="576" y="42" text-anchor="middle" font-size="10.2" font-weight="800" fill="#ffffff">3. Cloud IoT Platform &amp; XaaS Tier</text>
+                <rect x="424" y="54" width="146" height="44" rx="5" fill="#ffffff"/><text x="497" y="73" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">Broker + Shadow</text><text x="497" y="88" text-anchor="middle" font-size="7.2" fill="#475569">X.509 Auth &amp; Kafka</text>
+                <rect x="582" y="54" width="146" height="44" rx="5" fill="#eff6ff"/><text x="655" y="73" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">AI &amp; Time-Series DB</text><text x="655" y="88" text-anchor="middle" font-size="7.2" fill="#0f172a">Dashboards &amp; OTA</text>
+                <rect x="424" y="108" width="304" height="42" rx="5" fill="#f8fafc"/><text x="576" y="127" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0f172a">XaaS Offerings: IaaS &bull; PaaS &bull; SaaS &bull; SenaaS &bull; DaaS &bull; AaaS</text><text x="576" y="142" text-anchor="middle" font-size="7.2" fill="#475569">Zero Upfront Servers &bull; Pay-Per-Telemetry / API Usage</text>
+
+                <rect x="16" y="172" width="728" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="380" y="194" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">Latency &amp; Data Flow: Real-Time Safety Stays at Edge/Fog (&lt;20 ms); Historical Fleet Analytics Runs in Cloud (&gt;100 ms)</text>
+              </svg>
+              <div class="diagram-caption">Fig 2.1: Edge–Fog–Cloud IoT hierarchy paired with XaaS multi-tenant delivery models.</div>
+            </div>
+
+            <h3>2. Everything as a Service (XaaS) Models in IoT</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Service Tier</th><th>What Vendors Supply</th><th>What the IoT Builder Manages</th><th>Practical Example</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>IaaS</strong> (Infrastructure)</td><td>Virtual machines, block storage, SDN VPCs</td><td>OS, Python/MQTT brokers, databases &amp; apps</td><td>Renting AWS EC2 instances to host a self-built Mosquitto broker</td></tr>
+                  <tr><td><strong>PaaS</strong> (Platform)</td><td>Managed broker, IoT rules engine, auto-scaling DB</td><td>Telemetry schemas, device keys &amp; logic rules</td><td>Azure IoT Hub / AWS IoT Core handling 500k devices natively</td></tr>
+                  <tr><td><strong>SaaS</strong> (Software)</td><td>Complete turnkey fleet web dashboard &amp; mobile alerts</td><td>Zero code—simply add tenant accounts &amp; thresholds</td><td>Fleet GPS cold-chain alert portal</td></tr>
+                  <tr><td><strong>SenaaS</strong> (Sensing as a Service)</td><td>Pre-installed city/farm sensor feeds exposed by API</td><td>Subscribes to shared air-quality or traffic API feeds</td><td>Ride app renting municipality street-parking sensor API</td></tr>
+                  <tr><td><strong>DaaS / AaaS</strong> (Data / Analytics)</td><td>Cleaned historical streams or trained fault-prediction APIs</td><td>Consumes clean anomaly risk scores via REST</td><td>Predictive bearing wear API billed per 1,000 equipment queries</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E2.1 — Edge–Fog–Cloud Offload &amp; WAN Bandwidth Savings</summary>
+              <p><strong>Given Deployment:</strong> A logistics-as-a-service platform manages <code>50</code> refrigerated warehouses. Without local filtering, each site streams <code>400 KB/s</code> of continuous uncompressed thermal video directly to the Cloud (<code>50 &times; 400 KB/s = 20,000 KB/s = 20 MB/s</code> fleet-wide). Installing a local <strong>Fog Gateway</strong> at each site runs defect detection locally and transmits only concise anomaly + summary telemetry at <code>5 KB/s</code> per site (<code>50 &times; 5 KB/s = 250 KB/s = 0.25 MB/s</code>). Over <code>1 day (86,400 s)</code> using decimal units (<code>1,000 MB = 1 GB</code>), compute daily Cloud upload with vs. without Fog filtering and percentage WAN saved.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Daily Cloud Upload Without Fog Filtering:</strong> <code>20 MB/s &times; 86,400 s = 1,728,000 MB/day = 1,728.0 GB/day</code>.</span>
+                <span class="step-line"><strong>Step 2 — Daily Cloud Upload With Fog Filtering:</strong> <code>0.25 MB/s &times; 86,400 s = 21,600 MB/day = 21.6 GB/day</code>.</span>
+                <span class="step-line"><strong>Step 3 — WAN Bandwidth Saved:</strong> <code>[ (1,728.0 &minus; 21.6) &divide; 1,728.0 ] &times; 100 = (1,706.4 &divide; 1,728.0) &times; 100 = 98.75%</code> saved!</span>
+                <span class="step-line"><strong>Verification:</strong> Rate reduction from <code>400 KB/s</code> down to <code>5 KB/s</code> leaves <code>5 / 400 = 1.25%</code> uploaded, meaning <code>100% &minus; 1.25% = 98.75%</code> saved.</span>
+              </div>
+              <div class="final-ans">Answer: Fog gateways slash daily Cloud ingress from 1,728.0 GB/day down to 21.6 GB/day, saving 98.75% of WAN transport cost.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Sketch <strong>Fig 2.1</strong> illustrating Edge, Fog, and Cloud side by side, explain the 5 Cloud ingestion stages (Gateway &rarr; Broker &rarr; Stream &rarr; Storage &rarr; Shadow/Analytics), and contrast <code>IaaS, PaaS, SaaS, SenaaS, DaaS, AaaS</code> in a clean table. Never define Fog as an alternative brand of Cloud—Fog sits physically <em>between</em> sensors and the remote Cloud on the local network to deliver sub-20 ms reaction speed and WAN filtering.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: ENERGY EFFICIENCY, QoS & QoE
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: Concepts of Energy Efficiency, QoS &amp; QoE in IoT</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p3" /> Mark Done</label>
+                <span class="marks-note">Resource vs. Quality Balance</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions: Energy Efficiency, QoS &amp; QoE</h3>
+            <p>
+              <strong>Energy Efficiency in IoT:</strong> Energy efficiency minimizes milliwatt-hours consumed per useful sensor bit delivered across constrained battery nodes, wireless links, and cloud data centers using hardware sleep states, short frames, edge aggregation, and routing optimization—extending unattended battery lifetime from days to multi-year operation.
+              <br /><strong>Quality of Service (QoS):</strong> QoS represents the objective, mathematically measurable network and system delivery guarantees across the transport pipeline, tracked cleanly via Latency (<code>ms</code>), Jitter (variation in delay), Bandwidth/Throughput, Packet Delivery Ratio (<code>PDR = 100% &minus; Loss%</code>), and Uptime Availability.
+              <br /><strong>Quality of Experience (QoE):</strong> QoE captures the holistic <em>human or enterprise end-user perception</em> of whether the complete IoT application feels reliable, instant, effortless, and trustworthy—scored via <strong>Mean Opinion Score (MOS, 1–5)</strong>, alert accuracy, battery hassle, and UI fluidity. A network can show low jitter on paper (good QoS), yet if dashboards freeze for 6 seconds rendering heavy charts or miss true alarms, user QoE collapses!
+            </p>
+
+            <h3>1. Cross-Layer Energy Conservation Techniques</h3>
+            <ul>
+              <li><strong>Hardware &amp; Microcontroller Sleep Cycling:</strong> Put MCU cores and transceivers into microamp deep sleep (<code>RTC</code> timer wakeups), disabling unused sensor heaters and onboard LEDs until sampling instants.</li>
+              <li><strong>MAC &amp; Radio Duty Cycling:</strong> Schedule synchronized wake-transmit-sleep slots (<code>BLE</code> advertising intervals, <code>LoRaWAN Class A</code> short RX windows, <code>TSCH</code> time slots) so radios never stay idle-listening unnecessarily.</li>
+              <li><strong>Data Reduction &amp; Edge Compression:</strong> Send delta values (transmit only when temperature shifts &gt; <code>0.5 &deg;C</code>), pack payloads into compact binary <code>CBOR/CoAP/MQTT</code> frames instead of verbose XML, and aggregate batches on Fog nodes.</li>
+              <li><strong>Energy-Aware SDN Routing:</strong> Avoid draining one overloaded bridge node into early death; SDN controllers steer multi-hop routes around low-battery relays.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 214" width="760" height="214" role="img" aria-label="Interaction Triangle between Energy Efficiency, Objective Network QoS, and Subjective User QoE">
+                <defs><marker id="arU5_3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="214" fill="#ffffff"/>
+
+                <rect x="18" y="28" width="218" height="128" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="127" y="52" text-anchor="middle" font-size="9.8" font-weight="800" fill="#0f172a">Energy Efficiency</text>
+                <text x="127" y="72" text-anchor="middle" font-size="8" fill="#475569">Deep Sleep Duty Cycling</text>
+                <text x="127" y="90" text-anchor="middle" font-size="8" fill="#475569">Payload Compression &amp; Edge</text>
+                <rect x="34" y="108" width="186" height="32" rx="4" fill="#ffffff" stroke="#cbd5e1"/><text x="127" y="128" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">Goal: Multi-Year Battery Life</text>
+
+                <line x1="236" y1="92" x2="266" y2="92" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU5_3)"/>
+
+                <rect x="270" y="28" width="220" height="128" rx="7" fill="#1d4ed8"/>
+                <text x="380" y="52" text-anchor="middle" font-size="9.8" font-weight="800" fill="#ffffff">QoS (Objective Metrics)</text>
+                <text x="380" y="72" text-anchor="middle" font-size="8" fill="#dbeafe">Latency &amp; Jitter (ms)</text>
+                <text x="380" y="90" text-anchor="middle" font-size="8" fill="#dbeafe">PDR (%) &amp; MQTT QoS 0/1/2</text>
+                <rect x="286" y="108" width="188" height="32" rx="4" fill="#eff6ff"/><text x="380" y="128" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1d4ed8">Measured on Wires &amp; Brokers</text>
+
+                <line x1="490" y1="92" x2="520" y2="92" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU5_3)"/>
+
+                <rect x="524" y="28" width="218" height="128" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="633" y="52" text-anchor="middle" font-size="9.8" font-weight="800" fill="#1d4ed8">QoE (User Experience)</text>
+                <text x="633" y="72" text-anchor="middle" font-size="8" fill="#0f172a">UI Responsiveness &amp; Alert Trust</text>
+                <text x="633" y="90" text-anchor="middle" font-size="8" fill="#475569">MOS Score (1&ndash;5) &amp; Zero Fatigue</text>
+                <rect x="540" y="108" width="186" height="32" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="633" y="128" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1d4ed8">Perceived End-to-End Value</text>
+
+                <rect x="18" y="170" width="724" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="380" y="190" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Design Trade-Off: Over-aggressive sleep saves power yet elevates command latency, degrading QoS &amp; human QoE!</text>
+              </svg>
+              <div class="diagram-caption">Fig 3.1: Engineering trade-off linking low-power sleep efficiency, objective QoS metrics, and subjective human QoE.</div>
+            </div>
+
+            <h3>2. Side-by-Side Comparison: QoS vs. QoE</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Criterion</th><th>Quality of Service (QoS)</th><th>Quality of Experience (QoE)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Perspective</strong></td><td>Network &amp; system-centric (packets, queues, brokers)</td><td>Human &amp; business-centric (perceived usability &amp; trust)</td></tr>
+                  <tr><td><strong>Measurement Units</strong></td><td>Latency (ms), Jitter (ms), Throughput (kbps), PDR (%), SLA %</td><td>Mean Opinion Score (MOS 1&ndash;5), alert precision, app smoothness</td></tr>
+                  <tr><td><strong>Example Metrics</strong></td><td><code>99.5%</code> PDR and <code>120 ms</code> packet RTT over MQTT QoS 1</td><td>Smart lock unlocks within <code>&lt; 1 s</code> smoothly with zero nuisance alerts</td></tr>
+                  <tr><td><strong>Scope of Control</strong></td><td>Protocol layers, SDN priority queues, broker persistence</td><td>Combines QoS plus app UX design, sensor accuracy &amp; battery life</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E3.1 — Sleep-Scheduled Energy Gain &amp; Packet Delivery Ratio (QoS)</summary>
+              <p><strong>Given Design:</strong> A warehouse environmental node houses a <code>3,000 mAh</code> cell rated at <code>80%</code> usable capacity (<code>2,400 mAh</code>). Running always-on continuously consumes <code>24 mA</code> and drops <code>8.0%</code> of colliding packets. Applying a <code>60-second</code> sleep schedule keeps the radio/MCU active for just <code>1.5 s</code> at <code>24 mA</code> and deep-sleeps <code>58.5 s</code> at <code>0.02 mA</code>, while SDN QoS prioritization slashes packet loss down to <code>0.5%</code>. Compute (a) always-on battery runtime, (b) sleep-scheduled average current &amp; runtime gain, and (c) QoS Packet Delivery Ratio (PDR) before vs. after tuning.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Always-On Runtime:</strong> <code>Hours = 2,400 mAh &divide; 24 mA = 100.0 hours (4.17 days)</code>.</span>
+                <span class="step-line"><strong>Step 2 — Weighted Average Current Under Sleep Cycling:</strong> <code>I_avg = [ (1.5 &times; 24) + (58.5 &times; 0.02) ] &divide; 60 = (36 + 1.17) &divide; 60 = 0.6195 mA</code>.</span>
+                <span class="step-line"><strong>Step 3 — Duty-Cycled Runtime &amp; Multiplier:</strong> <code>2,400 &divide; 0.6195 = 3,874.09 hours (161.42 days)</code> &rarr; Gain = <code>3,874.09 &divide; 100.0 = 38.74&times;</code> longer runtime!</span>
+                <span class="step-line"><strong>Step 4 — QoS Packet Delivery Ratio (PDR):</strong> Before tuning: <code>100% &minus; 8.0% = 92.0%</code> PDR; after SDN QoS tuning: <code>100% &minus; 0.5% = 99.5%</code> reliable delivery!</span>
+              </div>
+              <div class="final-ans">Answer: Sleep cycling boosts battery endurance 38.74x from 100.0 hours (4.17 days) to 3,874.09 hours (161.42 days), while QoS prioritization raises PDR from 92.0% to 99.5%.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Explain cross-layer Energy Efficiency, list the 5 objective <strong>QoS metrics</strong>, carefully contrast <strong>QoS vs. QoE</strong> using the table + <strong>Fig 3.1</strong>, and show the duty-cycling math. Watch out for one subtle trap: <code>QoS != QoE</code>—fast wire speed (good QoS) does not automatically produce high QoE if an app UI hangs or false fire alarms erode user confidence.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: UNSTRUCTURED VS STRUCTURED STORAGE, SEARCHING & ANALYTICS
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: Unstructured vs. Structured Data Storage, Searching &amp; Data Analytics</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p4" /> Mark Done</label>
+                <span class="marks-note">Storage + Indexing + ML</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions: Structured vs. Unstructured Storage, Search &amp; Analytics</h3>
+            <p>
+              <strong>Structured vs. Unstructured IoT Data:</strong> <strong>Structured Data</strong> follows a strict predefined table schema of fixed columns and data types (such as sensor timestamps, numeric temperatures, device IDs, and voltage rows stored cleanly in SQL RDBMS or Time-Series Databases like InfluxDB and TimescaleDB). <strong>Semi-Structured Data</strong> lacks rigid column locks yet wraps key-value tags cleanly inside flexible documents (JSON, XML, MQTT payloads in MongoDB/Elasticsearch). <strong>Unstructured Data</strong> carries no internal row schema at all—such as CCTV factory video frames, microphone audio clips, lidar point clouds, and binary firmware dumps stored cheaply in NoSQL Object Lakes (Amazon S3, MinIO, HDFS).
+              <br /><strong>IoT Searching &amp; Data Analytics:</strong> <strong>IoT Searching</strong> indexes incoming readings by time-window B-Trees, geospatial coordinates (R-Trees / Geohashes), inverted text tokens, or vector embeddings so operators retrieve anomalous machines or rooms in milliseconds across billions of points. <strong>Data Analytics</strong> transforms stored measurements into action through four stages: Descriptive (what happened), Diagnostic (why it broke), Predictive (what will fail soon), and Prescriptive (automated schedule/control response).
+            </p>
+
+            <h3>1. Side-by-Side Storage Comparison</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Criterion</th><th>Structured Data (SQL / Time-Series DB)</th><th>Unstructured Data (NoSQL / Object Lake)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Schema Strictness</strong></td><td>Fixed table columns or strict measurement tags</td><td>Schema-less binary blobs (images, audio, raw files)</td></tr>
+                  <tr><td><strong>IoT Payloads</strong></td><td>Temperature, pH, pressure, RPM, GPS logs</td><td>Quality-control camera stills, acoustic waveforms, PDFs</td></tr>
+                  <tr><td><strong>Search &amp; Query Speed</strong></td><td>Sub-millisecond indexed SQL/PromQL range scans</td><td>Requires metadata tagging, CNN vision inference, or inverted index</td></tr>
+                  <tr><td><strong>Storage Footprint</strong></td><td>Tiny (tens to hundreds of bytes per numeric reading)</td><td>Heavy (hundreds of kilobytes to gigabytes per file)</td></tr>
+                  <tr><td><strong>Typical Engines</strong></td><td>PostgreSQL, TimescaleDB, InfluxDB</td><td>Amazon S3, Google Cloud Storage, HDFS, MongoDB GridFS</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>2. Batch vs. Stream Analytics &amp; Four Analytics Maturity Levels</h3>
+            <ul>
+              <li><strong>Stream Processing (Real-Time Windows):</strong> Evaluates sliding windows (e.g., Apache Flink / Spark Streaming over <code>Kafka</code>) inside seconds—instantly flagging a boiler exceeding <code>120 &deg;C</code> for 10 consecutive ticks.</li>
+              <li><strong>Batch Processing (Historical Training):</strong> Scans terabytes overnight to calibrate failure baselines, seasonal power trends, and deep learning defect classifiers.</li>
+              <li><strong>Four IoT Analytics Levels:</strong> (1) <strong>Descriptive</strong> (live fleet KPI charts), (2) <strong>Diagnostic</strong> (root-cause drill-down tracing faulty valve), (3) <strong>Predictive</strong> (FFT vibration model predicting bearing seizure 14 days ahead), and (4) <strong>Prescriptive</strong> (automatically generating a spare-part ticket and down-rating line speed safely).</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Dual-Path IoT Storage Splitting Structured Time-Series DB from Unstructured Object Lake into Search and Four Analytics Stages">
+                <defs><marker id="arU5_4" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+
+                <rect x="16" y="64" width="144" height="90" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="88" y="92" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Kafka / Broker</text>
+                <text x="88" y="112" text-anchor="middle" font-size="7.8" fill="#475569">Ingests Metrics +</text>
+                <text x="88" y="128" text-anchor="middle" font-size="7.8" fill="#475569">Media Frames</text>
+
+                <line x1="160" y1="86" x2="206" y2="54" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU5_4)"/>
+                <line x1="160" y1="132" x2="206" y2="162" stroke="#334155" stroke-width="1.8" marker-end="url(#arU5_4)"/>
+
+                <rect x="210" y="18" width="218" height="72" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+                <text x="319" y="42" text-anchor="middle" font-size="9.2" font-weight="800" fill="#1d4ed8">Structured Time-Series DB</text>
+                <text x="319" y="60" text-anchor="middle" font-size="7.8" fill="#0f172a">InfluxDB / TimescaleDB / SQL</text>
+                <text x="319" y="76" text-anchor="middle" font-size="7.3" fill="#475569">Indexed Rows &bull; B-Tree &bull; Geohash</text>
+
+                <rect x="210" y="128" width="218" height="72" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+                <text x="319" y="152" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">Unstructured Object Lake</text>
+                <text x="319" y="170" text-anchor="middle" font-size="7.8" fill="#475569">S3 / HDFS / Document Store</text>
+                <text x="319" y="186" text-anchor="middle" font-size="7.3" fill="#475569">Video, Audio, Lidar, Logs</text>
+
+                <line x1="428" y1="54" x2="474" y2="90" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU5_4)"/>
+                <line x1="428" y1="162" x2="474" y2="128" stroke="#334155" stroke-width="1.8" marker-end="url(#arU5_4)"/>
+
+                <rect x="478" y="24" width="266" height="170" rx="8" fill="#1d4ed8"/>
+                <text x="611" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Search &amp; Analytics Engine</text>
+                <rect x="494" y="60" width="234" height="32" rx="4" fill="#ffffff"/><text x="611" y="80" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0f172a">Search: Time, Spatial &amp; Metadata</text>
+                <rect x="494" y="100" width="234" height="38" rx="4" fill="#eff6ff"/><text x="611" y="117" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1d4ed8">Stream Alerts (Real-Time)</text><text x="611" y="131" text-anchor="middle" font-size="7.2" fill="#0f172a">Batch ML Forecasting</text>
+                <rect x="494" y="146" width="234" height="36" rx="4" fill="#f8fafc"/><text x="611" y="162" text-anchor="middle" font-size="7.3" font-weight="800" fill="#0f172a">Descriptive &rarr; Diagnostic &rarr;</text><text x="611" y="175" text-anchor="middle" font-size="7.3" font-weight="800" fill="#1d4ed8">Predictive &rarr; Prescriptive</text>
+              </svg>
+              <div class="diagram-caption">Fig 4.1: Hybrid storage routing structured sensor rows and unstructured media into search and analytics pipelines.</div>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E4.1 — Structured Time-Series DB vs. Unstructured Cloud Storage (30 Days)</summary>
+              <p><strong>Given Workload:</strong> A cold-chain operator instruments <code>100</code> walk-in rooms for <code>30 days</code>. Each room generates two cloud datasets: (1) <strong>Structured Telemetry</strong>: <code>1</code> numeric JSON row per minute (<code>1,440 rows/day</code>) weighing <code>150 bytes</code>; and (2) <strong>Unstructured Inspection Photos</strong>: <code>12</code> raw door-opening camera stills per day weighing <code>250 KB</code> (<code>250,000 B</code>) each. Compute exact 30-day storage size of Structured vs. Unstructured data (decimal MB/GB) and their capacity ratio.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — 30-Day Structured Time-Series Footprint:</strong> <code>100 rooms &times; 1,440/day &times; 150 B &times; 30 days = 648,000,000 B = 648.0 MB (0.648 GB)</code>.</span>
+                <span class="step-line"><strong>Step 2 — 30-Day Unstructured Media Footprint:</strong> <code>100 rooms &times; 12/day &times; 250,000 B &times; 30 days = 9,000,000,000 B = 9.00 GB (9,000 MB)</code>.</span>
+                <span class="step-line"><strong>Step 3 — Storage Multiplier Ratio:</strong> <code>9,000 MB &divide; 648.0 MB = 13.89&times;</code> heavier storage demand from intermittent unstructured stills despite uploading 120&times; fewer events per day!</span>
+                <span class="step-line"><strong>Verification:</strong> Daily rate is <code>21.6 MB/day</code> structured vs. <code>300 MB/day</code> unstructured (<code>300 / 21.6 = 13.89&times;</code>).</span>
+              </div>
+              <div class="final-ans">Answer: 30 days of minute-by-minute structured telemetry consume only 648.0 MB, while door-open camera images require 9.00 GB (13.89x larger).</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Compare Structured, Semi-Structured, and Unstructured storage clearly, sketch <strong>Fig 4.1</strong>, explain IoT Search methods (Time B-Tree, Spatial Geohash, Inverted text tags), and list the 4 Analytics tiers (Descriptive to Prescriptive). Never advise storing raw video inside relational SQL rows—route large media blobs to Object Storage and keep relational/time-series rows linked cleanly via foreign file URLs.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: INTRODUCTION TO INDUSTRY 4.0 & INDUSTRIAL IOT
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: Introduction to Industry 4.0 &amp; Industrial IoT (IIoT)</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p5" /> Mark Done</label>
+                <span class="marks-note">Smart Manufacturing Core</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions: Industry 4.0, Cyber-Physical Systems &amp; IIoT</h3>
+            <p>
+              <strong>Industry 4.0:</strong> Industry 4.0 marks the fourth industrial revolution—transforming static factories into autonomous, self-optimizing smart enterprises built upon <strong>Cyber-Physical Systems (CPS)</strong>, Industrial IoT sensors, cloud computing, AI analytics, and real-time <strong>Digital Twins</strong> (virtual synchronized replicas of physical machines used to simulate stress and forecast failures before cutting real metal).
+              <br /><strong>Industrial Internet of Things (IIoT):</strong> IIoT applies ruggedized networked sensors, PLCs, machine vision, and deterministic real-time protocols (such as <code>OPC UA</code>, <code>Modbus TCP</code>, and Time-Sensitive Networking <code>TSN</code>) directly across factories, grids, oil rigs, and supply chains where unplanned downtime costs thousands of dollars per minute.
+            </p>
+
+            <h3>1. Progression Across Four Industrial Revolutions &amp; Nine Pillars</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Era</th><th>Core Breakthrough</th><th>Primary Infrastructure</th><th>Limitation Overcome Next</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Industry 1.0 (~1780s)</strong></td><td>Mechanization via steam &amp; water power</td><td>Mechanical looms, coal steam engines</td><td>Slow manual batch positioning &amp; coal limits</td></tr>
+                  <tr><td><strong>Industry 2.0 (~1870s)</strong></td><td>Mass production &amp; division of labor</td><td>Electricity grids, moving conveyor lines</td><td>Rigid fixed product setups, manual quality checks</td></tr>
+                  <tr><td><strong>Industry 3.0 (~1970s)</strong></td><td>Digital automation &amp; robotics</td><td>PLCs, microcomputers, SCADA silos</td><td>Isolated machines that cannot predict wear across sites</td></tr>
+                  <tr><td><strong>Industry 4.0 (Present)</strong></td><td>Autonomous interconnected smart factories</td><td>IIoT, CPS, Digital Twins, Cloud/Edge AI, Robotics</td><td>Self-healing predictive manufacturing &amp; batch-size-one agility</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul>
+              <li><strong>Nine Technological Pillars of Industry 4.0:</strong> (1) Industrial IoT (IIoT), (2) Big Data &amp; Analytics, (3) Cloud &amp; Edge Computing, (4) Autonomous Robots &amp; Cobots, (5) Digital Twin Simulation, (6) Horizontal &amp; Vertical System Integration, (7) Cybersecurity for OT/IT, (8) Additive Manufacturing (3D Printing), and (9) Augmented Reality (AR Maintenance Guidance).</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Evolution from Industry 1.0 to 4.0 and Operational IIoT Digital Twin Loop">
+                <defs><marker id="arU5_5" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+
+                <rect x="16" y="16" width="166" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1"/><text x="99" y="38" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">Industry 1.0</text><text x="99" y="56" text-anchor="middle" font-size="7.6" fill="#475569">Steam &amp; Water Power</text>
+                <line x1="182" y1="45" x2="202" y2="45" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arU5_5)"/>
+                <rect x="206" y="16" width="166" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1"/><text x="289" y="38" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">Industry 2.0</text><text x="289" y="56" text-anchor="middle" font-size="7.6" fill="#475569">Assembly Line &amp; Electric</text>
+                <line x1="372" y1="45" x2="392" y2="45" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arU5_5)"/>
+                <rect x="396" y="16" width="166" height="58" rx="6" fill="#f8fafc" stroke="#334155"/><text x="479" y="38" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">Industry 3.0</text><text x="479" y="56" text-anchor="middle" font-size="7.6" fill="#475569">PLCs, SCADA &amp; Robotics</text>
+                <line x1="562" y1="45" x2="582" y2="45" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arU5_5)"/>
+                <rect x="586" y="16" width="158" height="58" rx="6" fill="#1d4ed8"/><text x="665" y="38" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">Industry 4.0</text><text x="665" y="56" text-anchor="middle" font-size="7.6" fill="#dbeafe">IIoT, CPS &amp; Digital Twin</text>
+
+                <rect x="16" y="96" width="224" height="106" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+                <text x="128" y="120" text-anchor="middle" font-size="9.2" font-weight="800" fill="#1d4ed8">Physical Shop Floor (OT)</text>
+                <text x="128" y="138" text-anchor="middle" font-size="7.8" fill="#0f172a">CNC Motors, PLCs, Vision QC</text>
+                <text x="128" y="156" text-anchor="middle" font-size="7.5" fill="#475569">OPC UA &bull; Modbus &bull; TSN</text>
+                <text x="128" y="180" text-anchor="middle" font-size="7.4" font-weight="700" fill="#1d4ed8">Rugged -40 to +85 C</text>
+
+                <line x1="240" y1="138" x2="278" y2="138" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU5_5)"/>
+                <line x1="278" y1="162" x2="240" y2="162" stroke="#334155" stroke-width="1.6" marker-end="url(#arU5_5)"/>
+
+                <rect x="282" y="96" width="214" height="106" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+                <text x="389" y="120" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">Edge AI Gateway</text>
+                <text x="389" y="138" text-anchor="middle" font-size="7.8" fill="#475569">Local Vibration FFT + Filtering</text>
+                <text x="389" y="156" text-anchor="middle" font-size="7.5" fill="#475569">Zero-Trust Firewall Isolation</text>
+                <text x="389" y="180" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0f172a">Immediate Fault Interlock</text>
+
+                <line x1="496" y1="138" x2="534" y2="138" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU5_5)"/>
+                <line x1="534" y1="162" x2="496" y2="162" stroke="#334155" stroke-width="1.6" marker-end="url(#arU5_5)"/>
+
+                <rect x="538" y="96" width="206" height="106" rx="7" fill="#1d4ed8"/>
+                <text x="641" y="120" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">Digital Twin &amp; ERP (IT)</text>
+                <text x="641" y="138" text-anchor="middle" font-size="7.8" fill="#dbeafe">OEE = Avail &times; Perf &times; Qual</text>
+                <text x="641" y="156" text-anchor="middle" font-size="7.5" fill="#ffffff">Predictive Maintenance AI</text>
+                <text x="641" y="180" text-anchor="middle" font-size="7.4" font-weight="700" fill="#dbeafe">Auto Work-Order Dispatch</text>
+              </svg>
+              <div class="diagram-caption">Fig 5.1: Evolution from Industry 1.0–4.0 paired with a live OT-to-IT IIoT Digital Twin control loop.</div>
+            </div>
+
+            <h3>2. Consumer IoT vs. Industrial IoT (IIoT)</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Dimension</th><th>Consumer IoT (Smart Home / Wearable)</th><th>Industrial IoT (IIoT / Smart Factory)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Primary Objective</strong></td><td>Personal convenience, comfort, energy savings</td><td>Continuous safety, high <strong>OEE</strong> uptime &amp; predictive fault savings</td></tr>
+                  <tr><td><strong>Hardware Ruggedness</strong></td><td>Plastic casing indoors (<code>0&ndash;40 &deg;C</code>)</td><td>IP67 sealed enclosures surviving dust, oil, surge &amp; <code>&minus;40..+85 &deg;C</code></td></tr>
+                  <tr><td><strong>Core Failure Cost</strong></td><td>Minor annoyance if thermostat reboots</td><td>Safety hazard, spoiled plant batches, massive dollar/minute loss</td></tr>
+                  <tr><td><strong>Dominant Protocols</strong></td><td>Wi-Fi, BLE, ZigBee, Matter, HTTP/MQTT</td><td><code>OPC UA</code>, <code>Modbus TCP</code>, <code>PROFINET</code>, Time-Sensitive Networking, Private 5G</td></tr>
+                  <tr><td><strong>Lifecycle Expectation</strong></td><td><code>2&ndash;5 years</code> replacement cycle</td><td><code>10&ndash;25 years</code> industrial support &amp; deterministic security patching</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E5.1 — Industry 4.0 CNC Assembly Line OEE Calculation</summary>
+              <p><strong>Given Shift Log:</strong> A CNC car-part station has <code>500 minutes</code> of planned shift run time. Unplanned spindle bearing jams pause the line for <code>100 minutes</code> (<code>Run Time = 400 min</code>). At peak ideal cycle speed of <code>10 parts/min</code>, the 400-minute run could generate <code>4,000 parts</code>, yet slow tool feeds yield <code>3,600 total parts</code>, of which <code>180</code> fail camera defect inspection (<code>3,420 Good Parts</code>). Compute current (a) Availability, Performance, Quality, and overall <strong>OEE</strong>, and (b) upgraded Availability if predictive IIoT vibration alerts cut downtime from <code>100 min</code> down to <code>25 min</code>.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Availability:</strong> <code>Run Time &divide; Planned Time = 400 &divide; 500 = 0.80 = 80.0%</code>.</span>
+                <span class="step-line"><strong>Step 2 — Performance Efficiency:</strong> <code>Actual Output &divide; (Ideal Rate &times; Run Time) = 3,600 &divide; (10 &times; 400) = 3,600 &divide; 4,000 = 0.90 = 90.0%</code>.</span>
+                <span class="step-line"><strong>Step 3 — Quality Rate &amp; Current OEE:</strong> <code>Good Parts &divide; Total = 3,420 &divide; 3,600 = 0.95 = 95.0%</code> &rarr; <code>OEE = 0.80 &times; 0.90 &times; 0.95 = 0.684 = 68.4%</code> (below world-class <code>85.0%</code>!).</span>
+                <span class="step-line"><strong>Step 4 — Predictive IIoT Upgraded Availability:</strong> Cutting breakdown down to <code>25 min</code> yields <code>475 min</code> Run Time &rarr; <code>475 &divide; 500 = 95.0%</code> Availability!</span>
+              </div>
+              <div class="final-ans">Answer: Current line scores 80.0% Availability, 90.0% Performance, 95.0% Quality = 68.4% OEE; predictive IIoT lifts Availability to 95.0%.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Map Revolutions 1.0–4.0 clearly, list the <strong>9 Pillars of Industry 4.0</strong>, draw <strong>Fig 5.1</strong> showing the Digital Twin + OT/IT bridge, tabulate Consumer IoT vs. IIoT, and calculate an OEE example (<code>Availability &times; Performance &times; Quality</code>). Do not confuse Industry 3.0 isolated PLCs with Industry 4.0 interconnected Cyber-Physical Systems + AI Digital Twins.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: INDUSTRIAL IOT APPLICATIONS ACROSS DOMAINS
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: IIoT Applications Across Six Real-World Industrial Domains</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p6" /> Mark Done</label>
+                <span class="marks-note">Complete Application Bank</span>
+              </div>
+            </div>
+
+            <h3>Domain-by-Domain IIoT Architectures (Syllabus Checklist)</h3>
+            <p>
+              <strong>Real-World IIoT Deployment Pattern:</strong> Regardless of sector, modern industrial installations deploy the exact end-to-end chain established across Units 1–5: domain-specific field sensors (Unit 2) wired into deterministic PLC/Arduino/Raspberry Pi gateways (Units 3–4), forwarded over SDN/Fog links into Cloud/Time-Series + Object Lakes running predictive AI and safety triggers (Unit 5).
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Application Domain</th><th>Core Sensors &amp; Field Hardware</th><th>Edge / Cloud IoT Workflow &amp; Key Measurable Value</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Factories &amp; Assembly Lines</strong></td>
+                    <td>Tri-axial MEMS accelerometers, motor current CTs, high-speed cobot encoders, laser positioning sensors</td>
+                    <td>Runs FFT vibration signatures continuously on edge gateways to catch spindle bearing fatigue weeks before catastrophic jams, tracks line cycle <code>OEE</code> in real time, and orchestrates autonomous AGV material carts.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Food &amp; Beverage Industry</strong></td>
+                    <td>Food-grade RTD/PT100 thermometers, capacitive humidity, ammonia/ethylene spoilage gas sensors, RFID crates</td>
+                    <td>Enforces continuous cold-chain telemetry during pasteurization, fermentation, and refrigerated truck transit; automates regulatory <code>HACCP</code> digital audit logs and catches spoiled milk/produce before retail distribution.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Healthcare &amp; Medical IoT (IoMT)</strong></td>
+                    <td>Optical SpO2 pulse oximeters, ECG chest leads, BLE insulin pumps, smart ICU bed pressure/fall arrays</td>
+                    <td>Streams continuous patient vitals via encrypted gateways to hospital nursing dashboards, flags early arrhythmia anomalies, verifies vaccine cold-storage refrigerators, and sends medication refill alerts for home eldercare.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Power Plants &amp; Smart Grid</strong></td>
+                    <td>High-pressure boiler steam gauges, dissolved-gas oil sensors on transformers, GPS Phasor Measurement Units (PMUs)</td>
+                    <td>Monitors turbine rotor blade stress and substation thermal hotspots 24/7, balances renewable solar/wind frequency surges across smart grids within milliseconds, and prevents widespread regional blackouts.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. Inventory Management &amp; Quality Control</strong></td>
+                    <td>UHF RFID portal readers, load-cell weight bins, line-scan CMOS optical cameras, laser thickness gauges</td>
+                    <td>Logs incoming/outgoing pallet counts automatically without barcode hand-scans (eliminating stockouts) while high-speed CNN machine vision ejects cracked bottles, bad solder joints, or mislabeled packages at full belt speed.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>6. Plant Safety &amp; Cybersecurity</strong></td>
+                    <td>Hydrogen sulfide (H2S), CO, methane/LEL gas sensors, flame UV detectors, UWB worker badges, OT firewalls</td>
+                    <td>Instantly triggers exhaust fans, emergency solenoid shutoff valves, and worker muster alerts on toxic leaks, enforces UWB forklift geofences around pedestrians, and isolates factory PLCs behind zero-trust SDN zones.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 228" width="760" height="228" role="img" aria-label="Six Industrial IoT Application Domains Powered by Unified Sensing, Edge Gateways, and Cloud AI Core">
+                <rect x="0" y="0" width="760" height="228" fill="#ffffff"/>
+
+                <rect x="255" y="74" width="250" height="80" rx="8" fill="#1d4ed8"/>
+                <text x="380" y="102" text-anchor="middle" font-size="10.2" font-weight="800" fill="#ffffff">Unified IIoT Cloud + Edge Core</text>
+                <text x="380" y="122" text-anchor="middle" font-size="7.8" fill="#dbeafe">SDN &bull; Time-Series DB &bull; Digital Twins</text>
+                <text x="380" y="138" text-anchor="middle" font-size="7.6" fill="#ffffff">Predictive AI + Automated Controls</text>
+
+                <rect x="16" y="16" width="212" height="58" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+                <text x="122" y="38" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">1. Factories &amp; Assembly</text>
+                <text x="122" y="55" text-anchor="middle" font-size="7.4" fill="#475569">Vibration FFT, Cobots, OEE</text>
+
+                <rect x="16" y="86" width="212" height="58" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.3"/>
+                <text x="122" y="108" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1d4ed8">2. Food &amp; Cold Chain</text>
+                <text x="122" y="125" text-anchor="middle" font-size="7.4" fill="#0f172a">HACCP Thermal Logs, Spoilage Gas</text>
+
+                <rect x="16" y="156" width="212" height="58" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+                <text x="122" y="178" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">3. Healthcare (IoMT)</text>
+                <text x="122" y="195" text-anchor="middle" font-size="7.4" fill="#475569">Wearable ECG/SpO2, Smart ICU</text>
+
+                <rect x="532" y="16" width="212" height="58" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.3"/>
+                <text x="638" y="38" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1d4ed8">4. Power Plants &amp; Grid</text>
+                <text x="638" y="55" text-anchor="middle" font-size="7.4" fill="#0f172a">Turbine Health, PMU Grid Sync</text>
+
+                <rect x="532" y="86" width="212" height="58" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+                <text x="638" y="108" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">5. Inventory &amp; Quality</text>
+                <text x="638" y="125" text-anchor="middle" font-size="7.4" fill="#475569">UHF RFID Gates, CNN Vision QC</text>
+
+                <rect x="532" y="156" width="212" height="58" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.3"/>
+                <text x="638" y="178" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1d4ed8">6. Plant Safety &amp; Security</text>
+                <text x="638" y="195" text-anchor="middle" font-size="7.4" fill="#0f172a">H2S Gas Alerts, UWB, OT Zero-Trust</text>
+
+                <line x1="228" y1="45" x2="255" y2="96" stroke="#1d4ed8" stroke-width="1.4"/>
+                <line x1="228" y1="115" x2="255" y2="115" stroke="#1d4ed8" stroke-width="1.4"/>
+                <line x1="228" y1="185" x2="255" y2="134" stroke="#1d4ed8" stroke-width="1.4"/>
+                <line x1="532" y1="45" x2="505" y2="96" stroke="#1d4ed8" stroke-width="1.4"/>
+                <line x1="532" y1="115" x2="505" y2="115" stroke="#1d4ed8" stroke-width="1.4"/>
+                <line x1="532" y1="185" x2="505" y2="134" stroke="#1d4ed8" stroke-width="1.4"/>
+              </svg>
+              <div class="diagram-caption">Fig 6.1: Six Industrial IoT application sectors unified by shared edge-cloud analytics and automated protection loops.</div>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E6.1 — Industrial IoT Predictive Maintenance ROI &amp; Payback Period</summary>
+              <p><strong>Given Business Case:</strong> A food processing &amp; assembly plant loses <code>36 hours/year</code> to unscheduled conveyor breakdowns costing <code>USD 4,000/hour</code> in ruined batches and idle labor. Installing IIoT vibration + thermal + gas sensors and Cloud analytics requires <code>USD 30,000</code> upfront hardware investment plus <code>USD 4,000/year</code> XaaS cloud subscription, yet eliminates <code>75%</code> of breakdowns (saving <code>27 hours/year</code>) and saves an extra <code>USD 16,000/year</code> in reduced food spoilage via automated temperature QC. Compute (a) Annual Gross Benefit, (b) Annual Net Operational Savings, (c) Hardware Payback Period in months, and (d) Year-1 Net Profit.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Annual Gross Benefit:</strong> Downtime prevented = <code>27 hrs &times; USD 4,000 = USD 108,000</code> + Spoilage saved <code>USD 16,000 = USD 124,000/year</code>.</span>
+                <span class="step-line"><strong>Step 2 — Net Operational Savings (After Cloud XaaS):</strong> <code>USD 124,000 &minus; USD 4,000/yr OpEx = USD 120,000/year (USD 10,000/month)</code>.</span>
+                <span class="step-line"><strong>Step 3 — Upfront CapEx Payback Period:</strong> <code>Payback = USD 30,000 &divide; USD 10,000/month = 3.0 months</code>!</span>
+                <span class="step-line"><strong>Step 4 — Year-1 Net Profit &amp; Verification:</strong> <code>USD 120,000 &minus; USD 30,000 = USD 90,000</code> clear profit in Year 1 alone (<code>3 months</code> recover <code>USD 30k</code> leaving <code>9 months &times; 10k = USD 90k</code>).</span>
+              </div>
+              <div class="final-ans">Answer: IIoT cuts USD 124,000/year in gross losses (USD 120,000/yr net of Cloud OpEx), paying back the USD 30,000 installation in 3.0 months with USD 90,000 Year-1 profit.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> For full marks on industrial application questions, cover all 6 sectors systematically using a crisp <strong>Sensor &rarr; Gateway/Analytics &rarr; Business Outcome</strong> triplet alongside <strong>Fig 6.1</strong>. Mention sector-specific terms examiners expect: <code>OEE</code> (Factories), <code>HACCP cold-chain</code> (Food), <code>IoMT / SpO2</code> (Healthcare), <code>PMU phasor / transformer DGA</code> (Power Plants), <code>UHF RFID &amp; CNN Vision QC</code> (Inventory), and <code>LEL/H2S shutoff &amp; OT zero-trust</code> (Plant Safety &amp; Security).
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: PRINTABLE REVISION SUMMARY & QUICK SHEET
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Unit 5 Printable Revision Summary &amp; Quick Sheet</span>
+              <div class="title-meta"><span class="marks-note">10-Minute Revision</span></div>
+            </div>
+
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>1. SDN for IoT</h4>
+                <ul>
+                  <li><strong>Core Idea:</strong> Splits smart <em>Control Plane</em> (Controller) from fast <em>Data Plane</em> (Flow switches).</li>
+                  <li><strong>APIs:</strong> Northbound = <code>REST JSON</code> apps; Southbound = <code>OpenFlow</code> (<code>Packet-In / FlowMod</code>).</li>
+                  <li><strong>Benefit:</strong> Instant fleet policy updates, QoS slicing &amp; millisecond botnet quarantine.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>2. Cloud &amp; XaaS Models</h4>
+                <ul>
+                  <li><strong>Tiers:</strong> Edge (<code>&lt;1 ms</code>) &rarr; Fog (<code>5&ndash;20 ms</code>, WAN filter) &rarr; Cloud (Shadow, AI, OTA).</li>
+                  <li><strong>XaaS Stack:</strong> <code>IaaS</code> (VMs), <code>PaaS</code> (IoT Hub), <code>SaaS</code> (Portal), <code>SenaaS</code> (Sensor APIs), <code>DaaS/AaaS</code>.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>3. Energy, QoS &amp; QoE</h4>
+                <ul>
+                  <li><strong>Energy:</strong> Deep sleep cycling, delta payload compression, green SDN routing.</li>
+                  <li><strong>QoS vs QoE:</strong> QoS = objective Latency/Jitter/PDR; QoE = human perceived MOS (1&ndash;5).</li>
+                  <li><strong>Formula:</strong> <code>I_avg = (T_on&times;I_on + T_slp&times;I_slp) / T_cyc</code>.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>4. Storage, Search &amp; Analytics</h4>
+                <ul>
+                  <li><strong>Structured vs Unstructured:</strong> Time-Series/SQL (small, fast B-Tree) vs Object Lake S3 (images/video).</li>
+                  <li><strong>4 Analytics Tiers:</strong> Descriptive &rarr; Diagnostic &rarr; Predictive &rarr; Prescriptive.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>5. Industry 4.0 &amp; IIoT</h4>
+                <ul>
+                  <li><strong>Revolutions:</strong> 1.0 Steam &rarr; 2.0 Electric &rarr; 3.0 PLC &rarr; 4.0 CPS, Digital Twin &amp; IIoT AI.</li>
+                  <li><strong>Industrial Protocols:</strong> Rugged IP67 nodes running <code>OPC UA</code>, <code>Modbus</code>, <code>TSN</code>.</li>
+                  <li><strong>OEE:</strong> <code>Availability &times; Performance &times; Quality</code> (85% world-class).</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>6. Six IIoT Domains</h4>
+                <ul>
+                  <li><strong>Factories / Power / QC:</strong> FFT bearing AI, PMU grid sync, RFID + CNN Vision QC.</li>
+                  <li><strong>Food / Health / Safety:</strong> HACCP cold-chain, SpO2/ECG IoMT, H2S shutoff + OT zero-trust.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: PRACTICE PROBLEMS (HIDDEN ANSWERS)
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: Quantitative &amp; Analytical Practice Problems</span>
+              <div class="title-meta"><span class="marks-note">6 Practice Problems</span></div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>Problem 1 (SDN Control Overhead):</strong> An OpenFlow switch exchanges <code>300 bytes</code> of total control signaling (<code>Packet-In + FlowMod</code>) to establish a telemetry flow carrying <code>1,000</code> sensor frames of <code>150 bytes</code> each. Calculate control overhead percentage (%).</p>
+              <button class="btn" type="button" data-reveal-target="iot-u5-pa1">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u5-pa1">
+                <strong>Solution:</strong> Total flow payload = <code>1,000 &times; 150 B = 150,000 bytes</code>. Control overhead = <code>(300 &divide; 150,000) &times; 100 = 0.20%</code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>Problem 2 (Edge–Fog–Cloud Offload):</strong> Twenty smart traffic junctions would upload <code>500 KB/s</code> each (<code>10 MB/s</code> total) raw video to Cloud servers. Local Fog intersection hubs analyze plates locally and upload just <code>10 KB/s</code> each (<code>0.20 MB/s</code> total). Using <code>1 day = 86,400 s</code> (<code>1,000 MB = 1 GB</code>), compute daily GB before vs. after Fog filtering and WAN bandwidth saved (%).</p>
+              <button class="btn" type="button" data-reveal-target="iot-u5-pa2">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u5-pa2">
+                <strong>Solution:</strong> Raw upload = <code>10 MB/s &times; 86,400 s = 864.0 GB/day</code>. Fog filtered = <code>0.20 MB/s &times; 86,400 s = 17.28 GB/day</code>. Bandwidth saved = <code>((864.0 &minus; 17.28) &divide; 864.0) &times; 100 = 98.0%</code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>Problem 3 (Energy Efficiency &amp; Battery Runtime):</strong> A gas leak node operates on a <code>100-second</code> schedule: <code>2.0 s</code> active transmitting at <code>30 mA</code> and <code>98.0 s</code> deep-sleeping at <code>0.05 mA</code>. Given usable battery capacity <code>1,298 mAh</code>, calculate weighted average current <code>I_avg</code> (mA) and expected runtime (hours).</p>
+              <button class="btn" type="button" data-reveal-target="iot-u5-pa3">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u5-pa3">
+                <strong>Solution:</strong> <code>I_avg = [ (2.0 &times; 30) + (98.0 &times; 0.05) ] &divide; 100 = (60 + 4.9) &divide; 100 = 0.649 mA</code>. Expected runtime = <code>1,298 mAh &divide; 0.649 mA = 2,000.0 hours (83.33 days)</code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>Problem 4 (Structured Storage Capacity):</strong> Fifty factory substations each log <code>2,880</code> structured telemetry rows/day (<code>1 row every 30 s</code>) with each row consuming <code>200 bytes</code>. Compute total decimal storage consumed over <code>10 days</code> in MB.</p>
+              <button class="btn" type="button" data-reveal-target="iot-u5-pa4">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u5-pa4">
+                <strong>Solution:</strong> Daily bytes = <code>50 &times; 2,880 &times; 200 B = 28,800,000 B = 28.8 MB/day</code>. Over 10 days = <code>28.8 &times; 10 = 288.0 MB</code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>Problem 5 (Industry 4.0 OEE Audit):</strong> On a <code>500-minute</code> packaging shift, machine jams steal <code>50 minutes</code> (<code>Run Time = 450 min</code>). At ideal speed of <code>10 cartons/min</code>, theoretical output is <code>4,500 cartons</code>, yet actual output is <code>3,600 cartons</code>, with <code>3,240</code> passing quality inspection. Compute Availability, Performance, Quality, and overall <strong>OEE (%)</strong>.</p>
+              <button class="btn" type="button" data-reveal-target="iot-u5-pa5">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u5-pa5">
+                <strong>Solution:</strong> <code>Availability = 450 &divide; 500 = 90.0%</code>; <code>Performance = 3,600 &divide; 4,500 = 80.0%</code>; <code>Quality = 3,240 &divide; 3,600 = 90.0%</code>. <code>OEE = 0.90 &times; 0.80 &times; 0.90 = 0.648 = 64.8%</code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>Problem 6 (System Architecture Design):</strong> Explain why a smart power plant combines a Time-Series database, an S3 Object Lake, and an SDN-enforced OT safety gateway rather than dumping every vibration waveform and infrared camera frame into one SQL database.</p>
+              <button class="btn" type="button" data-reveal-target="iot-u5-pa6">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u5-pa6">
+                <strong>Solution:</strong> Numeric temperatures and transformer loads belong in a Time-Series DB for sub-millisecond B-Tree range analytics, while heavy unstructured IR images sit cheaply in S3 Object Storage linked by URL metadata. Meanwhile, an SDN-enforced Fog Safety Gateway triggers local relay/solenoid trip interlocks in milliseconds without depending on slow WAN cloud round trips or exposing plant PLCs directly to public internet attacks.
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: 10-MARK EXAM QUESTION BANK (16 SCAFFOLDS)
+               ============================================================== -->
+          <article class="topic" id="part-9">
+            <div class="topic-title">
+              <span>Part 9: 10-Mark Exam Question Bank (16 Model Answer Scaffolds)</span>
+              <div class="title-meta"><span class="marks-note">16 University Scaffolds</span></div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Explain the architecture of Software-Defined Networking (SDN) and how decoupling Control vs. Data Planes benefits large-scale IoT.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Define Control Plane vs. Data Plane decoupling cleanly (2M), Draw <strong>Fig 1.1 Three-Plane SDN Architecture</strong> showing Northbound REST &amp; Southbound OpenFlow (4M), Trace <code>Packet-In</code> / <code>FlowMod</code> execution plus compare Traditional IP vs. SDN table (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M &mdash; Numerical): Evaluate OpenFlow first-packet controller setup latency and amortized control overhead over a cached IoT telemetry flow.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Explain reactive flow miss behavior (2M), State control-overhead % equation (2M), Solve <code>E1.1</code> showing <code>2.9 ms</code> Packet #1 vs. <code>0.4 ms</code> cached packets and <code>288 B / 120,000 B = 0.24%</code> control cost (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Explain Cloud Architectures for IoT across the five Cloud ingestion stages alongside Edge and Fog pre-processing layers.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 2.1 Edge–Fog–Cloud Pipeline</strong> labeling sub-20 ms Fog roles (3M), Detail the 5 Cloud stages (Gateway/X.509 Auth, Kafka Ingestion, Hot/Cold Storage, Analytics + Device Shadow, User Apps) (5M), Contrast why Edge/Fog filters noise before Cloud transfer (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M): Define Everything as a Service (XaaS) and compare IaaS, PaaS, SaaS, SenaaS, DaaS, and AaaS in IoT ecosystems.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Define multi-tenant XaaS pay-per-use motivation (2M), Present clean 5-row comparison table separating Vendor responsibility vs. Builder responsibility with concrete IoT examples (6M), Highlight Sensing-as-a-Service (<code>SenaaS</code>) smart-city API value (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M &mdash; Numerical): Compute daily WAN upload bandwidth saved when regional Fog gateways filter raw thermal feeds prior to Cloud XaaS ingestion.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Sketch Edge-Fog-Cloud filtering diagram (2M), State raw vs. filtered <code>86,400 s/day</code> equations (2M), Solve <code>E2.1</code> showing <code>1,728.0 GB/day</code> drops to <code>21.6 GB/day</code> (<code>98.75%</code> saved) (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Explain multi-layer Energy Efficiency strategies across IoT hardware, MAC protocols, compressed payloads, and green SDN routing.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Describe MCU sleep states &amp; sensor heater gating (2.5M), Explain MAC radio duty cycling (<code>BLE/LoRaWAN A/TSCH</code>) (2.5M), Explain delta reporting &amp; compact binary encoding (<code>CBOR/MQTT/CoAP</code>) (2.5M), Describe energy-aware SDN multi-hop load balancing (2.5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Differentiate Quality of Service (QoS) and Quality of Experience (QoE) with metrics, Mean Opinion Score, and an engineering trade-off diagram.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 3.1 Energy &rarr; QoS &rarr; QoE Relationship</strong> (2M), Define objective QoS metrics (Latency, Jitter, Throughput, PDR) vs. subjective QoE (MOS 1&ndash;5, UI responsiveness) (4M), Explain how over-aggressive sleep or poor UI ruins QoE even when QoS passes (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M &mdash; Numerical): Compute battery life expansion under deep sleep cycling plus Packet Delivery Ratio (PDR) improvement under SDN QoS prioritization.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> State <code>I_avg</code> weighted duty-cycle and <code>PDR = 100 &minus; Loss%</code> formulas (2M), Solve <code>E3.1</code> cleanly showing <code>100.0 h</code> always-on jumps to <code>3,874.09 h (161.42 days, 38.74x)</code> and PDR improves from <code>92.0%</code> to <code>99.5%</code> (8M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): Compare Structured, Semi-Structured, and Unstructured IoT Data Storage and explain how IoT search indexes speed up queries.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Present Structured (SQL / Time-Series) vs. Semi-Structured (JSON) vs. Unstructured (S3/Object Lake) comparison table (5M), Draw <strong>Fig 4.1 Hybrid Storage Routing</strong> (2M), Explain Time B-Tree, Spatial Geohash, Inverted text, and CNN metadata indexing (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Explain Stream vs. Batch IoT Data Analytics and walk through Descriptive, Diagnostic, Predictive, and Prescriptive analytics with examples.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Contrast real-time sliding window Stream alerts (Kafka/Flink) vs. historical Batch ML training (4M), Define all 4 analytics maturity tiers using concrete rotating motor / plant boiler examples (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M &mdash; Numerical): Calculate 30-day Cloud storage requirements comparing minute-level Structured Time-Series logs against door-trigger Unstructured camera images.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> State row/day and image/day sizing steps (2M), Solve <code>E4.1</code> yielding <code>648.0 MB</code> structured vs. <code>9.00 GB</code> unstructured (<code>13.89x</code> capacity ratio) cleanly (6M), Explain why object URLs link from SQL rows (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M): Explain Industry 4.0 evolution across Revolutions 1.0–4.0, Cyber-Physical Systems (CPS), Digital Twins, and the 9 Industry 4.0 pillars.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Tabulate Industry 1.0 (Steam), 2.0 (Electricity/Conveyor), 3.0 (PLC/SCADA), and 4.0 (IIoT/CPS/AI) (4M), Define Cyber-Physical Systems &amp; Digital Twins with <strong>Fig 5.1</strong> (3M), List and briefly explain the 9 Industry 4.0 Pillars (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Compare Consumer IoT against Industrial IoT (IIoT) and compute a factory CNC station&rsquo;s OEE (Overall Equipment Effectiveness).</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Contrast ruggedness, safety criticality, lifecycle, and <code>OPC UA/Modbus/TSN</code> vs. Consumer Wi-Fi/BLE in a 5-row table (4M), Solve <code>E5.1</code> proving <code>0.80 &times; 0.90 &times; 0.95 = 68.4% OEE</code> and <code>95.0%</code> upgraded availability cleanly (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M): Describe IIoT deployment architectures for (a) Factories &amp; Assembly Lines, (b) Power Plants &amp; Smart Grids, and (c) Inventory Management &amp; Quality Control.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Explain Factory vibration FFT, cobots &amp; AGVs (3.5M), Explain Power Plant boiler monitoring, transformer DGA &amp; GPS PMU grid sync (3.5M), Explain UHF RFID gates &amp; CNN line-scan vision QC (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M): Describe IIoT architectures for (a) Food Industry &amp; Cold-Chain, (b) Healthcare (IoMT), and (c) Plant Safety &amp; OT Cybersecurity.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Detail HACCP cold-chain loggers &amp; spoilage gas sensing (3.5M), Detail encrypted SpO2/ECG IoMT monitoring &amp; vaccine fridges (3.5M), Detail toxic H2S/LEL emergency solenoid shutoff, UWB worker geofences &amp; SDN zero-trust PLC isolation (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M &mdash; Capstone Financial &amp; Architecture Integration): Evaluate IIoT financial ROI / payback period and trace telemetry end-to-end across Units 1–5.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Solve <code>E6.1</code> cleanly showing <code>USD 124,000/yr</code> gross savings (<code>USD 120,000/yr</code> net of Cloud XaaS), <code>3.0-month</code> payback, and <code>USD 90,000</code> Year-1 profit (6M), Summarize physical sensing (U1–2) &rarr; edge/Python REST-MQTT (U3–4) &rarr; SDN/Cloud/OEE loop (U5) alongside <strong>Fig 6.1</strong> (4M).</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 10: UNIT 5 INTERACTIVE QUIZ (33 QUESTIONS)
+               ============================================================== -->
+          <section class="quiz-card" id="part-10">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 10: Unit 5 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 concept questions + 8 step-by-step numericals = 33 questions (revealed when clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-iot-unit-5">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:58ch; margin:0 auto 1rem;">
+                Verify mastery of SDN OpenFlow Planes, Edge–Fog–Cloud &amp; XaaS Models, Energy Efficiency vs. QoS/QoE, Structured vs. Unstructured Storage &amp; Analytics, Industry 4.0 OEE, and Six Industrial IoT Application Domains!
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 5 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div id="quizMount" class="is-hidden"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a class="btn back-top" href="#top" title="Back to Top">&#8593; Top</a>
+
+  <script src="assets/unit5-interactive.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      /* 0. Dynamic Branch Breadcrumb & Switcher Tabs (?branch=it | aids | cse) */
+      const LABELS = {
+        it: "IT (Information Technology)",
+        aids: "AIDS (AI & Data Science)",
+        cse: "CSE (Computer Science)"
+      };
+      const params = new URLSearchParams(window.location.search);
+      const rawKey = (params.get("branch") || "it").toLowerCase();
+      const safeKey = LABELS[rawKey] ? rawKey : "it";
+
+      const homeTop = document.getElementById("homeTopBtn");
+      const branchCrumb = document.getElementById("branchCrumb");
+      const subjCrumb = document.getElementById("subjCrumb");
+      const u1Tab = document.getElementById("u1Tab");
+      const u2Tab = document.getElementById("u2Tab");
+      const u3Tab = document.getElementById("u3Tab");
+      const u4Tab = document.getElementById("u4Tab");
+      const u5Tab = document.getElementById("u5Tab");
+      const hubTab = document.getElementById("hubTab");
+
+      const u1Ref = document.getElementById("u1RefLink");
+      const u2Ref = document.getElementById("u2RefLink");
+      const u3Ref = document.getElementById("u3RefLink");
+      const u4Ref = document.getElementById("u4RefLink");
+      const u1p2 = document.getElementById("u1p2Link");
+      const u1p3 = document.getElementById("u1p3Link");
+      const u3p2 = document.getElementById("u3p2Link");
+      const u3p4 = document.getElementById("u3p4Link");
+      const u4p6 = document.getElementById("u4p6Link");
+
+      if (homeTop) homeTop.href = `../../index.html#branch/${safeKey}`;
+      if (branchCrumb) {
+        branchCrumb.textContent = LABELS[safeKey];
+        branchCrumb.href = `../../index.html#branch/${safeKey}`;
+      }
+      if (subjCrumb) subjCrumb.href = `index.html?branch=${safeKey}`;
+      if (u1Tab) u1Tab.href = `unit-1.html?branch=${safeKey}`;
+      if (u2Tab) u2Tab.href = `unit-2.html?branch=${safeKey}`;
+      if (u3Tab) u3Tab.href = `unit-3.html?branch=${safeKey}`;
+      if (u4Tab) u4Tab.href = `unit-4.html?branch=${safeKey}`;
+      if (u5Tab) u5Tab.href = `unit-5.html?branch=${safeKey}`;
+      if (hubTab) hubTab.href = `index.html?branch=${safeKey}`;
+
+      if (u1Ref) u1Ref.href = `unit-1.html?branch=${safeKey}`;
+      if (u2Ref) u2Ref.href = `unit-2.html?branch=${safeKey}`;
+      if (u3Ref) u3Ref.href = `unit-3.html?branch=${safeKey}`;
+      if (u4Ref) u4Ref.href = `unit-4.html?branch=${safeKey}`;
+      if (u1p2) u1p2.href = `unit-1.html?branch=${safeKey}#part-2`;
+      if (u1p3) u1p3.href = `unit-1.html?branch=${safeKey}#part-3`;
+      if (u3p2) u3p2.href = `unit-3.html?branch=${safeKey}#part-2`;
+      if (u3p4) u3p4.href = `unit-3.html?branch=${safeKey}#part-4`;
+      if (u4p6) u4p6.href = `unit-4.html?branch=${safeKey}#part-6`;
+
+      /* 1. Theme Sync & Collapsible Desktop / Mobile Sidebar */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      const sidebar = document.getElementById("sidebar");
+      const menuBtn = document.getElementById("menuBtn");
+
+      function setTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        if (themeBtn) themeBtn.textContent = mode === "dark" ? "\u2600\uFE0F Light" : "\uD83C\uDF19 Dark";
+        try { localStorage.setItem("cns_theme", mode); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem("cns_theme");
+        if (saved === "light" || saved === "dark") setTheme(saved);
+        else setTheme("dark");
+      } catch (_) {
+        setTheme("dark");
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+      }
+
+      function syncMenuButton() {
+        if (!menuBtn || !sidebar) return;
+        const isMobile = window.innerWidth <= 920;
+        if (isMobile) {
+          const open = sidebar.classList.contains("open");
+          menuBtn.textContent = open ? "\u2715 Close" : "\u2630 Parts";
+          menuBtn.setAttribute("aria-expanded", String(open));
+        } else {
+          const collapsed = document.body.classList.contains("sidebar-collapsed");
+          menuBtn.textContent = collapsed ? "\u2630 Show Panel" : "\u2715 Hide Panel";
+          menuBtn.setAttribute("aria-expanded", String(!collapsed));
+        }
+      }
+
+      try {
+        if (window.innerWidth > 920 && localStorage.getItem("site_sidebar") === "collapsed") {
+          document.body.classList.add("sidebar-collapsed");
+        }
+      } catch (_) {}
+      syncMenuButton();
+
+      if (menuBtn && sidebar) {
+        menuBtn.addEventListener("click", () => {
+          if (window.innerWidth <= 920) {
+            sidebar.classList.toggle("open");
+          } else {
+            document.body.classList.toggle("sidebar-collapsed");
+            try {
+              localStorage.setItem(
+                "site_sidebar",
+                document.body.classList.contains("sidebar-collapsed") ? "collapsed" : "expanded"
+              );
+            } catch (_) {}
+          }
+          syncMenuButton();
+        });
+
+        sidebar.addEventListener("click", (e) => {
+          if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
+            sidebar.classList.remove("open");
+            syncMenuButton();
+          }
+        });
+
+        window.addEventListener("resize", syncMenuButton);
+      }
+
+      /* 2. Active Scroll-Spy */
+      const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+      const targets = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                const match = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
+                if (match) match.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+
+      /* 3. Topic Progress Sync (iot_u5_done) */
+      const checks = Array.from(document.querySelectorAll(".topic-check"));
+      const bar = document.getElementById("unitProgressBar");
+      const label = document.getElementById("unitProgressLabel");
+      let doneMap = {};
+      try { doneMap = JSON.parse(localStorage.getItem("iot_u5_done") || "{}"); } catch (_) {}
+
+      function refreshProgress() {
+        const doneCount = checks.filter((c) => c.checked).length;
+        if (bar) bar.style.width = `${(doneCount / Math.max(checks.length, 1)) * 100}%`;
+        if (label) label.textContent = `${doneCount} / ${checks.length} Core Topics Completed`;
+      }
+
+      checks.forEach((c) => {
+        c.checked = Boolean(doneMap[c.dataset.topic]);
+        c.addEventListener("change", () => {
+          doneMap[c.dataset.topic] = c.checked;
+          try { localStorage.setItem("iot_u5_done", JSON.stringify(doneMap)); } catch (_) {}
+          refreshProgress();
+        });
+      });
+      refreshProgress();
+    })();
+  </script>
+</body>
+</html>

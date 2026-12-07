@@ -72,17 +72,19 @@ final_year_BE/
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
-    └── iot/                          # Internet of Things (IT & AIDS Branches — Units 1–4 Live)
+    └── iot/                          # Internet of Things (IT & AIDS Branches — Units 1–5 Complete)
         ├── index.html                # IoT Subject Hub (Dynamic IT / AIDS Breadcrumbs & Progress)
         ├── unit-1.html               # Unit 1: Intro, Architecture, Design Principles, Applications, Sensing & WSN
         ├── unit-2.html               # Unit 2: Motion/Environmental/Chemical/Physical/Perception Sensors & Actuators
         ├── unit-3.html               # Unit 3: Networking, Gateways, Wireless & Data Protocols, M2M & Interop
         ├── unit-4.html               # Unit 4: Arduino Programming, Raspberry Pi, Python IoT & RESTful Server APIs
+        ├── unit-5.html               # Unit 5: SDN, Cloud/Fog/XaaS, Energy/QoS/QoE, Storage/Analytics & Industry 4.0
         ├── assets/
         │   ├── unit1-interactive.js  # Practice Reveal & 33-Q Quiz
         │   ├── unit2-interactive.js  # Practice Reveal & 33-Q Quiz
         │   ├── unit3-interactive.js  # Practice Reveal & 33-Q Quiz
-        │   └── unit4-interactive.js  # Practice Reveal & 33-Q Quiz
+        │   ├── unit4-interactive.js  # Practice Reveal & 33-Q Quiz
+        │   └── unit5-interactive.js  # Practice Reveal & 33-Q Quiz
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
@@ -95,12 +97,12 @@ Home (index.html)
   │     │     ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     │     ├── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–5 Complete)
   │     │     ├── CC (subjects/cc/index.html) — Cloud Computing (Units 1–5 Complete)
-  │     │     └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–4 Live)
+  │     │     └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–5 Complete)
   │     ├── CSE (Computer Science & Engineering)
   │     │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     └── AIDS (Artificial Intelligence & Data Science)
   │           ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
-  │           └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–4 Live)
+  │           └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–5 Complete)
   └── Interview
         ├── Web Development (interview/web-dev.html) — Deep Architectural Interview Prep
         └── SQL & DBMS (interview/sql-dbms.html) — Deep DBMS Internals & Solved SQL Prep
@@ -111,7 +113,7 @@ Home (index.html)
 ## Tech Stack
 
 - **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive reveal/copy/quiz engines powered by `subjects/cns/assets/*-interactive.js`, `subjects/dsa/assets/*-interactive.js`, `subjects/cc/assets/*-interactive.js`, `subjects/iot/assets/*-interactive.js`, `interview/assets/webdev-interactive.js`, and `interview/assets/sqldbms-interactive.js`).
-- Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar` persisted across all 23 unit, summary, and interview pages) via `localStorage`, plus Print/PDF-ready stylesheets.
+- Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar` persisted across all 24 unit, summary, and interview pages) via `localStorage`, plus Print/PDF-ready stylesheets.
 
 ---
 
@@ -227,6 +229,15 @@ Home (index.html)
   - **Part 5:** Running Python Programs on Raspberry Pi — `gpiozero`, `venv`, `smbus2`/`spidev`, `ADS1115` `16-bit` I2C ADC, `Flask` & `systemd` Auto-Start Services + `ADS1115 16,000` (`2.00 V`) & `0.10%` CPU Duty Numerical (`E5.1` + `Fig 5.1` SVG).
   - **Part 6:** Connecting with Server Components — Request-Response Client-Server Architecture, Stateless REST Principles, HTTP Verbs (`GET/POST/PUT/DELETE`), JSON Payloads, Status Codes & API Auth + `99.92%` REST Bandwidth Savings (`17.28 MB/d -> 14.40 KB/d`) Numerical (`E6.1` + `Fig 6.1` SVG).
   - **Parts 7–10:** Printable Cheat Sheet (6 cards), 6 Verified Reveal Practice Problems (`P1–P6`), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 4 Quiz (33 Questions)"`.
+- **Unit 5 (`subjects/iot/unit-5.html` + `assets/unit5-interactive.js`):**
+  - **Part 0:** Prerequisite Refresher (linking Units 1–4 edge filtering, sleep duty cycling & REST/MQTT pipelines to SDN and Industry 4.0).
+  - **Part 1:** Introduction to SDN — Decoupled Control vs. Data Planes, Central Controller, Northbound REST & Southbound OpenFlow (`Packet-In/FlowMod`) + Setup Latency (`2.9 ms` vs. `0.4 ms`) & Control Overhead (`0.24%`) Numerical (`E1.1` + `Fig 1.1` SVG).
+  - **Part 2:** Cloud Architectures for IoT & Everything as a Service (`XaaS`) — 5 Cloud Ingestion Stages, Device Shadow, Edge–Fog–Cloud Stack & `IaaS/PaaS/SaaS/SenaaS/DaaS/AaaS` + `98.75%` Fog WAN Bandwidth Saved (`1,728.0 GB/d -> 21.6 GB/d`) Numerical (`E2.1` + `Fig 2.1` SVG).
+  - **Part 3:** Energy Efficiency, `QoS` & `QoE` — Cross-Layer Power Conservation, Objective QoS Metrics (`Latency`, `Jitter`, `PDR`), Subjective `QoE` (`MOS 1–5`) + `38.74x` Sleep Battery Gain (`161.42 d`) & `99.5%` PDR Numerical (`E3.1` + `Fig 3.1` SVG).
+  - **Part 4:** Unstructured vs. Structured Data Storage, Searching & Data Analytics — SQL/Time-Series vs. S3 Object Lakes, Time B-Tree/Geohash Search, Stream vs. Batch & 4 Analytics Tiers + `648.0 MB` Structured vs. `9.00 GB` Unstructured (`13.89x`) Numerical (`E4.1` + `Fig 4.1` SVG).
+  - **Part 5:** Introduction to Industry 4.0 & Industrial IoT (`IIoT`) — Revolutions 1.0–4.0, 9 Pillars, Digital Twins, Consumer IoT vs. `IIoT` (`OPC UA`/`Modbus`/`TSN`) + CNC `OEE` (`68.4%`) Numerical (`E5.1` + `Fig 5.1` SVG).
+  - **Part 6:** IIoT Applications Across 6 Domains — Factories & Assembly Lines, Food Cold-Chain (`HACCP`), Healthcare (`IoMT`), Power Plants (`PMU`), Inventory & CNN Vision QC, Plant Safety (`H2S`/UWB) & OT Zero-Trust + `3.0-Month` ROI Payback Numerical (`USD 120,000/yr` net, `E6.1` + `Fig 6.1` SVG).
+  - **Parts 7–10:** Printable Cheat Sheet (6 cards), 6 Verified Reveal Practice Problems (`P1–P6`), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 5 Quiz (33 Questions)"`.
 
 ### Data Science & Analytics — IT Branch (`subjects/dsa/`)
 - **Subject Hub (`subjects/dsa/index.html`):** Registered strictly under the **IT** branch in `index.html`.

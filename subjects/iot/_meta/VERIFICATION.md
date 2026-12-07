@@ -49,3 +49,16 @@ All quantitative calculations in `subjects/iot/unit-1.html` and `subjects/iot/as
 | `E6.1` | REST Polling Waste vs. Event-Driven POST | `43,200 req/d * 400 B` vs. `36 req/d * 400 B` | `17.28 MB/d -> 14.4 KB/d` (**99.92% bandwidth saved**) | PASS |
 | `P1–P5` | Practice Problems Numerical Checks | P1 LED R; P2 `analogWrite(204)`; P3 RPi div; P4 ADS; P5 REST | `200 Ω`; `80% / 4.00 V`; `3.00 V`; `3.00 V`; `43.2 MB/day` | PASS |
 | `Q26–Q33` | Quiz Numerical Set (8 Fresh Items) | max 8b; LED mA; PWM%; RPi V; div V; RPi KB/hr; REST code; poll% | `255`, `10 mA`, `20%`, `3.3 V`, `3.0 V`, `216 KB`, `201`, `95%` | PASS |
+
+## Unit 5 Verified Examples, Practice Problems & Quiz Numericals
+
+| ID | Topic | Verified Inputs & Logic | Output Result | Status |
+|---|---|---|---|---|
+| `E1.1` | SDN OpenFlow Setup Latency & Control Overhead | `2.5 ms + 0.4 ms`; `(128 B + 160 B) / (1,200 * 100 B)` | First Pkt = **2.9 ms** (steady `0.4 ms`); Control = **0.24%** | PASS |
+| `E2.1` | Edge-Fog-Cloud XaaS Bandwidth Offload | Raw `50 * 400 KB/s * 86,400 s` vs. Fog `50 * 5 KB/s * 86,400 s` | `1,728.0 GB/day -> 21.6 GB/day` (**98.75% WAN saved**) | PASS |
+| `E3.1` | Sleep Duty-Cycled Battery & QoS PDR | `2,400 mAh` usable; `24 mA` vs. `(1.5*24 + 58.5*0.02)/60` | Always = **100 h**; Duty = **3,874.09 h (161.42 d, 38.74x)**; PDR **99.5%** | PASS |
+| `E4.1` | Structured Time-Series vs. Unstructured Media | `100*1440*150 B*30` vs. `100*12*250 KB*30` | Structured = **648.0 MB**; Unstructured = **9.00 GB** (**13.89x**) | PASS |
+| `E5.1` | Industry 4.0 CNC Line OEE Calculation | Avail `400/500`, Perf `3600/4000`, Qual `3420/3600` | `0.80 * 0.90 * 0.95` = **68.4% OEE** (`95.0%` target avail) | PASS |
+| `E6.1` | IIoT Predictive Financial ROI & Payback | `(27 h * 4,000) + 16,000 - 4,000 OpEx` vs. `30,000 CapEx` | Net = **USD 120,000/yr**; Payback = **3.0 months**; Y1 = **USD 90,000** | PASS |
+| `P1–P5` | Practice Problems Numerical Checks | P1 SDN%; P2 Fog%; P3 Battery; P4 Struct MB; P5 OEE | `0.20%`; `98.0%`; `0.649 mA / 2,000 h`; `288.0 MB`; `64.8%` | PASS |
+| `Q26–Q33` | Quiz Numerical Set (8 Fresh Items) | latency; ctrl%; fog%; I_avg; PDR; DB MB; OEE; ROI mo | `2.5 ms`, `0.2%`, `98%`, `1.19 mA`, `99.25%`, `36 MB`, `61.2%`, `5 months` | PASS |
