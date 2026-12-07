@@ -24,4 +24,4 @@
 | Part 10 | Unit 1 Interactive Quiz (25 MCQs + 8 Numericals) | Complete Assessment | Q1–Q33 |
 
 ## Style Standards Applied
-- Beginner-friendly plain-English instruction inspired by CNS (In Plain Words + Formal Exam Definitions + Key Terms + SVGs + Worked Examples + Exam Tips + Common Mistakes), using clean Unicode math and desktop/mobile collapsible navigation (`site_sidebar`).
+- Matches latest CNS format (post `ac3dd22` / `c9eaa8e` / `6384835`): clean UI without progress trackers or Mark-Done checkboxes, teal `Beginner Analogy` callouts, purple `Exam-Ready Definitions` boxes, blue collapsible `solved-box` with `.solved-problem` cards, amber `.marks-note` badges, plain beginner-friendly English, and desktop/mobile collapsible navigation (`site_sidebar`).

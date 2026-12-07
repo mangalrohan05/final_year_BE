@@ -193,7 +193,7 @@ Home (index.html)
   - **Part 4:** Real-World IoT Applications across 7 Domains (Smart Home, City, Precision Agriculture, IoMT Healthcare, Smart Grid AMI, RFID Cold-Chain, IIoT) + Smart Greenhouse Case (`E4.1` + `Fig 4.1` SVG).
   - **Part 5:** Sensing & Actuation — Transducers, Active/Passive & Analog/Digital Sensors, Accuracy vs. Precision, Actuators & Drivers, Nyquist Sampling & 10-bit vs. 12-bit ADC Numerical (`4.88 mV` vs. `0.81 mV`, `E5.1` + `Fig 5.1` SVG).
   - **Part 6:** IoT vs. Wireless Sensor Networks (WSN) — Multi-hop Local Sink vs. Bidirectional Global IP Cloud, 9-Axis Comparison Matrix & Forest WSN vs. City Grid Case (`E6.1` + `Fig 6.1` SVG).
-  - **Parts 7–10:** Printable Cheat Sheet (6 cards), 6 Verified Reveal Practice Problems (`P1–P6`), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start 33-Question Unit 1 Quiz"`.
+  - **Parts 7–10:** Printable Cheat Sheet (6 cards), 6 Verified Reveal Practice Problems (`P1–P6`), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 1 Quiz (33 Questions)"`.
 
 ### Data Science & Analytics — IT Branch (`subjects/dsa/`)
 - **Subject Hub (`subjects/dsa/index.html`):** Registered strictly under the **IT** branch in `index.html`.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IoT — Internet of Things (IT &amp; AI Branches)</title>
+  <title>IoT — Internet of Things (Units 1–5)</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -20,6 +20,9 @@
       --green: #047857;
       --green-bg: #ecfdf5;
       --green-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
       --hero: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       --mono: "Cascadia Code", Consolas, "Courier New", monospace;
@@ -39,6 +42,9 @@
       --green: #34d399;
       --green-bg: rgba(16, 185, 129, 0.14);
       --green-border: rgba(52, 211, 153, 0.32);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(251, 191, 36, 0.3);
       --hero: linear-gradient(135deg, #020617 0%, #172554 55%, #1e40af 100%);
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -65,7 +71,7 @@
       z-index: 40;
     }
     .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 800; color: var(--text); text-decoration: none; }
-    .brand-tag { background: var(--hero); color: #fff; font-family: var(--mono); font-size: 0.78rem; padding: 0.24rem 0.55rem; border-radius: 6px; }
+    .brand-tag { background: var(--hero); color: #fff; font-family: var(--mono); font-size: 0.78rem; padding: 0.25rem 0.55rem; border-radius: 6px; }
     .btn {
       font-family: inherit; font-size: 0.85rem; font-weight: 600;
       padding: 0.44rem 0.9rem; border-radius: 7px; border: 1px solid var(--border-strong);
@@ -75,23 +81,22 @@
     .btn:hover { background: var(--subtle); border-color: var(--blue); }
     .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
     .btn-primary:hover { filter: brightness(1.08); }
-    .main { flex: 1; max-width: 1040px; width: 100%; margin: 0 auto; padding: 1.8rem 1.25rem 4rem; }
+    .btn.is-disabled { opacity: 0.55; cursor: not-allowed; pointer-events: none; }
+    .main { flex: 1; max-width: 1020px; width: 100%; margin: 0 auto; padding: 1.8rem 1.25rem 4rem; }
     .crumb { font-size: 0.9rem; color: var(--muted); display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1rem; }
     .crumb a { color: var(--blue); text-decoration: none; font-weight: 600; }
-    .hero { background: var(--hero); color: #fff; border-radius: 14px; padding: 2rem 2.2rem; margin-bottom: 1.7rem; }
-    .hero-kicker { display: inline-block; font-family: var(--mono); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.16); padding: 0.22rem 0.68rem; border-radius: 999px; margin-bottom: 0.6rem; }
-    .hero h1 { margin: 0 0 0.45rem; font-size: clamp(1.55rem, 2.8vw, 2.08rem); color: #fff; }
+    .hero { background: var(--hero); color: #fff; border-radius: 14px; padding: 1.9rem 2.1rem; margin-bottom: 1.65rem; }
+    .hero-kicker { display: inline-block; font-family: var(--mono); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); padding: 0.22rem 0.68rem; border-radius: 999px; margin-bottom: 0.6rem; }
+    .hero h1 { margin: 0 0 0.45rem; font-size: clamp(1.55rem, 2.8vw, 2.05rem); color: #fff; }
     .hero p { margin: 0 0 1.05rem; color: rgba(248, 250, 252, 0.9); max-width: 72ch; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(285px, 1fr)); gap: 1.1rem; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.3rem 1.4rem;
       display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;
     }
-    .card.highlight { border: 1.5px solid var(--blue-border); background: var(--blue-bg); }
+    .card.highlight { border: 2px solid var(--blue-border); background: var(--blue-bg); }
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
-    .badge { font-family: var(--mono); font-size: 0.8rem; font-weight: 800; padding: 0.22rem 0.6rem; border-radius: 7px; background: var(--subtle); color: var(--blue); border: 1px solid var(--blue-border); }
-    .pill { font-size: 0.76rem; font-weight: 700; padding: 0.18rem 0.58rem; border-radius: 999px; background: var(--subtle); border: 1px solid var(--border-strong); color: var(--text-soft); }
-    .pill.live { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+    .badge { font-family: var(--mono); font-size: 0.8rem; font-weight: 800; padding: 0.22rem 0.6rem; border-radius: 7px; background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
     .card h2 { margin: 0 0 0.35rem; font-size: 1.12rem; }
     .card p { margin: 0; font-size: 0.9rem; color: var(--text-soft); }
   </style>
@@ -114,16 +119,14 @@
       <span>&rsaquo;</span>
       <a id="branchLink" href="../../index.html#branch/it">IT (Information Technology)</a>
       <span>&rsaquo;</span>
-      <strong style="color:var(--text);">Internet of Things Subject Overview</strong>
+      <strong style="color:var(--text);">IoT Subject Overview</strong>
     </div>
 
     <section class="hero">
-      <span class="hero-kicker">B.E. IT &amp; AI BRANCHES &bull; INTERNET OF THINGS (UNIT 1 LIVE)</span>
+      <span class="hero-kicker">UNITS 1–5 &bull; UNIT 1 LIVE</span>
       <h1>Internet of Things (IoT)</h1>
-      <p>Beginner-friendly, diagram-rich, 10-mark exam study guides teaching embedded hardware, layered IoT architectures, sensor/actuator electronics, protocols, Arduino &amp; Raspberry Pi programming, and Industrial IoT step by step.</p>
-      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-        <a class="btn btn-primary" id="heroUnitBtn" href="unit-1.html?branch=it">Start Unit 1: Architecture, Design, Sensing &amp; WSN &rarr;</a>
-      </div>
+      <p>Five units covering IoT foundations, sensors and actuators, networking protocols, Arduino/Raspberry Pi, and cloud IIoT, explained step by step for beginners.</p>
+      <a class="btn btn-primary" id="heroUnitBtn" href="unit-1.html?branch=it">Study UNIT 1 &rarr;</a>
     </section>
 
     <div class="grid" id="unitsGrid"></div>
@@ -158,71 +161,29 @@
       if (heroBtn) heroBtn.href = `unit-1.html?branch=${safeKey}`;
 
       const UNITS = [
-        {
-          code: "UNIT 1",
-          pill: "Live \u2022 11 Parts + 33-Q Quiz",
-          live: true,
-          title: "Intro to IoT, Architecture, Design Principles, Applications, Sensing & WSN",
-          desc: "IoT fundamentals, 3/4/5-Layer & Cisco 7-Level architectures, design principles & battery duty-cycling, real-world domains, sensing vs. actuation + ADC math, and IoT vs. Wireless Sensor Networks.",
-          file: "unit-1.html",
-          highlight: true
-        },
-        {
-          code: "UNIT 2",
-          pill: "Upcoming",
-          live: false,
-          title: "IoT Sensors & Actuators (Motion, Env, Chemical, Motors, Relays)",
-          desc: "Motion, environmental, chemical, physical & perception sensors alongside Servo, Stepper, DC, Linear motors, Relays, and Solenoids.",
-          file: null,
-          highlight: false
-        },
-        {
-          code: "UNIT 3",
-          pill: "Upcoming",
-          live: false,
-          title: "Networking, Gateways, Communication & Data Protocols & M2M",
-          desc: "BLE, WiFi, ZigBee, LoRa, NFC links, MQTT, AMQP, CoAP & XMPP data protocols, Machine-to-Machine (M2M), and IoT interoperability.",
-          file: null,
-          highlight: false
-        },
-        {
-          code: "UNIT 4",
-          pill: "Upcoming",
-          live: false,
-          title: "Arduino, Raspberry Pi, Python IoT & RESTful Server Architecture",
-          desc: "Arduino programming, sensor/actuator wiring, Raspberry Pi setup, Python on RPi, and Client-Server + RESTful cloud integration.",
-          file: null,
-          highlight: false
-        },
-        {
-          code: "UNIT 5",
-          pill: "Upcoming",
-          live: false,
-          title: "SDN, IoT Cloud, QoS/QoE, XaaS, Analytics & Industry 4.0",
-          desc: "Software-Defined Networking, cloud storage & analytics for IoT, Energy/QoS/QoE, and Industrial IoT (Factories, Healthcare, Food, Power, Safety).",
-          file: null,
-          highlight: false
-        }
+        { code: "UNIT 1", title: "Basics, Architecture, Design Principles, Sensing & WSN", desc: "What IoT is, 3/5/Cisco-7 layers, battery design rules, smart applications, sensors vs. actuators, and IoT vs. WSN.", file: "unit-1.html", highlight: true },
+        { code: "UNIT 2", title: "IoT Sensors and Actuators", desc: "Motion, environmental, chemical, physical and optical sensors paired with Servo, Stepper, DC, Linear motors, relays and solenoids.", file: null },
+        { code: "UNIT 3", title: "Networking, Gateways, Protocols and M2M", desc: "BLE, WiFi, ZigBee, LoRa, NFC communication links alongside MQTT, AMQP, CoAP, XMPP data protocols, M2M and interoperability.", file: null },
+        { code: "UNIT 4", title: "Arduino, Raspberry Pi and Cloud REST", desc: "Wiring sensors and actuators on Arduino, running Python over internet on Raspberry Pi, and building RESTful servers.", file: null },
+        { code: "UNIT 5", title: "SDN, Cloud IoT, Analytics and Industry 4.0", desc: "SDN, Energy/QoS/QoE, XaaS, data analytics, and Industrial IoT across factories, healthcare, food, power plants and safety.", file: null }
       ];
 
       const grid = document.getElementById("unitsGrid");
       UNITS.forEach((u) => {
         const card = document.createElement("div");
         card.className = "card" + (u.highlight ? " highlight" : "");
+        const actionHtml = u.file
+          ? `<a class="btn btn-primary" href="${u.file}?branch=${safeKey}">Study ${u.code} &rarr;</a>`
+          : `<span class="btn is-disabled">Upcoming</span>`;
         card.innerHTML = `
           <div>
             <div class="card-top">
               <span class="badge">${u.code}</span>
-              <span class="pill${u.live ? " live" : ""}">${u.pill}</span>
             </div>
             <h2>${u.title}</h2>
             <p>${u.desc}</p>
           </div>
-          <div>
-            ${u.file
-              ? `<a class="btn ${u.highlight ? "btn-primary" : ""}" href="${u.file}?branch=${safeKey}">Study ${u.code} &rarr;</a>`
-              : `<span class="btn" style="opacity:0.55; cursor:default;">Coming Next</span>`}
-          </div>
+          <div>${actionHtml}</div>
         `;
         grid.appendChild(card);
       });
