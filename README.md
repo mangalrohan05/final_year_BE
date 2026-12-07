@@ -72,6 +72,14 @@ final_year_BE/
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
+    └── iot/                          # Internet of Things (IT & AIDS Branches — Unit 1 Live)
+        ├── index.html                # IoT Subject Hub (Dynamic IT / AIDS Breadcrumbs & Progress)
+        ├── unit-1.html               # Unit 1: Intro, Architecture, Design Principles, Applications, Sensing & WSN
+        ├── assets/
+        │   └── unit1-interactive.js  # Practice Reveal & 33-Q Quiz
+        └── _meta/
+            ├── PROGRESS.md
+            └── VERIFICATION.md
 ```
 
 ```text
@@ -80,11 +88,13 @@ Home (index.html)
   │     ├── IT (Information Technology)
   │     │     ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     │     ├── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–5 Complete)
-  │     │     └── CC (subjects/cc/index.html) — Cloud Computing (Units 1–5 Complete)
+  │     │     ├── CC (subjects/cc/index.html) — Cloud Computing (Units 1–5 Complete)
+  │     │     └── IoT (subjects/iot/index.html) — Internet of Things (Unit 1 Live)
   │     ├── CSE (Computer Science & Engineering)
   │     │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     └── AIDS (Artificial Intelligence & Data Science)
-  │           └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
+  │           ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
+  │           └── IoT (subjects/iot/index.html) — Internet of Things (Unit 1 Live)
   └── Interview
         ├── Web Development (interview/web-dev.html) — Deep Architectural Interview Prep
         └── SQL & DBMS (interview/sql-dbms.html) — Deep DBMS Internals & Solved SQL Prep
@@ -94,8 +104,8 @@ Home (index.html)
 
 ## Tech Stack
 
-- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive reveal/copy/quiz engines powered by `subjects/cns/assets/*-interactive.js`, `subjects/dsa/assets/*-interactive.js`, `subjects/cc/assets/*-interactive.js`, `interview/assets/webdev-interactive.js`, and `interview/assets/sqldbms-interactive.js`).
-- Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar` persisted across all 19 unit, summary, and interview pages) via `localStorage`, plus Print/PDF-ready stylesheets.
+- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive reveal/copy/quiz engines powered by `subjects/cns/assets/*-interactive.js`, `subjects/dsa/assets/*-interactive.js`, `subjects/cc/assets/*-interactive.js`, `subjects/iot/assets/*-interactive.js`, `interview/assets/webdev-interactive.js`, and `interview/assets/sqldbms-interactive.js`).
+- Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar` persisted across all 20 unit, summary, and interview pages) via `localStorage`, plus Print/PDF-ready stylesheets.
 
 ---
 
@@ -171,6 +181,19 @@ Home (index.html)
   - **Parts 6–9:** Printable Cheat Sheet, 6 Verified Practice Problems (`P1–P6` Reveal), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 5 Quiz"`
 - **Complete One-Go Exam Summary (`subjects/cc/summary.html` + `assets/summary-interactive.js`):**
   - Clean minimal monochrome + single-accent layout with a **responsive collapsible side panel on desktop & mobile** (`site_sidebar`), deep scannable bullet coverage across Units 1–5 suitable even for first-time learners (`6,554` words), **16 inline SVG architecture diagrams**, **20 comparison matrices**, 12-formula Numerical Playbook, 10-Mark Exam Answer Blueprint, and 15 Active Recall cards (`Reveal All` / `Hide All`).
+
+### Internet of Things (IoT) — IT & AI Branches (`subjects/iot/`)
+- **Subject Hub (`subjects/iot/index.html`):** Registered under both **IT** and **AIDS** branches in `index.html` with dynamic `?branch=` breadcrumb rewriting.
+- **Unit 1 (`subjects/iot/unit-1.html` + `assets/unit1-interactive.js`):**
+  - Beginner-friendly plain-English instruction combined with CNS-style exam rigor (`In Plain Words`, `Formal Definition`, `Exam Tip`, `Common Mistakes` boxes, collapsible desktop/mobile side panel via `site_sidebar`).
+  - **Part 0:** IoT Symbols, Units & Basic Electronics Quick Guide (ADC Bits, Voltage `V`, Current `mA`, Battery `mAh`, Duty Cycle, Hz/Nyquist).
+  - **Part 1:** Introduction to IoT, 7 Core Characteristics, Physical vs. Logical Design & Smart Streetlight Closed-Loop Case (`E1.1` + `Fig 1.1` SVG).
+  - **Part 2:** IoT Architectural Overview — 3-Layer, 5-Layer & Cisco 7-Level Models, Edge vs. Cloud Filtering & `86.40 GB -> 28.80 MB` (`99.97%` savings) Numerical (`E2.1` + `Fig 2.1` SVG).
+  - **Part 3:** IoT Design Principles, 4 Needed Technical Capabilities, Signed Dual-Bank OTA & Battery Duty-Cycling Numerical (`2.95 days -> 170.38 days`, `E3.1` + `Fig 3.1` SVG).
+  - **Part 4:** Real-World IoT Applications across 7 Domains (Smart Home, City, Precision Agriculture, IoMT Healthcare, Smart Grid AMI, RFID Cold-Chain, IIoT) + Smart Greenhouse Case (`E4.1` + `Fig 4.1` SVG).
+  - **Part 5:** Sensing & Actuation — Transducers, Active/Passive & Analog/Digital Sensors, Accuracy vs. Precision, Actuators & Drivers, Nyquist Sampling & 10-bit vs. 12-bit ADC Numerical (`4.88 mV` vs. `0.81 mV`, `E5.1` + `Fig 5.1` SVG).
+  - **Part 6:** IoT vs. Wireless Sensor Networks (WSN) — Multi-hop Local Sink vs. Bidirectional Global IP Cloud, 9-Axis Comparison Matrix & Forest WSN vs. City Grid Case (`E6.1` + `Fig 6.1` SVG).
+  - **Parts 7–10:** Printable Cheat Sheet (6 cards), 6 Verified Reveal Practice Problems (`P1–P6`), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start 33-Question Unit 1 Quiz"`.
 
 ### Data Science & Analytics — IT Branch (`subjects/dsa/`)
 - **Subject Hub (`subjects/dsa/index.html`):** Registered strictly under the **IT** branch in `index.html`.
