@@ -72,13 +72,15 @@ final_year_BE/
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
-    └── iot/                          # Internet of Things (IT & AIDS Branches — Units 1–2 Live)
+    └── iot/                          # Internet of Things (IT & AIDS Branches — Units 1–3 Live)
         ├── index.html                # IoT Subject Hub (Dynamic IT / AIDS Breadcrumbs & Progress)
         ├── unit-1.html               # Unit 1: Intro, Architecture, Design Principles, Applications, Sensing & WSN
         ├── unit-2.html               # Unit 2: Motion/Environmental/Chemical/Physical/Perception Sensors & Actuators
+        ├── unit-3.html               # Unit 3: Networking, Gateways, Wireless & Data Protocols, M2M & Interop
         ├── assets/
         │   ├── unit1-interactive.js  # Practice Reveal & 33-Q Quiz
-        │   └── unit2-interactive.js  # Practice Reveal & 33-Q Quiz
+        │   ├── unit2-interactive.js  # Practice Reveal & 33-Q Quiz
+        │   └── unit3-interactive.js  # Practice Reveal & 33-Q Quiz
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
@@ -91,12 +93,12 @@ Home (index.html)
   │     │     ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     │     ├── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–5 Complete)
   │     │     ├── CC (subjects/cc/index.html) — Cloud Computing (Units 1–5 Complete)
-  │     │     └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–2 Live)
+  │     │     └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–3 Live)
   │     ├── CSE (Computer Science & Engineering)
   │     │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     └── AIDS (Artificial Intelligence & Data Science)
   │           ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
-  │           └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–2 Live)
+  │           └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–3 Live)
   └── Interview
         ├── Web Development (interview/web-dev.html) — Deep Architectural Interview Prep
         └── SQL & DBMS (interview/sql-dbms.html) — Deep DBMS Internals & Solved SQL Prep
@@ -107,7 +109,7 @@ Home (index.html)
 ## Tech Stack
 
 - **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive reveal/copy/quiz engines powered by `subjects/cns/assets/*-interactive.js`, `subjects/dsa/assets/*-interactive.js`, `subjects/cc/assets/*-interactive.js`, `subjects/iot/assets/*-interactive.js`, `interview/assets/webdev-interactive.js`, and `interview/assets/sqldbms-interactive.js`).
-- Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar` persisted across all 21 unit, summary, and interview pages) via `localStorage`, plus Print/PDF-ready stylesheets.
+- Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar` persisted across all 22 unit, summary, and interview pages) via `localStorage`, plus Print/PDF-ready stylesheets.
 
 ---
 
@@ -205,6 +207,15 @@ Home (index.html)
   - **Part 5:** Perception Sensors — Optical (`LDR`, `Photodiode/BH1750`, `CMOS`), Infrared (`PIR Fresnel`, `38 kHz Active IR`, `Thermopile`) & Auditory Microphones + LDR Dusk/Noon Divider Numerical (`1.00 V` vs. `3.00 V`, `E5.1` + `Fig 5.1` SVG).
   - **Part 6:** IoT Actuators — DC Motor + H-Bridge, Servo `50 Hz PWM`, Stepper Microstepping, Linear Lead-Screw Actuator, Relays (`EMR COM/NO/NC` vs. `SSR`) & Solenoids + Flyback Diode Math (`400` pulses/90°, `7.5%` duty, `7.20 V`, `E6.1` + `Fig 6.1` SVG).
   - **Parts 7–10:** Printable Cheat Sheet (6 cards), 6 Verified Reveal Practice Problems (`P1–P6`), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 2 Quiz (33 Questions)"`.
+- **Unit 3 (`subjects/iot/unit-3.html` + `assets/unit3-interactive.js`):**
+  - **Part 0:** Prerequisite Refresher (linking Units 1–2 communication vs. data protocol separation, WSN IP bridges & telemetry budgets).
+  - **Part 1:** Basics of Networking — Star vs. Mesh Topologies, `TCP` vs. `UDP`, `IPv4` vs. `IPv6`, and `6LoWPAN` compression + single-frame `250 kbps` TX time Numerical (`87.5%` header savings, `3.39 ms`, `E1.1` + `Fig 1.1` SVG).
+  - **Part 2:** Devices & Gateways — RFC 7228 Classes `0/1/2`, 6 Smart Gateway roles (Translation, TLS Offload, Edge Rules, Offline Buffering, Aggregation, OTA Cache) & `24-hr` `50-node` `36.86 MB` Flash Buffer Numerical (`E2.1` + `Fig 2.1` SVG).
+  - **Part 3:** Communication Protocols — `NFC` (`13.56 MHz`), `BLE` (`GATT` / Channels 37–39), `Wi-Fi`, `ZigBee` (`802.15.4` Mesh), and `LoRaWAN` (`CSS SF7–SF12` / Classes A–C) + EU868 `1%` duty-cycle limit Numerical (`600` SF7 vs. `24` SF12 pkts/hr, `E3.1` + `Fig 3.1` SVG).
+  - **Part 4:** Data Protocols — `MQTT` (`QoS 0/1/2`, `LWT`, `2 B` header), `AMQP` (Exchanges/Queues), `CoAP` (`UDP REST`, `4 B` header, `CON/NON/Observe`), and `XMPP` (`XML`/`EXI`) + `MQTT` vs. `HTTP` `90.0%` Bandwidth Savings Numerical (`E4.1` + `Fig 4.1` SVG).
+  - **Part 5:** Machine-to-Machine (`M2M`) — ETSI 3-Domain Model, Vertical Silos vs. Horizontal IoT Cloud & `1.44 GB -> 57.6 MB` (`96.0%` savings) Cellular Batching Numerical (`E5.1` + `Fig 5.1` SVG).
+  - **Part 6:** Interoperability in IoT — Technical, Syntactic, Semantic (`W3C WoT`, `IPSO 3303`, `oneM2M`, `Matter`) & Organizational tiers + Multi-Vendor ICU Fix Case (`E6.1` + `Fig 6.1` SVG).
+  - **Parts 7–10:** Printable Cheat Sheet (6 cards), 6 Verified Reveal Practice Problems (`P1–P6`), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 3 Quiz (33 Questions)"`.
 
 ### Data Science & Analytics — IT Branch (`subjects/dsa/`)
 - **Subject Hub (`subjects/dsa/index.html`):** Registered strictly under the **IT** branch in `index.html`.

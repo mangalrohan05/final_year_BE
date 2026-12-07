@@ -113,11 +113,12 @@
     </div>
 
     <section class="hero">
-      <span class="hero-kicker" id="heroKicker">B.E. IT &amp; AIDS BRANCHES &bull; INTERNET OF THINGS (UNITS 1&ndash;2 LIVE)</span>
+      <span class="hero-kicker" id="heroKicker">B.E. IT &amp; AIDS BRANCHES &bull; INTERNET OF THINGS (UNITS 1&ndash;3 LIVE)</span>
       <h1>Internet of Things (IoT)</h1>
       <p>Clear, beginner-friendly study notes for Internet of Things under IT and AI &amp; Data Science. Every unit pairs straightforward explanations with comprehensive official exam definitions, system diagrams, solved engineering numericals, 10-mark answer blueprints, and unit quizzes.</p>
       <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-        <a class="btn btn-primary" id="heroU2Btn" href="unit-2.html?branch=it">Unit 2: Sensors &amp; Actuators &rarr;</a>
+        <a class="btn btn-primary" id="heroU3Btn" href="unit-3.html?branch=it">Unit 3: Protocols &amp; M2M &rarr;</a>
+        <a class="btn" id="heroU2Btn" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.3);" href="unit-2.html?branch=it">Unit 2: Sensors &amp; Actuators</a>
         <a class="btn" id="heroUnitBtn" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.3);" href="unit-1.html?branch=it">Unit 1: Architecture &amp; WSN</a>
       </div>
     </section>
@@ -154,6 +155,7 @@
       const backBtn = document.getElementById("backBranchBtn");
       const heroBtn = document.getElementById("heroUnitBtn");
       const heroU2Btn = document.getElementById("heroU2Btn");
+      const heroU3Btn = document.getElementById("heroU3Btn");
       const kicker = document.getElementById("heroKicker");
       if (branchLink) {
         branchLink.textContent = LABELS[safeKey];
@@ -162,9 +164,10 @@
       if (backBtn) backBtn.href = `../../index.html#branch/${safeKey}`;
       if (heroBtn) heroBtn.href = `unit-1.html?branch=${safeKey}`;
       if (heroU2Btn) heroU2Btn.href = `unit-2.html?branch=${safeKey}`;
+      if (heroU3Btn) heroU3Btn.href = `unit-3.html?branch=${safeKey}`;
       if (kicker) {
         const bTag = safeKey === "aids" ? "B.E. AIDS BRANCH" : "B.E. IT BRANCH";
-        kicker.textContent = `${bTag} \u2022 INTERNET OF THINGS (UNITS 1\u20132 LIVE)`;
+        kicker.textContent = `${bTag} \u2022 INTERNET OF THINGS (UNITS 1\u20133 LIVE)`;
       }
 
       const UNITS = [
@@ -188,12 +191,12 @@
         },
         {
           code: "UNIT 3",
-          pill: "Upcoming \u2022 Protocols & M2M",
-          live: false,
-          title: "Networking, Gateways, Communication & Data Protocols, M2M",
-          desc: "Covers networking fundamentals, devices and gateways, wireless links (BLE, Wi-Fi, ZigBee, LoRa, NFC), lightweight data protocols (MQTT, AMQP, CoAP, XMPP), Machine-to-Machine communication, and cross-vendor interoperability.",
-          file: null,
-          highlight: false
+          pill: "Live \u2022 11 Parts + 33-Q Quiz",
+          live: true,
+          title: "Networking, Gateways, Communication & Data Protocols, M2M & Interop",
+          desc: "Covers networking fundamentals (topologies, TCP/UDP, IPv6, 6LoWPAN), devices and Smart Gateways, wireless links (BLE, Wi-Fi, ZigBee, LoRaWAN, NFC), lightweight data protocols (MQTT, AMQP, CoAP, XMPP), Machine-to-Machine (M2M) vs. IoT, and 4-tier interoperability (W3C WoT, LwM2M, Matter).",
+          file: "unit-3.html",
+          highlight: true
         },
         {
           code: "UNIT 4",

@@ -24,3 +24,15 @@ All quantitative calculations in `subjects/iot/unit-1.html` and `subjects/iot/as
 | `E6.1` | Stepper Pulses, Servo PWM & DC Motor Avg | `1.8 deg` `1/8` microstep `90 deg`; Servo `1.5/20 ms`; DC `12V * 60%` | **1,600/rev** (`400` for `90 deg`); **7.5% duty**; **7.20 V** | PASS |
 | `P1–P5` | Practice Problems Numerical Checks | P1 drift/fuse; P2 LM35/PT100; P3 `R_s`; P4 `RTT=2000us`; P5 stepper/DC | `30 deg / 20.2 deg`; `38.5 C / 138.5 ohm`; `20k`; `34 cm`; `48 steps / 6 V` | PASS |
 | `Q26–Q33` | Quiz Numerical Set (8 Fresh Items) | Q26 comp; Q27 PT100 200C; Q28 baro; Q29 MQ hrs; Q30 sonic; Q31 LDR; Q32 step; Q33 servo | `Q26=31`, `Q27=177`, `Q28=300`, `Q29=10`, `Q30=51`, `Q31=2`, `Q32=800`, `Q33=10%` | PASS |
+
+## Unit 3 Verified Examples, Practice Problems & Quiz Numericals
+
+| ID | Topic | Verified Inputs & Logic | Output Result | Status |
+|---|---|---|---|---|
+| `E1.1` | 6LoWPAN Compression & 802.15.4 TX Time | IPv6+UDP `48 B -> 6 B`; `106 B` at `250 kbps` (`848 / 250000`) | Header = **87.5% saved** (`42/48`); 1-frame TX = **3.39 ms** | PASS |
+| `E2.1` | Smart Gateway 24-Hr Offline Buffer | `50` nodes × `2,880 pkt/day` (`1/30s`) × `256 B` | `36,864,000 B` = **36.86 MB** (`35.16 MiB`) | PASS |
+| `E3.1` | LoRaWAN EU868 1% Duty Cycle Compliance | `36,000 ms/hr` max airtime ÷ `60 ms` (SF7) vs. `1,500 ms` (SF12) | SF7 max = **600 pkt/hr**; SF12 max = **24 pkt/hr** (`150 s` gap) | PASS |
+| `E4.1` | MQTT Persistent vs. HTTP POST Overhead | `100 × 32 B` (`3,200 B`) vs. `100 × 320 B` (`32,000 B`) | **90.0% bandwidth saved** (`10×` header shrinkage) | PASS |
+| `E5.1` | Cellular M2M Fleet vs. Edge-Batched IoT | `1,000` meters: `500 B × 96/d × 30d` vs. `80 B × 24/d × 30d` | `1.44 GB/mo` -> `57.6 MB/mo` (**96.0% traffic saved**) | PASS |
+| `P1–P5` | Practice Problems Numerical Checks | P1 6LoWPAN; P2 buf; P3 LoRa; P4 CoAP vs HTTP; P5 ZigBee | `42 B / 87.5%`; `1.44 MB`; `120 pkt/hr`; `90%`; `4 ms` | PASS |
+| `Q26–Q33` | Quiz Numerical Set (8 Fresh Items) | IPv6 bits; 6LoWPAN%; buf MB; LoRa; BLE ms; MQTT B; CoAP%; M2M | `128`, `87.5%`, `4 MB`, `90`, `2 ms`, `2 B`, `90%`, `0.30 GB` | PASS |

@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Unit 3 — Networking, Gateways, Communication &amp; Data Protocols, M2M &amp; Interoperability</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #1d4ed8;
+      --accent-bg: rgba(29, 78, 216, 0.06);
+      --accent-border: rgba(29, 78, 216, 0.25);
+
+      --hero: #0f172a;
+      --sidebar-w: 284px;
+      --topbar-h: 56px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+
+      --accent: #60a5fa;
+      --accent-bg: rgba(96, 165, 250, 0.08);
+      --accent-border: rgba(96, 165, 250, 0.28);
+
+      --hero: #020617;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 20px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 0.55rem; line-height: 1.32; color: var(--text); }
+    p { margin: 0 0 0.85rem; color: var(--text-soft); }
+    ul, ol { margin: 0.35rem 0 1rem; padding-left: 1.45rem; color: var(--text-soft); }
+    li { margin-bottom: 0.44rem; }
+    li strong { color: var(--text); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--subtle);
+      color: var(--text);
+      padding: 0.1rem 0.36rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .metric-block {
+      font-family: var(--mono);
+      font-size: 0.91rem;
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      padding: 0.82rem 1.05rem;
+      border-radius: 7px;
+      margin: 0.75rem 0 1rem;
+      line-height: 1.75;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.25rem;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.56rem 0.76rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .table-scroll { overflow-x: auto; margin-bottom: 0.75rem; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      background: var(--subtle);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.82rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    [data-theme="dark"] .btn-primary { color: #0b1120; }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .menu-btn { display: inline-flex; }
+
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: var(--topbar-h);
+      bottom: 0;
+      left: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.9rem 2rem;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-group-title {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0.6rem 0.5rem 0.4rem;
+    }
+
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.4rem 0.62rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      margin-bottom: 0.14rem;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover { background: var(--subtle); color: var(--accent); }
+    .nav-link.active { background: var(--accent-bg); color: var(--accent); font-weight: 700; border-left-color: var(--accent); }
+    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.4rem; }
+
+    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.8rem 2rem 4.5rem; min-width: 0; transition: margin-left 0.22s ease; }
+    .container { max-width: 890px; margin: 0 auto; transition: max-width 0.22s ease; }
+
+    .crumb-bar {
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .unit-super-heading {
+      background: var(--hero);
+      color: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.75rem 1.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .unit-label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .unit-super-heading h1 { color: #ffffff; font-size: clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom: 0.45rem; }
+    .unit-super-heading p { color: rgba(248, 250, 252, 0.88); margin-bottom: 1rem; font-size: 0.94rem; }
+
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .jump-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .jump-chip:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .topic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.65rem 1.8rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .topic-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      padding-bottom: 0.72rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-meta { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .marks-note {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+    }
+
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .done-toggle input { accent-color: var(--accent); cursor: pointer; }
+
+    .topic h3 { font-size: 1.08rem; margin-top: 1.4rem; margin-bottom: 0.48rem; color: var(--text); }
+    .topic h4 { font-size: 0.96rem; margin-top: 1rem; margin-bottom: 0.34rem; color: var(--accent); }
+
+    .diagram {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      margin: 0.95rem 0 1.2rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram svg {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 0.35rem;
+    }
+
+    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.42rem; font-weight: 600; }
+
+    details.solved-box {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 0.95rem 1.15rem;
+      margin: 1rem 0 1.15rem;
+    }
+
+    details.solved-box summary.solved-head {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 0.96rem;
+      cursor: pointer;
+      list-style-position: inside;
+      margin-bottom: 0.45rem;
+    }
+
+    .step {
+      margin: 0.45rem 0 0.7rem;
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--border-strong);
+      line-height: 1.76;
+    }
+
+    .step-line { display: block; margin: 0.22rem 0; }
+
+    .final-ans {
+      margin-top: 0.7rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.72;
+    }
+
+    .exam-notes {
+      margin-top: 1.1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.93rem;
+      color: var(--text-soft);
+    }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+    .cheat-card { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.95rem 1.05rem; font-size: 0.89rem; }
+    .cheat-card h4 { margin-top: 0; font-size: 0.95rem; color: var(--accent); }
+
+    .practice-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 1rem 1.15rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .practice-ans { display: none; margin-top: 0.7rem; padding: 0.75rem 0.9rem; background: var(--subtle); border: 1px solid var(--border-strong); border-left: 3px solid var(--accent); border-radius: 7px; font-size: 0.92rem; }
+    .practice-ans.is-revealed { display: block; }
+
+    details.scaffold-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.95rem 1.15rem; margin-bottom: 0.78rem; background: var(--bg); }
+    details.scaffold-card summary { font-weight: 700; color: var(--text); cursor: pointer; font-size: 0.96rem; }
+    .scaffold-list { margin: 0.6rem 0 0; padding-left: 1.35rem; font-size: 0.92rem; }
+
+    .quiz-card { background: var(--surface); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.6rem 1.75rem; margin-top: 1.8rem; }
+    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.8rem; margin-bottom: 1.15rem; border-bottom: 1px solid var(--border); }
+    .score-badge { font-family: var(--mono); font-weight: 800; font-size: 0.86rem; padding: 0.32rem 0.75rem; border-radius: 999px; background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+    .quiz-start-panel { text-align: center; padding: 1.85rem 1.2rem; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 10px; }
+    .is-hidden { display: none !important; }
+    .q-block { border: 1px solid var(--border); border-radius: 8px; padding: 0.95rem 1.05rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .q-block.is-right { border-left: 4px solid var(--accent); background: var(--accent-bg); }
+    .q-block.is-wrong { border-left: 4px solid #64748b; }
+    .q-text { font-weight: 700; margin-bottom: 0.6rem; color: var(--text); }
+    .q-opts { display: flex; flex-direction: column; gap: 0.38rem; }
+    .q-opt { display: flex; align-items: flex-start; gap: 0.52rem; padding: 0.45rem 0.68rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+    .q-opt:hover { border-color: var(--accent); }
+    .q-opt input { margin-top: 0.25rem; accent-color: var(--accent); }
+    .q-input { width: 230px; max-width: 100%; padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 0.95rem; }
+    .q-hint { margin-top: 0.48rem; padding: 0.48rem 0.72rem; border-radius: 6px; background: var(--subtle); border: 1px solid var(--border-strong); font-size: 0.86rem; display: none; }
+    .q-hint.show { display: block; }
+    .q-feedback { margin-top: 0.6rem; padding: 0.55rem 0.78rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 0.89rem; display: none; }
+    .q-feedback.show { display: block; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.1rem; }
+
+    .progress-bar-wrap { background: var(--subtle); border: 1px solid var(--border-strong); border-radius: 999px; height: 10px; overflow: hidden; margin-top: 0.4rem; }
+    .progress-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
+
+    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+
+    body.sidebar-collapsed .sidebar { transform: translateX(-105%); }
+    body.sidebar-collapsed .content { margin-left: 0; }
+    body.sidebar-collapsed .container { max-width: 1040px; }
+
+    @media (max-width: 920px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
+      .content { margin-left: 0 !important; padding: 1.2rem 1rem 4rem; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump, .crumb-bar, .quiz-start-panel, .done-toggle { display: none !important; }
+      .content { margin-left: 0 !important; padding: 0; }
+      .container { max-width: 100%; }
+      .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topic, details.solved-box, .quiz-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">&#9776; Parts</button>
+      <a id="homeTopBtn" href="../../index.html#branch/it" class="btn">&larr; Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">IoT</span>
+        <span>Internet of Things (IT &amp; AI)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 3 Table of Contents">
+      <div class="nav-group-title">Unit 3 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 3 Overview &amp; Roadmap</a></li>
+        <li><a class="nav-link" href="#part-0">Part 0: Prerequisite Refresher</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: Basics of Networking</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: Devices &amp; Gateways</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: Communication Protocols</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: Data Protocols</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: Machine-to-Machine (M2M)</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: Interoperability in IoT</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Printable Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: Practice Problems (6)</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: 10-Mark Exam Bank (16 Qs)</a></li>
+        <li><a class="nav-link" href="#part-10">Part 10: Unit 3 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--accent); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>&rsaquo;</span>
+            <a id="branchCrumb" href="../../index.html#branch/it" style="color:var(--accent); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>&rsaquo;</span>
+            <a id="subjCrumb" href="index.html?branch=it" style="color:var(--accent); text-decoration:none; font-weight:600;">Internet of Things</a>
+            <span>&rsaquo;</span>
+            <strong style="color:var(--text);">Unit 3</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" id="u1Tab" href="unit-1.html?branch=it">U1: Basics &amp; WSN</a>
+            <a class="btn" id="u2Tab" href="unit-2.html?branch=it">U2: Sensors &amp; Actuators</a>
+            <a class="btn btn-primary" id="u3Tab" href="unit-3.html?branch=it">U3: Protocols &amp; M2M</a>
+            <a class="btn" id="hubTab" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="unit-3">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 3 &bull; IoT NETWORKING, WIRELESS &amp; DATA PROTOCOLS, M2M &amp; INTEROPERABILITY</span>
+            <h1>Networking Basics, Devices &amp; Gateways, Protocols (BLE/WiFi/ZigBee/LoRa/NFC &amp; MQTT/AMQP/CoAP/XMPP), M2M &amp; Interoperability</h1>
+            <p>
+              <strong>Unit 3 Syllabus:</strong> Basics of Networking. Devices and Gateways. Communication Protocols &ndash; BLE, WiFi, ZigBee, LoRa, NFC. Data Protocols &ndash; MQTT, AMQP, CoAP &amp; XMPP. Machine-to-Machine Communications (M2M). Interoperability in IoT.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-0">P0: Recap</a>
+              <a class="jump-chip" href="#part-1">P1: Networking</a>
+              <a class="jump-chip" href="#part-2">P2: Gateways</a>
+              <a class="jump-chip" href="#part-3">P3: Comm Links</a>
+              <a class="jump-chip" href="#part-4">P4: Data Protocols</a>
+              <a class="jump-chip" href="#part-5">P5: M2M</a>
+              <a class="jump-chip" href="#part-6">P6: Interop</a>
+              <a class="jump-chip" href="#part-7">P7: Cheat Sheet</a>
+              <a class="jump-chip" href="#part-8">P8: Practice</a>
+              <a class="jump-chip" href="#part-9">P9: Exam Bank</a>
+              <a class="jump-chip" href="#part-10">P10: Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit 3 Overview, Syllabus Mapping &amp; Quantitative Metrics</span>
+              <div class="title-meta"><span class="marks-note">Complete Syllabus Map</span></div>
+            </div>
+
+            <div style="margin-bottom:1rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
+                <span>Unit 3 Reading Progress</span>
+                <span id="unitProgressLabel">0 / 6 Core Topics Completed</span>
+              </div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="unitProgressBar"></div></div>
+            </div>
+
+            <h3>Teaching Sequence &amp; Syllabus Alignment</h3>
+            <p>
+              After picking hardware sensors and actuators in Units 1 and 2, Unit 3 focuses completely on how measurements leave the physical board and reach cloud apps reliably across mismatched networks. It starts with fundamental IoT networking rules (<code>IPv6</code>, <code>6LoWPAN</code>, topologies, <code>TCP</code> vs. <code>UDP</code>), explains how Smart Gateways shield resource-limited devices, compares all five key wireless communication links (<code>BLE</code>, <code>Wi-Fi</code>, <code>ZigBee</code>, <code>LoRaWAN</code>, <code>NFC</code>) alongside the four core messaging protocols (<code>MQTT</code>, <code>AMQP</code>, <code>CoAP</code>, <code>XMPP</code>), distinguishes point-to-point <code>M2M</code> from horizontal <code>IoT</code>, and closes with semantic interoperability frameworks like W3C WoT and Matter.
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Core Subject Matter</th><th>Exact Syllabus Mapping</th><th>Worked Items</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 0</strong></td><td>Network Layer Recap, WSN Sink Translation &amp; Telemetry Byte Budgeting</td><td>Prerequisite refresher from Units 1&ndash;2</td><td>&mdash;</td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>OSI vs. TCP/IP IoT Adaptation, Topologies (Star/Mesh/Tree), TCP vs. UDP, IPv6 &amp; 6LoWPAN</td><td>Basics of Networking</td><td><code>E1.1</code></td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>RFC 7228 Constrained Nodes, Multi-Radio Gateways, TLS Offloading &amp; Offline Flash Buffers</td><td>Devices and Gateways</td><td><code>E2.1</code></td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>NFC, BLE, Wi-Fi, ZigBee (IEEE 802.15.4 Mesh) &amp; LoRa/LoRaWAN (CSS, Classes A/B/C, Duty Cycle)</td><td>Communication Protocols &ndash; BLE, WiFi, ZigBee, LoRa, NFC</td><td><code>E3.1</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>MQTT (Pub/Sub, QoS 0/1/2, LWT), AMQP, CoAP (UDP CON/NON/Observe) &amp; XMPP (XML Federation)</td><td>Data Protocols &ndash; MQTT, AMQP, CoAP &amp; XMPP</td><td><code>E4.1</code></td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>ETSI 3-Domain M2M Architecture, Vertical Silos vs. Horizontal Open IoT Clouds &amp; Cellular Costs</td><td>Machine-to-Machine Communications (M2M)</td><td><code>E5.1</code></td></tr>
+                  <tr><td><strong>Part 6</strong></td><td>Technical, Syntactic, Semantic &amp; Organizational Interoperability (W3C WoT, oneM2M, LwM2M, Matter)</td><td>Interoperability in IoT</td><td><code>E6.1</code></td></tr>
+                  <tr><td><strong>Parts 7&ndash;10</strong></td><td>Printable Cheat Sheet, 6 Practice Problems, 16 Ten-Mark Exam Scaffolds &amp; 33-Q Quiz</td><td>Revision &amp; Assessment</td><td><code>P1&ndash;P6</code>, <code>Q1&ndash;Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Standard Quantitative Formulas Used Across Unit 3</h3>
+            <div class="metric-block">
+              Frame Transmission Time (s) = (Total_Frame_Bytes &times; 8) &divide; Link_Data_Rate_bps<br />
+              Header Compression Savings (%) = [ (Uncompressed_Bytes &minus; Compressed_Bytes) &divide; Uncompressed_Bytes ] &times; 100<br />
+              Gateway Buffer Needed (Bytes) = Nodes &times; Packets_per_Node_per_Hour &times; Outage_Hours &times; Packet_Bytes<br />
+              LoRaWAN Max Hourly Packets (1% Duty Cycle) = 36,000 ms &divide; Packet_Time_on_Air_ms
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 0: PREREQUISITE REFRESHER
+               ============================================================== -->
+          <article class="topic" id="part-0">
+            <div class="topic-title">
+              <span>Part 0: Prerequisite Refresher (From Units 1 &amp; 2)</span>
+              <div class="title-meta"><span class="marks-note">Quick Concept Bridge</span></div>
+            </div>
+
+            <ul>
+              <li><strong>Concepts Carried Forward from <a id="u1RefLink" href="unit-1.html?branch=it" style="color:var(--accent); font-weight:700; text-decoration:none;">Unit 1</a> &amp; <a id="u2RefLink" href="unit-2.html?branch=it" style="color:var(--accent); font-weight:700; text-decoration:none;">Unit 2</a>:</strong>
+                <ul>
+                  <li><strong>Physical vs. Logical Separation (<a id="u1p1Link" href="unit-1.html?branch=it#part-1" style="color:var(--accent); text-decoration:none;">Unit 1 Part 1</a>):</strong> Hardware radios (<code>NFC</code>, <code>BLE</code>, <code>Wi-Fi</code>, <code>ZigBee</code>, <code>LoRa</code>) handle bits through the air (Communication Protocols), while logical software protocols (<code>MQTT</code>, <code>CoAP</code>, <code>AMQP</code>, <code>XMPP</code>) structure how applications format and deliver payloads (Data Protocols).</li>
+                  <li><strong>WSN Sink &amp; IP Bridge (<a id="u1p6Link" href="unit-1.html?branch=it#part-6" style="color:var(--accent); text-decoration:none;">Unit 1 Part 6</a>):</strong> Local battery sensor nodes talk over compact low-power links toward an IP gateway because running full broadband Wi-Fi and TLS stacks directly on tiny kilobyte microcontrollers wastes energy.</li>
+                  <li><strong>Sensor Data Size &amp; Duty Cycle (<a id="u2Ref2Link" href="unit-2.html?branch=it#part-3" style="color:var(--accent); text-decoration:none;">Unit 2</a>):</strong> Compact numeric sensor outputs (e.g., 16-bit integer temperature or 4-byte humidity readings) benefit enormously from compact binary data headers rather than verbose text wrappers.</li>
+                </ul>
+              </li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: BASICS OF NETWORKING
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: Basics of IoT Networking &mdash; Topologies, TCP vs. UDP, IPv6 &amp; 6LoWPAN</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p1" /> Mark Done</label>
+                <span class="marks-note">Foundation 10M Topic</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions &amp; Network Stack Adaptation</h3>
+            <p>
+              <strong>IoT Networking Foundations:</strong> Standard internet protocols designed for desktop computers and smartphones assume abundant memory, steady mains power, and large ethernet frames (<code>1,500 bytes</code>). By contrast, constrained wireless sensor networks transmit tiny frames (often <code>127 bytes</code> maximum in <code>IEEE 802.15.4</code>) across noisy low-power radios using microcontrollers with kilobytes of RAM. Consequently, IoT networking adapts standard <strong>TCP/IP layered communication</strong> across four critical fronts: expanding unique global addressing from 32-bit <code>IPv4</code> to 128-bit <code>IPv6</code>, selecting resilient <strong>Star or Mesh topologies</strong>, trading heavy connection handshakes (<code>TCP</code>) for lightweight datagrams (<code>UDP</code>) where suited, and shrinking <code>IPv6/UDP</code> headers via <strong>6LoWPAN</strong> adaptation.
+            </p>
+
+            <h3>1. Topologies, Transport Protocols, IPv6 &amp; 6LoWPAN</h3>
+            <ul>
+              <li><strong>Core IoT Topologies:</strong>
+                <ul>
+                  <li><strong>Point-to-Point:</strong> Direct two-node pairing (e.g., NFC tap or phone-to-headset BLE). Simplest setup with minimal hops.</li>
+                  <li><strong>Star Topology (Wi-Fi / LoRaWAN):</strong> Every sensor connects directly to one central access point or gateway. Easy battery sleep management; gateway outage cuts off all leaf nodes.</li>
+                  <li><strong>Mesh Topology (ZigBee / Thread):</strong> Nodes act as neighbor relays forwarding packets multi-hop around obstacles or dead nodes—providing <strong>self-healing reliability</strong> and extended coverage, though always-listening routers consume higher power.</li>
+                  <li><strong>Tree / Hybrid Star-Mesh:</strong> Root gateway manages intermediate cluster router branches reaching battery leaf sensors.</li>
+                </ul>
+              </li>
+              <li><strong>Transport Tradeoff (<code>TCP</code> vs. <code>UDP</code>):</strong> <strong>TCP</strong> guarantees ordered packet delivery via a 3-way handshake, ACKs, and retransmissions (used by <code>HTTP</code>, <code>MQTT</code>, <code>AMQP</code>, <code>XMPP</code>)—vital for critical billing/control commands yet heavier on sleep batteries. <strong>UDP</strong> uses an 8-byte header with zero connection handshake overhead (used by <code>CoAP</code>)—waking battery radios for just milliseconds.</li>
+              <li><strong>Address Space (<code>IPv4</code> vs. <code>IPv6</code>):</strong> <code>32-bit IPv4</code> permits ~<code>4.29 billion</code> addresses, exhausted globally and forcing cumbersome NAT translation. <code>128-bit IPv6</code> unlocks <code>2^128 &approx; 3.4 &times; 10^38</code> addresses—giving billions of sensors globally unique reachable identities with stateless auto-configuration (<code>SLAAC</code>).</li>
+              <li><strong><code>6LoWPAN</code> Adaptation Layer (RFC 4944 / 6282):</strong> Because an uncompressed IPv6 header (<code>40 B</code>) plus UDP header (<code>8 B</code> = <code>48 B</code>) steals nearly 40% of a <code>127-byte IEEE 802.15.4</code> frame leaving scarce payload space, <strong>6LoWPAN</strong> (<em>IPv6 over Low-Power Wireless Personal Area Networks</em>) compresses headers down to <code>2&ndash;7 bytes</code> (commonly ~<code>6 B</code>) and fragments oversized frames when needed.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 215" width="760" height="215" role="img" aria-label="IoT Network Topologies: Star vs Self-Healing Mesh alongside 6LoWPAN Header Compression">
+                <rect x="0" y="0" width="760" height="215" fill="#ffffff"/>
+
+                <rect x="16" y="18" width="214" height="178" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="123" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">A. Star Topology (LoRa/WiFi)</text>
+                <circle cx="123" cy="112" r="22" fill="#1d4ed8"/><text x="123" y="115" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">Hub/GW</text>
+                <circle cx="62" cy="70" r="14" fill="#ffffff" stroke="#334155"/><text x="62" y="73" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0f172a">S1</text>
+                <circle cx="184" cy="70" r="14" fill="#ffffff" stroke="#334155"/><text x="184" y="73" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0f172a">S2</text>
+                <circle cx="62" cy="154" r="14" fill="#ffffff" stroke="#334155"/><text x="62" y="157" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0f172a">S3</text>
+                <circle cx="184" cy="154" r="14" fill="#ffffff" stroke="#334155"/><text x="184" y="157" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0f172a">S4</text>
+                <line x1="74" y1="78" x2="105" y2="98" stroke="#1d4ed8" stroke-width="1.4"/>
+                <line x1="172" y1="78" x2="141" y2="98" stroke="#1d4ed8" stroke-width="1.4"/>
+                <line x1="74" y1="146" x2="105" y2="126" stroke="#1d4ed8" stroke-width="1.4"/>
+                <line x1="172" y1="146" x2="141" y2="126" stroke="#1d4ed8" stroke-width="1.4"/>
+                <text x="123" y="185" text-anchor="middle" font-size="7.6" font-weight="700" fill="#475569">1-Hop Low Battery Sleep; Hub SPOF</text>
+
+                <rect x="246" y="18" width="224" height="178" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="358" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1d4ed8">B. Mesh Topology (ZigBee)</text>
+                <circle cx="358" cy="74" r="18" fill="#1d4ed8"/><text x="358" y="77" text-anchor="middle" font-size="7.6" font-weight="800" fill="#ffffff">Coord</text>
+                <circle cx="294" cy="120" r="16" fill="#ffffff" stroke="#1d4ed8"/><text x="294" y="123" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0f172a">R1</text>
+                <circle cx="422" cy="120" r="16" fill="#ffffff" stroke="#1d4ed8"/><text x="422" y="123" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0f172a">R2</text>
+                <circle cx="358" cy="156" r="16" fill="#ffffff" stroke="#334155"/><text x="358" y="159" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0f172a">Leaf</text>
+                <line x1="344" y1="86" x2="306" y2="108" stroke="#1d4ed8" stroke-width="1.5"/>
+                <line x1="372" y1="86" x2="410" y2="108" stroke="#1d4ed8" stroke-width="1.5"/>
+                <line x1="310" y1="120" x2="406" y2="120" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <line x1="306" y1="132" x2="344" y2="148" stroke="#334155" stroke-width="1.5"/>
+                <line x1="410" y1="132" x2="372" y2="148" stroke="#334155" stroke-width="1.5"/>
+                <text x="358" y="185" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1d4ed8">Multi-Hop Self-Healing Paths</text>
+
+                <rect x="486" y="18" width="258" height="178" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="615" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">C. 6LoWPAN Header Compression</text>
+                <rect x="502" y="54" width="102" height="32" fill="#e2e8f0" stroke="#475569"/><text x="553" y="74" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">IPv6+UDP (48B)</text>
+                <rect x="604" y="54" width="124" height="32" fill="#ffffff" stroke="#334155"/><text x="666" y="74" text-anchor="middle" font-size="7.8" fill="#475569">Data (Exceeds 127B!)</text>
+                <text x="615" y="106" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">&darr; 6LoWPAN Adaptation (IPHC)</text>
+                <rect x="502" y="118" width="44" height="34" fill="#1d4ed8"/><text x="524" y="139" text-anchor="middle" font-size="7.8" font-weight="800" fill="#ffffff">6B</text>
+                <rect x="546" y="118" width="182" height="34" fill="#eff6ff" stroke="#1d4ed8"/><text x="637" y="139" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">Ample App Data Fits Single Frame!</text>
+                <text x="615" y="185" text-anchor="middle" font-size="7.6" font-weight="700" fill="#475569">87.5% Header Overhead Saved (48B &rarr; 6B)</text>
+              </svg>
+              <div class="diagram-caption">Fig 1.1: Star vs. self-healing Mesh topologies alongside 6LoWPAN compression fitting IPv6 into small 802.15.4 sensor frames.</div>
+            </div>
+
+            <div class="metric-block">
+              Frame TX Time (ms) = [ (Total_Bytes &times; 8) &divide; Bit_Rate_bps ] &times; 1,000 &nbsp;|&nbsp; Compression Savings (%) = [ (48 &minus; 6) &divide; 48 ] &times; 100 = 87.5%
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E1.1 — 6LoWPAN Frame Fitting &amp; Radio Transmission Time on 250 kbps Link</summary>
+              <p><strong>Given Problem:</strong> An industrial temperature mote builds a <code>100-byte</code> sensor payload transmitted over an <code>IEEE 802.15.4</code> wireless link running at <code>250 kbps</code> (<code>250,000 bits/sec</code>) whose maximum physical frame limit (<strong>MTU</strong>) is strictly <code>127 bytes</code>. Compare (a) standard uncompressed <code>IPv6 (40 B) + UDP (8 B)</code> overhead against (b) <code>6LoWPAN</code> compressed overhead of <code>6 bytes</code>, and compute exact air transmission time in milliseconds for the compressed single frame.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Header Comparison &amp; MTU Check:</strong> Uncompressed header = <code>40 + 8 = 48 bytes</code> &rarr; Total packet = <code>100 + 48 = 148 bytes</code> (exceeds <code>127 B</code> limit, forcing costly 2-frame splitting!).</span>
+                <span class="step-line">With <code>6LoWPAN</code> compression down to <code>6 bytes</code>, header savings = <code>(48 &minus; 6) &divide; 48 &times; 100 = 87.5%</code>, and total frame = <code>100 + 6 = 106 bytes</code> (fits cleanly inside one <code>127 B</code> frame!).</span>
+                <span class="step-line"><strong>Step 2 — Convert Frame Size to Bits:</strong> <code>106 bytes &times; 8 bits/byte = 848 bits</code>.</span>
+                <span class="step-line"><strong>Step 3 — Radio Air Transmission Duration:</strong> <code>TX_Time = 848 bits &divide; 250,000 bps = 0.003392 seconds = 3.39 ms</code>.</span>
+                <span class="step-line"><strong>Verification:</strong> At <code>250 bits/ms</code>, dividing <code>848 / 250 = 3.392 ms</code> confirms single-frame transmission in just over 3 milliseconds.</span>
+              </div>
+              <div class="final-ans">Answer: 6LoWPAN cuts header overhead by 87.5% (48 B to 6 B), avoids frame splitting on 127-byte links, and transmits the 106-byte frame in 3.39 ms.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Always cover why desktop TCP/IP fails constrained nodes (<code>127 B</code> frame limit + <code>48 B</code> header waste + IPv4 exhaustion), draw <strong>Fig 1.1</strong> comparing Star vs. Mesh topologies and 6LoWPAN compression, and highlight the <code>TCP vs. UDP</code> trade-off cleanly. A classic trap is thinking <code>6LoWPAN</code> shrinks user sensor data—it compresses network/transport headers (<code>IPv6/UDP</code>) while preserving global IP reachability.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: DEVICES AND GATEWAYS
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: IoT End-Devices &amp; Multi-Protocol Smart Gateways</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p2" /> Mark Done</label>
+                <span class="marks-note">10 Marks System Design</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions &amp; Device Classification</h3>
+            <p>
+              <strong>IoT Devices &amp; Smart Gateways:</strong> Under <strong>IETF RFC 7228</strong>, constrained IoT end-devices are grouped into three memory classes: <strong>Class 0</strong> (under <code>10 KB RAM</code>, too tiny for TLS security—requires a helper gateway), <strong>Class 1</strong> (<code>~10 KB RAM / 100 KB Flash</code>, able to run lightweight CoAP/DTLS directly), and <strong>Class 2</strong> (<code>~50 KB RAM / 250 KB Flash</code>, running full IPv6/MQTT stacks). An <strong>IoT Gateway</strong> serves as the crucial physical and protocol bridge linking clusters of short-range constrained sensor nodes (speaking BLE, ZigBee, Modbus, or LoRa) onto broadband IP cloud networks (Ethernet, Wi-Fi, 4G/5G), handling translation, local edge decisions, security offloading, and offline telemetry buffering.
+            </p>
+
+            <h3>1. Six Core Duties of an IoT Smart Gateway</h3>
+            <ul>
+              <li><strong>1. Multi-Protocol Translation Bridge:</strong> Translates non-IP personal-area frames (<code>BLE GATT</code>, <code>ZigBee Cluster</code>, <code>RS-485 Modbus</code>) cleanly into standard IP cloud formats such as <code>MQTT/JSON</code> or <code>HTTPS/REST</code>.</li>
+              <li><strong>2. Security &amp; TLS Encryption Offloading:</strong> Manages heavy <code>X.509</code> mutual-TLS handshakes against cloud brokers on behalf of weak Class-0 coin-cell sensors that lack CPU muscle for RSA/ECDSA encryption.</li>
+              <li><strong>3. Local Edge Filtering &amp; Emergency Rules:</strong> Runs millisecond threshold alerts directly on-site (shutting factory motors or fans off even if external internet fiber gets cut).</li>
+              <li><strong>4. Store-and-Forward Offline Flash Caching:</strong> Saves incoming telemetry inside local non-volatile storage queues whenever broadband WAN drops, replaying records chronologically upon reconnect.</li>
+              <li><strong>5. Data Aggregation &amp; Noise Reduction:</strong> Bundles sparse sensor frames or averages redundant samples locally to shrink cellular backhaul costs.</li>
+              <li><strong>6. OTA Image Caching &amp; Device Shadow Proxy:</strong> Holds firmware binaries locally once from the cloud, trickling chunks carefully to sleepy battery end-nodes whenever they wake briefly.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 205" width="760" height="205" role="img" aria-label="Smart IoT Gateway bridging BLE, ZigBee, and Modbus End Nodes onto Encrypted TLS MQTT Cloud Links">
+                <defs><marker id="arU3_2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="205" fill="#ffffff"/>
+
+                <rect x="16" y="18" width="194" height="50" rx="6" fill="#f8fafc" stroke="#334155"/><text x="113" y="39" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">BLE / ZigBee Nodes</text><text x="113" y="55" text-anchor="middle" font-size="7.8" fill="#475569">Class 0/1 Low Power Non-IP</text>
+                <rect x="16" y="78" width="194" height="50" rx="6" fill="#f8fafc" stroke="#334155"/><text x="113" y="99" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">Industrial RS-485 PLC</text><text x="113" y="115" text-anchor="middle" font-size="7.8" fill="#475569">Modbus RTU Serial Registers</text>
+                <rect x="16" y="138" width="194" height="50" rx="6" fill="#f8fafc" stroke="#334155"/><text x="113" y="159" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">Sub-GHz LoRa Nodes</text><text x="113" y="175" text-anchor="middle" font-size="7.8" fill="#475569">Raw CSS Radio Packets</text>
+
+                <line x1="210" y1="43" x2="262" y2="85" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arU3_2)"/>
+                <line x1="210" y1="103" x2="262" y2="103" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arU3_2)"/>
+                <line x1="210" y1="163" x2="262" y2="122" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arU3_2)"/>
+
+                <rect x="266" y="20" width="236" height="166" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+                <text x="384" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">Smart IoT Edge Gateway</text>
+                <rect x="282" y="54" width="204" height="28" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="384" y="72" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Protocol Translation &rarr; JSON / MQTT</text>
+                <rect x="282" y="88" width="204" height="28" rx="4" fill="#ffffff" stroke="#334155"/><text x="384" y="106" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Edge Rule Engine + Store/Forward Flash</text>
+                <rect x="282" y="122" width="204" height="28" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="384" y="140" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">TLS / X.509 Security + OTA Cache</text>
+                <text x="384" y="172" text-anchor="middle" font-size="7.6" font-weight="700" fill="#475569">SBC Hardware (Linux ARM + Multi-Radio)</text>
+
+                <line x1="502" y1="103" x2="554" y2="103" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arU3_2)"/>
+
+                <rect x="558" y="42" width="186" height="122" rx="8" fill="#1d4ed8"/>
+                <text x="651" y="76" text-anchor="middle" font-size="10.8" font-weight="800" fill="#ffffff">Cloud Platform</text>
+                <text x="651" y="98" text-anchor="middle" font-size="8.4" fill="#dbeafe">MQTT Broker (Port 8883)</text>
+                <text x="651" y="114" text-anchor="middle" font-size="8.4" fill="#dbeafe">Time-Series DB &amp; APIs</text>
+                <text x="651" y="138" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">One Secure WAN Tunnel</text>
+              </svg>
+              <div class="diagram-caption">Fig 2.1: Multi-protocol Smart IoT Gateway uniting heterogeneous end nodes into one encrypted TLS cloud uplink.</div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Gateway Architecture</th><th>Processing Role</th><th>Behavior During WAN Loss</th><th>Example Hardware</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Transparent / Pass-Through Gateway</strong></td><td>Pure packet relay wrapping radio frames into UDP/IP packets untouched</td><td>Telemetry lost unless individual nodes hold large RAM</td><td>Basic LoRaWAN Packet Forwarder</td></tr>
+                  <tr><td><strong>Smart Edge Gateway</strong></td><td>Translates schemas, encrypts TLS, runs local rules, and buffers offline queues</td><td>Zero data loss; factory controls keep executing locally</td><td>Industrial Raspberry Pi CM4 / Dell Edge Gateway</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E2.1 — Sizing Smart Gateway Offline Flash Buffer for a 24-Hour Outage</summary>
+              <p><strong>Given Problem:</strong> A cold-storage warehouse routes <code>50</code> BLE temperature sensors through one Smart Edge Gateway. Each sensor reports <code>1</code> packet every <code>30 seconds</code>, and each stored gateway record measures <code>256 bytes</code> (including timestamp + sensor ID). Compute minimum Flash queue memory in decimal Megabytes (<code>1 MB = 10^6 bytes</code>) so the gateway caches all data without loss during a full <code>24-hour</code> fiber internet outage.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Packets Generated per Sensor in 24 Hours:</strong> <code>24 hours = 24 &times; 3,600 = 86,400 seconds</code>; sending every <code>30 s</code> yields <code>86,400 &divide; 30 = 2,880 packets/sensor/day</code>.</span>
+                <span class="step-line"><strong>Step 2 — Total Fleet Packets During Outage:</strong> <code>50 sensors &times; 2,880 = 144,000 stored records</code>.</span>
+                <span class="step-line"><strong>Step 3 — Total Flash Buffer Size Required:</strong> <code>144,000 &times; 256 bytes = 36,864,000 bytes = 36.864 MB</code> (~<code>36.86 MB</code> decimal, or <code>35.16 MiB</code> binary).</span>
+                <span class="step-line"><strong>Verification:</strong> Rate per minute = <code>50 &times; 2 = 100 pkts/min</code> &rarr; <code>100 &times; 60 &times; 24 = 144,000 pkts &times; 256 B = 36.864 MB</code> cleanly.</span>
+              </div>
+              <div class="final-ans">Answer: The Smart Gateway must reserve at least 36.86 MB (approx. 35.16 MiB) of store-and-forward Flash queue capacity (practically provisioned with an 8 GB Industrial SD/eMMC card).</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Contrast <strong>RFC 7228 Device Classes (0, 1, 2)</strong>, draw <strong>Fig 2.1 Smart Gateway Stack</strong> (3M), list all 6 Gateway jobs including security offloading and OTA caching (5M), and distinguish Transparent Packet Forwarders from Smart Edge Gateways (2M). Never treat a gateway as a simple Wi-Fi router—without protocol translation and local Flash buffering, non-IP ZigBee/BLE battery sensors cannot stay reliable over wide networks.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: COMMUNICATION PROTOCOLS
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: Communication Protocols &mdash; BLE, Wi-Fi, ZigBee, LoRa &amp; NFC</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p3" /> Mark Done</label>
+                <span class="marks-note">Most Asked 10M Matrix</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions &amp; Wireless Tradeoff Triangle</h3>
+            <p>
+              <strong>IoT Communication Protocols:</strong> Physical and link-layer communication protocols define wireless carrier frequencies, modulation encodings, transmission range, bandwidth speed, and radio energy draw carrying raw bytes between sensor boards and access hubs. Every wireless link navigates a fundamental physical <strong>Power&ndash;Range&ndash;Bandwidth Triangle</strong>: transmitting megabits per second (such as live video over Wi-Fi) consumes hundreds of milliamps, whereas sending tiny bytes intermittently over kilometers (<strong>LoRaWAN</strong>) or centimeters (<strong>NFC</strong>) lets coin cells survive for years. Engineers select protocols strictly by payload size, wall penetration, battery budget, and topology needs.
+            </p>
+
+            <h3>1. Deep Comparison of the Five Core Wireless Protocols</h3>
+            <ul>
+              <li><strong>1. Near Field Communication (<code>NFC</code> — <code>ISO/IEC 14443 / 18092</code>):</strong> Operates at <code>13.56 MHz</code> across ultra-short touch distances (<code>1&ndash;10 cm</code>) using <strong>magnetic inductive coupling</strong> between loops (<code>106&ndash;424 kbps</code>). Supports <strong>Passive Tags</strong> requiring zero internal battery (harvesting power straight from the reader smartphone/scanner RF coil!) in three modes: <em>Reader/Writer</em>, <em>Card Emulation</em> (contactless cards), and <em>Peer-to-Peer</em> (tap-to-pair Bluetooth setup).</li>
+              <li><strong>2. Bluetooth Low Energy (<code>BLE</code> — Bluetooth 4.0+/5.x):</strong> Operates at <code>2.4 GHz</code> across 40 narrow channels (channels <code>37, 38, 39</code> dedicated to quick beacon discovery advertisements, plus 37 data links) achieving <code>1&ndash;2 Mbps</code> over <code>10&ndash;100 m</code>. Organizes sensor values cleanly via <strong>GATT</strong> (<em>Generic Attribute Profile</em>) Profiles, Services, and Characteristics—bursting packets in micro-seconds and returning cleanly to deep sleep for smartwatches, medical clips, and retail proximity beacons.</li>
+              <li><strong>3. Wi-Fi (<code>IEEE 802.11 b/g/n/ac/ax</code>):</strong> High-speed LAN networking at <code>2.4 GHz / 5 GHz / 6 GHz</code> delivering <code>11 Mbps</code> up to multi-Gigabit throughput across <code>~50&ndash;100 m</code>, carrying native IP packets straight onto existing home routers without specialized hubs. Its primary IoT drawback is high continuous idle/TX current (<code>100&ndash;300 mA</code>), making standard Wi-Fi ideal for wall-powered smart plugs, speakers, and HD doorbells (note emerging sub-GHz <code>Wi-Fi HaLow 802.11ah</code> targets low-power wide sensors).</li>
+              <li><strong>4. ZigBee (<code>IEEE 802.15.4</code>):</strong> Operates on <code>2.4 GHz</code> (plus <code>868/915 MHz</code> regional bands) at <code>250 kbps</code> over <code>10&ndash;100 m</code> per hop using self-healing <strong>Mesh Networking</strong> supporting theoretically <code>65,000+</code> nodes under three device roles: one network <strong>Coordinator</strong>, powered <strong>Routers</strong> forwarding neighbor traffic, and ultra-frugal sleeping <strong>End Devices</strong> (lighting bulbs, blind motors, wall switches).</li>
+              <li><strong>5. LoRa &amp; LoRaWAN (<code>LPWAN</code> — Sub-GHz <code>433 / 868 / 915 MHz</code>):</strong> Distinguishes physical radio wave <strong>LoRa</strong> (<strong>Chirp Spread Spectrum — <code>CSS</code></strong>, spreading narrow pulses over wide chirp ramps for extreme sensitivity below noise) from the cloud MAC network layer <strong>LoRaWAN</strong> arranged in a <strong>Star-of-Stars</strong> topology. Delivers <code>0.3&ndash;50 kbps</code> over <strong>2&ndash;5 km urban and 10&ndash;15 km rural</strong> spans using tunable <strong>Spreading Factors (<code>SF7</code> fastest short-range &rarr; <code>SF12</code> slowest extreme range)</strong> across <strong>Class A</strong> (lowest-power RX window strictly after TX), <strong>Class B</strong> (scheduled beacon slots), and <strong>Class C</strong> (continuous RX mains). Unlicensed ISM bands cap airtime (e.g., <strong>1% duty cycle</strong> on EU 868 MHz).</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 212" width="760" height="212" role="img" aria-label="Wireless Protocols Range vs Speed vs Power Comparison across NFC, BLE, ZigBee, WiFi, and LoRaWAN">
+                <rect x="0" y="0" width="760" height="212" fill="#ffffff"/>
+
+                <rect x="16" y="18" width="132" height="176" rx="7" fill="#f8fafc" stroke="#334155"/><text x="82" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">NFC</text><text x="82" y="62" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">13.56 MHz</text><text x="82" y="84" text-anchor="middle" font-size="8.2" fill="#334155">Range: 1&ndash;10 cm</text><text x="82" y="102" text-anchor="middle" font-size="8.2" fill="#334155">424 kbps Max</text><text x="82" y="124" text-anchor="middle" font-size="8" fill="#475569">Inductive Coupling</text><rect x="28" y="148" width="108" height="32" rx="4" fill="#ffffff" stroke="#475569"/><text x="82" y="168" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">0 mA Passive Tags!</text>
+
+                <rect x="164" y="18" width="132" height="176" rx="7" fill="#f8fafc" stroke="#334155"/><text x="230" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">BLE</text><text x="230" y="62" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">2.4 GHz (GATT)</text><text x="230" y="84" text-anchor="middle" font-size="8.2" fill="#334155">Range: 10&ndash;100 m</text><text x="230" y="102" text-anchor="middle" font-size="8.2" fill="#334155">1&ndash;2 Mbps</text><text x="230" y="124" text-anchor="middle" font-size="8" fill="#475569">Star / Beacons</text><rect x="176" y="148" width="108" height="32" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="230" y="168" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1d4ed8">Wearables / Locks</text>
+
+                <rect x="312" y="18" width="132" height="176" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/><text x="378" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">ZigBee</text><text x="378" y="62" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">802.15.4 Mesh</text><text x="378" y="84" text-anchor="middle" font-size="8.2" fill="#334155">Hop: 10&ndash;100 m</text><text x="378" y="102" text-anchor="middle" font-size="8.2" fill="#334155">250 kbps</text><text x="378" y="124" text-anchor="middle" font-size="8" fill="#475569">Coord + Routers</text><rect x="324" y="148" width="108" height="32" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="378" y="168" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1d4ed8">Home Smart Bulbs</text>
+
+                <rect x="460" y="18" width="132" height="176" rx="7" fill="#f8fafc" stroke="#334155"/><text x="526" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">Wi-Fi</text><text x="526" y="62" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">2.4 / 5 / 6 GHz</text><text x="526" y="84" text-anchor="middle" font-size="8.2" fill="#334155">Range: 50&ndash;100 m</text><text x="526" y="102" text-anchor="middle" font-size="8.2" fill="#334155">54&ndash;1,000+ Mbps</text><text x="526" y="124" text-anchor="middle" font-size="8" fill="#475569">Native Router IP</text><rect x="472" y="148" width="108" height="32" rx="4" fill="#ffffff" stroke="#475569"/><text x="526" y="168" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">Mains Video / Plugs</text>
+
+                <rect x="608" y="18" width="136" height="176" rx="7" fill="#1d4ed8"/><text x="676" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">LoRaWAN</text><text x="676" y="62" text-anchor="middle" font-size="8" font-weight="700" fill="#dbeafe">Sub-GHz CSS</text><text x="676" y="84" text-anchor="middle" font-size="8.2" fill="#ffffff">Range: 2&ndash;15 km!</text><text x="676" y="102" text-anchor="middle" font-size="8.2" fill="#ffffff">0.3&ndash;50 kbps</text><text x="676" y="124" text-anchor="middle" font-size="8" fill="#dbeafe">SF7&ndash;12 | Class A/B/C</text><rect x="620" y="148" width="112" height="32" rx="4" fill="#eff6ff"/><text x="676" y="168" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1d4ed8">Farms / Smart City</text>
+              </svg>
+              <div class="diagram-caption">Fig 3.1: IoT wireless communication spectrum balancing distance (10 cm to 15 km), speed, topology, and battery draw.</div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Protocol</th><th>Band / Standard</th><th>Typical Range</th><th>Max Data Rate</th><th>Topology</th><th>Power &amp; Primary Role</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>NFC</strong></td><td><code>13.56 MHz</code> (ISO 14443)</td><td><code>1&ndash;10 cm</code></td><td><code>106&ndash;424 kbps</code></td><td>Point-to-Point</td><td>Passive tag (0 battery) &mdash; Tap access, transit cards</td></tr>
+                  <tr><td><strong>BLE</strong></td><td><code>2.4 GHz</code> (IEEE 802.15.1 mod)</td><td><code>10&ndash;100 m</code></td><td><code>1&ndash;2 Mbps</code></td><td>Star / Broadcast</td><td>Very low power &mdash; Health bands, phone pairing, beacons</td></tr>
+                  <tr><td><strong>Wi-Fi</strong></td><td><code>2.4 / 5 / 6 GHz</code> (802.11)</td><td><code>50&ndash;100 m</code></td><td><code>54&ndash;1,000+ Mbps</code></td><td>Star (Access Pt)</td><td>High current &mdash; Mains cameras, smart speakers, hubs</td></tr>
+                  <tr><td><strong>ZigBee</strong></td><td><code>2.4 GHz</code> (IEEE 802.15.4)</td><td><code>10&ndash;100 m</code>/hop</td><td><code>250 kbps</code></td><td>Self-Healing Mesh</td><td>Ultra-low end nodes &mdash; Home lighting, HVAC dampers</td></tr>
+                  <tr><td><strong>LoRaWAN</strong></td><td><code>433 / 868 / 915 MHz</code> (CSS)</td><td><code>2&ndash;15 km</code></td><td><code>0.3&ndash;50 kbps</code></td><td>Star-of-Stars</td><td>Multi-year AA battery &mdash; Remote fields, city meters</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E3.1 — LoRaWAN 1% EU868 Duty-Cycle Airtime Budget (SF7 vs. SF12)</summary>
+              <p><strong>Given Rules:</strong> Under European <code>EU868</code> unlicensed radio regulations, a LoRaWAN sensor node may transmit at most <strong><code>1%</code> duty cycle per hour</strong> (<code>3,600 seconds/hour = 3,600,000 ms/hour</code>). Compare maximum allowed packets per hour and minimum wait gap between messages when configured at: (a) fast nearby <strong>SF7</strong> taking <code>60 ms Time-on-Air</code> per packet vs. (b) long-range deep-rural <strong>SF12</strong> taking <code>1,500 ms (1.5 s)</code> per packet.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Maximum Permitted Hourly Airtime:</strong> <code>Max_Airtime = 3,600,000 ms &times; 0.01 = 36,000 ms/hour</code> (<code>36 seconds/hour</code>).</span>
+                <span class="step-line"><strong>Step 2 — Fast <code>SF7</code> Capacity (<code>60 ms/pkt</code>):</strong> <code>Max_Packets = 36,000 &divide; 60 = 600 packets/hour</code> (minimum wait between sends = <code>3,600 s &divide; 600 = 6 seconds</code>).</span>
+                <span class="step-line"><strong>Step 3 — Extreme-Range <code>SF12</code> Capacity (<code>1,500 ms/pkt</code>):</strong> <code>Max_Packets = 36,000 &divide; 1,500 = 24 packets/hour</code> (must stay silent at least <code>3,600 s &divide; 24 = 150 seconds</code> between sends!).</span>
+                <span class="step-line"><strong>Verification:</strong> At <code>SF12</code>, <code>24 packets &times; 1.5 s = 36.0 seconds = 1.00%</code> of one <code>3,600-sec</code> hour—proving why long-range LoRa forbids fast streaming!</span>
+              </div>
+              <div class="final-ans">Answer: SF7 allows up to 600 packets/hr (every 6 s), whereas slow long-range SF12 allows at most 24 packets/hr (every 150 s) under a 1% duty cycle.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Present the 5 wireless standards with frequency, range, bit rate, topology, and power behavior cleanly alongside <strong>Fig 3.1</strong> and the 6-column table. Always clarify two frequent exam questions: (1) Why <strong>Wi-Fi</strong> is unsuitable for a 2-year coin-cell soil sensor (<code>100&ndash;300 mA</code> idle/handshake power); and (2) How <strong>LoRa</strong> (physical CSS radio waves) combines with <strong>LoRaWAN</strong> (Star-of-Stars MAC network protocol with Class A/B/C devices) while obeying <code>1%</code> duty-cycle rules.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: DATA PROTOCOLS — MQTT, AMQP, CoAP & XMPP
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: IoT Data Protocols &mdash; MQTT, AMQP, CoAP &amp; XMPP</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p4" /> Mark Done</label>
+                <span class="marks-note">Top 10M Exam Table</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions &amp; Application Messaging Patterns</h3>
+            <p>
+              <strong>IoT Data Protocols:</strong> While wireless communication protocols carry raw bitstreams across the air, application-layer data protocols define how devices structure, address, acknowledge, and queue sensor messages over IP transport. Standard desktop <code>HTTP/1.1</code> text requests carry bulky repeated headers (<code>300&ndash;800 bytes</code>) and require constant polling for reverse alerts. IoT solves these bottlenecks with four specialized messaging standards tailored to constrained sensors, cloud queues, REST micro-frames, and federated chat streams: <strong>MQTT</strong>, <strong>AMQP</strong>, <strong>CoAP</strong>, and <strong>XMPP</strong>.
+            </p>
+
+            <h3>1. Technical Profiles of All Four IoT Data Protocols</h3>
+            <ul>
+              <li><strong>1. <code>MQTT</code> (Message Queuing Telemetry Transport &mdash; TCP/TLS Port <code>1883 / 8883</code>):</strong>
+                <ul>
+                  <li><strong>Architecture:</strong> Lightweight <strong>Publish&ndash;Subscribe</strong> design decouples sensors (Publishers) from cloud dashboards (Subscribers) through one central <strong>MQTT Broker</strong> (such as Mosquitto or AWS IoT Core). Tiny minimum <strong>2-byte fixed header</strong> saves battery and cellular bandwidth.</li>
+                  <li><strong>Topics &amp; Wildcards:</strong> Uses slash-delimited hierarchies (<code>farm/zone1/temp</code>) paired with <code>+</code> (single-level wildcard) and <code>#</code> (multi-level wildcard).</li>
+                  <li><strong>Three QoS Delivery Levels:</strong> <code>QoS 0</code> (At-most-once, fire-and-forget), <code>QoS 1</code> (At-least-once with <code>PUBACK</code>, possible duplicates), and <code>QoS 2</code> (Exactly-once 4-step handshake <code>PUBLISH/PUBREC/PUBREL/PUBCOMP</code>).</li>
+                  <li><strong>Retained Messages &amp; Last Will (<code>LWT</code>):</strong> Brokers hold the latest Retained state for newly joining subscribers and broadcast an ungraceful disconnect alert (<code>Last Will &amp; Testament</code>) if a device dies without disconnecting cleanly.</li>
+                </ul>
+              </li>
+              <li><strong>2. <code>AMQP</code> (Advanced Message Queuing Protocol &mdash; TCP/TLS Port <code>5672 / 5671</code>):</strong>
+                <ul>
+                  <li><strong>Architecture:</strong> Heavy-duty enterprise broker messaging (such as RabbitMQ) engineered for business-to-cloud server queues. Producers push messages into <strong>Exchanges</strong> (<code>Direct</code>, <code>Fanout</code>, <code>Topic</code>, <code>Headers</code>) that route payloads along declarative <strong>Bindings</strong> into durable disk-backed <strong>Queues</strong> consumed by backend workers. Supports transactions, strict priority routing, and strong reliability rather than battery sensor nodes.</li>
+                </ul>
+              </li>
+              <li><strong>3. <code>CoAP</code> (Constrained Application Protocol &mdash; UDP/DTLS Port <code>5683 / 5684</code>):</strong>
+                <ul>
+                  <li><strong>Architecture:</strong> Lightweight <strong>RESTful Request&ndash;Response</strong> protocol built strictly for tiny RFC 7228 Class-1 microcontrollers over connectionless <strong>UDP</strong> with a compact <strong>4-byte binary header</strong>. Mirrors HTTP methods (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>), discovers endpoints automatically via <code>/.well-known/core</code>, and adds <strong>Observe Mode</strong> so servers push sensor updates when state shifts.</li>
+                  <li><strong>Four Message Modes:</strong> <code>CON</code> (Confirmable, retried until <code>ACK</code> arrives), <code>NON</code> (Non-confirmable lightweight broadcast), <code>ACK</code>, and <code>RST</code>. Maps easily through an HTTP proxy.</li>
+                </ul>
+              </li>
+              <li><strong>4. <code>XMPP</code> (Extensible Messaging &amp; Presence Protocol &mdash; TCP Port <code>5222</code>):</strong>
+                <ul>
+                  <li><strong>Architecture:</strong> Decentralized real-time communication protocol streaming extensible <strong>XML stanzas</strong> (<code>&lt;message&gt;</code>, <code>&lt;presence&gt;</code>, <code>&lt;iq&gt;</code>) across federated server domains using email-style addresses (<code>JID</code>, e.g., <code>sensor4@factory.org</code>). Excels at instant presence tracking and cloud appliance federation, though verbose XML text tags demand binary compression (<code>EXI</code>) on constrained embedded boards.</li>
+                </ul>
+              </li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="IoT Data Protocols Comparison: MQTT Pub-Sub Broker, CoAP UDP REST, AMQP Exchanges, and XMPP XML Federation">
+                <defs><marker id="arU3_4" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+
+                <rect x="14" y="16" width="174" height="188" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="101" y="37" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1d4ed8">1. MQTT (2B Header)</text>
+                <rect x="30" y="52" width="142" height="28" rx="4" fill="#ffffff" stroke="#334155"/><text x="101" y="70" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Pub (Sensor Node)</text>
+                <line x1="101" y1="80" x2="101" y2="96" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arU3_4)"/>
+                <rect x="30" y="98" width="142" height="32" rx="4" fill="#1d4ed8"/><text x="101" y="118" text-anchor="middle" font-size="8.2" font-weight="800" fill="#ffffff">Topic Broker (+ / #)</text>
+                <line x1="101" y1="130" x2="101" y2="146" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arU3_4)"/>
+                <rect x="30" y="148" width="142" height="28" rx="4" fill="#ffffff" stroke="#334155"/><text x="101" y="166" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Sub (Apps / DB)</text>
+                <text x="101" y="194" text-anchor="middle" font-size="7.4" font-weight="700" fill="#1d4ed8">TCP | QoS 0/1/2 | LWT</text>
+
+                <rect x="200" y="16" width="174" height="188" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+                <text x="287" y="37" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">2. CoAP (4B Header)</text>
+                <rect x="216" y="54" width="142" height="32" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="287" y="74" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">GET /temp (CON/NON)</text>
+                <line x1="264" y1="86" x2="264" y2="112" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arU3_4)"/>
+                <line x1="310" y1="112" x2="310" y2="86" stroke="#334155" stroke-width="1.5" marker-end="url(#arU3_4)"/>
+                <rect x="216" y="114" width="142" height="36" rx="4" fill="#ffffff" stroke="#334155"/><text x="287" y="136" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">2.05 ACK + Value</text>
+                <text x="287" y="168" text-anchor="middle" font-size="7.6" fill="#475569">HTTP-Proxy Friendly REST</text>
+                <text x="287" y="194" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0f172a">UDP / DTLS | Tiny Class-1</text>
+
+                <rect x="386" y="16" width="174" height="188" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+                <text x="473" y="37" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">3. AMQP (Cloud Queues)</text>
+                <rect x="402" y="52" width="142" height="28" rx="4" fill="#ffffff" stroke="#334155"/><text x="473" y="70" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Gateway / Server</text>
+                <line x1="473" y1="80" x2="473" y2="96" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arU3_4)"/>
+                <rect x="402" y="98" width="142" height="32" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="473" y="118" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">Exchange &rarr; Binding</text>
+                <line x1="473" y1="130" x2="473" y2="146" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arU3_4)"/>
+                <rect x="402" y="148" width="142" height="28" rx="4" fill="#ffffff" stroke="#334155"/><text x="473" y="166" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Durable Disk Queue</text>
+                <text x="473" y="194" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0f172a">TCP | Enterprise / Finance</text>
+
+                <rect x="572" y="16" width="174" height="188" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+                <text x="659" y="37" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">4. XMPP (XML Stanzas)</text>
+                <rect x="588" y="54" width="142" height="32" rx="4" fill="#ffffff" stroke="#334155"/><text x="659" y="74" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">JID: dev@domain.io</text>
+                <line x1="659" y1="86" x2="659" y2="108" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arU3_4)"/>
+                <rect x="588" y="110" width="142" height="38" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="659" y="128" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1d4ed8">XML Streams + Presence</text><text x="659" y="141" text-anchor="middle" font-size="7.2" fill="#475569">Cross-Server Federation</text>
+                <text x="659" y="168" text-anchor="middle" font-size="7.6" fill="#475569">High Overhead (Use EXI)</text>
+                <text x="659" y="194" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0f172a">TCP | Federated Appliances</text>
+              </svg>
+              <div class="diagram-caption">Fig 4.1: Comparison across MQTT Pub-Sub telemetry, CoAP UDP REST, AMQP durable exchanges, and XMPP XML federation.</div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Protocol</th><th>Transport</th><th>Messaging Pattern</th><th>Min Header</th><th>Encoding &amp; Reliability</th><th>Best IoT Deployment Tier</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>MQTT</strong></td><td><code>TCP / TLS</code></td><td>Publish&ndash;Subscribe Broker</td><td><code>2 bytes</code></td><td>Binary; QoS 0, 1, 2 + LWT</td><td>Device-to-Cloud telemetry over mobile/Wi-Fi links</td></tr>
+                  <tr><td><strong>AMQP</strong></td><td><code>TCP / TLS</code></td><td>Pub&ndash;Sub + Store/Forward Queue</td><td><code>8 bytes</code></td><td>Binary; Exchange-Queue ACKs</td><td>Cloud-to-Cloud enterprise microservices &amp; billing</td></tr>
+                  <tr><td><strong>CoAP</strong></td><td><code>UDP / DTLS</code></td><td>REST Request&ndash;Response + Observe</td><td><code>4 bytes</code></td><td>Binary; CON/NON + ACK/RST</td><td>Ultra-constrained Class-1 battery mesh devices</td></tr>
+                  <tr><td><strong>XMPP</strong></td><td><code>TCP / TLS</code></td><td>Client&ndash;Server XML Federation</td><td>Verbose XML</td><td>Text XML (needs EXI shrink)</td><td>Human-to-device chat alerts &amp; federated hubs</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E4.1 — Wire Bandwidth Savings: MQTT Telemetry vs. Uncompressed HTTP POST</summary>
+              <p><strong>Given Problem:</strong> A fleet sends <code>100</code> temperature updates carrying a <code>20-byte</code> sensor reading. Compare total application+header bytes sent under: (a) a persistent <code>MQTT</code> connection adding <code>2 B</code> fixed header + <code>10 B</code> topic name per message (<code>32 B/msg</code>), vs. (b) fresh <code>HTTP/1.1 POST</code> requests carrying <code>300 B</code> of verbose HTTP headers + <code>20 B</code> reading per message (<code>320 B/msg</code>).</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Total MQTT Bytes:</strong> <code>100 messages &times; (2 + 10 + 20 bytes) = 100 &times; 32 = 3,200 bytes</code> (<code>3.20 KB</code>).</span>
+                <span class="step-line"><strong>Step 2 — Total HTTP Bytes:</strong> <code>100 messages &times; (300 + 20 bytes) = 100 &times; 320 = 32,000 bytes</code> (<code>32.00 KB</code>).</span>
+                <span class="step-line"><strong>Step 3 — Header &amp; Payload Bandwidth Savings:</strong> <code>((32,000 &minus; 3,200) &divide; 32,000) &times; 100 = 90.0%</code> bandwidth eliminated!</span>
+                <span class="step-line"><strong>Verification:</strong> Each HTTP update is strictly <code>10&times;</code> heavier (<code>320 / 32 = 10</code>), confirming why persistent MQTT saves massive cellular data fees.</span>
+              </div>
+              <div class="final-ans">Answer: MQTT transfers 100 readings in 3,200 bytes versus 32,000 bytes over repeated HTTP POST—cutting application wire traffic by 90.0%.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Draw <strong>Fig 4.1</strong> and present the 6-column comparison table distinguishing transport (<code>TCP</code> vs. <code>UDP</code>), minimum headers (<code>2 B</code> MQTT, <code>4 B</code> CoAP, <code>8 B</code> AMQP, verbose XML XMPP), and exact reliability roles (<code>QoS 0/1/2</code> vs. <code>CON/NON</code> vs. <code>Exchanges</code>). Never confuse MQTT with CoAP—CoAP works natively over connectionless <code>UDP</code> using REST URLs (<code>GET/PUT</code>), whereas MQTT connects over persistent <code>TCP</code> brokers via Topic names.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: MACHINE-TO-MACHINE COMMUNICATIONS (M2M)
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: Machine-to-Machine Communications (M2M) &amp; IoT Evolution</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p5" /> Mark Done</label>
+                <span class="marks-note">10 Marks Architecture + Table</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions &amp; ETSI Three-Domain Architecture</h3>
+            <p>
+              <strong>Machine-to-Machine Communications (M2M):</strong> M2M refers to direct automated communication between physical field machines—such as vending machines, cellular bank ATMs, utility meters, or pipeline valves—and a central vendor control server using wired serial links or cellular WANs (<code>2G/3G/4G/LTE-M/NB-IoT</code>) without manual human trigger buttons. Standardized by <strong>ETSI</strong> across three vertical domains—the <strong>M2M Device Domain</strong> (sensors + M2M Gateway), the <strong>Network / Communication Domain</strong> (cellular telecom access), and the <strong>Application Domain</strong> (vendor enterprise dashboard)—classical M2M systems grew up as isolated single-purpose vertical silos, whereas modern <strong>IoT</strong> connects cross-vendor machines horizontally over open cloud APIs and analytics engines.
+            </p>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 208" width="760" height="208" role="img" aria-label="Comparison between Traditional Point-to-Point Vertical M2M Silos and Horizontal Open-API Cloud IoT Architecture">
+                <defs><marker id="arU3_5" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="208" fill="#ffffff"/>
+
+                <rect x="16" y="18" width="346" height="172" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="189" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">A. Classical M2M (Isolated Vertical Silos)</text>
+                <rect x="34" y="54" width="90" height="38" rx="4" fill="#ffffff" stroke="#334155"/><text x="79" y="77" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">ATM Modem</text>
+                <line x1="124" y1="73" x2="210" y2="73" stroke="#475569" stroke-width="1.6" marker-end="url(#arU3_5)"/>
+                <rect x="214" y="54" width="130" height="38" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="279" y="77" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Private Bank App</text>
+                <rect x="34" y="114" width="90" height="38" rx="4" fill="#ffffff" stroke="#334155"/><text x="79" y="137" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Vending GSM</text>
+                <line x1="124" y1="133" x2="210" y2="133" stroke="#475569" stroke-width="1.6" marker-end="url(#arU3_5)"/>
+                <rect x="214" y="114" width="130" height="38" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="279" y="137" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Proprietary ERP</text>
+                <text x="189" y="177" text-anchor="middle" font-size="7.6" font-weight="700" fill="#475569">No Cross-App Data Sharing &bull; Tight Point-to-Point</text>
+
+                <rect x="398" y="18" width="346" height="172" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="571" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d4ed8">B. Modern IoT (Horizontal Cloud Platform)</text>
+                <rect x="414" y="54" width="88" height="38" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="458" y="77" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Mixed Sensors</text>
+                <rect x="414" y="114" width="88" height="38" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="458" y="137" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Gateways / 5G</text>
+                <line x1="502" y1="73" x2="540" y2="96" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arU3_5)"/>
+                <line x1="502" y1="133" x2="540" y2="112" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arU3_5)"/>
+                <rect x="544" y="64" width="184" height="78" rx="6" fill="#1d4ed8"/>
+                <text x="636" y="92" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">Shared Open Cloud API</text>
+                <text x="636" y="110" text-anchor="middle" font-size="7.6" fill="#dbeafe">MQTT + JSON + AI + Billing</text>
+                <text x="636" y="128" text-anchor="middle" font-size="7.6" fill="#ffffff">Multi-App Cross Reuse</text>
+                <text x="571" y="177" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1d4ed8">IPv6 + Open REST/MQTT + Cross-Vendor Scale</text>
+              </svg>
+              <div class="diagram-caption">Fig 5.1: Vertical point-to-point M2M hardware silos contrasted with open horizontal cloud IoT platforms.</div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Dimension</th><th>Machine-to-Machine (M2M)</th><th>Internet of Things (IoT)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. System Architecture</strong></td><td>Point-to-point hardware links (often proprietary vertical silos)</td><td>Multi-layered horizontal open cloud architecture</td></tr>
+                  <tr><td><strong>2. Connectivity Reliance</strong></td><td>Direct cellular GSM/LTE/SMS or wired serial links</td><td>Open IP networks (IPv6, Wi-Fi, LoRaWAN gateways, 4G/5G)</td></tr>
+                  <tr><td><strong>3. Hardware vs. Software</strong></td><td>Hardware-centric telemetry focus</td><td>Both hardware &amp; software-driven APIs/microservices</td></tr>
+                  <tr><td><strong>4. Data Sharing &amp; Analytics</strong></td><td>Stored strictly inside one closed vendor database</td><td>Shared across cloud analytics, AI models &amp; external apps</td></tr>
+                  <tr><td><strong>5. Scalability</strong></td><td>Limited scalability per custom modem setup</td><td>Elastic cloud-native onboarding for millions of units</td></tr>
+                  <tr><td><strong>6. Standards</strong></td><td>Closed vendor binary packets / cellular AT commands</td><td>Open MQTT, CoAP, HTTP REST &amp; semantic JSON-LD</td></tr>
+                  <tr><td><strong>7. Examples</strong></td><td>Isolated bank ATMs, utility GSM meters, vending SMS stock alerts</td><td>Cross-linked smart city energy + traffic + weather ecosystem</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E5.1 — Cellular M2M Fleet Migration to Compact MQTT/CBOR Batching</summary>
+              <p><strong>Given Scenario:</strong> A city water utility runs <code>1,000</code> legacy cellular M2M meters sending verbose <code>500-byte</code> HTTP+XML packets every <code>15 minutes</code> (<code>96 messages/day</code> across a <code>30-day</code> month = <code>2,880 messages/meter/month</code>). By upgrading gateways to batch hourly readings into compact <code>80-byte</code> MQTT+CBOR frames (<code>24 messages/day = 720 messages/meter/month</code>), compute monthly fleet cellular traffic before and after optimization and percentage WAN saved.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Legacy M2M Monthly Volume:</strong> <code>1,000 meters &times; 2,880 msgs/mo &times; 500 B = 1,440,000,000 bytes = 1.44 GB/month</code>.</span>
+                <span class="step-line"><strong>Step 2 — Compact MQTT/CBOR Monthly Volume:</strong> <code>1,000 meters &times; 720 msgs/mo &times; 80 B = 57,600,000 bytes = 57.6 MB/month</code> (<code>0.0576 GB/month</code>).</span>
+                <span class="step-line"><strong>Step 3 — Cellular Data Reduction:</strong> <code>((1.44 &minus; 0.0576) &divide; 1.44) &times; 100 = 96.0% WAN cellular traffic eliminated</code>!</span>
+                <span class="step-line"><strong>Verification:</strong> Frequency dropped <code>4&times;</code> (<code>96/24</code>) and payload shrank <code>6.25&times;</code> (<code>500/80</code>); multiplying <code>4 &times; 6.25 = 25&times;</code> total cut, and <code>1 / 25 = 4.0%</code> retained (<code>96.0%</code> saved!).</span>
+              </div>
+              <div class="final-ans">Answer: Monthly fleet cellular usage drops from 1.44 GB to 57.6 MB—delivering 96.0% mobile data savings.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Explain ETSI&rsquo;s 3 M2M Domains (Device, Network, Application), sketch <strong>Fig 5.1</strong> showing vertical silos vs. horizontal cloud platforms, and reproduce the 7-row M2M vs. IoT table cleanly. Avoid claiming M2M never uses cellular networks—M2M pioneered GSM/LTE telemetry, whereas IoT wraps connectivity inside open IP clouds and cross-domain software APIs.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: INTEROPERABILITY IN IoT
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: Interoperability in IoT &mdash; Four Levels &amp; Open Standards</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p6" /> Mark Done</label>
+                <span class="marks-note">Modern Cloud-Era Topic</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions &amp; Why Fragmentation Breaks Systems</h3>
+            <p>
+              <strong>IoT Interoperability:</strong> IoT interoperability is the capability of heterogeneous devices, gateways, and cloud platforms built by unrelated manufacturers to connect physically, exchange structured payloads unambiguously, understand identical data meanings without custom code rewrites, and enforce trusted user permissions seamlessly. Because the IoT industry evolved across competing proprietary vendors (smart bulbs locked to one hub, hospital wearables tied to separate portals), raw numbers like <code>"t": 77</code> fail disastrously unless systems agree whether <code>77</code> represents Fahrenheit, Celsius, or heart rate. Engineering solves fragmentation across <strong>four stacked interoperability levels</strong> backed by open standards such as <strong>W3C WoT</strong>, <strong>oneM2M</strong>, <strong>OMA LwM2M</strong>, and <strong>Matter</strong>.
+            </p>
+
+            <h3>1. Four Tiers of IoT Interoperability &amp; Open Standards</h3>
+            <ol>
+              <li><strong>1. Technical (Physical &amp; Transport) Interoperability:</strong> Connects conflicting hardware radios (<code>BLE</code>, <code>ZigBee</code>, <code>LoRa</code>, <code>Ethernet</code>) and bit encodings via multi-radio Smart Gateways and shared network layers (<code>IPv6</code>, <code>Thread</code>, <code>6LoWPAN</code>, <code>Matter</code>).</li>
+              <li><strong>2. Syntactic Interoperability (Format &amp; Grammar):</strong> Guarantees receivers can parse structural packet containers cleanly using open serialization standards (<code>JSON</code>, <code>XML</code>, <code>CBOR</code>, <code>Protocol Buffers</code>) and documented API schemas (<code>OpenAPI</code>, MQTT topic naming patterns).</li>
+              <li><strong>3. Semantic Interoperability (Shared Meaning &amp; Units):</strong> Ensures every application assigns identical domain meaning and explicit physical units (<code>"unit": "degC"</code>, <code>"observedProperty": "SoilMoisture"</code>) using standardized data models and ontologies:
+                <ul>
+                  <li><strong>W3C Web of Things (<code>WoT</code>) &amp; <code>SSN/SOSA</code>:</strong> Publishes a machine-readable JSON-LD <strong>Thing Description (<code>TD</code>)</strong> advertising every device&rsquo;s readable properties, callable actions, and events over HTTP/MQTT/CoAP.</li>
+                  <li><strong><code>OMA LwM2M</code> &amp; <code>IPSO Smart Objects</code>:</strong> Assigns standardized numeric IDs cleanly across constrained cellular/CoAP sensors (e.g., Object ID <code>3303</code> always means Temperature Sensor worldwide!).</li>
+                  <li><strong><code>oneM2M</code> &amp; <code>Matter</code>:</strong> Global cross-domain IoT service middleware (<code>oneM2M</code>) alongside smart-home unified application standard (<strong>Matter</strong> over IPv6 Thread/Wi-Fi unifying Apple, Google, and Amazon ecosystems).</li>
+                </ul>
+              </li>
+              <li><strong>4. Organizational / Policy Interoperability:</strong> Aligns identity federation (<code>OAuth 2.0 / OIDC</code>), security certificates, privacy consent (GDPR/DPDP), and uptime SLAs across companies sharing combined telemetry feeds.</li>
+            </ol>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 212" width="760" height="212" role="img" aria-label="Four-Level IoT Interoperability Stack from Technical Radios to Organizational Policies">
+                <rect x="0" y="0" width="760" height="212" fill="#ffffff"/>
+
+                <rect x="44" y="18" width="672" height="40" rx="6" fill="#0f172a"/><text x="380" y="42" text-anchor="middle" font-size="10.2" font-weight="800" fill="#ffffff">4. Organizational Interoperability &mdash; Cross-Company SLAs, OAuth 2.0, GDPR/DPDP Privacy</text>
+                <rect x="44" y="64" width="672" height="42" rx="6" fill="#1d4ed8"/><text x="380" y="89" text-anchor="middle" font-size="10.2" font-weight="800" fill="#ffffff">3. Semantic Interoperability &mdash; Meaning &amp; Units (W3C WoT Thing Desc, IPSO 3303, oneM2M, Matter)</text>
+                <rect x="44" y="112" width="672" height="40" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/><text x="380" y="136" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1d4ed8">2. Syntactic Interoperability &mdash; Shared Packet Grammar (JSON, CBOR, XML, CoAP/MQTT Schemas)</text>
+                <rect x="44" y="158" width="672" height="40" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/><text x="380" y="182" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">1. Technical Interoperability &mdash; Hardware &amp; Links (BLE/ZigBee/LoRa Gateways, IPv6, 6LoWPAN)</text>
+              </svg>
+              <div class="diagram-caption">Fig 6.1: Four-level IoT Interoperability stack aligning physical links, shared packet syntax, semantic unit meaning, and organizational governance.</div>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Case E6.1 — Fixing a Multi-Vendor Smart Hospital Ward Telemetry Clash</summary>
+              <p><strong>Scenario:</strong> A hospital installs three different brands in one ICU room: (1) a Vendor-A <code>BLE</code> skin patch reporting <code>{"val": 98.6}</code>, (2) a Vendor-B <code>ZigBee</code> ambient sensor posting <code>&lt;t&gt;24.0&lt;/t&gt;</code>, and (3) a Vendor-C <code>LoRaWAN</code> air meter sending compressed hex bytes—none readable together on the central nurse screen!</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Technical Bridge:</strong> Install a single multi-radio Smart Ward Gateway equipped with BLE, ZigBee, and LoRaWAN transceivers forwarding onto hospital Ethernet/MQTT.</span>
+                <span class="step-line"><strong>Step 2 — Syntactic Alignment:</strong> Decode Vendor-C binary hex and Vendor-B XML into one clean uniform <code>JSON</code> payload structure published onto topic <code>hospital/icu3/telemetry</code>.</span>
+                <span class="step-line"><strong>Step 3 — Semantic Clarity:</strong> Attach explicit <strong>W3C WoT / IPSO unit metadata</strong> converting <code>98.6 degF</code> skin warmth cleanly into SI units (<code>"bodyTempC": 37.0, "unit": "degC"</code>) so clinical alarm rules never treat <code>98.6</code> as fever Celsius!</span>
+              </div>
+              <div class="final-ans">Result: Technical gateways solve radio conflicts, JSON aligns packet syntax, and semantic unit tags stop dangerous unit confusion on dashboards.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Always draw <strong>Fig 6.1 (4 Levels Stack)</strong> and define all four tiers distinctly using concrete examples—especially contrasting <strong>Syntactic</strong> (agreeing on JSON/XML brackets) versus <strong>Semantic</strong> (agreeing on meaning and units like <code>degC</code> vs. <code>degF</code> via W3C WoT Thing Descriptions or IPSO Smart Objects). A common pitfall is stopping at wire/radio compatibility while ignoring unit ambiguity across dashboards.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: PRINTABLE REVISION SUMMARY & QUICK SHEET
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Unit 3 Printable Revision Summary &amp; Quick Sheet</span>
+              <div class="title-meta"><span class="marks-note">10-Minute Revision</span></div>
+            </div>
+
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>1. Networking &amp; 6LoWPAN</h4>
+                <ul>
+                  <li><strong>Topologies:</strong> Star (low battery sleep, hub SPOF) vs. Mesh (self-healing, router power).</li>
+                  <li><strong>IPv6 vs. IPv4:</strong> 128-bit (<code>3.4&times;10^38</code>) vs. 32-bit; TCP reliable vs. UDP lightweight.</li>
+                  <li><strong>6LoWPAN:</strong> Shrinks 48 B IPv6+UDP header to ~6 B fitting 127 B 802.15.4 frames.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>2. Devices &amp; Smart Gateways</h4>
+                <ul>
+                  <li><strong>RFC 7228 Classes:</strong> Class 0 (&lt;10 KB, needs GW), Class 1 (CoAP/DTLS), Class 2 (full IPv6).</li>
+                  <li><strong>Gateway Roles:</strong> Protocol translate, TLS offload, local rules, store-and-forward Flash queue, OTA cache.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>3. Wireless Links</h4>
+                <ul>
+                  <li><strong>NFC:</strong> 13.56 MHz, &lt;10 cm, passive tags. <strong>BLE:</strong> 2.4 GHz, 10&ndash;100 m, GATT.</li>
+                  <li><strong>Wi-Fi:</strong> High Mbps, high current (mains). <strong>ZigBee:</strong> 802.15.4 mesh (250 kbps).</li>
+                  <li><strong>LoRaWAN:</strong> Sub-GHz CSS (2&ndash;15 km, SF7&ndash;12, 1% EU868 duty cycle).</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>4. Data Protocols</h4>
+                <ul>
+                  <li><strong>MQTT:</strong> TCP 1883/8883, Pub/Sub Broker, 2 B header, QoS 0/1/2 + LWT + <code>+/#</code>.</li>
+                  <li><strong>CoAP:</strong> UDP 5683, REST GET/PUT, 4 B header, CON/NON + Observe.</li>
+                  <li><strong>AMQP / XMPP:</strong> Durable cloud Exchanges/Queues vs. XML JID Presence.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>5. M2M vs. IoT</h4>
+                <ul>
+                  <li><strong>M2M:</strong> Vertical proprietary cellular/serial point-to-point silos (ETSI 3 Domains).</li>
+                  <li><strong>IoT:</strong> Horizontal open IPv6 clouds, cross-vendor analytics, multi-app sharing.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>6. Interoperability Stack</h4>
+                <ul>
+                  <li><strong>4 Tiers:</strong> Technical (radios) &rarr; Syntactic (JSON/CBOR) &rarr; Semantic (units/meaning) &rarr; Organizational (OAuth/SLAs).</li>
+                  <li><strong>Standards:</strong> W3C WoT Thing Descriptions, oneM2M, OMA LwM2M/IPSO, Matter.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: PRACTICE PROBLEMS (HIDDEN ANSWERS)
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: Quantitative &amp; Analytical Practice Problems</span>
+              <div class="title-meta"><span class="marks-note">6 Practice Problems</span></div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P1 (6LoWPAN Header Compression Savings):</strong> Standard IPv6 (<code>40 bytes</code>) paired with UDP (<code>8 bytes</code>) adds <code>48 bytes</code> of overhead. When <code>6LoWPAN</code> compresses that combined header down to <code>6 bytes</code>, calculate the exact byte reduction and percentage of header overhead saved.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u3-pa1" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u3-pa1">
+                Bytes saved = <code>48 &minus; 6 = <strong>42 bytes saved</strong></code>.<br />
+                Percentage saved = <code>(42 &divide; 48) &times; 100 = <strong>87.5% header savings</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P2 (Offline Gateway Flash Buffer Size):</strong> An agricultural gateway logs <code>20</code> field sensors each sending <code>60 packets/hour</code> of <code>100 bytes</code> each. Compute decimal Megabytes (<code>1 MB = 10^6 B</code>) needed to buffer all readings safely through a <code>12-hour</code> cellular outage.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u3-pa2" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u3-pa2">
+                Total buffered packets = <code>20 nodes &times; 60 pkt/hr &times; 12 hrs = 14,400 packets</code>.<br />
+                Total bytes = <code>14,400 &times; 100 B = 1,440,000 bytes = <strong>1.44 MB</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P3 (LoRaWAN Duty-Cycle Packet Limit):</strong> Under a strict <code>1%</code> hourly duty cycle limit (<code>36,000 ms/hour</code> allowed airtime), a smart water meter uses Spreading Factor SF9 with a <code>300 ms Time-on-Air</code> per uplink. Compute maximum packets permitted per hour.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u3-pa3" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u3-pa3">
+                Max packets/hr = <code>36,000 ms &divide; 300 ms/packet = <strong>120 packets/hour</strong></code> (averaging 1 upload every 30 seconds).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P4 (CoAP vs. HTTP Data Protocol Savings):</strong> Compare total bytes transferred across <code>500</code> status checks between lightweight binary <code>CoAP</code> packets totaling <code>24 bytes/message</code> vs. verbose text <code>HTTP</code> frames totaling <code>240 bytes/message</code>. Compute total traffic per protocol and percentage reduction.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u3-pa4" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u3-pa4">
+                CoAP total = <code>500 &times; 24 = <strong>12,000 B (12 KB)</strong></code> vs. HTTP = <code>500 &times; 240 = <strong>120,000 B (120 KB)</strong></code>.<br />
+                Savings = <code>((120,000 &minus; 12,000) &divide; 120,000) &times; 100 = <strong>90.0% traffic reduction</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P5 (ZigBee Frame Transmission Duration):</strong> A ZigBee sensor transmits a full <code>125-byte</code> frame over its <code>250 kbps</code> (<code>250,000 bits/sec</code>) radio interface. Compute exact radio transmit duration in milliseconds.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u3-pa5" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u3-pa5">
+                Total frame bits = <code>125 bytes &times; 8 = 1,000 bits</code>.<br />
+                TX duration = <code>1,000 &divide; 250,000 = 0.004 seconds = <strong>4.0 ms</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P6 (Protocol &amp; Interoperability Selection):</strong> Choose the best matching technology for three engineering needs: (a) Tracking soil dryness 8 km away from a farm barn running 3 years on AA cells, (b) Instant zero-battery tap verification for office entry cards, and (c) Fixing an analytics failure where one sensor sends Celsius and another sends unlabeled Fahrenheit integers.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u3-pa6" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u3-pa6">
+                <strong>(a) 8 km Rural Battery Farm:</strong> <strong>LoRaWAN (Class A)</strong>—multi-kilometer CSS range with multi-year AA sleep.<br />
+                <strong>(b) Zero-Battery Entry Cards:</strong> <strong>NFC (13.56 MHz)</strong>—inductive field powers passive cards cleanly at <code>1&ndash;10 cm</code>.<br />
+                <strong>(c) Celsius vs. Fahrenheit Clash:</strong> Enforce <strong>Semantic Interoperability</strong> using unit metadata schemas (e.g., <strong>W3C WoT Thing Description</strong> or IPSO unit descriptors).
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: 10-MARK EXAM QUESTION BANK (16 COLLAPSIBLE SCAFFOLDS)
+               ============================================================== -->
+          <article class="topic" id="part-9">
+            <div class="topic-title">
+              <span>Part 9: 10-Mark Exam Question Bank (16 Model Answer Scaffolds)</span>
+              <div class="title-meta"><span class="marks-note">16 University Scaffolds</span></div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Explain Star, Mesh, Tree, and Point-to-Point IoT topologies and compare TCP vs. UDP and IPv4 vs. IPv6.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 1.1 Star vs. Mesh Diagram</strong> comparing single-point failure vs. multi-hop self-healing (4M), Compare TCP (reliable handshake) vs. UDP (lightweight battery friendly) (3M), Contrast IPv4 (32-bit NAT limits) vs. IPv6 (128-bit SLAAC unique addresses) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M &mdash; Numerical): What is 6LoWPAN? Show how it fits IPv6 packets onto 127-byte IEEE 802.15.4 frames with transmission time math.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Explain 48 B uncompressed header crisis on 127 B frames (3M), Describe 6LoWPAN header compression + adaptation layer (<strong>Fig 1.1C</strong>) (3M), Solve <code>E1.1</code> yielding <code>87.5%</code> header shrinkage and <code>3.39 ms</code> single-frame TX time (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Classify RFC 7228 constrained IoT nodes and explain all 6 core responsibilities of a Smart IoT Edge Gateway.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Define Class 0, Class 1, and Class 2 RAM/Flash tiers (3M), Draw <strong>Fig 2.1 Smart Gateway Stack</strong> (2M), Detail Protocol Translation, TLS Security Offload, Edge Filtering, Store-and-Forward Buffering, Aggregation &amp; OTA Caching (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M &mdash; Numerical): Distinguish Transparent Pass-Through vs. Smart Edge Gateways and calculate offline Flash buffer memory for a 24-hour outage.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Compare Transparent forwarder data loss vs. Smart Gateway resilience (4M), Walk step-by-step through <code>E2.1</code> (50 sensors, 2,880 pkt/day, 256 B = <code>36.86 MB</code> minimum queue) (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Compare BLE, Wi-Fi, ZigBee, LoRaWAN, and NFC across frequency, range, data rate, topology, power, and applications.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 3.1 Wireless Spectrum</strong> (2M), Present complete 6-column comparison table covering all 5 links (5M), Explain GATT (BLE), Coordinator/Router/End roles (ZigBee), and inductive passive tags (NFC) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M &mdash; Numerical): Explain LoRa CSS modulation, LoRaWAN Classes A/B/C, Spreading Factors (SF7&ndash;SF12), and 1% duty-cycle airtime limits.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Contrast physical LoRa CSS radio vs. Star-of-Stars LoRaWAN MAC and battery Classes A/B/C (5M), Solve <code>E3.1</code> EU868 <code>36,000 ms/hr</code> cap yielding <code>600 pkt/hr</code> (SF7) vs. <code>24 pkt/hr</code> (SF12 at <code>150 s</code> interval) (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Explain MQTT architecture (Broker, Topics, Wildcards + / #, QoS 0/1/2, Retained Messages, and Last Will LWT).</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 4.1 MQTT Pub-Sub</strong> (2M), Explain Broker decoupling and <code>+</code> / <code>#</code> topic matching (3M), Contrast QoS 0, 1 (PUBACK), and 2 (4-way handshake) plus Retained and LWT dead-node alerts (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M): Compare CoAP, MQTT, AMQP, and XMPP across transport, header size, architecture pattern, reliability, and optimal IoT use cases.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 4.1 All Four Data Protocols</strong> (3M), Explain UDP RESTful CoAP (<code>CON/NON/Observe</code>), Brokered AMQP (<code>Exchanges/Bindings</code>), and XML <code>XMPP</code> (<code>JID/Presence</code>) (4M), Present clean 6-column comparison table (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M &mdash; Numerical): Analyze CoAP message exchanges (CON vs. NON) and calculate bandwidth reduction of binary MQTT over HTTP/1.1 POST.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Illustrate CoAP <code>CON/ACK/RST</code> and <code>/.well-known/core</code> discovery (4M), Solve <code>E4.1</code> comparing <code>3,200 B</code> (100 MQTT msgs) vs. <code>32,000 B</code> (100 HTTP POSTs) = <code>90.0%</code> header reduction (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Explain Machine-to-Machine (M2M) Communication and the 3-domain ETSI M2M architecture with practical examples.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Define M2M autonomous telemetry over GSM/LTE/serial without human intervention (3M), Detail ETSI M2M Device Domain, Network/Communication Domain &amp; Application Domain (5M), Cite ATM, utility meter &amp; fleet examples (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M &mdash; Numerical): Compare M2M vs. IoT across 7 criteria and evaluate cellular savings from compact MQTT/CBOR batching.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Draw <strong>Fig 5.1 Vertical Silos vs. Horizontal Cloud</strong> (3M), Write full 7-row M2M vs. IoT table (4M), Solve <code>E5.1</code> fleet migration shrinking <code>1.44 GB/mo</code> down to <code>57.6 MB/mo</code> (<code>96.0%</code> saved) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M): Why does cross-vendor fragmentation break IoT systems, and what are the 4 stacked levels of IoT Interoperability?</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Explain vendor lock-in &amp; unit ambiguity bugs (2M), Draw <strong>Fig 6.1 Four-Level Interoperability Stack</strong> (2M), Detail Technical, Syntactic, Semantic &amp; Organizational tiers cleanly (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Contrast Syntactic vs. Semantic Interoperability using W3C WoT Thing Descriptions, OMA LwM2M/IPSO, oneM2M, and Matter.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Compare structural brackets (JSON/XML/CBOR) vs. shared meaning/units (3M), Explain W3C WoT JSON-LD Thing Descriptions, IPSO numeric Object IDs (<code>3303</code>), and Matter smart-home IPv6 unity (5M), Illustrate with <code>E6.1</code> hospital clash fix (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M): Explain ZigBee (IEEE 802.15.4) network roles (Coordinator, Router, End Device) and self-healing Mesh routing mechanics.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Explain 2.4 GHz 250 kbps 802.15.4 foundation (2M), Define Coordinator, mains-powered Router, and sleeping End Device roles cleanly (5M), Contrast ZigBee mesh fault recovery against single-hop BLE/Wi-Fi Star bottlenecks (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M): Explain BLE GAP Advertising channels (37, 38, 39) vs. GATT Profiles/Services/Characteristics in wearable IoT links.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Describe fast connectionless beacon broadcasts on channels 37/38/39 avoiding Wi-Fi overlap (4M), Detail GATT Server/Client tree hierarchy of Profiles &rarr; Services &rarr; Characteristics (4M), Compare against classic Bluetooth audio power draw (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M &mdash; Scenario Design): Design an end-to-end communication + data protocol architecture for a smart vineyard spanning 12 km of hilly terrain.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Choose solar LoRaWAN gateways + Class-A sub-GHz SF10/SF12 nodes for 12 km range (4M), Select CoAP/binary compact uplinks to gateway + MQTT over 4G TLS onto cloud rules (4M), Enforce Semantic JSON-LD unit tags across dashboards (2M).</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 10: UNIT 3 INTERACTIVE QUIZ (33 QUESTIONS)
+               ============================================================== -->
+          <section class="quiz-card" id="part-10">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 10: Unit 3 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 concept questions + 8 step-by-step numericals = 33 questions (revealed when clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-iot-unit-3">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:58ch; margin:0 auto 1rem;">
+                Check understanding of IoT Networking, 6LoWPAN, Smart Gateways, BLE/Wi-Fi/ZigBee/LoRa/NFC, MQTT/AMQP/CoAP/XMPP, M2M vs. IoT, and Semantic Interoperability!
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 3 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 0. Dynamic Branch Breadcrumb & Switcher Tabs (?branch=it | aids | cse) */
+      const LABELS = {
+        it: "IT (Information Technology)",
+        aids: "AIDS (AI & Data Science)",
+        cse: "CSE (Computer Science)"
+      };
+      const params = new URLSearchParams(window.location.search);
+      const rawKey = (params.get("branch") || "it").toLowerCase();
+      const safeKey = LABELS[rawKey] ? rawKey : "it";
+
+      const homeTop = document.getElementById("homeTopBtn");
+      const branchCrumb = document.getElementById("branchCrumb");
+      const subjCrumb = document.getElementById("subjCrumb");
+      const u1Tab = document.getElementById("u1Tab");
+      const u2Tab = document.getElementById("u2Tab");
+      const u3Tab = document.getElementById("u3Tab");
+      const hubTab = document.getElementById("hubTab");
+      const u1Ref = document.getElementById("u1RefLink");
+      const u2Ref = document.getElementById("u2RefLink");
+      const u1p1 = document.getElementById("u1p1Link");
+      const u1p6 = document.getElementById("u1p6Link");
+      const u2Ref2 = document.getElementById("u2Ref2Link");
+
+      if (homeTop) homeTop.href = `../../index.html#branch/${safeKey}`;
+      if (branchCrumb) {
+        branchCrumb.textContent = LABELS[safeKey];
+        branchCrumb.href = `../../index.html#branch/${safeKey}`;
+      }
+      if (subjCrumb) subjCrumb.href = `index.html?branch=${safeKey}`;
+      if (u1Tab) u1Tab.href = `unit-1.html?branch=${safeKey}`;
+      if (u2Tab) u2Tab.href = `unit-2.html?branch=${safeKey}`;
+      if (u3Tab) u3Tab.href = `unit-3.html?branch=${safeKey}`;
+      if (hubTab) hubTab.href = `index.html?branch=${safeKey}`;
+      if (u1Ref) u1Ref.href = `unit-1.html?branch=${safeKey}`;
+      if (u2Ref) u2Ref.href = `unit-2.html?branch=${safeKey}`;
+      if (u1p1) u1p1.href = `unit-1.html?branch=${safeKey}#part-1`;
+      if (u1p6) u1p6.href = `unit-1.html?branch=${safeKey}#part-6`;
+      if (u2Ref2) u2Ref2.href = `unit-2.html?branch=${safeKey}#part-3`;
+
+      /* 1. Theme Sync & Collapsible Desktop / Mobile Sidebar */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      const sidebar = document.getElementById("sidebar");
+      const menuBtn = document.getElementById("menuBtn");
+
+      function setTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        if (themeBtn) themeBtn.textContent = mode === "dark" ? "\u2600\uFE0F Light" : "\uD83C\uDF19 Dark";
+        try { localStorage.setItem("cns_theme", mode); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem("cns_theme");
+        if (saved === "light" || saved === "dark") setTheme(saved);
+        else setTheme("dark");
+      } catch (_) {
+        setTheme("dark");
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+      }
+
+      function syncMenuButton() {
+        if (!menuBtn || !sidebar) return;
+        const isMobile = window.innerWidth <= 920;
+        if (isMobile) {
+          const open = sidebar.classList.contains("open");
+          menuBtn.textContent = open ? "\u2715 Close" : "\u2630 Parts";
+          menuBtn.setAttribute("aria-expanded", String(open));
+        } else {
+          const collapsed = document.body.classList.contains("sidebar-collapsed");
+          menuBtn.textContent = collapsed ? "\u2630 Show Panel" : "\u2715 Hide Panel";
+          menuBtn.setAttribute("aria-expanded", String(!collapsed));
+        }
+      }
+
+      try {
+        if (window.innerWidth > 920 && localStorage.getItem("site_sidebar") === "collapsed") {
+          document.body.classList.add("sidebar-collapsed");
+        }
+      } catch (_) {}
+      syncMenuButton();
+
+      if (menuBtn && sidebar) {
+        menuBtn.addEventListener("click", () => {
+          if (window.innerWidth <= 920) {
+            sidebar.classList.toggle("open");
+          } else {
+            document.body.classList.toggle("sidebar-collapsed");
+            try {
+              localStorage.setItem(
+                "site_sidebar",
+                document.body.classList.contains("sidebar-collapsed") ? "collapsed" : "expanded"
+              );
+            } catch (_) {}
+          }
+          syncMenuButton();
+        });
+
+        sidebar.addEventListener("click", (e) => {
+          if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
+            sidebar.classList.remove("open");
+            syncMenuButton();
+          }
+        });
+
+        window.addEventListener("resize", syncMenuButton);
+      }
+
+      /* 2. Active Scroll-Spy */
+      const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+      const targets = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                const match = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
+                if (match) match.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+
+      /* 3. Topic Progress Sync (iot_u3_done) */
+      const checks = Array.from(document.querySelectorAll(".topic-check"));
+      const bar = document.getElementById("unitProgressBar");
+      const label = document.getElementById("unitProgressLabel");
+      let doneMap = {};
+      try { doneMap = JSON.parse(localStorage.getItem("iot_u3_done") || "{}"); } catch (_) {}
+
+      function refreshProgress() {
+        const doneCount = checks.filter((c) => c.checked).length;
+        if (bar) bar.style.width = `${(doneCount / Math.max(checks.length, 1)) * 100}%`;
+        if (label) label.textContent = `${doneCount} / ${checks.length} Core Topics Completed`;
+      }
+
+      checks.forEach((c) => {
+        c.checked = Boolean(doneMap[c.dataset.topic]);
+        c.addEventListener("change", () => {
+          doneMap[c.dataset.topic] = c.checked;
+          try { localStorage.setItem("iot_u3_done", JSON.stringify(doneMap)); } catch (_) {}
+          refreshProgress();
+        });
+      });
+      refreshProgress();
+    })();
+  </script>
+  <script src="assets/unit3-interactive.js"></script>
+</body>
+</html>
