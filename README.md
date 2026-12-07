@@ -72,11 +72,13 @@ final_year_BE/
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
-    └── iot/                          # Internet of Things (IT & AIDS Branches — Unit 1 Live)
+    └── iot/                          # Internet of Things (IT & AIDS Branches — Units 1–2 Live)
         ├── index.html                # IoT Subject Hub (Dynamic IT / AIDS Breadcrumbs & Progress)
         ├── unit-1.html               # Unit 1: Intro, Architecture, Design Principles, Applications, Sensing & WSN
+        ├── unit-2.html               # Unit 2: Motion/Environmental/Chemical/Physical/Perception Sensors & Actuators
         ├── assets/
-        │   └── unit1-interactive.js  # Practice Reveal & 33-Q Quiz
+        │   ├── unit1-interactive.js  # Practice Reveal & 33-Q Quiz
+        │   └── unit2-interactive.js  # Practice Reveal & 33-Q Quiz
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
@@ -89,12 +91,12 @@ Home (index.html)
   │     │     ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     │     ├── DSA (subjects/dsa/index.html) — Data Science & Analytics (Units 1–5 Complete)
   │     │     ├── CC (subjects/cc/index.html) — Cloud Computing (Units 1–5 Complete)
-  │     │     └── IoT (subjects/iot/index.html) — Internet of Things (Unit 1 Live)
+  │     │     └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–2 Live)
   │     ├── CSE (Computer Science & Engineering)
   │     │     └── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
   │     └── AIDS (Artificial Intelligence & Data Science)
   │           ├── CNS (subjects/cns/index.html) — Units 1–5 + Complete Revision Summary
-  │           └── IoT (subjects/iot/index.html) — Internet of Things (Unit 1 Live)
+  │           └── IoT (subjects/iot/index.html) — Internet of Things (Units 1–2 Live)
   └── Interview
         ├── Web Development (interview/web-dev.html) — Deep Architectural Interview Prep
         └── SQL & DBMS (interview/sql-dbms.html) — Deep DBMS Internals & Solved SQL Prep
@@ -105,7 +107,7 @@ Home (index.html)
 ## Tech Stack
 
 - **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive reveal/copy/quiz engines powered by `subjects/cns/assets/*-interactive.js`, `subjects/dsa/assets/*-interactive.js`, `subjects/cc/assets/*-interactive.js`, `subjects/iot/assets/*-interactive.js`, `interview/assets/webdev-interactive.js`, and `interview/assets/sqldbms-interactive.js`).
-- Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar` persisted across all 20 unit, summary, and interview pages) via `localStorage`, plus Print/PDF-ready stylesheets.
+- Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar` persisted across all 21 unit, summary, and interview pages) via `localStorage`, plus Print/PDF-ready stylesheets.
 
 ---
 
@@ -194,6 +196,15 @@ Home (index.html)
   - **Part 5:** Sensing & Actuation — Transducers, Active/Passive & Analog/Digital Sensors, Accuracy vs. Precision, Actuators & Drivers, Nyquist Sampling & 10-bit vs. 12-bit ADC Numerical (`4.88 mV` vs. `0.81 mV`, `E5.1` + `Fig 5.1` SVG).
   - **Part 6:** IoT vs. Wireless Sensor Networks (WSN) — Multi-hop Local Sink vs. Bidirectional Global IP Cloud, 9-Axis Comparison Matrix & Forest WSN vs. City Grid Case (`E6.1` + `Fig 6.1` SVG).
   - **Parts 7–10:** Printable Cheat Sheet (6 cards), 6 Verified Reveal Practice Problems (`P1–P6`), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 1 Quiz (33 Questions)"`.
+- **Unit 2 (`subjects/iot/unit-2.html` + `assets/unit2-interactive.js`):**
+  - **Part 0:** Prerequisite Refresher (linking Unit 1 transducers, ADC bit quantization, Nyquist rate & GPIO driver + flyback rules).
+  - **Part 1:** Motion Sensors — GPS/GNSS, indoor UWB/BLE, MEMS Accelerometer tilt, Magnetometer azimuth, Gyroscope drift & 9-DOF IMU Complementary Fusion Numerical (`30.00°`, `13.02°`, `30.0°` drift, `E1.1` + `Fig 1.1` SVG).
+  - **Part 2:** Environmental Sensors — NTC, PT100 RTD, Type-K Thermocouple, LM35/DS18B20, Capacitive `%RH` Humidity & MEMS Barometer + PT100 (`130.8 Ω`) & Altitude (`400 m`) Numerical (`E2.1` + `Fig 2.1` SVG).
+  - **Part 3:** Chemical Sensors — Water Quality (`pH`, `TDS/EC`, `Turbidity NTU`, `DO`) & Gas Detection (`MQ MOS`, `Electrochemical`, `NDIR`) + Divider & Heater Drain Numerical (`R_0=40k`, `R_s=2.5k`, `12.5 hrs`, `pH 4 = +177.48 mV`, `E3.1` + `Fig 3.1` SVG).
+  - **Part 4:** Physical Sensors — Proximity (`Ultrasonic`, `Inductive`, `Capacitive`, `Laser ToF`), Smoke (`Photoelectric` vs. `Ionization`), Water Level & Reed Switches + Ultrasonic Tank Volume Numerical (`85 cm` gap, `115 cm / 57.5%`, `2,300 L`, `E4.1` + `Fig 4.1` SVG).
+  - **Part 5:** Perception Sensors — Optical (`LDR`, `Photodiode/BH1750`, `CMOS`), Infrared (`PIR Fresnel`, `38 kHz Active IR`, `Thermopile`) & Auditory Microphones + LDR Dusk/Noon Divider Numerical (`1.00 V` vs. `3.00 V`, `E5.1` + `Fig 5.1` SVG).
+  - **Part 6:** IoT Actuators — DC Motor + H-Bridge, Servo `50 Hz PWM`, Stepper Microstepping, Linear Lead-Screw Actuator, Relays (`EMR COM/NO/NC` vs. `SSR`) & Solenoids + Flyback Diode Math (`400` pulses/90°, `7.5%` duty, `7.20 V`, `E6.1` + `Fig 6.1` SVG).
+  - **Parts 7–10:** Printable Cheat Sheet (6 cards), 6 Verified Reveal Practice Problems (`P1–P6`), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 2 Quiz (33 Questions)"`.
 
 ### Data Science & Analytics — IT Branch (`subjects/dsa/`)
 - **Subject Hub (`subjects/dsa/index.html`):** Registered strictly under the **IT** branch in `index.html`.

@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Unit 2 — Sensors (Motion, Environmental, Chemical, Physical, Perception) &amp; Actuators</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #1d4ed8;
+      --accent-bg: rgba(29, 78, 216, 0.06);
+      --accent-border: rgba(29, 78, 216, 0.25);
+
+      --hero: #0f172a;
+      --sidebar-w: 284px;
+      --topbar-h: 56px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+
+      --accent: #60a5fa;
+      --accent-bg: rgba(96, 165, 250, 0.08);
+      --accent-border: rgba(96, 165, 250, 0.28);
+
+      --hero: #020617;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 20px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 0.55rem; line-height: 1.32; color: var(--text); }
+    p { margin: 0 0 0.85rem; color: var(--text-soft); }
+    ul, ol { margin: 0.35rem 0 1rem; padding-left: 1.45rem; color: var(--text-soft); }
+    li { margin-bottom: 0.44rem; }
+    li strong { color: var(--text); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--subtle);
+      color: var(--text);
+      padding: 0.1rem 0.36rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .metric-block {
+      font-family: var(--mono);
+      font-size: 0.91rem;
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      padding: 0.82rem 1.05rem;
+      border-radius: 7px;
+      margin: 0.75rem 0 1rem;
+      line-height: 1.75;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.25rem;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.56rem 0.76rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .table-scroll { overflow-x: auto; margin-bottom: 0.75rem; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      background: var(--subtle);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.82rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    [data-theme="dark"] .btn-primary { color: #0b1120; }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .menu-btn { display: inline-flex; }
+
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: var(--topbar-h);
+      bottom: 0;
+      left: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.9rem 2rem;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-group-title {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0.6rem 0.5rem 0.4rem;
+    }
+
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.4rem 0.62rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      margin-bottom: 0.14rem;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover { background: var(--subtle); color: var(--accent); }
+    .nav-link.active { background: var(--accent-bg); color: var(--accent); font-weight: 700; border-left-color: var(--accent); }
+    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.4rem; }
+
+    .content { flex: 1; margin-left: var(--sidebar-w); padding: 1.8rem 2rem 4.5rem; min-width: 0; transition: margin-left 0.22s ease; }
+    .container { max-width: 890px; margin: 0 auto; transition: max-width 0.22s ease; }
+
+    .crumb-bar {
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .unit-super-heading {
+      background: var(--hero);
+      color: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.75rem 1.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .unit-label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .unit-super-heading h1 { color: #ffffff; font-size: clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom: 0.45rem; }
+    .unit-super-heading p { color: rgba(248, 250, 252, 0.88); margin-bottom: 1rem; font-size: 0.94rem; }
+
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .jump-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .jump-chip:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .topic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.65rem 1.8rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .topic-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      padding-bottom: 0.72rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-meta { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .marks-note {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+    }
+
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .done-toggle input { accent-color: var(--accent); cursor: pointer; }
+
+    .topic h3 { font-size: 1.08rem; margin-top: 1.4rem; margin-bottom: 0.48rem; color: var(--text); }
+    .topic h4 { font-size: 0.96rem; margin-top: 1rem; margin-bottom: 0.34rem; color: var(--accent); }
+
+    .diagram {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      margin: 0.95rem 0 1.2rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram svg {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 0.35rem;
+    }
+
+    .diagram-caption { font-size: 0.82rem; color: var(--muted); margin-top: 0.42rem; font-weight: 600; }
+
+    details.solved-box {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 0.95rem 1.15rem;
+      margin: 1rem 0 1.15rem;
+    }
+
+    details.solved-box summary.solved-head {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 0.96rem;
+      cursor: pointer;
+      list-style-position: inside;
+      margin-bottom: 0.45rem;
+    }
+
+    .step {
+      margin: 0.45rem 0 0.7rem;
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--border-strong);
+      line-height: 1.76;
+    }
+
+    .step-line { display: block; margin: 0.22rem 0; }
+
+    .final-ans {
+      margin-top: 0.7rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.72;
+    }
+
+    .exam-notes {
+      margin-top: 1.1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.93rem;
+      color: var(--text-soft);
+    }
+
+    .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; margin-top: 0.8rem; }
+    .cheat-card { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.95rem 1.05rem; font-size: 0.89rem; }
+    .cheat-card h4 { margin-top: 0; font-size: 0.95rem; color: var(--accent); }
+
+    .practice-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 1rem 1.15rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .practice-ans { display: none; margin-top: 0.7rem; padding: 0.75rem 0.9rem; background: var(--subtle); border: 1px solid var(--border-strong); border-left: 3px solid var(--accent); border-radius: 7px; font-size: 0.92rem; }
+    .practice-ans.is-revealed { display: block; }
+
+    details.scaffold-card { border: 1px solid var(--border-strong); border-radius: 9px; padding: 0.95rem 1.15rem; margin-bottom: 0.78rem; background: var(--bg); }
+    details.scaffold-card summary { font-weight: 700; color: var(--text); cursor: pointer; font-size: 0.96rem; }
+    .scaffold-list { margin: 0.6rem 0 0; padding-left: 1.35rem; font-size: 0.92rem; }
+
+    .quiz-card { background: var(--surface); border: 1px solid var(--accent-border); border-radius: 12px; padding: 1.6rem 1.75rem; margin-top: 1.8rem; }
+    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.8rem; margin-bottom: 1.15rem; border-bottom: 1px solid var(--border); }
+    .score-badge { font-family: var(--mono); font-weight: 800; font-size: 0.86rem; padding: 0.32rem 0.75rem; border-radius: 999px; background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+    .quiz-start-panel { text-align: center; padding: 1.85rem 1.2rem; background: var(--bg); border: 1px dashed var(--border-strong); border-radius: 10px; }
+    .is-hidden { display: none !important; }
+    .q-block { border: 1px solid var(--border); border-radius: 8px; padding: 0.95rem 1.05rem; margin-bottom: 0.9rem; background: var(--bg); }
+    .q-block.is-right { border-left: 4px solid var(--accent); background: var(--accent-bg); }
+    .q-block.is-wrong { border-left: 4px solid #64748b; }
+    .q-text { font-weight: 700; margin-bottom: 0.6rem; color: var(--text); }
+    .q-opts { display: flex; flex-direction: column; gap: 0.38rem; }
+    .q-opt { display: flex; align-items: flex-start; gap: 0.52rem; padding: 0.45rem 0.68rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+    .q-opt:hover { border-color: var(--accent); }
+    .q-opt input { margin-top: 0.25rem; accent-color: var(--accent); }
+    .q-input { width: 230px; max-width: 100%; padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 0.95rem; }
+    .q-hint { margin-top: 0.48rem; padding: 0.48rem 0.72rem; border-radius: 6px; background: var(--subtle); border: 1px solid var(--border-strong); font-size: 0.86rem; display: none; }
+    .q-hint.show { display: block; }
+    .q-feedback { margin-top: 0.6rem; padding: 0.55rem 0.78rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 0.89rem; display: none; }
+    .q-feedback.show { display: block; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.1rem; }
+
+    .progress-bar-wrap { background: var(--subtle); border: 1px solid var(--border-strong); border-radius: 999px; height: 10px; overflow: hidden; margin-top: 0.4rem; }
+    .progress-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
+
+    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+
+    body.sidebar-collapsed .sidebar { transform: translateX(-105%); }
+    body.sidebar-collapsed .content { margin-left: 0; }
+    body.sidebar-collapsed .container { max-width: 1040px; }
+
+    @media (max-width: 920px) {
+      .menu-btn { display: inline-flex; }
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); }
+      .content { margin-left: 0 !important; padding: 1.2rem 1rem 4rem; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .back-top, .quiz-actions, .quick-jump, .crumb-bar, .quiz-start-panel, .done-toggle { display: none !important; }
+      .content { margin-left: 0 !important; padding: 0; }
+      .container { max-width: 100%; }
+      .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topic, details.solved-box, .quiz-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">&#9776; Parts</button>
+      <a id="homeTopBtn" href="../../index.html#branch/it" class="btn">&larr; Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">IoT</span>
+        <span>Internet of Things (IT &amp; AI)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 2 Table of Contents">
+      <div class="nav-group-title">Unit 2 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 2 Overview &amp; Roadmap</a></li>
+        <li><a class="nav-link" href="#part-0">Part 0: Prerequisite Refresher</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: Motion Sensors</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: Environmental Sensors</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: Chemical Sensors</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: Physical Sensors</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: Perception Sensors</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: IoT Actuators</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Printable Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: Practice Problems (6)</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: 10-Mark Exam Bank (16 Qs)</a></li>
+        <li><a class="nav-link" href="#part-10">Part 10: Unit 2 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--accent); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>&rsaquo;</span>
+            <a id="branchCrumb" href="../../index.html#branch/it" style="color:var(--accent); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>&rsaquo;</span>
+            <a id="subjCrumb" href="index.html?branch=it" style="color:var(--accent); text-decoration:none; font-weight:600;">Internet of Things</a>
+            <span>&rsaquo;</span>
+            <strong style="color:var(--text);">Unit 2</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" id="u1Tab" href="unit-1.html?branch=it">U1: Basics &amp; WSN</a>
+            <a class="btn btn-primary" id="u2Tab" href="unit-2.html?branch=it">U2: Sensors &amp; Actuators</a>
+            <a class="btn" id="hubTab" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="unit-2">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 2 &bull; IoT SENSOR TAXONOMY &amp; ACTUATOR SYSTEMS</span>
+            <h1>IoT Sensors (Motion, Environmental, Chemical, Physical, Perception) &amp; Actuators</h1>
+            <p>
+              <strong>Unit 2 Syllabus:</strong> IoT sensors &ndash; motion (location, acceleration, direction and orientation), environmental (temperature, humidity, pressure), chemical (water quality and gas), physical (proximity, smoke, water level, reed switch) and perception (optical, infrared, auditory) sensors. IoT Actuators &ndash; Motors (Servo, Stepper, DC, Linear), Relays, Solenoids.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-0">P0: Recap</a>
+              <a class="jump-chip" href="#part-1">P1: Motion</a>
+              <a class="jump-chip" href="#part-2">P2: Environmental</a>
+              <a class="jump-chip" href="#part-3">P3: Chemical</a>
+              <a class="jump-chip" href="#part-4">P4: Physical</a>
+              <a class="jump-chip" href="#part-5">P5: Perception</a>
+              <a class="jump-chip" href="#part-6">P6: Actuators</a>
+              <a class="jump-chip" href="#part-7">P7: Cheat Sheet</a>
+              <a class="jump-chip" href="#part-8">P8: Practice</a>
+              <a class="jump-chip" href="#part-9">P9: Exam Bank</a>
+              <a class="jump-chip" href="#part-10">P10: Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit 2 Overview, Syllabus Mapping &amp; Quantitative Metrics</span>
+              <div class="title-meta"><span class="marks-note">Complete Syllabus Map</span></div>
+            </div>
+
+            <div style="margin-bottom:1rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
+                <span>Unit 2 Reading Progress</span>
+                <span id="unitProgressLabel">0 / 6 Core Topics Completed</span>
+              </div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="unitProgressBar"></div></div>
+            </div>
+
+            <h3>Teaching Sequence &amp; Syllabus Alignment</h3>
+            <p>
+              Unit 2 zooms directly into the Perception and Actuation boundary introduced in Unit 1. It organizes real-world IoT input hardware into five clear engineering groups—Motion, Environmental, Chemical, Physical, and Perception sensors—explaining how each probe converts physical quantities into clean voltage or serial readings. It concludes with an applied hardware deep dive into all major IoT output actuators (DC, Servo, Stepper, Linear motors, Relays, and Solenoids) along with their safe power-driver circuits and timing calculations.
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Core Subject Matter</th><th>Exact Syllabus Mapping</th><th>Worked Items</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 0</strong></td><td>Recap of Transducers, ADC Bits &amp; GPIO Driver Protection</td><td>Prerequisite refresher from Unit 1</td><td>&mdash;</td></tr>
+                  <tr><td><strong>Part 1</strong></td><td>GPS/GNSS, BLE/UWB Location, MEMS Accelerometers, Magnetometers, Gyroscopes &amp; IMU Fusion</td><td>Motion sensors (location, acceleration, direction &amp; orientation)</td><td><code>E1.1</code></td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>NTC, PT100 RTD, Thermocouples, LM35/DS18B20, %RH Humidity &amp; Barometric Pressure</td><td>Environmental sensors (temperature, humidity, pressure)</td><td><code>E2.1</code></td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>pH, TDS/EC, Turbidity, Dissolved Oxygen Water Probes &amp; MQ/Electrochemical/NDIR Gas Cells</td><td>Chemical sensors (water quality and gas)</td><td><code>E3.1</code></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Ultrasonic/Inductive/Capacitive/ToF Proximity, Smoke, Water Level &amp; Magnetic Reed Switches</td><td>Physical sensors (proximity, smoke, water level, reed switch)</td><td><code>E4.1</code></td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Optical (LDR, Photodiode, Lux, CMOS), Infrared (PIR, 38 kHz, IR Temp) &amp; Auditory Microphones</td><td>Perception sensors (optical, infrared, auditory)</td><td><code>E5.1</code></td></tr>
+                  <tr><td><strong>Part 6</strong></td><td>Motors (Servo, Stepper, DC + H-Bridge, Linear Lead-Screw), Relays (EMR/SSR) &amp; Solenoids</td><td>IoT Actuators &ndash; Motors, Relays, Solenoids</td><td><code>E6.1</code></td></tr>
+                  <tr><td><strong>Parts 7&ndash;10</strong></td><td>Printable Cheat Sheet, 6 Practice Problems, 16 Ten-Mark Exam Scaffolds &amp; 33-Q Quiz</td><td>Revision &amp; Assessment</td><td><code>P1&ndash;P6</code>, <code>Q1&ndash;Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Standard Quantitative Formulas Used Across Unit 2</h3>
+            <div class="metric-block">
+              IMU Complementary Fusion: Angle = &alpha; &times; (Prev_Angle + Gyro_Rate &times; &Delta;t) + (1 &minus; &alpha;) &times; Accel_Tilt_Angle<br />
+              RTD Resistance: R(T) = R_0 &times; (1 + &alpha; &times; T) &nbsp;|&nbsp; Linear Barometric Altitude: h &approx; (P_sea &minus; P_measured) &divide; 0.12 hPa/m<br />
+              MQ Gas Divider Sensor Resistance: R_s = R_L &times; (V_c &minus; V_out) &divide; V_out &nbsp;|&nbsp; Ultrasonic Distance: d = (v_sound &times; RTT) &divide; 2<br />
+              LDR Voltage Divider: V_out = V_in &times; R_fixed &divide; (R_LDR + R_fixed) &nbsp;|&nbsp; Stepper Total Pulses/Rev = (360&deg; &divide; Step_Angle) &times; Microstep_Factor
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 0: PREREQUISITE REFRESHER
+               ============================================================== -->
+          <article class="topic" id="part-0">
+            <div class="topic-title">
+              <span>Part 0: Prerequisite Refresher (From Unit 1)</span>
+              <div class="title-meta"><span class="marks-note">Quick Hardware Bridge</span></div>
+            </div>
+
+            <ul>
+              <li><strong>Concepts Carried Forward from <a id="u1RefLink" href="unit-1.html?branch=it" style="color:var(--accent); font-weight:700; text-decoration:none;">Unit 1</a>:</strong>
+                <ul>
+                  <li><strong>Sensor Classification (<a id="u1p5Link" href="unit-1.html?branch=it#part-5" style="color:var(--accent); text-decoration:none;">Unit 1 Part 5</a>):</strong> <em>Passive sensors</em> generate signals from measured energy without emitter power (photodiodes, thermocouples), whereas <em>Active sensors</em> emit pulses and measure reflections (ultrasonic sonar, LiDAR). <em>Analog sensors</em> require ADC voltage reading; <em>Digital sensors</em> report numbers directly over <code>I2C</code>, <code>SPI</code>, or <code>1-Wire</code>.</li>
+                  <li><strong>ADC Resolution &amp; Sampling:</strong> Increasing bits from 10-bit (1,024 steps) to 12-bit (4,096 steps) gives 4&times; finer voltage resolution, while Nyquist sampling (<code>f_s &ge; 2 &times; f_max</code>) avoids aliasing on fast vibration and audio probes.</li>
+                  <li><strong>GPIO Driver &amp; Flyback Rule:</strong> Microcontroller GPIO pins source only <code>~12&ndash;40 mA</code> safely. Every heavy DC motor, solenoid, or relay coil in Part 6 needs a transistor/MOSFET driver plus a reverse <strong>flyback diode</strong> to absorb magnetic turn-off voltage spikes.</li>
+                </ul>
+              </li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: MOTION SENSORS
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: Motion Sensors &mdash; Location, Acceleration, Direction &amp; Orientation</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p1" /> Mark Done</label>
+                <span class="marks-note">10 Marks Weightage</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions &amp; Physical Mechanisms</h3>
+            <p>
+              <strong>Motion &amp; Inertial Sensors:</strong> Motion sensors detect changes in physical position, velocity, tilt, vibration, or rotational turn across 3D space. In IoT systems, engineers combine external <strong>location receivers</strong> (such as satellite <code>GPS</code> or indoor radio beacons) with tiny silicon <strong>Micro-Electro-Mechanical Systems (MEMS)</strong> chips sitting directly on the circuit board. Three core MEMS inertial sensors—<strong>Accelerometers</strong> (linear force &amp; gravity tilt), <strong>Magnetometers</strong> (compass heading), and <strong>Gyroscopes</strong> (angular rotation rate)—are frequently packed together inside a single 6-DOF or 9-DOF <strong>Inertial Measurement Unit (IMU)</strong> so drones, fitness bands, and self-balancing robots track orientation smoothly without losing accuracy.
+            </p>
+
+            <h3>1. Breakdown of Motion Sensor Families</h3>
+            <ul>
+              <li><strong>Location Sensors (<code>GPS/GNSS</code>, <code>Wi-Fi RTT</code>, <code>BLE Beacons</code>, <code>UWB</code>):</strong>
+                <ul>
+                  <li><strong>GPS / GNSS Receivers (e.g., NEO-6M):</strong> Measure exact nanosecond travel delays of radio timestamps broadcast from satellites orbiting Earth. Locking onto at least <strong>4 satellites</strong> computes Latitude, Longitude, Altitude, and receiver clock offset via 3D <strong>trilateration</strong>, formatted into standard text lines like NMEA <code>$GPGGA</code>. Signals weaken inside concrete roofs, prompting <strong>A-GPS</strong> (cellular-assisted faster startup).</li>
+                  <li><strong>Indoor Localization (No Sky View):</strong> Warehouses and hospitals use <strong>BLE Beacons</strong> (Received Signal Strength RSSI / Angle of Arrival), <strong>Wi-Fi RTT</strong>, or <strong>Ultra-Wideband (UWB)</strong> time-of-flight pulses reaching <code>10&ndash;30 cm</code> indoor accuracy.</li>
+                </ul>
+              </li>
+              <li><strong>Acceleration Sensors (<code>MEMS Accelerometer</code> — ADXL345, MPU-6050):</strong> Contain a microscopic spring-suspended silicon mass moving between fixed capacitor plates along <code>X</code>, <code>Y</code>, and <code>Z</code> axes. Linear acceleration or Earth's gravity pushes the proof mass, shifting capacitance proportional to force (<code>g</code>, where <code>1g = 9.81 m/s&sup2;</code>). When resting flat on a table, the Z-axis reads <code>+1g</code> upward normal reaction, enabling tilt computation via inverse trigonometry.</li>
+              <li><strong>Direction Sensors (<code>Magnetometer / Digital Compass</code> — HMC5883L):</strong> Detect Earth's weak ambient magnetic field (<code>~25&ndash;65 &mu;T</code>) along X/Y/Z axes using Anisotropic Magnetoresistive (AMR) or Hall-Effect bridges, calculating true horizontal compass azimuth (<code>0&deg;&ndash;360&deg;</code>). Local steel cabinets and nearby motor magnets bend readings (<strong>hard-iron &amp; soft-iron distortion</strong>), requiring figure-8 calibration and geographic magnetic declination offsets.</li>
+              <li><strong>Orientation &amp; Angular Velocity (<code>MEMS Gyroscope</code> &amp; Sensor Fusion):</strong> Measure rate of rotation in degrees per second (<code>dps</code>) around <strong>Roll</strong> (X), <strong>Pitch</strong> (Y), and <strong>Yaw</strong> (Z) axes by sensing tiny <strong>Coriolis deflections</strong> on vibrating micro-resonators. Gyroscopes track fast turns cleanly and ignore linear bumps, yet summing tiny bias errors over minutes causes growing <strong>gyro drift</strong>; fusing gyro data with long-term gravity/compass references via a <strong>Complementary or Kalman Filter</strong> keeps angles steady permanently.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 218" width="760" height="218" role="img" aria-label="Motion Sensor Suite: Satellite GPS Trilateration, 3-Axis MEMS Capacitive Accelerometer, and 9-DOF IMU Fusion Axes">
+                <defs><marker id="arU2_1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="218" fill="#ffffff"/>
+
+                <rect x="16" y="18" width="222" height="182" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="127" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">A. Location (GPS Trilateration)</text>
+                <circle cx="95" cy="96" r="38" fill="none" stroke="#64748b" stroke-dasharray="4 2"/>
+                <circle cx="158" cy="96" r="38" fill="none" stroke="#64748b" stroke-dasharray="4 2"/>
+                <circle cx="127" cy="142" r="38" fill="none" stroke="#1d4ed8" stroke-dasharray="4 2"/>
+                <circle cx="127" cy="108" r="5" fill="#1d4ed8"/>
+                <text x="127" y="191" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">4 Satellites Fix X, Y, Z &amp; Clock Bias</text>
+
+                <rect x="256" y="18" width="234" height="182" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="373" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1d4ed8">B. MEMS Proof-Mass Accelerometer</text>
+                <rect x="284" y="64" width="16" height="90" rx="2" fill="#334155"/>
+                <polyline points="300,108 312,98 324,118 336,108" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+                <rect x="336" y="74" width="68" height="68" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="370" y="104" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8">Seismic Mass</text>
+                <text x="370" y="119" text-anchor="middle" font-size="7.5" fill="#475569">Shifted Gap = dC</text>
+                <rect x="418" y="64" width="44" height="90" rx="4" fill="#ffffff" stroke="#475569"/>
+                <text x="440" y="106" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Fixed</text>
+                <text x="440" y="119" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Plates</text>
+                <text x="373" y="191" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">Detects Dynamic Shocks &amp; Static 1g Tilt</text>
+
+                <rect x="508" y="18" width="236" height="182" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="626" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">C. 9-DOF IMU Sensor Fusion</text>
+                <rect x="524" y="54" width="204" height="32" rx="4" fill="#ffffff" stroke="#334155"/>
+                <text x="626" y="74" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">Accel (Tilt Reference, Noisy Short-Term)</text>
+                <rect x="524" y="92" width="204" height="32" rx="4" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="626" y="112" text-anchor="middle" font-size="8.4" font-weight="700" fill="#1d4ed8">Gyro (Fast Roll/Pitch/Yaw, Slow Drift)</text>
+                <rect x="524" y="130" width="204" height="32" rx="4" fill="#ffffff" stroke="#334155"/>
+                <text x="626" y="150" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">Magnetometer (Heading 0&ndash;360 deg Yaw)</text>
+                <text x="626" y="191" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">Complementary / Kalman Fusion = Zero Drift</text>
+              </svg>
+              <div class="diagram-caption">Fig 1.1: Motion sensing architecture uniting satellite GPS positioning, MEMS capacitive acceleration, and 9-DOF IMU orientation fusion.</div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Motion Sensor Type</th><th>Physical Principle</th><th>Key Measured Output</th><th>Example Chip</th><th>Main Field Limitation</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>GPS / GNSS</strong></td><td>Satellite radio Time-of-Flight trilateration</td><td>Lat / Lon / Alt (<code>$GPGGA</code>)</td><td>u-blox NEO-6M</td><td>Blocked indoors &amp; heavy battery power during lock</td></tr>
+                  <tr><td><strong>Accelerometer</strong></td><td>Capacitive shift of micro-spring mass</td><td>Linear acceleration (<code>g</code>) &amp; tilt</td><td>ADXL345 / MPU-6050</td><td>Sensitive to high-frequency mechanical vibration noise</td></tr>
+                  <tr><td><strong>Magnetometer</strong></td><td>Anisotropic magnetoresistance / Hall field</td><td>Magnetic vector (<code>&mu;T</code>) &amp; Azimuth</td><td>HMC5883L / QMC5883L</td><td>Distorted by nearby motors, batteries, or steel racks</td></tr>
+                  <tr><td><strong>Gyroscope</strong></td><td>Coriolis force on vibrating MEMS element</td><td>Angular turn speed (<code>deg/sec</code>)</td><td>MPU-6050 / ICM-20948</td><td>Bias accumulation creates long-term angle drift</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E1.1 — Accelerometer Tilt, Gyroscope Drift &amp; IMU Complementary Fusion</summary>
+              <p><strong>Given:</strong> (a) A stationary solar tracker tilts slightly so its 3-axis accelerometer measures normalized gravity components <code>a_x = 0.50g</code> and <code>a_z = 0.8660g</code>. (b) On a drone wing, previous roll angle is <code>10.0&deg;</code>, gyroscope turns at <code>150&deg;/sec</code> over time step <code>&Delta;t = 0.02 sec</code>, noisy accelerometer angle reads <code>14.0&deg;</code>, and complementary weight <code>&alpha; = 0.98</code>. (c) Separately, find how far an unfused gyroscope drifts over <code>60 seconds</code> if its bias error is <code>0.5&deg;/sec</code>.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Static Tilt Angle from Gravity:</strong> <code>Tilt = atan2(0.50, 0.8660) = 30.00&deg;</code> (confirming resultant <code>sqrt(0.50&sup2; + 0.8660&sup2;) = 1.00g</code>).</span>
+                <span class="step-line"><strong>Step 2 — Short-Term Gyroscope Update:</strong> <code>Gyro_Angle = 10.0 + (150 &times; 0.02) = 10.0 + 3.0 = 13.00&deg;</code>.</span>
+                <span class="step-line"><strong>Step 3 — Complementary Filter Fusion (<code>&alpha; = 0.98</code>):</strong> <code>Angle = (0.98 &times; 13.00) + (0.02 &times; 14.0) = 12.74 + 0.28 = 13.02&deg;</code>.</span>
+                <span class="step-line"><strong>Step 4 — Unfused Gyro Drift Check:</strong> <code>Error = 0.5&deg;/s &times; 60 s = 30.0&deg;</code> error in just one minute without fusion!</span>
+                <span class="step-line"><strong>Verification:</strong> Fused <code>13.02&deg;</code> follows fast smooth gyro rotation while nudging <code>2%</code> toward true gravity reference to cancel drift continuously.</span>
+              </div>
+              <div class="final-ans">Answer: Solar tilt = 30.00 deg; Fused drone roll = 13.02 deg; Unfused gyroscope drifts 30.0 deg in 60 seconds.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Distinguish clearly between <strong>Accelerometer</strong> (linear motion + static gravity tilt), <strong>Gyroscope</strong> (rotational velocity <code>deg/s</code>), and <strong>Magnetometer</strong> (Earth compass heading), and sketch <strong>Fig 1.1</strong>. A frequent conceptual confusion in exams is claiming GPS works well indoors or claiming an accelerometer alone tells true compass direction—always explain why 9-DOF sensor fusion combines all three inertials cleanly.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: ENVIRONMENTAL SENSORS
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: Environmental Sensors &mdash; Temperature, Humidity &amp; Pressure</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p2" /> Mark Done</label>
+                <span class="marks-note">High-Frequency Exam Table</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions &amp; Physical Sensing Laws</h3>
+            <p>
+              <strong>Environmental Sensors:</strong> Environmental sensors quantify ambient thermodynamic air and surface conditions—primarily <strong>temperature</strong> (thermal kinetic energy), <strong>relative humidity</strong> (ambient water vapor fraction), and <strong>atmospheric pressure</strong> (weight of the overlying air column). Selecting the proper sensor family requires matching harsh temperature ceilings, response lag, self-heating errors, condensation limits, and digital bus compatibility across consumer weather stations, cold-chain vaccine containers, greenhouse monitors, and <code>1,000&deg;C+</code> industrial kilns.
+            </p>
+
+            <h3>1. Temperature Sensor Families</h3>
+            <ul>
+              <li><strong>Thermistors (<code>NTC</code> / <code>PTC</code>):</strong> Ceramic semiconductor resistors exhibiting steep negative resistance drop as heat increases (<strong>NTC</strong>). Affordable and sensitive inside <code>-40&deg;C..+125&deg;C</code>; nonlinear curve solved using a resistor voltage divider plus the <strong>Beta / Steinhart-Hart equation</strong>.</li>
+              <li><strong>RTD (<code>PT100</code> / <code>PT1000</code> Resistance Temperature Detectors):</strong> High-purity platinum coil whose resistance climbs reliably and almost linearly with heat (<code>PT100 = 100 &Omega;</code> at <code>0&deg;C</code>, temperature coefficient <code>&alpha; = 0.00385 /&deg;C</code>) across wide <code>-200&deg;C..+850&deg;C</code> industrial ranges.</li>
+              <li><strong>Thermocouples (<code>Type K / Type J</code>):</strong> Junction of two dissimilar metals generating microvolt EMF proportional to temperature gradient (<strong>Seebeck Effect</strong>, <code>~41 &mu;V/&deg;C</code> for Type K). Handles extreme furnaces up to <code>+1,300&deg;C</code>; requires a <strong>Cold-Junction Compensation (CJC)</strong> chip (like MAX6675) to read accurately.</li>
+              <li><strong>Semiconductor IC Sensors (<code>LM35</code> / <code>DS18B20</code>):</strong> Linear analog calibrated ICs (<code>LM35</code> outputs <code>10 mV/&deg;C</code> directly without offset subtraction) or factory-trimmed digital probes (<code>DS18B20</code> addressable over single-wire <code>1-Wire</code> bus at <code>&plusmn;0.5&deg;C</code> accuracy).</li>
+            </ul>
+
+            <h3>2. Relative Humidity &amp; Barometric Pressure Sensors</h3>
+            <ul>
+              <li><strong>Relative Humidity (<code>%RH</code>) Sensors (<code>DHT11</code>, <code>DHT22</code>, <code>SHT31</code>, <code>BME280</code>):</strong> Place a porous moisture-absorbing polymer film inside a tiny capacitor (<strong>capacitive hygrometer</strong>) or resistive track. Rising humidity alters dielectric permittivity proportionally; sensors calibrate against ambient temperature because warm air holds far more vapor than cold air (<strong>Dew Point saturation risk</strong>). Note <code>DHT11</code> handles only <code>20&ndash;80% RH (&plusmn;5%)</code> slowly, while industrial <code>SHT31 / BME280</code> use fast precision <code>I2C</code> buses.</li>
+              <li><strong>Barometric / Atmospheric Pressure Sensors (<code>BMP280 / BME280</code>):</strong> Seal a vacuum micro-cavity behind a flexible silicon diaphragm bonded with piezoresistive strain gauges wired as a <strong>Wheatstone bridge</strong>. Outside air pressure flexes the silicon diaphragm, giving clean readings in hectopascals (<code>hPa</code> or <code>mbar</code>, standard sea level = <code>1013.25 hPa</code>). Because air thins steadily with elevation (dropping roughly <code>0.12 hPa per meter</code> near sea level), drones and watches convert pressure drops into <strong>vertical altitude changes</strong> within <code>&plusmn;1 m</code>.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 208" width="760" height="208" role="img" aria-label="Environmental Sensing Mechanisms: RTD Wheatstone Bridge, Capacitive Polymer Humidity, and Vacuum Cavity MEMS Barometer">
+                <rect x="0" y="0" width="760" height="208" fill="#ffffff"/>
+
+                <rect x="16" y="18" width="228" height="172" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="130" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">A. Temperature Families</text>
+                <rect x="30" y="52" width="200" height="34" rx="4" fill="#ffffff" stroke="#334155"/><text x="130" y="73" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">NTC / PT100 (Resistance vs T)</text>
+                <rect x="30" y="94" width="200" height="34" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="130" y="115" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1d4ed8">Type-K Thermocouple (1,300 C!)</text>
+                <rect x="30" y="136" width="200" height="34" rx="4" fill="#ffffff" stroke="#334155"/><text x="130" y="157" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">LM35 / DS18B20 (Smart Chip)</text>
+
+                <rect x="262" y="18" width="232" height="172" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="378" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1d4ed8">B. Capacitive Humidity (%RH)</text>
+                <rect x="298" y="64" width="160" height="12" rx="2" fill="#334155"/>
+                <text x="378" y="59" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">Porous Top Electrode (+Vapor In)</text>
+                <rect x="298" y="78" width="160" height="44" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="378" y="99" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8">Polymer Dielectric</text>
+                <text x="378" y="113" text-anchor="middle" font-size="7.5" fill="#475569">Absorbed H2O raises C</text>
+                <rect x="298" y="124" width="160" height="12" rx="2" fill="#334155"/>
+                <text x="378" y="170" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">Always Paired with Temp Compensation</text>
+
+                <rect x="512" y="18" width="232" height="172" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="628" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">C. MEMS Piezo Barometer</text>
+                <text x="628" y="62" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1d4ed8">Ambient Pressure Push (hPa) &darr;</text>
+                <path d="M 552 80 Q 628 96 704 80" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+                <text x="628" y="76" text-anchor="middle" font-size="7.4" fill="#334155">Flexing Silicon Diaphragm + Piezo</text>
+                <rect x="552" y="98" width="152" height="46" rx="4" fill="#e2e8f0" stroke="#475569"/>
+                <text x="628" y="125" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">Sealed Vacuum Cavity</text>
+                <text x="628" y="170" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">Wheatstone Bridge &rarr; Altitude &amp; Storm Alert</text>
+              </svg>
+              <div class="diagram-caption">Fig 2.1: Operating principles of temperature probe families, capacitive polymer humidity strips, and MEMS vacuum-cavity barometers.</div>
+            </div>
+
+            <div class="metric-block">
+              RTD PT100 Equation: R(T) = 100 &Omega; &times; (1 + 0.00385 &times; T) &nbsp;|&nbsp; Linear Sea-Level Barometer: h &approx; (P_sea &minus; P_meas) &divide; 0.12 hPa/m
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E2.1 — PT100 Industrial Boiler Resistance &amp; Drone Barometric Altitude</summary>
+              <p><strong>Given:</strong> (a) An industrial pasteurizer tank uses a <code>PT100</code> RTD sensor (<code>R_0 = 100 &Omega;</code>, <code>&alpha; = 0.00385 /&deg;C</code>) submerged in <code>80 &deg;C</code> water. Compute exact RTD resistance. (b) A weather drone climbs from a sea-level airfield (<code>1013.25 hPa</code>) until its <code>BMP280</code> barometer reads <code>965.25 hPa</code>. Estimate vertical climb height using linear near-surface lapse <code>0.12 hPa/m</code>.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — PT100 Resistance at <code>80 &deg;C</code>:</strong> <code>R(80) = 100 &times; [ 1 + (0.00385 &times; 80) ] = 100 &times; (1 + 0.308) = 130.8 &Omega;</code>.</span>
+                <span class="step-line"><strong>Step 2 — Pressure Drop Across Climb:</strong> <code>&Delta;P = 1013.25 &minus; 965.25 = 48.00 hPa</code>.</span>
+                <span class="step-line"><strong>Step 3 — Estimated Drone Altitude:</strong> <code>Height = 48.00 hPa &divide; 0.12 hPa/m = 400 meters</code>.</span>
+                <span class="step-line"><strong>Verification:</strong> Full exponential ICAO barometric equation yields <code>407.5 m</code>, showing linear sea-level step estimation agrees closely within <code>~2%</code> under <code>500 m</code>!</span>
+              </div>
+              <div class="final-ans">Answer: PT100 resistance at 80 C = 130.8 ohm; 48 hPa barometric drop estimates ~400 m vertical drone climb.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Compare all four temperature families (<code>NTC</code>, <code>PT100</code>, <code>Thermocouple</code>, <code>LM35/DS18B20</code>) explicitly across operating range, linearity, and price (4M), explain capacitive <code>%RH</code> and piezoresistive <code>hPa</code> sensing with <strong>Fig 2.1</strong> (4M), and finish with <code>E2.1</code> resistance/altitude math (2M). Never overlook self-heating in thermistors or PCB waste heat corrupting ambient humidity/temp chips mounted too close to a Wi-Fi transmitter!
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: CHEMICAL SENSORS
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: Chemical Sensors &mdash; Water Quality &amp; Gas Detection</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p3" /> Mark Done</label>
+                <span class="marks-note">High-Yield Calibration Topic</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions &amp; Electrochemical Principles</h3>
+            <p>
+              <strong>Chemical Sensors:</strong> Chemical sensors convert specific molecular concentrations, dissolved ion charges, or reactive gas mixtures inside liquid or air samples directly into electrical currents, voltage shifts, or infrared absorption signals. Unlike physical temperature or motion probes, chemical electrodes interact directly with the sampled fluid or gas molecules over wet membranes or heated catalytic surfaces. Consequently, chemical IoT nodes demand higher maintenance discipline: periodic reference buffer calibration (such as <code>pH 4.0 / 7.0 / 10.0</code>), multi-hour initial burn-in stabilization on heated gas resistors, electrochemical electrolyte lifespan tracking (typically 2&ndash;3 years), and careful power budgeting for heater coils.
+            </p>
+
+            <h3>1. Water Quality Sensors (Four Essential Field Probes)</h3>
+            <ul>
+              <li><strong><code>pH</code> Electrode (Acidity / Alkalinity, <code>0&ndash;14</code>):</strong> Uses a hydrogen-ion selective thin glass bulb vs. internal reference electrode following the <strong>Nernst Equation</strong> (<code>~59.16 mV</code> shift per pH unit at <code>25&deg;C</code>, zero voltage at neutral <code>pH 7</code>). Acidic solutions yield positive <code>+mV</code> while alkaline solutions yield negative <code>-mV</code>; requires a very high-impedance op-amp signal board and wet probe storage cap.</li>
+              <li><strong>Total Dissolved Solids (<code>TDS</code>) &amp; Electrical Conductivity (<code>EC</code>):</strong> Submerges two corrosion-resistant stainless or titanium electrodes driven by low-voltage AC square waves (blocking DC metal plating) to measure salt/mineral ion conduction (<code>&mu;S/cm</code> converted into dissolved <code>ppm</code> via <code>TDS &approx; 0.5 &times; EC</code>) for hydroponics and drinking-water filters.</li>
+              <li><strong>Turbidity Sensor (Optical Nephelometry, <code>NTU</code>):</strong> Shines an infrared beam into water pipes while an off-axis photodiode at <code>90&deg;</code> measures scattered light caused by floating silt, clay, or bacteria (clean water lets straight beams pass without scattering).</li>
+              <li><strong>Dissolved Oxygen (<code>DO</code>, <code>mg/L</code>):</strong> Measures breathable oxygen inside fish farms and wastewater aeration tanks using either Clark polarographic membranes or optical fluorescent dye quenching probes that require no oxygen consumption during sampling.</li>
+            </ul>
+
+            <h3>2. Gas Detection Technologies (Three Core Families)</h3>
+            <ul>
+              <li><strong>Metal Oxide Semiconductor (<code>MOS</code> / <code>MQ-Series</code>: MQ-2 LPG, MQ-7 CO, MQ-135 Air):</strong> Coats an alumina ceramic tube with tin dioxide (<code>SnO2</code>) heated continuously to <code>200&ndash;400&deg;C</code> by an internal <code>5 V</code> nichrome coil (drawing steady <code>~150&ndash;180 mA</code>). When combustible or reducing gases displace adsorbed oxygen on the hot semiconductor surface, sensor resistance (<code>R_s</code>) plunges sharply across a load resistor divider—inexpensive yet high-power, non-selective across cross-gases, and needs <code>24&ndash;48 hr</code> burn-in preheat.</li>
+              <li><strong>Electrochemical Gas Cells:</strong> Target gas diffuses across a porous membrane and oxidizes/reduces at a sensing electrode inside aqueous electrolyte, yielding micro-ampere current directly linear to toxic gas <code>ppm</code> (ideal for portable <code>CO</code>, <code>H2S</code>, or <code>O3</code> safety badges running months on batteries).</li>
+              <li><strong>Non-Dispersive Infrared (<code>NDIR</code>, e.g., MH-Z19 / SCD30):</strong> Passes narrow-band infrared pulses across a gold-plated optical chamber; carbon dioxide (<code>CO2</code>) molecules strongly absorb specific <code>4.26 &mu;m</code> IR wavelengths cleanly without chemical contact poisoning, multi-gas confusion, or sensor consumption.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 212" width="760" height="212" role="img" aria-label="Chemical Sensing: 90-Degree Turbidity Water Probe, Heated MOS MQ Gas Divider, and NDIR Optical CO2 Chamber">
+                <defs><marker id="arU2_3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="212" fill="#ffffff"/>
+
+                <rect x="16" y="18" width="228" height="176" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="130" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">A. Optical Water Turbidity (NTU)</text>
+                <rect x="34" y="64" width="46" height="28" rx="4" fill="#1d4ed8"/><text x="57" y="81" text-anchor="middle" font-size="7.8" font-weight="800" fill="#ffffff">IR LED</text>
+                <line x1="80" y1="78" x2="128" y2="78" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU2_3)"/>
+                <circle cx="144" cy="78" r="14" fill="#eff6ff" stroke="#1d4ed8"/><text x="144" y="81" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1d4ed8">Silt</text>
+                <line x1="144" y1="92" x2="144" y2="128" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arU2_3)"/>
+                <rect x="108" y="132" width="72" height="26" rx="4" fill="#ffffff" stroke="#334155"/><text x="144" y="148" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">90&deg; Photodiode</text>
+                <text x="130" y="181" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">Suspended Particles Scatter Light 90&deg;</text>
+
+                <rect x="262" y="18" width="234" height="176" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="379" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1d4ed8">B. Heated MOS Gas Divider (MQ)</text>
+                <rect x="282" y="54" width="194" height="36" rx="4" fill="#ffffff" stroke="#334155"/><text x="379" y="76" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">5V Heater (~160 mA) &rarr; 300 C SnO2</text>
+                <rect x="282" y="98" width="194" height="54" rx="4" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="379" y="118" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1d4ed8">R_s Drops in Gas &rarr; V_out Rises</text>
+                <text x="379" y="136" text-anchor="middle" font-size="7.6" fill="#334155">V_out = V_c &times; R_L / (R_s + R_L)</text>
+                <text x="379" y="181" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1d4ed8">High Continuous Drain; Wall/Mains Best</text>
+
+                <rect x="514" y="18" width="230" height="176" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="629" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">C. NDIR Optical CO2 Gas Cell</text>
+                <rect x="530" y="64" width="44" height="58" rx="4" fill="#0f172a"/><text x="552" y="96" text-anchor="middle" font-size="7.6" font-weight="800" fill="#ffffff">IR Src</text>
+                <rect x="586" y="58" width="84" height="70" rx="4" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="628" y="84" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">CO2 Absorbs</text>
+                <text x="628" y="99" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">4.26 um Band</text>
+                <rect x="682" y="64" width="48" height="58" rx="4" fill="#1d4ed8"/><text x="706" y="96" text-anchor="middle" font-size="7.6" font-weight="800" fill="#ffffff">Filter+RX</text>
+                <text x="629" y="181" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">Zero Poisoning &bull; High Precision CO2</text>
+              </svg>
+              <div class="diagram-caption">Fig 3.1: Core chemical transducers—90-degree turbidity scatter, heated MQ-series divider resistance, and optical NDIR CO2 chamber.</div>
+            </div>
+
+            <div class="metric-block">
+              MQ Gas Divider: R_s = R_L &times; (V_c &minus; V_out) &divide; V_out &nbsp;|&nbsp; Nernst pH Potential (25&deg;C): E_mV &approx; (7.0 &minus; pH) &times; 59.16 mV
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E3.1 — MQ Gas Resistance Ratio, Heater Power Drain &amp; Nernst pH Voltage</summary>
+              <p><strong>Given:</strong> (a) An <code>MQ-2</code> LPG detector (<code>V_c = 5.0 V</code>, load resistor <code>R_L = 10 k&Omega;</code>) outputs <code>1.0 V</code> in clean kitchen air and jumps to <code>4.0 V</code> during a gas leak. Compute clean resistance <code>R_0</code>, leak resistance <code>R_s</code>, and the drop ratio <code>R_s / R_0</code>. (b) If its heater pulls <code>160 mA</code> continuously from a <code>2,000 mAh</code> battery, how many hours does the node survive? (c) What millivolt signal does a calibrated <code>pH</code> glass electrode emit in acidic <code>pH 4.0</code> water at <code>25&deg;C</code>?</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — MQ Resistance Values:</strong> Clean <code>R_0 = 10 k&Omega; &times; (5.0 &minus; 1.0) &divide; 1.0 = 40.0 k&Omega;</code>; Leak <code>R_s = 10 k&Omega; &times; (5.0 &minus; 4.0) &divide; 4.0 = 2.5 k&Omega;</code>.</span>
+                <span class="step-line"><strong>Step 2 — Sensitivity Ratio:</strong> <code>R_s / R_0 = 2.5 / 40.0 = 0.0625</code> (<code>16&times;</code> drop in resistance during leak).</span>
+                <span class="step-line"><strong>Step 3 — Continuous Heater Battery Drain:</strong> <code>Hours = 2,000 mAh &divide; 160 mA = 12.5 hours</code> (why heated MQ sensors require mains adapters, NOT coin/AA cells!).</span>
+                <span class="step-line"><strong>Step 4 — Ideal Nernst Output at <code>pH 4.0</code>:</strong> <code>(7.0 &minus; 4.0) &times; 59.16 mV = 3 &times; 59.16 = +177.48 mV</code>.</span>
+                <span class="step-line"><strong>Verification:</strong> Substituting <code>R_s = 2.5 k&Omega;</code> back into <code>V_out = 5 &times; 10 / (2.5 + 10) = 50 / 12.5 = 4.0 V</code> confirms exact voltage divider consistency.</span>
+              </div>
+              <div class="final-ans">Answer: Clean R_0 = 40 kOhm, Leak R_s = 2.5 kOhm (Ratio = 0.0625); Heater drains 2,000 mAh in 12.5 hours; pH 4.0 emits +177.48 mV.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Contrast the 4 water probes (<code>pH</code>, <code>TDS/EC</code>, <code>Turbidity</code>, <code>DO</code>) and the 3 gas sensor mechanisms (<code>MOS MQ</code>, <code>Electrochemical</code>, <code>NDIR</code>) alongside <strong>Fig 3.1</strong>. Common engineering pitfalls worth highlighting for full marks include trying to run heated <code>MQ</code> coils on batteries (<code>160 mA</code> kills cells in hours), powering <code>TDS</code> electrodes with raw DC instead of AC square pulses (causing rapid metal corrosion), and using cheap unbuffered ADC pins directly onto a high-impedance glass <code>pH</code> bulb.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: PHYSICAL SENSORS
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: Physical Sensors &mdash; Proximity, Smoke, Water Level &amp; Reed Switch</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p4" /> Mark Done</label>
+                <span class="marks-note">10 Marks Hardware Mix</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions &amp; Physical Transduction Principles</h3>
+            <p>
+              <strong>Physical Sensors:</strong> Physical sensors monitor geometric, fluid, particulate, and magnetic state conditions across physical surroundings—specifically detecting non-contact distance or obstacle presence (<strong>Proximity</strong>), airborne combustion particles (<strong>Smoke</strong>), liquid surface depth (<strong>Water Level</strong>), and hermetically sealed magnetic switch closures (<strong>Reed Switches</strong>). Unlike wet chemical electrodes or complex inertial gyroscopes, physical transducers prioritize long mechanical lifetimes, electrical contact safety, non-contact sanitary operation where corrosion would strike submerged metal probes, and deterministic digital or timing-based threshold outputs.
+            </p>
+
+            <h3>1. Detailed Breakdown of the Four Physical Sensor Groups</h3>
+            <ul>
+              <li><strong>Proximity Sensors (Four Non-Contact Mechanisms):</strong>
+                <ul>
+                  <li><strong>Ultrasonic (e.g., <code>HC-SR04</code>):</strong> Emits <code>40 kHz</code> ultrasound bursts and measures echo Round-Trip Time (<code>RTT</code>). Distance follows <code>d = (v_sound &times; RTT) &divide; 2</code> (where <code>v_sound &approx; 340&ndash;343 m/s</code> in air, range <code>2&ndash;400 cm</code>). Measures clear glass and transparent liquids cleanly, though sloped cloth or foam absorbs echoes.</li>
+                  <li><strong>Inductive Proximity:</strong> Generates a high-frequency electromagnetic coil field; approaching metal targets induce opposing <strong>eddy currents</strong> that damp oscillation cleanly. Detects metals only (immune to cardboard, plastic, oil, or sawdust in factory conveyors; short range <code>2&ndash;15 mm</code>).</li>
+                  <li><strong>Capacitive Proximity:</strong> Senses dielectric shift on an open plate field—detecting non-metallic liquids, grain, wood, plastic, or human skin even through thin plastic/glass tank walls.</li>
+                  <li><strong>IR Reflective vs. Laser Time-of-Flight (<code>VL53L0X</code>):</strong> Basic IR LED pairs confuse glossy white vs. matte black surfaces, whereas <code>ToF</code> laser rangers time photon bounce directly for target-color-independent millimeter accuracy.</li>
+                </ul>
+              </li>
+              <li><strong>Smoke Sensors (Photoelectric Optical vs. Ionization):</strong>
+                <ul>
+                  <li><strong>Photoelectric Smoke Chamber (Optical Scatter):</strong> Places an IR LED and photodiode at <code>90&deg;</code> inside a baffled dark maze. Clean air lets the beam pass into an absorptive trap, whereas smoldering smoke particles scatter light directly onto the off-axis photodiode (preferred near kitchens due to fewer nuisance cooking trips).</li>
+                  <li><strong>Ionization Chamber:</strong> Uses tiny traces of <code>Americium-241</code> to ionize air into a steady micro-current between electrodes; fast invisible combustion gases bind free ions and trip the alarm when current dips.</li>
+                </ul>
+              </li>
+              <li><strong>Water Level Sensors:</strong>
+                <ul>
+                  <li><strong>Mechanical Float Switch:</strong> Hollow buoyant ring sliding on a sealed stem carries an internal magnet that closes a dry contact cleanly at target high/low tank bounds.</li>
+                  <li><strong>Conductive Copper/Carbon Strip:</strong> Simple analog depth traces reading resistance across wet water; vulnerable to rapid DC electrolysis corrosion unless powered briefly only during measurement reads.</li>
+                  <li><strong>Ultrasonic Roof Probe vs. Hydrostatic Submersible Sensor:</strong> Top-mounted non-contact ultrasonic units stay dry above sanitary drinking tanks (<code>Water Depth = Tank Height &minus; Air Gap</code>), while pressure probes measure head depth inside deep wells.</li>
+                </ul>
+              </li>
+              <li><strong>Reed Switch (Hermetic Magnetic Switch):</strong> Seals two overlapping ferromagnetic nickel-iron reeds inside an inert-gas glass tube separated by a tiny gap. Bringing a permanent bar magnet near magnetizes both blades into opposite poles so they snap shut crisply without sparks or wear (rated for millions of cycles). Standard types include <strong>Normally Open (NO)</strong> and <strong>SPDT Changeover</strong>, wired widely into window burglary contacts, tipping-bucket rain gauges, bike wheel RPM counters, and magnetic tank floats—always paired with an MCU pull-up resistor and <code>20&ndash;50 ms</code> software <strong>contact debounce</strong>.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 215" width="760" height="215" role="img" aria-label="Physical Sensors: Ultrasonic Overhead Tank Sizing, 90-Degree Optical Smoke Maze, and Hermetic Reed Switch">
+                <defs><marker id="arU2_4" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="215" fill="#ffffff"/>
+
+                <rect x="16" y="18" width="230" height="178" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="131" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">A. Ultrasonic Water Level</text>
+                <rect x="95" y="48" width="72" height="20" rx="3" fill="#1d4ed8"/><text x="131" y="61" text-anchor="middle" font-size="7.6" font-weight="800" fill="#ffffff">HC-SR04 Top</text>
+                <rect x="46" y="70" width="170" height="102" fill="none" stroke="#334155" stroke-width="1.6"/>
+                <rect x="48" y="114" width="166" height="56" fill="#eff6ff"/>
+                <line x1="131" y1="70" x2="131" y2="112" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arU2_4)"/>
+                <text x="165" y="95" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1d4ed8">Air Gap (d)</text>
+                <text x="131" y="145" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1d4ed8">Depth = H_tank - d</text>
+                <text x="131" y="187" text-anchor="middle" font-size="7.6" font-weight="700" fill="#475569">Non-Contact Sanitary Sensing</text>
+
+                <rect x="264" y="18" width="230" height="178" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="379" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1d4ed8">B. Photoelectric Smoke Maze</text>
+                <rect x="284" y="54" width="190" height="114" rx="5" fill="#ffffff" stroke="#334155"/>
+                <rect x="294" y="74" width="44" height="22" rx="3" fill="#0f172a"/><text x="316" y="88" text-anchor="middle" font-size="7.2" font-weight="700" fill="#ffffff">IR LED</text>
+                <line x1="338" y1="85" x2="394" y2="85" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#arU2_4)"/>
+                <circle cx="410" cy="85" r="14" fill="#e2e8f0" stroke="#475569"/><text x="410" y="88" text-anchor="middle" font-size="7.2" font-weight="800" fill="#0f172a">Smoke</text>
+                <line x1="410" y1="99" x2="410" y2="128" stroke="#1d4ed8" stroke-width="1.7" marker-end="url(#arU2_4)"/>
+                <rect x="374" y="132" width="72" height="22" rx="3" fill="#1d4ed8"/><text x="410" y="146" text-anchor="middle" font-size="7.2" font-weight="800" fill="#ffffff">Photodiode 90&deg;</text>
+                <text x="379" y="187" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1d4ed8">Baffled Dark Chamber Avoids Sun Leak</text>
+
+                <rect x="512" y="18" width="232" height="178" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="628" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">C. Hermetic Magnetic Reed Switch</text>
+                <rect x="580" y="52" width="96" height="22" rx="4" fill="#1d4ed8"/><text x="628" y="66" text-anchor="middle" font-size="7.8" font-weight="800" fill="#ffffff">N &nbsp; Magnet &nbsp; S</text>
+                <rect x="546" y="92" width="164" height="44" rx="16" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+                <line x1="530" y1="114" x2="624" y2="108" stroke="#0f172a" stroke-width="2.6"/>
+                <line x1="726" y1="114" x2="632" y2="118" stroke="#0f172a" stroke-width="2.6"/>
+                <text x="628" y="156" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">Inert Gas Glass Tube + Ni-Fe Reeds</text>
+                <text x="628" y="187" text-anchor="middle" font-size="7.6" font-weight="700" fill="#475569">Pull-Up + Debounce &rarr; Door / Rain RPM</text>
+              </svg>
+              <div class="diagram-caption">Fig 4.1: Operating mechanisms for overhead ultrasonic water tanks, 90-degree optical smoke detectors, and sealed reed contacts.</div>
+            </div>
+
+            <div class="metric-block">
+              Ultrasonic Distance: d = (v_sound &times; RTT) &divide; 2 &nbsp;(at 20&deg;C, v_sound &approx; 0.034 cm/&mu;s) &nbsp;|&nbsp; Tank Water Depth: H_water = H_tank &minus; d_air
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E4.1 — Ultrasonic Overhead Water Tank Depth &amp; Stored Volume</summary>
+              <p><strong>Given Hardware:</strong> A smart apartment roof tank is <code>200 cm</code> tall with horizontal floor cross-section area <code>2.0 m&sup2;</code>. An <code>HC-SR04</code> ultrasonic probe mounted strictly at the inside roof ceiling records an echo pulse Round-Trip Time of <code>RTT = 5,000 &mu;s</code> (using speed of sound <code>v = 340 m/s = 0.034 cm/&mu;s</code>). Calculate (a) the air gap below the sensor, (b) water depth and fill percentage, and (c) current stored water volume in Liters (<code>1 m&sup3; = 1,000 Liters</code>).</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Overhead Air Gap Distance:</strong> Because the acoustic burst travels down to the water surface and back up, divide by <code>2</code>:</span>
+                <span class="step-line"><code>d_air = (0.034 cm/&mu;s &times; 5,000 &mu;s) &divide; 2 = 170.0 &divide; 2 = 85.0 cm</code>.</span>
+                <span class="step-line"><strong>Step 2 — True Water Depth &amp; Fill Ratio:</strong> <code>H_water = 200 cm &minus; 85.0 cm = 115.0 cm</code> (<code>1.15 m</code>); Percentage full = <code>(115.0 &divide; 200) &times; 100 = 57.5%</code>.</span>
+                <span class="step-line"><strong>Step 3 — Stored Water Volume in Liters:</strong> <code>Volume_m3 = Area &times; Height = 2.0 m&sup2; &times; 1.15 m = 2.30 m&sup3;</code> &rarr; <code>2.30 &times; 1,000 = 2,300 Liters</code>.</span>
+                <span class="step-line"><strong>Verification:</strong> Total tank capacity = <code>2.0 m&sup2; &times; 2.0 m = 4,000 L</code>; checking <code>57.5% &times; 4,000 L = 2,300 L</code> confirms every step cleanly.</span>
+              </div>
+              <div class="final-ans">Answer: Air gap = 85.0 cm; Water depth = 115.0 cm (57.5% full); Stored tank volume = 2,300 Liters.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Compare Inductive vs. Capacitive vs. Ultrasonic proximity targets clearly (only Inductive is strictly metal-only; Ultrasonic reads glass/liquids cleanly), sketch <strong>Fig 4.1</strong>, and show both water level subtraction and echo factor <code>1/2</code>! Common student mistakes include forgetting to divide ultrasonic echo time by <code>2</code>, forgetting to subtract the roof air gap from full tank height, and ignoring contact debounce on glass reed switches.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: PERCEPTION SENSORS
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: Perception Sensors &mdash; Optical, Infrared &amp; Auditory</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p5" /> Mark Done</label>
+                <span class="marks-note">High-Yield Signal Topics</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions &amp; Energy Spectral Domains</h3>
+            <p>
+              <strong>Perception Sensors:</strong> Perception sensors mirror biological human sight, heat sensation, and hearing so IoT edge nodes interpret brightness, thermal occupancy, object silhouettes, and machine noise signatures. They operate across three clean physical spectrums: <strong>Optical Sensors</strong> capturing visible light photons (<code>~400&ndash;700 nm</code>), <strong>Infrared (IR) Sensors</strong> sensing near-IR control beams or passive human body radiation (<code>~700 nm&ndash;14 &mu;m</code>), and <strong>Auditory Sensors</strong> transducing airborne compression pressure waves (<code>~20 Hz&ndash;80 kHz</code>) into audio samples for keyword detection or factory anomaly diagnosis.
+            </p>
+
+            <h3>1. Optical, Infrared &amp; Auditory Mechanisms</h3>
+            <ul>
+              <li><strong>Optical Sensors (Visible Brightness &amp; Computer Vision):</strong>
+                <ul>
+                  <li><strong>LDR (Cadmium Sulfide Photoresistor):</strong> Passive semiconductor whose resistance drops smoothly from mega-ohms in darkness down to hundreds of ohms in daylight—read cheaply via a voltage divider (<code>10&ndash;100 ms</code> recovery lag).</li>
+                  <li><strong>Photodiodes &amp; Phototransistors vs. Digital Lux ICs:</strong> Reverse-biased PN junctions switch in microseconds for pulse counting, while digital Lux ICs like <code>BH1750 / TSL2561</code> filter IR stray energy to output exact human-calibrated <code>Lux</code> integers directly over <code>I2C</code>.</li>
+                  <li><strong>CMOS Image Sensors (<code>ESP32-CAM</code> / Pi Camera):</strong> 2D photodiode pixel arrays behind Bayer RGB color filters allowing edge object recognition, meter OCR reading, and warehouse defect tracking.</li>
+                </ul>
+              </li>
+              <li><strong>Infrared (IR) Sensors (Passive Thermal vs. Active Carrier):</strong>
+                <ul>
+                  <li><strong>Passive Infrared (<code>PIR</code>, e.g., <code>HC-SR501</code>):</strong> Uses dual opposite-wired pyroelectric crystals behind a segmented white <strong>Fresnel plastic lens</strong>. As a warm person moves across lens zones, <code>~8&ndash;14 &mu;m</code> thermal IR hits one crystal then the next, producing a clean differential pulse while drawing only microamps—note PIR detects <em>moving</em> warm bodies and misses completely motionless people.</li>
+                  <li><strong>Active Modulated IR (<code>38 kHz</code> Remote / Break-Beam):</strong> Modulates IR LED emitters at a crisp <code>38 kHz</code> carrier wave matched by receiver ICs (<code>TSOP1738</code>) so steady DC sunlight and lamp flicker get stripped out cleanly.</li>
+                  <li><strong>Non-Contact IR Thermopile (<code>MLX90614</code>):</strong> Collects blackbody radiation without touching spinning shafts or human foreheads via Stefan-Boltzmann physics (<code>-70&deg;C..+380&deg;C</code>).</li>
+                </ul>
+              </li>
+              <li><strong>Auditory / Acoustic Sensors (Microphones &amp; Ultrasonic Wear Detection):</strong>
+                <ul>
+                  <li><strong>Electret Condenser (<code>ECM</code>) &amp; Analog Piezo vs. MEMS Digital I2S Microphones (<code>INMP441</code>):</strong> Acoustic air pressure bends a micro-diaphragm capacitor. Digital MEMS microphones convert signals internally into crystal-clean <code>I2S / PDM</code> streams resistant to PCB trace noise.</li>
+                  <li><strong>Decibel Scale (<code>dB SPL</code>) &amp; Bandwidth:</strong> Sound pressure scales logarithmically (every <code>+20 dB</code> equals <code>10&times;</code> pressure amplitude, while <code>+6 dB &approx; 2&times;</code> amplitude). Speech captures need <code>&ge; 8&ndash;16 kHz</code> Nyquist sampling, whereas high-pitched bearing hiss detection reaches ultrasonic bands (<code>20&ndash;80 kHz</code>).</li>
+                </ul>
+              </li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 212" width="760" height="212" role="img" aria-label="Perception Sensors: Optical LDR Divider, PIR Fresnel Dual-Pyroelectric Zones, and Digital MEMS I2S Microphone Chain">
+                <defs><marker id="arU2_5" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="212" fill="#ffffff"/>
+
+                <rect x="16" y="18" width="228" height="176" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="130" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">A. Optical (LDR vs. Lux IC)</text>
+                <rect x="34" y="54" width="192" height="44" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="130" y="73" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">Bright Light &rarr; Low R_LDR</text><text x="130" y="88" text-anchor="middle" font-size="7.5" fill="#475569">Divider Pulls V_out High (Noon)</text>
+                <rect x="34" y="106" width="192" height="50" rx="4" fill="#ffffff" stroke="#334155"/><text x="130" y="127" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">Photodiode / BH1750 I2C</text><text x="130" y="143" text-anchor="middle" font-size="7.5" fill="#475569">Fast us Pulse / Calibrated Lux</text>
+                <text x="130" y="182" text-anchor="middle" font-size="7.6" font-weight="700" fill="#475569">400&ndash;700 nm Visible Photonics</text>
+
+                <rect x="262" y="18" width="234" height="176" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="379" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1d4ed8">B. PIR Dual-Crystal Fresnel</text>
+                <path d="M 304 94 Q 379 44 454 94" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+                <text x="379" y="88" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1d4ed8">Segmented Fresnel Lens</text>
+                <rect x="314" y="114" width="54" height="32" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="341" y="133" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">Crystal +</text>
+                <rect x="390" y="114" width="54" height="32" rx="4" fill="#ffffff" stroke="#334155"/><text x="417" y="133" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">Crystal -</text>
+                <text x="379" y="164" text-anchor="middle" font-size="7.6" fill="#0f172a">Differential Pulse Cancels Steady Heat!</text>
+                <text x="379" y="182" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1d4ed8">Detects Moving 10 um Warm Bodies</text>
+
+                <rect x="514" y="18" width="230" height="176" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="629" y="38" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">C. Auditory MEMS Audio</text>
+                <rect x="530" y="58" width="198" height="34" rx="4" fill="#ffffff" stroke="#334155"/><text x="629" y="79" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">Acoustic Wave &rarr; Micro-Diaphragm</text>
+                <line x1="629" y1="92" x2="629" y2="112" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arU2_5)"/>
+                <rect x="530" y="114" width="198" height="38" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="629" y="137" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">I2S Digital Audio / Edge FFT</text>
+                <text x="629" y="182" text-anchor="middle" font-size="7.6" font-weight="700" fill="#475569">+20 dB = 10x Pressure Wave Amplitude</text>
+              </svg>
+              <div class="diagram-caption">Fig 5.1: Perception sensors bridging visible photometry, differential Fresnel PIR occupancy optics, and MEMS acoustic pipelines.</div>
+            </div>
+
+            <div class="metric-block">
+              Top-LDR Voltage Divider: V_out = V_in &times; R_fixed &divide; (R_LDR + R_fixed) &nbsp;|&nbsp; Decibel Amplitude Gain: +20 dB = 10&times; Pressure Amplitude
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E5.1 — Streetlight LDR Divider Readout at Dusk vs. Bright Noon</summary>
+              <p><strong>Given Hardware:</strong> A smart lamp node places an <code>LDR</code> photoresistor on top of a divider fed by <code>V_in = 3.30 V</code> above a grounded fixed resistor <code>R_fixed = 10 k&Omega;</code>. At <code>10 lux</code> twilight dusk, <code>R_LDR = 23 k&Omega;</code>; at <code>500 lux</code> midday sun, <code>R_LDR = 1 k&Omega;</code>. Compute ADC pin voltage <code>V_out</code> for both lighting states.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Dusk Voltage (<code>R_LDR = 23 k&Omega;</code>):</strong> <code>V_dusk = 3.30 &times; 10 k&Omega; &divide; (23 k&Omega; + 10 k&Omega;) = 33.0 &divide; 33 = 1.00 V</code>.</span>
+                <span class="step-line"><strong>Step 2 — Noon Voltage (<code>R_LDR = 1 k&Omega;</code>):</strong> <code>V_noon = 3.30 &times; 10 k&Omega; &divide; (1 k&Omega; + 10 k&Omega;) = 33.0 &divide; 11 = 3.00 V</code>.</span>
+                <span class="step-line"><strong>Step 3 — Firmware Streetlight Threshold:</strong> Programming a trigger threshold at <code>1.20 V</code> (with <code>0.20 V</code> hysteresis around <code>1.40 V</code> off) turns street LEDs ON cleanly at twilight without dawn flicker!</span>
+                <span class="step-line"><strong>Verification:</strong> Lower LDR resistance lets more current pull the bottom midpoint node upward cleanly from <code>1.00 V</code> toward <code>3.30 V</code>.</span>
+              </div>
+              <div class="final-ans">Answer: Divider midpoint reads 1.00 V at dusk (lamps ON) and 3.00 V at noon (lamps OFF).</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Group Perception clearly into Optical (<code>LDR</code>, <code>Photodiode/BH1750</code>, <code>CMOS</code>), Infrared (<code>PIR</code>, <code>38 kHz Active IR</code>, <code>Thermopile</code>), and Auditory (<code>MEMS I2S</code>, <code>ECM/Piezo</code>) with <strong>Fig 5.1</strong>. Always explain <em>why</em> <code>PIR</code> sensors fail to keep lights on if someone sits motionless at a desk (differential dual-crystal optics cancel steady heat) and <em>why</em> TV/gate IR links modulate pulses at <code>38 kHz</code> (to defeat steady sunlight interference).
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: IoT ACTUATORS
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: IoT Actuators &mdash; Motors (Servo, Stepper, DC, Linear), Relays &amp; Solenoids</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="p6" /> Mark Done</label>
+                <span class="marks-note">10 Marks Hardware + Design</span>
+              </div>
+            </div>
+
+            <h3>Formal Definitions &amp; Power Driver Rules</h3>
+            <p>
+              <strong>IoT Actuators:</strong> Actuators form the physical output side of every closed-loop IoT system, converting low-power digital logic instructions from microcontrollers into mechanical rotation, straight-line sliding force, high-voltage electrical switching, or fluid valve control. Choosing the proper actuator balances torque load, continuous speed vs. exact positioning, holding energy while stopped, electrical noise, and circuit isolation. Crucially, because microcontrollers only output tiny logic currents (<code>~12&ndash;40 mA</code> at <code>3.3 V / 5 V</code>), every motor, relay coil, and solenoid must be driven through an external power amplifier stage—such as an <strong>H-Bridge IC</strong>, <strong>MOSFET</strong>, or <strong>Optocoupler Relay Board</strong>—paired with reverse <strong>Flyback Diodes</strong> that safely short out inductive voltage spikes at switch-off.
+            </p>
+
+            <h3>1. Six Essential IoT Actuator Families</h3>
+            <ul>
+              <li><strong>1. DC Motors (<code>Brushed</code> &amp; <code>Brushless BLDC</code>) + H-Bridge (<code>L298N / DRV8833</code>):</strong> Rotate continuously whenever DC voltage is applied (speed tracks average applied voltage via <code>PWM</code> duty cycling; torque tracks coil current). A four-switch <strong>H-Bridge driver</strong> reverses polarity cleanly so wheels or conveyor belts spin clockwise, counterclockwise, coast, or brake without swapping physical wires.</li>
+              <li><strong>2. Servo Motors (Closed-Loop Angle Control):</strong> Package a DC gear-motor alongside an internal potentiometer angle sensor and error amplifier. A standard hobby/robotic servo receives a steady <code>50 Hz</code> (<code>20 ms</code> cycle) <strong>PWM control signal</strong> where pulse high-duration sets exact shaft angle: typically <code>1.0 ms = 0&deg;</code>, <code>1.5 ms = 90&deg;</code>, and <code>2.0 ms = 180&deg;</code>, holding position firmly against external disturbances.</li>
+              <li><strong>3. Stepper Motors (Open-Loop Discrete Precision Steps — e.g., <code>NEMA 17</code>):</strong> Divide rotation into distinct electromagnetic pole steps (for instance, <code>1.8&deg;/step = 200 full steps/rev</code>) energized sequentially by drivers (<code>A4988 / TMC2209</code>). Supporting <strong>microstepping</strong> (<code>1/4</code>, <code>1/8</code>, <code>1/16</code>) yields ultra-smooth quiet positioning for 3D printers, CNC mills, and camera pan rigs without external encoders—though overloaded stalls cause missed steps undetected in open loop.</li>
+              <li><strong>4. Linear Actuators (Rotary-to-Linear Lead Screw / Rack):</strong> Couple a DC or stepper motor onto a threaded <strong>lead screw</strong> or worm-gear rod that pushes a steel shaft straight in and out across controlled stroke lengths. Ideal for automated greenhouse roof windows, hospital beds, solar panel trackers, and heavy gates because thread friction locks loads firmly in place even with zero holding power (requires end-stroke <strong>limit switches</strong>).</li>
+              <li><strong>5. Relays (Electromechanical <code>EMR</code> vs. Solid-State <code>SSR</code>):</strong>
+                <ul>
+                  <li><strong>Electromechanical Relay (<code>EMR</code>):</strong> Energizing an inner electromagnet coil physically pulls spring contacts across three terminals—<strong>Common (COM)</strong>, <strong>Normally Open (NO)</strong>, and <strong>Normally Closed (NC)</strong>—providing complete physical air-gap isolation so tiny <code>5 V</code> controllers switch dangerous <code>240 V AC</code> home pumps and heaters safely (often mounted with an optical <strong>Optocoupler</strong> isolator + flyback diode).</li>
+                  <li><strong>Solid-State Relay (<code>SSR</code>):</strong> Uses internal optical LEDs triggering Triac/MOSFET semiconductors with zero moving parts—enabling silent, spark-free, millisecond switching and long cycle life under fast PWM heater PID loops (requires heatsinks for heavy loads).</li>
+                </ul>
+              </li>
+              <li><strong>6. Solenoids (Binary Plunger &amp; Fluid Valves):</strong> Wrap copper windings around an empty core housing a spring-loaded iron plunger. Energizing the coil snaps the steel bolt straight inward in milliseconds, making solenoids ideal for binary on/off smart door deadbolts, washing-machine water intakes, and greenhouse drip valves (requiring external MOSFET + flyback diode and heat throttling if held open continuously).</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="IoT Actuators: H-Bridge DC Control, 50Hz Servo PWM Timing, Stepper Phases, Lead-Screw Linear Actuator, Relay COM/NO/NC, and Solenoid Flyback Circuit">
+                <defs><marker id="arU2_6" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="225" fill="#ffffff"/>
+
+                <rect x="14" y="16" width="234" height="94" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+                <text x="131" y="34" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">1. DC Motor + H-Bridge</text>
+                <text x="131" y="54" text-anchor="middle" font-size="8" fill="#475569">Continuous Spin &bull; PWM = Speed</text>
+                <text x="131" y="70" text-anchor="middle" font-size="8" fill="#1d4ed8" font-weight="700">4 Switches Flip Current Polarity</text>
+                <text x="131" y="96" text-anchor="middle" font-size="7.6" fill="#334155">Use: Conveyor, Fan, Robot Wheels</text>
+
+                <rect x="262" y="16" width="236" height="94" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="380" y="34" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">2. Servo Motor (Closed-Loop)</text>
+                <polyline points="282,66 300,66 300,48 326,48 326,66 406,66 406,48 446,48 446,66 476,66" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+                <text x="380" y="82" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">20 ms Frame: 1.0ms=0&deg; | 1.5ms=90&deg; | 2.0ms=180&deg;</text>
+                <text x="380" y="98" text-anchor="middle" font-size="7.5" fill="#475569">Internal Potentiometer Stops Angle Error</text>
+
+                <rect x="512" y="16" width="234" height="94" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+                <text x="629" y="34" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">3. Stepper Motor (Discrete Pulses)</text>
+                <text x="629" y="54" text-anchor="middle" font-size="8" fill="#475569">Exact Open-Loop Step Count (1.8&deg;/step)</text>
+                <text x="629" y="70" text-anchor="middle" font-size="8" fill="#1d4ed8" font-weight="700">Microstepping 1/8 = 1,600 Pulses/Rev</text>
+                <text x="629" y="96" text-anchor="middle" font-size="7.6" fill="#334155">Use: 3D Printer, CNC, Valve Positioning</text>
+
+                <rect x="14" y="122" width="234" height="90" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+                <text x="131" y="140" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">4. Linear Actuator (Lead Screw)</text>
+                <text x="131" y="160" text-anchor="middle" font-size="8" fill="#475569">Motor + Worm/Lead Screw &harr; Straight Push</text>
+                <text x="131" y="176" text-anchor="middle" font-size="8" fill="#1d4ed8" font-weight="700">Self-Locking Heavy Thrust + Limit Switches</text>
+                <text x="131" y="198" text-anchor="middle" font-size="7.6" fill="#334155">Use: Greenhouse Vents, Bed Tilt, Gates</text>
+
+                <rect x="262" y="122" width="236" height="90" rx="7" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+                <text x="380" y="140" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">5. Relay (EMR COM/NO/NC vs. SSR)</text>
+                <text x="380" y="160" text-anchor="middle" font-size="8" fill="#475569">MCU 5V &rarr; Opto/Coil &rarr; Switches 240V AC</text>
+                <text x="380" y="176" text-anchor="middle" font-size="8" fill="#1d4ed8" font-weight="700">Galvanic Isolation; SSR Zero Sparks/Fast PWM</text>
+                <text x="380" y="198" text-anchor="middle" font-size="7.6" fill="#334155">Use: Smart Socket, Pump Starter, Heaters</text>
+
+                <rect x="512" y="122" width="234" height="90" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="629" y="140" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">6. Solenoid + Flyback Diode</text>
+                <text x="629" y="160" text-anchor="middle" font-size="8" fill="#0f172a">Coil + Spring Iron Bolt = Snap Binary Pull</text>
+                <text x="629" y="176" text-anchor="middle" font-size="8" fill="#1d4ed8" font-weight="700">Reverse Diode Absorbs Turn-Off Spike</text>
+                <text x="629" y="198" text-anchor="middle" font-size="7.6" fill="#334155">Use: Drip Water Valves, Smart Door Bolts</text>
+              </svg>
+              <div class="diagram-caption">Fig 6.1: Six IoT actuator families comparing mechanical motion, control waveforms, electrical isolation, and inductive protection.</div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Actuator</th><th>Output Motion</th><th>Control Loop</th><th>Required Driver Circuit</th><th>Primary IoT Application</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>DC Motor</strong></td><td>Continuous spin</td><td>Open or external encoder</td><td>H-Bridge (<code>L298N</code>) + PWM</td><td>Rover wheels, cooling fans, conveyor rollers</td></tr>
+                  <tr><td><strong>Servo Motor</strong></td><td>Limited angle (<code>0&ndash;180&deg;</code>)</td><td>Closed-loop internal pot</td><td>Single <code>50 Hz</code> PWM wire + <code>5 V</code> bus</td><td>Robotic arms, pan-tilt CCTV, damper vents</td></tr>
+                  <tr><td><strong>Stepper Motor</strong></td><td>Exact discrete steps</td><td>Open-loop pulse counting</td><td>Dual-H chopper (<code>A4988 / TMC</code>)</td><td>3D printers, CNC gantries, precision feeders</td></tr>
+                  <tr><td><strong>Linear Actuator</strong></td><td>Straight push/pull thrust</td><td>Limit stops / pot feedback</td><td>High-current H-bridge / relays</td><td>Hospital beds, solar trackers, skylights</td></tr>
+                  <tr><td><strong>Relay (EMR/SSR)</strong></td><td>High-voltage ON/OFF switch</td><td>Digital isolated trigger</td><td>Optocoupler + Transistor + Diode</td><td>Smart AC outlets, water pumps, room heaters</td></tr>
+                  <tr><td><strong>Solenoid Valve/Lock</strong></td><td>Fast linear snap plunge</td><td>Binary ON/OFF spring return</td><td>Power MOSFET + Flyback diode</td><td>Smart deadbolts, drip irrigation water valves</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="metric-block">
+              Stepper Pulses/Rev = (360&deg; &divide; Full_Step_Angle) &times; Microstep_Factor &nbsp;|&nbsp; PWM Duty Cycle (%) = (Pulse_High_ms &divide; Period_ms) &times; 100<br />
+              PWM Average DC Motor Voltage: V_avg = V_supply &times; Duty_Cycle_Fraction
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Worked Numerical E6.1 — Stepper Step Pulses, Servo PWM Duty &amp; DC Motor Average Speed Control</summary>
+              <p><strong>Given Hardware:</strong> (a) A camera gimbal uses a standard <code>1.8&deg;/step</code> stepper motor driven at <code>1/8 microstepping</code>. How many STEP pulses spin the camera shaft cleanly by <code>90&deg;</code>? (b) A robotic claw servo runs on a <code>50 Hz</code> signal (<code>20 ms</code> frame) and moves to center <code>90&deg;</code> using a <code>1.5 ms</code> high pulse. What is its PWM Duty Cycle percentage? (c) A <code>12 V</code> exhaust fan DC motor is powered via an H-Bridge running at <code>60%</code> PWM duty cycle. Compute average motor voltage.</p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 — Full Revolution Microsteps:</strong> Full steps per turn = <code>360&deg; &divide; 1.8&deg; = 200 full steps/rev</code>; with <code>1/8</code> microstepping, <code>Pulses/Rev = 200 &times; 8 = 1,600 pulses/rev</code>.</span>
+                <span class="step-line"><strong>Step 2 — Pulses for Exact <code>90&deg;</code> Turn:</strong> <code>Pulses_90 = 1,600 &times; (90&deg; &divide; 360&deg;) = 1,600 &times; 0.25 = 400 STEP pulses</code>.</span>
+                <span class="step-line"><strong>Step 3 — Servo Center PWM Duty Cycle:</strong> <code>Duty = (1.5 ms &divide; 20 ms) &times; 100 = 7.5%</code> (recall <code>1.0 ms = 5% = 0&deg;</code> and <code>2.0 ms = 10% = 180&deg;</code>).</span>
+                <span class="step-line"><strong>Step 4 — Average DC Fan Supply Voltage:</strong> <code>V_avg = 12.0 V &times; 0.60 = 7.20 V</code>.</span>
+                <span class="step-line"><strong>Verification:</strong> Multiplying <code>400 pulses &times; (1.8&deg; / 8 = 0.225&deg;/pulse) = 90.0&deg;</code> confirms the rotation step count cleanly.</span>
+              </div>
+              <div class="final-ans">Answer: 400 STEP pulses spin 90 deg (at 1,600 pulses/rev); Servo 1.5 ms center = 7.5% duty; DC fan receives 7.20 V average.</div>
+            </details>
+
+            <div class="exam-notes">
+              <strong>Exam Strategy &amp; Common Pitfalls (10 Marks):</strong> Present every motor class (<code>DC</code>, <code>Servo</code>, <code>Stepper</code>, <code>Linear</code>), <code>Relays</code> (<code>EMR</code> vs <code>SSR</code>, <code>COM/NO/NC</code>), and <code>Solenoids</code> cleanly alongside <strong>Fig 6.1</strong>. Three critical exam points always score high marks: (1) explaining why <code>Servo</code> stays between <code>5%&ndash;10%</code> PWM (<code>1&ndash;2 ms</code> out of <code>20 ms</code>) rather than full <code>0&ndash;100%</code> like a DC fan; (2) explaining when <code>Stepper</code> drops accuracy (open-loop stall skips); and (3) wiring a reverse <strong>flyback diode</strong> + external power source on coils so inductive voltage spikes never burn out the microcontroller.
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: PRINTABLE REVISION SUMMARY & QUICK SHEET
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Unit 2 Printable Revision Summary &amp; Quick Sheet</span>
+              <div class="title-meta"><span class="marks-note">10-Minute Revision</span></div>
+            </div>
+
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>1. Motion Sensors</h4>
+                <ul>
+                  <li><strong>GPS/GNSS:</strong> 4 satellites fix X/Y/Z + clock; weak indoors (use UWB/BLE).</li>
+                  <li><strong>Accel vs. Gyro:</strong> <code>1g</code> static tilt (noisy bumps) vs. <code>deg/s</code> turns (drifts over time).</li>
+                  <li><strong>Mag + Fusion:</strong> Compass azimuth; Complementary filter kills drift.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>2. Environmental Probes</h4>
+                <ul>
+                  <li><strong>Temp:</strong> NTC (non-linear), PT100 (<code>0.00385/&deg;C</code>), Type-K (<code>1,300&deg;C</code> + CJC), LM35/DS18B20.</li>
+                  <li><strong>Humidity:</strong> Capacitive polymer film + Temp offset.</li>
+                  <li><strong>Pressure:</strong> Piezo vacuum cell; <code>0.12 hPa/m</code> sea-level altitude.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>3. Chemical Sensors</h4>
+                <ul>
+                  <li><strong>Water:</strong> pH (Nernst <code>59.16 mV/pH</code>), TDS/EC (use AC drive), Turbidity (<code>90&deg; NTU</code>), DO.</li>
+                  <li><strong>Gas:</strong> MQ MOS (<code>~160 mA</code> 5V heater, mains), Electrochemical (linear, 2&ndash;3 yr), NDIR (IR optical <code>CO2</code>).</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>4. Physical Sensors</h4>
+                <ul>
+                  <li><strong>Proximity:</strong> Inductive (metal-only), Capacitive (plastic/liquid), Ultrasonic (<code>v&times;RTT/2</code>).</li>
+                  <li><strong>Smoke:</strong> Photoelectric <code>90&deg;</code> scatter vs. Ionization plates.</li>
+                  <li><strong>Reed Switch:</strong> Sealed Ni-Fe glass magnet contact + pull-up + debounce.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>5. Perception Sensors</h4>
+                <ul>
+                  <li><strong>Optical:</strong> LDR (slow divider), Photodiode/BH1750 I2C Lux, CMOS cameras.</li>
+                  <li><strong>Infrared:</strong> PIR (moving warmth via Fresnel; misses still targets), <code>38 kHz</code> active IR beats sun.</li>
+                  <li><strong>Auditory:</strong> MEMS I2S mic; <code>+20 dB = 10&times;</code> pressure; Nyquist <code>f_s &ge; 2 f_max</code>.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>6. IoT Actuators</h4>
+                <ul>
+                  <li><strong>DC vs. Servo vs. Stepper:</strong> Continuous PWM spin vs. <code>1&ndash;2 ms</code> <code>0&ndash;180&deg;</code> vs. discrete <code>1.8&deg;</code> pulses.</li>
+                  <li><strong>Linear / Relay / Solenoid:</strong> Self-locking screw thrust, <code>COM/NO/NC</code> EMR vs. SSR, snap bolt + Flyback Diode!</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: PRACTICE PROBLEMS (HIDDEN ANSWERS)
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: Quantitative &amp; Analytical Practice Problems</span>
+              <div class="title-meta"><span class="marks-note">6 Practice Problems</span></div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P1 (Gyroscope Bias Drift &amp; IMU Fusion):</strong> An unfused gyroscope suffers a tiny bias offset of <code>0.25&deg;/sec</code> over <code>120 seconds</code> of continuous flight—compute total accumulated angle error. Also compute a single fused roll output using Complementary Filter weight <code>&alpha; = 0.95</code> when updated gyro angle is <code>20.0&deg;</code> and accelerometer tilt angle reads <code>24.0&deg;</code>.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u2-pa1" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u2-pa1">
+                Unfused drift error = <code>0.25&deg;/s &times; 120 s = <strong>30.0&deg; error</strong></code>.<br />
+                Complementary fusion = <code>(0.95 &times; 20.0) + (0.05 &times; 24.0) = 19.0 + 1.2 = <strong>20.2&deg;</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P2 (LM35 Analog Voltage &amp; PT100 Resistance):</strong> An <code>LM35</code> linear temperature IC (<code>10 mV/&deg;C</code>) outputs <code>385 mV</code> cleanly; calculate the temperature in <code>&deg;C</code>. Separately, compute exact resistance of a <code>PT100</code> RTD sensor (<code>R_0 = 100 &Omega;</code>, <code>&alpha; = 0.00385 /&deg;C</code>) submerged in boiling water at <code>100&deg;C</code>.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u2-pa2" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u2-pa2">
+                LM35 temperature = <code>385 mV &divide; (10 mV/&deg;C) = <strong>38.5&deg;C</strong></code>.<br />
+                PT100 at <code>100&deg;C</code> = <code>100 &times; (1 + 0.00385 &times; 100) = 100 &times; 1.385 = <strong>138.5 &Omega;</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P3 (MQ Gas Divider Sensor Resistance):</strong> A methane detector module (<code>V_c = 5.0 V</code>, load resistor <code>R_L = 20 k&Omega;</code>) produces output voltage <code>V_out = 2.50 V</code> during calibration. Compute active gas element resistance <code>R_s</code>.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u2-pa3" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u2-pa3">
+                <code>R_s = R_L &times; (V_c &minus; V_out) &divide; V_out = 20 k&Omega; &times; (5.0 &minus; 2.50) &divide; 2.50 = <strong>20.0 k&Omega;</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P4 (Ultrasonic Proximity Distance):</strong> An autonomous warehouse cart uses an ultrasonic ranger (speed of sound <code>340 m/s = 0.034 cm/&mu;s</code>) to avoid pallets ahead. When the echo pin pulse width measures <code>2,000 &mu;s</code>, how far away is the obstacle in centimeters?<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u2-pa4" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u2-pa4">
+                Distance <code>d = (0.034 cm/&mu;s &times; 2,000 &mu;s) &divide; 2 = 68.0 &divide; 2 = <strong>34.0 cm</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P5 (Stepper Half-Stepping &amp; DC Fan Voltage):</strong> A stepper motor with a native <code>7.5&deg;</code> full step angle runs in <code>1/2 half-stepping</code> mode. How many STEP pulses rotate its shaft cleanly by <code>180&deg;</code>? Also compute average voltage across a <code>24 V</code> DC blower running at <code>25%</code> PWM duty cycle.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u2-pa5" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u2-pa5">
+                Full steps/rev = <code>360 / 7.5 = 48</code>; Half-steps/rev = <code>48 &times; 2 = 96</code> &rarr; Half turn (<code>180&deg;</code>) = <code>96 &divide; 2 = <strong>48 pulses</strong></code>.<br />
+                Average DC blower voltage = <code>24 V &times; 0.25 = <strong>6.0 V</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>P6 (Hardware Selection Triage):</strong> Select the single best sensor or actuator and briefly justify why for three field tasks: (a) Detecting aluminum soda cans vs. glass jars on an industrial bottling conveyor, (b) Measuring office occupancy safely using a 1-year coin-cell wireless button, and (c) Switching a <code>240 V AC / 10 A</code> immersion heater silently with rapid PWM control.<br />
+              <button class="btn" style="margin-top:0.55rem;" data-reveal-target="iot-u2-pa6" type="button">Reveal Answer</button>
+              <div class="practice-ans" id="iot-u2-pa6">
+                <strong>(a) Metal Cans Only:</strong> <strong>Inductive Proximity Sensor</strong> (eddy-current damping spots aluminum reliably while ignoring glass bottles completely).<br />
+                <strong>(b) Coin-Cell Occupancy:</strong> <strong>Passive Infrared (PIR) Sensor</strong> (draws microamps passively rather than hot IR emitters).<br />
+                <strong>(c) Silent High-Rate Heater:</strong> <strong>Solid-State Relay (SSR) with Heatsink</strong> (handles fast zero-crossing AC cycles with zero mechanical contact arcing wear).
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: 10-MARK EXAM QUESTION BANK (16 COLLAPSIBLE SCAFFOLDS)
+               ============================================================== -->
+          <article class="topic" id="part-9">
+            <div class="topic-title">
+              <span>Part 9: 10-Mark Exam Question Bank (16 Model Answer Scaffolds)</span>
+              <div class="title-meta"><span class="marks-note">16 University Scaffolds</span></div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Explain the four Motion Sensor categories (Location, Acceleration, Direction &amp; Orientation) and why 9-DOF IMU fusion cancels drift.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Define GPS/GNSS + indoor BLE/UWB localization (2M), Explain MEMS capacitive Accelerometer, Magnetometer azimuth &amp; Coriolis Gyroscope cleanly (4M), Draw <strong>Fig 1.1 Diagram</strong> (2M), Explain Complementary Filter fusion canceling long-term gyro bias drift with gravity tilt (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M &mdash; Numerical): Compute static tilt angle from gravity components, fused complementary roll, and unfused gyro drift over 60 seconds.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> State <code>atan2(a_x, a_z)</code> tilt formula &amp; Complementary update rule (2M), Walk through <code>E1.1</code> step-by-step yielding <code>30.00&deg;</code> tilt, <code>13.02&deg;</code> fused roll, and <code>30.0&deg;</code> drift error (6M), Verify gravity magnitude check <code>1.00g</code> (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Compare NTC Thermistors, PT100 RTDs, Type-K Thermocouples, and LM35/DS18B20 temperature sensors across range, linearity &amp; circuitry.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Explain sensing mechanisms (exponential oxide, linear platinum, Seebeck junction + CJC, semiconductor IC) (6M), Present crisp 4-row comparison table across range, precision &amp; cost (3M), Note thermistor self-heating and CJC errors (1M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M &mdash; Numerical): Explain Relative Humidity (%RH) and MEMS Barometric Pressure sensing, solving PT100 boiler resistance and drone height.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Draw <strong>Fig 2.1 Polymer %RH + Vacuum Barometer Diagram</strong> (3M), Explain moisture permittivity &amp; Wheatstone pressure diaphragm (3M), Solve <code>E2.1</code> yielding <code>130.8 &Omega;</code> PT100 and <code>400 m</code> linear climb from <code>48 hPa</code> pressure drop (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Describe the four Water Quality chemical probes (pH, TDS/EC, Turbidity, Dissolved Oxygen) with calibration &amp; maintenance rules.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Detail glass Nernst pH (<code>59.16 mV/pH</code>), dual-electrode AC EC/TDS, <code>90&deg;</code> IR optical Turbidity (<strong>Fig 3.1A</strong>) &amp; Clark/optical DO probes (6M), Contrast DC vs. AC excitation anti-plating rule and 2-point pH buffer calibration (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M &mdash; Numerical): Compare MQ-Series MOS, Electrochemical, and NDIR Gas Sensors, and compute gas divider resistance plus heater battery drain.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Compare hot SnO2 MQ, linear micro-amp Electrochemical, and optical <code>4.26 &mu;m</code> NDIR CO2 probes (<strong>Fig 3.1B&ndash;C</strong>) (5M), Solve <code>E3.1</code> showing <code>R_0=40 k&Omega;</code>, leak <code>R_s=2.5 k&Omega;</code>, and <code>12.5 hr</code> 2,000 mAh battery drain (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Classify non-contact Proximity Sensors (Ultrasonic, Inductive, Capacitive, Laser ToF) with target-material selection criteria.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Explain physical transduction across acoustic echo, eddy-current metal damping, dielectric field shift &amp; photon ToF timing (6M), Compare detection range, glass/liquid/metal targets &amp; ambient interference in a structured table (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M &mdash; Numerical): Explain Photoelectric vs. Ionization Smoke Sensors, Water Level techniques, and Reed Switches with ultrasonic tank math.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Draw <strong>Fig 4.1 (Ultrasonic Tank + Optical Smoke + Reed Switch)</strong> (3M), Contrast 90&deg; optical scattering vs. radioactive ionization &amp; Ni-Fe hermetic reed debounce/pull-ups (3M), Solve <code>E4.1</code> tank depth (<code>115 cm / 57.5%</code>) and stored volume (<code>2,300 L</code>) (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): What is a Magnetic Reed Switch? Detail its internal construction, NO vs. SPDT variants, contact debounce, and 4 IoT applications.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Construction of hermetically sealed glass tube enclosing Ni-Fe blades in inert gas (3M), Switching mechanics, pull-up resistor &amp; 20&ndash;50 ms contact debounce firmware fix (4M), Applications: door alarms, tipping rain gauges, float switches, bike wheel speed (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Explain Optical Perception Sensors (LDR, Photodiodes, Digital Lux BH1750, CMOS Cameras) and design a hysteresis LDR threshold divider.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Compare photoconductive LDR lag, reverse photodiode speed, calibrated photopic Lux I2C ICs &amp; Bayer CMOS cameras (5M), Solve <code>E5.1</code> dusk <code>1.00 V</code> vs. noon <code>3.00 V</code> voltage divider math with hysteresis anti-flicker rule (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Compare Passive Infrared (PIR) vs. Active 38 kHz Infrared &amp; IR Thermopiles, highlighting Fresnel lens differential behavior.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 5.1B Differential Fresnel PIR diagram</strong> (3M), Explain why opposing dual pyroelectric crystals cancel uniform heat yet spot moving warm bodies (3M), Contrast 38 kHz sunlight-immune active IR links and Stefan-Boltzmann non-contact thermopiles (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M): Explain Auditory IoT Sensors (Electret vs. Digital I2S MEMS Microphones), Decibel amplitude scaling, and Nyquist sampling rules.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Transduction from sound pressure waves into voltage or clean I2S/PDM digital audio frames (<strong>Fig 5.1C</strong>) (4M), Explain logarithmic <code>dB SPL</code> gains (<code>+20 dB = 10&times;</code> amplitude) (3M), Contrast 8&ndash;16 kHz speech vs. 20&ndash;80 kHz ultrasonic industrial bearing tracking (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Compare DC, Servo, Stepper, and Linear Actuators across motion output, control loops, driver ICs, and best-fit IoT roles.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Draw <strong>Fig 6.1 Actuator Diagrams</strong> (3M), Detail H-bridge DC speed/direction, 50 Hz servo potentiometer feedback, open-loop stepper pulses, and lead-screw self-locking linear thrust (5M), Summarize inside a 4-row selection table (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M &mdash; Numerical): Compute Stepper microstepping rotation pulses, Servo 50 Hz PWM duty percentage, and PWM average DC motor voltage.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> State stepper pulse equation and PWM duty definition (2M), Solve <code>E6.1</code> showing <code>1,600 pulses/rev</code> (<code>400</code> for <code>90&deg;</code>), <code>7.5%</code> center servo duty (<code>1.5/20 ms</code>), and <code>7.20 V</code> average fan drive (6M), Note open-loop stall misalignment risk (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q15 (10M): Distinguish between Electromechanical Relays (EMR) and Solid-State Relays (SSR), including COM/NO/NC wiring and Optocouplers.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Explain EMR coil-and-armature mechanics defining <code>COM</code>, <code>NO</code>, and <code>NC</code> high-voltage isolation (4M), Contrast silent triac/MOSFET SSR fast PWM switching + thermal heatsinking (4M), Explain optocoupler isolation shielding logic MCUs from <code>240 V AC</code> surges (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q16 (10M): Explain Solenoid Actuators and derive why inductive coils require MOSFET drivers and reverse Flyback Diodes across GPIO ports.</summary><ul class="scaffold-list"><li><strong>Mark Split:</strong> Electromagnetic plunger-and-spring snap actuation in locks and drip valves (3M), Address <code>~20 mA</code> MCU GPIO current ceiling forcing MOSFET/transistor amplification (3M), Explain Lenz's law reverse voltage spike (inductive kickback) safely shorted by a reverse-biased flyback diode (4M).</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 10: UNIT 2 INTERACTIVE QUIZ (33 QUESTIONS)
+               ============================================================== -->
+          <section class="quiz-card" id="part-10">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 10: Unit 2 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 concept questions + 8 step-by-step numericals = 33 questions (revealed when clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-iot-unit-2">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:58ch; margin:0 auto 1rem;">
+                Check understanding of Motion, Environmental, Chemical, Physical, and Perception IoT Sensors alongside Motors (DC, Servo, Stepper, Linear), Relays, and Solenoids!
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 2 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 0. Dynamic Branch Breadcrumb & Switcher Tabs (?branch=it | aids | cse) */
+      const LABELS = {
+        it: "IT (Information Technology)",
+        aids: "AIDS (AI & Data Science)",
+        cse: "CSE (Computer Science)"
+      };
+      const params = new URLSearchParams(window.location.search);
+      const rawKey = (params.get("branch") || "it").toLowerCase();
+      const safeKey = LABELS[rawKey] ? rawKey : "it";
+
+      const homeTop = document.getElementById("homeTopBtn");
+      const branchCrumb = document.getElementById("branchCrumb");
+      const subjCrumb = document.getElementById("subjCrumb");
+      const u1Tab = document.getElementById("u1Tab");
+      const u2Tab = document.getElementById("u2Tab");
+      const hubTab = document.getElementById("hubTab");
+      const u1Ref = document.getElementById("u1RefLink");
+      const u1p5 = document.getElementById("u1p5Link");
+
+      if (homeTop) homeTop.href = `../../index.html#branch/${safeKey}`;
+      if (branchCrumb) {
+        branchCrumb.textContent = LABELS[safeKey];
+        branchCrumb.href = `../../index.html#branch/${safeKey}`;
+      }
+      if (subjCrumb) subjCrumb.href = `index.html?branch=${safeKey}`;
+      if (u1Tab) u1Tab.href = `unit-1.html?branch=${safeKey}`;
+      if (u2Tab) u2Tab.href = `unit-2.html?branch=${safeKey}`;
+      if (hubTab) hubTab.href = `index.html?branch=${safeKey}`;
+      if (u1Ref) u1Ref.href = `unit-1.html?branch=${safeKey}`;
+      if (u1p5) u1p5.href = `unit-1.html?branch=${safeKey}#part-5`;
+
+      /* 1. Theme Sync & Collapsible Desktop / Mobile Sidebar */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      const sidebar = document.getElementById("sidebar");
+      const menuBtn = document.getElementById("menuBtn");
+
+      function setTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        if (themeBtn) themeBtn.textContent = mode === "dark" ? "\u2600\uFE0F Light" : "\uD83C\uDF19 Dark";
+        try { localStorage.setItem("cns_theme", mode); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem("cns_theme");
+        if (saved === "light" || saved === "dark") setTheme(saved);
+        else setTheme("dark");
+      } catch (_) {
+        setTheme("dark");
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+      }
+
+      function syncMenuButton() {
+        if (!menuBtn || !sidebar) return;
+        const isMobile = window.innerWidth <= 920;
+        if (isMobile) {
+          const open = sidebar.classList.contains("open");
+          menuBtn.textContent = open ? "\u2715 Close" : "\u2630 Parts";
+          menuBtn.setAttribute("aria-expanded", String(open));
+        } else {
+          const collapsed = document.body.classList.contains("sidebar-collapsed");
+          menuBtn.textContent = collapsed ? "\u2630 Show Panel" : "\u2715 Hide Panel";
+          menuBtn.setAttribute("aria-expanded", String(!collapsed));
+        }
+      }
+
+      try {
+        if (window.innerWidth > 920 && localStorage.getItem("site_sidebar") === "collapsed") {
+          document.body.classList.add("sidebar-collapsed");
+        }
+      } catch (_) {}
+      syncMenuButton();
+
+      if (menuBtn && sidebar) {
+        menuBtn.addEventListener("click", () => {
+          if (window.innerWidth <= 920) {
+            sidebar.classList.toggle("open");
+          } else {
+            document.body.classList.toggle("sidebar-collapsed");
+            try {
+              localStorage.setItem(
+                "site_sidebar",
+                document.body.classList.contains("sidebar-collapsed") ? "collapsed" : "expanded"
+              );
+            } catch (_) {}
+          }
+          syncMenuButton();
+        });
+
+        sidebar.addEventListener("click", (e) => {
+          if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
+            sidebar.classList.remove("open");
+            syncMenuButton();
+          }
+        });
+
+        window.addEventListener("resize", syncMenuButton);
+      }
+
+      /* 2. Active Scroll-Spy */
+      const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+      const targets = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                const match = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
+                if (match) match.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+
+      /* 3. Topic Progress Sync (iot_u2_done) */
+      const checks = Array.from(document.querySelectorAll(".topic-check"));
+      const bar = document.getElementById("unitProgressBar");
+      const label = document.getElementById("unitProgressLabel");
+      let doneMap = {};
+      try { doneMap = JSON.parse(localStorage.getItem("iot_u2_done") || "{}"); } catch (_) {}
+
+      function refreshProgress() {
+        const doneCount = checks.filter((c) => c.checked).length;
+        if (bar) bar.style.width = `${(doneCount / Math.max(checks.length, 1)) * 100}%`;
+        if (label) label.textContent = `${doneCount} / ${checks.length} Core Topics Completed`;
+      }
+
+      checks.forEach((c) => {
+        c.checked = Boolean(doneMap[c.dataset.topic]);
+        c.addEventListener("change", () => {
+          doneMap[c.dataset.topic] = c.checked;
+          try { localStorage.setItem("iot_u2_done", JSON.stringify(doneMap)); } catch (_) {}
+          refreshProgress();
+        });
+      });
+      refreshProgress();
+    })();
+  </script>
+  <script src="assets/unit2-interactive.js"></script>
+</body>
+</html>

@@ -476,6 +476,7 @@
           </div>
           <div class="unit-tabs">
             <a class="btn btn-primary" id="u1Tab" href="unit-1.html?branch=it">U1: Architecture &amp; WSN</a>
+            <a class="btn" id="u2Tab" href="unit-2.html?branch=it">U2: Sensors &amp; Actuators</a>
             <a class="btn" id="hubTab" href="index.html?branch=it">Subject Hub</a>
           </div>
         </div>
@@ -1398,6 +1399,7 @@
       const branchCrumb = document.getElementById("branchCrumb");
       const subjCrumb = document.getElementById("subjCrumb");
       const u1Tab = document.getElementById("u1Tab");
+      const u2Tab = document.getElementById("u2Tab");
       const hubTab = document.getElementById("hubTab");
 
       if (homeTop) homeTop.href = `../../index.html#branch/${safeKey}`;
@@ -1407,6 +1409,7 @@
       }
       if (subjCrumb) subjCrumb.href = `index.html?branch=${safeKey}`;
       if (u1Tab) u1Tab.href = `unit-1.html?branch=${safeKey}`;
+      if (u2Tab) u2Tab.href = `unit-2.html?branch=${safeKey}`;
       if (hubTab) hubTab.href = `index.html?branch=${safeKey}`;
 
       /* 1. Theme Sync & Collapsible Desktop / Mobile Sidebar */

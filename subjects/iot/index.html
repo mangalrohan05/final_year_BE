@@ -113,11 +113,12 @@
     </div>
 
     <section class="hero">
-      <span class="hero-kicker" id="heroKicker">B.E. IT &amp; AIDS BRANCHES &bull; INTERNET OF THINGS (UNIT 1 LIVE)</span>
+      <span class="hero-kicker" id="heroKicker">B.E. IT &amp; AIDS BRANCHES &bull; INTERNET OF THINGS (UNITS 1&ndash;2 LIVE)</span>
       <h1>Internet of Things (IoT)</h1>
       <p>Clear, beginner-friendly study notes for Internet of Things under IT and AI &amp; Data Science. Every unit pairs straightforward explanations with comprehensive official exam definitions, system diagrams, solved engineering numericals, 10-mark answer blueprints, and unit quizzes.</p>
       <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-        <a class="btn btn-primary" id="heroUnitBtn" href="unit-1.html?branch=it">Unit 1: Architecture, Sensing &amp; WSN &rarr;</a>
+        <a class="btn btn-primary" id="heroU2Btn" href="unit-2.html?branch=it">Unit 2: Sensors &amp; Actuators &rarr;</a>
+        <a class="btn" id="heroUnitBtn" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.3);" href="unit-1.html?branch=it">Unit 1: Architecture &amp; WSN</a>
       </div>
     </section>
 
@@ -152,6 +153,7 @@
       const branchLink = document.getElementById("branchLink");
       const backBtn = document.getElementById("backBranchBtn");
       const heroBtn = document.getElementById("heroUnitBtn");
+      const heroU2Btn = document.getElementById("heroU2Btn");
       const kicker = document.getElementById("heroKicker");
       if (branchLink) {
         branchLink.textContent = LABELS[safeKey];
@@ -159,9 +161,10 @@
       }
       if (backBtn) backBtn.href = `../../index.html#branch/${safeKey}`;
       if (heroBtn) heroBtn.href = `unit-1.html?branch=${safeKey}`;
+      if (heroU2Btn) heroU2Btn.href = `unit-2.html?branch=${safeKey}`;
       if (kicker) {
         const bTag = safeKey === "aids" ? "B.E. AIDS BRANCH" : "B.E. IT BRANCH";
-        kicker.textContent = `${bTag} \u2022 INTERNET OF THINGS (UNIT 1 LIVE)`;
+        kicker.textContent = `${bTag} \u2022 INTERNET OF THINGS (UNITS 1\u20132 LIVE)`;
       }
 
       const UNITS = [
@@ -176,12 +179,12 @@
         },
         {
           code: "UNIT 2",
-          pill: "Upcoming \u2022 Sensors & Actuators",
-          live: false,
+          pill: "Live \u2022 11 Parts + 33-Q Quiz",
+          live: true,
           title: "IoT Sensors and Actuators",
           desc: "Covers motion (location, acceleration, orientation), environmental (temperature, humidity, pressure), chemical (water quality, gas), physical (proximity, smoke, water level, reed switch), and perception (optical, IR, audio) sensors alongside Servo, Stepper, DC, Linear motors, relays, and solenoids.",
-          file: null,
-          highlight: false
+          file: "unit-2.html",
+          highlight: true
         },
         {
           code: "UNIT 3",
