@@ -15,6 +15,7 @@ const CORE_SHELL = [
   "./assets/css/study-cns.css",
   "./assets/css/study-tools.css",
   "./assets/data/formula-sheets.js",
+  "./assets/data/syllabus-data.js",
   "./assets/data/quiz-bank.js",
   "./assets/data/search-index.js",
   "./assets/js/page-shell.js",

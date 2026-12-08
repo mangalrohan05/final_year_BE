@@ -103,6 +103,13 @@
     formulaBtn.textContent = "Formulas";
     formulaBtn.setAttribute("title", "Open Formula & Cheat-Sheet Drawer (Alt+F)");
 
+    var syllabusBtn = document.createElement("button");
+    syllabusBtn.id = "stSyllabusBtn";
+    syllabusBtn.type = "button";
+    syllabusBtn.className = "btn";
+    syllabusBtn.textContent = "Syllabus";
+    syllabusBtn.setAttribute("title", "View exact verbatim syllabus without leaving page (Alt+S)");
+
     var pomoBtn = document.createElement("button");
     pomoBtn.id = "stPomoBtn";
     pomoBtn.type = "button";
@@ -118,10 +125,12 @@
       if (anchorBefore && anchorBefore.parentNode === topActions) {
         topActions.insertBefore(searchBtn, anchorBefore);
         topActions.insertBefore(formulaBtn, anchorBefore);
+        topActions.insertBefore(syllabusBtn, anchorBefore);
         topActions.insertBefore(pomoBtn, anchorBefore);
       } else {
         topActions.appendChild(searchBtn);
         topActions.appendChild(formulaBtn);
+        topActions.appendChild(syllabusBtn);
         topActions.appendChild(pomoBtn);
       }
     } else if (themeBtn && themeBtn.parentNode) {
@@ -131,6 +140,7 @@
       themeBtn.parentNode.style.flexWrap = "wrap";
       themeBtn.parentNode.insertBefore(searchBtn, anchorBefore);
       themeBtn.parentNode.insertBefore(formulaBtn, anchorBefore);
+      themeBtn.parentNode.insertBefore(syllabusBtn, anchorBefore);
       themeBtn.parentNode.insertBefore(pomoBtn, anchorBefore);
     }
 
@@ -153,6 +163,7 @@
           '<a class="btn" style="padding:0.22rem 0.55rem; font-size:0.75rem;" href="' + escHtml(ROOT + "mock-exam.html?mode=mistakes") + '">Mistake Vault (<span id="stMistakeCount">0</span>)</a>',
           '<a class="btn" style="padding:0.22rem 0.55rem; font-size:0.75rem;" href="' + escHtml(ROOT + "interview/sql-dbms.html#sql-playground") + '">Live SQL Lab</a>',
           '<a class="btn" style="padding:0.22rem 0.55rem; font-size:0.75rem;" href="' + escHtml(resolveSiteUrl("subjects/iot/pyq.html")) + '">IoT PYQs (13)</a>',
+          '<a class="btn" style="padding:0.22rem 0.55rem; font-size:0.75rem;" href="' + escHtml(resolveSiteUrl("subjects/iot/syllabus.html")) + '">IoT Syllabus</a>',
         '</div>',
         '<div class="st-results" id="stSearchResults"></div>',
       '</div>'
@@ -301,6 +312,7 @@
     }
 
     function openFormulas() {
+      closeSyllabus();
       var hasPageBlocks = document.querySelectorAll("main .metric-block, main .calc-card, main .formula, main .formula-mini").length > 0;
       renderFormulas(hasPageBlocks ? "page" : "iot");
       drawer.classList.add("is-open");
@@ -314,6 +326,141 @@
     formulaTabs.forEach(function (t) {
       t.addEventListener("click", function () { renderFormulas(t.dataset.ftab); });
     });
+
+    /* ---- In-Page Verbatim Syllabus Drawer (Alt+S) ---- */
+    var sylDrawer = document.createElement("div");
+    sylDrawer.id = "stSyllabusDrawer";
+    sylDrawer.className = "st-drawer-backdrop";
+    sylDrawer.setAttribute("role", "dialog");
+    sylDrawer.setAttribute("aria-label", "In-Page Verbatim Syllabus Viewer");
+    sylDrawer.innerHTML = [
+      '<div class="st-drawer">',
+        '<div class="st-drawer-head">',
+          '<strong>Official Syllabus (Verbatim) &bull; Alt+S</strong>',
+          '<button type="button" class="btn" id="stSylClose" style="padding:0.22rem 0.6rem;">Close</button>',
+        '</div>',
+        '<div class="st-drawer-tabs">',
+          '<button type="button" class="btn btn-primary" data-stab="iot">IoT</button>',
+          '<button type="button" class="btn" data-stab="cc">Cloud (CC)</button>',
+          '<button type="button" class="btn" data-stab="dsa">DSA</button>',
+          '<button type="button" class="btn" data-stab="cns">CNS</button>',
+        '</div>',
+        '<div class="st-syl-toolbar">',
+          '<input type="text" id="stSylFilter" class="st-syl-filter" placeholder="Filter topics in syllabus (e.g. MQTT, RPi, AES)..." autocomplete="off" />',
+          '<button type="button" class="btn" id="stSylCopyBtn" style="padding:0.28rem 0.58rem; font-size:0.76rem;">Copy All</button>',
+          '<a class="btn" id="stSylFullLink" style="padding:0.28rem 0.58rem; font-size:0.76rem; display:none;" href="#">Full Page &rarr;</a>',
+        '</div>',
+        '<div class="st-drawer-body" id="stSylBody"></div>',
+      '</div>'
+    ].join("");
+    document.body.appendChild(sylDrawer);
+
+    var sylBody = document.getElementById("stSylBody");
+    var sylTabs = Array.from(sylDrawer.querySelectorAll("[data-stab]"));
+    var sylClose = document.getElementById("stSylClose");
+    var sylFilter = document.getElementById("stSylFilter");
+    var sylCopyBtn = document.getElementById("stSylCopyBtn");
+    var sylFullLink = document.getElementById("stSylFullLink");
+    var activeSylSub = "iot";
+
+    function detectPageContext() {
+      var p = (window.location.pathname || "").replace(/\\/g, "/");
+      var subMatch = p.match(/\/subjects\/(iot|cc|dsa|cns)\//i);
+      var unitMatch = p.match(/unit-(\d+)\.html/i);
+      return {
+        sub: subMatch ? subMatch[1].toLowerCase() : "iot",
+        unitId: unitMatch ? ("u" + unitMatch[1]) : ""
+      };
+    }
+
+    function renderSyllabus(subKey, query) {
+      var data = window.SITE_SYLLABUS_DATA || {};
+      if (!data[subKey]) subKey = Object.keys(data)[0] || "iot";
+      activeSylSub = subKey;
+      sylTabs.forEach(function (b) { b.classList.toggle("btn-primary", b.dataset.stab === subKey); });
+
+      var entry = data[subKey];
+      if (!entry || !Array.isArray(entry.units)) {
+        if (sylBody) sylBody.innerHTML = '<p style="color:var(--muted);">Syllabus data not loaded on this view.</p>';
+        return;
+      }
+
+      if (sylFullLink) {
+        if (entry.fullPage) {
+          sylFullLink.setAttribute("href", resolveSiteUrl(entry.fullPage));
+          sylFullLink.style.display = "inline-flex";
+        } else {
+          sylFullLink.style.display = "none";
+        }
+      }
+
+      var ctxInfo = detectPageContext();
+      var q = String(query || "").trim().toLowerCase();
+      var filtered = entry.units.filter(function (u) {
+        return !q || (u.text || "").toLowerCase().indexOf(q) !== -1 || (u.code || "").toLowerCase().indexOf(q) !== -1;
+      });
+
+      if (filtered.length === 0) {
+        sylBody.innerHTML = '<p style="color:var(--muted); text-align:center; padding:1rem 0;">No syllabus units match &ldquo;' + escHtml(query) + '&rdquo;.</p>';
+        return;
+      }
+
+      sylBody.innerHTML = filtered.map(function (u) {
+        var isCur = ctxInfo.sub === subKey && ctxInfo.unitId === u.id;
+        return '<div class="st-syl-card' + (isCur ? " is-current" : "") + '"' + (isCur ? ' data-syl-current="1"' : "") + '>' +
+          '<div class="st-syl-card-head">' +
+            '<span class="st-syl-badge">' + escHtml(entry.title + " • " + u.code) + (isCur ? " (This Page)" : "") + '</span>' +
+            '<a class="unit-link" style="font-size:0.78rem;" href="' + escHtml(resolveSiteUrl(u.url)) + '">Open ' + escHtml(u.code) + ' &rarr;</a>' +
+          '</div>' +
+          '<div class="st-syl-text">' + escHtml(u.text) + '</div>' +
+        '</div>';
+      }).join("");
+
+      if (!q && sylBody.querySelector) {
+        var curCard = sylBody.querySelector('[data-syl-current="1"]');
+        if (curCard && typeof curCard.scrollIntoView === "function") {
+          setTimeout(function () {
+            try { curCard.scrollIntoView({ block: "nearest" }); } catch (_) {}
+          }, 20);
+        }
+      }
+    }
+
+    function openSyllabus() {
+      closeFormulas();
+      var ctxInfo = detectPageContext();
+      if (sylFilter) sylFilter.value = "";
+      renderSyllabus(ctxInfo.sub, "");
+      sylDrawer.classList.add("is-open");
+    }
+
+    function closeSyllabus() { sylDrawer.classList.remove("is-open"); }
+
+    syllabusBtn.addEventListener("click", openSyllabus);
+    if (sylClose) sylClose.addEventListener("click", closeSyllabus);
+    sylDrawer.addEventListener("click", function (e) { if (e.target === sylDrawer) closeSyllabus(); });
+    sylTabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        renderSyllabus(t.dataset.stab, sylFilter ? sylFilter.value : "");
+      });
+    });
+    if (sylFilter) {
+      sylFilter.addEventListener("input", function () { renderSyllabus(activeSylSub, sylFilter.value); });
+    }
+    if (sylCopyBtn) {
+      sylCopyBtn.addEventListener("click", function () {
+        var data = window.SITE_SYLLABUS_DATA || {};
+        var entry = data[activeSylSub];
+        if (!entry || !entry.units) return;
+        var fullText = entry.units.map(function (u) { return u.text; }).join("\n\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullText).then(function () {
+            sylCopyBtn.textContent = "Copied \u2713";
+            setTimeout(function () { sylCopyBtn.textContent = "Copy All"; }, 1400);
+          }).catch(function () {});
+        }
+      });
+    }
 
     /* ---- #9 Pomodoro Study Timer Pill ---- */
     var pomoPop = document.createElement("div");
@@ -534,14 +681,23 @@
 
       if (e.altKey && !e.ctrlKey && !e.metaKey && (keyLower === "f" || e.code === "KeyF")) {
         if (typeof e.preventDefault === "function") e.preventDefault();
+        closeSyllabus();
         if (drawer.classList.contains("is-open")) closeFormulas();
         else openFormulas();
+        return;
+      }
+
+      if (e.altKey && !e.ctrlKey && !e.metaKey && (keyLower === "s" || e.code === "KeyS")) {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        if (sylDrawer.classList.contains("is-open")) closeSyllabus();
+        else openSyllabus();
         return;
       }
 
       if (e.key === "Escape") {
         if (modal.classList.contains("is-open")) closeSearch();
         if (drawer.classList.contains("is-open")) closeFormulas();
+        if (sylDrawer.classList.contains("is-open")) closeSyllabus();
         if (pomoPop.classList.contains("is-open")) pomoPop.classList.remove("is-open");
       }
     });

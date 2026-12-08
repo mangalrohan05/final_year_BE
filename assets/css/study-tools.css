@@ -27,7 +27,16 @@
 .st-quiz-opts label { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; font-weight: 600; }
 .st-quiz-opts input { accent-color: var(--accent, #1d4ed8); }
 .st-quiz-clock { font-family: var(--mono, monospace); font-weight: 800; font-size: 0.84rem; color: var(--accent, #1d4ed8); background: var(--accent-bg, rgba(29, 78, 216, 0.08)); border: 1px solid var(--accent-border, rgba(29, 78, 216, 0.25)); padding: 0.2rem 0.6rem; border-radius: 999px; }
-@media print { .st-modal-backdrop, .st-drawer-backdrop, .st-pomo-pop, #stSearchBtn, #stFormulaBtn, #stPomoBtn, .st-quiz-opts, #stQuizClock { display: none !important; } }
+.st-syl-toolbar { display: flex; align-items: center; gap: 0.42rem; padding: 0.55rem 1.15rem; border-bottom: 1px solid var(--border, #e2e8f0); background: var(--bg, #f8fafc); }
+.st-syl-filter { flex: 1; min-width: 0; font-family: inherit; font-size: 0.83rem; padding: 0.34rem 0.58rem; border-radius: 7px; border: 1px solid var(--border-strong, #cbd5e1); background: var(--surface, #fff); color: var(--text, #0f172a); outline: none; }
+.st-syl-filter:focus { border-color: var(--accent, #1d4ed8); }
+.st-syl-card { background: var(--bg, #f8fafc); border: 1px solid var(--border-strong, #cbd5e1); border-left: 3px solid var(--border-strong, #cbd5e1); border-radius: 9px; padding: 0.78rem 0.92rem; margin-bottom: 0.75rem; }
+.st-syl-card.is-current { border-color: var(--accent-border, rgba(29, 78, 216, 0.35)); border-left: 4px solid var(--accent, #1d4ed8); background: var(--accent-bg, rgba(29, 78, 216, 0.06)); }
+.st-syl-card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.38rem; font-size: 0.8rem; }
+.st-syl-badge { font-family: var(--mono, monospace); font-weight: 800; color: var(--accent, #1d4ed8); }
+.st-syl-text { font-size: 0.89rem; line-height: 1.68; color: var(--text, #0f172a); }
+@media (max-width: 720px) { #stSearchBtn, #stFormulaBtn, #stSyllabusBtn, #stPomoBtn, #annotToggleBtn { padding: 0.32rem 0.5rem; font-size: 0.76rem; } }
+@media print { .st-modal-backdrop, .st-drawer-backdrop, .st-pomo-pop, #stSearchBtn, #stFormulaBtn, #stSyllabusBtn, #stPomoBtn, .st-quiz-opts, #stQuizClock { display: none !important; } }
 
 /* --- Page Annotation Canvas & Floating Palette --- */
 #studyAnnotCanvas {
