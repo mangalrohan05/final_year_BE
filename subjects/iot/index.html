@@ -118,6 +118,7 @@
       <p>Clear, beginner-friendly study notes for Internet of Things under IT and AI &amp; Data Science. Every unit pairs straightforward explanations with comprehensive official exam definitions, system diagrams, solved engineering numericals, 10-mark answer blueprints, and unit quizzes.</p>
       <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
         <a class="btn btn-primary" id="heroSumBtn" href="summary.html?branch=it">Complete One-Go Summary (Units 1&ndash;5) &rarr;</a>
+        <a class="btn" id="heroPyqBtn" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.4);" href="pyq.html?branch=it">Solved PYQs (13 Qs)</a>
         <a class="btn" id="heroU5Btn" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.3);" href="unit-5.html?branch=it">Unit 5: Cloud &amp; IIoT</a>
         <a class="btn" id="heroU4Btn" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.3);" href="unit-4.html?branch=it">Unit 4: Arduino &amp; RPi</a>
         <a class="btn" id="heroU3Btn" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.3);" href="unit-3.html?branch=it">Unit 3: Protocols &amp; M2M</a>
@@ -162,6 +163,7 @@
       const heroU4Btn = document.getElementById("heroU4Btn");
       const heroU5Btn = document.getElementById("heroU5Btn");
       const heroSumBtn = document.getElementById("heroSumBtn");
+      const heroPyqBtn = document.getElementById("heroPyqBtn");
       const kicker = document.getElementById("heroKicker");
       if (branchLink) {
         branchLink.textContent = LABELS[safeKey];
@@ -174,6 +176,7 @@
       if (heroU4Btn) heroU4Btn.href = `unit-4.html?branch=${safeKey}`;
       if (heroU5Btn) heroU5Btn.href = `unit-5.html?branch=${safeKey}`;
       if (heroSumBtn) heroSumBtn.href = `summary.html?branch=${safeKey}`;
+      if (heroPyqBtn) heroPyqBtn.href = `pyq.html?branch=${safeKey}`;
       if (kicker) {
         const bTag = safeKey === "aids" ? "B.E. AIDS BRANCH" : "B.E. IT BRANCH";
         kicker.textContent = `${bTag} \u2022 INTERNET OF THINGS (ALL 5 UNITS COMPLETE)`;
@@ -232,6 +235,15 @@
           title: "Complete One-Go Syllabus Summary (Units 1 to 5)",
           desc: "A complete self-contained pre-exam revision guide spanning Units 1 to 5. Built for fast first-time reading with beginner-friendly bullets, 10 inline diagrams, 9 comparison tables, 12 verified numerical templates, a 10-mark answer blueprint, and 15 active recall cards.",
           file: "summary.html",
+          highlight: true
+        },
+        {
+          code: "PYQs",
+          pill: "Live \u2022 13 Solved Exam Qs",
+          live: true,
+          title: "University PYQ Solved Answer Bank (With Unit Tags)",
+          desc: "Complete 10-mark exam answers for 13 university previous year questions tagged by exact Unit in brackets: characteristics & conceptual framework, WSN vs. IoT, ZigBee, M2M Levels 1\u20136, LoRaWAN MAC format, RPi endpoints, Arduino + DHT11 breadboard circuit & code, SDN/Energy Efficiency, Data Analytics & short notes.",
+          file: "pyq.html",
           highlight: true
         }
       ];

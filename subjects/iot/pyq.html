@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT University PYQs (Complete Solved 10-Mark Answers) — Units 1 to 5</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #1d4ed8;
+      --accent-bg: rgba(29, 78, 216, 0.06);
+      --accent-border: rgba(29, 78, 216, 0.25);
+
+      --hero: #0f172a;
+      --sidebar-w: 294px;
+      --topbar-h: 56px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+
+      --accent: #60a5fa;
+      --accent-bg: rgba(96, 165, 250, 0.08);
+      --accent-border: rgba(96, 165, 250, 0.28);
+
+      --hero: #020617;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 18px); }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15.8px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 0.5rem; line-height: 1.32; color: var(--text); }
+    p { margin: 0 0 0.82rem; color: var(--text-soft); }
+    ul, ol { margin: 0.32rem 0 0.92rem; padding-left: 1.45rem; color: var(--text-soft); }
+    li { margin-bottom: 0.42rem; }
+    li strong { color: var(--text); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.87em;
+      background: var(--subtle);
+      color: var(--text);
+      padding: 0.08rem 0.34rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    pre {
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 0 8px 8px;
+      padding: 0.9rem 1.05rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      line-height: 1.56;
+      margin: 0 0 1.05rem;
+    }
+
+    pre code { background: transparent; border: none; padding: 0; font-size: inherit; color: inherit; }
+
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      border-bottom: none;
+      border-left: 3px solid var(--accent);
+      border-radius: 8px 8px 0 0;
+      padding: 0.45rem 0.85rem;
+      margin-top: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .metric-block {
+      font-family: var(--mono);
+      font-size: 0.89rem;
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      padding: 0.82rem 1.05rem;
+      border-radius: 7px;
+      margin: 0.7rem 0 1rem;
+      line-height: 1.72;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.65rem 0 1.15rem;
+      font-size: 0.89rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.54rem 0.74rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { background: var(--subtle); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .table-scroll { overflow-x: auto; margin-bottom: 0.65rem; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.2rem;
+      z-index: 50;
+      gap: 0.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-tag {
+      background: var(--subtle);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.52rem;
+      border-radius: 6px;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 0.48rem; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.4rem 0.78rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    [data-theme="dark"] .btn-primary { color: #0b1120; }
+    .btn-primary:hover { filter: brightness(1.06); }
+
+    .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: var(--topbar-h);
+      bottom: 0;
+      left: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.85rem 2.2rem;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.22s ease;
+    }
+
+    .nav-group-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0.7rem 0.48rem 0.34rem;
+    }
+
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.36rem 0.58rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      margin-bottom: 0.12rem;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover { background: var(--subtle); color: var(--accent); }
+    .nav-link.active { background: var(--accent-bg); color: var(--accent); font-weight: 700; border-left-color: var(--accent); }
+    .nav-link-unit { font-weight: 800; color: var(--text); background: var(--subtle); margin-bottom: 0.35rem; }
+
+    .content {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 1.65rem 2rem 4.5rem;
+      min-width: 0;
+      transition: margin-left 0.22s ease;
+    }
+
+    .container { max-width: 940px; margin: 0 auto; transition: max-width 0.22s ease; }
+
+    body.sidebar-collapsed .sidebar { transform: translateX(-105%); }
+    body.sidebar-collapsed .content { margin-left: 0; }
+    body.sidebar-collapsed .container { max-width: 1060px; }
+
+    .crumb-bar {
+      margin-bottom: 0.9rem;
+      font-size: 0.87rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    .unit-super-heading {
+      background: var(--hero);
+      color: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.65rem 1.9rem;
+      margin-bottom: 1.45rem;
+    }
+
+    .unit-label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .unit-super-heading h1 { color: #ffffff; font-size: clamp(1.42rem, 2.5vw, 1.92rem); margin-bottom: 0.42rem; }
+    .unit-super-heading p { color: rgba(248, 250, 252, 0.88); margin-bottom: 0.95rem; font-size: 0.93rem; }
+
+    .quick-jump { display: flex; flex-wrap: wrap; gap: 0.36rem; }
+    .jump-chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.2rem 0.54rem;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .jump-chip:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .topic {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.55rem 1.75rem;
+      margin-bottom: 1.55rem;
+    }
+
+    .topic.is-filtered-out { display: none; }
+
+    .topic-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      padding-bottom: 0.68rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .title-meta { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .unit-badge {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+    }
+
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .done-toggle input { accent-color: var(--accent); cursor: pointer; }
+
+    .unit-link {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .unit-link:hover { text-decoration: underline; }
+
+    .topic h3 {
+      font-size: 1.04rem;
+      margin-top: 1.25rem;
+      margin-bottom: 0.42rem;
+      padding-bottom: 0.22rem;
+      border-bottom: 1px dashed var(--border);
+      color: var(--text);
+    }
+
+    .diagram {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      margin: 0.9rem 0 1.1rem;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram svg {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 0.32rem;
+    }
+
+    .diagram-caption { font-size: 0.81rem; color: var(--muted); margin-top: 0.42rem; font-weight: 600; }
+
+    .exam-notes {
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 7px;
+      padding: 0.72rem 0.95rem;
+      margin-top: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
+
+    .exam-notes strong { color: var(--text); }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .progress-bar-wrap { background: var(--subtle); border: 1px solid var(--border-strong); border-radius: 999px; height: 9px; overflow: hidden; margin-top: 0.36rem; }
+    .progress-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
+
+    .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+
+    @media (max-width: 920px) {
+      .sidebar { transform: translateX(-105%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.28); }
+      .content { margin-left: 0 !important; padding: 1.2rem 1rem 4rem; }
+    }
+
+    @media print {
+      :root, [data-theme="dark"] { --bg: #ffffff; --surface: #ffffff; --subtle: #f8fafc; --text: #0f172a; --text-soft: #1e293b; --muted: #475569; --border: #cbd5e1; --border-strong: #94a3b8; }
+      .topbar, .sidebar, .back-top, .quick-jump, .crumb-bar, .done-toggle, .filter-bar, .code-head button { display: none !important; }
+      .content { margin-left: 0 !important; padding: 0; }
+      .container { max-width: 100% !important; }
+      .unit-super-heading { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topic { display: block !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.55rem;">
+      <button class="btn" id="menuBtn" type="button" aria-label="Toggle navigation side panel" aria-expanded="true">&#9776; Hide Panel</button>
+      <a id="homeTopBtn" href="../../index.html#branch/it" class="btn">&larr; Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">IoT PYQ</span>
+        <span>University PYQs (Units 1&ndash;5)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" onclick="window.print()" type="button">Print / PDF</button>
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="IoT PYQ Navigation">
+      <div class="nav-group-title">Solved PYQ Index (13 Questions)</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#pyq-overview">Unit Filter &amp; Map (13 Qs)</a></li>
+        <li><a class="nav-link" href="#pyq-1">Q1. Characteristics &amp; Framework (Unit 1)</a></li>
+        <li><a class="nav-link" href="#pyq-2">Q2. Applications of IoT (Unit 1 &amp; 5)</a></li>
+        <li><a class="nav-link" href="#pyq-3">Q3. WSN vs. IoT (Unit 1)</a></li>
+        <li><a class="nav-link" href="#pyq-4">Q4. Sensors &amp; Actuators (Unit 2)</a></li>
+        <li><a class="nav-link" href="#pyq-5">Q5. Sensor Battery Factors (Unit 1 &amp; 5)</a></li>
+        <li><a class="nav-link" href="#pyq-6">Q6. ZigBee Technology (Unit 3)</a></li>
+        <li><a class="nav-link" href="#pyq-7">Q7. M2M Levels &amp; Diagrams (Unit 3)</a></li>
+        <li><a class="nav-link" href="#pyq-8">Q8. LoRaWAN Stack &amp; MAC (Unit 3)</a></li>
+        <li><a class="nav-link" href="#pyq-9">Q9. IoT with RPi &amp; Endpoints (Unit 4)</a></li>
+        <li><a class="nav-link" href="#pyq-10">Q10. Arduino + DHT Circuit/Code (Unit 4)</a></li>
+        <li><a class="nav-link" href="#pyq-11">Q11. SDN &amp; Energy Efficiency (Unit 5)</a></li>
+        <li><a class="nav-link" href="#pyq-12">Q12. Data Analytics &amp; Challenges (Unit 5)</a></li>
+        <li><a class="nav-link" href="#pyq-13">Q13. Short Notes: a&ndash;d (Units 3, 4 &amp; 5)</a></li>
+      </ul>
+
+      <div class="nav-group-title">Switch IoT Pages</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" id="sideSumLink" href="summary.html?branch=it">Complete Summary (U1&ndash;U5)</a></li>
+        <li><a class="nav-link" id="sideU1Link" href="unit-1.html?branch=it">Unit 1 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideU2Link" href="unit-2.html?branch=it">Unit 2 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideU3Link" href="unit-3.html?branch=it">Unit 3 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideU4Link" href="unit-4.html?branch=it">Unit 4 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideU5Link" href="unit-5.html?branch=it">Unit 5 Full Chapter</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--accent); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>&rsaquo;</span>
+            <a id="branchCrumb" href="../../index.html#branch/it" style="color:var(--accent); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>&rsaquo;</span>
+            <a id="subjCrumb" href="index.html?branch=it" style="color:var(--accent); text-decoration:none; font-weight:600;">Internet of Things</a>
+            <span>&rsaquo;</span>
+            <strong style="color:var(--text);">University PYQs</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" id="u1Tab" href="unit-1.html?branch=it">U1</a>
+            <a class="btn" id="u2Tab" href="unit-2.html?branch=it">U2</a>
+            <a class="btn" id="u3Tab" href="unit-3.html?branch=it">U3</a>
+            <a class="btn" id="u4Tab" href="unit-4.html?branch=it">U4</a>
+            <a class="btn" id="u5Tab" href="unit-5.html?branch=it">U5</a>
+            <a class="btn" id="sumTab" href="summary.html?branch=it">Summary</a>
+            <a class="btn btn-primary" id="pyqTab" href="pyq.html?branch=it">PYQs (13 Qs)</a>
+            <a class="btn" id="hubTab" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="iot-pyq">
+          <div class="unit-super-heading">
+            <span class="unit-label" id="heroLabel">INTERNET OF THINGS (IT &amp; AIDS) &bull; SOLVED PREVIOUS YEAR UNIVERSITY QUESTIONS</span>
+            <h1>IoT Complete Solved University PYQ Bank (Questions 1 to 13)</h1>
+            <p>
+              Full exam-ready solutions written in plain, beginner-friendly English with official technical terminology, bracketed unit tags on every question, 11 labeled inline diagrams (including LoRaWAN MAC frames, M2M communication levels, and the Arduino + DHT11 breadboard circuit), comparison tables, and tested Arduino &amp; Python code.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#pyq-1">Q1 (U1)</a>
+              <a class="jump-chip" href="#pyq-2">Q2 (U1/U5)</a>
+              <a class="jump-chip" href="#pyq-3">Q3 (U1)</a>
+              <a class="jump-chip" href="#pyq-4">Q4 (U2)</a>
+              <a class="jump-chip" href="#pyq-5">Q5 (U1/U5)</a>
+              <a class="jump-chip" href="#pyq-6">Q6 (U3)</a>
+              <a class="jump-chip" href="#pyq-7">Q7 (U3)</a>
+              <a class="jump-chip" href="#pyq-8">Q8 (U3)</a>
+              <a class="jump-chip" href="#pyq-9">Q9 (U4)</a>
+              <a class="jump-chip" href="#pyq-10">Q10 (U4)</a>
+              <a class="jump-chip" href="#pyq-11">Q11 (U5)</a>
+              <a class="jump-chip" href="#pyq-12">Q12 (U5)</a>
+              <a class="jump-chip" href="#pyq-13">Q13 (U3/U4/U5)</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               OVERVIEW, PROGRESS & UNIT FILTER
+               ============================================================== -->
+          <article class="topic" id="pyq-overview">
+            <div class="topic-title">
+              <span>PYQ Syllabus Mapping, Progress &amp; Quick Unit Filter</span>
+              <div class="title-meta"><span class="unit-badge">13 Complete Questions</span></div>
+            </div>
+
+            <div style="margin-bottom:0.95rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
+                <span>PYQ Written Practice Tracker</span>
+                <span id="pyqProgressLabel">0 / 13 PYQs Practiced</span>
+              </div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="pyqProgressBar"></div></div>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filter PYQs by syllabus unit">
+              <button class="btn btn-primary" type="button" data-unit-filter="all">All Units (13)</button>
+              <button class="btn" type="button" data-unit-filter="u1">Unit 1</button>
+              <button class="btn" type="button" data-unit-filter="u2">Unit 2</button>
+              <button class="btn" type="button" data-unit-filter="u3">Unit 3</button>
+              <button class="btn" type="button" data-unit-filter="u4">Unit 4</button>
+              <button class="btn" type="button" data-unit-filter="u5">Unit 5</button>
+              <span id="filterStatus" style="font-size:0.84rem; color:var(--muted); margin-left:0.35rem;">Showing all 13 University PYQs (Units 1 to 5)</span>
+            </div>
+
+            <div class="table-scroll" style="margin-top:0.9rem;">
+              <table>
+                <thead><tr><th>Q#</th><th>Exam Question Topic</th><th>Mapped Unit</th><th>Key Exam Deliverables</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Q1</strong></td><td>Characteristics &amp; Conceptual Framework of IoT</td><td><code>(Unit 1)</code></td><td>6 Core Characteristics + Conceptual Equations + Functional Framework Diagram</td></tr>
+                  <tr><td><strong>Q2</strong></td><td>Applications of IoT in Detail</td><td><code>(Unit 1 &amp; Unit 5)</code></td><td>7 Domains (Smart Home, City, Agri, IoMT, Grid, Logistics, IIoT) Table</td></tr>
+                  <tr><td><strong>Q3</strong></td><td>Wireless Sensor Networks (WSN) vs. IoT</td><td><code>(Unit 1)</code></td><td>Architecture SVG + 10-Row Engineering Comparison Matrix</td></tr>
+                  <tr><td><strong>Q4</strong></td><td>Sensors &amp; Actuators Role + Examples</td><td><code>(Unit 2)</code></td><td>5 Sensor Classes (15+ examples) + Motors, Relays &amp; Solenoids</td></tr>
+                  <tr><td><strong>Q5</strong></td><td>Factors Affecting Sensor Node Battery Life</td><td><code>(Unit 1 &amp; Unit 5)</code></td><td>Duty-Cycle Equation + 8 Hardware, Radio, Protocol &amp; Topology Factors</td></tr>
+                  <tr><td><strong>Q6</strong></td><td>ZigBee Wireless Technology Functionality</td><td><code>(Unit 3)</code></td><td>IEEE 802.15.4 Stack + ZC / ZR / ZED Roles + Self-Healing Mesh Diagram</td></tr>
+                  <tr><td><strong>Q7</strong></td><td>Different Levels of M2M Communication</td><td><code>(Unit 3)</code></td><td>ETSI 3-Domain Diagram + All 6 Canonical M2M/IoT Complexity Levels Diagrams</td></tr>
+                  <tr><td><strong>Q8</strong></td><td>LoRaWAN Layers, MAC Format &amp; Architecture</td><td><code>(Unit 3)</code></td><td>Class A/B/C + Star-of-Stars Architecture + <code>PHYPayload</code> Frame Fields SVG</td></tr>
+                  <tr><td><strong>Q9</strong></td><td>Building IoT with Raspberry Pi, Devices &amp; Endpoints</td><td><code>(Unit 4)</code></td><td>7-Step Procedure + Physical Devices vs. Logical Endpoints + Python Code</td></tr>
+                  <tr><td><strong>Q10</strong></td><td>Breadboard Circuit &amp; Arduino Code for DHT Temp</td><td><code>(Unit 4)</code></td><td>UNO + Breadboard + 10 k&Omega; Pull-Up Circuit SVG + Complete C++ Sketch</td></tr>
+                  <tr><td><strong>Q11</strong></td><td>Software-Defined Networking &amp; Energy Efficiency</td><td><code>(Unit 5)</code></td><td>3-Plane SDN OpenFlow Architecture SVG + 4-Layer Energy Efficiency Strategy</td></tr>
+                  <tr><td><strong>Q12</strong></td><td>IoT Data Analytics: Need, Types &amp; Challenges</td><td><code>(Unit 5)</code></td><td>Stream vs. Batch + 4-Tier Maturity Ladder SVG + 6 Analytics Challenges</td></tr>
+                  <tr><td><strong>Q13</strong></td><td>Short Notes: (a) Cloud, (b) REST, (c) CoAP/XMPP, (d) Industry 4.0</td><td><code>(Units 3, 4 &amp; 5)</code></td><td>Four Structured High-Scoring Short Notes Tagged by Exact Sub-Unit</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PYQ 1
+               ============================================================== -->
+          <article class="topic" id="pyq-1" data-units="u1">
+            <div class="topic-title">
+              <span>Q1. Explain the Characteristics and Conceptual Framework of IoT. (Unit 1)</span>
+              <div class="title-meta">
+                <a class="unit-link" id="q1uLink" href="unit-1.html?branch=it#part-1">Revise Unit 1 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="pyq-check" data-pyq="q1" /> Practiced</label>
+                <span class="unit-badge">Unit 1</span>
+              </div>
+            </div>
+
+            <h3>Part A: Core Characteristics of the Internet of Things</h3>
+            <p>
+              An <strong>Internet of Things (IoT)</strong> ecosystem transforms ordinary physical assets into uniquely identifiable smart nodes capable of sensing environmental quantities, exchanging telemetry over IP networks, and triggering automated actions. Every genuine IoT deployment exhibits six defining characteristics:
+            </p>
+            <ul>
+              <li><strong>1. Dynamic &amp; Self-Adapting:</strong> IoT devices adjust behavior autonomously when surroundings change. For example, a security camera switches from color <code>30 FPS</code> daylight video into low-power infrared night-vision mode and boosts resolution only when motion fires.</li>
+              <li><strong>2. Self-Configuring:</strong> Large fleets of thousands of sensors automatically join gateways, fetch network addresses, verify trust certificates, and pull signed over-the-air (<code>OTA</code>) firmware patches without manual IT visits per device.</li>
+              <li><strong>3. Interoperable Communication Protocols:</strong> Diverse manufacturers exchange measurements using open standardized transport and payload rules (<code>IEEE 802.15.4</code>, <code>IPv6</code>, <code>MQTT</code>, <code>CoAP</code>, <code>Matter</code>) rather than incompatible proprietary wire formats.</li>
+              <li><strong>4. Unique Identity &amp; Virtual Representation:</strong> Every physical object receives a globally addressable identity&mdash;such as a 128-bit <code>IPv6</code> address, <code>MAC</code> ID, or Uniform Resource Identifier (<code>URI</code>)&mdash;allowing cloud users to query or command individual assets precisely.</li>
+              <li><strong>5. Integrated into Information Networks:</strong> Nodes communicate seamlessly not only with each other locally, yet also directly into broader enterprise ERP databases, weather APIs, and cross-vendor cloud analytics pipelines.</li>
+              <li><strong>6. Context-Aware Intelligence:</strong> Rather than streaming blind raw bytes forever, smart systems filter raw readings into actionable context (distinguishing an accidental bump from a true medical fall) before invoking actuators.</li>
+            </ul>
+
+            <h3>Part B: Conceptual Framework of IoT</h3>
+            <p>
+              The conceptual framework explains mathematically and architecturally how physical hardware connects into intelligent business services. Two widely tested standard conceptual equations define the framework:
+            </p>
+            <div class="metric-block">
+              Hardware-Level Formula: &nbsp; Physical Object + (Controllers, Sensors &amp; Actuators) + Internet = IoT<br />
+              Enterprise Oracle/Cisco Flow: &nbsp; Gather + Enrich + Stream + Manage + Acquire + Organize &amp; Analyze = Smart IoT Services
+            </div>
+            <ul>
+              <li><strong>Gather &amp; Enrich (Edge Hardware):</strong> Transducers convert physical heat, pressure, or light into digital signals; microcontrollers enrich raw bytes with calibrated units, device IDs, and timestamps.</li>
+              <li><strong>Stream &amp; Acquire (Connectivity &amp; Gateways):</strong> Gateways bridge short-range constrained radios (<code>BLE</code>, <code>ZigBee</code>, <code>LoRaWAN</code>) onto cloud brokers (<code>MQTT</code>, <code>HTTP REST</code>) storing telemetry in persistent scalable databases.</li>
+              <li><strong>Manage, Organize &amp; Analyze (Cloud &amp; Applications):</strong> Security services handle device onboarding and keys; analytics pipelines correlate patterns across thousands of devices; dashboards present clear KPIs or return closed-loop commands back to field actuators.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 206" width="760" height="206" role="img" aria-label="Conceptual Framework of IoT linking Gather-Enrich Physical Layer through Gateways and Cloud Analytics to Six Functional Blocks">
+                <defs><marker id="arP1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="206" fill="#ffffff"/>
+
+                <rect x="18" y="12" width="724" height="30" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="380" y="31" text-anchor="middle" font-size="9.6" font-weight="800" fill="#1d4ed8">Gather + Enrich + Stream + Manage + Acquire + Organize &amp; Analyze = Complete IoT Framework</text>
+
+                <rect x="18" y="54" width="156" height="74" rx="6" fill="#f8fafc" stroke="#334155"/><text x="96" y="79" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">1. Physical Objects</text><text x="96" y="98" text-anchor="middle" font-size="8" fill="#475569">Sensors + Actuators</text><text x="96" y="114" text-anchor="middle" font-size="7.6" fill="#1d4ed8">(Gather &amp; Enrich)</text>
+                <line x1="174" y1="91" x2="202" y2="91" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arP1)"/>
+
+                <rect x="206" y="54" width="156" height="74" rx="6" fill="#f8fafc" stroke="#334155"/><text x="284" y="79" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">2. Network &amp; Gateways</text><text x="284" y="98" text-anchor="middle" font-size="8" fill="#475569">ZigBee/LoRa &rarr; IPv6/MQTT</text><text x="284" y="114" text-anchor="middle" font-size="7.6" fill="#1d4ed8">(Stream &amp; Acquire)</text>
+                <line x1="362" y1="91" x2="390" y2="91" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arP1)"/>
+
+                <rect x="394" y="54" width="156" height="74" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="472" y="79" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">3. Cloud &amp; Middleware</text><text x="472" y="98" text-anchor="middle" font-size="8" fill="#0f172a">Storage, Rules, ML</text><text x="472" y="114" text-anchor="middle" font-size="7.6" fill="#475569">(Organize &amp; Analyze)</text>
+                <line x1="550" y1="91" x2="578" y2="91" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arP1)"/>
+
+                <rect x="582" y="54" width="160" height="74" rx="6" fill="#1d4ed8"/><text x="662" y="79" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">4. Business &amp; Apps</text><text x="662" y="98" text-anchor="middle" font-size="8" fill="#dbeafe">Dashboards &amp; Controls</text><text x="662" y="114" text-anchor="middle" font-size="7.6" fill="#ffffff">(Manage &amp; Actuate)</text>
+
+                <text x="380" y="146" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0f172a">Six Core Logical Functional Blocks Supporting Every Stage Above:</text>
+                <rect x="18" y="154" width="114" height="36" rx="5" fill="#f1f5f9" stroke="#334155"/><text x="75" y="176" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Device</text>
+                <rect x="140" y="154" width="114" height="36" rx="5" fill="#f1f5f9" stroke="#334155"/><text x="197" y="176" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Communication</text>
+                <rect x="262" y="154" width="114" height="36" rx="5" fill="#f1f5f9" stroke="#334155"/><text x="319" y="176" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Services</text>
+                <rect x="384" y="154" width="114" height="36" rx="5" fill="#f1f5f9" stroke="#334155"/><text x="441" y="176" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Management</text>
+                <rect x="506" y="154" width="114" height="36" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="563" y="176" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8">Security</text>
+                <rect x="628" y="154" width="114" height="36" rx="5" fill="#f1f5f9" stroke="#334155"/><text x="685" y="176" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Application</text>
+              </svg>
+              <div class="diagram-caption">Fig Q1: Conceptual framework unifying the IoT processing pipeline with its six core logical functional blocks.</div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PYQ 2
+               ============================================================== -->
+          <article class="topic" id="pyq-2" data-units="u1,u5">
+            <div class="topic-title">
+              <span>Q2. Discuss in Detail About Applications of IoT. (Unit 1 &amp; Unit 5)</span>
+              <div class="title-meta">
+                <a class="unit-link" id="q2uLink" href="unit-1.html?branch=it#part-4">Revise Unit 1 &amp; 5 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="pyq-check" data-pyq="q2" /> Practiced</label>
+                <span class="unit-badge">Unit 1 &amp; Unit 5</span>
+              </div>
+            </div>
+
+            <p>
+              IoT transforms manual observation into continuous automated sensing, real-time analytics, and precision actuation across home, civic, healthcare, agriculture, and industrial domains. Every effective application maps physical field sensors onto network protocols and smart business decisions:
+            </p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Domain</th><th>Sensors &amp; Hardware Deployed</th><th>Network &amp; Edge Logic</th><th>Measured Outcomes &amp; Real Examples</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. Smart Homes &amp; Buildings</strong></td><td><code>PIR</code> motion, <code>DHT22</code>, Smart Locks, Current Clamps</td><td><code>ZigBee / Matter / Wi-Fi</code> local automation rules</td><td>Cuts wasted HVAC energy; geofence presence switches lights/ACs automatically when rooms empty</td></tr>
+                  <tr><td><strong>2. Smart Cities &amp; Traffic</strong></td><td>Ultrasonic parking loops, <code>PM2.5/CO</code> gas probes, cameras</td><td><code>LoRaWAN / NB-IoT / 5G</code> city telemetry hubs</td><td>Guides drivers directly to open bays (cuts congestion), dims empty streetlights, detects bridge vibration cracks</td></tr>
+                  <tr><td><strong>3. Smart Agriculture</strong></td><td>Capacitive soil moisture, <code>NPK</code> ions, weather anemometers</td><td>Solar <code>LoRaWAN Class A</code> nodes driving <code>12V</code> solenoids</td><td>Irrigates only dry zones pre-dawn; saves 30&ndash;50% water and predicts frost/fungal outbreaks early</td></tr>
+                  <tr><td><strong>4. Healthcare (IoMT)</strong></td><td>Wearable <code>ECG</code>, <code>SpO2</code>, glucose CGM, accelerometer fall bands</td><td><code>BLE</code> to smartphone + encrypted HIPAA TLS cloud</td><td>Streams arrhythmia alerts to doctors immediately; tracks cold-chain insulin/vaccine fridge compliance</td></tr>
+                  <tr><td><strong>5. Smart Energy &amp; Grids</strong></td><td>Smart <code>AMI</code> meters, Phasor Measurement Units (<code>PMU</code>)</td><td>Cellular <code>LTE-M / RF Mesh</code> + SCADA SDN switches</td><td>Pinpoints transformer outages instantly, supports rooftop solar net-metering, shifts peak factory loads</td></tr>
+                  <tr><td><strong>6. Supply Chain &amp; Food Cold-Chain</strong></td><td><code>UHF RFID</code> tags, <code>GPS</code> trackers, tilt shocks, temp loggers</td><td>Gateway pallet scans + cellular real-time tracking</td><td>Prevents temperature excursions on frozen seafood/drugs; speeds automated warehouse inventory counts</td></tr>
+                  <tr><td><strong>7. Industrial IoT (Industry 4.0)</strong></td><td><code>MEMS</code> vibration (<code>FFT</code>), thermal IR, acoustic leak probes</td><td>Wired <code>Ethernet TSN / OPC UA</code> + Digital Twins</td><td>Detects worn CNC bearings weeks before failure, eliminating unplanned assembly-line stops and boosting OEE</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="exam-notes">
+              <strong>Exam Scoring Tip:</strong> Never simply list domain names! For each domain, state the exact <strong>Sensor + Protocol + Automated Action</strong> trio (for example, Smart Agriculture = Capacitive Soil Probe + LoRaWAN + Automated Solenoid Drip Valve).
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PYQ 3
+               ============================================================== -->
+          <article class="topic" id="pyq-3" data-units="u1">
+            <div class="topic-title">
+              <span>Q3. Differentiate Between Wireless Sensor Networks (WSN) and IoT. (Unit 1)</span>
+              <div class="title-meta">
+                <a class="unit-link" id="q3uLink" href="unit-1.html?branch=it#part-6">Revise Unit 1 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="pyq-check" data-pyq="q3" /> Practiced</label>
+                <span class="unit-badge">Unit 1</span>
+              </div>
+            </div>
+
+            <p>
+              A <strong>Wireless Sensor Network (WSN)</strong> is a self-organizing mesh of spatially distributed battery-powered sensor motes cooperating locally to monitor an environment (such as forest fire temperature or glacier strain) and forward measurements hop-by-hop toward a central <strong>Sink Node</strong>. <strong>IoT</strong> is a far broader global paradigm: it often absorbs WSNs as local edge clusters while connecting heterogeneous smart devices, actuators, smartphones, and cloud databases directly via open IP addresses and bi-directional analytics APIs.
+            </p>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 198" width="760" height="198" role="img" aria-label="Comparison between Local Multi-Hop Wireless Sensor Network and Global Open IP IoT Architecture">
+                <defs><marker id="arP3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="198" fill="#ffffff"/>
+
+                <rect x="16" y="16" width="346" height="166" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="189" y="36" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">A. Wireless Sensor Network (WSN)</text>
+                <circle cx="62" cy="84" r="18" fill="#ffffff" stroke="#334155"/><text x="62" y="87" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">Mote 1</text>
+                <circle cx="136" cy="126" r="18" fill="#ffffff" stroke="#334155"/><text x="136" y="129" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">Mote 2</text>
+                <circle cx="136" cy="64" r="18" fill="#ffffff" stroke="#334155"/><text x="136" y="67" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">Mote 3</text>
+                <line x1="80" y1="84" x2="118" y2="68" stroke="#475569" stroke-width="1.3" marker-end="url(#arP3)"/>
+                <line x1="78" y1="95" x2="118" y2="118" stroke="#475569" stroke-width="1.3" marker-end="url(#arP3)"/>
+                <line x1="154" y1="68" x2="210" y2="90" stroke="#475569" stroke-width="1.5" marker-end="url(#arP3)"/>
+                <line x1="154" y1="122" x2="210" y2="100" stroke="#475569" stroke-width="1.5" marker-end="url(#arP3)"/>
+                <rect x="214" y="72" width="130" height="46" rx="5" fill="#e2e8f0" stroke="#334155"/><text x="279" y="92" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">Local Sink Node</text><text x="279" y="108" text-anchor="middle" font-size="7.2" fill="#475569">Local Log (No Public IP)</text>
+                <text x="189" y="166" text-anchor="middle" font-size="7.6" font-weight="700" fill="#475569">One-Way Multi-Hop Telemetry &bull; Homogeneous Motes</text>
+
+                <rect x="398" y="16" width="346" height="166" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="571" y="36" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1d4ed8">B. Internet of Things (IoT)</text>
+                <rect x="414" y="56" width="84" height="32" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="456" y="76" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">Sensors / WSN</text>
+                <rect x="414" y="106" width="84" height="32" rx="4" fill="#ffffff" stroke="#334155"/><text x="456" y="126" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">Actuators / Cam</text>
+                <line x1="498" y1="72" x2="532" y2="88" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arP3)"/>
+                <line x1="498" y1="122" x2="532" y2="104" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arP3)"/>
+                <rect x="536" y="64" width="76" height="62" rx="5" fill="#ffffff" stroke="#1d4ed8"/><text x="574" y="91" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">IP Gateway</text><text x="574" y="107" text-anchor="middle" font-size="7" fill="#475569">MQTT / TLS</text>
+                <line x1="612" y1="95" x2="636" y2="95" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arP3)"/>
+                <rect x="640" y="56" width="90" height="78" rx="6" fill="#1d4ed8"/><text x="685" y="84" text-anchor="middle" font-size="8.4" font-weight="800" fill="#ffffff">Cloud + Apps</text><text x="685" y="102" text-anchor="middle" font-size="7.2" fill="#dbeafe">IPv6 + Analytics</text><text x="685" y="118" text-anchor="middle" font-size="7.2" fill="#ffffff">2-Way Control</text>
+                <text x="571" y="166" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1d4ed8">Bidirectional Control &bull; Global Cloud + Heterogeneous</text>
+              </svg>
+              <div class="diagram-caption">Fig Q3: Local sink-centric WSN vs. bidirectional global IP-connected IoT cloud architecture.</div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Parameter</th><th>Wireless Sensor Network (WSN)</th><th>Internet of Things (IoT)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. Core Purpose</strong></td><td>Collect localized physical data toward a sink station</td><td>Connect smart physical things to global web apps &amp; control loops</td></tr>
+                  <tr><td><strong>2. Addressability</strong></td><td>Usually lacks public IP addresses (local node IDs only)</td><td>Every entity is globally addressable via <code>IPv6 / MAC / URI</code></td></tr>
+                  <tr><td><strong>3. Traffic Flow</strong></td><td>Predominantly one-way: Sensor Motes &rarr; Local Sink</td><td>Fully bidirectional: Telemetry Up + Actuation Commands Down</td></tr>
+                  <tr><td><strong>4. Cloud Connectivity</strong></td><td>Optional/absent; data often logged on local site PC</td><td>Mandatory core feature via Internet gateways &amp; cloud brokers</td></tr>
+                  <tr><td><strong>5. Device Types</strong></td><td>Homogeneous resource-constrained sensor motes</td><td>Heterogeneous mix: tiny motes, cameras, RPi hubs, PLCs, mobiles</td></tr>
+                  <tr><td><strong>6. Actuation Role</strong></td><td>Rarely drives mechanical outputs natively</td><td>Actively commands motors, valves, locks, and relays remotely</td></tr>
+                  <tr><td><strong>7. Topology</strong></td><td>Ad-hoc multi-hop Tree or Mesh forwarding between peers</td><td>Hybrid: Star, Mesh, Cellular WAN, and Fiber Cloud backbones</td></tr>
+                  <tr><td><strong>8. Analytics Depth</strong></td><td>Basic aggregation or local threshold logging</td><td>Cloud ML models, big data streams, and cross-app dashboards</td></tr>
+                  <tr><td><strong>9. Security Burden</strong></td><td>Physical tampering + local RF jamming/eavesdropping</td><td>Full internet threat surface (TLS, X.509 certs, DDoS, OTA signing)</td></tr>
+                  <tr><td><strong>10. Typical Example</strong></td><td>Wildfire temperature motes reporting to a ranger laptop</td><td>City-wide smart grid + EV chargers + billing mobile app</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PYQ 4
+               ============================================================== -->
+          <article class="topic" id="pyq-4" data-units="u1,u2">
+            <div class="topic-title">
+              <span>Q4. List the Sensors and Actuators Used in an IoT Environment and Explain Their Role With Examples. (Unit 2)</span>
+              <div class="title-meta">
+                <a class="unit-link" id="q4uLink" href="unit-2.html?branch=it#part-1">Revise Unit 2 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="pyq-check" data-pyq="q4" /> Practiced</label>
+                <span class="unit-badge">Unit 2</span>
+              </div>
+            </div>
+
+            <p>
+              In any closed-loop IoT system, <strong>Sensors</strong> act as input transducers converting physical properties (heat, motion, gas ppm) into electrical voltages or digital messages, while <strong>Actuators</strong> act as output transducers turning microcontroller electrical commands back into mechanical movement, electrical switching, or fluid valves.
+            </p>
+
+            <h3>Part A: Five Core IoT Sensor Categories &amp; Concrete Roles</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Sensor Category</th><th>Common IoT Devices</th><th>Role &amp; Real-World Example</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. Motion &amp; Orientation</strong></td><td><code>GPS</code> module, <code>MPU6050</code> Accelerometer &amp; Gyroscope, Magnetometer</td><td>Measures position, tilt, shock, and compass heading. <em>Example:</em> Detects shipping-crate drops or guides warehouse delivery carts.</td></tr>
+                  <tr><td><strong>2. Environmental</strong></td><td><code>DHT11/DHT22</code>, <code>LM35</code>, <code>DS18B20</code>, <code>BMP280</code> Pressure</td><td>Monitors ambient heat, relative humidity, and barometric altitude. <em>Example:</em> Maintains <code>2&ndash;8 &deg;C</code> limits inside vaccine refrigerators.</td></tr>
+                  <tr><td><strong>3. Chemical</strong></td><td><code>MQ-2 / MQ-135</code> Gas, Electrochemical <code>CO</code>, <code>pH / TDS / DO</code> probes</td><td>Measures toxic gases or liquid chemical purity. <em>Example:</em> <code>MQ-2</code> detects LPG leaks in smart kitchens; <code>DO</code> monitors aquaculture ponds.</td></tr>
+                  <tr><td><strong>4. Physical &amp; Safety</strong></td><td><code>HC-SR04</code> Ultrasonic, Inductive Proximity, Photoelectric Smoke, Magnetic Reed Switch</td><td>Measures non-contact liquid level, metallic proximity, smoke particles, or door contact. <em>Example:</em> Reed switch alerts when a bank vault door opens.</td></tr>
+                  <tr><td><strong>5. Perception</strong></td><td><code>LDR / Photodiode</code>, <code>PIR</code> Pyroelectric IR, <code>MEMS</code> Microphone</td><td>Replicates human sight, heat signatures, or hearing. <em>Example:</em> <code>PIR</code> turns office lights on only when human body heat moves indoors.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Part B: Three IoT Actuator Families &amp; Concrete Roles</h3>
+            <ul>
+              <li><strong>1. Motors (Rotary &amp; Linear Precision Motion):</strong>
+                <ul>
+                  <li><em>DC Motor:</em> Spins continuously via H-Bridge (<code>L298N</code>) PWM speed control for cooling fans and water pumps.</li>
+                  <li><em>Servo Motor:</em> Uses internal feedback potentiometer + <code>50 Hz PWM</code> (<code>1&ndash;2 ms</code> pulses) to hold exact angles (<code>0&ndash;180&deg;</code>) for robotic arms or automated greenhouse vents.</li>
+                  <li><em>Stepper Motor:</em> Rotates in exact digital step pulses (e.g., <code>1.8&deg;/step</code> = 200 steps/rev) without drift in CNC cutters and 3D printers.</li>
+                  <li><em>Linear Actuator:</em> Converts motor spin via lead screw into straight push/pull force to open heavy industrial skylights.</li>
+                </ul>
+              </li>
+              <li><strong>2. Relays (Electromechanical <code>EMR</code> &amp; Solid-State <code>SSR</code>):</strong> High-voltage isolation switches allowing tiny <code>3.3 V / 5 V</code> GPIO signals (driving optocoupler + transistor stage) to turn <code>230 V AC</code> air compressors or heaters ON/OFF cleanly via <code>COM</code>, <code>NO</code>, and <code>NC</code> terminals.</li>
+              <li><strong>3. Solenoids &amp; Solenoid Valves:</strong> Wire coils pulling a spring-return ferromagnetic plunger linearly when energized. <em>Example:</em> Immediately shuts a natural-gas pipeline valve or opens a farm drip irrigation pipe whenever moisture falls low. Always wired with an inverse parallel <strong>Flyback Diode (<code>1N4007</code>)</strong> to absorb inductive kickback spikes.</li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PYQ 5
+               ============================================================== -->
+          <article class="topic" id="pyq-5" data-units="u1,u5">
+            <div class="topic-title">
+              <span>Q5. What Are the Factors That Affect the Battery Life of Device Sensors Connected Together? (Unit 1 &amp; Unit 5)</span>
+              <div class="title-meta">
+                <a class="unit-link" id="q5uLink" href="unit-1.html?branch=it#part-3">Revise U1 P3 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="pyq-check" data-pyq="q5" /> Practiced</label>
+                <span class="unit-badge">Unit 1 &amp; Unit 5</span>
+              </div>
+            </div>
+
+            <p>
+              Connected battery sensor nodes typically fail not from sensor physics alone, yet from wireless radio airtime, multi-hop packet forwarding, and poorly gated wake cycles. Battery endurance obeys the weighted duty-cycle equation:
+            </p>
+            <div class="metric-block">
+              I_avg = (T_active &times; I_active + T_sleep &times; I_sleep) &divide; T_cycle &nbsp;&nbsp;|&nbsp;&nbsp; Battery_Life (hours) = (Capacity_mAh &times; Derating_Factor) &divide; I_avg
+            </div>
+            <ul>
+              <li><strong>1. Radio Transmission Power (<code>dBm</code>) &amp; Reporting Rate:</strong> Radios draw <code>15&ndash;180 mA</code> during active transmission&mdash;nearly 1,000&times; higher than microamp deep sleep. Sending readings every 10 seconds instead of every 15 minutes collapses battery life proportionally.</li>
+              <li><strong>2. Deep-Sleep Current &amp; Voltage Regulator Leakage:</strong> Cheap linear regulators (<code>LDO</code>s) and floating GPIO pins leak milliamps continuously even when the MCU sleeps; ultra-low-power nodes use switching buck converters and target total sleep draw under <code>10 &micro;A</code>.</li>
+              <li><strong>3. Network Topology &amp; Relay Overload ("Energy Hole" Problem):</strong> In connected <strong>Mesh or Tree WSNs</strong> (like ZigBee routers), nodes positioned closest to the central gateway/sink must relay traffic from dozens of outer nodes, draining far faster than isolated leaf sensors unless batteries or roles rotate.</li>
+              <li><strong>4. Protocol Choice &amp; Packet Overhead:</strong> Running chatty <code>TCP + TLS</code> over always-associated <code>Wi-Fi</code> keeps radios awake for seconds; ultra-frugal <code>BLE</code>, <code>CoAP/UDP</code>, or <code>LoRaWAN Class A</code> drops overhead to milliseconds.</li>
+              <li><strong>5. RF Interference, Retransmissions &amp; Spreading Factor:</strong> Noisy obstacles or collisions force automatic retries and slow data rates (for instance, LoRa shifting from <code>SF7</code> to <code>SF12</code> stretches Time-on-Air roughly <code>20&times;</code> per message!).</li>
+              <li><strong>6. Greedy Chemical Sensor Heaters:</strong> Metal-oxide gas sensors (<code>MQ-2/MQ-135</code>) burn <code>~150 mA</code> continuously inside heating elements unless power-gated off cleanly by a MOSFET between periodic samples.</li>
+              <li><strong>7. On-Board Compute &amp; Unaccelerated Cryptography:</strong> Software-based heavy cryptography or continuous neural inference prevents the CPU from entering deep sleep states promptly.</li>
+              <li><strong>8. Operating Temperature &amp; Battery Self-Discharge:</strong> Freezing winter temperatures raise internal battery impedance, cutting usable mAh capacity down to <code>70&ndash;80%</code> of datasheet rating.</li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PYQ 6
+               ============================================================== -->
+          <article class="topic" id="pyq-6" data-units="u3">
+            <div class="topic-title">
+              <span>Q6. Explain the Functionality of ZigBee Wireless Technology Used With IoT Devices. (Unit 3)</span>
+              <div class="title-meta">
+                <a class="unit-link" id="q6uLink" href="unit-3.html?branch=it#part-3">Revise Unit 3 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="pyq-check" data-pyq="q6" /> Practiced</label>
+                <span class="unit-badge">Unit 3</span>
+              </div>
+            </div>
+
+            <p>
+              <strong>ZigBee</strong> is an ultra-low-power wireless personal area network (<code>WPAN</code>) protocol built atop the <strong>IEEE 802.15.4</strong> physical and MAC standards. Operating primarily on the unlicensed <code>2.4 GHz</code> ISM band (<code>250 kbps</code> across 16 channels, plus <code>868/915 MHz</code> regional bands), it spans <code>10&ndash;100 m</code> per hop yet scales to vast indoor buildings through <strong>Self-Healing Mesh Routing</strong> supporting theoretically <code>65,000+</code> nodes.
+            </p>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 218" width="760" height="218" role="img" aria-label="ZigBee IEEE 802.15.4 Protocol Stack beside ZigBee Coordinator Router and End Device Self-Healing Mesh">
+                <defs><marker id="arP6" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="218" fill="#ffffff"/>
+
+                <rect x="16" y="16" width="290" height="186" rx="8" fill="#f8fafc" stroke="#334155"/>
+                <text x="161" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">A. ZigBee 4-Layer Protocol Stack</text>
+                <rect x="32" y="48" width="258" height="32" rx="4" fill="#1d4ed8"/><text x="161" y="68" text-anchor="middle" font-size="8.4" font-weight="800" fill="#ffffff">APL: App Profiles + ZCL (ZigBee Alliance)</text>
+                <rect x="32" y="86" width="258" height="32" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="161" y="106" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1d4ed8">NWK: Mesh Routing + PAN Join (ZigBee)</text>
+                <rect x="32" y="124" width="258" height="32" rx="4" fill="#ffffff" stroke="#334155"/><text x="161" y="144" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">MAC: CSMA-CA, Beacons (IEEE 802.15.4)</text>
+                <rect x="32" y="162" width="258" height="30" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="161" y="181" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">PHY: 2.4 GHz O-QPSK, 250 kbps (802.15.4)</text>
+
+                <rect x="326" y="16" width="418" height="186" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="535" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8">B. Three Device Roles &amp; Self-Healing Mesh</text>
+
+                <rect x="468" y="48" width="134" height="34" rx="6" fill="#1d4ed8"/><text x="535" y="69" text-anchor="middle" font-size="8.6" font-weight="800" fill="#ffffff">Coordinator (ZC)</text>
+                <rect x="364" y="102" width="110" height="32" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/><text x="419" y="122" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">Router (ZR1)</text>
+                <rect x="594" y="102" width="110" height="32" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/><text x="649" y="122" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">Router (ZR2)</text>
+
+                <rect x="342" y="156" width="102" height="28" rx="4" fill="#ffffff" stroke="#334155"/><text x="393" y="174" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">End Node (ZED)</text>
+                <rect x="484" y="156" width="102" height="28" rx="4" fill="#ffffff" stroke="#334155"/><text x="535" y="174" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">End Node (ZED)</text>
+                <rect x="626" y="156" width="102" height="28" rx="4" fill="#ffffff" stroke="#334155"/><text x="677" y="174" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">End Node (ZED)</text>
+
+                <line x1="490" y1="82" x2="435" y2="102" stroke="#1d4ed8" stroke-width="1.6"/>
+                <line x1="580" y1="82" x2="635" y2="102" stroke="#1d4ed8" stroke-width="1.6"/>
+                <line x1="474" y1="118" x2="594" y2="118" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4,3"/>
+                <line x1="406" y1="134" x2="393" y2="156" stroke="#334155" stroke-width="1.3"/>
+                <line x1="436" y1="134" x2="520" y2="156" stroke="#334155" stroke-width="1.3"/>
+                <line x1="654" y1="134" x2="677" y2="156" stroke="#334155" stroke-width="1.3"/>
+              </svg>
+              <div class="diagram-caption">Fig Q6: ZigBee layered stack (IEEE 802.15.4 + NWK/APL) and three mesh device roles (ZC, ZR, ZED).</div>
+            </div>
+
+            <h3>Key Functional Mechanisms &amp; Three Node Roles</h3>
+            <ul>
+              <li><strong>ZigBee Coordinator (<code>ZC</code>):</strong> Exactly one per network. Selects RF frequency channel and PAN ID, initiates the network, serves as the <strong>Trust Center</strong> issuing <code>AES-128</code> keys, and bridges onto IP/Wi-Fi gateways. Always mains-powered.</li>
+              <li><strong>ZigBee Router (<code>ZR</code>):</strong> Acts as an intermediate multi-hop packet relay running <code>AODV</code> mesh routing tables. If one neighbor bulb or router dies, routers dynamically rediscover alternate paths automatically (<strong>Self-Healing Mesh</strong>).</li>
+              <li><strong>ZigBee End Device (<code>ZED</code>):</strong> Low-cost, coin-cell sensor (door contact, dimmer button) speaking strictly with its designated Parent Router. Sleeps over <code>99%</code> of the time and never wastes energy forwarding neighbor frames!</li>
+              <li><strong>Channel Access &amp; Security:</strong> Uses <code>CSMA/CA</code> collision avoidance at the MAC layer, <code>AES-128-CCM</code> link/network encryption, and standardized ZigBee Cluster Library (<code>ZCL</code>) profiles so smart lights/switches interoperate smoothly across brands.</li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PYQ 7
+               ============================================================== -->
+          <article class="topic" id="pyq-7" data-units="u3">
+            <div class="topic-title">
+              <span>Q7. With the Help of Neat Diagrams, Describe the Different Levels of Machine-to-Machine (M2M) Communication. (Unit 3)</span>
+              <div class="title-meta">
+                <a class="unit-link" id="q7uLink" href="unit-3.html?branch=it#part-5">Revise Unit 3 P5 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="pyq-check" data-pyq="q7" /> Practiced</label>
+                <span class="unit-badge">Unit 3</span>
+              </div>
+            </div>
+
+            <p>
+              <strong>Machine-to-Machine (M2M) Communication</strong> refers to direct autonomous telemetry and control between physical machines and central software systems without human typing. University syllabi categorize M2M/IoT communication levels along two complementary perspectives: the <strong>ETSI Three-Domain Architectural Model</strong> and the <strong>Six Progressive Deployment Complexity Levels (Level 1 to Level 6)</strong> standardized by Bahga &amp; Madisetti.
+            </p>
+
+            <h3>1. ETSI Three-Domain M2M Architecture (Communication Path)</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 144" width="760" height="144" role="img" aria-label="ETSI Three-Domain M2M Communication Model linking Device Domain through Core Network Domain to Application Domain">
+                <defs><marker id="arP7a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="144" fill="#ffffff"/>
+                <rect x="18" y="20" width="214" height="104" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="125" y="44" text-anchor="middle" font-size="9.8" font-weight="800" fill="#0f172a">1. M2M Device Domain</text>
+                <text x="125" y="66" text-anchor="middle" font-size="8" fill="#475569">Meters, ATMs, PLC Valves</text>
+                <text x="125" y="84" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">+ M2M Area Gateway</text>
+                <text x="125" y="106" text-anchor="middle" font-size="7.4" fill="#475569">(ZigBee / Serial / BLE)</text>
+
+                <line x1="232" y1="72" x2="270" y2="72" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arP7a)"/>
+
+                <rect x="274" y="20" width="212" height="104" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="380" y="44" text-anchor="middle" font-size="9.8" font-weight="800" fill="#1d4ed8">2. M2M Network Domain</text>
+                <text x="380" y="66" text-anchor="middle" font-size="8" fill="#0f172a">Cellular GSM/LTE-M/NB-IoT</text>
+                <text x="380" y="84" text-anchor="middle" font-size="8" font-weight="700" fill="#334155">+ M2M Service Core Layer</text>
+                <text x="380" y="106" text-anchor="middle" font-size="7.4" fill="#475569">(IPv6 / xDSL / Satellite WAN)</text>
+
+                <line x1="486" y1="72" x2="524" y2="72" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arP7a)"/>
+
+                <rect x="528" y="20" width="214" height="104" rx="8" fill="#1d4ed8"/>
+                <text x="635" y="44" text-anchor="middle" font-size="9.8" font-weight="800" fill="#ffffff">3. M2M Application Domain</text>
+                <text x="635" y="66" text-anchor="middle" font-size="8" fill="#dbeafe">Middleware Business Logic</text>
+                <text x="635" y="84" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">+ Enterprise ERP / Billing</text>
+                <text x="635" y="106" text-anchor="middle" font-size="7.4" fill="#dbeafe">(Remote Alerts &amp; Analytics)</text>
+              </svg>
+              <div class="diagram-caption">Fig Q7a: ETSI three-domain M2M communication hierarchy spanning field hardware to enterprise servers.</div>
+            </div>
+
+            <h3>2. Six Progressive Deployment Levels of M2M / IoT Systems (Levels 1&ndash;6)</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 286" width="760" height="286" role="img" aria-label="Six Levels of M2M and IoT Systems from Single Local Node at Level 1 up to Multi-Node Centralized Controller Cloud at Level 6">
+                <rect x="0" y="0" width="760" height="286" fill="#ffffff"/>
+
+                <rect x="18" y="14" width="228" height="122" rx="7" fill="#f8fafc" stroke="#334155"/><text x="132" y="34" text-anchor="middle" font-size="9.4" font-weight="800" fill="#1d4ed8">Level 1: Single Node + Local</text>
+                <rect x="30" y="46" width="84" height="38" rx="4" fill="#ffffff" stroke="#334155"/><text x="72" y="64" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">Node + Local</text><text x="72" y="76" text-anchor="middle" font-size="7" fill="#475569">REST + DB</text>
+                <line x1="114" y1="65" x2="144" y2="65" stroke="#1d4ed8" stroke-width="1.4"/>
+                <rect x="144" y="46" width="90" height="38" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="189" y="64" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">Local LAN App</text><text x="189" y="76" text-anchor="middle" font-size="7" fill="#475569">Zero Cloud</text>
+                <text x="132" y="106" text-anchor="middle" font-size="7.5" fill="#475569">Low Complexity &bull; Home Light Switch</text><text x="132" y="122" text-anchor="middle" font-size="7" fill="#1d4ed8">Data stays 100% on-premise</text>
+
+                <rect x="266" y="14" width="228" height="122" rx="7" fill="#f8fafc" stroke="#334155"/><text x="380" y="34" text-anchor="middle" font-size="9.4" font-weight="800" fill="#1d4ed8">Level 2: Single Node + Cloud</text>
+                <rect x="278" y="46" width="84" height="38" rx="4" fill="#ffffff" stroke="#334155"/><text x="320" y="64" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">Sensor + REST</text><text x="320" y="76" text-anchor="middle" font-size="7" fill="#475569">Local Analysis</text>
+                <line x1="362" y1="65" x2="392" y2="65" stroke="#1d4ed8" stroke-width="1.4"/>
+                <rect x="392" y="46" width="90" height="38" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="437" y="64" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1d4ed8">Cloud DB + App</text><text x="437" y="76" text-anchor="middle" font-size="7" fill="#475569">Remote UI</text>
+                <text x="380" y="106" text-anchor="middle" font-size="7.5" fill="#475569">Smart Irrigation (Local Threshold)</text><text x="380" y="122" text-anchor="middle" font-size="7" fill="#1d4ed8">Cloud stores &amp; displays state</text>
+
+                <rect x="514" y="14" width="228" height="122" rx="7" fill="#f8fafc" stroke="#334155"/><text x="628" y="34" text-anchor="middle" font-size="9.4" font-weight="800" fill="#1d4ed8">Level 3: Single Node + Cloud AI</text>
+                <rect x="526" y="46" width="84" height="38" rx="4" fill="#ffffff" stroke="#334155"/><text x="568" y="64" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">WebSocket/REST</text><text x="568" y="76" text-anchor="middle" font-size="7" fill="#475569">Sensor Stream</text>
+                <line x1="610" y1="65" x2="640" y2="65" stroke="#1d4ed8" stroke-width="1.4"/>
+                <rect x="640" y="46" width="90" height="38" rx="4" fill="#1d4ed8"/><text x="685" y="64" text-anchor="middle" font-size="7.6" font-weight="800" fill="#ffffff">Cloud Big Data</text><text x="685" y="76" text-anchor="middle" font-size="7" fill="#dbeafe">Cloud Analytics</text>
+                <text x="628" y="106" text-anchor="middle" font-size="7.5" fill="#475569">Cold-Chain Shock Telemetry</text><text x="628" y="122" text-anchor="middle" font-size="7" fill="#1d4ed8">Cloud handles heavy computing</text>
+
+                <rect x="18" y="150" width="228" height="122" rx="7" fill="#eff6ff" stroke="#1d4ed8"/><text x="132" y="170" text-anchor="middle" font-size="9.4" font-weight="800" fill="#1d4ed8">Level 4: Multi-Node + Cloud</text>
+                <rect x="30" y="182" width="84" height="38" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="72" y="200" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">N Nodes</text><text x="72" y="212" text-anchor="middle" font-size="7" fill="#475569">Local Obs + WS</text>
+                <line x1="114" y1="201" x2="144" y2="201" stroke="#1d4ed8" stroke-width="1.4"/>
+                <rect x="144" y="182" width="90" height="38" rx="4" fill="#ffffff" stroke="#334155"/><text x="189" y="200" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">Cloud DB + App</text><text x="189" y="212" text-anchor="middle" font-size="7" fill="#475569">Observer Nodes</text>
+                <text x="132" y="242" text-anchor="middle" font-size="7.5" fill="#0f172a">Urban Noise / Air Pollution Grid</text><text x="132" y="258" text-anchor="middle" font-size="7" fill="#1d4ed8">Independent multi-node upload</text>
+
+                <rect x="266" y="150" width="228" height="122" rx="7" fill="#eff6ff" stroke="#1d4ed8"/><text x="380" y="170" text-anchor="middle" font-size="9.4" font-weight="800" fill="#1d4ed8">Level 5: Nodes + Coordinator</text>
+                <rect x="276" y="182" width="58" height="38" rx="4" fill="#ffffff" stroke="#334155"/><text x="305" y="204" text-anchor="middle" font-size="7.3" font-weight="700" fill="#0f172a">End Nodes</text>
+                <line x1="334" y1="201" x2="352" y2="201" stroke="#1d4ed8" stroke-width="1.4"/>
+                <rect x="352" y="182" width="58" height="38" rx="4" fill="#1d4ed8"/><text x="381" y="204" text-anchor="middle" font-size="7.2" font-weight="800" fill="#ffffff">Coord GW</text>
+                <line x1="410" y1="201" x2="428" y2="201" stroke="#1d4ed8" stroke-width="1.4"/>
+                <rect x="428" y="182" width="56" height="38" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="456" y="204" text-anchor="middle" font-size="7.3" font-weight="700" fill="#1d4ed8">Cloud</text>
+                <text x="380" y="242" text-anchor="middle" font-size="7.5" fill="#0f172a">Forest Fire WSN + Gateway</text><text x="380" y="258" text-anchor="middle" font-size="7" fill="#1d4ed8">Coordinator collects &amp; uplinks</text>
+
+                <rect x="514" y="150" width="228" height="122" rx="7" fill="#1d4ed8"/><text x="628" y="170" text-anchor="middle" font-size="9.4" font-weight="800" fill="#ffffff">Level 6: Fleet + Central Controller</text>
+                <rect x="526" y="182" width="84" height="38" rx="4" fill="#ffffff"/><text x="568" y="200" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0f172a">N Nodes</text><text x="568" y="212" text-anchor="middle" font-size="6.8" fill="#1d4ed8">WebSocket Stream</text>
+                <line x1="610" y1="201" x2="640" y2="201" stroke="#ffffff" stroke-width="1.5"/>
+                <rect x="640" y="182" width="90" height="38" rx="4" fill="#eff6ff"/><text x="685" y="200" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1d4ed8">Central Ctrl</text><text x="685" y="212" text-anchor="middle" font-size="6.8" fill="#0f172a">+ Analytics App</text>
+                <text x="628" y="242" text-anchor="middle" font-size="7.5" fill="#dbeafe">Weather Radar / Power Grid</text><text x="628" y="258" text-anchor="middle" font-size="7" fill="#ffffff">Controller commands full fleet</text>
+              </svg>
+              <div class="diagram-caption">Fig Q7b: Canonical Levels 1 through 6 of M2M / IoT system scale from local single-node automation to centrally controlled cloud fleets.</div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Level</th><th>Nodes &amp; Control Placement</th><th>Cloud &amp; Analytics</th><th>Representative Example</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Level 1</strong></td><td>Single node hosts device, local REST service, DB, and local UI</td><td>None (100% LAN)</td><td>Smart bedroom light &amp; relay automation</td></tr>
+                  <tr><td><strong>Level 2</strong></td><td>Single node runs local decision logic; updates cloud record</td><td>Cloud DB stores history</td><td>Single-field smart irrigation trigger</td></tr>
+                  <tr><td><strong>Level 3</strong></td><td>Single resource-constrained node streams raw telemetry upward</td><td>Cloud performs all storage &amp; heavy analytics</td><td>Refrigerated parcel vibration &amp; temp logger</td></tr>
+                  <tr><td><strong>Level 4</strong></td><td>Multiple independent sensor nodes + local/cloud observer nodes</td><td>Cloud stores aggregated regional trends</td><td>Distributed city air-pollution &amp; noise map</td></tr>
+                  <tr><td><strong>Level 5</strong></td><td>Multiple dumb end nodes + dedicated <strong>Coordinator Node</strong> aggregating data</td><td>Coordinator pushes structured batches to cloud</td><td>Multi-zone forest fire WSN + LoRa gateway</td></tr>
+                  <tr><td><strong>Level 6</strong></td><td>Many independent sensor/actuator nodes managed by one <strong>Central Controller</strong></td><td>Central Cloud Analytics + global orchestration commands</td><td>National smart energy grid / weather stations</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PYQ 8
+               ============================================================== -->
+          <article class="topic" id="pyq-8" data-units="u3">
+            <div class="topic-title">
+              <span>Q8. Analyze in Detail LoRaWAN Technology, Illustrate the Layers, MAC Format and Architecture. (Unit 3)</span>
+              <div class="title-meta">
+                <a class="unit-link" id="q8uLink" href="unit-3.html?branch=it#part-3">Revise Unit 3 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="pyq-check" data-pyq="q8" /> Practiced</label>
+                <span class="unit-badge">Unit 3</span>
+              </div>
+            </div>
+
+            <p>
+              It is vital to separate the physical radio layer <strong>LoRa</strong> from the network software layer <strong>LoRaWAN</strong>: <strong>LoRa</strong> is Semtech&rsquo;s proprietary physical modulation using <strong>Chirp Spread Spectrum (<code>CSS</code>)</strong> across unlicensed sub-GHz ISM bands (<code>433 / 868 / 915 / 865 MHz</code>) yielding <code>2&ndash;5 km</code> urban and <code>10&ndash;15 km</code> rural reach at <code>0.3&ndash;50 kbps</code>, whereas <strong>LoRaWAN</strong> is the open LoRa Alliance <strong>MAC &amp; Network Architecture</strong> managing security keys, Adaptive Data Rate (<code>ADR</code>), gateway routing, and battery classes.
+            </p>
+
+            <h3>1. Protocol Stack Layers &amp; Star-of-Stars Architecture</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 202" width="760" height="202" role="img" aria-label="LoRaWAN Protocol Stack Layers beside Star-of-Stars Topology with End Nodes, Gateways, Network Server and Application Server">
+                <defs><marker id="arP8" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="202" fill="#ffffff"/>
+
+                <rect x="16" y="16" width="268" height="170" rx="8" fill="#f8fafc" stroke="#334155"/>
+                <text x="150" y="35" text-anchor="middle" font-size="9.8" font-weight="800" fill="#0f172a">A. LoRaWAN Stack Layers</text>
+                <rect x="30" y="45" width="240" height="38" rx="4" fill="#1d4ed8"/><text x="150" y="62" text-anchor="middle" font-size="8.2" font-weight="800" fill="#ffffff">Application Layer (AppSKey)</text><text x="150" y="75" text-anchor="middle" font-size="7" fill="#dbeafe">Sensor Bytes / Cayenne / CBOR</text>
+                <rect x="30" y="89" width="240" height="44" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="150" y="106" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">LoRaWAN MAC (NwkSKey)</text><text x="150" y="122" text-anchor="middle" font-size="7" fill="#0f172a">Class A (Sleep RX) | Class B | Class C</text>
+                <rect x="30" y="139" width="240" height="38" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="150" y="156" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">LoRa PHY (CSS SF7&ndash;SF12)</text><text x="150" y="169" text-anchor="middle" font-size="7" fill="#475569">EU868 / US915 / IN865 &bull; 1% Duty</text>
+
+                <rect x="304" y="16" width="440" height="170" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="524" y="35" text-anchor="middle" font-size="9.8" font-weight="800" fill="#1d4ed8">B. Star-of-Stars Architecture</text>
+
+                <rect x="318" y="54" width="84" height="38" rx="4" fill="#ffffff" stroke="#334155"/><text x="360" y="77" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">End Node 1</text>
+                <rect x="318" y="108" width="84" height="38" rx="4" fill="#ffffff" stroke="#334155"/><text x="360" y="131" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">End Node 2</text>
+
+                <line x1="402" y1="73" x2="438" y2="73" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="3,2"/>
+                <line x1="402" y1="73" x2="438" y2="127" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="3,2"/>
+                <line x1="402" y1="127" x2="438" y2="127" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="3,2"/>
+
+                <rect x="442" y="54" width="90" height="38" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="487" y="77" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1d4ed8">Gateway 1</text>
+                <rect x="442" y="108" width="90" height="38" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="487" y="131" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1d4ed8">Gateway 2</text>
+
+                <line x1="532" y1="73" x2="564" y2="96" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arP8)"/>
+                <line x1="532" y1="127" x2="564" y2="104" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arP8)"/>
+
+                <rect x="568" y="64" width="82" height="72" rx="5" fill="#1d4ed8"/><text x="609" y="88" text-anchor="middle" font-size="7.8" font-weight="800" fill="#ffffff">Network</text><text x="609" y="102" text-anchor="middle" font-size="7.8" font-weight="800" fill="#ffffff">Server</text><text x="609" y="120" text-anchor="middle" font-size="6.8" fill="#dbeafe">Dedup &amp; ADR</text>
+                <line x1="650" y1="100" x2="668" y2="100" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arP8)"/>
+                <rect x="670" y="64" width="64" height="72" rx="5" fill="#ffffff" stroke="#334155"/><text x="702" y="88" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a">App</text><text x="702" y="102" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a">Server</text><text x="702" y="120" text-anchor="middle" font-size="6.8" fill="#475569">AppSKey</text>
+
+                <text x="524" y="170" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569">All Gateways Forward Raw RF Over Backhaul &bull; Network Server Removes Duplicates</text>
+              </svg>
+              <div class="diagram-caption">Fig Q8a: LoRaWAN protocol layers paired with its Star-of-Stars cloud forwarding topology.</div>
+            </div>
+
+            <ul>
+              <li><strong>Three Device Classes:</strong> <strong>Class A</strong> (lowest energy: opens two brief RX1/RX2 windows strictly after an uplink TX&mdash;5+ year battery), <strong>Class B</strong> (opens scheduled time-synchronized ping slots via gateway beacons), <strong>Class C</strong> (keeps RX open constantly except when transmitting&mdash;mains-powered street controllers).</li>
+              <li><strong>Four Architecture Entities:</strong> (1) <em>End Nodes</em> (broadcast RF uplink packets without associating with one specific gateway), (2) <em>Gateways</em> (transparent bridges converting LoRa RF to IP UDP packets), (3) <em>Network Server (<code>NS</code>)</em> (deduplicates multiple gateway copies, validates <code>MIC</code> via <code>NwkSKey</code>, tunes <code>SF7&ndash;SF12</code> via <code>ADR</code>), and (4) <em>Application &amp; Join Servers (<code>AS / JS</code>)</em> (handle <code>OTAA</code> root keys and decrypt sensor data using <code>AppSKey</code>).</li>
+            </ul>
+
+            <h3>2. LoRaWAN MAC Frame Format (<code>PHYPayload</code> Breakdown)</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 176" width="760" height="176" role="img" aria-label="LoRaWAN PHYPayload Frame Structure showing MHDR MACPayload with FHDR FPort FRMPayload and 4-byte MIC">
+                <rect x="0" y="0" width="760" height="176" fill="#ffffff"/>
+                <rect x="18" y="14" width="110" height="36" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="73" y="30" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1d4ed8">MHDR (1 B)</text><text x="73" y="43" text-anchor="middle" font-size="7" fill="#475569">MType | RFU | Major</text>
+                <rect x="132" y="14" width="496" height="36" rx="4" fill="#1d4ed8"/><text x="380" y="36" text-anchor="middle" font-size="9.4" font-weight="800" fill="#ffffff">MACPayload (Variable Length &mdash; Data or Join Frame)</text>
+                <rect x="632" y="14" width="110" height="36" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="687" y="30" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1d4ed8">MIC (4 B)</text><text x="687" y="43" text-anchor="middle" font-size="7" fill="#475569">AES-CMAC NwkSKey</text>
+
+                <line x1="132" y1="50" x2="78" y2="70" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,3"/>
+                <line x1="628" y1="50" x2="682" y2="70" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+                <rect x="78" y="70" width="276" height="36" rx="4" fill="#f8fafc" stroke="#334155"/><text x="216" y="92" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">FHDR (Frame Header: 7&ndash;22 Bytes)</text>
+                <rect x="358" y="70" width="94" height="36" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="405" y="92" text-anchor="middle" font-size="8.4" font-weight="800" fill="#0f172a">FPort (1 B)</text>
+                <rect x="456" y="70" width="226" height="36" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="569" y="92" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1d4ed8">FRMPayload (Encrypted Sensor Bytes)</text>
+
+                <line x1="78" y1="106" x2="78" y2="124" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,3"/>
+                <line x1="354" y1="106" x2="490" y2="124" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+                <rect x="78" y="124" width="114" height="36" rx="4" fill="#ffffff" stroke="#334155"/><text x="135" y="140" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">DevAddr (4 B)</text><text x="135" y="152" text-anchor="middle" font-size="6.8" fill="#475569">Short Node ID</text>
+                <rect x="196" y="124" width="90" height="36" rx="4" fill="#ffffff" stroke="#334155"/><text x="241" y="140" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">FCtrl (1 B)</text><text x="241" y="152" text-anchor="middle" font-size="6.8" fill="#475569">ADR / ACK Flags</text>
+                <rect x="290" y="124" width="96" height="36" rx="4" fill="#ffffff" stroke="#334155"/><text x="338" y="140" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">FCnt (2 B)</text><text x="338" y="152" text-anchor="middle" font-size="6.8" fill="#475569">Frame Counter</text>
+                <rect x="390" y="124" width="100" height="36" rx="4" fill="#ffffff" stroke="#334155"/><text x="440" y="140" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">FOpts (0&ndash;15 B)</text><text x="440" y="152" text-anchor="middle" font-size="6.8" fill="#475569">Piggyback MAC Cmds</text>
+              </svg>
+              <div class="diagram-caption">Fig Q8b: Complete LoRaWAN MAC payload structure inside the physical packet.</div>
+            </div>
+            <ul>
+              <li><strong><code>MHDR</code> (1 Byte):</strong> Identifies message type (<code>MType</code>: Join-Request, Join-Accept, Unconfirmed/Confirmed Data Up or Down) and LoRaWAN major version.</li>
+              <li><strong><code>FHDR</code> (Frame Header):</strong> Carries 32-bit network <code>DevAddr</code>, <code>FCtrl</code> flags (ADR enable, ACK request, pending downlink), replay-stopping <code>FCnt</code> frame counter, and optional inline MAC commands (<code>FOpts</code>).</li>
+              <li><strong><code>FPort</code> (1 Byte) &amp; <code>FRMPayload</code>:</strong> <code>FPort = 0</code> carries encrypted MAC commands only; <code>FPort 1..223</code> routes application sensor payloads encrypted via <code>AppSKey</code>.</li>
+              <li><strong><code>MIC</code> (4 Bytes):</strong> Message Integrity Code computed over the header + payload with <code>NwkSKey</code> so forged packets fail verification immediately at the Network Server.</li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PYQ 9
+               ============================================================== -->
+          <article class="topic" id="pyq-9" data-units="u4">
+            <div class="topic-title">
+              <span>Q9. Describe the Procedure of Building IoT With Raspberry Pi. What Are the Physical Devices and Endpoints? (Unit 4)</span>
+              <div class="title-meta">
+                <a class="unit-link" id="q9uLink" href="unit-4.html?branch=it#part-4">Revise Unit 4 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="pyq-check" data-pyq="q9" /> Practiced</label>
+                <span class="unit-badge">Unit 4</span>
+              </div>
+            </div>
+
+            <h3>Part A: Physical Devices vs. IoT Endpoints</h3>
+            <ul>
+              <li><strong>Physical Devices:</strong> Tangible hardware boards and peripherals converting real-world variables into computer signals or performing physical actuation: the <strong>Raspberry Pi Single-Board Computer (<code>SBC</code>)</strong> itself (64-bit ARM SoC, Linux OS, 40-pin <code>3.3 V</code> GPIO header, <code>eth0/wlan0</code>), wired <strong>Sensors</strong> (<code>BME280</code> over I2C, <code>DHT22</code>, external <code>ADS1115/MCP3008</code> ADC since Pi lacks native analog inputs, CSI camera), and <strong>Actuators</strong> (<code>3.3 V</code> opto-isolated relays, servos via common ground). <em>Hardware safety rule:</em> RPi pins tolerate strictly <code>3.3 V</code> max&mdash;any <code>5 V</code> echo sensor must pass through a resistor voltage divider!</li>
+              <li><strong>IoT Endpoints:</strong> Logical software network addresses (HTTP REST URIs, MQTT topics, or WebSocket channels) where data arrives or control actions trigger:
+                <ul>
+                  <li><em>Device-Hosted Endpoints:</em> Local Flask/FastAPI URLs served by the Pi itself (e.g., <code>POST http://192.168.1.40:5000/api/pump</code>) turning relays ON/OFF over LAN.</li>
+                  <li><em>Cloud Server Endpoints:</em> Remote backend HTTPS routes (<code>https://api.farmcloud.example/v1/telemetry</code>) or MQTT broker topics (<code>farm/zone1/temp</code>) receiving JSON telemetry.</li>
+                </ul>
+              </li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 192" width="760" height="192" role="img" aria-label="Raspberry Pi IoT Architecture contrasting Physical Hardware Devices on the Left with Software Endpoints on the Right">
+                <defs><marker id="arP9" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="192" fill="#ffffff"/>
+
+                <rect x="16" y="16" width="222" height="160" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="127" y="38" text-anchor="middle" font-size="9.8" font-weight="800" fill="#0f172a">Physical Devices (3.3V Safety)</text>
+                <rect x="30" y="50" width="194" height="32" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="127" y="70" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Sensors: BME280 (I2C) / DHT22</text>
+                <rect x="30" y="90" width="194" height="32" rx="4" fill="#ffffff" stroke="#334155"/><text x="127" y="110" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">External ADC (ADS1115) + CSI Cam</text>
+                <rect x="30" y="130" width="194" height="32" rx="4" fill="#ffffff" stroke="#334155"/><text x="127" y="150" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Opto-Relay + Servo (Ext PSU)</text>
+
+                <line x1="238" y1="96" x2="266" y2="96" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arP9)"/>
+
+                <rect x="270" y="16" width="220" height="160" rx="8" fill="#1d4ed8"/>
+                <text x="380" y="38" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Raspberry Pi SBC (Edge Node)</text>
+                <rect x="284" y="50" width="192" height="34" rx="4" fill="#eff6ff"/><text x="380" y="71" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1d4ed8">RPi OS + raspi-config (SSH / I2C)</text>
+                <rect x="284" y="92" width="192" height="34" rx="4" fill="#ffffff"/><text x="380" y="113" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f172a">Python gpiozero + requests / Flask</text>
+                <rect x="284" y="134" width="192" height="30" rx="4" fill="#eff6ff"/><text x="380" y="153" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1d4ed8">systemd Auto-Boot + eth0/wlan0</text>
+
+                <line x1="490" y1="96" x2="518" y2="96" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arP9)"/>
+
+                <rect x="522" y="16" width="222" height="160" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="633" y="38" text-anchor="middle" font-size="9.8" font-weight="800" fill="#1d4ed8">Logical Endpoints (APIs)</text>
+                <rect x="536" y="50" width="194" height="34" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="633" y="71" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">Cloud POST: /v1/telemetry (HTTPS)</text>
+                <rect x="536" y="92" width="194" height="34" rx="4" fill="#ffffff" stroke="#334155"/><text x="633" y="113" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">MQTT Broker: farm/zone1/temp</text>
+                <rect x="536" y="134" width="194" height="30" rx="4" fill="#ffffff" stroke="#334155"/><text x="633" y="153" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">Device Endpoint: POST /api/pump</text>
+              </svg>
+              <div class="diagram-caption">Fig Q9: Complete Raspberry Pi deployment dividing physical hardware interfaces from logical cloud/LAN endpoints.</div>
+            </div>
+
+            <h3>Part B: Seven-Step Procedure to Build an IoT System with Raspberry Pi</h3>
+            <ol>
+              <li><strong>Flash &amp; Pre-Configure OS:</strong> Write Raspberry Pi OS onto a microSD card using <em>Raspberry Pi Imager</em>, enabling SSH (<code>Port 22</code>), hostname (<code>rpi-node.local</code>), and local Wi-Fi credentials pre-boot.</li>
+              <li><strong>Remote Headless Access &amp; Peripheral Enablement:</strong> Log in via <code>ssh pi@rpi-node.local</code>, update Linux packages, and run <code>sudo raspi-config</code> to enable <code>I2C</code>, <code>SPI</code>, <code>1-Wire</code>, or <code>Camera</code>.</li>
+              <li><strong>Wire Physical Sensors &amp; Actuators Safely:</strong> Connect <code>3.3 V</code>-safe sensors, share common <code>GND</code>, insert resistor dividers on <code>5 V</code> echoes, and connect heavy pumps through opto-isolated relay boards powered externally.</li>
+              <li><strong>Establish Network &amp; Time Sync:</strong> Connect via wired <code>eth0</code>, Wi-Fi <code>wlan0</code> (<code>nmcli</code>), or 4G LTE dongle, verify connectivity (<code>ping 8.8.8.8</code>), and verify accurate <code>NTP</code> timestamps for log integrity.</li>
+              <li><strong>Write Python Control &amp; Telemetry Logic:</strong> Use <code>gpiozero</code>, <code>smbus2</code>, and <code>requests</code> or <code>paho-mqtt</code> inside Python loops alongside local <code>SQLite</code> buffering for offline resilience.</li>
+              <li><strong>Integrate Server/Cloud Endpoints:</strong> Push JSON measurements to cloud REST APIs via <code>requests.post()</code> or host a lightweight Flask endpoint exposing device status cleanly.</li>
+              <li><strong>Configure Auto-Boot &amp; Security:</strong> Register the Python daemon inside Linux <code>systemd</code> (<code>Restart=always</code>), rotate microSD logs, and enforce key-based SSH login.</li>
+            </ol>
+
+            <div class="code-head"><span>Python RPi Edge Telemetry Loop -> Cloud REST Endpoint (<code>rpi_telemetry.py</code>)</span><button class="btn" type="button" data-copy-code="codeRpiPy" style="padding:0.18rem 0.55rem; font-size:0.74rem;">Copy Code</button></div>
+            <pre><code id="codeRpiPy">import time, requests
+from gpiozero import OutputDevice
+
+pump_relay = OutputDevice(17, active_high=False, initial_value=False)  # GPIO 17 (Physical Pin 11)
+CLOUD_ENDPOINT = "https://api.farmportal.example/v1/telemetry"
+
+while True:
+    moisture = 28.4  # Replace with ADS1115 I2C ADC sensor read
+    if moisture &lt; 35.0:
+        pump_relay.on()
+    else:
+        pump_relay.off()
+    try:
+        requests.post(CLOUD_ENDPOINT, json={"node": "rpi-01", "moisture": moisture}, timeout=4)
+    except requests.RequestException:
+        pass  # Fall back to local SQLite log when WAN drops
+    time.sleep(10)</code></pre>
+          </article>
+
+          <!-- ==============================================================
+               PYQ 10
+               ============================================================== -->
+          <article class="topic" id="pyq-10" data-units="u4">
+            <div class="topic-title">
+              <span>Q10. Design a Breadboard Circuit and Write an Arduino Program to Measure and Continuously Display Ambient Temperature Using DHT Sensor in &deg;C on the Serial Monitor. (Unit 4)</span>
+              <div class="title-meta">
+                <a class="unit-link" id="q10uLink" href="unit-4.html?branch=it#part-2">Revise Unit 4 P2 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="pyq-check" data-pyq="q10" /> Practiced</label>
+                <span class="unit-badge">Unit 4</span>
+              </div>
+            </div>
+
+            <h3>Part A: Breadboard Circuit Design &amp; Pin Mapping</h3>
+            <p>
+              The <strong>DHT11</strong> (0&ndash;50 &deg;C, &plusmn;2 &deg;C) and <strong>DHT22</strong> (-40&ndash;80 &deg;C, &plusmn;0.5 &deg;C) digital sensors transmit calibrated single-wire serial temperature/humidity frames using one open-drain data pin. When wiring the bare 4-pin sensor onto a breadboard, placing one <strong><code>10 k&Omega;</code> Pull-Up Resistor</strong> between the <code>DATA</code> pin and the <code>+5 V</code> rail holds the line cleanly HIGH during idle gaps (note: pre-mounted 3-pin breakout modules already solder this 10 k&Omega; resistor onboard).
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>DHT11/DHT22 Pin</th><th>Signal Name</th><th>Breadboard &amp; Arduino UNO Connection</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Pin 1 (Left)</strong></td><td><code>VCC</code></td><td>Breadboard <code>+5 V</code> red bus rail &rarr; Arduino UNO <code>5V</code> pin</td></tr>
+                  <tr><td><strong>Pin 2</strong></td><td><code>DATA</code></td><td>Breadboard column connected via <strong><code>10 k&Omega;</code> resistor to <code>+5 V</code></strong> AND jumper wire to Digital Pin <strong><code>D2</code></strong></td></tr>
+                  <tr><td><strong>Pin 3</strong></td><td><code>NC</code></td><td>Not Connected (left blank on breadboard row)</td></tr>
+                  <tr><td><strong>Pin 4 (Right)</strong></td><td><code>GND</code></td><td>Breadboard <code>GND</code> black/blue bus rail &rarr; Arduino UNO <code>GND</code> pin</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="Breadboard Circuit Wiring Arduino UNO 5V GND and D2 to 4-Pin DHT11 Sensor with 10 kOhm Pull-Up Resistor">
+                <rect x="0" y="0" width="760" height="250" fill="#ffffff"/>
+
+                <rect x="20" y="24" width="198" height="196" rx="8" fill="#1d4ed8"/>
+                <text x="119" y="50" text-anchor="middle" font-size="11.2" font-weight="800" fill="#ffffff">Arduino UNO</text>
+                <rect x="136" y="64" width="72" height="22" rx="3" fill="#eff6ff"/><text x="172" y="79" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1d4ed8">5V Out</text>
+                <rect x="136" y="102" width="72" height="22" rx="3" fill="#e2e8f0"/><text x="172" y="117" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0f172a">GND</text>
+                <rect x="136" y="140" width="72" height="22" rx="3" fill="#eff6ff"/><text x="172" y="155" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1d4ed8">Pin D2</text>
+                <rect x="34" y="176" width="170" height="30" rx="4" fill="#ffffff"/><text x="119" y="195" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">USB &rarr; Serial Monitor (9600)</text>
+
+                <rect x="268" y="20" width="472" height="210" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="504" y="38" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569">SOLDERLESS BREADBOARD</text>
+
+                <line x1="286" y1="54" x2="722" y2="54" stroke="#1d4ed8" stroke-width="2.4"/>
+                <text x="724" y="57" text-anchor="end" font-size="8.4" font-weight="800" fill="#1d4ed8">+5V Rail</text>
+
+                <line x1="286" y1="210" x2="722" y2="210" stroke="#0f172a" stroke-width="2.4"/>
+                <text x="724" y="204" text-anchor="end" font-size="8.4" font-weight="800" fill="#0f172a">GND Rail</text>
+
+                <polyline points="208,75 246,75 246,54 286,54" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+                <polyline points="208,113 246,113 246,210 286,210" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+
+                <rect x="394" y="80" width="212" height="66" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="500" y="106" text-anchor="middle" font-size="10.8" font-weight="800" fill="#1d4ed8">DHT11 / DHT22</text>
+                <text x="500" y="124" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">1: VCC &nbsp; 2: DATA &nbsp; 3: NC &nbsp; 4: GND</text>
+
+                <line x1="426" y1="146" x2="426" y2="174" stroke="#1d4ed8" stroke-width="2"/>
+                <polyline points="426,174 364,174 364,54" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+                <circle cx="364" cy="54" r="3.5" fill="#1d4ed8"/>
+                <text x="395" y="169" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1d4ed8">Pin 1 VCC</text>
+
+                <line x1="476" y1="146" x2="476" y2="151" stroke="#1d4ed8" stroke-width="2"/>
+                <polyline points="208,151 476,151" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+                <text x="315" y="145" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">Data Line &rarr; D2</text>
+
+                <line x1="646" y1="54" x2="646" y2="96" stroke="#334155" stroke-width="1.8"/>
+                <rect x="634" y="96" width="24" height="44" rx="3" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="688" y="114" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">10 kOhm</text>
+                <text x="688" y="127" text-anchor="middle" font-size="7.4" fill="#475569">Pull-Up</text>
+                <polyline points="646,140 646,164 476,164 476,151" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+                <circle cx="476" cy="151" r="3.5" fill="#1d4ed8"/>
+                <circle cx="646" cy="54" r="3.5" fill="#1d4ed8"/>
+
+                <line x1="526" y1="146" x2="526" y2="174" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2"/>
+                <text x="526" y="186" text-anchor="middle" font-size="7.2" fill="#475569">Pin 3 NC</text>
+
+                <line x1="576" y1="146" x2="576" y2="210" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="576" cy="210" r="3.5" fill="#0f172a"/>
+                <text x="606" y="192" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">Pin 4 GND</text>
+              </svg>
+              <div class="diagram-caption">Fig Q10: Complete Arduino UNO + breadboard circuit wiring a 4-pin DHT sensor with a 10 kOhm DATA pull-up resistor.</div>
+            </div>
+
+            <h3>Part B: Complete Arduino Program (Celsius Serial Monitor Output)</h3>
+            <div class="code-head"><span>Arduino Sketch &mdash; Ambient Celsius Reader (<code>dht_temp_monitor.ino</code>)</span><button class="btn" type="button" data-copy-code="codeDhtIno" style="padding:0.18rem 0.55rem; font-size:0.74rem;">Copy Code</button></div>
+            <pre><code id="codeDhtIno">#include &lt;DHT.h&gt;          // Install "DHT sensor library" by Adafruit via Library Manager
+
+#define DHTPIN  2         // DHT DATA pin wired to Digital Pin D2
+#define DHTTYPE DHT11     // Change to DHT22 if using a DHT22 sensor
+
+DHT dht(DHTPIN, DHTTYPE);
+
+void setup() {
+  Serial.begin(9600);     // Open Serial Monitor at 9600 baud
+  dht.begin();
+  Serial.println("DHT Ambient Temperature Monitor Started...");
+}
+
+void loop() {
+  delay(2000);            // DHT sensors require at least 2 seconds between reads
+
+  float tempC = dht.readTemperature();  // Defaults to Celsius (pass true for Fahrenheit)
+
+  if (isnan(tempC)) {     // Check whether wiring or sensor response failed
+    Serial.println("Error: Failed to read temperature from DHT sensor!");
+    return;
+  }
+
+  Serial.print("Ambient Temperature: ");
+  Serial.print(tempC, 2); // Print with 2 decimal places
+  Serial.println(" deg C");
+}</code></pre>
+
+            <div class="metric-block">
+              Sample Arduino Serial Monitor Output (9600 baud):<br />
+              DHT Ambient Temperature Monitor Started...<br />
+              Ambient Temperature: 27.40 deg C<br />
+              Ambient Temperature: 27.40 deg C<br />
+              Ambient Temperature: 27.50 deg C
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PYQ 11
+               ============================================================== -->
+          <article class="topic" id="pyq-11" data-units="u5">
+            <div class="topic-title">
+              <span>Q11. Demonstrate in Detail About Software-Defined Networking (SDN) and Concept of Energy Efficiency. (Unit 5)</span>
+              <div class="title-meta">
+                <a class="unit-link" id="q11uLink" href="unit-5.html?branch=it#part-1">Revise Unit 5 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="pyq-check" data-pyq="q11" /> Practiced</label>
+                <span class="unit-badge">Unit 5</span>
+              </div>
+            </div>
+
+            <h3>Part A: Software-Defined Networking (SDN) Architecture for IoT</h3>
+            <p>
+              Traditional hardware routers keep routing decisions locked inside vendor firmware per switch, making campus or factory reconfiguration slow. <strong>Software-Defined Networking (<code>SDN</code>)</strong> cleanly separates the intelligent <strong>Control Plane</strong> (centralized software controller owning the global topology view) from the packet-forwarding <strong>Data Plane</strong> (high-speed switches obeying programmable flow tables).
+            </p>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 202" width="760" height="202" role="img" aria-label="Three-Plane SDN Architecture showing Application Plane, Centralized SDN Control Plane over OpenFlow, and Energy-Aware Data Switches">
+                <rect x="0" y="0" width="760" height="202" fill="#ffffff"/>
+                <rect x="30" y="14" width="700" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="380" y="36" text-anchor="middle" font-size="9.4" font-weight="800" fill="#1d4ed8">Application Plane: QoS Prioritizer | Energy-Aware Routing App | Zero-Trust Firewall</text>
+                <text x="380" y="64" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">&uarr; Northbound REST API &darr;</text>
+                <rect x="90" y="72" width="580" height="38" rx="6" fill="#1d4ed8"/><text x="380" y="95" text-anchor="middle" font-size="9.6" font-weight="800" fill="#ffffff">Control Plane: Centralized SDN Controller (Global Graph + Battery-Aware Rules)</text>
+                <text x="380" y="124" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">&uarr; Southbound OpenFlow Protocol (Packet-In / FlowMod) &darr;</text>
+
+                <rect x="30" y="134" width="700" height="54" rx="6" fill="#f8fafc" stroke="#334155"/>
+                <text x="380" y="151" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0f172a">Data Plane (Switches &amp; Edge Gateways Execute Match &rarr; Action Rules)</text>
+                <rect x="76" y="158" width="144" height="22" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="148" y="173" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1d4ed8">GW A (Forward Flow)</text>
+                <rect x="308" y="158" width="144" height="22" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="380" y="173" text-anchor="middle" font-size="7.6" font-weight="700" fill="#475569">Relay B (Low Battery!)</text>
+                <rect x="540" y="158" width="144" height="22" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="612" y="173" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1d4ed8">GW C (Rerouted Path)</text>
+              </svg>
+              <div class="diagram-caption">Fig Q11: Three-plane SDN control architecture dynamically bypassing battery-starved IoT relay links.</div>
+            </div>
+
+            <ul>
+              <li><strong>Execution Flow (<code>Packet-In</code> &rarr; <code>FlowMod</code>):</strong> When an IoT switch meets a new packet flow missing from its local <code>TCAM</code> table, it forwards the header via <strong>OpenFlow <code>Packet-In</code></strong> upward to the SDN Controller. The controller checks policy/QoS/battery status and pushes an optimized <strong><code>FlowMod</code></strong> entry back down so every following packet traverses hardware wire-speed!</li>
+              <li><strong>IoT Gains:</strong> Programmable QoS priority (putting emergency medical or safety packets ahead of bulk video backups) and zero-trust isolation isolating compromised cameras instantaneously.</li>
+            </ul>
+
+            <h3>Part B: Multi-Layer Concept of Energy Efficiency in IoT</h3>
+            <p>
+              Energy efficiency extends multi-year operation across remote sensors by optimizing every hardware and network stack tier simultaneously:
+            </p>
+            <ul>
+              <li><strong>1. Microcontroller Deep Sleep &amp; Heater Gating:</strong> Cycling MCUs from active <code>80 mA</code> bursts into <code>10 &micro;A</code> deep-sleep states cuts average current by <code>95&ndash;99%</code> while MOSFETs switch off greedy <code>150 mA</code> gas heaters between samples.</li>
+              <li><strong>2. MAC Radio Duty Cycling:</strong> Synchronized beacon windows (<code>BLE</code>, <code>LoRaWAN Class A</code>, <code>TSCH</code>) keep transceivers powered off almost continuously.</li>
+              <li><strong>3. Compact Payloads &amp; Delta Reporting:</strong> Switching verbose text JSON for tiny binary <code>CBOR</code> frames and reporting only when values shift above threshold slashes radio airtime.</li>
+              <li><strong>4. Green SDN Routing Optimization:</strong> Using centralized telemetry inside the <strong>SDN Controller</strong>, the controller avoids routing traffic across nodes below <code>20%</code> battery, steering packets onto mains-powered routers to prevent mesh partition!</li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PYQ 12
+               ============================================================== -->
+          <article class="topic" id="pyq-12" data-units="u5">
+            <div class="topic-title">
+              <span>Q12. Explain in Detail the Need and Types of Data Analytics for IoT and Brief the Challenges Faced by IoT Data Analytics. (Unit 5)</span>
+              <div class="title-meta">
+                <a class="unit-link" id="q12uLink" href="unit-5.html?branch=it#part-4">Revise Unit 5 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="pyq-check" data-pyq="q12" /> Practiced</label>
+                <span class="unit-badge">Unit 5</span>
+              </div>
+            </div>
+
+            <h3>Part A: Why IoT Systems Critically Need Data Analytics</h3>
+            <p>
+              Connected devices generate continuous <strong>high-velocity, high-volume raw telemetry</strong> (<code>4 Vs</code>: Volume, Velocity, Variety, Veracity) impossible for humans to inspect row by row. Data analytics transforms noisy numbers into: (1) instant safety anomaly alerts, (2) <strong>Remaining Useful Life (<code>RUL</code>)</strong> predictive maintenance replacing surprise breakdowns, (3) automatic closed-loop HVAC/grid energy savings, and (4) clear executive dashboards.
+            </p>
+
+            <h3>Part B: Types of IoT Data Analytics</h3>
+            <ul>
+              <li><strong>By Processing Latency:</strong> <strong>Real-Time Stream Analytics</strong> evaluates sliding time-windows continuously inside memory brokers (Apache Kafka / Flink) catching hazards within milliseconds (e.g., toxic gas spike triggers solenoid shutoff). <strong>Batch Analytics</strong> runs scheduled historical queries overnight/weekly across archived data warehouses to retrain predictive ML models.</li>
+              <li><strong>By Analytical Maturity (Four Escalating Stages):</strong></li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 184" width="760" height="184" role="img" aria-label="Four-Stage IoT Data Analytics Maturity Ladder: Descriptive, Diagnostic, Predictive, and Prescriptive">
+                <defs><marker id="arP12" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#1d4ed8"/></marker></defs>
+                <rect x="0" y="0" width="760" height="184" fill="#ffffff"/>
+                <rect x="18" y="112" width="166" height="54" rx="6" fill="#f8fafc" stroke="#334155"/><text x="101" y="134" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">1. Descriptive</text><text x="101" y="150" text-anchor="middle" font-size="7.4" fill="#475569">&ldquo;What happened?&rdquo; KPIs</text>
+                <line x1="184" y1="138" x2="202" y2="112" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arP12)"/>
+
+                <rect x="204" y="84" width="166" height="54" rx="6" fill="#f1f5f9" stroke="#334155"/><text x="287" y="106" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">2. Diagnostic</text><text x="287" y="122" text-anchor="middle" font-size="7.4" fill="#475569">&ldquo;Why did it happen?&rdquo;</text>
+                <line x1="370" y1="110" x2="388" y2="84" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arP12)"/>
+
+                <rect x="390" y="54" width="166" height="54" rx="6" fill="#eff6ff" stroke="#1d4ed8"/><text x="473" y="76" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">3. Predictive</text><text x="473" y="92" text-anchor="middle" font-size="7.4" fill="#0f172a">&ldquo;What happens next?&rdquo; ML</text>
+                <line x1="556" y1="80" x2="574" y2="54" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arP12)"/>
+
+                <rect x="576" y="20" width="166" height="56" rx="6" fill="#1d4ed8"/><text x="659" y="42" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">4. Prescriptive</text><text x="659" y="59" text-anchor="middle" font-size="7.4" fill="#dbeafe">&ldquo;Best auto action!&rdquo;</text>
+
+                <text x="530" y="156" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">Intelligence, Automation &amp; Business Value Increases &rarr;</text>
+              </svg>
+              <div class="diagram-caption">Fig Q12: Progressive IoT analytics maturity from basic historical reporting to automated prescriptive decisions.</div>
+            </div>
+            <ol>
+              <li><strong>Descriptive Analytics:</strong> Summarizes past KPIs (<em>Example:</em> Cold-room averaged <code>7.8 &deg;C</code> yesterday).</li>
+              <li><strong>Diagnostic Analytics:</strong> Correlates anomalies to isolate root cause (<em>Example:</em> Temperature spiked because door reed stayed open 9 min).</li>
+              <li><strong>Predictive Analytics:</strong> Forecasts failures via time-series &amp; <code>FFT</code> vibration models (<em>Example:</em> Pump bearing wears out within 48 hours).</li>
+              <li><strong>Prescriptive Analytics:</strong> Recommends or triggers optimal control adjustments automatically (<em>Example:</em> Reroute cooling load and schedule repair ticket).</li>
+            </ol>
+
+            <h3>Part C: Six Major Challenges in IoT Data Analytics</h3>
+            <ul>
+              <li><strong>1. Data Heterogeneity &amp; Unstructured Formats:</strong> Merging tabular integer logs (<code>SQL</code>) alongside binary video frames, audio clips, and unaligned vendor JSON schemas.</li>
+              <li><strong>2. High Velocity &amp; Storage Explosion:</strong> Storing un-filtered continuous cameras or kilohertz vibration streams quickly exhausts network bandwidth and cloud budgets without edge pre-filtering.</li>
+              <li><strong>3. Noisy, Missing &amp; Drifted Readings:</strong> EMI spikes, dying batteries, and dusty sensors emit corrupted <code>NaN</code> values or slow calibration bias requiring real-time cleaning pipelines.</li>
+              <li><strong>4. Time Synchronization Skew:</strong> Offline devices lagging in internal RTC clocks corrupt causal order unless corrected cleanly via <code>NTP</code> synchronization.</li>
+              <li><strong>5. Resource Constraints at Edge:</strong> Tiny edge MCUs lack RAM/CPU for heavy models, requiring quantized TinyML / Fog splitting.</li>
+              <li><strong>6. Data Security &amp; Privacy Compliance:</strong> Correlating health telemetry or home smart-meter habits risks sensitive behavioral profiling unless anonymized under strict encryption.</li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PYQ 13
+               ============================================================== -->
+          <article class="topic" id="pyq-13" data-units="u3,u4,u5">
+            <div class="topic-title">
+              <span>Q13. Write Short Notes on: a) Cloud Architecture of IoT, b) RESTful Architecture, c) CoAP and XMPP, d) Industry 4.0. (Units 3, 4 &amp; 5)</span>
+              <div class="title-meta">
+                <a class="unit-link" id="q13uLink" href="summary.html?branch=it#sum-u5">Revise Summary &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="pyq-check" data-pyq="q13" /> Practiced</label>
+                <span class="unit-badge">Units 3, 4 &amp; 5</span>
+              </div>
+            </div>
+
+            <h3>a) Cloud Architecture of IoT (Unit 5)</h3>
+            <p>
+              To scale telemetry cleanly across millions of sensors without crushing backbone links, IoT deployments pair <strong>Edge/Fog Pre-Processing</strong> (filtering noise under <code>20 ms</code> locally) with a five-stage <strong>Cloud Architecture</strong>: (1) <strong>IoT Gateway / Protocol Broker</strong> verifying mutual TLS/<code>X.509</code> identities over MQTT/HTTPS, (2) <strong>Ingestion Queue</strong> (Apache Kafka buffering burst spikes), (3) <strong>Tiered Storage</strong> pairing indexed <em>Time-Series SQL DBs</em> with cheap <em>Blob Object Buckets</em>, (4) <strong>Device Shadow + Analytics Engine</strong> caching desired/reported JSON state while nodes sleep offline, and (5) <strong>XaaS Application APIs</strong> delivering <code>IaaS</code>, <code>PaaS</code>, <code>SaaS</code>, and Sensor-as-a-Service (<code>SenaaS</code>) dashboards.
+            </p>
+
+            <h3>b) RESTful Architecture (Unit 4)</h3>
+            <p>
+              <strong>Representational State Transfer (<code>REST</code>)</strong> exposes physical IoT sensors and actuators to web/mobile dashboards as clean URL <strong>Resources</strong> (e.g., <code>/api/zone1/valve</code>) manipulated with standard HTTP verbs (<code>GET</code> read, <code>POST</code> create log, <code>PUT</code> update state, <code>DELETE</code> deregister) carrying lightweight <code>JSON</code> payloads. Every REST API enforces six architectural rules: <strong>Client-Server Separation</strong>, <strong>Statelessness</strong> (every request holds complete auth/context without server session RAM), <strong>Cacheability</strong>, <strong>Uniform Interface</strong>, <strong>Layered System</strong>, and optional <strong>Code-on-Demand</strong>.
+            </p>
+
+            <h3>c) CoAP and XMPP Protocols (Unit 3)</h3>
+            <ul>
+              <li><strong>CoAP (Constrained Application Protocol &mdash; RFC 7252):</strong> A miniature web-like request/response protocol built specifically for constrained Class 1 nodes over connectionless <strong>UDP (<code>Port 5683</code>)</strong> rather than heavy TCP. Supports HTTP-style methods (<code>GET/POST/PUT/DELETE</code>), <strong>Observe</strong> subscriptions, compact 4-byte binary headers, <code>CON</code> (Confirmable ACK) vs. <code>NON</code> messages, and <code>DTLS</code> encryption.</li>
+              <li><strong>XMPP (Extensible Messaging &amp; Presence Protocol):</strong> Open real-time protocol transmitting structured <strong>XML stanzas</strong> persistently over <strong>TCP (<code>Port 5222</code>)</strong> with federated JID addressing (<code>sensor1@plant.example</code>), live online/offline presence notifications, and TLS. Native XML overhead suits gateways or powered boards (or compressed via <code>EXI</code> on smaller nodes).</li>
+            </ul>
+
+            <h3>d) Industry 4.0 (Unit 5)</h3>
+            <p>
+              <strong>Industry 4.0</strong> marks the fourth industrial revolution, uniting <strong>Cyber-Physical Systems (<code>CPS</code>)</strong>, Industrial IoT (<code>IIoT</code> over deterministic <code>OPC UA / Modbus / Time-Sensitive Networking</code>), Cloud/Edge AI, Autonomous Robotics, 3D Additive Manufacturing, OT Cybersecurity, and live virtual <strong>Digital Twins</strong> into self-optimizing Smart Factories. Key business metrics track machine productivity via <strong>Overall Equipment Effectiveness (<code>OEE = Availability &times; Performance &times; Quality</code>)</strong> while boosting plant safety through predictive wear detection and toxic-gas interlocks.
+            </p>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 0. Dynamic Branch Breadcrumb & Switcher Tabs (?branch=it | aids | cse) */
+      const LABELS = {
+        it: "IT (Information Technology)",
+        aids: "AIDS (AI & Data Science)",
+        cse: "CSE (Computer Science)"
+      };
+      const params = new URLSearchParams(window.location.search);
+      const rawKey = (params.get("branch") || "it").toLowerCase();
+      const safeKey = LABELS[rawKey] ? rawKey : "it";
+
+      const idMap = {
+        homeTopBtn: `../../index.html#branch/${safeKey}`,
+        branchCrumb: `../../index.html#branch/${safeKey}`,
+        subjCrumb: `index.html?branch=${safeKey}`,
+        u1Tab: `unit-1.html?branch=${safeKey}`,
+        u2Tab: `unit-2.html?branch=${safeKey}`,
+        u3Tab: `unit-3.html?branch=${safeKey}`,
+        u4Tab: `unit-4.html?branch=${safeKey}`,
+        u5Tab: `unit-5.html?branch=${safeKey}`,
+        sumTab: `summary.html?branch=${safeKey}`,
+        pyqTab: `pyq.html?branch=${safeKey}`,
+        hubTab: `index.html?branch=${safeKey}`,
+        sideSumLink: `summary.html?branch=${safeKey}`,
+        sideU1Link: `unit-1.html?branch=${safeKey}`,
+        sideU2Link: `unit-2.html?branch=${safeKey}`,
+        sideU3Link: `unit-3.html?branch=${safeKey}`,
+        sideU4Link: `unit-4.html?branch=${safeKey}`,
+        sideU5Link: `unit-5.html?branch=${safeKey}`,
+        q1uLink: `unit-1.html?branch=${safeKey}#part-1`,
+        q2uLink: `unit-1.html?branch=${safeKey}#part-4`,
+        q3uLink: `unit-1.html?branch=${safeKey}#part-6`,
+        q4uLink: `unit-2.html?branch=${safeKey}#part-1`,
+        q5uLink: `unit-1.html?branch=${safeKey}#part-3`,
+        q6uLink: `unit-3.html?branch=${safeKey}#part-3`,
+        q7uLink: `unit-3.html?branch=${safeKey}#part-5`,
+        q8uLink: `unit-3.html?branch=${safeKey}#part-3`,
+        q9uLink: `unit-4.html?branch=${safeKey}#part-4`,
+        q10uLink: `unit-4.html?branch=${safeKey}#part-2`,
+        q11uLink: `unit-5.html?branch=${safeKey}#part-1`,
+        q12uLink: `unit-5.html?branch=${safeKey}#part-4`,
+        q13uLink: `summary.html?branch=${safeKey}#sum-u5`
+      };
+
+      Object.keys(idMap).forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = idMap[id];
+      });
+      const bc = document.getElementById("branchCrumb");
+      if (bc) bc.textContent = LABELS[safeKey];
+      const hl = document.getElementById("heroLabel");
+      if (hl) {
+        const bTag = safeKey === "aids" ? "INTERNET OF THINGS (AIDS)" : "INTERNET OF THINGS (IT)";
+        hl.textContent = `${bTag} \u2022 SOLVED PREVIOUS YEAR UNIVERSITY QUESTIONS`;
+      }
+
+      /* 1. Theme Sync */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+
+      function setTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        if (themeBtn) themeBtn.textContent = mode === "dark" ? "\u2600\uFE0F Light" : "\uD83C\uDF19 Dark";
+        try { localStorage.setItem("cns_theme", mode); } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem("cns_theme");
+        if (saved === "light" || saved === "dark") setTheme(saved);
+        else setTheme("dark");
+      } catch (_) {
+        setTheme("dark");
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+      }
+
+      /* 2. Collapsible Side Panel (Desktop Responsive & Mobile Overlay) */
+      const sidebar = document.getElementById("sidebar");
+      const menuBtn = document.getElementById("menuBtn");
+
+      function syncMenuButtonLabel() {
+        if (!menuBtn || !sidebar) return;
+        const isMobile = window.innerWidth <= 920;
+        if (isMobile) {
+          const isOpen = sidebar.classList.contains("open");
+          menuBtn.textContent = isOpen ? "\u2715 Close Index" : "\u2630 PYQ Index";
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
+        } else {
+          const isCollapsed = document.body.classList.contains("sidebar-collapsed");
+          menuBtn.textContent = isCollapsed ? "\u2630 Show Panel" : "\u2715 Hide Panel";
+          menuBtn.setAttribute("aria-expanded", String(!isCollapsed));
+        }
+      }
+
+      try {
+        const sbPref = localStorage.getItem("site_sidebar") || localStorage.getItem("iot_pyq_sidebar");
+        if (window.innerWidth > 920 && sbPref === "collapsed") {
+          document.body.classList.add("sidebar-collapsed");
+        }
+      } catch (_) {}
+      syncMenuButtonLabel();
+
+      if (menuBtn && sidebar) {
+        menuBtn.addEventListener("click", () => {
+          if (window.innerWidth <= 920) {
+            sidebar.classList.toggle("open");
+          } else {
+            document.body.classList.toggle("sidebar-collapsed");
+            try {
+              const state = document.body.classList.contains("sidebar-collapsed") ? "collapsed" : "expanded";
+              localStorage.setItem("site_sidebar", state);
+              localStorage.setItem("iot_pyq_sidebar", state);
+            } catch (_) {}
+          }
+          syncMenuButtonLabel();
+        });
+
+        sidebar.addEventListener("click", (e) => {
+          if (e.target.classList.contains("nav-link") && window.innerWidth <= 920) {
+            sidebar.classList.remove("open");
+            syncMenuButtonLabel();
+          }
+        });
+
+        window.addEventListener("resize", syncMenuButtonLabel);
+      }
+
+      /* 3. Active Scroll-Spy */
+      const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+      const targets = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+      if ("IntersectionObserver" in window && targets.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove("active"));
+                const match = navLinks.find((l) => l.getAttribute("href") === `#${entry.target.id}`);
+                if (match) match.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script>
+  <script src="assets/pyq-interactive.js"></script>
+</body>
+</html>
