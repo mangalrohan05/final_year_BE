@@ -48,7 +48,10 @@
       <span class="hero-kicker">UNITS 1–5 + REVISION SUMMARY</span>
       <h1>Cryptography &amp; Network Security (CNS)</h1>
       <p>Five units and a short revision summary, explained step by step for beginners.</p>
-      <a class="btn btn-primary" id="heroSummaryBtn" href="summary.html">Open Revision Summary →</a>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <a class="btn btn-primary" id="heroSummaryBtn" href="summary.html">Open Revision Summary →</a>
+        <a class="btn" id="heroSylBtn" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.4);" href="syllabus.html">Official Syllabus (Verbatim)</a>
+      </div>
     </section>
 
     <div class="grid" id="unitsGrid"></div>
@@ -59,6 +62,7 @@
       "use strict";
 
       const UNITS = [
+        { code: "SYLLABUS", title: "Complete Official Syllabus (Word-for-Word)", desc: "Exact word-for-word 5-unit syllabus for Cryptography & Network Security (IT, CSE & AIDS), with copy-ready verbatim transcript, unit revision checkboxes, and direct chapter links.", file: "syllabus.html" },
         { code: "UNIT 1", title: "Basics, Classical Ciphers and DES", desc: "What cryptography is, the maths you need, old-style ciphers (Caesar, Playfair, Hill), block ciphers like DES, and stream ciphers.", file: "unit-1.html" },
         { code: "UNIT 2", title: "AES, Public-Key Cryptography and RSA", desc: "AES, Diffie-Hellman, RSA, ElGamal, elliptic curves and Rabin, with step-by-step examples.", file: "unit-2.html" },
         { code: "UNIT 3", title: "Hashing, Signatures and Key Management", desc: "Message authentication, hash functions, SHA, digital signatures, key exchange and certificates.", file: "unit-3.html" },

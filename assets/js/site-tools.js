@@ -119,7 +119,7 @@
 
     var topActions = document.querySelector(".top-actions");
     var themeBtn = document.getElementById("themeBtn");
-    var anchorBefore = document.getElementById("annotToggleBtn") || themeBtn;
+    var anchorBefore = topActions ? (topActions.firstElementChild || themeBtn) : themeBtn;
 
     if (topActions) {
       if (anchorBefore && anchorBefore.parentNode === topActions) {

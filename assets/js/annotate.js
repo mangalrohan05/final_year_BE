@@ -264,7 +264,8 @@
     var topActions = document.querySelector(".top-actions");
     var themeBtn = document.getElementById("themeBtn");
     if (topActions) {
-      if (themeBtn && themeBtn.parentNode === topActions) topActions.insertBefore(toggleBtn, themeBtn);
+      var firstChild = topActions.firstElementChild;
+      if (firstChild) topActions.insertBefore(toggleBtn, firstChild);
       else topActions.appendChild(toggleBtn);
     } else if (themeBtn && themeBtn.parentNode) {
       themeBtn.parentNode.style.display = "flex";

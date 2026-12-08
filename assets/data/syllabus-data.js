@@ -40,7 +40,7 @@ window.SITE_SYLLABUS_DATA = {
   cc: {
     label: "CC (IT)",
     title: "Cloud Computing (CC)",
-    fullPage: "",
+    fullPage: "subjects/cc/syllabus.html",
     units: [
       {
         id: "u1",
@@ -77,7 +77,7 @@ window.SITE_SYLLABUS_DATA = {
   dsa: {
     label: "DSA (IT)",
     title: "Data Science & Analytics (DSA)",
-    fullPage: "",
+    fullPage: "subjects/dsa/syllabus.html",
     units: [
       {
         id: "u1",
@@ -114,7 +114,7 @@ window.SITE_SYLLABUS_DATA = {
   cns: {
     label: "CNS",
     title: "Cryptography & Network Security (CNS)",
-    fullPage: "",
+    fullPage: "subjects/cns/syllabus.html",
     units: [
       {
         id: "u1",

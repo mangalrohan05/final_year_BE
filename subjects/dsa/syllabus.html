@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Official Syllabus (Units 1 to 5 Verbatim) — Data Science &amp; Analytics</title>
+  <link rel="manifest" href="../../manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg" />
+  <link rel="stylesheet" href="../../assets/css/study-dsa.css" />
+  <link rel="stylesheet" href="../../assets/css/study-tools.css" />
+  <style>
+    :root { --sidebar-w: 288px; --accent: var(--blue); }
+    .container { max-width: 900px; }
+    html.sidebar-collapsed .container, body.sidebar-collapsed .container { max-width: 1060px; }
+    .unit-badge {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.16rem 0.54rem;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+    }
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .done-toggle input { accent-color: var(--blue); width: 15px; height: 15px; cursor: pointer; }
+    .progress-bar-wrap {
+      margin-top: 0.45rem;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--blue);
+      transition: width 0.25s ease;
+    }
+    .unit-link {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .unit-link:hover { text-decoration: underline; }
+    .syllabus-verbatim {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: var(--text);
+    }
+    .syllabus-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+    @media print {
+      .code-head button { display: none !important; }
+      .topic { break-inside: avoid; }
+    }
+  </style>
+  <script src="../../assets/js/page-shell.js"></script>
+</head>
+<body data-theme-default="dark" data-sidebar-legacy-key="dsa_syl_sidebar" data-menu-mobile-open="&#10005; Close" data-menu-mobile-closed="&#9776; Syllabus" data-progress-key="dsa_syl_done" data-check-sel=".topic-check" data-check-attr="topic" data-progress-bar="unitProgressBar" data-progress-label="unitProgressLabel" data-progress-suffix="Units Reviewed">
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.55rem;">
+      <button class="btn" id="menuBtn" type="button" aria-label="Toggle navigation side panel" aria-expanded="true">&#9776; Hide Panel</button>
+      <a href="../../index.html#branch/it" class="btn">&larr; Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">DSA</span>
+        <span>DSA Official Syllabus</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" onclick="window.print()" type="button">Print / PDF</button>
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="DSA Syllabus Navigation">
+      <div class="nav-group-title">Verbatim Syllabus (U1&ndash;U5)</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#syl-overview">Overview &amp; Progress</a></li>
+        <li><a class="nav-link" href="#syl-u1">Unit 1 (U1)</a></li>
+        <li><a class="nav-link" href="#syl-u2">Unit 2 (U2)</a></li>
+        <li><a class="nav-link" href="#syl-u3">Unit 3 (U3)</a></li>
+        <li><a class="nav-link" href="#syl-u4">Unit 4 (U4)</a></li>
+        <li><a class="nav-link" href="#syl-u5">Unit 5 (U5)</a></li>
+        <li><a class="nav-link nav-link-unit" href="#syl-raw">Full Verbatim Copy Block</a></li>
+      </ul>
+
+      <div class="nav-group-title">Switch DSA Pages</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html?branch=it">Subject Hub (Overview)</a></li>
+        <li><a class="nav-link" href="unit-1.html?branch=it">Unit 1 Full Chapter</a></li>
+        <li><a class="nav-link" href="unit-2.html?branch=it">Unit 2 Full Chapter</a></li>
+        <li><a class="nav-link" href="unit-3.html?branch=it">Unit 3 Full Chapter</a></li>
+        <li><a class="nav-link" href="unit-4.html?branch=it">Unit 4 Full Chapter</a></li>
+        <li><a class="nav-link" href="unit-5.html?branch=it">Unit 5 Full Chapter</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>&rsaquo;</span>
+            <a href="../../index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>&rsaquo;</span>
+            <a href="index.html?branch=it" style="color:var(--blue); text-decoration:none; font-weight:600;">DSA</a>
+            <span>&rsaquo;</span>
+            <strong style="color:var(--text);">Syllabus</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn btn-primary" href="syllabus.html?branch=it">Syllabus</a>
+            <a class="btn" href="unit-1.html?branch=it">U1</a>
+            <a class="btn" href="unit-2.html?branch=it">U2</a>
+            <a class="btn" href="unit-3.html?branch=it">U3</a>
+            <a class="btn" href="unit-4.html?branch=it">U4</a>
+            <a class="btn" href="unit-5.html?branch=it">U5</a>
+            <a class="btn" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="dsa-syllabus">
+          <div class="unit-super-heading">
+            <span class="unit-label">DATA SCIENCE &amp; ANALYTICS (IT) &bull; COMPLETE VERBATIM SYLLABUS (UNITS 1&ndash;5)</span>
+            <h1>Data Science &amp; Analytics (DSA) &mdash; Complete Official Syllabus</h1>
+            <p>
+              Exact word-for-word 5-unit university syllabus for Data Science &amp; Analytics under IT, with direct unit chapter links, quiz jump links, progress checkboxes, and live annotation support (<code>Alt + A</code>).
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#syl-u1">Unit 1</a>
+              <a class="jump-chip" href="#syl-u2">Unit 2</a>
+              <a class="jump-chip" href="#syl-u3">Unit 3</a>
+              <a class="jump-chip" href="#syl-u4">Unit 4</a>
+              <a class="jump-chip" href="#syl-u5">Unit 5</a>
+              <a class="jump-chip" href="#syl-raw">Verbatim Block</a>
+            </div>
+          </div>
+
+          <article class="topic" id="syl-overview">
+            <div class="topic-title">
+              <span>Syllabus Checklist &amp; Completion Tracker</span>
+              <div class="title-meta"><span class="unit-badge">5 Units (Verbatim)</span></div>
+            </div>
+            <p style="margin-bottom:0.65rem; color:var(--text-soft);">
+              Every unit box below reproduces the official syllabus word-for-word without edits or omissions. Check off units as you cover them, or press <code>Alt + A</code> to annotate or cross out topics directly on screen.
+            </p>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <strong style="font-size:0.9rem;">Syllabus Revision Progress</strong>
+              <span id="unitProgressLabel" style="font-family:var(--mono); font-size:0.84rem; color:var(--blue); font-weight:700;">0 / 5 Units Reviewed</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" id="unitProgressBar"></div>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-u1">
+            <div class="topic-title">
+              <span>Unit 1</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="dsa-syl-u1" /> Done</label>
+              </div>
+            </div>
+            <div class="syllabus-verbatim">
+              U1 : Representation of Data: Integers and Floating Point Representation, Character Encoding &amp; Character Sets (ASCII &amp; UTF variants). Introduction to Data Storage &ndash; Types (Binary/Text), Hardware - Magnetic, Optical and Flash Disks, File Formats. Data Encoding &amp; Aggregation.
+            </div>
+            <div class="syllabus-meta-row">
+              <a class="btn btn-primary" href="unit-1.html?branch=it">Study Unit 1 Full Chapter &rarr;</a>
+              <a class="unit-link" href="unit-1.html?branch=it#part-11">Jump to Unit 1 Quiz (33 Qs) &rarr;</a>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-u2">
+            <div class="topic-title">
+              <span>Unit 2</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="dsa-syl-u2" /> Done</label>
+              </div>
+            </div>
+            <div class="syllabus-verbatim">
+              U2 : History &amp; Evolution of Data Science, Taxonomy. Objectives &amp; Applications of Data Analytics. Data Driven Business Models and Challenges. Analysis vs Reporting. Data sources, data collection and feature extraction. Types of Variables, Design of experiments.
+            </div>
+            <div class="syllabus-meta-row">
+              <a class="btn btn-primary" href="unit-2.html?branch=it">Study Unit 2 Full Chapter &rarr;</a>
+              <a class="unit-link" href="unit-2.html?branch=it#part-10">Jump to Unit 2 Quiz (33 Qs) &rarr;</a>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-u3">
+            <div class="topic-title">
+              <span>Unit 3</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="dsa-syl-u3" /> Done</label>
+              </div>
+            </div>
+            <div class="syllabus-verbatim">
+              U3 : Data Operations &ndash; Merge, Reshape, Pivot, Aggregation, Mapping, Augmentation, Binning. Dealing with Anomalies - Dimensionality, Variance, Outliers, Missing Values, Scaling and Translation. Case studies on datasets from Open Govt. Data (OGD) and Kaggle platforms. Introduction to Python libraries &ndash; numpy, pandas, matplotlib.
+            </div>
+            <div class="syllabus-meta-row">
+              <a class="btn btn-primary" href="unit-3.html?branch=it">Study Unit 3 Full Chapter &rarr;</a>
+              <a class="unit-link" href="unit-3.html?branch=it#part-9">Jump to Unit 3 Quiz (33 Qs) &rarr;</a>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-u4">
+            <div class="topic-title">
+              <span>Unit 4</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="dsa-syl-u4" /> Done</label>
+              </div>
+            </div>
+            <div class="syllabus-verbatim">
+              U4 : Data Analytics &amp; Visualization &ndash; Single and Multi-variate methods. Data Visualization: Bar &amp; Column charts, Histograms &amp; Pareto charts, Line charts &amp; trend lines, Area charts, Pies &amp; Donuts, Scatter plots &amp; Bubble charts, Box &amp; Whisker charts, Tree Maps &amp; Sunbursts, Waterfall &amp; Funnel charts, Radar &amp; Stock charts. Introduction to PowerBI and Tableau.
+            </div>
+            <div class="syllabus-meta-row">
+              <a class="btn btn-primary" href="unit-4.html?branch=it">Study Unit 4 Full Chapter &rarr;</a>
+              <a class="unit-link" href="unit-4.html?branch=it#part-9">Jump to Unit 4 Quiz (33 Qs) &rarr;</a>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-u5">
+            <div class="topic-title">
+              <span>Unit 5</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="dsa-syl-u5" /> Done</label>
+              </div>
+            </div>
+            <div class="syllabus-verbatim">
+              U5 : Overview of Data Engineering - Architecture. Establishing Data pipelines &ndash; Extracttransform-load pipelines. Data streams. Tracking change. Introduction to Apache Nifi, Kafka, Spark and AirFlow.
+            </div>
+            <div class="syllabus-meta-row">
+              <a class="btn btn-primary" href="unit-5.html?branch=it">Study Unit 5 Full Chapter &rarr;</a>
+              <a class="unit-link" href="unit-5.html?branch=it#part-9">Jump to Unit 5 Quiz (33 Qs) &rarr;</a>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-raw">
+            <div class="topic-title">
+              <span>Complete Raw Verbatim Transcript (Copy-Ready)</span>
+              <div class="title-meta"><span class="unit-badge">Line-for-Line Original</span></div>
+            </div>
+            <div class="code-head">
+              <span>dsa-syllabus-verbatim.txt</span>
+              <button type="button" class="btn" data-copy-code="rawSyllabusText" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Exact Syllabus</button>
+            </div>
+            <pre id="rawSyllabusText" style="white-space:pre-wrap; word-break:break-word;">U1 : Representation of Data: Integers and Floating Point Representation, Character Encoding &amp; Character Sets (ASCII &amp; UTF variants). Introduction to Data Storage &ndash; Types (Binary/Text), Hardware - Magnetic, Optical and Flash Disks, File Formats. Data Encoding &amp; Aggregation.
+
+U2 : History &amp; Evolution of Data Science, Taxonomy. Objectives &amp; Applications of Data Analytics. Data Driven Business Models and Challenges. Analysis vs Reporting. Data sources, data collection and feature extraction. Types of Variables, Design of experiments.
+
+U3 : Data Operations &ndash; Merge, Reshape, Pivot, Aggregation, Mapping, Augmentation, Binning. Dealing with Anomalies - Dimensionality, Variance, Outliers, Missing Values, Scaling and Translation. Case studies on datasets from Open Govt. Data (OGD) and Kaggle platforms. Introduction to Python libraries &ndash; numpy, pandas, matplotlib.
+
+U4 : Data Analytics &amp; Visualization &ndash; Single and Multi-variate methods. Data Visualization: Bar &amp; Column charts, Histograms &amp; Pareto charts, Line charts &amp; trend lines, Area charts, Pies &amp; Donuts, Scatter plots &amp; Bubble charts, Box &amp; Whisker charts, Tree Maps &amp; Sunbursts, Waterfall &amp; Funnel charts, Radar &amp; Stock charts. Introduction to PowerBI and Tableau.
+
+U5 : Overview of Data Engineering - Architecture. Establishing Data pipelines &ndash; Extracttransform-load pipelines. Data streams. Tracking change. Introduction to Apache Nifi, Kafka, Spark and AirFlow.</pre>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
+  <script src="../../assets/js/unit-quiz.js"></script>
+  <script src="assets/syllabus-interactive.js"></script>
+  <script defer src="../../assets/data/search-index.js"></script>
+  <script src="../../assets/data/formula-sheets.js"></script>
+  <script src="../../assets/data/syllabus-data.js"></script>
+  <script src="../../assets/js/site-tools.js"></script>
+  <script src="../../assets/js/annotate.js"></script>
+</body>
+</html>

@@ -42,7 +42,8 @@ final_year_BE/
 │       └── sqldbms-interactive.js    # 40-Q SQL & DBMS Interview Self-Test Quiz Engine
 └── subjects/
     ├── cns/
-    │   ├── index.html                # CNS Subject Hub (Units 1–5 + Revision Summary)
+    │   ├── index.html                # CNS Subject Hub (Syllabus + Units 1–5 + Revision Summary)
+    │   ├── syllabus.html             # Complete Official Verbatim Syllabus (Units 1–5)
     │   ├── unit-1.html               # Unit 1: Intro, Number Theory, Classical, Feistel, DES, 3DES, Modes, LFSR
     │   ├── unit-2.html               # Unit 2: AES, PKC, Diffie-Hellman, Knapsack, RSA, Primality, ElGamal, ECC, Rabin
     │   ├── unit-3.html               # Unit 3: MAC/HMAC/CMAC, Hash/Birthday, SHA-2/3, Signatures, DSS/DSA, KDC, X.509
@@ -50,6 +51,7 @@ final_year_BE/
     │   ├── unit-5.html               # Unit 5: AppSec, Pentesting, AuthZ/SSO, Biometrics, HOTP/TOTP, OAuth/OIDC, TLS, PGP
     │   ├── summary.html              # Complete Revision Summary (Units 1–5 + Master Formulas/Comparisons/56 Diagrams)
     │   ├── assets/
+    │   │   ├── syllabus-interactive.js # Copy-Exact-Syllabus Handler
     │   │   ├── unit1-interactive.js
     │   │   ├── unit2-interactive.js
     │   │   ├── unit3-interactive.js
@@ -61,14 +63,16 @@ final_year_BE/
     │       ├── PROGRESS.md           # Unit 1–5 & Summary build status
     │       ├── SUMMARY-AUDIT.md      # Cross-unit discrepancy & verification audit log
     │       └── VERIFICATION.md       # Numerical & cryptographic verification outputs
-    └── dsa/                          # Data Science & Analytics (IT Branch Only)
+    └── dsa/                          # Data Science & Analytics (IT Branch Only — Syllabus & Units 1–5)
         ├── index.html                # DSA Subject Hub
+        ├── syllabus.html             # Complete Official Verbatim Syllabus (Units 1–5)
         ├── unit-1.html               # Unit 1: Representation, ASCII/UTF, Binary/Text, Hardware, File Formats, Encoding & Aggregation
         ├── unit-2.html               # Unit 2: History, Taxonomy, Business Models, Analysis vs. Reporting, Sources, Variables & DoE
         ├── unit-3.html               # Unit 3: Data Operations, Anomalies, OGD & Kaggle Case Studies & Python Libraries
         ├── unit-4.html               # Unit 4: Analytics Methods, 17 Visualization Chart Types, Power BI & Tableau
         ├── unit-5.html               # Unit 5: Data Engineering Architecture, ETL/ELT, Streams, CDC/SCD & Apache NiFi/Kafka/Spark/Airflow
         ├── assets/
+        │   ├── syllabus-interactive.js # Copy-Exact-Syllabus Handler
         │   ├── unit1-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
         │   ├── unit2-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
         │   ├── unit3-interactive.js  # Practice Reveal, Copy Code & 33-Q Quiz
@@ -77,8 +81,9 @@ final_year_BE/
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
-    └── cc/                           # Cloud Computing (IT Branch — Complete 5-Unit Suite + Summary)
-        ├── index.html                # CC Subject Hub (Units 1–5 + Complete Summary Live)
+    └── cc/                           # Cloud Computing (IT Branch — Syllabus, Units 1–5 & Summary)
+        ├── index.html                # CC Subject Hub (Syllabus + Units 1–5 + Complete Summary Live)
+        ├── syllabus.html             # Complete Official Verbatim Syllabus (Units 1–5)
         ├── summary.html              # Complete One-Go Exam Summary (Units 1–5 + Desktop Collapsible Panel)
         ├── unit-1.html               # Unit 1: Computing Trends, History, Business Drivers, Cloud Stack & Migration
         ├── unit-2.html               # Unit 2: Models, Properties, Standards & Introduction to AWS/GCP/Azure
@@ -86,6 +91,7 @@ final_year_BE/
         ├── unit-4.html               # Unit 4: PaaS, SOA, SaaS Multi-Tenancy, GAE/PythonAnywhere/DO & Web Services
         ├── unit-5.html               # Unit 5: SLAs, Billing, Scaling Economics, Data Ops, Private/Public, Security & Green Cloud
         ├── assets/
+        │   ├── syllabus-interactive.js # Copy-Exact-Syllabus Handler
         │   ├── summary-interactive.js # Pre-Exam Progress Tracker & 15 Active Recall Toggle
         │   ├── unit1-interactive.js  # Practice Reveal & 33-Q Quiz
         │   ├── unit2-interactive.js  # Practice Reveal & 33-Q Quiz
@@ -218,6 +224,7 @@ Home (index.html)
   - **Parts 6–9:** Printable Cheat Sheet, 6 Verified Practice Problems (`P1–P6` Reveal), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 5 Quiz"`
 - **Complete One-Go Exam Summary (`subjects/cc/summary.html` + `assets/summary-interactive.js`):**
   - Clean minimal monochrome + single-accent layout with a **responsive collapsible side panel on desktop & mobile** (`site_sidebar`), deep scannable bullet coverage across Units 1–5 suitable even for first-time learners (`6,554` words), **16 inline SVG architecture diagrams**, **20 comparison matrices**, 12-formula Numerical Playbook, 10-Mark Exam Answer Blueprint, and 15 Active Recall cards (`Reveal All` / `Hide All`).
+- **Complete Official Verbatim Syllabus (`subjects/cc/syllabus.html` + `assets/syllabus-interactive.js`):** Word-for-word 5-unit syllabus (`U1`–`U5`), with copy-ready verbatim transcript block, `cc_syl_done` revision tracker, Print/PDF formatting, annotation support (`Alt+A`), and direct chapter & summary jump links.
 
 ### Internet of Things (IoT) — IT & AI Branches (`subjects/iot/`)
 - **Subject Hub (`subjects/iot/index.html`):** Registered under both **IT** and **AIDS** branches in `index.html` with dynamic `?branch=` breadcrumb rewriting.
@@ -318,9 +325,13 @@ Home (index.html)
   - **Part 4:** Tracking Change — Change Data Capture (Query Polling, Triggers, WAL Log-Based CDC / Debezium) & Kimball Slowly Changing Dimensions (SCD Types 0–4 with Surrogate Keys, `E4.1`–`E4.2`)
   - **Part 5:** Introduction to Apache Stack — Apache NiFi (`FlowFiles`, Backpressure, Data Provenance), Apache Kafka (Topics, Partitions, Consumer Groups, KRaft), Apache Spark (`RDD`/DataFrames, Catalyst RAM DAG, Lazy Evaluation) & Apache Airflow (Python DAGs, Operators, Orchestrator vs. Compute rule, `E5.1`–`E5.2`)
   - **Parts 6–9:** Printable Cheat Sheet + Verified Python Reference Code, 6 Reveal Practice Problems (`P1–P6`), 18 Ten-Mark Exam Scaffolds (`Q1–Q18`), and 33-Question Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Quiz"`
+- **Complete Official Verbatim Syllabus (`subjects/dsa/syllabus.html` + `assets/syllabus-interactive.js`):** Word-for-word 5-unit syllabus (`U1`–`U5`), with copy-ready verbatim transcript block, `dsa_syl_done` revision tracker, Print/PDF formatting, annotation support (`Alt+A`), and direct chapter & quiz jump links.
 
 ### Cryptography & Network Security — Subject Hub (`subjects/cns/index.html`)
-- Live unit completion meters aggregated from browser `localStorage`, direct unit launchers preserving `?branch=`, and one-click access to the Complete Revision Summary.
+- Live unit completion meters aggregated from browser `localStorage`, direct unit launchers preserving `?branch=`, and one-click access to the Complete Revision Summary and Official Verbatim Syllabus.
+
+### Cryptography & Network Security — Official Verbatim Syllabus (`subjects/cns/syllabus.html` + `assets/syllabus-interactive.js`)
+- Word-for-word 5-unit syllabus (`U1`–`U5`) with dynamic branch breadcrumb/switcher (`IT`, `CSE`, `AIDS`), copy-ready verbatim transcript block, `cns_syl_done` revision tracker, Print/PDF formatting, annotation support (`Alt+A`), and direct chapter & summary jump links.
 
 ### Cryptography & Network Security — Complete Revision Summary (`subjects/cns/summary.html` + `assets/summary-interactive.js`)
 - **Bullet-first complete revision across Units 1–5** (~13.3%–14.4% concise target length per unit; 100% concept & formula coverage verified against all source pages in `subjects/cns/_meta/COVERAGE.md`).
