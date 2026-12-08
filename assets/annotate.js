@@ -114,24 +114,46 @@
       "  z-index: 44; pointer-events: none; background: transparent;",
       "}",
       "body.annot-editing #studyAnnotCanvas { pointer-events: auto; touch-action: none; }",
-      ".annot-hint { font-size: 0.72rem; color: var(--muted, #64748b); white-space: nowrap; }",
+      ".annot-hint { font-size: 0.7rem; color: var(--muted, #64748b); text-align: center; line-height: 1.3; }",
       "#studyAnnotBar {",
-      "  position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%);",
-      "  z-index: 60; display: none; flex-wrap: wrap; align-items: center; gap: 0.42rem;",
+      "  position: fixed; right: 1rem; top: 50%; transform: translateY(-50%);",
+      "  z-index: 60; display: none; flex-direction: column; gap: 0.55rem;",
+      "  width: min(236px, calc(100vw - 1.25rem));",
       "  background: var(--surface, #ffffff); color: var(--text, #0f172a);",
       "  border: 1px solid var(--border-strong, #cbd5e1);",
-      "  border-radius: 12px; padding: 0.5rem 0.72rem;",
-      "  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); max-width: calc(100vw - 1.4rem);",
-      "  font-family: var(--sans, system-ui, sans-serif); font-size: 0.8rem;",
+      "  border-radius: 16px; padding: 0.72rem 0.75rem;",
+      "  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);",
+      "  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);",
+      "  font-family: var(--sans, system-ui, sans-serif); font-size: 0.78rem;",
       "}",
       "#studyAnnotBar.is-open { display: flex; }",
-      ".annot-sep { width: 1px; height: 22px; background: var(--border-strong, #cbd5e1); margin: 0 0.12rem; }",
-      ".annot-btn {",
-      "  font-family: inherit; font-size: 0.78rem; font-weight: 700; line-height: 1.2;",
-      "  padding: 0.34rem 0.62rem; border-radius: 6px;",
+      ".annot-hdr { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--border, #e2e8f0); }",
+      ".annot-hdr-left { display: inline-flex; align-items: center; gap: 0.42rem; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.01em; }",
+      ".annot-ink-dot { width: 13px; height: 13px; border-radius: 999px; border: 1.5px solid var(--border-strong, #cbd5e1); flex-shrink: 0; }",
+      ".annot-tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.36rem; }",
+      ".annot-tool-btn {",
+      "  font-family: inherit; font-size: 0.72rem; font-weight: 700;",
+      "  padding: 0.44rem 0.25rem; border-radius: 9px;",
       "  border: 1px solid var(--border-strong, #cbd5e1);",
       "  background: var(--subtle, #f1f5f9); color: var(--text, #0f172a); cursor: pointer;",
-      "  display: inline-flex; align-items: center; gap: 0.28rem;",
+      "  display: flex; flex-direction: column; align-items: center; gap: 0.2rem;",
+      "  transition: transform 0.12s ease, border-color 0.12s ease;",
+      "}",
+      ".annot-tool-btn:hover { border-color: var(--accent, #1d4ed8); transform: translateY(-1px); }",
+      ".annot-tool-btn.is-active { background: var(--accent, #1d4ed8); color: #ffffff; border-color: var(--accent, #1d4ed8); }",
+      "[data-theme='dark'] .annot-tool-btn.is-active { color: #0b1120; }",
+      ".annot-colors-row { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; background: var(--subtle, #f1f5f9); border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 0.4rem 0.5rem; }",
+      ".annot-sliders { display: flex; flex-direction: column; gap: 0.36rem; background: var(--subtle, #f1f5f9); border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 0.46rem 0.54rem; }",
+      ".annot-slider-row { display: grid; grid-template-columns: 46px 1fr 34px; align-items: center; gap: 0.35rem; font-size: 0.72rem; font-weight: 700; color: var(--text-soft, #334155); }",
+      ".annot-slider-row input[type='range'] { width: 100%; accent-color: var(--accent, #1d4ed8); cursor: pointer; margin: 0; }",
+      ".annot-val { font-family: var(--mono, monospace); font-size: 0.7rem; text-align: right; color: var(--muted, #64748b); }",
+      ".annot-actions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.34rem; }",
+      ".annot-btn {",
+      "  font-family: inherit; font-size: 0.74rem; font-weight: 700; line-height: 1.2;",
+      "  padding: 0.36rem 0.5rem; border-radius: 8px;",
+      "  border: 1px solid var(--border-strong, #cbd5e1);",
+      "  background: var(--subtle, #f1f5f9); color: var(--text, #0f172a); cursor: pointer;",
+      "  display: inline-flex; align-items: center; justify-content: center; gap: 0.28rem;",
       "}",
       ".annot-btn:hover { border-color: var(--accent, #1d4ed8); }",
       ".annot-btn.is-active { background: var(--accent, #1d4ed8); color: #ffffff; border-color: var(--accent, #1d4ed8); }",
@@ -139,19 +161,12 @@
       ".annot-btn:disabled { opacity: 0.45; cursor: not-allowed; }",
       ".annot-btn-danger.is-armed { background: #dc2626; color: #ffffff; border-color: #dc2626; }",
       ".annot-swatch {",
-      "  width: 22px; height: 22px; border-radius: 999px; cursor: pointer;",
-      "  border: 2px solid var(--border-strong, #cbd5e1); padding: 0; position: relative;",
+      "  width: 24px; height: 24px; border-radius: 999px; cursor: pointer;",
+      "  border: 2px solid var(--surface, #ffffff); box-shadow: 0 0 0 1px var(--border-strong, #cbd5e1); padding: 0; flex-shrink: 0;",
       "}",
-      ".annot-swatch.is-active { outline: 2px solid var(--accent, #1d4ed8); outline-offset: 2px; }",
-      ".annot-ctrl { display: inline-flex; align-items: center; gap: 0.28rem; font-size: 0.75rem; font-weight: 600; color: var(--text-soft, #334155); }",
-      ".annot-ctrl input[type='range'] { width: 64px; accent-color: var(--accent, #1d4ed8); cursor: pointer; }",
-      ".annot-rgba-input {",
-      "  width: 148px; font-family: var(--mono, monospace); font-size: 0.73rem;",
-      "  padding: 0.24rem 0.42rem; border-radius: 5px;",
-      "  border: 1px solid var(--border-strong, #cbd5e1);",
-      "  background: var(--bg, #f8fafc); color: var(--text, #0f172a);",
-      "}",
-      ".annot-color-pick { width: 26px; height: 24px; padding: 0; border: 1px solid var(--border-strong, #cbd5e1); border-radius: 5px; background: transparent; cursor: pointer; }",
+      ".annot-swatch.is-active { box-shadow: 0 0 0 2px var(--accent, #1d4ed8); transform: scale(1.08); }",
+      ".annot-color-pick { width: 26px; height: 26px; padding: 0; border: 1.5px solid var(--border-strong, #cbd5e1); border-radius: 999px; background: transparent; cursor: pointer; flex-shrink: 0; overflow: hidden; }",
+      "@media (max-width: 600px) { #studyAnnotBar { right: 0.65rem; } }",
       "@media print { #studyAnnotBar, #annotToggleBtn { display: none !important; } }"
     ].join("\n");
     document.head.appendChild(st);
@@ -316,30 +331,44 @@
       return '<button type="button" class="annot-swatch' + (c.name === "Green" ? " is-active" : "") + '" data-preset-idx="' + i + '" title="' + c.name + '" aria-label="Color ' + c.name + '" style="background:' + c.swatch + ';"></button>';
     }).join("");
 
+    var iconPen = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+    var iconHl = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>';
+    var iconEr = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>';
+
     bar.innerHTML = [
-      '<button type="button" class="annot-btn is-active" data-annot-tool="pen">Pen</button>',
-      '<button type="button" class="annot-btn" data-annot-tool="highlighter">Highlighter</button>',
-      '<button type="button" class="annot-btn" data-annot-tool="eraser">Eraser</button>',
-      '<span class="annot-sep"></span>',
-      swatchHtml,
-      '<input type="color" id="annotColorPick" class="annot-color-pick" value="#16a34a" aria-label="Custom RGB color picker" title="Pick custom RGB color" />',
-      '<label class="annot-ctrl">Alpha <input type="range" id="annotAlphaRange" min="0.1" max="1" step="0.05" value="1" /></label>',
-      '<input type="text" id="annotRgbaInput" class="annot-rgba-input" value="rgba(22, 163, 74, 1)" aria-label="Manual RGBA color" title="Enter manual rgba(r, g, b, a)" />',
-      '<label class="annot-ctrl">Size <input type="range" id="annotSizeRange" min="2" max="12" step="1" value="3" /></label>',
-      '<span class="annot-sep"></span>',
-      '<button type="button" class="annot-btn" id="annotUndoBtn" disabled>Undo</button>',
-      '<button type="button" class="annot-btn" id="annotRedoBtn" disabled>Redo</button>',
-      '<button type="button" class="annot-btn" id="annotVisBtn">Hide Marks</button>',
-      '<button type="button" class="annot-btn annot-btn-danger" id="annotClearBtn">Clear</button>',
-      '<span class="annot-hint" title="Left-click hold draws with active tool; right-click hold erases immediately">LMB Draw &bull; RMB Erase</span>',
-      '<button type="button" class="annot-btn is-active" id="annotDoneBtn">Done</button>'
+      '<div class="annot-hdr">',
+        '<span class="annot-hdr-left"><span class="annot-ink-dot" id="annotInkDot"></span><span>Annotate</span></span>',
+        '<button type="button" class="annot-btn is-active" id="annotDoneBtn" style="padding:0.24rem 0.62rem; font-size:0.72rem;">Done</button>',
+      '</div>',
+      '<div class="annot-tools-grid">',
+        '<button type="button" class="annot-tool-btn is-active" data-annot-tool="pen">' + iconPen + '<span>Pen</span></button>',
+        '<button type="button" class="annot-tool-btn" data-annot-tool="highlighter">' + iconHl + '<span>Highlight</span></button>',
+        '<button type="button" class="annot-tool-btn" data-annot-tool="eraser">' + iconEr + '<span>Erase</span></button>',
+      '</div>',
+      '<div class="annot-colors-row">',
+        swatchHtml,
+        '<input type="color" id="annotColorPick" class="annot-color-pick" value="#16a34a" aria-label="Custom RGB color picker" title="Pick custom color" />',
+      '</div>',
+      '<div class="annot-sliders">',
+        '<label class="annot-slider-row"><span>Opacity</span><input type="range" id="annotAlphaRange" min="0.1" max="1" step="0.05" value="1" /><span class="annot-val" id="annotAlphaVal">100%</span></label>',
+        '<label class="annot-slider-row"><span>Size</span><input type="range" id="annotSizeRange" min="1" max="12" step="1" value="3" /><span class="annot-val" id="annotSizeVal">3px</span></label>',
+      '</div>',
+      '<div class="annot-actions-grid">',
+        '<button type="button" class="annot-btn" id="annotUndoBtn" disabled>Undo</button>',
+        '<button type="button" class="annot-btn" id="annotRedoBtn" disabled>Redo</button>',
+        '<button type="button" class="annot-btn" id="annotVisBtn">Hide Marks</button>',
+        '<button type="button" class="annot-btn annot-btn-danger" id="annotClearBtn">Clear</button>',
+      '</div>',
+      '<div class="annot-hint" title="Left-click hold draws with active tool; right-click hold erases immediately">LMB Draw &bull; RMB Erase &bull; Esc Exit</div>'
     ].join("");
     document.body.appendChild(bar);
 
+    var inkDot = document.getElementById("annotInkDot");
     var colorPick = document.getElementById("annotColorPick");
     var alphaRange = document.getElementById("annotAlphaRange");
-    var rgbaInput = document.getElementById("annotRgbaInput");
+    var alphaVal = document.getElementById("annotAlphaVal");
     var sizeRange = document.getElementById("annotSizeRange");
+    var sizeVal = document.getElementById("annotSizeVal");
     var undoBtn = document.getElementById("annotUndoBtn");
     var redoBtn = document.getElementById("annotRedoBtn");
     var visBtn = document.getElementById("annotVisBtn");
@@ -510,10 +539,11 @@
         sw.classList.toggle("is-active", Boolean(match));
       });
 
+      if (inkDot) inkDot.style.background = activeRgba();
       if (colorPick) colorPick.value = rgbToHex(state.rgb);
       var a = activeAlpha();
       if (alphaRange) alphaRange.value = String(Math.round(a * 100) / 100);
-      if (rgbaInput && document.activeElement !== rgbaInput) rgbaInput.value = activeRgba();
+      if (alphaVal) alphaVal.textContent = Math.round(a * 100) + "%";
 
       if (sizeRange) {
         if (state.tool === "highlighter") {
@@ -529,6 +559,9 @@
         } else {
           sizeRange.disabled = true;
         }
+      }
+      if (sizeVal) {
+        sizeVal.textContent = state.tool === "eraser" ? "Auto" : (state.tool === "highlighter" ? state.hlWidth : state.penWidth) + "px";
       }
 
       if (undoBtn) undoBtn.disabled = state.undoStack.length === 0;
@@ -627,26 +660,13 @@
       });
     }
 
-    if (rgbaInput) {
-      rgbaInput.addEventListener("input", function () {
-        var parsed = parseCssColor(rgbaInput.value);
-        if (!parsed) return;
-        state.rgb = parsed.rgb;
-        if (parsed.alpha !== null) state.customAlpha = parsed.alpha;
-        if (state.tool === "eraser") state.tool = "pen";
-        syncControls();
-      });
-      rgbaInput.addEventListener("blur", function () {
-        syncControls();
-      });
-    }
-
     if (sizeRange) {
       sizeRange.addEventListener("input", function () {
         var sz = parseInt(sizeRange.value, 10);
         if (!isNaN(sz)) {
           if (state.tool === "highlighter") state.hlWidth = sz;
           else if (state.tool === "pen") state.penWidth = sz;
+          if (sizeVal) sizeVal.textContent = sz + "px";
         }
       });
     }
