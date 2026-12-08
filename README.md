@@ -94,8 +94,9 @@ final_year_BE/
         └── _meta/
             ├── PROGRESS.md
             └── VERIFICATION.md
-    └── iot/                          # Internet of Things (IT & AIDS Branches — Units 1–5, Summary & PYQs)
+    └── iot/                          # Internet of Things (IT & AIDS Branches — Syllabus, Units 1–5, Summary & PYQs)
         ├── index.html                # IoT Subject Hub (Dynamic IT / AIDS Breadcrumbs & Progress)
+        ├── syllabus.html             # Complete Official Verbatim Syllabus (Units 1–5)
         ├── summary.html              # Complete One-Go Exam Summary (Units 1–5 + 15 Recall Cards)
         ├── pyq.html                  # Solved University PYQs (13 Questions, Unit Tags, Diagrams & Arduino Code)
         ├── unit-1.html               # Unit 1: Intro, Architecture, Design Principles, Applications, Sensing & WSN
@@ -104,6 +105,7 @@ final_year_BE/
         ├── unit-4.html               # Unit 4: Arduino Programming, Raspberry Pi, Python IoT & RESTful Server APIs
         ├── unit-5.html               # Unit 5: SDN, Cloud/Fog/XaaS, Energy/QoS/QoE, Storage/Analytics & Industry 4.0
         ├── assets/
+        │   ├── syllabus-interactive.js # Copy-Exact-Syllabus Handler
         │   ├── pyq-interactive.js     # Unit Filter (U1–U5), Practiced Tracker & Code Copy Engine
         │   ├── summary-interactive.js # Progress & 15 Active Recall Toggle Engine
         │   ├── unit1-interactive.js  # Practice Reveal & 33-Q Quiz
@@ -266,6 +268,7 @@ Home (index.html)
   - **Parts 7–10:** Printable Cheat Sheet (6 cards), 6 Verified Reveal Practice Problems (`P1–P6`), 16 Ten-Mark Exam Scaffolds (`Q1–Q16`), and 33-Question Interactive Quiz (`25 MCQs + 8 verified numericals`) behind `"Start Unit 5 Quiz (33 Questions)"`.
 - **Complete One-Go Exam Summary (`subjects/iot/summary.html` + `assets/summary-interactive.js`):**
   - Self-contained one-page pre-exam synthesis spanning **Units 1–5** in beginner-friendly bullet points, **10 inline SVG diagrams**, **9 comparison tables**, **12 verified numerical formula templates**, a **4-step 10-mark exam writing blueprint**, **15 active recall cards** (`Reveal All` / `Hide All` + Print/PDF auto-expand), `iot_sum_done` unit review tracker, dynamic `?branch=` linking, and responsive desktop/mobile collapsible sidebar (`site_sidebar`).
+- **Complete Official Verbatim Syllabus (`subjects/iot/syllabus.html` + `assets/syllabus-interactive.js`):** Word-for-word 5-unit syllabus exactly as shared (`U1`–`U5`), with copy-ready verbatim transcript block, `iot_syl_done` revision tracker, Print/PDF formatting, annotation support (`Alt+A`), and direct chapter & PYQ jump links.
 - **Solved University PYQs (`subjects/iot/pyq.html` + `assets/pyq-interactive.js`):**
   - Complete 10-mark exam solutions for **13 Previous Year University Questions** explicitly tagged with syllabus unit labels (`(Unit 1)` through `(Units 3, 4 & 5)`), backed by **11 inline monochrome+accent SVG diagrams** (including LoRaWAN layers/MAC frame format, ETSI + 6 canonical M2M/IoT levels, ZigBee ZC/ZR/ZED mesh, SDN energy routing, Analytics ladder, and an Arduino UNO + breadboard `10 kΩ` DHT11 temperature circuit + C++ sketch), structured comparison tables, `iot_pyq_done` progress tracking, unit-by-unit filtering, and code-copy buttons.
 

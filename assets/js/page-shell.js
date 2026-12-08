@@ -26,7 +26,7 @@
   function appendBranchParam(href, branchKey) {
     if (!href || href.indexOf("branch=") !== -1) return href;
     if (/^(https?:|mailto:|tel:|data:|javascript:|#)/i.test(href)) return href;
-    if (/^(?:index|summary|pyq|unit-\d+)\.html(?:#.*)?$/i.test(href)) {
+    if (/^(?:index|summary|pyq|syllabus|unit-\d+)\.html(?:#.*)?$/i.test(href)) {
       var hashIdx = href.indexOf("#");
       if (hashIdx === -1) return href + "?branch=" + branchKey;
       return href.slice(0, hashIdx) + "?branch=" + branchKey + href.slice(hashIdx);

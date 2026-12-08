@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Official Syllabus (Units 1 to 5 Verbatim) — Internet of Things</title>
+  <link rel="manifest" href="../../manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg" />
+  <link rel="stylesheet" href="../../assets/css/study-neutral.css" />
+  <link rel="stylesheet" href="../../assets/css/study-tools.css" />
+  <style>
+    :root { --sidebar-w: 288px; }
+    .container { max-width: 900px; }
+    body.sidebar-collapsed .container { max-width: 1060px; }
+    .syllabus-verbatim {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: var(--text);
+    }
+    .syllabus-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+    @media print {
+      .code-head button { display: none !important; }
+      .topic { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body data-branch-mode="iot" data-kicker-el="heroLabel" data-kicker-tpl="INTERNET OF THINGS ({IOT_SHORT}) • COMPLETE VERBATIM SYLLABUS (UNITS 1–5)" data-theme-default="dark" data-sidebar-legacy-key="iot_syl_sidebar" data-menu-mobile-open="&#10005; Close" data-menu-mobile-closed="&#9776; Syllabus" data-progress-key="iot_syl_done" data-check-sel=".topic-check" data-check-attr="topic" data-progress-bar="unitProgressBar" data-progress-label="unitProgressLabel" data-progress-suffix="Units Reviewed">
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.55rem;">
+      <button class="btn" id="menuBtn" type="button" aria-label="Toggle navigation side panel" aria-expanded="true">&#9776; Hide Panel</button>
+      <a id="homeTopBtn" href="../../index.html#branch/it" class="btn">&larr; Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">IoT Syllabus</span>
+        <span>Internet of Things (IT &amp; AIDS)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" onclick="window.print()" type="button">Print / PDF</button>
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="IoT Syllabus Navigation">
+      <div class="nav-group-title">Verbatim Syllabus (U1&ndash;U5)</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#syl-overview">Overview &amp; Progress</a></li>
+        <li><a class="nav-link" href="#syl-u1">Unit 1 (U1)</a></li>
+        <li><a class="nav-link" href="#syl-u2">Unit 2 (U2)</a></li>
+        <li><a class="nav-link" href="#syl-u3">Unit 3 (U3)</a></li>
+        <li><a class="nav-link" href="#syl-u4">Unit 4 (U4)</a></li>
+        <li><a class="nav-link" href="#syl-u5">Unit 5 (U5)</a></li>
+        <li><a class="nav-link nav-link-unit" href="#syl-raw">Full Verbatim Copy Block</a></li>
+      </ul>
+
+      <div class="nav-group-title">Switch IoT Pages</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" id="sideHubLink" href="index.html">Subject Hub (Overview)</a></li>
+        <li><a class="nav-link" id="sideU1Link" href="unit-1.html">Unit 1 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideU2Link" href="unit-2.html">Unit 2 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideU3Link" href="unit-3.html">Unit 3 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideU4Link" href="unit-4.html">Unit 4 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideU5Link" href="unit-5.html">Unit 5 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideSumLink" href="summary.html">Complete Summary (U1&ndash;U5)</a></li>
+        <li><a class="nav-link" id="sidePyqLink" href="pyq.html">Solved PYQs (13 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--accent); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>&rsaquo;</span>
+            <a id="branchCrumb" href="../../index.html#branch/it" style="color:var(--accent); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>&rsaquo;</span>
+            <a id="subjCrumb" href="index.html" style="color:var(--accent); text-decoration:none; font-weight:600;">Internet of Things</a>
+            <span>&rsaquo;</span>
+            <strong style="color:var(--text);">Syllabus</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn btn-primary" id="sylTab" href="syllabus.html">Syllabus</a>
+            <a class="btn" id="u1Tab" href="unit-1.html">U1</a>
+            <a class="btn" id="u2Tab" href="unit-2.html">U2</a>
+            <a class="btn" id="u3Tab" href="unit-3.html">U3</a>
+            <a class="btn" id="u4Tab" href="unit-4.html">U4</a>
+            <a class="btn" id="u5Tab" href="unit-5.html">U5</a>
+            <a class="btn" id="sumTab" href="summary.html">Summary</a>
+            <a class="btn" id="pyqTab" href="pyq.html">PYQs</a>
+            <a class="btn" id="hubTab" href="index.html">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="iot-syllabus">
+          <div class="unit-super-heading">
+            <span class="unit-label" id="heroLabel">INTERNET OF THINGS (IT &amp; AIDS) &bull; COMPLETE VERBATIM SYLLABUS</span>
+            <h1>Internet of Things (IoT) &mdash; Complete Official Syllabus</h1>
+            <p>
+              Exact word-for-word 5-unit syllabus as shared for Internet of Things under IT and AI, with direct unit links, progress checkboxes, and live annotation support (<code>Alt + A</code>).
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#syl-u1">Unit 1</a>
+              <a class="jump-chip" href="#syl-u2">Unit 2</a>
+              <a class="jump-chip" href="#syl-u3">Unit 3</a>
+              <a class="jump-chip" href="#syl-u4">Unit 4</a>
+              <a class="jump-chip" href="#syl-u5">Unit 5</a>
+              <a class="jump-chip" href="#syl-raw">Verbatim Block</a>
+            </div>
+          </div>
+
+          <article class="topic" id="syl-overview">
+            <div class="topic-title">
+              <span>Syllabus Checklist &amp; Completion Tracker</span>
+              <div class="title-meta"><span class="unit-badge">5 Units (Verbatim)</span></div>
+            </div>
+            <p style="margin-bottom:0.65rem; color:var(--text-soft);">
+              Every unit box below reproduces the submitted syllabus word-to-word without edits or omissions. Check off units as you cover them, or press <code>Alt + A</code> to cross out or highlight individual topics directly on screen.
+            </p>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <strong style="font-size:0.9rem;">Syllabus Revision Progress</strong>
+              <span id="unitProgressLabel" style="font-family:var(--mono); font-size:0.84rem; color:var(--accent); font-weight:700;">0 / 5 Units Reviewed</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" id="unitProgressBar"></div>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-u1">
+            <div class="topic-title">
+              <span>Unit 1</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="iot-syl-u1" /> Done</label>
+              </div>
+            </div>
+            <div class="syllabus-verbatim">
+              U1 : Introduction to IoT, Architectural Overview, Design principles and needed capabilities, IoT Applications. Sensing and Actuation. IoT vs. Wireless Sensor Networks.
+            </div>
+            <div class="syllabus-meta-row">
+              <a class="btn btn-primary" href="unit-1.html">Study Unit 1 Full Chapter &rarr;</a>
+              <a class="unit-link" href="pyq.html#pyq-1">View Unit 1 Solved PYQs &rarr;</a>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-u2">
+            <div class="topic-title">
+              <span>Unit 2</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="iot-syl-u2" /> Done</label>
+              </div>
+            </div>
+            <div class="syllabus-verbatim">
+              U2 : IoT sensors &ndash; motion (location, acceleration, direction and orientation), environmental (temperature, humidity, pressure), chemical (water quality and gas), physical (proximity, smoke, water level, reed switch) and perception (optical, infrared, auditory) sensors. IoT Actuators &ndash; Motors (Servo, Stepper, DC, Linear), Relays, Solenoids.
+            </div>
+            <div class="syllabus-meta-row">
+              <a class="btn btn-primary" href="unit-2.html">Study Unit 2 Full Chapter &rarr;</a>
+              <a class="unit-link" href="pyq.html#pyq-4">View Unit 2 Solved PYQ &rarr;</a>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-u3">
+            <div class="topic-title">
+              <span>Unit 3</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="iot-syl-u3" /> Done</label>
+              </div>
+            </div>
+            <div class="syllabus-verbatim">
+              U3 : Basics of Networking. Devices and Gateways. Communication Protocols &ndash; BLE, WiFi, ZigBee, LoRa, NFC. Data Protocols &ndash; MQTT, AMQP, CoAP &amp; XMPP. Machine-toMachine Communications (M2M). Interoperability in IoT.
+            </div>
+            <div class="syllabus-meta-row">
+              <a class="btn btn-primary" href="unit-3.html">Study Unit 3 Full Chapter &rarr;</a>
+              <a class="unit-link" href="pyq.html#pyq-6">View Unit 3 Solved PYQs &rarr;</a>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-u4">
+            <div class="topic-title">
+              <span>Unit 4</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="iot-syl-u4" /> Done</label>
+              </div>
+            </div>
+            <div class="syllabus-verbatim">
+              U4 : Introduction to Arduino Programming, Integration of Sensors and Actuators with Arduino. Introduction to Raspberry Pi. Implementation of IoT systems using Raspberry Pi. Connecting RPi to internet. Running Python programs on RPi. Connecting with Server Components &ndash; Client-Server and RESTful architectures.
+            </div>
+            <div class="syllabus-meta-row">
+              <a class="btn btn-primary" href="unit-4.html">Study Unit 4 Full Chapter &rarr;</a>
+              <a class="unit-link" href="pyq.html#pyq-9">View Unit 4 Solved PYQs &rarr;</a>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-u5">
+            <div class="topic-title">
+              <span>Unit 5</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="iot-syl-u5" /> Done</label>
+              </div>
+            </div>
+            <div class="syllabus-verbatim">
+              U5 : Introduction to SDN, Cloud Architectures for IoT. Concepts of Energy Efficiency, QoS, QoE and Everything as a Service (XaaS). Unstructured vs Structured Data Storage. Searching and Data Analytics in IoT. Introduction to Industry 4.0 and Industrial IoT. Application in the areas of Factories and Assembly Line, Food Industry, Healthcare, Power Plants, Inventory Management &amp; Quality Control, Plant Safety and Security etc.
+            </div>
+            <div class="syllabus-meta-row">
+              <a class="btn btn-primary" href="unit-5.html">Study Unit 5 Full Chapter &rarr;</a>
+              <a class="unit-link" href="pyq.html#pyq-11">View Unit 5 Solved PYQs &rarr;</a>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-raw">
+            <div class="topic-title">
+              <span>Complete Raw Verbatim Transcript (Copy-Ready)</span>
+              <div class="title-meta"><span class="unit-badge">Line-for-Line Original</span></div>
+            </div>
+            <div class="code-head">
+              <span>iot-syllabus-verbatim.txt</span>
+              <button type="button" class="btn" data-copy-code="rawSyllabusText" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Exact Syllabus</button>
+            </div>
+            <pre id="rawSyllabusText" style="white-space:pre-wrap; word-break:break-word;">U1 : Introduction to IoT, Architectural Overview, Design principles and needed capabilities, IoT
+Applications. Sensing and Actuation. IoT vs. Wireless Sensor Networks.
+
+U2 : IoT sensors – motion (location, acceleration, direction and orientation), environmental
+(temperature, humidity, pressure), chemical (water quality and gas), physical (proximity,
+smoke, water level, reed switch) and perception (optical, infrared, auditory) sensors. IoT
+Actuators – Motors (Servo, Stepper, DC, Linear), Relays, Solenoids.
+
+U3 : Basics of Networking. Devices and Gateways. Communication Protocols – BLE, WiFi,
+ZigBee, LoRa, NFC. Data Protocols – MQTT, AMQP, CoAP &amp; XMPP. Machine-toMachine Communications (M2M). Interoperability in IoT.
+
+U4 : Introduction to Arduino Programming, Integration of Sensors and Actuators with Arduino.
+Introduction to Raspberry Pi. Implementation of IoT systems using Raspberry Pi.
+Connecting RPi to internet. Running Python programs on RPi. Connecting with Server
+Components – Client-Server and RESTful architectures.
+
+U5 : Introduction to SDN, Cloud Architectures for IoT. Concepts of Energy Efficiency, QoS, QoE
+and Everything as a Service (XaaS). Unstructured vs Structured Data Storage. Searching and
+Data Analytics in IoT. Introduction to Industry 4.0 and Industrial IoT. Application in the
+areas of Factories and Assembly Line, Food Industry, Healthcare, Power Plants, Inventory
+Management &amp; Quality Control, Plant Safety and Security etc.</pre>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
+
+  <script src="../../assets/js/page-shell.js"></script>
+  <script src="../../assets/js/unit-quiz.js"></script>
+  <script src="assets/syllabus-interactive.js"></script>
+  <script defer src="../../assets/data/search-index.js"></script>
+  <script defer src="../../assets/data/formula-sheets.js"></script>
+  <script defer src="../../assets/js/site-tools.js"></script>
+  <script defer src="../../assets/js/annotate.js"></script>
+</body>
+</html>

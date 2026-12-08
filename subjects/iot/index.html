@@ -36,6 +36,7 @@
       <p>Clear, beginner-friendly study notes for Internet of Things under IT and AI &amp; Data Science. Every unit pairs straightforward explanations with comprehensive official exam definitions, system diagrams, solved engineering numericals, 10-mark answer blueprints, and unit quizzes.</p>
       <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
         <a class="btn btn-primary" id="heroSumBtn" href="summary.html?branch=it">Complete One-Go Summary (Units 1&ndash;5) &rarr;</a>
+        <a class="btn" id="heroSylBtn" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.4);" href="syllabus.html?branch=it">Official Syllabus (Verbatim)</a>
         <a class="btn" id="heroPyqBtn" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.4);" href="pyq.html?branch=it">Solved PYQs (13 Qs)</a>
         <a class="btn" id="heroU5Btn" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.3);" href="unit-5.html?branch=it">Unit 5: Cloud &amp; IIoT</a>
         <a class="btn" id="heroU4Btn" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.3);" href="unit-4.html?branch=it">Unit 4: Arduino &amp; RPi</a>
@@ -53,6 +54,15 @@
       "use strict";
 
       const UNITS = [
+        {
+          code: "SYLLABUS",
+          pill: "Official • Units 1–5 Verbatim",
+          live: true,
+          title: "Complete Official Syllabus (Word-for-Word)",
+          desc: "Exact word-for-word 5-unit syllabus for Internet of Things (IT & AI) exactly as shared, with copy-ready verbatim transcript, unit revision checkboxes, and direct jump links to each full chapter and PYQ.",
+          file: "syllabus.html",
+          highlight: false
+        },
         {
           code: "UNIT 1",
           pill: "Live \u2022 10 Parts + 33-Q Quiz",
