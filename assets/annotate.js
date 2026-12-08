@@ -116,7 +116,9 @@
       "body.annot-editing #studyAnnotCanvas { pointer-events: auto; touch-action: none; }",
       "body.annot-editing.annot-tool-pen #studyAnnotCanvas,",
       "body.annot-editing.annot-tool-highlighter #studyAnnotCanvas { cursor: crosshair; }",
-      "body.annot-editing.annot-tool-eraser #studyAnnotCanvas { cursor: cell; }",
+      "body.annot-editing.annot-tool-eraser #studyAnnotCanvas,",
+      "body.annot-editing.annot-rmb-erase #studyAnnotCanvas { cursor: cell; }",
+      ".annot-hint { font-size: 0.72rem; color: var(--muted, #64748b); white-space: nowrap; }",
       "#studyAnnotBar {",
       "  position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%);",
       "  z-index: 60; display: none; flex-wrap: wrap; align-items: center; gap: 0.42rem;",
@@ -333,6 +335,7 @@
       '<button type="button" class="annot-btn" id="annotRedoBtn" disabled>Redo</button>',
       '<button type="button" class="annot-btn" id="annotVisBtn">Hide Marks</button>',
       '<button type="button" class="annot-btn annot-btn-danger" id="annotClearBtn">Clear</button>',
+      '<span class="annot-hint" title="Left-click hold draws with active tool; right-click hold erases immediately">LMB Draw &bull; RMB Erase</span>',
       '<button type="button" class="annot-btn is-active" id="annotDoneBtn">Done</button>'
     ].join("");
     document.body.appendChild(bar);
@@ -351,6 +354,7 @@
 
     var draftStroke = null;
     var activePointerId = null;
+    var activeAction = null;
     var eraserBatch = null;
     var rafPending = false;
 
@@ -654,17 +658,28 @@
       }
     }
 
+    canvas.addEventListener("contextmenu", function (e) {
+      if (state.editMode) e.preventDefault();
+    });
+
     canvas.addEventListener("pointerdown", function (e) {
       if (!state.editMode || !state.visible) return;
-      if (e.pointerType === "mouse" && e.button !== 0) return;
+      var isMouse = !e.pointerType || e.pointerType === "mouse";
+      if (isMouse && e.button !== 0 && e.button !== 2) return;
+
+      var isRightClick = isMouse && e.button === 2;
+      if (isRightClick && typeof e.preventDefault === "function") e.preventDefault();
 
       state.clearArmed = false;
       activePointerId = e.pointerId;
+      activeAction = (isRightClick || state.tool === "eraser") ? "erase" : "draw";
+
       if (typeof canvas.setPointerCapture === "function") {
         try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
       }
 
-      if (state.tool === "eraser") {
+      if (activeAction === "erase") {
+        if (isRightClick) document.body.classList.add("annot-rmb-erase");
         eraserBatch = false;
         eraseAt(e.clientX, e.clientY);
         return;
@@ -686,11 +701,11 @@
 
     canvas.addEventListener("pointermove", function (e) {
       if (activePointerId !== e.pointerId) return;
-      if (state.tool === "eraser") {
+      if (activeAction === "erase") {
         eraseAt(e.clientX, e.clientY);
         return;
       }
-      if (!draftStroke) return;
+      if (activeAction !== "draw" || !draftStroke) return;
       var last = draftStroke._lastScreen;
       var dx = e.clientX - last.x;
       var dy = e.clientY - last.y;
@@ -705,7 +720,9 @@
     function finishPointer(e) {
       if (activePointerId !== e.pointerId) return;
       activePointerId = null;
+      activeAction = null;
       eraserBatch = null;
+      document.body.classList.remove("annot-rmb-erase");
       if (!draftStroke) return;
 
       var finalized = {
