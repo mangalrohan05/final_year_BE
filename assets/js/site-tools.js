@@ -334,23 +334,54 @@
     sylDrawer.setAttribute("role", "dialog");
     sylDrawer.setAttribute("aria-label", "In-Page Verbatim Syllabus Viewer");
     sylDrawer.innerHTML = [
-      '<div class="st-drawer">',
-        '<div class="st-drawer-head">',
-          '<strong>Official Syllabus (Verbatim) &bull; Alt+S</strong>',
-          '<button type="button" class="btn" id="stSylClose" style="padding:0.22rem 0.6rem;">Close</button>',
+      '<div class="st-drawer st-syl-panel">',
+        '<div class="st-syl-head">',
+          '<div class="st-syl-head-main">',
+            '<span class="st-syl-icon" aria-hidden="true">',
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+            '</span>',
+            '<div class="st-syl-title-wrap">',
+              '<div class="st-syl-title-row">',
+                '<strong class="st-syl-title">Official Syllabus</strong>',
+                '<span class="st-syl-verbatim-pill">Verbatim</span>',
+              '</div>',
+              '<div class="st-syl-sub" id="stSylSub">Loading syllabus...</div>',
+            '</div>',
+          '</div>',
+          '<div class="st-syl-head-right">',
+            '<kbd class="st-syl-kbd" title="Toggle Syllabus">Alt+S</kbd>',
+            '<button type="button" class="st-syl-close" id="stSylClose" aria-label="Close syllabus panel" title="Close (Esc)">',
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+            '</button>',
+          '</div>',
         '</div>',
-        '<div class="st-drawer-tabs">',
-          '<button type="button" class="btn btn-primary" data-stab="iot">IoT</button>',
-          '<button type="button" class="btn" data-stab="cc">Cloud (CC)</button>',
-          '<button type="button" class="btn" data-stab="dsa">DSA</button>',
-          '<button type="button" class="btn" data-stab="cns">CNS</button>',
+        '<div class="st-syl-tabs-wrap">',
+          '<div class="st-syl-tabs" role="tablist" aria-label="Subjects">',
+            '<button type="button" class="st-syl-tab is-active btn-primary" role="tab" data-stab="iot"><span class="st-syl-dot" data-sub="iot"></span>IoT</button>',
+            '<button type="button" class="st-syl-tab" role="tab" data-stab="cc"><span class="st-syl-dot" data-sub="cc"></span>Cloud</button>',
+            '<button type="button" class="st-syl-tab" role="tab" data-stab="dsa"><span class="st-syl-dot" data-sub="dsa"></span>DSA</button>',
+            '<button type="button" class="st-syl-tab" role="tab" data-stab="cns"><span class="st-syl-dot" data-sub="cns"></span>CNS</button>',
+          '</div>',
         '</div>',
         '<div class="st-syl-toolbar">',
-          '<input type="text" id="stSylFilter" class="st-syl-filter" placeholder="Filter topics in syllabus (e.g. MQTT, RPi, AES)..." autocomplete="off" />',
-          '<button type="button" class="btn" id="stSylCopyBtn" style="padding:0.28rem 0.58rem; font-size:0.76rem;">Copy All</button>',
-          '<a class="btn" id="stSylFullLink" style="padding:0.28rem 0.58rem; font-size:0.76rem; display:none;" href="#">Full Page &rarr;</a>',
+          '<div class="st-syl-search-box">',
+            '<svg class="st-syl-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+            '<input type="text" id="stSylFilter" class="st-syl-filter" placeholder="Search topics (e.g. MQTT, RPi, AES)..." autocomplete="off" />',
+            '<button type="button" class="st-syl-clear" id="stSylClear" aria-label="Clear search" hidden>&times;</button>',
+          '</div>',
+          '<div class="st-syl-actions">',
+            '<button type="button" class="st-syl-act-btn" id="stSylCopyBtn">',
+              '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+              '<span id="stSylCopyLabel">Copy All</span>',
+            '</button>',
+            '<a class="st-syl-act-btn st-syl-act-primary" id="stSylFullLink" style="display:none;" href="#">Full Page &#8599;</a>',
+          '</div>',
         '</div>',
-        '<div class="st-drawer-body" id="stSylBody"></div>',
+        '<div class="st-drawer-body st-syl-body" id="stSylBody"></div>',
+        '<div class="st-syl-foot">',
+          '<span class="st-syl-count" id="stSylCount">Word-for-word university syllabus</span>',
+          '<span class="st-syl-foot-hints">Alt+S Toggle &middot; Esc Close</span>',
+        '</div>',
       '</div>'
     ].join("");
     document.body.appendChild(sylDrawer);
@@ -359,9 +390,32 @@
     var sylTabs = Array.from(sylDrawer.querySelectorAll("[data-stab]"));
     var sylClose = document.getElementById("stSylClose");
     var sylFilter = document.getElementById("stSylFilter");
+    var sylClear = document.getElementById("stSylClear");
     var sylCopyBtn = document.getElementById("stSylCopyBtn");
+    var sylCopyLabel = document.getElementById("stSylCopyLabel");
     var sylFullLink = document.getElementById("stSylFullLink");
+    var sylSubEl = document.getElementById("stSylSub");
+    var sylCountEl = document.getElementById("stSylCount");
     var activeSylSub = "iot";
+
+    function highlightVerbatim(rawText, rawQuery) {
+      var text = String(rawText || "");
+      var needle = String(rawQuery || "").trim();
+      if (!needle) return escHtml(text);
+      var lowerText = text.toLowerCase();
+      var lowerNeedle = needle.toLowerCase();
+      var out = [];
+      var pos = 0;
+      var idx = lowerText.indexOf(lowerNeedle, pos);
+      while (idx !== -1) {
+        if (idx > pos) out.push(escHtml(text.slice(pos, idx)));
+        out.push('<mark class="st-syl-mark">' + escHtml(text.slice(idx, idx + needle.length)) + '</mark>');
+        pos = idx + needle.length;
+        idx = lowerText.indexOf(lowerNeedle, pos);
+      }
+      if (pos < text.length) out.push(escHtml(text.slice(pos)));
+      return out.join("");
+    }
 
     function detectPageContext() {
       var p = (window.location.pathname || "").replace(/\\/g, "/");
@@ -377,13 +431,25 @@
       var data = window.SITE_SYLLABUS_DATA || {};
       if (!data[subKey]) subKey = Object.keys(data)[0] || "iot";
       activeSylSub = subKey;
-      sylTabs.forEach(function (b) { b.classList.toggle("btn-primary", b.dataset.stab === subKey); });
+      sylTabs.forEach(function (b) {
+        var on = b.dataset.stab === subKey;
+        b.classList.toggle("is-active", on);
+        b.classList.toggle("btn-primary", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+
+      var rawQuery = String(query || "");
+      if (sylClear) sylClear.hidden = rawQuery.trim().length === 0;
 
       var entry = data[subKey];
       if (!entry || !Array.isArray(entry.units)) {
-        if (sylBody) sylBody.innerHTML = '<p style="color:var(--muted);">Syllabus data not loaded on this view.</p>';
+        if (sylSubEl) sylSubEl.textContent = "Syllabus data unavailable";
+        if (sylCountEl) sylCountEl.textContent = "No syllabus data loaded";
+        if (sylBody) sylBody.innerHTML = '<div class="st-syl-empty"><strong>Syllabus data not loaded</strong>Check page scripts or open a subject unit page.</div>';
         return;
       }
+
+      if (sylSubEl) sylSubEl.textContent = entry.title + " \u2022 " + entry.units.length + " Units";
 
       if (sylFullLink) {
         if (entry.fullPage) {
@@ -395,13 +461,34 @@
       }
 
       var ctxInfo = detectPageContext();
-      var q = String(query || "").trim().toLowerCase();
+      var q = rawQuery.trim().toLowerCase();
       var filtered = entry.units.filter(function (u) {
         return !q || (u.text || "").toLowerCase().indexOf(q) !== -1 || (u.code || "").toLowerCase().indexOf(q) !== -1;
       });
 
+      if (sylCountEl) {
+        sylCountEl.textContent = q
+          ? ("Showing " + filtered.length + " of " + entry.units.length + " matching units")
+          : ("Showing all " + entry.units.length + " verbatim units");
+      }
+
       if (filtered.length === 0) {
-        sylBody.innerHTML = '<p style="color:var(--muted); text-align:center; padding:1rem 0;">No syllabus units match &ldquo;' + escHtml(query) + '&rdquo;.</p>';
+        sylBody.innerHTML =
+          '<div class="st-syl-empty">' +
+            '<strong>No syllabus units match &ldquo;' + escHtml(rawQuery.trim()) + '&rdquo;</strong>' +
+            'Try another keyword, module acronym, or switch subject tabs.' +
+            '<div><button type="button" class="st-syl-reset-btn" id="stSylResetBtn">Clear Search Filter</button></div>' +
+          '</div>';
+        var resetBtn = document.getElementById("stSylResetBtn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", function () {
+            if (sylFilter) {
+              sylFilter.value = "";
+              sylFilter.focus();
+            }
+            renderSyllabus(activeSylSub, "");
+          });
+        }
         return;
       }
 
@@ -409,10 +496,14 @@
         var isCur = ctxInfo.sub === subKey && ctxInfo.unitId === u.id;
         return '<div class="st-syl-card' + (isCur ? " is-current" : "") + '"' + (isCur ? ' data-syl-current="1"' : "") + '>' +
           '<div class="st-syl-card-head">' +
-            '<span class="st-syl-badge">' + escHtml(entry.title + " • " + u.code) + (isCur ? " (This Page)" : "") + '</span>' +
-            '<a class="unit-link" style="font-size:0.78rem;" href="' + escHtml(resolveSiteUrl(u.url)) + '">Open ' + escHtml(u.code) + ' &rarr;</a>' +
+            '<div class="st-syl-card-title">' +
+              '<span class="st-syl-code">' + escHtml(u.code) + '</span>' +
+              '<span class="st-syl-badge">' + escHtml(entry.title) + '</span>' +
+              (isCur ? '<span class="st-syl-cur-pill"><span class="st-syl-cur-dot"></span>This Page</span>' : '') +
+            '</div>' +
+            '<a class="st-syl-open-link" href="' + escHtml(resolveSiteUrl(u.url)) + '">Open ' + escHtml(u.code) + ' &rarr;</a>' +
           '</div>' +
-          '<div class="st-syl-text">' + escHtml(u.text) + '</div>' +
+          '<div class="st-syl-text">' + highlightVerbatim(u.text, rawQuery) + '</div>' +
         '</div>';
       }).join("");
 
@@ -447,6 +538,15 @@
     if (sylFilter) {
       sylFilter.addEventListener("input", function () { renderSyllabus(activeSylSub, sylFilter.value); });
     }
+    if (sylClear) {
+      sylClear.addEventListener("click", function () {
+        if (sylFilter) {
+          sylFilter.value = "";
+          sylFilter.focus();
+        }
+        renderSyllabus(activeSylSub, "");
+      });
+    }
     if (sylCopyBtn) {
       sylCopyBtn.addEventListener("click", function () {
         var data = window.SITE_SYLLABUS_DATA || {};
@@ -455,8 +555,12 @@
         var fullText = entry.units.map(function (u) { return u.text; }).join("\n\n");
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(fullText).then(function () {
-            sylCopyBtn.textContent = "Copied \u2713";
-            setTimeout(function () { sylCopyBtn.textContent = "Copy All"; }, 1400);
+            if (sylCopyLabel) sylCopyLabel.textContent = "Copied \u2713";
+            sylCopyBtn.classList.add("is-copied");
+            setTimeout(function () {
+              if (sylCopyLabel) sylCopyLabel.textContent = "Copy All";
+              sylCopyBtn.classList.remove("is-copied");
+            }, 1400);
           }).catch(function () {});
         }
       });
