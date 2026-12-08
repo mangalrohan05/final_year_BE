@@ -127,8 +127,10 @@
       "  font-family: var(--sans, system-ui, sans-serif); font-size: 0.78rem;",
       "}",
       "#studyAnnotBar.is-open { display: flex; }",
-      ".annot-hdr { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--border, #e2e8f0); }",
-      ".annot-hdr-left { display: inline-flex; align-items: center; gap: 0.42rem; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.01em; }",
+      ".annot-hdr { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--border, #e2e8f0); cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }",
+      "#studyAnnotBar.is-dragging .annot-hdr { cursor: grabbing; }",
+      ".annot-hdr-left { display: inline-flex; align-items: center; gap: 0.38rem; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.01em; }",
+      ".annot-grip { opacity: 0.55; flex-shrink: 0; }",
       ".annot-ink-dot { width: 13px; height: 13px; border-radius: 999px; border: 1.5px solid var(--border-strong, #cbd5e1); flex-shrink: 0; }",
       ".annot-tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.36rem; }",
       ".annot-tool-btn {",
@@ -331,13 +333,14 @@
       return '<button type="button" class="annot-swatch' + (c.name === "Green" ? " is-active" : "") + '" data-preset-idx="' + i + '" title="' + c.name + '" aria-label="Color ' + c.name + '" style="background:' + c.swatch + ';"></button>';
     }).join("");
 
+    var iconGrip = '<svg class="annot-grip" width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.2"/><circle cx="9" cy="3" r="1.2"/><circle cx="3" cy="7" r="1.2"/><circle cx="9" cy="7" r="1.2"/><circle cx="3" cy="11" r="1.2"/><circle cx="9" cy="11" r="1.2"/></svg>';
     var iconPen = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
     var iconHl = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>';
     var iconEr = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>';
 
     bar.innerHTML = [
-      '<div class="annot-hdr">',
-        '<span class="annot-hdr-left"><span class="annot-ink-dot" id="annotInkDot"></span><span>Annotate</span></span>',
+      '<div class="annot-hdr" id="annotDragHdr" title="Drag to move palette (double-click to reset)">',
+        '<span class="annot-hdr-left">' + iconGrip + '<span class="annot-ink-dot" id="annotInkDot"></span><span>Annotate</span></span>',
         '<button type="button" class="annot-btn is-active" id="annotDoneBtn" style="padding:0.24rem 0.62rem; font-size:0.72rem;">Done</button>',
       '</div>',
       '<div class="annot-tools-grid">',
@@ -524,6 +527,7 @@
       if (state.editMode) document.body.classList.add("annot-tool-" + state.tool);
 
       bar.classList.toggle("is-open", state.editMode);
+      if (state.editMode) applyBarPosition();
       updateCursorStyles();
       toggleBtn.classList.toggle("btn-primary", state.editMode);
       toggleBtn.setAttribute("aria-pressed", String(state.editMode));
@@ -816,8 +820,94 @@
     canvas.addEventListener("pointercancel", finishPointer);
 
     /* 6. Viewport, Scroll, Accordion, Filter & Sidebar Re-Sync */
+    var BAR_POS_KEY = "cns_annot_bar_pos_v1";
+    var barPos = null;
+    try {
+      var savedPos = JSON.parse(localStorage.getItem(BAR_POS_KEY) || "null");
+      if (savedPos && typeof savedPos.x === "number" && typeof savedPos.y === "number") barPos = savedPos;
+    } catch (_) {}
+
+    function applyBarPosition() {
+      if (!barPos) {
+        bar.style.left = "";
+        bar.style.top = "";
+        bar.style.right = "";
+        bar.style.bottom = "";
+        bar.style.transform = "";
+        return;
+      }
+      var r = bar.getBoundingClientRect ? bar.getBoundingClientRect() : { width: 236, height: 290 };
+      var bw = r.width > 0 ? r.width : 236;
+      var bh = r.height > 0 ? r.height : 290;
+      var maxX = Math.max(8, (window.innerWidth || 1200) - bw - 8);
+      var maxY = Math.max(8, (window.innerHeight || 800) - bh - 8);
+      barPos.x = Math.max(8, Math.min(maxX, Math.round(barPos.x)));
+      barPos.y = Math.max(8, Math.min(maxY, Math.round(barPos.y)));
+      bar.style.right = "auto";
+      bar.style.bottom = "auto";
+      bar.style.transform = "none";
+      bar.style.left = barPos.x + "px";
+      bar.style.top = barPos.y + "px";
+    }
+
+    var dragHdr = document.getElementById("annotDragHdr");
+    var barDragState = null;
+
+    bar.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest("button, input, label, select, textarea, a")) return;
+      if (e.target && e.target.id === "annotDoneBtn") return;
+
+      var r = bar.getBoundingClientRect ? bar.getBoundingClientRect() : { left: 900, top: 240, width: 236, height: 290 };
+      barDragState = {
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        origLeft: r.left,
+        origTop: r.top
+      };
+      bar.classList.add("is-dragging");
+      if (typeof bar.setPointerCapture === "function") {
+        try { bar.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+    });
+
+    bar.addEventListener("pointermove", function (e) {
+      if (!barDragState || barDragState.pointerId !== e.pointerId) return;
+      barPos = {
+        x: barDragState.origLeft + (e.clientX - barDragState.startX),
+        y: barDragState.origTop + (e.clientY - barDragState.startY)
+      };
+      applyBarPosition();
+    });
+
+    function endBarDrag(e) {
+      if (!barDragState || barDragState.pointerId !== e.pointerId) return;
+      barDragState = null;
+      bar.classList.remove("is-dragging");
+      if (barPos) {
+        applyBarPosition();
+        try { localStorage.setItem(BAR_POS_KEY, JSON.stringify(barPos)); } catch (_) {}
+      }
+    }
+
+    bar.addEventListener("pointerup", endBarDrag);
+    bar.addEventListener("pointercancel", endBarDrag);
+
+    if (dragHdr) {
+      dragHdr.addEventListener("dblclick", function (e) {
+        if (e.target && e.target.closest && e.target.closest("#annotDoneBtn")) return;
+        barPos = null;
+        applyBarPosition();
+        try { localStorage.removeItem(BAR_POS_KEY); } catch (_) {}
+      });
+    }
+
     window.addEventListener("scroll", scheduleRender, { passive: true });
-    window.addEventListener("resize", scheduleRender);
+    window.addEventListener("resize", function () {
+      applyBarPosition();
+      scheduleRender();
+    });
     document.addEventListener("toggle", scheduleRender, true);
     document.addEventListener("click", function (e) {
       if (e.target && e.target.closest && e.target.closest("[data-unit-filter], #menuBtn, #startQuizBtn, #resetQuizBtn, #retryWrongBtn")) {
