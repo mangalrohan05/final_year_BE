@@ -12,6 +12,8 @@ A clean, distraction-free **Final Year B.E. Study Hub** designed for 10-mark uni
 final_year_BE/
 ├── index.html                        # Root Portal (Branches + Interview Section)
 ├── README.md
+├── assets/
+│   └── annotate.js                   # Site-Wide Pen, Highlighter, Eraser & RGBA Annotation Layer
 ├── interview/                        # Technical Interview Prep Guides
 │   ├── web-dev.html                  # Web Development SDE Interview Playbook (13 Parts, 40 Q&As)
 │   ├── sql-dbms.html                 # SQL & DBMS Interview Playbook (13 Parts, Solved SQL & 40 Q&As)
@@ -117,7 +119,8 @@ Home (index.html)
 ## Tech Stack
 
 - **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive reveal/copy/quiz engines powered by `subjects/cns/assets/*-interactive.js`, `subjects/dsa/assets/*-interactive.js`, `subjects/cc/assets/*-interactive.js`, `subjects/iot/assets/*-interactive.js`, `interview/assets/webdev-interactive.js`, and `interview/assets/sqldbms-interactive.js`).
-- Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar` persisted across all 25 unit, summary, and interview pages) via `localStorage`, plus Print/PDF-ready stylesheets.
+- **Site-Wide Drawing & Annotation Overlay (`assets/annotate.js`):** Enables Pen, Highlighter, Stroke Eraser, Undo/Redo, 2-step Clear, Visibility toggle, 4 preset swatches (`Black`, `Green`, `Blue`, `Red`) + direct manual `rgba(r, g, b, a)` picker/input across all 31 pages, anchoring strokes to DOM blocks in `localStorage` (`cns_annot_v1::*`) so marks follow sidebar collapse, filter toggles, and Print/PDF cleanly.
+- Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar` persisted across all 26 unit, summary, PYQ, and interview pages) via `localStorage`, plus Print/PDF-ready stylesheets.
 
 ---
 
