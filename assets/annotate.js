@@ -306,7 +306,7 @@
     toggleBtn.className = "btn";
     toggleBtn.textContent = "Annotate";
     toggleBtn.setAttribute("aria-pressed", "false");
-    toggleBtn.setAttribute("title", "Toggle Pen, Highlighter, and Eraser drawing mode");
+    toggleBtn.setAttribute("title", "Toggle Pen, Highlighter, and Eraser drawing mode (Alt + A)");
 
     var topActions = document.querySelector(".top-actions");
     var themeBtn = document.getElementById("themeBtn");
@@ -344,9 +344,9 @@
         '<button type="button" class="annot-btn is-active" id="annotDoneBtn" style="padding:0.24rem 0.62rem; font-size:0.72rem;">Done</button>',
       '</div>',
       '<div class="annot-tools-grid">',
-        '<button type="button" class="annot-tool-btn is-active" data-annot-tool="pen">' + iconPen + '<span>Pen</span></button>',
-        '<button type="button" class="annot-tool-btn" data-annot-tool="highlighter">' + iconHl + '<span>Highlight</span></button>',
-        '<button type="button" class="annot-tool-btn" data-annot-tool="eraser">' + iconEr + '<span>Erase</span></button>',
+        '<button type="button" class="annot-tool-btn is-active" data-annot-tool="pen" title="Pen (P)">' + iconPen + '<span>Pen</span></button>',
+        '<button type="button" class="annot-tool-btn" data-annot-tool="highlighter" title="Highlighter (H)">' + iconHl + '<span>Highlight</span></button>',
+        '<button type="button" class="annot-tool-btn" data-annot-tool="eraser" title="Eraser (E)">' + iconEr + '<span>Erase</span></button>',
       '</div>',
       '<div class="annot-colors-row">',
         swatchHtml,
@@ -362,7 +362,7 @@
         '<button type="button" class="annot-btn" id="annotVisBtn">Hide Marks</button>',
         '<button type="button" class="annot-btn annot-btn-danger" id="annotClearBtn">Clear</button>',
       '</div>',
-      '<div class="annot-hint" title="Left-click hold draws with active tool; right-click hold erases immediately">LMB Draw &bull; RMB Erase &bull; Esc Exit</div>'
+      '<div class="annot-hint" title="Alt+A toggles Edit Mode; P/H/E switch tools; Left-click draws & Right-click erases">Alt+A Dock &bull; P/H/E &bull; LMB/RMB</div>'
     ].join("");
     document.body.appendChild(bar);
 
@@ -923,18 +923,50 @@
       obs.observe(document.body, { attributes: true, attributeFilter: ["class"] });
     }
 
+    function isTypingTarget(el) {
+      if (!el || !el.tagName) return false;
+      var tag = el.tagName.toUpperCase();
+      if (tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable) return true;
+      if (tag === "INPUT") {
+        var t = (el.type || "text").toLowerCase();
+        return t !== "range" && t !== "color" && t !== "checkbox" && t !== "radio" && t !== "button";
+      }
+      return false;
+    }
+
     document.addEventListener("keydown", function (e) {
+      if (isTypingTarget(e.target)) return;
+      var keyLower = e.key ? e.key.toLowerCase() : "";
+
+      /* Alt + A (or Mac Option + A via KeyA) toggles Annotation Edit Mode */
+      if (e.altKey && !e.ctrlKey && !e.metaKey && (keyLower === "a" || e.code === "KeyA")) {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        state.editMode = !state.editMode;
+        state.clearArmed = false;
+        if (state.editMode && !state.visible) state.visible = true;
+        syncControls();
+        scheduleRender();
+        return;
+      }
+
       if (!state.editMode) return;
+
       if (e.key === "Escape") {
         state.editMode = false;
         state.clearArmed = false;
         syncControls();
         return;
       }
+
+      if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (keyLower === "p") { state.tool = "pen"; state.customAlpha = null; state.clearArmed = false; syncControls(); return; }
+        if (keyLower === "h") { state.tool = "highlighter"; state.customAlpha = null; state.clearArmed = false; syncControls(); return; }
+        if (keyLower === "e") { state.tool = "eraser"; state.customAlpha = null; state.clearArmed = false; syncControls(); return; }
+      }
+
       if ((e.ctrlKey || e.metaKey) && !e.altKey) {
-        var k = e.key.toLowerCase();
-        if (k === "z" && !e.shiftKey) { e.preventDefault(); performUndo(); }
-        else if (k === "y" || (k === "z" && e.shiftKey)) { e.preventDefault(); performRedo(); }
+        if (keyLower === "z" && !e.shiftKey) { e.preventDefault(); performUndo(); }
+        else if (keyLower === "y" || (keyLower === "z" && e.shiftKey)) { e.preventDefault(); performRedo(); }
       }
     });
 
