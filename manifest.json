@@ -1,0 +1,17 @@
+{
+  "name": "Final Year B.E. Study Hub",
+  "short_name": "BE Study Hub",
+  "description": "Offline-ready B.E. study notes, solved PYQs, mock exam simulator, live SQL playground, and annotation portal.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

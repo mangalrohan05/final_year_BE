@@ -362,7 +362,7 @@
         '<button type="button" class="annot-btn" id="annotVisBtn">Hide Marks</button>',
         '<button type="button" class="annot-btn annot-btn-danger" id="annotClearBtn">Clear</button>',
       '</div>',
-      '<div class="annot-hint" title="Alt+A toggles Edit Mode; P/H/E switch tools; Left-click draws & Right-click erases">Alt+A Dock &bull; P/H/E &bull; LMB/RMB</div>'
+      '<div class="annot-hint" title="Alt+A Dock | P/H/E Tools | Shift+Drag Straight Line | LMB/RMB Draw/Erase">Alt+A &bull; P/H/E &bull; Shift=Line &bull; LMB/RMB</div>'
     ].join("");
     document.body.appendChild(bar);
 
@@ -770,6 +770,8 @@
         points: [pt]
       };
       draftStroke._rect = anchorInfo.rect;
+      draftStroke._originScreen = { x: e.clientX, y: e.clientY };
+      draftStroke._originNorm = pt;
       draftStroke._lastScreen = { x: e.clientX, y: e.clientY };
       scheduleRender();
     });
@@ -781,6 +783,21 @@
         return;
       }
       if (activeAction !== "draw" || !draftStroke) return;
+
+      if (e.shiftKey && draftStroke._originScreen) {
+        var orig = draftStroke._originScreen;
+        var sdx = e.clientX - orig.x;
+        var sdy = e.clientY - orig.y;
+        var sx = e.clientX;
+        var sy = e.clientY;
+        if (Math.abs(sdy) <= Math.abs(sdx) * 0.14) sy = orig.y;
+        else if (Math.abs(sdx) <= Math.abs(sdy) * 0.14) sx = orig.x;
+        draftStroke.points = [draftStroke._originNorm, normPoint(sx, sy, draftStroke._rect)];
+        draftStroke._lastScreen = { x: sx, y: sy };
+        scheduleRender();
+        return;
+      }
+
       var last = draftStroke._lastScreen;
       var dx = e.clientX - last.x;
       var dy = e.clientY - last.y;

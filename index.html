@@ -5,6 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Final Year BE Study Hub — Branches &amp; Subjects</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -362,6 +364,11 @@
       <p>
         Easy, step-by-step notes written for beginners. Pick your branch, choose a subject and study it unit by unit.
       </p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:1rem;">
+        <a class="btn btn-primary" href="mock-exam.html" style="background:#ffffff; color:#0f172a; border-color:#ffffff;">Timed Mock Exam &amp; Mistake Vault &rarr;</a>
+        <a class="btn" href="interview/sql-dbms.html#sql-playground" style="background:rgba(255,255,255,0.14); color:#ffffff; border-color:rgba(255,255,255,0.35);">Live SQL Playground &rarr;</a>
+        <a class="btn" href="subjects/iot/pyq.html?branch=it" style="background:rgba(255,255,255,0.14); color:#ffffff; border-color:rgba(255,255,255,0.35);">IoT Solved PYQs (13)</a>
+      </div>
     </section>
 
     <!-- DYNAMIC VIEWPORT: BRANCHES OR SUBJECTS -->
@@ -504,7 +511,7 @@
           id: "sql-dbms",
           code: "SQL / DBMS",
           name: "SQL & DBMS",
-          desc: "Simplified fresher SDE & enterprise database guide (tailored for fintech rounds like NAV Funds): Keys, Constraints & Normalization (1NF–3NF schema walkthrough), Execution Order & NULL traps, JOINs/Nested Subqueries, 25 Solved SQL Queries (Aggregations, Case Pivots, Nth Salary, Duplicates, Running Ledger), ACID/Deadlocks, Clustered Indexes, Procs & Triggers, 25 Q&As & 30-Q quiz.",
+          desc: "Simplified fresher SDE & enterprise database guide (tailored for fintech rounds like NAV Funds): Keys, Constraints & Normalization (1NF–3NF schema walkthrough), Execution Order & NULL traps, JOINs/Nested Subqueries, 25 Solved SQL Queries, Offline Live SQL Query Playground (CTEs/JOINs/Windows), ACID/Deadlocks, Clustered Indexes, Procs & Triggers, 25 Q&As & 30-Q quiz.",
           file: "interview/sql-dbms.html"
         }
       ];
@@ -686,6 +693,8 @@
       renderRoute();
     })();
   </script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/site-tools.js"></script>
   <script src="assets/annotate.js"></script>
 </body>
 

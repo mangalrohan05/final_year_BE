@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Final Year B.E. Study Hub Icon">
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#0f172a" stroke="#1d4ed8" stroke-width="4" />
+  <rect x="20" y="22" width="88" height="84" rx="14" fill="#1e293b" />
+  <rect x="30" y="34" width="68" height="14" rx="5" fill="#1d4ed8" />
+  <text x="64" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="36" font-weight="800" fill="#ffffff">BE</text>
+</svg>

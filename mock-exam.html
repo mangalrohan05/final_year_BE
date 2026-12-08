@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timed Mock Exam Simulator &amp; Mistake Vault — Final Year B.E. Study Hub</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-bg: rgba(29, 78, 216, 0.06);
+      --accent-border: rgba(29, 78, 216, 0.25);
+      --hero: #0f172a;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --accent: #60a5fa;
+      --accent-bg: rgba(96, 165, 250, 0.08);
+      --accent-border: rgba(96, 165, 250, 0.28);
+      --hero: #020617;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: 58px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      gap: 0.5rem;
+    }
+
+    .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 800; color: var(--text); text-decoration: none; }
+    .brand-tag { background: var(--subtle); color: var(--accent); border: 1px solid var(--accent-border); font-family: var(--mono); font-size: 0.76rem; padding: 0.22rem 0.54rem; border-radius: 6px; }
+    .top-actions { display: flex; align-items: center; gap: 0.48rem; flex-wrap: wrap; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.84rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .btn:hover { background: var(--subtle); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    [data-theme="dark"] .btn-primary { color: #0b1120; }
+
+    .main { flex: 1; max-width: 960px; width: 100%; margin: 0 auto; padding: 1.65rem 1.25rem 4rem; }
+    .hero { background: var(--hero); color: #ffffff; border: 1px solid var(--border-strong); border-radius: 12px; padding: 1.65rem 1.9rem; margin-bottom: 1.45rem; }
+    .hero-kicker { display: inline-block; font-family: var(--mono); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.14); padding: 0.2rem 0.62rem; border-radius: 999px; margin-bottom: 0.55rem; }
+    .hero h1 { margin: 0 0 0.4rem; font-size: clamp(1.45rem, 2.5vw, 1.95rem); color: #ffffff; }
+    .hero p { margin: 0; color: rgba(248, 250, 252, 0.88); font-size: 0.94rem; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem 1.55rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .cfg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.95rem; margin-top: 0.85rem; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-soft); margin-bottom: 0.32rem; }
+    .field select, .q-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 0.48rem 0.65rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+      color: var(--text);
+    }
+
+    .unit-chips { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.85rem; }
+    .unit-chip { display: inline-flex; align-items: center; gap: 0.34rem; font-size: 0.83rem; font-weight: 600; background: var(--subtle); border: 1px solid var(--border-strong); border-radius: 7px; padding: 0.3rem 0.62rem; cursor: pointer; }
+    .unit-chip input { accent-color: var(--accent); }
+
+    .is-hidden { display: none !important; }
+
+    .exam-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge { font-family: var(--mono); font-size: 0.82rem; font-weight: 800; padding: 0.24rem 0.68rem; border-radius: 999px; background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+
+    .q-block { background: var(--bg); border: 1px solid var(--border-strong); border-radius: 9px; padding: 1rem 1.1rem; margin-bottom: 0.95rem; }
+    .q-block.is-right { border-left: 4px solid #16a34a; }
+    .q-block.is-wrong { border-left: 4px solid #dc2626; }
+    .q-meta { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); font-weight: 700; margin-bottom: 0.3rem; }
+    .q-text { font-weight: 700; margin-bottom: 0.6rem; color: var(--text); }
+    .q-opts { display: flex; flex-direction: column; gap: 0.4rem; }
+    .q-opt { display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.4rem 0.62rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-size: 0.9rem; }
+    .q-opt:hover { border-color: var(--accent); }
+    .q-hint { display: none; margin-top: 0.5rem; padding: 0.46rem 0.68rem; background: var(--subtle); border-left: 3px solid var(--accent); border-radius: 5px; font-size: 0.84rem; color: var(--text-soft); }
+    .q-hint.show { display: block; }
+    .q-feedback { display: none; margin-top: 0.55rem; padding: 0.5rem 0.72rem; background: var(--subtle); border-radius: 6px; font-size: 0.86rem; color: var(--text-soft); }
+    .q-feedback.show { display: block; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-top: 0.55rem; }
+    th, td { padding: 0.48rem 0.68rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--subtle); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-tag">MOCK LAB</span>
+      <span>Timed Mock Exam &amp; Mistake Vault</span>
+    </a>
+    <div class="top-actions">
+      <a class="btn" href="index.html">&larr; Portal Home</a>
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <span class="hero-kicker">SPACED REPETITION &bull; MIXED-UNIT EXAM SIMULATOR</span>
+      <h1>Cross-Subject Timed Mock Test &amp; Mistake Vault</h1>
+      <p>
+        Generate mixed-unit timed exams drawing from all 707 verified MCQs and numericals across CNS, DSA, Cloud Computing, IoT, Web Development, and SQL &amp; DBMS. Missed questions save automatically into the persistent Mistake Vault until solved right.
+      </p>
+    </section>
+
+    <section class="card" id="mockConfigCard">
+      <h2 style="margin:0 0 0.25rem; font-size:1.15rem;">Configure Mock Test or Mistake Vault Review</h2>
+      <div class="cfg-grid">
+        <div class="field">
+          <label for="cfgSubject">Subject Track</label>
+          <select id="cfgSubject">
+            <option value="all">All Subjects &amp; Interview Mix</option>
+            <option value="iot">Internet of Things (IoT)</option>
+            <option value="cns">Cryptography &amp; Network Security (CNS)</option>
+            <option value="cc">Cloud Computing (CC)</option>
+            <option value="dsa">Data Science &amp; Analytics (DSA)</option>
+            <option value="webdev">Interview: Web Development</option>
+            <option value="sqldbms">Interview: SQL &amp; DBMS</option>
+            <option value="mistakes">Mistake Vault Only (Spaced Repetition)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cfgCount">Question Count</label>
+          <select id="cfgCount">
+            <option value="10">10 Questions (Quick Drill)</option>
+            <option value="20" selected>20 Questions (Standard Mock)</option>
+            <option value="30">30 Questions (Full Mock)</option>
+            <option value="50">50 Questions (Marathon)</option>
+            <option value="999">All Matching Questions</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cfgTimer">Countdown Timer</label>
+          <select id="cfgTimer">
+            <option value="0">Untimed Practice</option>
+            <option value="600">10 Minutes</option>
+            <option value="1200" selected>20 Minutes</option>
+            <option value="2100">35 Minutes</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="unit-chips" id="cfgUnitsRow">
+        <label class="unit-chip"><input type="checkbox" class="cfg-unit" value="u1" checked /> Unit 1</label>
+        <label class="unit-chip"><input type="checkbox" class="cfg-unit" value="u2" checked /> Unit 2</label>
+        <label class="unit-chip"><input type="checkbox" class="cfg-unit" value="u3" checked /> Unit 3</label>
+        <label class="unit-chip"><input type="checkbox" class="cfg-unit" value="u4" checked /> Unit 4</label>
+        <label class="unit-chip"><input type="checkbox" class="cfg-unit" value="u5" checked /> Unit 5</label>
+        <label class="unit-chip"><input type="checkbox" class="cfg-unit" value="interview" checked /> Interview</label>
+        <label class="unit-chip"><input type="checkbox" id="cfgShuffleOpts" checked /> Shuffle Options</label>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem; margin-top:1rem;">
+        <button type="button" class="btn btn-primary" id="launchMockBtn">Launch Exam</button>
+        <button type="button" class="btn" id="clearVaultBtn">Clear Mistake Vault (<span id="vaultCountBadge">0</span>)</button>
+        <span id="poolAvailNote" style="font-size:0.84rem; color:var(--muted);"></span>
+      </div>
+
+      <div id="mockHistoryWrap" style="margin-top:1.1rem;"></div>
+    </section>
+
+    <section class="card is-hidden" id="mockStageCard">
+      <div class="exam-bar">
+        <div>
+          <strong id="stageTitle" style="font-size:1.05rem;">Live Mock Exam</strong>
+          <div id="stageSub" style="font-size:0.82rem; color:var(--muted);"></div>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <span class="badge" id="mockTimerBadge">Untimed</span>
+          <span class="badge" id="mockScoreBadge">In Progress</span>
+          <button type="button" class="btn" id="backCfgBtn">Change Setup</button>
+        </div>
+      </div>
+
+      <div id="mockMount"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:1rem;">
+        <button type="button" class="btn btn-primary" id="submitMockBtn">Submit &amp; Grade Exam</button>
+        <button type="button" class="btn is-hidden" id="retryWrongMockBtn">Retry Wrong Only</button>
+        <button type="button" class="btn" id="newMockBtn">Exit to Setup</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/quiz-bank.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/site-tools.js"></script>
+  <script src="assets/annotate.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      /* Theme Sync */
+      var root = document.documentElement;
+      var themeBtn = document.getElementById("themeBtn");
+      function setTheme(m) {
+        root.setAttribute("data-theme", m);
+        if (themeBtn) themeBtn.textContent = m === "dark" ? "\u2600\uFE0F Light" : "\uD83C\uDF19 Dark";
+        try { localStorage.setItem("cns_theme", m); } catch (_) {}
+      }
+      try {
+        var s = localStorage.getItem("cns_theme");
+        setTheme(s === "light" || s === "dark" ? s : "dark");
+      } catch (_) { setTheme("dark"); }
+      if (themeBtn) themeBtn.addEventListener("click", function () { setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"); });
+
+      var MISTAKE_KEY = "cns_mistake_vault_v1";
+      var HIST_KEY = "cns_mock_history_v1";
+      var BANK = Array.isArray(window.SITE_QUIZ_BANK) ? window.SITE_QUIZ_BANK : [];
+
+      function loadVault() {
+        try {
+          var v = JSON.parse(localStorage.getItem(MISTAKE_KEY) || "[]");
+          return Array.isArray(v) ? v : [];
+        } catch (_) { return []; }
+      }
+      function saveVault(arr) {
+        try { localStorage.setItem(MISTAKE_KEY, JSON.stringify(arr)); } catch (_) {}
+      }
+      function loadHist() {
+        try {
+          var h = JSON.parse(localStorage.getItem(HIST_KEY) || "[]");
+          return Array.isArray(h) ? h : [];
+        } catch (_) { return []; }
+      }
+      function saveHist(arr) {
+        try { localStorage.setItem(HIST_KEY, JSON.stringify(arr.slice(0, 12))); } catch (_) {}
+      }
+
+      function esc(str) {
+        return String(str === null || str === undefined ? "" : str)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function shuffleArr(arr) {
+        var cp = arr.slice();
+        for (var i = cp.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = cp[i]; cp[i] = cp[j]; cp[j] = t;
+        }
+        return cp;
+      }
+
+      var cfgSubject = document.getElementById("cfgSubject");
+      var cfgCount = document.getElementById("cfgCount");
+      var cfgTimer = document.getElementById("cfgTimer");
+      var cfgUnits = Array.from(document.querySelectorAll(".cfg-unit"));
+      var cfgShuffleOpts = document.getElementById("cfgShuffleOpts");
+      var launchBtn = document.getElementById("launchMockBtn");
+      var clearVaultBtn = document.getElementById("clearVaultBtn");
+      var vaultBadge = document.getElementById("vaultCountBadge");
+      var poolNote = document.getElementById("poolAvailNote");
+      var histWrap = document.getElementById("mockHistoryWrap");
+
+      var cfgCard = document.getElementById("mockConfigCard");
+      var stageCard = document.getElementById("mockStageCard");
+      var mockMount = document.getElementById("mockMount");
+      var timerBadge = document.getElementById("mockTimerBadge");
+      var scoreBadge = document.getElementById("mockScoreBadge");
+      var submitBtn = document.getElementById("submitMockBtn");
+      var retryBtn = document.getElementById("retryWrongMockBtn");
+      var backCfgBtn = document.getElementById("backCfgBtn");
+      var newMockBtn = document.getElementById("newMockBtn");
+
+      var activeItems = [];
+      var activeTimer = null;
+      var remSec = 0;
+
+      function getFilteredPool() {
+        var subj = cfgSubject.value;
+        var unitSet = cfgUnits.filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+        if (subj === "mistakes") {
+          var vault = loadVault();
+          var idSet = {};
+          var keyList = [];
+          vault.forEach(function (v) {
+            if (v.id) idSet[v.id] = true;
+            if (v.q) keyList.push(v.q.toLowerCase());
+          });
+          return BANK.filter(function (item) {
+            if (idSet[item.id]) return true;
+            var ql = item.q.toLowerCase();
+            return keyList.some(function (kq) { return kq && ql.indexOf(kq.slice(0, 48)) !== -1; });
+          });
+        }
+        return BANK.filter(function (item) {
+          if (subj !== "all" && item.s !== subj) return false;
+          if (unitSet.indexOf(item.u) === -1) return false;
+          return true;
+        });
+      }
+
+      function refreshConfigStats() {
+        var vLen = loadVault().length;
+        if (vaultBadge) vaultBadge.textContent = String(vLen);
+        var pool = getFilteredPool();
+        if (poolNote) poolNote.textContent = pool.length + " matching question(s) in pool";
+        if (launchBtn) launchBtn.disabled = pool.length === 0;
+
+        var hist = loadHist();
+        if (histWrap) {
+          if (hist.length === 0) { histWrap.innerHTML = ""; return; }
+          var rows = hist.slice(0, 5).map(function (h) {
+            return "<tr><td>" + esc(h.track) + "</td><td><strong>" + esc(h.score + " / " + h.total + " (" + h.pct + "%)") + "</strong></td><td>" + esc(h.date) + "</td></tr>";
+          }).join("");
+          histWrap.innerHTML = "<strong style='font-size:0.86rem;'>Recent Mock Attempts</strong><table><thead><tr><th>Track</th><th>Score</th><th>Completed</th></tr></thead><tbody>" + rows + "</tbody></table>";
+        }
+      }
+
+      function renderActiveQuestions() {
+        var html = activeItems.map(function (item, idx) {
+          var block = '<div class="q-block" data-idx="' + idx + '">';
+          block += '<div class="q-meta">' + esc(item.sn + " • " + item.ul) + '</div>';
+          block += '<div class="q-text">' + esc((idx + 1) + ". " + item.q) + '</div>';
+          if (item.t === "mcq") {
+            var optPairs = item.o.map(function (txt, oIdx) { return { txt: txt, orig: oIdx }; });
+            if (cfgShuffleOpts && cfgShuffleOpts.checked) optPairs = shuffleArr(optPairs);
+            block += '<div class="q-opts">';
+            optPairs.forEach(function (op) {
+              block += '<label class="q-opt"><input type="radio" name="mq_' + idx + '" value="' + op.orig + '" /><span>' + esc(op.txt) + '</span></label>';
+            });
+            block += '</div>';
+          } else {
+            block += '<input type="text" class="q-input" id="mqnum_' + idx + '" placeholder="Enter exact numeric value..." autocomplete="off" />';
+          }
+          if (item.h) {
+            block += '<div style="margin-top:0.5rem;"><button type="button" class="btn mock-hint-btn" data-mhint="' + idx + '" style="font-size:0.76rem; padding:0.22rem 0.55rem;">Hint</button></div>';
+            block += '<div class="q-hint" id="mhint_' + idx + '">' + esc(item.h) + '</div>';
+          }
+          block += '<div class="q-feedback" id="mfb_' + idx + '"></div>';
+          block += '</div>';
+          return block;
+        }).join("");
+        mockMount.innerHTML = html;
+
+        mockMount.querySelectorAll(".mock-hint-btn").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var hel = document.getElementById("mhint_" + b.dataset.mhint);
+            if (hel) hel.classList.toggle("show");
+          });
+        });
+      }
+
+      function startTimer(seconds) {
+        if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
+        remSec = seconds;
+        if (!seconds) {
+          timerBadge.textContent = "Untimed";
+          return;
+        }
+        function tick() {
+          var mm = String(Math.floor(remSec / 60));
+          var ss = String(remSec % 60);
+          timerBadge.textContent = (mm.length < 2 ? "0" + mm : mm) + ":" + (ss.length < 2 ? "0" + ss : ss);
+          if (remSec <= 0) {
+            clearInterval(activeTimer);
+            activeTimer = null;
+            gradeExam();
+          }
+          remSec--;
+        }
+        tick();
+        activeTimer = setInterval(tick, 1000);
+      }
+
+      function gradeExam() {
+        if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
+        var vault = loadVault();
+        var map = {};
+        vault.forEach(function (v) { map[v.id || v.key] = v; });
+
+        var rightCount = 0;
+        var wrongList = [];
+        activeItems.forEach(function (item, idx) {
+          var blk = mockMount.querySelector('.q-block[data-idx="' + idx + '"]');
+          var fb = document.getElementById("mfb_" + idx);
+          if (!blk || !fb) return;
+          blk.classList.remove("is-right", "is-wrong");
+
+          var ok = false;
+          if (item.t === "mcq") {
+            var checked = blk.querySelector('input[name="mq_' + idx + '"]:checked');
+            ok = Boolean(checked && parseInt(checked.value, 10) === item.a);
+          } else {
+            var raw = (document.getElementById("mqnum_" + idx)?.value || "").trim();
+            var norm = raw.toLowerCase().replace(/[\s,]+/g, "");
+            var ansList = Array.isArray(item.a) ? item.a : [String(item.a)];
+            ok = ansList.some(function (a) { return norm === String(a).toLowerCase().replace(/[\s,]+/g, ""); });
+          }
+
+          if (ok) {
+            rightCount++;
+            blk.classList.add("is-right");
+            delete map[item.id];
+            Object.keys(map).forEach(function (k) {
+              if (map[k] && map[k].q && map[k].q.toLowerCase().indexOf(item.q.slice(0, 48).toLowerCase()) !== -1) delete map[k];
+            });
+          } else {
+            blk.classList.add("is-wrong");
+            wrongList.push(item);
+            map[item.id] = { id: item.id, key: item.id, q: item.q, sn: item.sn, addedAt: Date.now() };
+          }
+          fb.innerHTML = (ok ? "<strong>Correct!</strong> " : "<strong>Incorrect.</strong> ") + esc(item.e);
+          fb.classList.add("show");
+        });
+
+        saveVault(Object.keys(map).map(function (k) { return map[k]; }));
+        var pct = activeItems.length ? Math.round((rightCount / activeItems.length) * 100) : 0;
+        scoreBadge.textContent = "Score: " + rightCount + " / " + activeItems.length + " (" + pct + "%)";
+        retryBtn.classList.toggle("is-hidden", wrongList.length === 0);
+        retryBtn.dataset.wrongIds = JSON.stringify(wrongList.map(function (x) { return x.id; }));
+
+        var hist = loadHist();
+        hist.unshift({
+          track: cfgSubject.options[cfgSubject.selectedIndex].textContent,
+          score: rightCount,
+          total: activeItems.length,
+          pct: pct,
+          date: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        });
+        saveHist(hist);
+        refreshConfigStats();
+      }
+
+      launchBtn.addEventListener("click", function () {
+        var pool = shuffleArr(getFilteredPool());
+        if (pool.length === 0) return;
+        var limit = parseInt(cfgCount.value, 10) || 20;
+        activeItems = pool.slice(0, limit);
+        cfgCard.classList.add("is-hidden");
+        stageCard.classList.remove("is-hidden");
+        retryBtn.classList.add("is-hidden");
+        scoreBadge.textContent = "0 / " + activeItems.length;
+        document.getElementById("stageSub").textContent = activeItems.length + " randomized question(s) • " + cfgSubject.options[cfgSubject.selectedIndex].textContent;
+        renderActiveQuestions();
+        startTimer(parseInt(cfgTimer.value, 10) || 0);
+      });
+
+      submitBtn.addEventListener("click", gradeExam);
+      retryBtn.addEventListener("click", function () {
+        var wrongIds = JSON.parse(retryBtn.dataset.wrongIds || "[]");
+        activeItems = activeItems.filter(function (it) { return wrongIds.indexOf(it.id) !== -1; });
+        retryBtn.classList.add("is-hidden");
+        scoreBadge.textContent = "Retry (" + activeItems.length + ")";
+        renderActiveQuestions();
+      });
+
+      function returnToSetup() {
+        if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
+        stageCard.classList.add("is-hidden");
+        cfgCard.classList.remove("is-hidden");
+        refreshConfigStats();
+      }
+      backCfgBtn.addEventListener("click", returnToSetup);
+      newMockBtn.addEventListener("click", returnToSetup);
+
+      clearVaultBtn.addEventListener("click", function () {
+        saveVault([]);
+        refreshConfigStats();
+      });
+
+      cfgSubject.addEventListener("change", refreshConfigStats);
+      cfgUnits.forEach(function (c) { c.addEventListener("change", refreshConfigStats); });
+
+      try {
+        var params = new URLSearchParams(window.location.search || "");
+        var mode = params.get("mode");
+        var subjParam = params.get("subject");
+        if (mode === "mistakes") cfgSubject.value = "mistakes";
+        else if (subjParam && cfgSubject.querySelector('option[value="' + subjParam + '"]')) cfgSubject.value = subjParam;
+      } catch (_) {}
+
+      refreshConfigStats();
+    })();
+  </script>
+</body>
+</html>

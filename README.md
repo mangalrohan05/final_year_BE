@@ -11,9 +11,17 @@ A clean, distraction-free **Final Year B.E. Study Hub** designed for 10-mark uni
 ```text
 final_year_BE/
 ├── index.html                        # Root Portal (Branches + Interview Section)
+├── mock-exam.html                    # Timed Mixed-Unit Mock Exam & Spaced-Repetition Mistake Vault (707 Qs)
+├── manifest.json                     # PWA Web App Manifest (Offline Standalone Install)
+├── sw.js                             # Offline Service Worker Cache Layer
 ├── README.md
 ├── assets/
-│   └── annotate.js                   # Site-Wide Pen, Highlighter, Eraser & RGBA Annotation Layer
+│   ├── icon.svg                      # Vector PWA & Favicon Mark
+│   ├── annotate.js                   # Site-Wide Pen, Highlighter, Eraser & RGBA Annotation Layer
+│   ├── site-tools.js                 # Global Ctrl+K Search, Alt+F Formulas, Pomodoro Timer & Quiz Enhancer
+│   ├── search-index.js               # Static Indexed Entries Across All 32 Pages
+│   ├── quiz-bank.js                  # Unified 707-Question Bank Across All 22 Quizzes
+│   └── sql-sandbox.js                # Offline Pure-JS Relational SQL Engine & Playground (JOINs/CTEs/Windows)
 ├── interview/                        # Technical Interview Prep Guides
 │   ├── web-dev.html                  # Web Development SDE Interview Playbook (13 Parts, 40 Q&As)
 │   ├── sql-dbms.html                 # SQL & DBMS Interview Playbook (13 Parts, Solved SQL & 40 Q&As)
@@ -118,9 +126,11 @@ Home (index.html)
 
 ## Tech Stack
 
-- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html`; interactive reveal/copy/quiz engines powered by `subjects/cns/assets/*-interactive.js`, `subjects/dsa/assets/*-interactive.js`, `subjects/cc/assets/*-interactive.js`, `subjects/iot/assets/*-interactive.js`, `interview/assets/webdev-interactive.js`, and `interview/assets/sqldbms-interactive.js`).
-- **Site-Wide Drawing & Annotation Overlay (`assets/annotate.js`):** Enables Pen, Highlighter, Stroke Eraser (in a compact, draggable right-side studio dock toggled via **`Alt + A`**, with **`P`/`H`/`E`** tool hotkeys, `Esc` exit, live color-tinted SVG cursors, and **Left-Click Hold to draw & Right-Click Hold to erase** shortcuts), Undo/Redo, 2-step Clear, Visibility toggle, 4 preset swatches (`Black`, `Green`, `Blue`, `Red`) + custom color picker and opacity slider across all 31 pages, anchoring strokes and dock coordinates in `localStorage` (`cns_annot_v1::*`) so marks follow sidebar collapse, filter toggles, and Print/PDF cleanly.
-- Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar` persisted across all 26 unit, summary, PYQ, and interview pages) via `localStorage`, plus Print/PDF-ready stylesheets.
+- **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html` or installable PWA via `manifest.json` + `sw.js`).
+- **Site-Wide Study Tools (`assets/site-tools.js` + `assets/search-index.js`):** Instant **`Ctrl + K` / `/`** global search across all pages, **`Alt + F`** quick Formula & Cheat-Sheet Drawer, persistent Pomodoro study timer pill (`cns_pomo_v1`), automatic **20m Timed / Shuffle / Mistake Vault** hooks inside all 22 quizzes, and **`mock-exam.html`** (`707`-question cross-subject Timed Mock Exam & Spaced-Repetition Mistake Vault).
+- **Offline Live SQL Query Playground (`assets/sql-sandbox.js` in `interview/sql-dbms.html#sql-playground`):** Pure-JS relational SQL engine supporting Multi-JOINs, Self-JOINs, `WITH` CTEs, Correlated Subqueries, `GROUP BY + HAVING`, Window Functions (`DENSE_RANK`, `ROW_NUMBER`, cumulative `SUM() OVER`), `CASE WHEN`, `UNION`, and DML resettable fintech sample tables.
+- **Site-Wide Drawing & Annotation Overlay (`assets/annotate.js`):** Enables Pen, Highlighter, Stroke Eraser (in a compact, draggable right-side studio dock toggled via **`Alt + A`**, with **`P`/`H`/`E`** tool hotkeys, **`Shift + Drag`** straight/axis-snapped line mode, `Esc` exit, live color-tinted SVG cursors, and **Left-Click Hold to draw & Right-Click Hold to erase** shortcuts), Undo/Redo, 2-step Clear, Visibility toggle, 4 preset swatches (`Black`, `Green`, `Blue`, `Red`) + custom color picker and opacity slider across all pages, anchoring strokes and dock coordinates in `localStorage`.
+- Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar`) via `localStorage`, plus Print/PDF-ready stylesheets.
 
 ---
 

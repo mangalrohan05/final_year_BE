@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SQL &amp; DBMS — Fresher SDE Interview Guide</title>
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -443,6 +445,7 @@
         <li><a class="nav-link" href="#part-4">4. Window Fns &amp; 25 SQL Patterns</a></li>
         <li><a class="nav-link" href="#part-5">5. ACID, Locks &amp; Deadlocks</a></li>
         <li><a class="nav-link" href="#part-6">6. Indexes, Procs &amp; Triggers</a></li>
+        <li><a class="nav-link" href="#sql-playground">Live SQL Query Lab</a></li>
         <li><a class="nav-link" href="#part-7">7. Top 25 Fresher Q&amp;As</a></li>
         <li><a class="nav-link" href="#part-8">8. Fresher Self-Test (30 Qs)</a></li>
       </ul>
@@ -480,6 +483,7 @@
               <a class="jump-chip" href="#part-4">P4: SQL Arsenal (25)</a>
               <a class="jump-chip" href="#part-5">P5: ACID/Locks</a>
               <a class="jump-chip" href="#part-6">P6: Index/Procs</a>
+              <a class="jump-chip" href="#sql-playground">Live SQL Lab</a>
               <a class="jump-chip" href="#part-7">P7: 25 Q&amp;As</a>
               <a class="jump-chip" href="#part-8">P8: Quiz (30)</a>
             </div>
@@ -1129,6 +1133,20 @@ END;</code></pre>
           </article>
 
           <!-- ==============================================================
+               INTERACTIVE SQL PLAYGROUND (LIVE IN-BROWSER RELATIONAL LAB)
+               ============================================================== -->
+          <article class="topic" id="sql-playground">
+            <div class="topic-title">
+              <span>Live SQL Query Playground (CTEs, JOINs, Window Fns &amp; Sample Fintech Schema)</span>
+              <div class="title-meta"><span class="marks-note">Offline Interactive Lab</span></div>
+            </div>
+            <p>
+              Practice real SQL queries right inside the browser against pre-loaded <code>departments</code>, <code>employees</code>, <code>funds</code>, and <code>transactions</code> tables (supporting Multi-JOINs, Self-JOINs, <code>WITH</code> CTEs, <code>GROUP BY + HAVING</code>, <code>DENSE_RANK()</code> / cumulative <code>SUM() OVER</code> windows, subqueries, and DML mutations). Pick a preset challenge or edit freely and press <code>Ctrl + Enter</code>.
+            </p>
+            <div id="sqlPlaygroundMount"></div>
+          </article>
+
+          <!-- ==============================================================
                PART 7: TOP 25 FRESHER SQL & DBMS INTERVIEW Q&As
                ============================================================== -->
           <article class="topic" id="part-7">
@@ -1319,6 +1337,9 @@ END;</code></pre>
     })();
   </script>
   <script src="assets/sqldbms-interactive.js"></script>
+  <script src="../assets/sql-sandbox.js"></script>
+  <script src="../assets/search-index.js"></script>
+  <script src="../assets/site-tools.js"></script>
   <script src="../assets/annotate.js"></script>
 </body>
 </html>
