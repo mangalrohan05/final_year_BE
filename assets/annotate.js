@@ -114,10 +114,6 @@
       "  z-index: 44; pointer-events: none; background: transparent;",
       "}",
       "body.annot-editing #studyAnnotCanvas { pointer-events: auto; touch-action: none; }",
-      "body.annot-editing.annot-tool-pen #studyAnnotCanvas,",
-      "body.annot-editing.annot-tool-highlighter #studyAnnotCanvas { cursor: crosshair; }",
-      "body.annot-editing.annot-tool-eraser #studyAnnotCanvas,",
-      "body.annot-editing.annot-rmb-erase #studyAnnotCanvas { cursor: cell; }",
       ".annot-hint { font-size: 0.72rem; color: var(--muted, #64748b); white-space: nowrap; }",
       "#studyAnnotBar {",
       "  position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%);",
@@ -357,6 +353,60 @@
     var activeAction = null;
     var eraserBatch = null;
     var rafPending = false;
+    var lastCursorKey = "";
+    var cursorStyleEl = null;
+
+    function buildCursorUrl(svg) {
+      return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+    }
+
+    function updateCursorStyles() {
+      if (!document.head) return;
+      var hex = rgbToHex(state.rgb);
+      var rgba = activeRgba();
+      var key = hex + "|" + rgba;
+      if (key === lastCursorKey && cursorStyleEl) return;
+      lastCursorKey = key;
+
+      if (!cursorStyleEl) {
+        cursorStyleEl = document.getElementById("studyAnnotCursorStyle");
+        if (!cursorStyleEl) {
+          cursorStyleEl = document.createElement("style");
+          cursorStyleEl.id = "studyAnnotCursorStyle";
+          document.head.appendChild(cursorStyleEl);
+        }
+      }
+
+      var penSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">' +
+        '<path d="M2 26 L6 17 L21 2 L26 7 L11 22 Z" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>' +
+        '<path d="M6 17 L21 2 L26 7 L11 22 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round"/>' +
+        '<path d="M18.5 4.5 L21 2 L26 7 L23.5 9.5 Z" fill="' + hex + '" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round"/>' +
+        '<path d="M2 26 L6 17 L11 22 Z" fill="' + hex + '" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round"/>' +
+        '<circle cx="2" cy="26" r="1.4" fill="#ffffff" stroke="' + hex + '" stroke-width="1"/>' +
+        '</svg>';
+
+      var hlSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">' +
+        '<circle cx="5" cy="23.5" r="4.2" fill="' + rgba + '"/>' +
+        '<path d="M2 25.5 L6 18.5 L19.5 5 L25 10.5 L11.5 24 Z" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>' +
+        '<path d="M6 18.5 L19.5 5 L25 10.5 L11.5 24 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round"/>' +
+        '<path d="M16 8.5 L19.5 5 L25 10.5 L21.5 14 Z" fill="' + hex + '" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round"/>' +
+        '<path d="M2 25.5 L6 18.5 L11.5 24 L4.5 26 Z" fill="' + hex + '" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round"/>' +
+        '</svg>';
+
+      var erSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">' +
+        '<path d="M4 19 L16 7 L24 15 L12 27 L5 27 Z" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>' +
+        '<path d="M10 13 L16 7 L24 15 L18 21 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round"/>' +
+        '<path d="M4 19 L10 13 L18 21 L12 27 L5 27 L3 24 Z" fill="#fda4af" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round"/>' +
+        '<circle cx="6" cy="24" r="2.1" fill="none" stroke="#dc2626" stroke-width="1.3"/>' +
+        '</svg>';
+
+      cursorStyleEl.textContent = [
+        "body.annot-editing.annot-tool-pen #studyAnnotCanvas { cursor: " + buildCursorUrl(penSvg) + " 2 26, crosshair; }",
+        "body.annot-editing.annot-tool-highlighter #studyAnnotCanvas { cursor: " + buildCursorUrl(hlSvg) + " 3 25, crosshair; }",
+        "body.annot-editing.annot-tool-eraser #studyAnnotCanvas,",
+        "body.annot-editing.annot-rmb-erase #studyAnnotCanvas { cursor: " + buildCursorUrl(erSvg) + " 6 24, cell; }"
+      ].join("\n");
+    }
 
     function resizeCanvas() {
       if (!ctx) return;
@@ -445,6 +495,7 @@
       if (state.editMode) document.body.classList.add("annot-tool-" + state.tool);
 
       bar.classList.toggle("is-open", state.editMode);
+      updateCursorStyles();
       toggleBtn.classList.toggle("btn-primary", state.editMode);
       toggleBtn.setAttribute("aria-pressed", String(state.editMode));
       toggleBtn.textContent = state.editMode ? "Editing Marks" : "Annotate" + (state.strokes.length ? " (" + state.strokes.length + ")" : "");
