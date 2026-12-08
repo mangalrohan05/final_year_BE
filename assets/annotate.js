@@ -127,9 +127,18 @@
       "  font-family: var(--sans, system-ui, sans-serif); font-size: 0.78rem;",
       "}",
       "#studyAnnotBar.is-open { display: flex; }",
+      "#studyAnnotBar.is-minimized { width: min(210px, calc(100vw - 1.25rem)); padding: 0.46rem 0.54rem; gap: 0.36rem; border-radius: 13px; }",
+      "#studyAnnotBar.is-minimized .annot-hdr { padding-bottom: 0.3rem; }",
+      "#studyAnnotBar.is-minimized .annot-hdr-label { display: none; }",
+      "#studyAnnotBar.is-minimized .annot-tools-grid { gap: 0.28rem; }",
+      "#studyAnnotBar.is-minimized .annot-tool-btn { padding: 0.3rem 0.16rem; font-size: 0.65rem; }",
+      "#studyAnnotBar.is-minimized .annot-colors-row { padding: 0.34rem 0.44rem; }",
+      "#studyAnnotBar.is-minimized .annot-sliders, #studyAnnotBar.is-minimized .annot-actions-grid, #studyAnnotBar.is-minimized .annot-hint { display: none; }",
       ".annot-hdr { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--border, #e2e8f0); cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }",
       "#studyAnnotBar.is-dragging .annot-hdr { cursor: grabbing; }",
       ".annot-hdr-left { display: inline-flex; align-items: center; gap: 0.38rem; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.01em; }",
+      ".annot-hdr-actions { display: inline-flex; align-items: center; gap: 0.28rem; flex-shrink: 0; }",
+      "#studyAnnotBar .annot-min-btn { min-width: 1.48rem; padding: 0.22rem 0.42rem; font-size: 0.82rem; line-height: 1; font-weight: 800; }",
       ".annot-grip { opacity: 0.55; flex-shrink: 0; }",
       ".annot-ink-dot { width: 13px; height: 13px; border-radius: 999px; border: 1.5px solid var(--border-strong, #cbd5e1); flex-shrink: 0; }",
       ".annot-tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.36rem; }",
@@ -340,8 +349,11 @@
 
     bar.innerHTML = [
       '<div class="annot-hdr" id="annotDragHdr" title="Drag to move palette (double-click to reset)">',
-        '<span class="annot-hdr-left">' + iconGrip + '<span class="annot-ink-dot" id="annotInkDot"></span><span>Annotate</span></span>',
-        '<button type="button" class="annot-btn is-active" id="annotDoneBtn" style="padding:0.24rem 0.62rem; font-size:0.72rem;">Done</button>',
+        '<span class="annot-hdr-left">' + iconGrip + '<span class="annot-ink-dot" id="annotInkDot"></span><span class="annot-hdr-label">Annotate</span></span>',
+        '<span class="annot-hdr-actions">',
+          '<button type="button" class="annot-btn annot-min-btn" id="annotMinBtn" title="Minimize palette" aria-label="Minimize annotation controls" aria-expanded="true">&minus;</button>',
+          '<button type="button" class="annot-btn is-active" id="annotDoneBtn" style="padding:0.24rem 0.62rem; font-size:0.72rem;">Done</button>',
+        '</span>',
       '</div>',
       '<div class="annot-tools-grid">',
         '<button type="button" class="annot-tool-btn is-active" data-annot-tool="pen" title="Pen (P)">' + iconPen + '<span>Pen</span></button>',
@@ -376,6 +388,7 @@
     var redoBtn = document.getElementById("annotRedoBtn");
     var visBtn = document.getElementById("annotVisBtn");
     var clearBtn = document.getElementById("annotClearBtn");
+    var minBtn = document.getElementById("annotMinBtn");
     var doneBtn = document.getElementById("annotDoneBtn");
     var toolBtns = Array.from(bar.querySelectorAll("[data-annot-tool]"));
     var swatchBtns = Array.from(bar.querySelectorAll("[data-preset-idx]"));
@@ -838,10 +851,13 @@
 
     /* 6. Viewport, Scroll, Accordion, Filter & Sidebar Re-Sync */
     var BAR_POS_KEY = "cns_annot_bar_pos_v1";
+    var BAR_MIN_KEY = "cns_annot_bar_min_v1";
     var barPos = null;
+    var isMinimized = false;
     try {
       var savedPos = JSON.parse(localStorage.getItem(BAR_POS_KEY) || "null");
       if (savedPos && typeof savedPos.x === "number" && typeof savedPos.y === "number") barPos = savedPos;
+      isMinimized = localStorage.getItem(BAR_MIN_KEY) === "1";
     } catch (_) {}
 
     function applyBarPosition() {
@@ -853,9 +869,11 @@
         bar.style.transform = "";
         return;
       }
-      var r = bar.getBoundingClientRect ? bar.getBoundingClientRect() : { width: 236, height: 290 };
-      var bw = r.width > 0 ? r.width : 236;
-      var bh = r.height > 0 ? r.height : 290;
+      var defW = isMinimized ? 210 : 236;
+      var defH = isMinimized ? 120 : 290;
+      var r = bar.getBoundingClientRect ? bar.getBoundingClientRect() : { width: defW, height: defH };
+      var bw = r.width > 0 ? r.width : defW;
+      var bh = r.height > 0 ? r.height : defH;
       var maxX = Math.max(8, (window.innerWidth || 1200) - bw - 8);
       var maxY = Math.max(8, (window.innerHeight || 800) - bh - 8);
       barPos.x = Math.max(8, Math.min(maxX, Math.round(barPos.x)));
@@ -867,15 +885,36 @@
       bar.style.top = barPos.y + "px";
     }
 
+    function syncBarMinimized() {
+      bar.classList.toggle("is-minimized", isMinimized);
+      if (minBtn) {
+        minBtn.innerHTML = isMinimized ? "+" : "&minus;";
+        minBtn.title = isMinimized ? "Expand annotation controls" : "Minimize palette";
+        minBtn.setAttribute("aria-label", isMinimized ? "Expand annotation controls" : "Minimize annotation controls");
+        minBtn.setAttribute("aria-expanded", String(!isMinimized));
+      }
+      if (state.editMode) applyBarPosition();
+    }
+
     var dragHdr = document.getElementById("annotDragHdr");
     var barDragState = null;
+
+    if (minBtn) {
+      minBtn.addEventListener("click", function () {
+        isMinimized = !isMinimized;
+        try { localStorage.setItem(BAR_MIN_KEY, isMinimized ? "1" : "0"); } catch (_) {}
+        syncBarMinimized();
+      });
+    }
 
     bar.addEventListener("pointerdown", function (e) {
       if (e.pointerType === "mouse" && e.button !== 0) return;
       if (e.target && e.target.closest && e.target.closest("button, input, label, select, textarea, a")) return;
-      if (e.target && e.target.id === "annotDoneBtn") return;
+      if (e.target && (e.target.id === "annotDoneBtn" || e.target.id === "annotMinBtn")) return;
 
-      var r = bar.getBoundingClientRect ? bar.getBoundingClientRect() : { left: 900, top: 240, width: 236, height: 290 };
+      var defW = isMinimized ? 210 : 236;
+      var defH = isMinimized ? 120 : 290;
+      var r = bar.getBoundingClientRect ? bar.getBoundingClientRect() : { left: 900, top: 240, width: defW, height: defH };
       barDragState = {
         pointerId: e.pointerId,
         startX: e.clientX,
@@ -913,12 +952,14 @@
 
     if (dragHdr) {
       dragHdr.addEventListener("dblclick", function (e) {
-        if (e.target && e.target.closest && e.target.closest("#annotDoneBtn")) return;
+        if (e.target && e.target.closest && e.target.closest("#annotDoneBtn, #annotMinBtn")) return;
         barPos = null;
         applyBarPosition();
         try { localStorage.removeItem(BAR_POS_KEY); } catch (_) {}
       });
     }
+
+    syncBarMinimized();
 
     window.addEventListener("scroll", scheduleRender, { passive: true });
     window.addEventListener("resize", function () {
