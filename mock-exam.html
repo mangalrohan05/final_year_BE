@@ -150,8 +150,9 @@
     th, td { padding: 0.48rem 0.68rem; text-align: left; border-bottom: 1px solid var(--border); }
     th { background: var(--subtle); font-weight: 700; }
   </style>
+  <link rel="stylesheet" href="assets/css/study-tools.css" />
 </head>
-<body>
+<body data-theme-default="dark">
   <header class="topbar">
     <a class="brand" href="index.html">
       <span class="brand-tag">MOCK LAB</span>
@@ -251,27 +252,16 @@
     </section>
   </main>
 
-  <script src="assets/quiz-bank.js"></script>
-  <script src="assets/search-index.js"></script>
-  <script src="assets/site-tools.js"></script>
-  <script src="assets/annotate.js"></script>
+  <script src="assets/data/quiz-bank.js"></script>
+  <script defer src="assets/data/search-index.js"></script>
+  <script defer src="assets/data/formula-sheets.js"></script>
+  <script defer src="assets/js/site-tools.js"></script>
+  <script defer src="assets/js/annotate.js"></script>
+  <script src="assets/js/page-shell.js"></script>
   <script>
     (function () {
       "use strict";
 
-      /* Theme Sync */
-      var root = document.documentElement;
-      var themeBtn = document.getElementById("themeBtn");
-      function setTheme(m) {
-        root.setAttribute("data-theme", m);
-        if (themeBtn) themeBtn.textContent = m === "dark" ? "\u2600\uFE0F Light" : "\uD83C\uDF19 Dark";
-        try { localStorage.setItem("cns_theme", m); } catch (_) {}
-      }
-      try {
-        var s = localStorage.getItem("cns_theme");
-        setTheme(s === "light" || s === "dark" ? s : "dark");
-      } catch (_) { setTheme("dark"); }
-      if (themeBtn) themeBtn.addEventListener("click", function () { setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"); });
 
       var MISTAKE_KEY = "cns_mistake_vault_v1";
       var HIST_KEY = "cns_mock_history_v1";

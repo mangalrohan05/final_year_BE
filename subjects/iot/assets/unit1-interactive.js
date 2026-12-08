@@ -1,31 +1,10 @@
 /* ==========================================================================
-   IoT UNIT 1 — PRACTICE REVEAL & 33-QUESTION ASSESSMENT ENGINE
-   Pure client-side static JS (no external deps, works offline via file:// and Vercel)
+   IoT UNIT 1 — QUIZ DATA
+   Uses shared window.StudyUnit helpers from assets/js/unit-quiz.js.
    ========================================================================== */
 (function () {
   "use strict";
 
-  function esc(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
-
-  /* 1. PRACTICE ANSWER REVEAL */
-  document.addEventListener("click", (e) => {
-    const revealBtn = e.target.closest("[data-reveal-target]");
-    if (revealBtn) {
-      const target = document.getElementById(revealBtn.dataset.revealTarget);
-      if (!target) return;
-      const shown = target.classList.toggle("is-revealed");
-      revealBtn.textContent = shown ? "Hide Answer" : "Reveal Answer";
-    }
-  });
-
-  /* 2. UNIT 1 QUIZ (25 CONCEPTUAL MCQs + 8 NUMERICALS = 33 QUESTIONS) */
   const IOT_U1_QUIZ = [
     {
       type: "mcq",
@@ -412,102 +391,18 @@
     }
   ];
 
-  const startPanel = document.getElementById("quizStartPanel");
-  const startBtn = document.getElementById("startQuizBtn");
-  const quizMount = document.getElementById("quizMount");
-  const scoreBadge = document.getElementById("score-iot-unit-1");
-  let questionStatus = new Array(IOT_U1_QUIZ.length).fill(null);
-
-  function renderQuiz(onlyWrong) {
-    const indices = [];
-    for (let i = 0; i < IOT_U1_QUIZ.length; i++) {
-      if (!onlyWrong || questionStatus[i] === false) indices.push(i);
-    }
-    if (indices.length === 0) return;
-
-    let html = "";
-    indices.forEach((idx) => {
-      const item = IOT_U1_QUIZ[idx];
-      html += `<div class="q-block" data-qidx="${idx}">`;
-      html += `<div class="q-text">${esc(item.q)}</div>`;
-      if (item.type === "mcq") {
-        html += `<div class="q-opts">`;
-        item.options.forEach((opt, oIdx) => {
-          html += `<label class="q-opt"><input type="radio" name="iotu1q_${idx}" value="${oIdx}" /><span>${esc(opt)}</span></label>`;
-        });
-        html += `</div>`;
-      } else {
-        html += `<input class="q-input" type="text" id="iotu1num_${idx}" placeholder="Enter exact value..." autocomplete="off" />`;
-      }
-      html += `<div style="margin-top:0.5rem;"><button type="button" class="btn hint-btn" data-hint="${idx}" style="font-size:0.78rem; padding:0.24rem 0.58rem;">\uD83D\uDCA1 Show Hint</button></div>`;
-      html += `<div class="q-hint" id="iotu1hint_${idx}">${esc(item.hint)}</div>`;
-      html += `<div class="q-feedback" id="iotu1fb_${idx}"></div>`;
-      html += `</div>`;
-    });
-
-    html += `
-      <div class="quiz-actions">
-        <button class="btn btn-primary" id="gradeQuizBtn" type="button">Check All Answers</button>
-        <button class="btn is-hidden" id="retryWrongBtn" type="button">Retry Wrong Questions</button>
-        <button class="btn" id="resetQuizBtn" type="button">Restart Full Quiz</button>
-      </div>
-    `;
-
-    quizMount.innerHTML = html;
-    quizMount.classList.remove("is-hidden");
-    startPanel.classList.add("is-hidden");
-
-    quizMount.querySelectorAll(".hint-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        const hEl = document.getElementById(`iotu1hint_${b.dataset.hint}`);
-        if (hEl) hEl.classList.toggle("show");
-      });
-    });
-
-    document.getElementById("gradeQuizBtn").addEventListener("click", gradeQuiz);
-    document.getElementById("retryWrongBtn").addEventListener("click", () => renderQuiz(true));
-    document.getElementById("resetQuizBtn").addEventListener("click", () => {
-      questionStatus = new Array(IOT_U1_QUIZ.length).fill(null);
-      scoreBadge.textContent = `In Progress (0 / ${IOT_U1_QUIZ.length})`;
-      renderQuiz(false);
-    });
-  }
-
-  function gradeQuiz() {
-    const blocks = Array.from(quizMount.querySelectorAll(".q-block"));
-    blocks.forEach((blk) => {
-      const idx = parseInt(blk.dataset.qidx, 10);
-      const item = IOT_U1_QUIZ[idx];
-      const fb = document.getElementById(`iotu1fb_${idx}`);
-      blk.classList.remove("is-right", "is-wrong");
-
-      let ok = false;
-      if (item.type === "mcq") {
-        const picked = blk.querySelector(`input[name="iotu1q_${idx}"]:checked`);
-        ok = Boolean(picked && parseInt(picked.value, 10) === item.ans);
-      } else {
-        const raw = (document.getElementById(`iotu1num_${idx}`)?.value || "").trim();
-        const norm = raw.toLowerCase().replace(/[\s,]+/g, "");
-        ok = item.ans.some((a) => norm === a.toLowerCase().replace(/[\s,]+/g, ""));
-      }
-
-      questionStatus[idx] = ok;
-      blk.classList.add(ok ? "is-right" : "is-wrong");
-      fb.innerHTML = `${ok ? "<strong>\u2713 Correct!</strong> " : "<strong>\u2717 Incorrect.</strong> "}${esc(item.exp)}`;
-      fb.classList.add("show");
-    });
-
-    const totalCorrect = questionStatus.filter((v) => v === true).length;
-    const totalWrong = questionStatus.filter((v) => v === false).length;
-    scoreBadge.textContent = `Score: ${totalCorrect} / ${IOT_U1_QUIZ.length}`;
-    const retryBtn = document.getElementById("retryWrongBtn");
-    if (retryBtn) retryBtn.classList.toggle("is-hidden", totalWrong === 0);
-  }
-
-  if (startBtn && quizMount && startPanel) {
-    startBtn.addEventListener("click", () => {
-      scoreBadge.textContent = `In Progress (0 / ${IOT_U1_QUIZ.length})`;
-      renderQuiz(false);
+  if (window.StudyUnit) {
+    window.StudyUnit.initPracticeReveal();
+    window.StudyUnit.mountQuiz({
+      questions: IOT_U1_QUIZ,
+      scoreBadgeId: "score-iot-unit-1",
+      namePrefix: "iotu1q",
+      idPrefix: "iotu1",
+      scoreMode: "count",
+      checkLabel: "Check All Answers",
+      resetLabel: "Restart Full Quiz",
+      hintBtnText: "💡 Show Hint",
+      numPlaceholder: "Enter exact value..."
     });
   }
 })();

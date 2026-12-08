@@ -1,0 +1,89 @@
+/* Shared Subject Hub Layout */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --subtle: #f1f5f9;
+  --text: #0f172a;
+  --text-soft: #334155;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent: #1d4ed8;
+  --accent-bg: rgba(29, 78, 216, 0.06);
+  --accent-border: rgba(29, 78, 216, 0.25);
+  --hero: #0f172a;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "Cascadia Code", Consolas, "Courier New", monospace;
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --subtle: #1e293b;
+  --text: #f1f5f9;
+  --text-soft: #cbd5e1;
+  --muted: #94a3b8;
+  --border: #1f2937;
+  --border-strong: #334155;
+  --accent: #60a5fa;
+  --accent-bg: rgba(96, 165, 250, 0.08);
+  --accent-border: rgba(96, 165, 250, 0.28);
+  --hero: #020617;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.topbar {
+  height: 58px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.4rem;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 800; color: var(--text); text-decoration: none; }
+.brand-tag { background: var(--subtle); color: var(--accent); border: 1px solid var(--accent-border); font-family: var(--mono); font-size: 0.78rem; padding: 0.24rem 0.55rem; border-radius: 6px; }
+.btn {
+  font-family: inherit; font-size: 0.85rem; font-weight: 600;
+  padding: 0.44rem 0.9rem; border-radius: 7px; border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--text); cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+}
+.btn:hover { background: var(--subtle); border-color: var(--accent); }
+.btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+[data-theme="dark"] .btn-primary { color: #0b1120; }
+.btn-primary:hover { filter: brightness(1.06); }
+.main { flex: 1; max-width: 1020px; width: 100%; margin: 0 auto; padding: 1.8rem 1.25rem 4rem; }
+.crumb { font-size: 0.9rem; color: var(--muted); display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.crumb a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.hero { background: var(--hero); color: #ffffff; border: 1px solid var(--border-strong); border-radius: 12px; padding: 1.9rem 2.1rem; margin-bottom: 1.65rem; }
+.hero-kicker { display: inline-block; font-family: var(--mono); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.14); padding: 0.22rem 0.68rem; border-radius: 999px; margin-bottom: 0.6rem; }
+.hero h1 { margin: 0 0 0.45rem; font-size: clamp(1.55rem, 2.8vw, 2.05rem); color: #ffffff; }
+.hero p { margin: 0 0 1.05rem; color: rgba(248, 250, 252, 0.88); max-width: 72ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.1rem; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.3rem 1.4rem;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;
+}
+.card.highlight { border: 1px solid var(--accent-border); background: var(--accent-bg); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.badge { font-family: var(--mono); font-size: 0.8rem; font-weight: 800; padding: 0.22rem 0.6rem; border-radius: 7px; background: var(--subtle); color: var(--accent); border: 1px solid var(--accent-border); }
+.pill { font-size: 0.76rem; font-weight: 700; padding: 0.18rem 0.58rem; border-radius: 999px; background: var(--subtle); border: 1px solid var(--border-strong); color: var(--text-soft); }
+.pill.live { color: var(--accent); border-color: var(--accent-border); background: var(--accent-bg); }
+.card h2 { margin: 0 0 0.35rem; font-size: 1.12rem; }
+.card p { margin: 0; font-size: 0.9rem; color: var(--text-soft); }
+
+/* Optional unit progress bars inside subject hub cards */
+.prog-bar { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 0.6rem; }
+.prog-fill { height: 100%; background: var(--green, var(--accent)); width: 0%; }

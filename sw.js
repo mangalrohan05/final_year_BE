@@ -2,18 +2,26 @@
    FINAL YEAR B.E. STUDY HUB — OFFLINE SERVICE WORKER (PWA)
    Caches visited pages & static assets cleanly for offline revision.
    ========================================================================== */
-const CACHE_NAME = "be-hub-v1";
+const CACHE_NAME = "be-hub-v2";
 const CORE_SHELL = [
   "./",
   "./index.html",
   "./mock-exam.html",
   "./manifest.json",
   "./assets/icon.svg",
-  "./assets/annotate.js",
-  "./assets/site-tools.js",
-  "./assets/search-index.js",
-  "./assets/quiz-bank.js",
-  "./assets/sql-sandbox.js"
+  "./assets/css/hub.css",
+  "./assets/css/study-neutral.css",
+  "./assets/css/study-dsa.css",
+  "./assets/css/study-cns.css",
+  "./assets/css/study-tools.css",
+  "./assets/data/formula-sheets.js",
+  "./assets/data/quiz-bank.js",
+  "./assets/data/search-index.js",
+  "./assets/js/page-shell.js",
+  "./assets/js/unit-quiz.js",
+  "./assets/js/site-tools.js",
+  "./assets/js/annotate.js",
+  "./assets/js/sql-sandbox.js"
 ];
 
 self.addEventListener("install", (event) => {

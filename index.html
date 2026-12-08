@@ -343,9 +343,10 @@
       background: var(--surface);
     }
   </style>
+  <link rel="stylesheet" href="assets/css/study-tools.css" />
 </head>
 
-<body>
+<body data-theme-default="preserve">
 
   <header class="topbar">
     <a href="#branches" class="brand" id="homeBrand">
@@ -383,26 +384,6 @@
     (function () {
       "use strict";
 
-      /* --------------------------------------------------------------------
-         1. THEME SYNC (Shared with cns.html via localStorage "cns_theme")
-         -------------------------------------------------------------------- */
-      const root = document.documentElement;
-      const themeBtn = document.getElementById("themeBtn");
-
-      function setTheme(mode) {
-        root.setAttribute("data-theme", mode);
-        themeBtn.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
-        try { localStorage.setItem("cns_theme", mode); } catch (_) { }
-      }
-
-      try {
-        const saved = localStorage.getItem("cns_theme");
-        if (saved === "dark" || saved === "light") setTheme(saved);
-      } catch (_) { }
-
-      themeBtn.addEventListener("click", () => {
-        setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
-      });
 
       /* --------------------------------------------------------------------
          2. BRANCHES & SUBJECTS DATA REGISTRY
@@ -693,9 +674,11 @@
       renderRoute();
     })();
   </script>
-  <script src="assets/search-index.js"></script>
-  <script src="assets/site-tools.js"></script>
-  <script src="assets/annotate.js"></script>
+  <script defer src="assets/data/search-index.js"></script>
+  <script defer src="assets/data/formula-sheets.js"></script>
+  <script defer src="assets/js/site-tools.js"></script>
+  <script defer src="assets/js/annotate.js"></script>
+  <script src="assets/js/page-shell.js"></script>
 </body>
 
 </html>

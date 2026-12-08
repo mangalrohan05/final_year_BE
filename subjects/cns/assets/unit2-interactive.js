@@ -111,20 +111,7 @@
 
   renderSboxTable("sboxMount", SBOX, "copySboxBtn", "AES S-Box");
   renderSboxTable("invSboxMount", INV_SBOX, "copyInvSboxBtn", "AES Inverse S-Box");
-
-  /* ==========================================================================
-     4. PRACTICE PROBLEMS (REVEAL / HIDE ANSWERS)
-     ========================================================================== */
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-reveal-target]");
-    if (!btn) return;
-    const target = document.getElementById(btn.dataset.revealTarget);
-    if (!target) return;
-    const shown = target.classList.toggle("is-revealed");
-    btn.textContent = shown ? "Hide Answer" : "Reveal Answer";
-  });
-
-  /* ==========================================================================
+/* ==========================================================================
      6. PART 13 UNIT QUIZ (25 MCQs + 8 FRESH NUMERICALS = 33 QUESTIONS)
      ========================================================================== */
   const UNIT2_QUIZ = [
@@ -494,163 +481,23 @@
     }
   ];
 
-  function esc(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-
-  const startPanel = document.getElementById("quizStartPanel");
-  const startBtn = document.getElementById("startQuizBtn");
-  const quizMount = document.getElementById("quizMount");
-  const scoreBadge = document.getElementById("score-unit-2");
-  let questionStatus = new Array(UNIT2_QUIZ.length).fill(null); // null | true | false
-
-  function renderQuiz(onlyWrong) {
-    if (!quizMount) return;
-    quizMount.innerHTML = "";
-
-    UNIT2_QUIZ.forEach((item, idx) => {
-      if (onlyWrong && questionStatus[idx] === true) return;
-
-      const block = document.createElement("div");
-      block.className = "q-block";
-      block.dataset.qidx = String(idx);
-
-      const title = document.createElement("div");
-      title.className = "q-text";
-      title.textContent = item.q;
-      block.appendChild(title);
-
-      if (item.type === "mcq") {
-        const opts = document.createElement("div");
-        opts.className = "q-opts";
-        item.options.forEach((optText, oIdx) => {
-          const label = document.createElement("label");
-          label.className = "q-opt";
-          const radio = document.createElement("input");
-          radio.type = "radio";
-          radio.name = `u2-q${idx}`;
-          radio.value = String(oIdx);
-          const span = document.createElement("span");
-          span.textContent = optText;
-          label.appendChild(radio);
-          label.appendChild(span);
-          opts.appendChild(label);
-        });
-        block.appendChild(opts);
-      } else {
-        const inp = document.createElement("input");
-        inp.type = "text";
-        inp.className = "q-input";
-        inp.placeholder = "Your answer...";
-        block.appendChild(inp);
-      }
-
-      const qActions = document.createElement("div");
-      qActions.style.marginTop = "0.55rem";
-      qActions.style.display = "flex";
-      qActions.style.gap = "0.45rem";
-      qActions.style.flexWrap = "wrap";
-
-      const hintBtn = document.createElement("button");
-      hintBtn.type = "button";
-      hintBtn.className = "btn";
-      hintBtn.style.padding = "0.25rem 0.6rem";
-      hintBtn.style.fontSize = "0.78rem";
-      hintBtn.textContent = "Hint";
-
-      const hintBox = document.createElement("div");
-      hintBox.className = "q-hint";
-      hintBox.textContent = `Hint: ${item.hint}`;
-
-      hintBtn.addEventListener("click", () => hintBox.classList.toggle("show"));
-      qActions.appendChild(hintBtn);
-      block.appendChild(qActions);
-      block.appendChild(hintBox);
-
-      const fb = document.createElement("div");
-      fb.className = "q-feedback";
-      block.appendChild(fb);
-
-      quizMount.appendChild(block);
-    });
-
-    const actions = document.createElement("div");
-    actions.className = "quiz-actions";
-
-    const checkBtn = document.createElement("button");
-    checkBtn.type = "button";
-    checkBtn.className = "btn btn-primary";
-    checkBtn.textContent = "Check Answers";
-    checkBtn.addEventListener("click", gradeQuiz);
-
-    const retryBtn = document.createElement("button");
-    retryBtn.type = "button";
-    retryBtn.className = "btn";
-    retryBtn.id = "retryWrongBtn";
-    retryBtn.textContent = "Retry Wrong Questions";
-    retryBtn.addEventListener("click", () => renderQuiz(true));
-
-    const resetBtn = document.createElement("button");
-    resetBtn.type = "button";
-    resetBtn.className = "btn";
-    resetBtn.textContent = "Reset Full Quiz";
-    resetBtn.addEventListener("click", () => {
-      questionStatus = new Array(UNIT2_QUIZ.length).fill(null);
-      if (scoreBadge) scoreBadge.textContent = "Not Graded Yet";
-      renderQuiz(false);
-    });
-
-    actions.appendChild(checkBtn);
-    actions.appendChild(retryBtn);
-    actions.appendChild(resetBtn);
-    quizMount.appendChild(actions);
-  }
-
-  function gradeQuiz() {
-    const blocks = quizMount.querySelectorAll(".q-block");
-    blocks.forEach((block) => {
-      const idx = Number(block.dataset.qidx);
-      const item = UNIT2_QUIZ[idx];
-      const fb = block.querySelector(".q-feedback");
-      let ok = false;
-      let expectedText = "";
-
-      if (item.type === "mcq") {
-        const chosen = block.querySelector("input[type='radio']:checked");
-        ok = Boolean(chosen) && Number(chosen.value) === item.ans;
-        expectedText = item.options[item.ans];
-      } else {
-        const val = (block.querySelector(".q-input")?.value || "").trim().toLowerCase();
-        const numVal = Number(val);
-        ok = item.ans.some((a) => {
-          const norm = String(a).trim().toLowerCase();
-          if (val === norm) return true;
-          const numA = Number(norm);
-          return val !== "" && !Number.isNaN(numVal) && !Number.isNaN(numA) && numVal === numA;
-        });
-        expectedText = item.ans[0].toUpperCase();
-      }
-
-      questionStatus[idx] = ok;
-      block.classList.remove("is-right", "is-wrong");
-      block.classList.add(ok ? "is-right" : "is-wrong");
-
-      fb.innerHTML = ok
-        ? `<strong>Correct!</strong> ${esc(item.exp)}`
-        : `<strong>Expected: <code>${esc(expectedText)}</code>.</strong> ${esc(item.exp)}`;
-      fb.classList.add("show");
-    });
-
-    const totalRight = questionStatus.filter((v) => v === true).length;
-    const pct = Math.round((totalRight / UNIT2_QUIZ.length) * 100);
-    if (scoreBadge) scoreBadge.textContent = `Score: ${totalRight} / ${UNIT2_QUIZ.length} (${pct}%)`;
-  }
-
-  if (startBtn && startPanel && quizMount) {
-    startBtn.addEventListener("click", () => {
-      startPanel.classList.add("is-hidden");
-      quizMount.classList.remove("is-hidden");
-      renderQuiz(false);
+  if (window.StudyUnit) {
+    window.StudyUnit.initPracticeReveal();
+    window.StudyUnit.initCopyCode();
+    window.StudyUnit.mountQuiz({
+      questions: UNIT2_QUIZ,
+      scoreBadgeId: "score-unit-2",
+      namePrefix: "u2-q",
+      idPrefix: "cnsu2",
+      scoreMode: "pct",
+      checkLabel: "Check Answers",
+      resetLabel: "Reset Full Quiz",
+      startBadge: null,
+      resetBadge: "Not Graded Yet",
+      hintBtnText: "Hint",
+      hintPrefix: "Hint: ",
+      showExpectedOnWrong: true,
+      numPlaceholder: "Your answer..."
     });
   }
 })();

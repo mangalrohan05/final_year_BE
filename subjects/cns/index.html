@@ -6,106 +6,23 @@
   <title>CNS — Cryptography &amp; Network Security (Units 1–5 + Summary)</title>
   <link rel="manifest" href="../../manifest.json" />
   <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg" />
+  <link rel="stylesheet" href="../../assets/css/hub.css" />
+  <link rel="stylesheet" href="../../assets/css/study-tools.css" />
   <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --subtle: #f1f5f9;
-      --text: #0f172a;
-      --text-soft: #334155;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --blue: #1d4ed8;
-      --blue-bg: #eff6ff;
-      --blue-border: #bfdbfe;
-      --green: #047857;
-      --green-bg: #ecfdf5;
-      --green-border: #a7f3d0;
-      --amber: #b45309;
-      --amber-bg: #fffbeb;
-      --amber-border: #fde68a;
-      --hero: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
-      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      --mono: "Cascadia Code", Consolas, "Courier New", monospace;
-    }
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --subtle: #1e293b;
-      --text: #f1f5f9;
-      --text-soft: #cbd5e1;
-      --muted: #94a3b8;
-      --border: #1f2937;
-      --border-strong: #334155;
-      --blue: #60a5fa;
-      --blue-bg: rgba(37, 99, 235, 0.14);
-      --blue-border: rgba(96, 165, 250, 0.35);
-      --green: #34d399;
-      --green-bg: rgba(16, 185, 129, 0.14);
-      --green-border: rgba(52, 211, 153, 0.32);
-      --amber: #fbbf24;
-      --amber-bg: rgba(245, 158, 11, 0.12);
-      --amber-border: rgba(251, 191, 36, 0.3);
-      --hero: linear-gradient(135deg, #020617 0%, #172554 55%, #1e40af 100%);
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    .topbar {
-      height: 58px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 1.4rem;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-    .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 800; color: var(--text); text-decoration: none; }
-    .brand-tag { background: var(--hero); color: #fff; font-family: var(--mono); font-size: 0.78rem; padding: 0.25rem 0.55rem; border-radius: 6px; }
-    .btn {
-      font-family: inherit; font-size: 0.85rem; font-weight: 600;
-      padding: 0.44rem 0.9rem; border-radius: 7px; border: 1px solid var(--border-strong);
-      background: var(--surface); color: var(--text); cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 0.35rem;
-    }
-    .btn:hover { background: var(--subtle); border-color: var(--blue); }
-    .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .main { flex: 1; max-width: 1020px; width: 100%; margin: 0 auto; padding: 1.8rem 1.25rem 4rem; }
-    .crumb { font-size: 0.9rem; color: var(--muted); display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .crumb a { color: var(--blue); text-decoration: none; font-weight: 600; }
-    .hero { background: var(--hero); color: #fff; border-radius: 14px; padding: 1.9rem 2.1rem; margin-bottom: 1.65rem; }
-    .hero-kicker { display: inline-block; font-family: var(--mono); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,255,255,0.18); padding: 0.22rem 0.68rem; border-radius: 999px; margin-bottom: 0.6rem; }
-    .hero h1 { margin: 0 0 0.45rem; font-size: clamp(1.55rem, 2.8vw, 2.05rem); color: #fff; }
-    .hero p { margin: 0 0 1.05rem; color: rgba(248, 250, 252, 0.9); max-width: 72ch; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(285px, 1fr)); gap: 1.1rem; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.3rem 1.4rem;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;
-    }
-    .card.highlight { border: 2px solid var(--blue-border); background: var(--blue-bg); }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
-    .badge { font-family: var(--mono); font-size: 0.8rem; font-weight: 800; padding: 0.22rem 0.6rem; border-radius: 7px; background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
-    .pill { font-size: 0.76rem; font-weight: 700; padding: 0.18rem 0.58rem; border-radius: 999px; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); }
-    .card h2 { margin: 0 0 0.35rem; font-size: 1.12rem; }
-    .card p { margin: 0; font-size: 0.9rem; color: var(--text-soft); }
-    .prog-bar { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 0.6rem; }
-    .prog-fill { height: 100%; background: var(--green); width: 0%; }
+    :root { --accent: #1d4ed8; --blue: #1d4ed8; --blue-bg: #eff6ff; --blue-border: #bfdbfe; --green: #047857; --green-bg: #ecfdf5; --green-border: #a7f3d0; --amber: #b45309; --amber-bg: #fffbeb; --amber-border: #fde68a; --hero: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%); }
+    [data-theme="dark"] { --blue: #60a5fa; --blue-bg: rgba(96, 165, 250, 0.12); --blue-border: rgba(96, 165, 250, 0.35); --green: #34d399; --green-bg: rgba(52, 211, 153, 0.12); --green-border: rgba(52, 211, 153, 0.35); --amber: #fbbf24; --amber-bg: rgba(251, 191, 36, 0.12); --amber-border: rgba(251, 191, 36, 0.35); }
+    .brand-tag { background: var(--hero); color: #fff; border: none; }
+    .btn:hover { border-color: var(--blue); }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .crumb a { color: var(--blue); }
+    .hero-kicker { color: #93c5fd; }
+    .hero p { color: rgba(248, 250, 252, 0.9); }
+    .card.highlight { border-color: var(--blue-border); }
+    .badge { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-border); }
+    .pill { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
   </style>
 </head>
-<body>
+<body data-theme-default="dark" data-branch-mode="cns">
   <header class="topbar">
     <a class="brand" href="../../index.html">
       <span class="brand-tag">CNS</span>
@@ -139,31 +56,6 @@
   <script>
     (function () {
       "use strict";
-      const root = document.documentElement;
-      const themeBtn = document.getElementById("themeBtn");
-      function setTheme(m) {
-        root.setAttribute("data-theme", m);
-        themeBtn.textContent = m === "dark" ? "☀️ Light" : "🌙 Dark";
-        try { localStorage.setItem("cns_theme", m); } catch (_) {}
-      }
-      try {
-        const s = localStorage.getItem("cns_theme");
-        setTheme(s === "light" || s === "dark" ? s : "dark");
-      } catch (_) { setTheme("dark"); }
-      themeBtn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
-
-      const LABELS = { it: "IT (Information Technology)", aids: "AIDS (AI & Data Science)", cse: "CSE (Computer Science)" };
-      const params = new URLSearchParams(window.location.search);
-      const rawKey = (params.get("branch") || "it").toLowerCase();
-      const safeKey = LABELS[rawKey] ? rawKey : "it";
-
-      const branchLink = document.getElementById("branchLink");
-      const backBtn = document.getElementById("backBranchBtn");
-      const heroSum = document.getElementById("heroSummaryBtn");
-      if (branchLink) { branchLink.textContent = LABELS[safeKey]; branchLink.href = `../../index.html#branch/${safeKey}`; }
-      if (backBtn) backBtn.href = `../../index.html#branch/${safeKey}`;
-      if (heroSum) heroSum.href = `summary.html?branch=${safeKey}`;
-
 
       const UNITS = [
         { code: "UNIT 1", title: "Basics, Classical Ciphers and DES", desc: "What cryptography is, the maths you need, old-style ciphers (Caesar, Playfair, Hill), block ciphers like DES, and stream ciphers.", file: "unit-1.html" },
@@ -187,15 +79,17 @@
             <p>${u.desc}</p>
           </div>
           <div>
-            <a class="btn ${u.highlight ? "btn-primary" : ""}" href="${u.file}?branch=${safeKey}">${u.highlight ? "Open Revision Summary →" : "Study " + u.code + " →"}</a>
+            <a class="btn ${u.highlight ? "btn-primary" : ""}" href="${u.file}">${u.highlight ? "Open Revision Summary →" : "Study " + u.code + " →"}</a>
           </div>
         `;
         grid.appendChild(card);
       });
     })();
   </script>
-  <script src="../../assets/search-index.js"></script>
-  <script src="../../assets/site-tools.js"></script>
-  <script src="../../assets/annotate.js"></script>
+  <script defer src="../../assets/data/search-index.js"></script>
+  <script defer src="../../assets/data/formula-sheets.js"></script>
+  <script defer src="../../assets/js/site-tools.js"></script>
+  <script defer src="../../assets/js/annotate.js"></script>
+  <script src="../../assets/js/page-shell.js"></script>
 </body>
 </html>

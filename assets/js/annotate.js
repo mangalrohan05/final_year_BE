@@ -104,85 +104,6 @@
     return null;
   }
 
-  function injectStyles() {
-    if (document.getElementById("studyAnnotStyles")) return;
-    var st = document.createElement("style");
-    st.id = "studyAnnotStyles";
-    st.textContent = [
-      "#studyAnnotCanvas {",
-      "  position: fixed; inset: 0; width: 100vw; height: 100vh;",
-      "  z-index: 44; pointer-events: none; background: transparent;",
-      "}",
-      "body.annot-editing #studyAnnotCanvas { pointer-events: auto; touch-action: none; }",
-      ".annot-hint { font-size: 0.7rem; color: var(--muted, #64748b); text-align: center; line-height: 1.3; }",
-      "#studyAnnotBar {",
-      "  position: fixed; right: 1rem; top: 50%; transform: translateY(-50%);",
-      "  z-index: 60; display: none; flex-direction: column; gap: 0.55rem;",
-      "  width: min(236px, calc(100vw - 1.25rem));",
-      "  background: var(--surface, #ffffff); color: var(--text, #0f172a);",
-      "  border: 1px solid var(--border-strong, #cbd5e1);",
-      "  border-radius: 16px; padding: 0.72rem 0.75rem;",
-      "  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);",
-      "  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);",
-      "  font-family: var(--sans, system-ui, sans-serif); font-size: 0.78rem;",
-      "}",
-      "#studyAnnotBar.is-open { display: flex; }",
-      "#studyAnnotBar.is-minimized { width: min(210px, calc(100vw - 1.25rem)); padding: 0.46rem 0.54rem; gap: 0.36rem; border-radius: 13px; }",
-      "#studyAnnotBar.is-minimized .annot-hdr { padding-bottom: 0.3rem; }",
-      "#studyAnnotBar.is-minimized .annot-hdr-label { display: none; }",
-      "#studyAnnotBar.is-minimized .annot-tools-grid { gap: 0.28rem; }",
-      "#studyAnnotBar.is-minimized .annot-tool-btn { padding: 0.3rem 0.16rem; font-size: 0.65rem; }",
-      "#studyAnnotBar.is-minimized .annot-colors-row { padding: 0.34rem 0.44rem; }",
-      "#studyAnnotBar.is-minimized .annot-sliders, #studyAnnotBar.is-minimized .annot-actions-grid, #studyAnnotBar.is-minimized .annot-hint { display: none; }",
-      ".annot-hdr { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--border, #e2e8f0); cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }",
-      "#studyAnnotBar.is-dragging .annot-hdr { cursor: grabbing; }",
-      ".annot-hdr-left { display: inline-flex; align-items: center; gap: 0.38rem; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.01em; }",
-      ".annot-hdr-actions { display: inline-flex; align-items: center; gap: 0.28rem; flex-shrink: 0; }",
-      "#studyAnnotBar .annot-min-btn { min-width: 1.48rem; padding: 0.22rem 0.42rem; font-size: 0.82rem; line-height: 1; font-weight: 800; }",
-      ".annot-grip { opacity: 0.55; flex-shrink: 0; }",
-      ".annot-ink-dot { width: 13px; height: 13px; border-radius: 999px; border: 1.5px solid var(--border-strong, #cbd5e1); flex-shrink: 0; }",
-      ".annot-tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.36rem; }",
-      ".annot-tool-btn {",
-      "  font-family: inherit; font-size: 0.72rem; font-weight: 700;",
-      "  padding: 0.44rem 0.25rem; border-radius: 9px;",
-      "  border: 1px solid var(--border-strong, #cbd5e1);",
-      "  background: var(--subtle, #f1f5f9); color: var(--text, #0f172a); cursor: pointer;",
-      "  display: flex; flex-direction: column; align-items: center; gap: 0.2rem;",
-      "  transition: transform 0.12s ease, border-color 0.12s ease;",
-      "}",
-      ".annot-tool-btn:hover { border-color: var(--accent, #1d4ed8); transform: translateY(-1px); }",
-      ".annot-tool-btn.is-active { background: var(--accent, #1d4ed8); color: #ffffff; border-color: var(--accent, #1d4ed8); }",
-      "[data-theme='dark'] .annot-tool-btn.is-active { color: #0b1120; }",
-      ".annot-colors-row { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; background: var(--subtle, #f1f5f9); border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 0.4rem 0.5rem; }",
-      ".annot-sliders { display: flex; flex-direction: column; gap: 0.36rem; background: var(--subtle, #f1f5f9); border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 0.46rem 0.54rem; }",
-      ".annot-slider-row { display: grid; grid-template-columns: 46px 1fr 34px; align-items: center; gap: 0.35rem; font-size: 0.72rem; font-weight: 700; color: var(--text-soft, #334155); }",
-      ".annot-slider-row input[type='range'] { width: 100%; accent-color: var(--accent, #1d4ed8); cursor: pointer; margin: 0; }",
-      ".annot-val { font-family: var(--mono, monospace); font-size: 0.7rem; text-align: right; color: var(--muted, #64748b); }",
-      ".annot-actions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.34rem; }",
-      ".annot-btn {",
-      "  font-family: inherit; font-size: 0.74rem; font-weight: 700; line-height: 1.2;",
-      "  padding: 0.36rem 0.5rem; border-radius: 8px;",
-      "  border: 1px solid var(--border-strong, #cbd5e1);",
-      "  background: var(--subtle, #f1f5f9); color: var(--text, #0f172a); cursor: pointer;",
-      "  display: inline-flex; align-items: center; justify-content: center; gap: 0.28rem;",
-      "}",
-      ".annot-btn:hover { border-color: var(--accent, #1d4ed8); }",
-      ".annot-btn.is-active { background: var(--accent, #1d4ed8); color: #ffffff; border-color: var(--accent, #1d4ed8); }",
-      "[data-theme='dark'] .annot-btn.is-active { color: #0b1120; }",
-      ".annot-btn:disabled { opacity: 0.45; cursor: not-allowed; }",
-      ".annot-btn-danger.is-armed { background: #dc2626; color: #ffffff; border-color: #dc2626; }",
-      ".annot-swatch {",
-      "  width: 24px; height: 24px; border-radius: 999px; cursor: pointer;",
-      "  border: 2px solid var(--surface, #ffffff); box-shadow: 0 0 0 1px var(--border-strong, #cbd5e1); padding: 0; flex-shrink: 0;",
-      "}",
-      ".annot-swatch.is-active { box-shadow: 0 0 0 2px var(--accent, #1d4ed8); transform: scale(1.08); }",
-      ".annot-color-pick { width: 26px; height: 26px; padding: 0; border: 1.5px solid var(--border-strong, #cbd5e1); border-radius: 999px; background: transparent; cursor: pointer; flex-shrink: 0; overflow: hidden; }",
-      "@media (max-width: 600px) { #studyAnnotBar { right: 0.65rem; } }",
-      "@media print { #studyAnnotBar, #annotToggleBtn { display: none !important; } }"
-    ].join("\n");
-    document.head.appendChild(st);
-  }
-
   function getAnchorList() {
     return Array.from(document.querySelectorAll(ANCHOR_SELECTOR));
   }
@@ -299,7 +220,6 @@
   function init() {
     if (!document.body) return;
     loadStrokes();
-    injectStyles();
 
     /* 1. Canvas Setup */
     var canvas = document.createElement("canvas");

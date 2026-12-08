@@ -16,7 +16,7 @@
     var scripts = document.getElementsByTagName("script");
     for (var i = scripts.length - 1; i >= 0; i--) {
       var s = scripts[i].getAttribute("src") || "";
-      var m = s.match(/^(.*?)assets\/site-tools\.js/);
+      var m = s.match(/^(.*?)assets\/(?:js\/)?site-tools\.js/);
       if (m) return m[1];
     }
     var p = (window.location.pathname || "").replace(/\\/g, "/");
@@ -80,69 +80,8 @@
     try { localStorage.setItem(MISTAKE_KEY, JSON.stringify(list)); } catch (_) {}
   }
 
-  function injectStyles() {
-    if (document.getElementById("siteToolsStyles")) return;
-    var st = document.createElement("style");
-    st.id = "siteToolsStyles";
-    st.textContent = [
-      ".st-pill-timer { font-family: var(--mono, monospace); font-variant-numeric: tabular-nums; }",
-      ".st-modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.62); z-index: 80; display: none; align-items: flex-start; justify-content: center; padding: 8vh 1rem 1rem; backdrop-filter: blur(4px); }",
-      ".st-modal-backdrop.is-open { display: flex; }",
-      ".st-palette { width: min(680px, 100%); background: var(--surface, #fff); color: var(--text, #0f172a); border: 1px solid var(--border-strong, #cbd5e1); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38); }",
-      ".st-search-head { display: flex; align-items: center; gap: 0.6rem; padding: 0.78rem 1rem; border-bottom: 1px solid var(--border, #e2e8f0); background: var(--surface, #fff); }",
-      ".st-search-input { flex: 1; font-family: inherit; font-size: 0.98rem; border: none; outline: none; background: transparent; color: var(--text, #0f172a); }",
-      ".st-quick-links { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.52rem 0.95rem; background: var(--subtle, #f1f5f9); border-bottom: 1px solid var(--border, #e2e8f0); font-size: 0.77rem; }",
-      ".st-results { max-height: min(56vh, 440px); overflow-y: auto; padding: 0.4rem; }",
-      ".st-res-item { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.56rem 0.75rem; border-radius: 8px; text-decoration: none; color: var(--text, #0f172a); border: 1px solid transparent; }",
-      ".st-res-item:hover, .st-res-item.is-selected { background: var(--accent-bg, rgba(29, 78, 216, 0.08)); border-color: var(--accent-border, rgba(29, 78, 216, 0.3)); }",
-      ".st-res-title { font-weight: 700; font-size: 0.88rem; line-height: 1.35; }",
-      ".st-res-cat { font-family: var(--mono, monospace); font-size: 0.72rem; font-weight: 700; color: var(--accent, #1d4ed8); background: var(--subtle, #f1f5f9); border: 1px solid var(--border-strong, #cbd5e1); padding: 0.14rem 0.46rem; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }",
-      ".st-drawer-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.5); z-index: 80; display: none; justify-content: flex-end; }",
-      ".st-drawer-backdrop.is-open { display: flex; }",
-      ".st-drawer { width: min(520px, 100vw); height: 100%; background: var(--surface, #fff); color: var(--text, #0f172a); border-left: 1px solid var(--border-strong, #cbd5e1); display: flex; flex-direction: column; box-shadow: -12px 0 36px rgba(0, 0, 0, 0.28); }",
-      ".st-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.9rem 1.15rem; border-bottom: 1px solid var(--border, #e2e8f0); }",
-      ".st-drawer-tabs { display: flex; flex-wrap: wrap; gap: 0.38rem; padding: 0.65rem 1.15rem; background: var(--subtle, #f1f5f9); border-bottom: 1px solid var(--border, #e2e8f0); }",
-      ".st-drawer-body { flex: 1; overflow-y: auto; padding: 1rem 1.15rem 2rem; font-size: 0.88rem; }",
-      ".st-formula-card { background: var(--bg, #f8fafc); border: 1px solid var(--border-strong, #cbd5e1); border-left: 3px solid var(--accent, #1d4ed8); border-radius: 8px; padding: 0.68rem 0.88rem; margin-bottom: 0.75rem; font-family: var(--mono, monospace); font-size: 0.82rem; line-height: 1.62; white-space: pre-wrap; word-break: break-word; }",
-      ".st-formula-card strong { font-family: var(--sans, system-ui, sans-serif); color: var(--accent, #1d4ed8); display: block; margin-bottom: 0.2rem; font-size: 0.84rem; }",
-      ".st-pomo-pop { position: fixed; top: 62px; right: 1rem; z-index: 75; width: 244px; background: var(--surface, #fff); border: 1px solid var(--border-strong, #cbd5e1); border-radius: 12px; padding: 0.75rem; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.26); display: none; flex-direction: column; gap: 0.5rem; }",
-      ".st-pomo-pop.is-open { display: flex; }",
-      ".st-quiz-opts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.8rem; margin: 0.75rem auto 0; font-size: 0.84rem; color: var(--text-soft, #334155); }",
-      ".st-quiz-opts label { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; font-weight: 600; }",
-      ".st-quiz-opts input { accent-color: var(--accent, #1d4ed8); }",
-      ".st-quiz-clock { font-family: var(--mono, monospace); font-weight: 800; font-size: 0.84rem; color: var(--accent, #1d4ed8); background: var(--accent-bg, rgba(29, 78, 216, 0.08)); border: 1px solid var(--accent-border, rgba(29, 78, 216, 0.25)); padding: 0.2rem 0.6rem; border-radius: 999px; }",
-      "@media print { .st-modal-backdrop, .st-drawer-backdrop, .st-pomo-pop, #stSearchBtn, #stFormulaBtn, #stPomoBtn, .st-quiz-opts, #stQuizClock { display: none !important; } }"
-    ].join("\n");
-    document.head.appendChild(st);
-  }
-
-  /* ---- Master Static Formula Sheets (#6) ---- */
-  var MASTER_FORMULAS = {
-    iot: [
-      { t: "Battery Duty Cycle & Endurance (Unit 1 & 5)", b: "I_avg = (T_on * I_on + T_sleep * I_sleep) / T_cyc\nBattery_Life (h) = (Cap_mAh * Efficiency) / I_avg" },
-      { t: "ADC Quantization, Ultrasonic & Stepper (Units 1–2)", b: "ADC_Step = V_ref / 2^n  |  V_in = Raw * ADC_Step\nUltrasonic Distance (cm) = (0.034 * RTT_us) / 2\nStepper Pulses = Angle / (Step_Deg / Microstep)" },
-      { t: "Protocols & LoRaWAN Duty Cycle (Unit 3)", b: "Header_Savings% = ((Orig - Comp) / Orig) * 100\nLoRa EU868 1% Limit = 36,000 ms/hr -> Max Pkts = 36,000 / ToA_ms" },
-      { t: "Arduino / RPi Electrical Safety (Unit 4)", b: "LED Resistor R_min = (Vs - Vf) / If\nRPi 3.3V Divider: V_out = V_in * R2 / (R1 + R2)\nPWM Duty% = (analogWrite_val / 255) * 100" },
-      { t: "Industry 4.0 OEE, PDR & ROI Payback (Unit 5)", b: "OEE = Availability * Performance * Quality\nPDR% = 100 - Loss%  |  Payback (mo) = CapEx / Monthly_Net_Savings" }
-    ],
-    cns: [
-      { t: "Modular & Classical Ciphers (Unit 1)", b: "Affine: C = (a*P + b) mod 26 [gcd(a, 26) = 1]\nHill Determinant: gcd(det(K), 26) = 1\nEuler Totient phi(p*q) = (p - 1)(q - 1)\nFermat: a^(p-1) = 1 (mod p)" },
-      { t: "DES & AES Specs (Units 1–2)", b: "DES: 64-bit block, 56-bit key, 16 rounds, 48-bit subkeys\nAES-128 / 192 / 256: 128-bit block, 10 / 12 / 14 rounds" },
-      { t: "RSA, Diffie-Hellman & ElGamal (Unit 2)", b: "RSA: e*d = 1 mod phi(n) | C = M^e mod n | M = C^d mod n\nDiffie-Hellman: K = (g^a mod p)^b mod p = g^(ab) mod p\nPairwise Keys without KDC = N*(N - 1) / 2" },
-      { t: "Hashing, Birthday Bound & Signatures (Unit 3)", b: "Birthday Collision Work ~ 2^(n/2)\nDSA Sign: s = k^-1 * (H(M) + x*r) mod q\nDSA Verify: v = ((g^u1 * y^u2) mod p) mod q == r" },
-      { t: "Authentication & OTP (Unit 5)", b: "HOTP(K, C) = Truncate(HMAC-SHA1(K, C)) mod 10^d\nTOTP Counter T = floor((UnixTime - T0) / 30)" }
-    ],
-    web_sql: [
-      { t: "SQL Execution Order (Strict Engine Pipeline)", b: "1. FROM / JOIN (ON)  ->  2. WHERE  ->  3. GROUP BY  ->  4. HAVING\n5. WINDOW FUNCTIONS  ->  6. SELECT  ->  7. DISTINCT  ->  8. ORDER BY  ->  9. LIMIT" },
-      { t: "Ranking Ties: 100, 90, 90, 80", b: "ROW_NUMBER() = 1, 2, 3, 4 (unique sequence)\nRANK()       = 1, 2, 2, 4 (skips rank 3)\nDENSE_RANK() = 1, 2, 2, 3 (zero gaps -> use for Nth Highest!)" },
-      { t: "HTTP Status Codes & Caching Rules", b: "200 OK | 201 Created | 304 Not Modified (ETag valid)\n401 Unauthenticated | 403 Forbidden (No Role) | 409 Conflict\n429 Rate Limited | 502 Bad Gateway | 504 Gateway Timeout\nno-cache = local copy + server ETag check | no-store = ZERO caching" },
-      { t: "Web Security & React Essentials", b: "IDOR Fix: WHERE id = @id AND owner_id = @tokenUserId\nXSS Defense: Escape output + HttpOnly Cookies + CSP\nReact Race Fix: useEffect cleanup return () => controller.abort()\nReflow-Free 60fps CSS: animate transform & opacity (GPU)" }
-    ]
-  };
-
   function init() {
     if (!document.body) return;
-    injectStyles();
 
     /* Register Service Worker cleanly on http/https only (#9) */
     if (/^https?:$/.test(window.location.protocol) && navigator.serviceWorker && navigator.serviceWorker.register) {
@@ -354,7 +293,8 @@
         }).join("");
         return;
       }
-      var list = MASTER_FORMULAS[tabKey] || [];
+      var sheets = window.SITE_FORMULA_SHEETS || {};
+      var list = sheets[tabKey] || [];
       formulaBody.innerHTML = list.map(function (c) {
         return '<div class="st-formula-card"><strong>' + escHtml(c.t) + '</strong>' + escHtml(c.b) + '</div>';
       }).join("");

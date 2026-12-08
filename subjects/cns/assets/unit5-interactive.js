@@ -113,31 +113,7 @@
     if (urlSafeNoPad) b64 = b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     return b64;
   }
-
-  /* --------------------------------------------------------------------------
-     2. COPY CODE & PRACTICE ANSWER REVEAL
-     -------------------------------------------------------------------------- */
-  document.addEventListener("click", (e) => {
-    const revealBtn = e.target.closest("[data-reveal-target]");
-    if (revealBtn) {
-      const target = document.getElementById(revealBtn.dataset.revealTarget);
-      if (!target) return;
-      const shown = target.classList.toggle("is-revealed");
-      revealBtn.textContent = shown ? "Hide Answer" : "Reveal Answer";
-      return;
-    }
-
-    const copyBtn = e.target.closest(".copy-code-btn");
-    if (copyBtn) {
-      const codeEl = copyBtn.closest(".code-wrap")?.querySelector("code");
-      if (!codeEl) return;
-      if (navigator.clipboard) navigator.clipboard.writeText(codeEl.textContent).catch(() => {});
-      copyBtn.textContent = "Copied ✓";
-      setTimeout(() => { copyBtn.textContent = "Copy Code"; }, 1200);
-    }
-  });
-
-  /* --------------------------------------------------------------------------
+/* --------------------------------------------------------------------------
      4. PART 10 UNIT 5 COMPREHENSIVE QUIZ (25 MCQs + 8 FRESH NUMERICALS = 33 Qs)
      -------------------------------------------------------------------------- */
   const UNIT5_QUIZ = [
@@ -527,107 +503,23 @@
     }
   ];
 
-  function esc(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-
-  const startPanel = document.getElementById("quizStartPanel");
-  const startBtn = document.getElementById("startQuizBtn");
-  const quizMount = document.getElementById("quizMount");
-  const scoreBadge = document.getElementById("score-unit-5");
-  let questionStatus = new Array(UNIT5_QUIZ.length).fill(null);
-
-  function renderQuiz(onlyWrong) {
-    const indices = [];
-    for (let i = 0; i < UNIT5_QUIZ.length; i++) {
-      if (!onlyWrong || questionStatus[i] === false) indices.push(i);
-    }
-    if (indices.length === 0) return;
-
-    let html = "";
-    indices.forEach((idx) => {
-      const item = UNIT5_QUIZ[idx];
-      html += `<div class="q-block" data-qidx="${idx}">`;
-      html += `<div class="q-text">${esc(item.q)}</div>`;
-      if (item.type === "mcq") {
-        html += `<div class="q-opts">`;
-        item.options.forEach((opt, oIdx) => {
-          html += `<label class="q-opt"><input type="radio" name="u5q_${idx}" value="${oIdx}" /><span>${esc(opt)}</span></label>`;
-        });
-        html += `</div>`;
-      } else {
-        html += `<input class="q-input" type="text" id="u5num_${idx}" placeholder="Enter exact answer..." autocomplete="off" />`;
-      }
-      html += `<div style="margin-top:0.55rem;"><button type="button" class="btn hint-btn" data-hint="${idx}" style="font-size:0.78rem; padding:0.25rem 0.6rem;">💡 Show Hint</button></div>`;
-      html += `<div class="q-hint" id="u5hint_${idx}">${esc(item.hint)}</div>`;
-      html += `<div class="q-feedback" id="u5fb_${idx}"></div>`;
-      html += `</div>`;
-    });
-
-    html += `
-      <div class="quiz-actions">
-        <button class="btn btn-primary" id="gradeQuizBtn" type="button">Check All Answers</button>
-        <button class="btn is-hidden" id="retryWrongBtn" type="button">Retry Wrong Questions</button>
-        <button class="btn" id="resetQuizBtn" type="button">Restart Full Quiz</button>
-      </div>
-    `;
-
-    quizMount.innerHTML = html;
-    quizMount.classList.remove("is-hidden");
-    startPanel.classList.add("is-hidden");
-
-    quizMount.querySelectorAll(".hint-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        const hEl = document.getElementById(`u5hint_${b.dataset.hint}`);
-        if (hEl) hEl.classList.toggle("show");
-      });
-    });
-
-    document.getElementById("gradeQuizBtn").addEventListener("click", gradeQuiz);
-    document.getElementById("retryWrongBtn").addEventListener("click", () => renderQuiz(true));
-    document.getElementById("resetQuizBtn").addEventListener("click", () => {
-      questionStatus = new Array(UNIT5_QUIZ.length).fill(null);
-      scoreBadge.textContent = "In Progress (0 / 33)";
-      renderQuiz(false);
-    });
-  }
-
-  function gradeQuiz() {
-    const blocks = Array.from(quizMount.querySelectorAll(".q-block"));
-    blocks.forEach((blk) => {
-      const idx = parseInt(blk.dataset.qidx, 10);
-      const item = UNIT5_QUIZ[idx];
-      const fb = document.getElementById(`u5fb_${idx}`);
-      blk.classList.remove("is-right", "is-wrong");
-
-      let ok = false;
-      if (item.type === "mcq") {
-        const picked = blk.querySelector(`input[name="u5q_${idx}"]:checked`);
-        ok = Boolean(picked && parseInt(picked.value, 10) === item.ans);
-      } else {
-        const raw = (document.getElementById(`u5num_${idx}`)?.value || "").trim();
-        // Preserve case-sensitivity check ONLY if needed, else case-insensitive normalized match
-        const norm = raw.toLowerCase().replace(/[\s,]+/g, "");
-        ok = item.ans.some((a) => norm === a.toLowerCase().replace(/[\s,]+/g, ""));
-      }
-
-      questionStatus[idx] = ok;
-      blk.classList.add(ok ? "is-right" : "is-wrong");
-      fb.innerHTML = `${ok ? "<strong>✓ Correct!</strong> " : "<strong>✗ Incorrect.</strong> "}${esc(item.exp)}`;
-      fb.classList.add("show");
-    });
-
-    const totalCorrect = questionStatus.filter((v) => v === true).length;
-    const totalWrong = questionStatus.filter((v) => v === false).length;
-    scoreBadge.textContent = `Score: ${totalCorrect} / ${UNIT5_QUIZ.length}`;
-    const retryBtn = document.getElementById("retryWrongBtn");
-    if (retryBtn) retryBtn.classList.toggle("is-hidden", totalWrong === 0);
-  }
-
-  if (startBtn && quizMount && startPanel) {
-    startBtn.addEventListener("click", () => {
-      scoreBadge.textContent = "In Progress (0 / 33)";
-      renderQuiz(false);
+  if (window.StudyUnit) {
+    window.StudyUnit.initPracticeReveal();
+    window.StudyUnit.initCopyCode();
+    window.StudyUnit.mountQuiz({
+      questions: UNIT5_QUIZ,
+      scoreBadgeId: "score-unit-5",
+      namePrefix: "u5q",
+      idPrefix: "u5",
+      scoreMode: "count",
+      checkLabel: "Check All Answers",
+      resetLabel: "Restart Full Quiz",
+      startBadge: "In Progress (0 / 33)",
+      resetBadge: "In Progress (0 / 33)",
+      hintBtnText: "💡 Show Hint",
+      hintPrefix: "",
+      showExpectedOnWrong: false,
+      numPlaceholder: "Enter exact answer..."
     });
   }
 })();

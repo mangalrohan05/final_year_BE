@@ -17,11 +17,22 @@ final_year_BE/
 ├── README.md
 ├── assets/
 │   ├── icon.svg                      # Vector PWA & Favicon Mark
-│   ├── annotate.js                   # Site-Wide Pen, Highlighter, Eraser & RGBA Annotation Layer
-│   ├── site-tools.js                 # Global Ctrl+K Search, Alt+F Formulas, Pomodoro Timer & Quiz Enhancer
-│   ├── search-index.js               # Static Indexed Entries Across All 32 Pages
-│   ├── quiz-bank.js                  # Unified 707-Question Bank Across All 22 Quizzes
-│   └── sql-sandbox.js                # Offline Pure-JS Relational SQL Engine & Playground (JOINs/CTEs/Windows)
+│   ├── css/
+│   │   ├── hub.css                   # Shared CSS for Subject Hub Pages
+│   │   ├── study-neutral.css         # Shared CSS for CC, IoT, Interview, Summary & PYQs
+│   │   ├── study-dsa.css             # Shared CSS for DSA Units 1–5
+│   │   ├── study-cns.css             # Shared CSS for CNS Units 1–5
+│   │   └── study-tools.css           # Global Search, Formulas, Pomodoro & Annotation UI Styles
+│   ├── data/
+│   │   ├── formula-sheets.js         # Quick-Reference Formula Sheets (window.SITE_FORMULA_SHEETS)
+│   │   ├── quiz-bank.js              # Unified 707-Question Bank Across All 22 Quizzes
+│   │   └── search-index.js           # Static Indexed Entries Across All 32 Pages
+│   └── js/
+│       ├── annotate.js               # Site-Wide Pen, Highlighter, Eraser & Annotation Overlay
+│       ├── page-shell.js             # Shared Theme, Collapsible Sidebar, Scroll-Spy, Progress & Branch Links
+│       ├── site-tools.js             # Global Ctrl+K Search, Alt+F Formulas, Pomodoro Timer & Quiz Enhancer
+│       ├── sql-sandbox.js            # Offline Pure-JS Relational SQL Engine & Playground (JOINs/CTEs/Windows)
+│       └── unit-quiz.js              # Shared Practice Reveal, Recall Toggle, Code Copy & Quiz Runner/Grader
 ├── interview/                        # Technical Interview Prep Guides
 │   ├── web-dev.html                  # Web Development SDE Interview Playbook (13 Parts, 40 Q&As)
 │   ├── sql-dbms.html                 # SQL & DBMS Interview Playbook (13 Parts, Solved SQL & 40 Q&As)
@@ -38,6 +49,7 @@ final_year_BE/
     │   ├── unit-5.html               # Unit 5: AppSec, Pentesting, AuthZ/SSO, Biometrics, HOTP/TOTP, OAuth/OIDC, TLS, PGP
     │   ├── summary.html              # Complete Revision Summary (Units 1–5 + Master Formulas/Comparisons/56 Diagrams)
     │   ├── assets/
+    │   │   ├── unit1-interactive.js
     │   │   ├── unit2-interactive.js
     │   │   ├── unit3-interactive.js
     │   │   ├── unit4-interactive.js
@@ -127,9 +139,9 @@ Home (index.html)
 ## Tech Stack
 
 - **Pure Static HTML5 + CSS3 + Vanilla JavaScript** (zero build step, Vercel free-tier static deployment, works identically online and offline via local `index.html` or installable PWA via `manifest.json` + `sw.js`).
-- **Site-Wide Study Tools (`assets/site-tools.js` + `assets/search-index.js`):** Instant **`Ctrl + K` / `/`** global search across all pages, **`Alt + F`** quick Formula & Cheat-Sheet Drawer, persistent Pomodoro study timer pill (`cns_pomo_v1`), automatic **20m Timed / Shuffle / Mistake Vault** hooks inside all 22 quizzes, and **`mock-exam.html`** (`707`-question cross-subject Timed Mock Exam & Spaced-Repetition Mistake Vault).
-- **Offline Live SQL Query Playground (`assets/sql-sandbox.js` in `interview/sql-dbms.html#sql-playground`):** Pure-JS relational SQL engine supporting Multi-JOINs, Self-JOINs, `WITH` CTEs, Correlated Subqueries, `GROUP BY + HAVING`, Window Functions (`DENSE_RANK`, `ROW_NUMBER`, cumulative `SUM() OVER`), `CASE WHEN`, `UNION`, and DML resettable fintech sample tables.
-- **Site-Wide Drawing & Annotation Overlay (`assets/annotate.js`):** Enables Pen, Highlighter, Stroke Eraser (in a compact, minimizable, draggable right-side studio dock toggled via **`Alt + A`** — when minimized, displays only Pen/Highlighter/Eraser + color swatches while remaining draggable — with **`P`/`H`/`E`** tool hotkeys, **`Shift + Drag`** straight/axis-snapped line mode, `Esc` exit, live color-tinted SVG cursors, and **Left-Click Hold to draw & Right-Click Hold to erase** shortcuts), Undo/Redo, 2-step Clear, Visibility toggle, 4 preset swatches (`Black`, `Green`, `Blue`, `Red`) + custom color picker and opacity slider across all pages, anchoring strokes, minimized state, and dock coordinates in `localStorage`.
+- **Site-Wide Study Tools (`assets/js/site-tools.js`, `assets/js/page-shell.js`, `assets/js/unit-quiz.js`, `assets/data/search-index.js`, `assets/data/formula-sheets.js`):** Instant **`Ctrl + K` / `/`** global search across all pages, **`Alt + F`** quick Formula & Cheat-Sheet Drawer, persistent Pomodoro study timer pill (`cns_pomo_v1`), automatic **20m Timed / Shuffle / Mistake Vault** hooks inside all 22 quizzes, shared `page-shell.js` & `unit-quiz.js` modules, and **`mock-exam.html`** (`707`-question cross-subject Timed Mock Exam & Spaced-Repetition Mistake Vault).
+- **Offline Live SQL Query Playground (`assets/js/sql-sandbox.js` in `interview/sql-dbms.html#sql-playground`):** Pure-JS relational SQL engine supporting Multi-JOINs, Self-JOINs, `WITH` CTEs, Correlated Subqueries, `GROUP BY + HAVING`, Window Functions (`DENSE_RANK`, `ROW_NUMBER`, cumulative `SUM() OVER`), `CASE WHEN`, `UNION`, and DML resettable fintech sample tables.
+- **Site-Wide Drawing & Annotation Overlay (`assets/js/annotate.js` + `assets/css/study-tools.css`):** Enables Pen, Highlighter, Stroke Eraser (in a compact, minimizable, draggable right-side studio dock toggled via **`Alt + A`** — when minimized, displays only Pen/Highlighter/Eraser + color swatches while remaining draggable — with **`P`/`H`/`E`** tool hotkeys, **`Shift + Drag`** straight/axis-snapped line mode, `Esc` exit, live color-tinted SVG cursors, and **Left-Click Hold to draw & Right-Click Hold to erase** shortcuts), Undo/Redo, 2-step Clear, Visibility toggle, 4 preset swatches (`Black`, `Green`, `Blue`, `Red`) + custom color picker and opacity slider across all pages, anchoring strokes, minimized state, and dock coordinates in `localStorage`.
 - Shared Dark/Light theme preference (`cns_theme`) and responsive desktop/mobile collapsible navigation side panel (`site_sidebar`) via `localStorage`, plus Print/PDF-ready stylesheets.
 
 ---
@@ -311,7 +323,7 @@ Home (index.html)
 - **5 Selected Representative Numericals per Unit** (25 worked capsules) + all **81 10-Mark Exam Bank Scaffold Links** (`Q1–Q9` in U1; `Q1–Q18` in U2–U5).
 - **10 Cross-Unit Master Sections:** Master Formula & Constants Sheet (`#master-formulas`), Master Comparison Tables (`#master-comparisons`), Algorithms at a Glance (`#master-algorithms`), Attacks & Failure Catalogue (`#master-attacks`), Protocol Flow One-Liners (`#master-flows`), Cross-Unit Connections Map SVG (`#master-connections`), Glossary A–Z & Acronyms (`#master-glossary`), Complete Diagram Index listing all **56 SVG figures** (`#master-diagrams`), 18 Interactive Rapid-Fire Recall Cards (`#master-recall`), and persistent Last-Minute Exam Checklist (`#master-checklist`).
 
-### Cryptography & Network Security — Unit 1 (`subjects/cns/unit-1.html`)
+### Cryptography & Network Security — Unit 1 (`subjects/cns/unit-1.html` + `assets/unit1-interactive.js`)
 - **Beginner's Symbol & Notation Guide**
 - **Part 1:** Introduction to Cryptography (5-tuple, security goals, passive vs. active attacks, COA/KPA/CPA/CCA, classification, Kerckhoffs's principle, confusion & diffusion, avalanche effect, unconditional vs. computational security)
 - **Part 2:** Mathematical Background (modular arithmetic, Group/Ring/Field hierarchy, `Z₇` vs. `Z₆`, `Zₙ*`, cyclic generators & order, `GF(p)` & `GF(2⁸)`, Euclid GCD, Extended Euclid via both Back-Substitution & Tabular methods, Square-and-Multiply, Fermat's Little Theorem, all 6 Euler Phi rules, Euler's Theorem + proof via permuting coprime residues)

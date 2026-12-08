@@ -1,0 +1,102 @@
+/* Site-Wide Tools & Page Annotation Overlay Styles */
+
+/* --- Study Tools (Search, Formulas, Pomodoro, Quiz Enhancer) --- */
+.st-pill-timer { font-family: var(--mono, monospace); font-variant-numeric: tabular-nums; }
+.st-modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.62); z-index: 80; display: none; align-items: flex-start; justify-content: center; padding: 8vh 1rem 1rem; backdrop-filter: blur(4px); }
+.st-modal-backdrop.is-open { display: flex; }
+.st-palette { width: min(680px, 100%); background: var(--surface, #fff); color: var(--text, #0f172a); border: 1px solid var(--border-strong, #cbd5e1); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38); }
+.st-search-head { display: flex; align-items: center; gap: 0.6rem; padding: 0.78rem 1rem; border-bottom: 1px solid var(--border, #e2e8f0); background: var(--surface, #fff); }
+.st-search-input { flex: 1; font-family: inherit; font-size: 0.98rem; border: none; outline: none; background: transparent; color: var(--text, #0f172a); }
+.st-quick-links { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.52rem 0.95rem; background: var(--subtle, #f1f5f9); border-bottom: 1px solid var(--border, #e2e8f0); font-size: 0.77rem; }
+.st-results { max-height: min(56vh, 440px); overflow-y: auto; padding: 0.4rem; }
+.st-res-item { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.56rem 0.75rem; border-radius: 8px; text-decoration: none; color: var(--text, #0f172a); border: 1px solid transparent; }
+.st-res-item:hover, .st-res-item.is-selected { background: var(--accent-bg, rgba(29, 78, 216, 0.08)); border-color: var(--accent-border, rgba(29, 78, 216, 0.3)); }
+.st-res-title { font-weight: 700; font-size: 0.88rem; line-height: 1.35; }
+.st-res-cat { font-family: var(--mono, monospace); font-size: 0.72rem; font-weight: 700; color: var(--accent, #1d4ed8); background: var(--subtle, #f1f5f9); border: 1px solid var(--border-strong, #cbd5e1); padding: 0.14rem 0.46rem; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+.st-drawer-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.5); z-index: 80; display: none; justify-content: flex-end; }
+.st-drawer-backdrop.is-open { display: flex; }
+.st-drawer { width: min(520px, 100vw); height: 100%; background: var(--surface, #fff); color: var(--text, #0f172a); border-left: 1px solid var(--border-strong, #cbd5e1); display: flex; flex-direction: column; box-shadow: -12px 0 36px rgba(0, 0, 0, 0.28); }
+.st-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.9rem 1.15rem; border-bottom: 1px solid var(--border, #e2e8f0); }
+.st-drawer-tabs { display: flex; flex-wrap: wrap; gap: 0.38rem; padding: 0.65rem 1.15rem; background: var(--subtle, #f1f5f9); border-bottom: 1px solid var(--border, #e2e8f0); }
+.st-drawer-body { flex: 1; overflow-y: auto; padding: 1rem 1.15rem 2rem; font-size: 0.88rem; }
+.st-formula-card { background: var(--bg, #f8fafc); border: 1px solid var(--border-strong, #cbd5e1); border-left: 3px solid var(--accent, #1d4ed8); border-radius: 8px; padding: 0.68rem 0.88rem; margin-bottom: 0.75rem; font-family: var(--mono, monospace); font-size: 0.82rem; line-height: 1.62; white-space: pre-wrap; word-break: break-word; }
+.st-formula-card strong { font-family: var(--sans, system-ui, sans-serif); color: var(--accent, #1d4ed8); display: block; margin-bottom: 0.2rem; font-size: 0.84rem; }
+.st-pomo-pop { position: fixed; top: 62px; right: 1rem; z-index: 75; width: 244px; background: var(--surface, #fff); border: 1px solid var(--border-strong, #cbd5e1); border-radius: 12px; padding: 0.75rem; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.26); display: none; flex-direction: column; gap: 0.5rem; }
+.st-pomo-pop.is-open { display: flex; }
+.st-quiz-opts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.8rem; margin: 0.75rem auto 0; font-size: 0.84rem; color: var(--text-soft, #334155); }
+.st-quiz-opts label { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; font-weight: 600; }
+.st-quiz-opts input { accent-color: var(--accent, #1d4ed8); }
+.st-quiz-clock { font-family: var(--mono, monospace); font-weight: 800; font-size: 0.84rem; color: var(--accent, #1d4ed8); background: var(--accent-bg, rgba(29, 78, 216, 0.08)); border: 1px solid var(--accent-border, rgba(29, 78, 216, 0.25)); padding: 0.2rem 0.6rem; border-radius: 999px; }
+@media print { .st-modal-backdrop, .st-drawer-backdrop, .st-pomo-pop, #stSearchBtn, #stFormulaBtn, #stPomoBtn, .st-quiz-opts, #stQuizClock { display: none !important; } }
+
+/* --- Page Annotation Canvas & Floating Palette --- */
+#studyAnnotCanvas {
+  position: fixed; inset: 0; width: 100vw; height: 100vh;
+  z-index: 44; pointer-events: none; background: transparent;
+}
+body.annot-editing #studyAnnotCanvas { pointer-events: auto; touch-action: none; }
+.annot-hint { font-size: 0.7rem; color: var(--muted, #64748b); text-align: center; line-height: 1.3; }
+#studyAnnotBar {
+  position: fixed; right: 1rem; top: 50%; transform: translateY(-50%);
+  z-index: 60; display: none; flex-direction: column; gap: 0.55rem;
+  width: min(236px, calc(100vw - 1.25rem));
+  background: var(--surface, #ffffff); color: var(--text, #0f172a);
+  border: 1px solid var(--border-strong, #cbd5e1);
+  border-radius: 16px; padding: 0.72rem 0.75rem;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  font-family: var(--sans, system-ui, sans-serif); font-size: 0.78rem;
+}
+#studyAnnotBar.is-open { display: flex; }
+#studyAnnotBar.is-minimized { width: min(210px, calc(100vw - 1.25rem)); padding: 0.46rem 0.54rem; gap: 0.36rem; border-radius: 13px; }
+#studyAnnotBar.is-minimized .annot-hdr { padding-bottom: 0.3rem; }
+#studyAnnotBar.is-minimized .annot-hdr-label { display: none; }
+#studyAnnotBar.is-minimized .annot-tools-grid { gap: 0.28rem; }
+#studyAnnotBar.is-minimized .annot-tool-btn { padding: 0.3rem 0.16rem; font-size: 0.65rem; }
+#studyAnnotBar.is-minimized .annot-colors-row { padding: 0.34rem 0.44rem; }
+#studyAnnotBar.is-minimized .annot-sliders, #studyAnnotBar.is-minimized .annot-actions-grid, #studyAnnotBar.is-minimized .annot-hint { display: none; }
+.annot-hdr { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--border, #e2e8f0); cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
+#studyAnnotBar.is-dragging .annot-hdr { cursor: grabbing; }
+.annot-hdr-left { display: inline-flex; align-items: center; gap: 0.38rem; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.01em; }
+.annot-hdr-actions { display: inline-flex; align-items: center; gap: 0.28rem; flex-shrink: 0; }
+#studyAnnotBar .annot-min-btn { min-width: 1.48rem; padding: 0.22rem 0.42rem; font-size: 0.82rem; line-height: 1; font-weight: 800; }
+.annot-grip { opacity: 0.55; flex-shrink: 0; }
+.annot-ink-dot { width: 13px; height: 13px; border-radius: 999px; border: 1.5px solid var(--border-strong, #cbd5e1); flex-shrink: 0; }
+.annot-tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.36rem; }
+.annot-tool-btn {
+  font-family: inherit; font-size: 0.72rem; font-weight: 700;
+  padding: 0.44rem 0.25rem; border-radius: 9px;
+  border: 1px solid var(--border-strong, #cbd5e1);
+  background: var(--subtle, #f1f5f9); color: var(--text, #0f172a); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.annot-tool-btn:hover { border-color: var(--accent, #1d4ed8); transform: translateY(-1px); }
+.annot-tool-btn.is-active { background: var(--accent, #1d4ed8); color: #ffffff; border-color: var(--accent, #1d4ed8); }
+[data-theme='dark'] .annot-tool-btn.is-active { color: #0b1120; }
+.annot-colors-row { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; background: var(--subtle, #f1f5f9); border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 0.4rem 0.5rem; }
+.annot-sliders { display: flex; flex-direction: column; gap: 0.36rem; background: var(--subtle, #f1f5f9); border: 1px solid var(--border, #e2e8f0); border-radius: 10px; padding: 0.46rem 0.54rem; }
+.annot-slider-row { display: grid; grid-template-columns: 46px 1fr 34px; align-items: center; gap: 0.35rem; font-size: 0.72rem; font-weight: 700; color: var(--text-soft, #334155); }
+.annot-slider-row input[type='range'] { width: 100%; accent-color: var(--accent, #1d4ed8); cursor: pointer; margin: 0; }
+.annot-val { font-family: var(--mono, monospace); font-size: 0.7rem; text-align: right; color: var(--muted, #64748b); }
+.annot-actions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.34rem; }
+.annot-btn {
+  font-family: inherit; font-size: 0.74rem; font-weight: 700; line-height: 1.2;
+  padding: 0.36rem 0.5rem; border-radius: 8px;
+  border: 1px solid var(--border-strong, #cbd5e1);
+  background: var(--subtle, #f1f5f9); color: var(--text, #0f172a); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.28rem;
+}
+.annot-btn:hover { border-color: var(--accent, #1d4ed8); }
+.annot-btn.is-active { background: var(--accent, #1d4ed8); color: #ffffff; border-color: var(--accent, #1d4ed8); }
+[data-theme='dark'] .annot-btn.is-active { color: #0b1120; }
+.annot-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.annot-btn-danger.is-armed { background: #dc2626; color: #ffffff; border-color: #dc2626; }
+.annot-swatch {
+  width: 24px; height: 24px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--surface, #ffffff); box-shadow: 0 0 0 1px var(--border-strong, #cbd5e1); padding: 0; flex-shrink: 0;
+}
+.annot-swatch.is-active { box-shadow: 0 0 0 2px var(--accent, #1d4ed8); transform: scale(1.08); }
+.annot-color-pick { width: 26px; height: 26px; padding: 0; border: 1.5px solid var(--border-strong, #cbd5e1); border-radius: 999px; background: transparent; cursor: pointer; flex-shrink: 0; overflow: hidden; }
+@media (max-width: 600px) { #studyAnnotBar { right: 0.65rem; } }
+@media print { #studyAnnotBar, #annotToggleBtn { display: none !important; } }
