@@ -23,6 +23,19 @@
     try { localStorage.setItem(k, v); } catch (_) {}
   }
 
+  /* Apply persisted theme and desktop sidebar collapse synchronously before first paint (0 FOUC / 0 CLS) */
+  (function applyEarlyPrefs() {
+    var root = document.documentElement;
+    if (!root) return;
+    var earlyTheme = safeGet("cns_theme");
+    if (earlyTheme === "dark" || earlyTheme === "light") {
+      root.setAttribute("data-theme", earlyTheme);
+    }
+    if ((window.innerWidth || 1200) > 920 && safeGet("site_sidebar") === "collapsed") {
+      root.classList.add("sidebar-collapsed");
+    }
+  })();
+
   function appendBranchParam(href, branchKey) {
     if (!href || href.indexOf("branch=") !== -1) return href;
     if (/^(https?:|mailto:|tel:|data:|javascript:|#)/i.test(href)) return href;
@@ -128,7 +141,8 @@
 
     if (sidebar && menuBtn) {
       var pref = safeGet("site_sidebar") || (legacyKey ? safeGet(legacyKey) : null);
-      if (window.innerWidth > 920 && pref === "collapsed") {
+      if (window.innerWidth > 920 && (pref === "collapsed" || document.documentElement.classList.contains("sidebar-collapsed"))) {
+        document.documentElement.classList.add("sidebar-collapsed");
         document.body.classList.add("sidebar-collapsed");
       }
       syncMenuButton();
@@ -137,8 +151,10 @@
         if (window.innerWidth <= 920) {
           sidebar.classList.toggle("open");
         } else {
-          document.body.classList.toggle("sidebar-collapsed");
-          var nextState = document.body.classList.contains("sidebar-collapsed") ? "collapsed" : "expanded";
+          var collapsed = !document.body.classList.contains("sidebar-collapsed");
+          document.body.classList.toggle("sidebar-collapsed", collapsed);
+          document.documentElement.classList.toggle("sidebar-collapsed", collapsed);
+          var nextState = collapsed ? "collapsed" : "expanded";
           safeSet("site_sidebar", nextState);
           if (legacyKey) safeSet(legacyKey, nextState);
         }

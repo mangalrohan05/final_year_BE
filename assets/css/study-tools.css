@@ -35,12 +35,34 @@
 .st-syl-card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.38rem; font-size: 0.8rem; }
 .st-syl-badge { font-family: var(--mono, monospace); font-weight: 800; color: var(--accent, #1d4ed8); }
 .st-syl-text { font-size: 0.89rem; line-height: 1.68; color: var(--text, #0f172a); }
-@media (max-width: 720px) { #stSearchBtn, #stFormulaBtn, #stSyllabusBtn, #stPomoBtn, #annotToggleBtn { padding: 0.32rem 0.5rem; font-size: 0.76rem; } }
+@media (max-width: 720px) {
+  .top-actions { overflow-x: auto; scrollbar-width: none; }
+  .top-actions::-webkit-scrollbar { display: none; }
+  #stSearchBtn span { display: none; }
+  #menuBtn { min-width: 5.4rem; padding: 0.32rem 0.5rem; font-size: 0.76rem; }
+  #annotToggleBtn { min-width: 5.8rem; padding: 0.32rem 0.5rem; font-size: 0.76rem; }
+  #stSearchBtn, #stFormulaBtn, #stSyllabusBtn, #stPomoBtn { padding: 0.32rem 0.5rem; font-size: 0.76rem; flex-shrink: 0; }
+}
 @media print { .st-modal-backdrop, .st-drawer-backdrop, .st-pomo-pop, #stSearchBtn, #stFormulaBtn, #stSyllabusBtn, #stPomoBtn, .st-quiz-opts, #stQuizClock { display: none !important; } }
 
 /* --- Page Annotation Canvas & Floating Palette --- */
+body { position: relative; }
+.top-actions { flex: 1; min-width: 0; justify-content: flex-end; }
+#menuBtn { min-width: 7.35rem; justify-content: center; white-space: nowrap; }
+#annotToggleBtn { min-width: 7.45rem; justify-content: center; white-space: nowrap; }
+#stPomoBtn { min-width: 4.1rem; justify-content: center; }
+#themeBtn { flex-shrink: 0; white-space: nowrap; }
+
+#studyAnnotWrap {
+  position: absolute; inset: 0; overflow: hidden;
+  pointer-events: none; z-index: 44;
+}
+#studyAnnotSvg {
+  display: block; width: 100%; height: 100%;
+  overflow: visible; pointer-events: none;
+}
 #studyAnnotCanvas {
-  position: fixed; inset: 0; width: 100vw; height: 100vh;
+  position: fixed; inset: 0; width: 100%; height: 100%;
   z-index: 44; pointer-events: none; background: transparent;
 }
 body.annot-editing #studyAnnotCanvas { pointer-events: auto; touch-action: none; }
@@ -108,4 +130,4 @@ body.annot-editing #studyAnnotCanvas { pointer-events: auto; touch-action: none;
 .annot-swatch.is-active { box-shadow: 0 0 0 2px var(--accent, #1d4ed8); transform: scale(1.08); }
 .annot-color-pick { width: 26px; height: 26px; padding: 0; border: 1.5px solid var(--border-strong, #cbd5e1); border-radius: 999px; background: transparent; cursor: pointer; flex-shrink: 0; overflow: hidden; }
 @media (max-width: 600px) { #studyAnnotBar { right: 0.65rem; } }
-@media print { #studyAnnotBar, #annotToggleBtn { display: none !important; } }
+@media print { #studyAnnotWrap, #studyAnnotSvg, #studyAnnotCanvas, #studyAnnotBar, #annotToggleBtn { display: none !important; } }

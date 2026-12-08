@@ -11,8 +11,9 @@
   <style>
     :root { --sidebar-w: 288px; }
     .container { max-width: 900px; }
-    body.sidebar-collapsed .container { max-width: 1060px; }
+    html.sidebar-collapsed .container, body.sidebar-collapsed .container { max-width: 1060px; }
   </style>
+  <script src="../../assets/js/page-shell.js"></script>
 </head>
 <body data-theme-default="dark" data-sidebar-legacy-key="cc_sum_sidebar" data-menu-mobile-closed="&#9776; Summary" data-progress-key="cc_sum_done" data-check-sel=".sum-check" data-check-attr="unit" data-progress-bar="sumProgressBar" data-progress-label="sumProgressLabel" data-progress-suffix="Units Reviewed">
 
@@ -1158,14 +1159,12 @@
   </div>
 
   <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
-
-    <script src="../../assets/js/page-shell.js"></script>
   <script src="../../assets/js/unit-quiz.js"></script>
   <script src="assets/summary-interactive.js"></script>
   <script defer src="../../assets/data/search-index.js"></script>
-  <script defer src="../../assets/data/formula-sheets.js"></script>
-  <script defer src="../../assets/data/syllabus-data.js"></script>
-  <script defer src="../../assets/js/site-tools.js"></script>
-  <script defer src="../../assets/js/annotate.js"></script>
+  <script src="../../assets/data/formula-sheets.js"></script>
+  <script src="../../assets/data/syllabus-data.js"></script>
+  <script src="../../assets/js/site-tools.js"></script>
+  <script src="../../assets/js/annotate.js"></script>
 </body>
 </html>

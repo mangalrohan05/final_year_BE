@@ -484,9 +484,9 @@ details.scaffold-card summary { font-weight: 800; color: var(--text); cursor: po
 
 .back-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
 
-body.sidebar-collapsed .sidebar { transform: translateX(-105%); }
-body.sidebar-collapsed .content { margin-left: 0; }
-body.sidebar-collapsed .container { max-width: 1040px; }
+html.sidebar-collapsed .sidebar, body.sidebar-collapsed .sidebar { transform: translateX(-105%); }
+html.sidebar-collapsed .content, body.sidebar-collapsed .content { margin-left: 0; }
+html.sidebar-collapsed .container, body.sidebar-collapsed .container { max-width: 1040px; }
 
 @media (max-width: 920px) {
   .menu-btn { display: inline-flex; }

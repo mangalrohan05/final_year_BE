@@ -703,9 +703,9 @@
     });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
+  if (document.body) {
     init();
+  } else {
+    document.addEventListener("DOMContentLoaded", init);
   }
 })();

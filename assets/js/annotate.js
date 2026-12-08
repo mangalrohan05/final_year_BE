@@ -221,12 +221,36 @@
     if (!document.body) return;
     loadStrokes();
 
-    /* 1. Canvas Setup */
-    var canvas = document.createElement("canvas");
+    /* 1. Compositor-Locked Document SVG Layer + Fixed Edit-Mode Hit Glass */
+    var SVG_NS = "http://www.w3.org/2000/svg";
+    function makeSvgNode(tag) {
+      return typeof document.createElementNS === "function"
+        ? document.createElementNS(SVG_NS, tag)
+        : document.createElement(tag);
+    }
+
+    var wrap = document.createElement("div");
+    wrap.id = "studyAnnotWrap";
+    wrap.setAttribute("aria-hidden", "true");
+    var svgEl = makeSvgNode("svg");
+    svgEl.id = "studyAnnotSvg";
+    svgEl.setAttribute("aria-hidden", "true");
+    var committedGroup = makeSvgNode("g");
+    committedGroup.id = "studyAnnotCommitted";
+    var draftEl = makeSvgNode("path");
+    draftEl.id = "studyAnnotDraft";
+    draftEl.setAttribute("fill", "none");
+    draftEl.setAttribute("stroke-linecap", "round");
+    draftEl.setAttribute("stroke-linejoin", "round");
+    svgEl.appendChild(committedGroup);
+    svgEl.appendChild(draftEl);
+    wrap.appendChild(svgEl);
+    document.body.appendChild(wrap);
+
+    var canvas = document.createElement("div");
     canvas.id = "studyAnnotCanvas";
     canvas.setAttribute("aria-hidden", "true");
     document.body.appendChild(canvas);
-    var ctx = canvas.getContext ? canvas.getContext("2d") : null;
 
     /* 2. Topbar Annotate Button */
     var toggleBtn = document.createElement("button");
@@ -373,75 +397,89 @@
       ].join("\n");
     }
 
-    function resizeCanvas() {
-      if (!ctx) return;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var w = Math.max(window.innerWidth || 0, 1);
-      var h = Math.max(window.innerHeight || 0, 1);
-      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-      }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function drawSingleStroke(stroke, rectCache) {
-      if (!ctx || !stroke || !stroke.points || stroke.points.length === 0) return;
-      var pts = strokeToScreenPoints(stroke, rectCache);
-      if (!pts || pts.length === 0) return;
-
-      /* Quick viewport vertical cull before stroking */
-      var vh = window.innerHeight || 1000;
-      var pad = (stroke.width || 10) + 40;
-      var inView = false;
-      for (var k = 0; k < pts.length; k++) {
-        if (pts[k].y >= -pad && pts[k].y <= vh + pad) {
-          inView = true;
-          break;
-        }
-      }
-      if (!inView) return;
-
-      ctx.save();
-      ctx.strokeStyle = stroke.color;
-      ctx.fillStyle = stroke.color;
-      ctx.lineWidth = stroke.width || 3;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-
+    function buildPathD(pts, ox, oy) {
+      if (!pts || pts.length === 0) return "";
+      var x0 = (pts[0].x - ox).toFixed(1);
+      var y0 = (pts[0].y - oy).toFixed(1);
       if (pts.length === 1) {
-        ctx.beginPath();
-        ctx.arc(pts[0].x, pts[0].y, (stroke.width || 3) / 2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-        return;
+        return "M " + x0 + " " + y0 + " L " + (Number(x0) + 0.01).toFixed(2) + " " + y0;
       }
-
-      ctx.beginPath();
-      ctx.moveTo(pts[0].x, pts[0].y);
+      var parts = ["M " + x0 + " " + y0];
       for (var i = 1; i < pts.length - 1; i++) {
-        var mx = (pts[i].x + pts[i + 1].x) * 0.5;
-        var my = (pts[i].y + pts[i + 1].y) * 0.5;
-        ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+        var xi = pts[i].x - ox;
+        var yi = pts[i].y - oy;
+        var mx = (xi + (pts[i + 1].x - ox)) * 0.5;
+        var my = (yi + (pts[i + 1].y - oy)) * 0.5;
+        parts.push("Q " + xi.toFixed(1) + " " + yi.toFixed(1) + " " + mx.toFixed(1) + " " + my.toFixed(1));
       }
       var last = pts[pts.length - 1];
-      ctx.lineTo(last.x, last.y);
-      ctx.stroke();
-      ctx.restore();
+      parts.push("L " + (last.x - ox).toFixed(1) + " " + (last.y - oy).toFixed(1));
+      return parts.join(" ");
+    }
+
+    function createStrokeNode(stroke, rectCache, ox, oy) {
+      if (!stroke || !stroke.points || stroke.points.length === 0) return null;
+      var pts = strokeToScreenPoints(stroke, rectCache);
+      if (!pts || pts.length === 0) return null;
+
+      var w = stroke.width || 3;
+      if (pts.length === 1) {
+        var dot = makeSvgNode("circle");
+        dot.setAttribute("cx", (pts[0].x - ox).toFixed(1));
+        dot.setAttribute("cy", (pts[0].y - oy).toFixed(1));
+        dot.setAttribute("r", String(w / 2));
+        dot.setAttribute("fill", stroke.color);
+        return dot;
+      }
+
+      var path = makeSvgNode("path");
+      path.setAttribute("d", buildPathD(pts, ox, oy));
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", stroke.color);
+      path.setAttribute("stroke-width", String(w));
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      return path;
+    }
+
+    function getWrapOrigin() {
+      var r = wrap.getBoundingClientRect ? wrap.getBoundingClientRect() : null;
+      return r ? { left: r.left || 0, top: r.top || 0 } : { left: 0, top: 0 };
+    }
+
+    function renderDraftOnly() {
+      if (!state.visible || !draftStroke || !draftStroke.points || draftStroke.points.length === 0) {
+        draftEl.setAttribute("d", "");
+        return;
+      }
+      var origin = getWrapOrigin();
+      var rectCache = {};
+      var pts = strokeToScreenPoints(draftStroke, rectCache);
+      if (!pts || pts.length === 0) {
+        draftEl.setAttribute("d", "");
+        return;
+      }
+      draftEl.setAttribute("stroke", draftStroke.color);
+      draftEl.setAttribute("stroke-width", String(draftStroke.width || 3));
+      draftEl.setAttribute("d", buildPathD(pts, origin.left, origin.top));
     }
 
     function renderAll() {
       rafPending = false;
-      if (!ctx) return;
-      resizeCanvas();
-      ctx.clearRect(0, 0, window.innerWidth || 0, window.innerHeight || 0);
-      if (!state.visible) return;
-
-      var rectCache = {};
-      for (var i = 0; i < state.strokes.length; i++) {
-        drawSingleStroke(state.strokes[i], rectCache);
+      svgEl.style.display = state.visible ? "" : "none";
+      if (!state.visible) {
+        draftEl.setAttribute("d", "");
+        return;
       }
-      if (draftStroke) drawSingleStroke(draftStroke, rectCache);
+
+      var origin = getWrapOrigin();
+      var rectCache = {};
+      committedGroup.textContent = "";
+      for (var i = 0; i < state.strokes.length; i++) {
+        var node = createStrokeNode(state.strokes[i], rectCache, origin.left, origin.top);
+        if (node) committedGroup.appendChild(node);
+      }
+      renderDraftOnly();
     }
 
     function scheduleRender() {
@@ -706,7 +744,7 @@
       draftStroke._originScreen = { x: e.clientX, y: e.clientY };
       draftStroke._originNorm = pt;
       draftStroke._lastScreen = { x: e.clientX, y: e.clientY };
-      scheduleRender();
+      renderDraftOnly();
     });
 
     canvas.addEventListener("pointermove", function (e) {
@@ -727,7 +765,7 @@
         else if (Math.abs(sdx) <= Math.abs(sdy) * 0.14) sx = orig.x;
         draftStroke.points = [draftStroke._originNorm, normPoint(sx, sy, draftStroke._rect)];
         draftStroke._lastScreen = { x: sx, y: sy };
-        scheduleRender();
+        renderDraftOnly();
         return;
       }
 
@@ -739,7 +777,7 @@
       var pt = normPoint(e.clientX, e.clientY, draftStroke._rect);
       draftStroke.points.push(pt);
       draftStroke._lastScreen = { x: e.clientX, y: e.clientY };
-      scheduleRender();
+      renderDraftOnly();
     });
 
     function finishPointer(e) {
@@ -881,7 +919,7 @@
 
     syncBarMinimized();
 
-    window.addEventListener("scroll", scheduleRender, { passive: true });
+    /* No window.scroll handler needed: #studyAnnotWrap is document-anchored and scrolls cleanly on compositor thread */
     window.addEventListener("resize", function () {
       applyBarPosition();
       scheduleRender();
@@ -893,13 +931,30 @@
       }
     });
 
+    if (typeof ResizeObserver === "function") {
+      var rObs = new ResizeObserver(function () {
+        if (state.strokes.length > 0) scheduleRender();
+      });
+      rObs.observe(document.body);
+    }
+
     if (typeof MutationObserver === "function") {
+      var wasCollapsed = document.body.classList.contains("sidebar-collapsed");
       var obs = new MutationObserver(function () {
-        scheduleRender();
-        setTimeout(scheduleRender, 230);
+        var nowCollapsed = document.body.classList.contains("sidebar-collapsed");
+        if (nowCollapsed !== wasCollapsed) {
+          wasCollapsed = nowCollapsed;
+          scheduleRender();
+          setTimeout(scheduleRender, 230);
+        }
       });
       obs.observe(document.body, { attributes: true, attributeFilter: ["class"] });
     }
+
+    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === "function") {
+      document.fonts.ready.then(scheduleRender).catch(function () {});
+    }
+    window.addEventListener("load", scheduleRender);
 
     function isTypingTarget(el) {
       if (!el || !el.tagName) return false;
@@ -948,14 +1003,13 @@
       }
     });
 
-    resizeCanvas();
     syncControls();
     scheduleRender();
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
+  if (document.body) {
     init();
+  } else {
+    document.addEventListener("DOMContentLoaded", init);
   }
 })();

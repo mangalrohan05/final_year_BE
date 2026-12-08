@@ -11,9 +11,10 @@
   <style>
     :root { --sidebar-w: 294px; }
     .container { max-width: 910px; }
-    body.sidebar-collapsed .container { max-width: 1070px; }
+    html.sidebar-collapsed .container, body.sidebar-collapsed .container { max-width: 1070px; }
     @media print { .filter-bar, .code-head button { display: none !important; } .topic { display: block !important; break-inside: avoid; } }
   </style>
+  <script src="../../assets/js/page-shell.js"></script>
 </head>
 <body data-branch-mode="iot" data-kicker-el="heroLabel" data-kicker-tpl="INTERNET OF THINGS ({IOT_SHORT}) • SOLVED PREVIOUS YEAR UNIVERSITY QUESTIONS" data-theme-default="dark" data-sidebar-legacy-key="iot_pyq_sidebar" data-menu-mobile-open="&#10005; Close Index" data-menu-mobile-closed="&#9776; PYQ Index" data-progress-key="iot_pyq_done" data-check-sel=".pyq-check" data-check-attr="pyq" data-progress-bar="pyqProgressBar" data-progress-label="pyqProgressLabel" data-progress-suffix="PYQs Practiced">
 
@@ -1032,14 +1033,12 @@ void loop() {
   </div>
 
   <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
-
-    <script src="../../assets/js/page-shell.js"></script>
   <script src="../../assets/js/unit-quiz.js"></script>
   <script src="assets/pyq-interactive.js"></script>
   <script defer src="../../assets/data/search-index.js"></script>
-  <script defer src="../../assets/data/formula-sheets.js"></script>
-  <script defer src="../../assets/data/syllabus-data.js"></script>
-  <script defer src="../../assets/js/site-tools.js"></script>
-  <script defer src="../../assets/js/annotate.js"></script>
+  <script src="../../assets/data/formula-sheets.js"></script>
+  <script src="../../assets/data/syllabus-data.js"></script>
+  <script src="../../assets/js/site-tools.js"></script>
+  <script src="../../assets/js/annotate.js"></script>
 </body>
 </html>

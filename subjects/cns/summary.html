@@ -159,9 +159,9 @@
 
     .back-top { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 45; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
 
-    body.sidebar-collapsed .sidebar { transform: translateX(-105%); }
-    body.sidebar-collapsed .content { margin-left: 0; }
-    body.sidebar-collapsed .container { max-width: 1040px; }
+    html.sidebar-collapsed .sidebar, body.sidebar-collapsed .sidebar { transform: translateX(-105%); }
+    html.sidebar-collapsed .content, body.sidebar-collapsed .content { margin-left: 0; }
+    html.sidebar-collapsed .container, body.sidebar-collapsed .container { max-width: 1040px; }
 
     @media (max-width: 920px) {
       .menu-btn { display: inline-flex; }
@@ -182,6 +182,7 @@
     }
   </style>
   <link rel="stylesheet" href="../../assets/css/study-tools.css" />
+  <script src="../../assets/js/page-shell.js"></script>
 </head>
 <body data-branch-mode="cns" data-branch-short="true" data-theme-default="dark" data-menu-mobile-closed="&#9776; Map" data-spy-margin="-18% 0px -68% 0px">
   <header class="topbar">
@@ -1585,13 +1586,12 @@
   </div>
 
   <a href="#top" class="btn btn-primary back-top" aria-label="Back to top">↑ Top</a>
-    <script src="../../assets/js/page-shell.js"></script>
   <script src="../../assets/js/unit-quiz.js"></script>
   <script src="assets/summary-interactive.js"></script>
   <script defer src="../../assets/data/search-index.js"></script>
-  <script defer src="../../assets/data/formula-sheets.js"></script>
-  <script defer src="../../assets/data/syllabus-data.js"></script>
-  <script defer src="../../assets/js/site-tools.js"></script>
-  <script defer src="../../assets/js/annotate.js"></script>
+  <script src="../../assets/data/formula-sheets.js"></script>
+  <script src="../../assets/data/syllabus-data.js"></script>
+  <script src="../../assets/js/site-tools.js"></script>
+  <script src="../../assets/js/annotate.js"></script>
 </body>
 </html>
