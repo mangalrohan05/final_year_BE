@@ -1,5 +1,5 @@
 /* ==========================================================================
-   WEB DEVELOPMENT FRESHER SDE INTERVIEW — SELF-TEST QUIZ ENGINE (30 MCQs)
+   WEB DEVELOPMENT FRESHER SDE INTERVIEW — SELF-TEST QUIZ ENGINE (35 MCQs)
    Pure client-side static JS (no external deps, works offline via file:// and Vercel)
    ========================================================================== */
 (function () {
@@ -360,6 +360,71 @@
       ],
       ans: 0,
       exp: "Despite its name, no-cache permits caching with mandatory server revalidation; sensitive financial/personal documents require no-store."
+    },
+    {
+      type: "mcq",
+      q: "31. Why is frontend React validation (min='100') considered UX-only and NEVER a sufficient backend security boundary?",
+      hint: "Can attackers bypass Chrome completely using terminal HTTP tools?",
+      options: [
+        "Attackers can skip the browser and send crafted negative or tampered JSON values straight to the API with curl or Postman; servers must re-validate and read trusted SQL prices",
+        "HTML input tags stop validating numbers after 10 clicks",
+        "CORS automatically multiplies invalid inputs by zero",
+        "Browsers strip negative signs from HTTP JSON"
+      ],
+      ans: 0,
+      exp: "Anything executing on the user's device can be inspected or bypassed; the Backend Server must act as the Single Source of Truth."
+    },
+    {
+      type: "mcq",
+      q: "32. Which technology set runs strictly inside the Client Browser versus strictly inside Private Backend Server infrastructure?",
+      hint: "Separate UI rendering and browser storage from API runtimes, caches, and relational DBs.",
+      options: [
+        "Client: React, CSS3, DOM API, WebAssembly, localStorage | Server: ASP.NET Core, Node.js, PostgreSQL, Redis, bcrypt",
+        "Client: PostgreSQL, Redis, Spring Boot | Server: CSS Grid, localStorage, HTML5",
+        "Client: MSSQL, Kafka, JWT private keys | Server: DOM tree, Service Workers",
+        "All databases run inside Chrome localStorage permanently"
+      ],
+      ans: 0,
+      exp: "Browsers run HTML, CSS, client UI frameworks, WASM, and local storage; servers run API runtimes, databases, Redis, queues, and secrets."
+    },
+    {
+      type: "mcq",
+      q: "33. Why should a React browser component NEVER import pg or mssql SQL drivers directly to query company production tables?",
+      hint: "Think about secret exposure in F12 DevTools and browser security sandboxes.",
+      options: [
+        "Embedding DB passwords inside downloadable JS bundles exposes credentials publicly, and browser sandboxes restrict raw SQL TCP sockets and per-row server authorization",
+        "SQL databases cannot accept UTF-8 characters over Ethernet",
+        "React forbids JSON arrays larger than 10 items",
+        "HTML browsers delete relational foreign keys automatically"
+      ],
+      ans: 0,
+      exp: "Browser clients communicate strictly through secured HTTP/GraphQL/WebSocket APIs; backend servers guard DB credentials and enforce ownership SQL."
+    },
+    {
+      type: "mcq",
+      q: "34. How do Vite environment variables prefixed with VITE_ differ from Next.js Server Component process.env variables at runtime?",
+      hint: "Bundler build-time substitution vs private backend execution.",
+      options: [
+        "Vite replaces VITE_ keys publicly inside the downloadable JS bundle at build time, whereas Next.js Server Components keep non-public .env secrets safely on the server",
+        "VITE_ variables encrypt HTML tags automatically inside Chrome",
+        "Next.js Server Components mail .env keys to browser cookies",
+        "Vite runs SQL queries inside browser DevTools during production"
+      ],
+      ans: 0,
+      exp: "Frontend build tools bake public-prefixed variables directly into static client JS; real secrets belong solely in server-only code."
+    },
+    {
+      type: "mcq",
+      q: "35. Both Chrome and Node.js run JavaScript via Google's V8 engine. What allows Node.js to open backend files and SQL pools while Chrome stays safely sandboxed?",
+      hint: "Compare browser Web APIs with C++ libuv host bindings.",
+      options: [
+        "Chrome wires V8 to sandboxed DOM/Web APIs without disk or socket access, whereas Node.js wires V8 to C++ libuv OS APIs running on the private server",
+        "Node.js disables ECMAScript functions globally",
+        "Chrome converts JavaScript back into C# bytecode",
+        "Node.js executes exclusively inside HTML style tags"
+      ],
+      ans: 0,
+      exp: "JavaScript itself is a sandboxed core language; the surrounding runtime host (Browser vs Node.js) determines available OS, network, and DB capabilities."
     }
   ];
 
