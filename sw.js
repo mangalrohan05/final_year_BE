@@ -2,7 +2,7 @@
    FINAL YEAR B.E. STUDY HUB — OFFLINE SERVICE WORKER (PWA)
    Caches visited pages & static assets cleanly for offline revision.
    ========================================================================== */
-const CACHE_NAME = "be-hub-v2";
+const CACHE_NAME = "be-hub-v3";
 const CORE_SHELL = [
   "./",
   "./index.html",
