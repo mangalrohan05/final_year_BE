@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRBD Unit 3 — Apache Hadoop, HDFS Architecture, Federation, Data Flow, Flume, Sqoop &amp; HAR</title>
+  <link rel="manifest" href="../../manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg" />
+  <link rel="stylesheet" href="../../assets/css/study-dsa.css" />
+  <link rel="stylesheet" href="../../assets/css/study-tools.css" />
+  <style>
+    :root { --accent: #c2410c; --hero: linear-gradient(135deg, #0f172a 0%, #7c2d12 56%, #c2410c 100%); }
+    [data-theme="dark"] { --accent: #fb923c; --hero: linear-gradient(135deg, #020617 0%, #6c240e 55%, #9a3412 100%); }
+    .brand-tag { background: var(--hero); color: #fff; border: none; }
+    .btn.is-disabled { opacity: 0.6; cursor: not-allowed; pointer-events: none; }
+  </style>
+  <script src="../../assets/js/page-shell.js"></script>
+</head>
+<body data-theme-default="dark" data-sidebar-legacy-key="irbd_u3_sidebar">
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">&#9776; Parts</button>
+      <a href="../../index.html#branch/it" class="btn">&larr; Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">IRBD</span>
+        <span>Information Retrieval &amp; Big Data (IT)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 3 Table of Contents">
+      <div class="nav-group-title">Unit 3 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 3 Overview &amp; Parameters</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: Intro &amp; History of Hadoop</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: HDFS Arch, NameNode, DataNode &amp; Federation</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: HDFS Data Flow (Read/Write &amp; Racks)</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: Data Ingest &mdash; Flume &amp; Sqoop</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: Small-Files Problem &amp; Hadoop Archives (HAR)</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: Verified CLI Commands &amp; Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Guided Practice Problems (5)</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: 10-Mark Exam Bank (14 Qs)</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: Unit 3 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>&rsaquo;</span>
+            <a href="../../index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>&rsaquo;</span>
+            <a href="index.html?branch=it" style="color:var(--blue); text-decoration:none; font-weight:600;">IRBD</a>
+            <span>&rsaquo;</span>
+            <strong style="color:var(--text);">Unit 3</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" href="syllabus.html?branch=it">Syllabus</a>
+            <a class="btn" href="unit-1.html?branch=it">U1: IR Basics</a>
+            <a class="btn" href="unit-2.html?branch=it">U2: Big Data</a>
+            <a class="btn btn-primary" href="unit-3.html?branch=it">U3: Hadoop &amp; HDFS</a>
+            <span class="btn is-disabled" aria-disabled="true" title="Next unit coming soon">U4: MapReduce/YARN</span>
+            <span class="btn is-disabled" aria-disabled="true" title="Planned">U5: Spark/Kafka</span>
+            <a class="btn" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="unit-3">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 3 &bull; BIG DATA STORAGE, HDFS, FEDERATION, FLUME, SQOOP &amp; ARCHIVES</span>
+            <h1>Apache Hadoop, HDFS Architecture, Data Flow, Ingestion &amp; HAR</h1>
+            <p>
+              <strong>Unit 3 Syllabus (Verbatim):</strong> 3. Big Data Storage &ndash; Introduction to Apache Hadoop, History of Hadoop. Hadoop Distributed File System (HDFS), Architecture and Goals. Namenodes and Datanodes. Federation. Storing and Retrieving Data. Hadoop Data flow, Data Ingest with Flume and Sqoop. Hadoop Archives.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-1">P1: History</a>
+              <a class="jump-chip" href="#part-2">P2: HDFS &amp; Federation</a>
+              <a class="jump-chip" href="#part-3">P3: Read/Write Flow</a>
+              <a class="jump-chip" href="#part-4">P4: Flume &amp; Sqoop</a>
+              <a class="jump-chip" href="#part-5">P5: HAR</a>
+              <a class="jump-chip" href="#part-6">P6: CLI &amp; Sheet</a>
+              <a class="jump-chip" href="#part-7">P7: Practice</a>
+              <a class="jump-chip" href="#part-8">P8: 10M Bank</a>
+              <a class="jump-chip" href="#part-9">P9: 33-Q Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit Overview, Syllabus Mapping &amp; HDFS Default Parameters</span>
+              <div class="title-meta">
+                <span class="marks-note">Distributed Storage Layer</span>
+              </div>
+            </div>
+
+            <div class="callout simple-box">
+              <span class="callout-head">How Unit 3 Solves Unit 2&rsquo;s Storage Bottleneck</span>
+              Unit 2 proved that one giant disk scanning 120 TB takes over 9 days, while moving raw petabytes across a network chokes switches. <strong>Unit 3 introduces the first real Big Data storage cure: Apache Hadoop and HDFS!</strong> Instead of buying one expensive super-server, HDFS splits massive files into <code>128 MB</code> chunks, replicates each chunk 3 ways across racks of ordinary commodity Linux machines, tracks their exact addresses inside a fast in-RAM directory (<strong>NameNode</strong>), scales metadata horizontally via <strong>Federation</strong>, pulls streaming logs in with <strong>Flume</strong> and relational SQL tables with <strong>Sqoop</strong>, and packs millions of tiny files neatly using <strong>Hadoop Archives (HAR)</strong>.
+            </div>
+
+            <h3>Syllabus-to-Part Mapping &amp; Teaching Order</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Core Concepts Covered</th><th>Verbatim Syllabus Phrase</th><th>Examples / Marks</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 1</strong></td><td>What Apache Hadoop is, Nutch &rarr; GFS/MapReduce papers &rarr; Yahoo! &rarr; Hadoop 1.x / 2.x / 3.x Erasure Coding</td><td>Introduction to Apache Hadoop, History of Hadoop</td><td>5M / 10M</td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>HDFS WORM Goals, NameNode (FsImage/EditLog), Secondary NameNode trap, DataNodes, 128 MB blocks &amp; Federation</td><td>HDFS, Architecture and Goals. Namenodes and Datanodes. Federation</td><td><code>E3.1</code> &bull; <strong>Fig 3.1</strong> &bull; 10M</td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>Rack Awareness 3-copy placement, Pipelined Write (<code>64 KB</code> packets + AckQueue) &amp; Proximity-Sorted Direct Read</td><td>Storing and Retrieving Data. Hadoop Data flow</td><td><strong>Fig 3.2</strong> &bull; 10M Fav</td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Apache Flume (Source &rarr; Memory/File Channel &rarr; Sink) vs. Apache Sqoop (Map-only JDBC import/export)</td><td>Data Ingest with Flume and Sqoop</td><td><code>E3.2</code> &bull; <strong>Fig 3.3</strong> &bull; 10M</td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Small-files NameNode RAM exhaustion (<code>~300 B</code>/file), HAR structure (<code>_masterindex</code>, <code>_index</code>, <code>part-N</code>)</td><td>Hadoop Archives</td><td><code>E3.3</code> &bull; 5M / 10M</td></tr>
+                  <tr><td><strong>Parts 6&ndash;9</strong></td><td>HDFS/Sqoop/Flume/HAR CLI commands, Cheat Sheet, 5 Guided Numericals, 14 Exam Scaffolds &amp; 33-Q Quiz</td><td>Exam Mastery &amp; CLI Fluency</td><td><code>P1&ndash;P5</code>, <code>Q1&ndash;Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout remember-box">
+              <span class="callout-head">Standard HDFS Numbers to Memorize for Exams</span>
+              <span class="step-line">&bull; <strong>Default Block Size:</strong> <code>128 MB</code> in Hadoop 2.x/3.x (was <code>64 MB</code> in Hadoop 1.x) &mdash; compare against tiny <code>4 KB</code> OS blocks!</span>
+              <span class="step-line">&bull; <strong>Default Replication Factor (RF):</strong> <code>3</code> copies (<code>200%</code> extra overhead); Hadoop 3.x adds <strong>Erasure Coding RS(6,3)</strong> cutting overhead from <code>200% &rarr; 50%</code> (<code>1.5&times;</code> footprint).</span>
+              <span class="step-line">&bull; <strong>NameNode RAM Cost:</strong> Roughly <code>~150 bytes</code> per file/dir entry + <code>~150 bytes</code> per block metadata &rarr; <code>~300 bytes</code> per 1-block file.</span>
+              <span class="step-line">&bull; <strong>Heartbeat &amp; BlockReport:</strong> DataNodes ping NameNode every <code>3 seconds</code> (declared dead after <code>~10.5 min = 630 s</code> using <code>2 &times; 300s recheck + 10 &times; 3s</code>) and send BlockReports every <code>6 hours</code>.</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: INTRODUCTION TO HADOOP & HISTORY
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: Introduction to Apache Hadoop &amp; History of Hadoop</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Intro &amp; History</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Restaurant Kitchen Analogy</span>
+              Imagine cooking biryani for 5,000 wedding guests inside one tiny kitchen&mdash;impossible! Instead, <strong>Apache Hadoop</strong> breaks massive ingredients cleanly across 50 home kitchens running in parallel (<strong>HDFS</strong> stores partitioned ingredients locally; <strong>MapReduce</strong> cooks each chunk nearby; <strong>YARN</strong> acts as floor manager handing out stoves evenly). And if one stove breaks down mid-party, another copy keeps cooking seamlessly!
+            </div>
+
+            <h3>2. What Apache Hadoop Is &amp; Four Core Modules</h3>
+            <p>
+              <strong>Apache Hadoop</strong> is an open-source Java-based framework designed for reliable, scalable, distributed storage and batch processing of massive datasets across clusters of inexpensive commodity hardware using simple programming models.
+            </p>
+            <ul>
+              <li><strong>Hadoop Common:</strong> Shared Java libraries, compression codecs, RPC network utilities, and OS abstractions needed by all Hadoop modules.</li>
+              <li><strong>HDFS (Hadoop Distributed File System):</strong> Fault-tolerant distributed storage layer giving high-throughput streaming access across disks (<strong>this Unit 3!</strong>).</li>
+              <li><strong>YARN (Yet Another Resource Negotiator):</strong> Cluster scheduler negotiating CPU/RAM Containers across jobs (<strong>Unit 4</strong>).</li>
+              <li><strong>MapReduce:</strong> Distributed parallel batch compute engine reading HDFS blocks with Data Locality (<strong>Unit 4</strong>).</li>
+            </ul>
+
+            <h3>3. Timeline &amp; History of Apache Hadoop (Exact Milestones)</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Year</th><th>Milestone &amp; Key People</th><th>Why It Mattered</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>2002</strong></td><td><strong>Apache Nutch Project</strong> (Doug Cutting &amp; Mike Cafarella)</td><td>Building an open-source web search indexer struggled to scale beyond a few machines</td></tr>
+                  <tr><td><strong>2003</strong></td><td>Google publishes <strong>GFS (Google File System)</strong> whitepaper</td><td>Proved cheap disks could self-heal across chunked distributed blocks automatically</td></tr>
+                  <tr><td><strong>2004</strong></td><td>Google publishes <strong>MapReduce</strong> paper (Dean &amp; Ghemawat)</td><td>Showed how split-sort-reduce batch programs move compute to local storage shards</td></tr>
+                  <tr><td><strong>2005&ndash;2006</strong></td><td>Cutting joins <strong>Yahoo!</strong>; Hadoop spun out &amp; named</td><td>Named after Doug Cutting&rsquo;s toddler son&rsquo;s stuffed yellow toy elephant! Yahoo! ran early 4,000+ node clusters</td></tr>
+                  <tr><td><strong>2008&ndash;2011</strong></td><td><strong>Hadoop 1.x</strong> &amp; 1-TB Sort World Records</td><td>Apache Top-Level Project; sorted 1 TB in 209 seconds using commodity Linux nodes</td></tr>
+                  <tr><td><strong>2012&ndash;2013</strong></td><td><strong>Hadoop 2.x</strong> (YARN, <code>128 MB</code> blocks, HA &amp; Federation)</td><td>Removed NameNode SPOF via Active/Standby HA; separated cluster resource management into YARN</td></tr>
+                  <tr><td><strong>2017+</strong></td><td><strong>Hadoop 3.x</strong> (Erasure Coding &amp; JDK 8+)</td><td>Cut cold-data storage penalty from <code>200%</code> (3&times; replication) down to ~<code>50%</code> via Reed-Solomon coding</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: HDFS ARCHITECTURE, GOALS, NAMENODE, DATANODE & FEDERATION
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: HDFS Architecture, Goals, NameNode, DataNode &amp; Federation</span>
+              <div class="title-meta">
+                <span class="marks-note">Core 10M Exam Architecture</span>
+              </div>
+            </div>
+
+            <h3>1. Six Core Design Goals of HDFS</h3>
+            <ol>
+              <li><strong>Hardware Failure Is the Norm (Not Exception):</strong> Clusters use thousands of cheap drives where multiple disks die weekly. Detection and automatic re-replication recovery must be automatic.</li>
+              <li><strong>Streaming Data Access (Batch Throughput Over Low Latency):</strong> Engineered for reading whole 10 GB logs at GB/s speed, NOT POSIX millisecond random seeks.</li>
+              <li><strong>Large Data Sets:</strong> Tuned for gigabyte-to-terabyte files across millions of files, NOT billions of 2 KB config files.</li>
+              <li><strong>Simple Coherency Model &mdash; WORM:</strong> Enforces <strong>Write-Once-Read-Many</strong> access. Files are written once, closed, and read repeatedly (append exists, arbitrary mid-file updates do not), simplifying caching &amp; lock coherency!</li>
+              <li><strong>Moving Computation Is Cheaper Than Moving Data:</strong> Exposes block rack/host locations so engines run tasks right on the node holding data blocks (<strong>Data Locality</strong>).</li>
+              <li><strong>Portability Across Commodity Hardware:</strong> Written in Java with zero reliance on proprietary SAN arrays.</li>
+            </ol>
+
+            <h3>2. Master-Worker Roles &amp; The Secondary NameNode Trap</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exact Responsibilities of NameNode, Secondary NameNode &amp; DataNode</span>
+              <span class="step-line">&bull; <strong>NameNode (Master Metadata Server):</strong> Manages filesystem tree (directories, permissions, filenames) and maps each file &rarr; ordered list of <code>128 MB</code> Block IDs. Keeps ALL metadata in <strong>RAM</strong> for fast lookups, persisted across restarts using two files: <strong>FsImage</strong> (complete filesystem snapshot) + <strong>EditLog</strong> (append-only journal of recent creates/deletes/renames). <em>Block-to-DataNode locations are NOT written to FsImage&mdash;DataNodes rebuild them fresh in RAM at startup via BlockReports!</em></span>
+              <span class="step-line">&bull; <strong>Secondary NameNode (Checkpointing Helper &mdash; NOT Failover!):</strong> Periodically pulls FsImage + EditLog from NameNode, merges them into a clean compacted FsImage on a fixed schedule (usually every 1 hour or 1M edits), and pushes it back so EditLog never balloons endlessly!</span>
+              <span class="step-line">&bull; <strong>DataNodes (Storage Workers):</strong> Store raw HDFS block bytes inside ordinary local Linux filesystems alongside CRC checksum files (<code>blk_107</code> + <code>blk_107.meta</code>). Handle read/write streams directly with clients, create/delete/forward blocks on NameNode command, and send <strong>3s Heartbeats</strong> + <strong>BlockReports</strong>.</span>
+            </div>
+
+            <div class="callout trap-box">
+              <span class="callout-head">Classic Exam Trap: Secondary NameNode &ne; Hot Standby Backup!</span>
+              Never write that &ldquo;Secondary NameNode automatically takes over if NameNode crashes!&rdquo; In Hadoop 1.x, Secondary NameNode only merges <code>FsImage + EditLog</code> checkpoint snapshots; if NameNode dies, you still experience downtime! <strong>True Zero-Downtime Failover (HDFS HA)</strong> arrived in <strong>Hadoop 2.x</strong> using <strong>Active NameNode + Standby NameNode</strong> sharing a <strong>Quorum Journal Manager (QJM)</strong> coordinated via <strong>Apache ZooKeeper</strong>.
+            </div>
+
+            <h3>3. HDFS Federation (Scaling Beyond Single NameNode RAM)</h3>
+            <p>
+              In single-NameNode HDFS, every single file across a 50-PB cluster crowds into ONE NameNode&rsquo;s JVM Heap&mdash;if that RAM fills up, the entire cluster stops accepting new files even when DataNode disks sit half empty!
+            </p>
+            <p>
+              <strong>HDFS Federation</strong> solves this horizontally by allowing <strong>multiple independent NameNodes (<code>NN1</code>, <code>NN2</code>, <code>NN3</code>&hellip;)</strong> running side-by-side without talking to each other:
+            </p>
+            <ul>
+              <li>Each NameNode owns an independent <strong>Namespace</strong> (e.g., <code>/user</code>, <code>/logs</code>, <code>/analytics</code>) and manages its own isolated <strong>Block Pool</strong> of block IDs.</li>
+              <li><strong>Shared Physical Storage:</strong> ALL DataNodes register with ALL NameNodes concurrently and physically store blocks belonging to every Block Pool inside common DataNode disks!</li>
+              <li><strong>Benefits:</strong> Horizontal metadata scalability, strict fault/performance isolation (heavy log jobs on <code>NN2</code> cannot freeze <code>NN1</code> production users), and zero cross-NameNode coordination overhead.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 278" width="760" height="278" role="img" aria-label="Classic Single NameNode Master-Worker vs HDFS Federation Multiple Independent NameNodes sharing Common DataNodes" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="744" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Fig 3.1 &mdash; Classic Single NameNode HDFS vs. HDFS Federation (Hadoop 2.x+)</text>
+
+                <!-- Left: Classic HDFS -->
+                <rect x="20" y="44" width="320" height="212" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="180" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">A. Classic HDFS (Single Namespace)</text>
+
+                <rect x="76" y="76" width="208" height="46" rx="6" fill="#0f172a" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="180" y="96" text-anchor="middle" font-size="10.5" font-weight="800" fill="#93c5fd">Single NameNode (RAM)</text>
+                <text x="180" y="112" text-anchor="middle" font-size="9" fill="#e2e8f0">FsImage + EditLog (1 Heap Limit)</text>
+
+                <rect x="44" y="136" width="272" height="32" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.2"/>
+                <text x="180" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">Secondary NN (Periodic Checkpoint Only!)</text>
+
+                <rect x="44" y="184" width="82" height="54" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+                <text x="85" y="206" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">DN 1</text>
+                <text x="85" y="222" text-anchor="middle" font-size="8.5" fill="#475569">B1, B3</text>
+
+                <rect x="139" y="184" width="82" height="54" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+                <text x="180" y="206" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">DN 2</text>
+                <text x="180" y="222" text-anchor="middle" font-size="8.5" fill="#475569">B1, B2</text>
+
+                <rect x="234" y="184" width="82" height="54" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+                <text x="275" y="206" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">DN 3</text>
+                <text x="275" y="222" text-anchor="middle" font-size="8.5" fill="#475569">B2, B3</text>
+
+                <!-- Right: HDFS Federation -->
+                <rect x="358" y="44" width="382" height="212" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+                <text x="549" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">B. HDFS Federation (Multi-Namespace Scaling)</text>
+
+                <rect x="376" y="76" width="104" height="52" rx="6" fill="#0f172a" stroke="#c2410c" stroke-width="1.4"/>
+                <text x="428" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#fdba74">NN 1 (/user)</text>
+                <text x="428" y="112" text-anchor="middle" font-size="8.5" fill="#e2e8f0">Block Pool 1</text>
+
+                <rect x="496" y="76" width="104" height="52" rx="6" fill="#0f172a" stroke="#1d4ed8" stroke-width="1.4"/>
+                <text x="548" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#93c5fd">NN 2 (/logs)</text>
+                <text x="548" y="112" text-anchor="middle" font-size="8.5" fill="#e2e8f0">Block Pool 2</text>
+
+                <rect x="616" y="76" width="108" height="52" rx="6" fill="#0f172a" stroke="#6d28d9" stroke-width="1.4"/>
+                <text x="670" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#c4b5fd">NN 3 (/hive)</text>
+                <text x="670" y="112" text-anchor="middle" font-size="8.5" fill="#e2e8f0">Block Pool 3</text>
+
+                <text x="549" y="148" text-anchor="middle" font-size="9" font-weight="700" fill="#065f46">Independent NameNodes &bull; Zero Coordination Overhead</text>
+
+                <!-- Shared DataNodes holding BP1+BP2+BP3 -->
+                <rect x="376" y="164" width="104" height="74" rx="6" fill="#ffffff" stroke="#047857" stroke-width="1.4"/>
+                <text x="428" y="182" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Shared DN 1</text>
+                <rect x="386" y="189" width="84" height="13" rx="2" fill="#fed7aa"/>
+                <text x="428" y="199" text-anchor="middle" font-size="7.5" font-weight="700" fill="#7c2d12">BP1 Blocks</text>
+                <rect x="386" y="204" width="84" height="13" rx="2" fill="#bfdbfe"/>
+                <text x="428" y="214" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e3a8a">BP2 Blocks</text>
+                <rect x="386" y="219" width="84" height="13" rx="2" fill="#ddd6fe"/>
+                <text x="428" y="229" text-anchor="middle" font-size="7.5" font-weight="700" fill="#4c1d95">BP3 Blocks</text>
+
+                <rect x="496" y="164" width="104" height="74" rx="6" fill="#ffffff" stroke="#047857" stroke-width="1.4"/>
+                <text x="548" y="182" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Shared DN 2</text>
+                <rect x="506" y="189" width="84" height="13" rx="2" fill="#fed7aa"/>
+                <rect x="506" y="204" width="84" height="13" rx="2" fill="#bfdbfe"/>
+                <rect x="506" y="219" width="84" height="13" rx="2" fill="#ddd6fe"/>
+                <text x="548" y="208" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">All Pools Shared</text>
+
+                <rect x="616" y="164" width="108" height="74" rx="6" fill="#ffffff" stroke="#047857" stroke-width="1.4"/>
+                <text x="670" y="182" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Shared DN K</text>
+                <rect x="626" y="189" width="88" height="13" rx="2" fill="#fed7aa"/>
+                <rect x="626" y="204" width="88" height="13" rx="2" fill="#bfdbfe"/>
+                <rect x="626" y="219" width="88" height="13" rx="2" fill="#ddd6fe"/>
+                <text x="670" y="208" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Linear Scale-Out</text>
+              </svg>
+              <div class="diagram-caption">Under HDFS Federation, DataNodes stay unified as a single storage pool while NameNode RAM scales horizontally by namespace!</div>
+            </div>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E3.1 &mdash; HDFS Block Splitting &amp; Replication vs. Erasure Coding (Solved Numerical)</summary>
+              <div class="solved-problem"><strong>Part A:</strong> How are a <code>600 MB</code> video file split into HDFS blocks using default <code>128 MB</code> block size and <code>RF = 3</code>? Does the last partial block waste empty disk space?<br /><strong>Part B:</strong> Compare physical disk space required to store <code>100 TB</code> of cold archives under <code>RF = 3</code> vs. Hadoop 3 Erasure Coding <code>RS(6,3)</code> (6 data blocks + 3 parity blocks).</div>
+              <div class="step">
+                <strong>Part A &mdash; Block Breakdown:</strong>
+                <span class="step-line">&bull; Total blocks = <code>ceil(600 / 128) = <strong>5 logical blocks</strong></code> (Blocks 1&ndash;4 = <code>128 MB</code> each = <code>512 MB</code>; Block 5 = <code>600 &minus; 512 = <strong>88 MB</strong></code>).</span>
+                <span class="step-line">&bull; <em>Does Block 5 waste 40 MB of empty disk?</em> <strong>No!</strong> HDFS blocks are NOT pre-padded to 128 MB; Block 5 occupies only <code>88 MB</code> per replica.</span>
+                <span class="step-line">&bull; Physical footprint across <code>RF = 3</code> = <code>5 &times; 3 = 15 block replicas</code> totaling <code>600 MB &times; 3 = <strong>1,800 MB</strong></code>!</span>
+                <span class="step-line"><strong>Part B &mdash; RF = 3 vs. RS(6,3) Storage Comparison on 100 TB:</strong></span>
+                <span class="step-line">&bull; Under <code>RF = 3</code>: <code>100 TB &times; 3 = <strong>300 TB</strong></code> physical disk (<code>200%</code> replication overhead).</span>
+                <span class="step-line">&bull; Under <code>RS(6,3)</code>: Each 6 units need 3 parity units &rarr; multiplier = <code>(6 + 3) / 6 = 1.5&times;</code> &rarr; <code>100 TB &times; 1.5 = <strong>150 TB</strong></code> (<code>50%</code> overhead) while still tolerating up to <code>3</code> simultaneous disk failures!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: (A) 5 blocks (4 &times; 128 MB + 1 &times; 88 MB; 1,800 MB total across RF=3) | (B) 150 TB under RS(6,3) saves 150 TB (50%)!</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: STORING & RETRIEVING DATA (HADOOP DATA FLOW)
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: Storing &amp; Retrieving Data &mdash; HDFS Data Flow &amp; Rack Awareness</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Storing/Retrieving &amp; Data Flow</span>
+              </div>
+            </div>
+
+            <h3>1. Rack Awareness (Default 3-Replica Placement Strategy)</h3>
+            <p>
+              Hadoop clusters span physical network racks (<code>Rack 1</code>, <code>Rack 2</code>, <code>Rack 3</code>&hellip;). A Top-of-Rack switch failure kills all servers in that rack at once! NameNode reads a topology script to execute the <strong>Default 3-Replica Placement Rule</strong>:
+            </p>
+            <ul>
+              <li><strong>Replica 1:</strong> Placed on the <strong>local node</strong> running the writer (or a random node if the client sits outside the cluster).</li>
+              <li><strong>Replica 2:</strong> Placed on a <strong>different Rack</strong> (protects data even if an entire Rack switch or power breaker trips!).</li>
+              <li><strong>Replica 3:</strong> Placed on a <strong>different node inside the SAME remote Rack as Replica 2</strong> (gives node-level redundancy while cutting expensive cross-rack backbone traffic in half during writes!).</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 288" width="760" height="288" role="img" aria-label="HDFS File Write Pipeline DN1 to DN2 to DN3 with Reverse ACK vs Proximity-Sorted Direct File Read" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="744" height="272" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Fig 3.2 &mdash; Anatomy of HDFS File Write (Pipelined) &amp; File Read (Direct Proximity)</text>
+
+                <!-- Left: WRITE FLOW -->
+                <rect x="20" y="44" width="354" height="222" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+                <text x="197" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">A. HDFS Write Data Flow (64 KB Packet Pipeline)</text>
+
+                <rect x="34" y="82" width="110" height="50" rx="6" fill="#ffffff" stroke="#c2410c" stroke-width="1.4"/>
+                <text x="89" y="103" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">HDFS Client</text>
+                <text x="89" y="119" text-anchor="middle" font-size="8.5" fill="#475569">FSDataOutputStream</text>
+
+                <rect x="224" y="82" width="134" height="50" rx="6" fill="#0f172a" stroke="#c2410c" stroke-width="1.4"/>
+                <text x="291" y="103" text-anchor="middle" font-size="10" font-weight="800" fill="#fdba74">NameNode</text>
+                <text x="291" y="119" text-anchor="middle" font-size="8.5" fill="#e2e8f0">1. Allocate 3 DNs</text>
+
+                <path d="M144 107 L218 107" stroke="#c2410c" stroke-width="1.6"/>
+                <text x="181" y="100" text-anchor="middle" font-size="8" font-weight="700" fill="#9a3412">create()</text>
+
+                <!-- Write pipeline DNs -->
+                <rect x="34" y="168" width="90" height="58" rx="6" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
+                <text x="79" y="188" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">DN1 (Rack 1)</text>
+                <text x="79" y="204" text-anchor="middle" font-size="8.5" fill="#334155">Write Local</text>
+                <text x="79" y="218" text-anchor="middle" font-size="8" fill="#047857">&amp; Forward</text>
+
+                <rect x="150" y="168" width="92" height="58" rx="6" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
+                <text x="196" y="188" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">DN2 (Rack 2)</text>
+                <text x="196" y="204" text-anchor="middle" font-size="8.5" fill="#334155">Write Local</text>
+                <text x="196" y="218" text-anchor="middle" font-size="8" fill="#047857">&amp; Forward</text>
+
+                <rect x="266" y="168" width="92" height="58" rx="6" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
+                <text x="312" y="188" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">DN3 (Rack 2)</text>
+                <text x="312" y="204" text-anchor="middle" font-size="8.5" fill="#334155">Write Local</text>
+                <text x="312" y="218" text-anchor="middle" font-size="8" fill="#047857">End Pipeline</text>
+
+                <!-- Stream arrows -->
+                <path d="M79 132 L79 162" stroke="#1d4ed8" stroke-width="2"/>
+                <path d="M124 190 L146 190" stroke="#1d4ed8" stroke-width="2"/>
+                <path d="M242 190 L262 190" stroke="#1d4ed8" stroke-width="2"/>
+                <!-- Reverse ACK dashed -->
+                <path d="M262 208 L242 208" stroke="#6d28d9" stroke-width="1.6" stroke-dasharray="3,2"/>
+                <path d="M146 208 L124 208" stroke="#6d28d9" stroke-width="1.6" stroke-dasharray="3,2"/>
+                <text x="197" y="248" text-anchor="middle" font-size="9" font-weight="700" fill="#5b21b6">Reverse ACKs (DN3&rarr;DN2&rarr;DN1&rarr;Client) &bull; Then close() + complete</text>
+
+                <!-- Right: READ FLOW -->
+                <rect x="390" y="44" width="350" height="222" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="565" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">B. HDFS Read Data Flow (Proximity-Sorted)</text>
+
+                <rect x="406" y="82" width="114" height="50" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+                <text x="463" y="103" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">HDFS Client</text>
+                <text x="463" y="119" text-anchor="middle" font-size="8.5" fill="#475569">FSDataInputStream</text>
+
+                <rect x="592" y="82" width="134" height="50" rx="6" fill="#0f172a" stroke="#1d4ed8" stroke-width="1.4"/>
+                <text x="659" y="103" text-anchor="middle" font-size="10" font-weight="800" fill="#93c5fd">NameNode</text>
+                <text x="659" y="119" text-anchor="middle" font-size="8.5" fill="#e2e8f0">1. Return Sorted DNs</text>
+
+                <path d="M520 107 L586 107" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="553" y="100" text-anchor="middle" font-size="8" font-weight="700" fill="#1e3a8a">open()</text>
+
+                <rect x="410" y="168" width="116" height="58" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+                <text x="468" y="188" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">Closest DN</text>
+                <text x="468" y="204" text-anchor="middle" font-size="8.5" fill="#334155">Direct Stream +</text>
+                <text x="468" y="218" text-anchor="middle" font-size="8" fill="#047857">CRC32 Verify</text>
+
+                <rect x="562" y="168" width="160" height="58" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+                <text x="642" y="188" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569">Standby Replicas</text>
+                <text x="642" y="204" text-anchor="middle" font-size="8.5" fill="#64748b">Used only if Closest DN</text>
+                <text x="642" y="218" text-anchor="middle" font-size="8.5" fill="#b91c1c">fails or CRC corrupt!</text>
+
+                <path d="M463 168 L463 134" stroke="#047857" stroke-width="2.2"/>
+                <text x="565" y="248" text-anchor="middle" font-size="9" font-weight="700" fill="#1e3a8a">ZERO block data touches NameNode! Reads stay parallel</text>
+              </svg>
+              <div class="diagram-caption">In both Reads and Writes, NameNode exchanges only kilobytes of control metadata&mdash;gigabytes of bulk data stream strictly Client &harr; DataNode!</div>
+            </div>
+
+            <h3>2. Complete Step-by-Step Read &amp; Write Walkthrough</h3>
+            <ul>
+              <li><strong>Write Pipeline (6 Steps):</strong> (1) Client calls <code>create()</code>; (2) NameNode verifies permissions/non-duplicate filename and creates namespace entry; (3) Client splits file into <code>64 KB</code> packets into a <code>DataQueue</code>; (4) <code>DataStreamer</code> asks NameNode for <code>3</code> rack-aware DataNodes (<code>DN1 &rarr; DN2 &rarr; DN3</code>); (5) Packets stream in pipeline along <code>DN1 &rarr; DN2 &rarr; DN3</code>, while ACKs ripple back in reverse into <code>AckQueue</code>; (6) After closing, NameNode marks the file <code>complete</code>. <em>What if <code>DN2</code> fails mid-write?</em> Pipeline closes, good <code>DN1 + DN3</code> confirm bytes received, failed <code>DN2</code> drops out, new replacement block syncs, and write finishes without failing!</li>
+              <li><strong>Read Flow (5 Steps):</strong> (1) Client calls <code>open()</code>; (2) NameNode returns block addresses sorted by distance (same machine &rarr; same rack &rarr; remote rack); (3) Client opens direct <code>FSDataInputStream</code> straight to closest DN for Block 1; (4) Checksums (<code>CRC32</code>) verify every byte&mdash;corrupt blocks fail over automatically to Replica 2 and report <code>bad block</code> to NameNode; (5) At Block 1 end, stream seamlessly jumps to closest DN for Block 2, then calls <code>close()</code>.</li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: DATA INGEST WITH FLUME & SQOOP
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: Data Ingest into Hadoop &mdash; Apache Flume &amp; Apache Sqoop</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Flume and Sqoop</span>
+              </div>
+            </div>
+
+            <h3>1. Why Hadoop Needs Specialized Ingestion Bridges</h3>
+            <p>
+              HDFS works great once files sit inside it, but real enterprises have two opposite upstream sources: <strong>real-time streaming logs/clickstreams</strong> (Apache <strong>Flume</strong>) and <strong>structured SQL tables inside legacy RDBMS</strong> (Apache <strong>Sqoop</strong>).
+            </p>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 226" width="760" height="226" role="img" aria-label="Data Ingestion into HDFS: Apache Flume streaming agent Source-Channel-Sink vs Apache Sqoop parallel JDBC mappers from RDBMS" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="744" height="210" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Fig 3.3 &mdash; Dual Data Ingestion: Apache Flume (Streams/Logs) vs. Apache Sqoop (RDBMS Bulk)</text>
+
+                <!-- Top Track: Flume -->
+                <rect x="20" y="44" width="720" height="74" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+                <text x="34" y="61" font-size="10" font-weight="800" fill="#9a3412">APACHE FLUME (Unstructured / Semi-Structured Real-Time Events)</text>
+
+                <rect x="34" y="69" width="120" height="38" rx="5" fill="#ffffff" stroke="#c2410c"/>
+                <text x="94" y="86" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Web Server Logs</text>
+                <text x="94" y="99" text-anchor="middle" font-size="8.5" fill="#475569">Tweets / Syslog</text>
+
+                <path d="M154 88 L178 88" stroke="#c2410c" stroke-width="1.8"/>
+
+                <rect x="180" y="67" width="120" height="42" rx="5" fill="#fed7aa" stroke="#9a3412"/>
+                <text x="240" y="85" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7c2d12">Flume SOURCE</text>
+                <text x="240" y="99" text-anchor="middle" font-size="8" fill="#334155">NetCat / Avro / Exec</text>
+
+                <path d="M300 88 L322 88" stroke="#c2410c" stroke-width="1.8"/>
+
+                <rect x="324" y="67" width="136" height="42" rx="5" fill="#ffffff" stroke="#c2410c" stroke-width="1.5"/>
+                <text x="392" y="85" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9a3412">CHANNEL (Buffer)</text>
+                <text x="392" y="99" text-anchor="middle" font-size="8" fill="#475569">Memory (Fast) / File (Durable)</text>
+
+                <path d="M460 88 L482 88" stroke="#c2410c" stroke-width="1.8"/>
+
+                <rect x="484" y="67" width="112" height="42" rx="5" fill="#fed7aa" stroke="#9a3412"/>
+                <text x="540" y="85" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7c2d12">Flume SINK</text>
+                <text x="540" y="99" text-anchor="middle" font-size="8" fill="#334155">Batch Flush Writer</text>
+
+                <path d="M596 88 L618 88" stroke="#c2410c" stroke-width="1.8"/>
+
+                <rect x="620" y="67" width="104" height="42" rx="6" fill="#0f172a" stroke="#c2410c"/>
+                <text x="672" y="92" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fdba74">HDFS / HBase</text>
+
+                <!-- Bottom Track: Sqoop -->
+                <rect x="20" y="130" width="720" height="74" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="34" y="147" font-size="10" font-weight="800" fill="#1e3a8a">APACHE SQOOP (&ldquo;SQL-to-Hadoop&rdquo; Bidirectional Structured Bulk Transfer)</text>
+
+                <rect x="34" y="155" width="130" height="38" rx="5" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="99" y="172" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">RDBMS (MySQL/Oracle)</text>
+                <text x="99" y="185" text-anchor="middle" font-size="8.5" fill="#475569">JDBC Connection</text>
+
+                <path d="M164 174 L194 174" stroke="#1d4ed8" stroke-width="1.8"/>
+
+                <rect x="196" y="153" width="144" height="42" rx="5" fill="#dbeafe" stroke="#1d4ed8"/>
+                <text x="268" y="171" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">Inspect Metadata</text>
+                <text x="268" y="185" text-anchor="middle" font-size="8" fill="#334155">Find Min..Max PK Split</text>
+
+                <path d="M340 174 L370 174" stroke="#1d4ed8" stroke-width="1.8"/>
+
+                <rect x="372" y="153" width="218" height="42" rx="5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="481" y="171" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">Parallel Map-Only Tasks (No Reducer!)</text>
+                <text x="481" y="185" text-anchor="middle" font-size="8" fill="#475569">Map 1 &bull; Map 2 &bull; Map 3 &bull; Map 4 (JDBC Shards)</text>
+
+                <path d="M590 174 L618 174" stroke="#1d4ed8" stroke-width="1.8"/>
+
+                <rect x="620" y="153" width="104" height="42" rx="6" fill="#0f172a" stroke="#1d4ed8"/>
+                <text x="672" y="171" text-anchor="middle" font-size="10" font-weight="800" fill="#93c5fd">HDFS / Hive</text>
+                <text x="672" y="185" text-anchor="middle" font-size="8" fill="#e2e8f0">(&harr; Reverse Export)</text>
+              </svg>
+              <div class="diagram-caption">Flume pushes event-driven streaming feeds continuously; Sqoop pulls or exports structured relational rows in parallel Map-only shards!</div>
+            </div>
+
+            <h3>2. Side-by-Side Comparison: Apache Flume vs. Apache Sqoop</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Feature</th><th>Apache Flume</th><th>Apache Sqoop</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Primary Data Type</strong></td><td>Unstructured / Semi-structured streaming events (logs, JSON, clickstreams)</td><td>Strictly structured relational tables inside RDBMS (MySQL, Oracle, MariaDB)</td></tr>
+                  <tr><td><strong>Execution Model</strong></td><td><strong>Event-Driven Streaming Agents</strong> (<code>Source &rarr; Channel &rarr; Sink</code>)</td><td><strong>Batch / Bulk Transfer</strong> launching parallel <strong>Map-only jobs</strong> (zero Reducers!)</td></tr>
+                  <tr><td><strong>Transfer Direction</strong></td><td>Predominantly 1-way push into HDFS / HBase / Kafka</td><td><strong>Bidirectional:</strong> <code>import</code> (SQL &rarr; HDFS/Hive) AND <code>export</code> (HDFS &rarr; SQL)</td></tr>
+                  <tr><td><strong>Durability Mechanism</strong></td><td>Transactional <strong>File Channel</strong> WAL vs fast volatile <strong>Memory Channel</strong></td><td>JDBC split transactions + <code>--incremental append</code> / <code>lastmodified</code> delta jobs</td></tr>
+                  <tr><td><strong>Splitting / Sharding</strong></td><td>Fan-out / fan-in collector tiers with Avro sinks</td><td>Divides numeric Primary Key range (<code>--split-by</code>) evenly across <code>--num-mappers</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E3.2 &mdash; Sqoop Parallel Split Boundaries &amp; Speedup Numerical</summary>
+              <div class="solved-problem"><strong>Given:</strong> A <code>400 MB</code> MariaDB <code>orders</code> table has contiguous integer primary keys <code>id = 1..1,000,000</code>. You run <code>sqoop import --split-by id --num-mappers 4</code>. Each parallel mapper reads via JDBC at <code>25 MB/s</code>. Find each mapper&rsquo;s assigned ID range and total import time!</div>
+              <div class="step">
+                <strong>Step 1 &mdash; Split Range Calculation:</strong> <code>1,000,000 rows / 4 mappers = <strong>250,000 rows per mapper</strong></code>:<br />
+                &bull; Map 1: <code>1 &le; id &lt; 250,001</code> &nbsp;|&nbsp; Map 2: <code>250,001 &le; id &lt; 500,001</code> &nbsp;|&nbsp; Map 3: <code>500,001 &le; id &lt; 750,001</code> &nbsp;|&nbsp; Map 4: <code>750,001 &le; id &le; 1,000,000</code>.<br />
+                <strong>Step 2 &mdash; Parallel Transfer Duration:</strong> Aggregate throughput = <code>4 mappers &times; 25 MB/s = 100 MB/s</code> &rarr; <code>400 MB / 100 MB/s = <strong>4 seconds</strong></code> (vs. <code>16 s</code> serial)!
+              </div>
+              <div class="final-ans">
+                <div>Answer: 250,000 rows per mapper | Parallel import finishes in 4 seconds (4&times; speedup)!</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: SMALL-FILES PROBLEM & HADOOP ARCHIVES (HAR)
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: The Small-Files Problem &amp; Hadoop Archives (HAR)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Hadoop Archives</span>
+              </div>
+            </div>
+
+            <h3>1. Why Millions of Small Files Poison HDFS</h3>
+            <p>
+              Suppose an IoT fleet dumps <code>2,000,000</code> tiny <code>1 KB</code> JSON files natively into HDFS. Even though total user data is barely <code>2 GB</code>, <strong>every single file</strong> consumes a separate NameNode namespace entry (<code>~150 bytes</code>) AND a separate block object (<code>~150 bytes</code>) = <strong><code>~300 bytes</code> of NameNode RAM per tiny file!</strong> Worse, reading them later in MapReduce spawns <code>2,000,000</code> separate slow Map tasks!
+            </p>
+
+            <h3>2. How Hadoop Archives (HAR) Fix It</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Hadoop Archives (<code>hadoop archive</code>) Mechanics</span>
+              <span class="step-line">&bull; <strong>What HAR Is:</strong> A MapReduce-powered packing utility (<code>hadoop archive -archiveName logs.har -p /src /dest</code>) that bundles millions of tiny files cleanly into large multi-block <strong><code>part-0</code>, <code>part-1</code>, &hellip;</strong> containers alongside lightweight <strong><code>_index</code></strong> and <strong><code>_masterindex</code></strong> lookup files.</span>
+              <span class="step-line">&bull; <strong>Transparent URI Access:</strong> Applications keep reading individual files via <code>har:///dest/logs.har/sensor_99.json</code> while NameNode sees ONLY a handful of large files in RAM!</span>
+              <span class="step-line">&bull; <strong>Important Exam Caveats:</strong> (1) HAR archives are <strong>immutable</strong> (cannot append new small files without rebuilding); (2) Reading uses two extra index hops (<code>_masterindex &rarr; _index &rarr; part</code>), making reads slightly slower than direct uncompressed SequenceFiles/Parquet; (3) HAR <strong>does NOT compress files automatically</strong>.</span>
+            </div>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E3.3 &mdash; NameNode RAM Overhead Before vs. After HAR Archiving</summary>
+              <div class="solved-problem"><strong>Given:</strong> A collection holds <code>2,000,000</code> tiny <code>1 KB</code> JSON logs (<code>2 GB = 2,000 MB</code> total data). Assume each HDFS file costs <code>~150 B</code> and each block costs <code>~150 B</code> in NameNode RAM (<code>300 B</code> per 1-block file). Compare NameNode RAM used natively vs. inside a HAR archive (<code>128 MB</code> HDFS blocks &rarr; <code>ceil(2,000 / 128) = 16</code> part blocks across <code>4</code> total files: dir + <code>_masterindex</code> + <code>_index</code> + <code>part-0</code>).</div>
+              <div class="step">
+                <strong>Before HAR (Native Small Files):</strong> <code>2,000,000 files &times; 300 B = 600,000,000 B = <strong>600 MB of NameNode RAM</strong></code> just to track 2 GB of disk!<br />
+                <strong>After HAR Archiving:</strong> <code>(4 files &times; 150 B) + (18 blocks &times; 150 B) = 600 + 2,700 = <strong>3,300 B (~3.3 KB) of NameNode RAM</strong></code>!
+              </div>
+              <div class="final-ans">
+                <div>Answer: NameNode RAM drops from 600 MB down to ~3.3 KB (&gt; 180,000&times; memory reduction)!</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: VERIFIED CLI REFERENCE & UNIT 3 CHEAT SHEET
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: Essential Hadoop, Flume, Sqoop &amp; HAR Commands + Cheat Sheet</span>
+              <div class="title-meta">
+                <span class="marks-note">Exam &amp; Practical Reference</span>
+              </div>
+            </div>
+
+            <div class="code-wrap">
+              <div class="code-head">
+                <span>irbd_u3_commands.sh &mdash; Standard HDFS, Sqoop, Flume &amp; HAR Syntax</span>
+                <button type="button" class="btn" data-copy-code="u3CliRef" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Commands</button>
+              </div>
+              <pre id="u3CliRef"># 1. Essential HDFS Shell Operations
+hdfs dfs -mkdir -p /user/it/logs
+hdfs dfs -put local_events.json /user/it/logs/       # Upload local file -> HDFS
+hdfs dfs -get /user/it/logs/local_events.json .      # Download HDFS -> local
+hdfs dfs -ls -h /user/it/logs/                       # List files + RF + sizes
+hdfs fsck /user/it/logs/local_events.json -files -blocks -locations
+
+# 2. Apache Sqoop Bulk Parallel RDBMS Import & Export
+sqoop import \
+  --connect jdbc:mysql://db-host:3306/retail_db \
+  --username student --password-file /user/it/.dbpass \
+  --table orders --split-by id --num-mappers 4 \
+  --target-dir /user/it/orders_raw --as-parquetfile
+
+sqoop export \
+  --connect jdbc:mysql://db-host:3306/retail_db \
+  --table daily_summary --export-dir /user/it/gold_summary
+
+# 3. Hadoop Archive (Fix Small Files)
+hadoop archive -archiveName oct_logs.har -p /user/it/tiny_logs /user/it/archives
+hdfs dfs -ls har:///user/it/archives/oct_logs.har/
+
+# 4. Apache Flume Minimal Agent Config (flume.conf)
+# a1.sources = r1    | r1.type = netcat (port 44444)
+# a1.channels = c1   | c1.type = file   (durable disk WAL)
+# a1.sinks = k1      | k1.type = hdfs   (hdfs.path = /user/it/flume/%Y-%m-%d)
+# a1.sources.r1.channels = c1
+# a1.sinks.k1.channel = c1</pre>
+            </div>
+
+            <h3>Rapid-Fire Unit 3 Cheat Sheet</h3>
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>1. Hadoop History &amp; Core</h4>
+                <p>Nutch (2002) &rarr; Google GFS (2003) &amp; MapReduce (2004) &rarr; Cutting @ Yahoo! (2006) &rarr; 1.x (64MB, SPOF) &rarr; 2.x (128MB, YARN, HA, Federation) &rarr; 3.x (Erasure Coding).</p>
+              </div>
+              <div class="cheat-card">
+                <h4>2. NameNode vs. DataNode</h4>
+                <p><strong>NameNode:</strong> Metadata only in RAM (FsImage + EditLog); NEVER holds file bytes!<br /><strong>Secondary NN:</strong> Checkpointing merger ONLY (NOT failover!).<br /><strong>DataNode:</strong> Holds <code>128 MB</code> blocks + CRC32, sends <code>3s</code> Heartbeats + <code>6h</code> BlockReports.</p>
+              </div>
+              <div class="cheat-card">
+                <h4>3. Federation &amp; Rack Rule</h4>
+                <p><strong>Federation:</strong> Multiple independent NameNodes/Namespaces sharing all DataNode Block Pools.<br /><strong>Rack Rule:</strong> Copy 1 Local Node &bull; Copy 2 Remote Rack &bull; Copy 3 Different Node on Same Remote Rack.</p>
+              </div>
+              <div class="cheat-card">
+                <h4>4. HDFS Read &amp; Write Flow</h4>
+                <p><strong>Write:</strong> <code>64 KB</code> packet pipeline Client &rarr; DN1 &rarr; DN2 &rarr; DN3; Reverse ACKQueue; <code>close()</code>.<br /><strong>Read:</strong> NameNode sorts DNs by network distance; Client reads directly + checks CRC32.</p>
+              </div>
+              <div class="cheat-card">
+                <h4>5. Flume vs. Sqoop</h4>
+                <p><strong>Flume:</strong> Streaming event agent (<code>Source &rarr; Memory/File Channel &rarr; Sink</code>) for unstructured logs.<br /><strong>Sqoop:</strong> Parallel Map-only JDBC batch import/export splitting RDBMS primary keys.</p>
+              </div>
+              <div class="cheat-card">
+                <h4>6. HAR &amp; Small Files</h4>
+                <p>Small files burn <code>~300 B</code> NameNode RAM each. <code>hadoop archive</code> packs them into immutable <code>part-N</code> + <code>_index</code>/<code>_masterindex</code> accessed via <code>har:///</code>.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: GUIDED PRACTICE PROBLEMS
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Guided Practice Problems (Solve Before Revealing!)</span>
+              <div class="title-meta">
+                <span class="marks-note">5 Step-by-Step Drills</span>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P1 (Block Count, Tail Size &amp; RF = 3 Disk Space):</strong> A <code>700 MB</code> Parquet dataset is uploaded into HDFS (<code>128 MB</code> block size, default <code>RF = 3</code>). How many logical blocks are created, what is the exact size of the last block, and how much total physical disk across the cluster does it occupy?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p1-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p1-ans">
+                &bull; Logical blocks = <code>ceil(700 / 128) = <strong>6 blocks</strong></code> (5 full blocks of <code>128 MB</code> = <code>640 MB</code>, plus Block 6 = <code>700 &minus; 640 = <strong>60 MB</strong></code>).<br />
+                &bull; Block 6 uses only <code>60 MB</code> (no wasted padding!).<br />
+                &bull; Physical disk with <code>RF = 3</code> = <code>700 MB &times; 3 = <strong>2,100 MB</strong></code> across <code>18</code> block replicas.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P2 (NameNode RAM Exhaustion Drill):</strong> Storing <code>5,000,000</code> tiny <code>2 KB</code> sensor alerts natively in HDFS (1 file + 1 block = <code>~300 B</code> RAM each) consumes how many <strong>Megabytes (<code>10^6 B</code>)</strong> of NameNode RAM just for metadata, versus how many GB of actual sensor data on disk (<code>RF = 1</code>)?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p2-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p2-ans">
+                &bull; NameNode RAM burned = <code>5,000,000 &times; 300 B = 1,500,000,000 B = <strong>1,500 MB (1.5 GB) RAM</strong></code>!<br />
+                &bull; Actual raw user data = <code>5,000,000 &times; 2,000 B = <strong>10 GB</strong></code>&mdash;meaning NameNode RAM wastes 15% of the entire dataset&rsquo;s byte volume in RAM! That proves why HAR / compaction is mandatory.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P3 (Erasure Coding RS(6,3) Savings):</strong> Switching a <code>200 TB</code> historical cold archive from default <code>RF = 3</code> replication to Hadoop 3.x Erasure Coding <code>RS(6,3)</code> cuts physical disk usage from what TB down to what TB (and by what percentage)?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p3-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p3-ans">
+                &bull; <code>RF = 3</code>: <code>200 TB &times; 3 = <strong>600 TB</strong></code>.<br />
+                &bull; <code>RS(6,3)</code> multiplier = <code>(6+3)/6 = 1.5&times;</code> &rarr; <code>200 TB &times; 1.5 = <strong>300 TB</strong></code>.<br />
+                &bull; Physical disk saved = <code>600 &minus; 300 = 300 TB</code> = <strong><code>50%</code> physical capacity reduction</strong>!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P4 (Secondary NameNode Myth &amp; Flume Channel Durability):</strong> A junior admin configures Flume with a <strong>Memory Channel</strong> and tells management &ldquo;we also have a Secondary NameNode, so a NameNode power outage loses zero files and zero uptime.&rdquo; Spot BOTH technical errors!</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p4-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p4-ans">
+                &bull; <strong>Error 1 (Flume Memory Channel):</strong> Events buffered inside Memory Channel vanish if the Flume JVM crashes before flushing to HDFS! Use a <strong>File Channel</strong> (disk WAL) for durability.<br />
+                &bull; <strong>Error 2 (Secondary NameNode):</strong> Secondary NN is strictly a periodic <strong>Checkpointing</strong> helper (<code>FsImage + EditLog</code>), NOT a hot Active/Standby failover server! You must configure Hadoop 2.x+ HA (Active/Standby + QJM + ZooKeeper) for zero-downtime failover.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P5 (HDFS Federation Failure Isolation):</strong> Under HDFS Federation with <code>NN1 (/payments)</code> and <code>NN2 (/clicklogs)</code>, if runaway scripts create 50M tiny files under <code>/clicklogs</code> crashing <code>NN2</code>&rsquo;s JVM heap, what happens to <code>/payments</code> queries on <code>NN1</code> and the shared DataNodes?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p5-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p5-ans">
+                <code>/payments</code> on <strong><code>NN1</code> keeps running completely unaffected!</strong> Because namespaces and Block Pools are isolated across independent NameNodes, exhausting <code>NN2</code>&rsquo;s metadata RAM cannot corrupt or stall <code>NN1</code>&rsquo;s operations over the shared DataNode pool.
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: 10-MARK UNIVERSITY EXAM QUESTION BANK
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: 10-Mark University Exam Question Bank (Structured Scaffolds)</span>
+              <div class="title-meta">
+                <span class="marks-note">14 Model Scaffolds</span>
+              </div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Explain the History of Apache Hadoop from Nutch and Google GFS/MapReduce through Hadoop 1.x, 2.x, and 3.x.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Kitchen/Hadoop elephant origin &amp; Nutch problem (2M); Full milestone table (2002 Nutch &rarr; 2003 GFS &rarr; 2004 MapReduce &rarr; 2006 Yahoo! &rarr; 2.x YARN/HA/Federation &rarr; 3.x Erasure Coding) (5M); Summary of Hadoop&rsquo;s 4 core modules (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M): State and explain the six primary Design Goals of HDFS (Hardware Failures, Streaming, Large Sets, WORM Coherency, Data Locality, Portability).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Define HDFS role vs POSIX filesystems (2M); Explain each of the 6 official Apache HDFS design goals with concrete numbers (<code>128 MB</code>, <code>RF=3</code>, WORM rationale) (6M); Why tiny random updates aren&rsquo;t supported (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Draw and explain the HDFS Master-Worker Architecture detailing NameNode (FsImage/EditLog), DataNodes, and the true role of Secondary NameNode.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 3.1A</strong> cleanly (3M); Explain NameNode RAM tree + FsImage/EditLog persistence + DataNode local blocks/CRC32/Heartbeats (<code>3s</code>) + BlockReports (<code>6h</code>) (5M); Clarify Secondary NN Checkpointing trap vs Hadoop 2.x Active/Standby HA (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M): What is HDFS Federation? Explain why Single NameNode RAM hits a scaling wall and how Multiple Namespaces + Block Pools solve it.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Single JVM Heap metadata ceiling problem (2M); Draw <strong>Fig 3.1B Federation Architecture</strong> (<code>NN1..NN3</code> + <code>BP1..BP3</code> on Shared DataNodes) (4M); Explain Namespace vs Block Pool isolation, zero cross-NN coordination, and workload resilience (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Why does HDFS use a huge 128 MB block size instead of a 4 KB OS block size? Explain with numerical RAM &amp; disk-seek reasoning.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Disk seek latency vs sequential read amortization (~1% target seek overhead) (4M); NameNode RAM footprint (<code>~150 B</code> per block: 4 KB blocks would explode RAM 32,000&times;!) (4M); Clarification that partial tail blocks (<code>88 MB</code>) do NOT waste empty disk (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Draw and trace the step-by-step HDFS File WRITE Data Flow including Packet Queues, Pipelined Replication, AckQueue, and failure handling.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 3.2A</strong> (Client &harr; NameNode control; Client &rarr; DN1 &rarr; DN2 &rarr; DN3 stream + reverse ACK) (4M); Trace all 6 numbered write steps (<code>create()</code>, <code>64 KB</code> packets, <code>DataQueue</code>/<code>AckQueue</code>, pipeline recovery, <code>close()</code>) (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Draw and trace the HDFS File READ Data Flow alongside the Default 3-Replica Rack Awareness Placement Policy.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Explain 3-Replica placement policy (Local Node + Remote Rack + 2nd Node on Remote Rack) &amp; why cross-rack hops matter (4M); Draw <strong>Fig 3.2B</strong> + walk all 5 Read steps (NameNode distance sort, direct DataNode streaming, CRC32 error failover) (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M &mdash; Numerical): Split a 600 MB file into 128 MB HDFS blocks (<code>RF=3</code>), AND contrast 100 TB storage under <code>RF=3</code> vs. <code>RS(6,3)</code> Erasure Coding.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Re-work <code>E3.1</code> showing <code>ceil(600/128)=5</code> blocks (<code>4&times;128 + 88 MB</code> tail, zero disk waste), <code>1,800 MB</code> total physical footprint (5M); compute <code>300 TB</code> (<code>RF=3</code>) vs <code>150 TB</code> (<code>RS(6,3)</code> = <code>1.5&times;</code>), saving <code>50%</code> (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): Explain Apache Flume Architecture (Source, Channel, Sink), Topologies, and Memory vs. File Channel durability guarantees.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Role in streaming unstructured logs + <strong>Fig 3.3 Top Track</strong> SVG (3M); Detail Sources (NetCat, Exec, Avro, Syslog), Channels (Memory volatile vs File durable WAL), Sinks (HDFS, HBase, tiering) (5M); End-to-end transactional delivery guarantee &amp; config snippet (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Explain Apache Sqoop Architecture. Trace parallel Map-only Import (<code>RDBMS &rarr; HDFS</code>), <code>--split-by</code>, Incremental Imports, and Export.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Purpose &amp; <strong>Fig 3.3 Bottom Track</strong> (3M); Why Sqoop uses <strong>Map-only</strong> tasks (no Reducers) + <code>--split-by</code> numeric PK partitioning + <code>E3.2</code> numerical (4M); Explain <code>--incremental append/lastmodified</code> and reverse <code>sqoop export</code> (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Compare Apache Flume vs. Apache Sqoop across at least 6 architectural and operational dimensions with a real combined scenario.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Core distinction (Streaming Event Pipeline vs Bulk Relational Transfer) (2M); Complete 5-row comparison table (Data Type, Execution, Direction, Channel vs Split durability, Sharding) (5M); Joint e-commerce scenario (Sqoop pulls SQL <code>orders/users</code> nightly while Flume streams live Apache/Nginx click logs) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M): Explain the &ldquo;Small-Files Problem&rdquo; in HDFS and how Hadoop Archives (HAR) solve it (with internal structure &amp; trade-offs).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Quantify <code>~300 B</code> NameNode RAM drain per tiny file + slow Map startup overhead (3M); Explain <code>hadoop archive</code> building <code>part-N</code> blocks + <code>_index</code> + <code>_masterindex</code> and <code>har:///</code> URI reading (4M); Cite <code>E3.3</code> (<code>600 MB &rarr; 3.3 KB</code> RAM) + 3 trade-offs (immutable, 2 index hops, no auto-compression) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Explain HDFS Heartbeat monitoring (<code>3s</code> interval, <code>630s</code> Dead threshold), BlockReports, and Automatic Re-Replication self-healing.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Heartbeats (<code>3s</code>) vs BlockReports (<code>6h</code>) contrast (4M); Exact timeout formula (<code>2&times;300s recheck + 10&times;3s = 630s</code> ~10.5 min) so transient GC pauses don&rsquo;t trigger fake storms (3M); NameNode scheduling background re-replication from healthy replicas back to <code>RF=3</code> (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M &mdash; Design Case): Design an HDFS Storage &amp; Ingestion Pipeline for a bank collecting daily RDBMS account snapshots plus 24/7 ATMs &amp; tiny daily PDF receipts.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Sqoop parallel Map-only import for SQL accounts (2.5M); Flume with durable <strong>File Channel</strong> streaming 24/7 ATM syslogs into HDFS (2.5M); <strong>HAR / Parquet</strong> compacting millions of daily PDF receipts under separate <strong>Federated NameNode</strong> namespace (<code>/receipts</code>) with <code>RF=3</code> rack awareness (5M).</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: COMPREHENSIVE UNIT 3 QUIZ (BEHIND START BUTTON)
+               ============================================================== -->
+          <section class="quiz-card" id="part-9">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 9: Unit 3 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 conceptual MCQs + 8 verified numericals = 33 questions (hidden until clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-unit-3">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:56ch; margin:0 auto 1rem;">
+                Test yourself across every Unit 3 concept: Hadoop History, HDFS Goals &amp; WORM, NameNode/FsImage/EditLog &amp; Secondary NN Trap, DataNodes &amp; Federation, Pipelined Write &amp; Proximity Read, Rack Awareness, Flume Channels vs. Sqoop Map-Only Imports, and Small-Files HAR Archiving.
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 3 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
+  <script src="../../assets/js/unit-quiz.js"></script>
+  <script src="assets/unit3-interactive.js"></script>
+  <script defer src="../../assets/data/search-index.js"></script>
+  <script src="../../assets/data/formula-sheets.js"></script>
+  <script src="../../assets/data/syllabus-data.js"></script>
+  <script src="../../assets/js/site-tools.js"></script>
+  <script src="../../assets/js/annotate.js"></script>
+</body>
+</html>

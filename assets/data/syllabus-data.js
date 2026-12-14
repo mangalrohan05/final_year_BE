@@ -168,7 +168,7 @@ window.SITE_SYLLABUS_DATA = {
       {
         id: "u3",
         code: "U3",
-        url: "subjects/irbd/syllabus.html#syl-u3",
+        url: "subjects/irbd/unit-3.html",
         text: "3. Big Data Storage \u2013 Introduction to Apache Hadoop, History of Hadoop. Hadoop Distributed File System (HDFS), Architecture and Goals. Namenodes and Datanodes. Federation. Storing and Retrieving Data. Hadoop Data flow, Data Ingest with Flume and Sqoop. Hadoop Archives."
       },
       {
