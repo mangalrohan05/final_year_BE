@@ -595,6 +595,124 @@
       ],
       ans: 1,
       exp: "Versioned Sequelize migrations apply deterministic, peer-reviewed schema transitions (`up`/`down` tracked in `SequelizeMeta`) instead of destructive drops or unsafe live auto-altering."
+    },
+    /* --- Topic 6: React — Rendering, Hooks, State & Performance --- */
+    {
+      type: "mcq",
+      q: "46. [Topic 6] During a React commit cycle, what is the exact execution order of DOM updates, `useLayoutEffect`, browser paint, and `useEffect`?",
+      hint: "Separate synchronous pre-paint DOM measurement from non-blocking post-paint side effects.",
+      options: [
+        "useEffect runs before DOM commit; useLayoutEffect runs asynchronously 100ms after paint",
+        "Fiber computes diffs (Render) -> React mutates real DOM (Commit) -> useLayoutEffect runs synchronously BEFORE paint -> Browser Paints pixels -> useEffect runs asynchronously AFTER paint",
+        "Browser Paints before Fiber diffs Virtual DOM elements",
+        "useLayoutEffect and useEffect only run inside StrictMode production builds"
+      ],
+      ans: 1,
+      exp: "React commits DOM patches first, runs useLayoutEffect synchronously before paint (good only for layout measurements), lets the browser paint, then fires useEffect without blocking the frame."
+    },
+    {
+      type: "mcq",
+      q: "47. [Topic 6] A parent component updates an unrelated counter state. Inside Parent sits `<MemoChild onClick={() => log('hi')} />` wrapped with React.memo. Why does MemoChild still re-render?",
+      hint: "Check shallow reference equality across every parent render.",
+      options: [
+        "React.memo only memoizes class components",
+        "Parent creates a new arrow function object on every render, so `Object.is(prevProps.onClick, nextProps.onClick)` is false and React.memo misses unless stabilized with `useCallback`",
+        "useState triggers useEffect loops across sibling contexts automatically",
+        "Virtual DOM always clears every child DOM node from scratch on click"
+      ],
+      ans: 1,
+      exp: "React.memo performs shallow reference equality on props; inline arrows and object literals create fresh references on every parent render, bypassing memoization."
+    },
+    {
+      type: "mcq",
+      q: "48. [Topic 6] You push an item onto a React state array: `items.push(newItem); setItems(items);`. Why does the UI completely fail to update?",
+      hint: "How does React decide whether setState actually supplied a new state?",
+      options: [
+        "Arrays cannot be stored inside useState",
+        "Mutating in-place reuses the identical array pointer, so React's `Object.is(prev, next)` check returns true and bails out without re-rendering; pass `[...items, newItem]` instead",
+        "push() runs inside the Commit phase after useEffect",
+        "React requires a SQL transaction to update arrays"
+      ],
+      ans: 1,
+      exp: "React relies on shallow reference comparison (`Object.is`). Mutating the existing array/object keeps the same reference, so always return a new shallow copy."
+    },
+    {
+      type: "mcq",
+      q: "49. [Topic 6] Inside one click handler (`count === 0`), you call `setCount(count + 1); setCount(count + 1);` twice, vs. calling `setCount(c => c + 1)` twice. What happens?",
+      hint: "Contrast closed-over snapshot values under batching with updater queue callbacks.",
+      options: [
+        "Both produce 2 cleanly in React 18",
+        "The first batches both calls using stale `count = 0` resulting in 1; the updater callback `c => c + 1` receives the latest queued value so count becomes 2",
+        "React throws an Error on two consecutive setCount calls",
+        "The updater callback `c => c + 1` causes an infinite re-render loop"
+      ],
+      ans: 1,
+      exp: "State snapshots stay fixed per render pass (`0 + 1` twice still writes `1`). Updater functions `c => c + 1` chain against the queued pending state safely."
+    },
+    {
+      type: "mcq",
+      q: "50. [Topic 6] Why does React crash or corrupt component state if you place `const [x, setX] = useState(0)` inside an `if (isLoggedIn)` branch?",
+      hint: "Think about how React matches hook state slots across consecutive renders.",
+      options: [
+        "JavaScript forbids calling functions inside if blocks",
+        "React stores hooks per Fiber node as a call-order linked list; skipping a hook shifts every subsequent hook's slot index and mixes up state pointers",
+        "useState inside an if block executes SQL queries automatically",
+        "if statements disable browser DOM event bubbling"
+      ],
+      ans: 1,
+      exp: "Hook calls are matched strictly by call index across renders on the Fiber node, never by variable name — enforcing the Rules of Hooks (top-level only)."
+    },
+    {
+      type: "mcq",
+      q: "51. [Topic 6] In `<input>`-bearing dynamic rows that users reorder, filter, or delete from the top, why should you AVOID `key={index}`?",
+      hint: "Trace which item React associates with key `0` after row 0 is deleted.",
+      options: [
+        "Numbers are forbidden as JSX keys",
+        "When rows reorder or delete, array index 0 shifts onto a different item, causing React to reuse stale DOM input text / local component state on the wrong record; always use stable unique IDs",
+        "key={index} forces `React.lazy` to reload chunks on every keystroke",
+        "key props are only needed for CSS styling"
+      ],
+      ans: 1,
+      exp: "React binds Fiber instances & DOM element state to `key`. Shifting array indexes tricks React into preserving old UI state on newly shifted items."
+    },
+    {
+      type: "mcq",
+      q: "52. [Topic 6] How do you eliminate stale out-of-order search API overwrites AND memory-leak warnings when dependencies change rapidly inside `useEffect`?",
+      hint: "Cancel the in-flight request inside useEffect's cleanup return function.",
+      options: [
+        "Pass an empty dependency array `[]` for all search terms",
+        "Attach an `AbortController` signal to `fetch` and call `controller.abort()` (plus `clearTimeout` if debounced) inside the `useEffect` cleanup function",
+        "Use `useLayoutEffect` instead of `useEffect` without any cleanup",
+        "Call `useState` inside a `setTimeout` callback conditionally"
+      ],
+      ans: 1,
+      exp: "Returning a cleanup function runs before the next effect execution and on unmount — aborting older in-flight network requests guarantees fresh query alignment."
+    },
+    {
+      type: "mcq",
+      q: "53. [Topic 6] Which approach is cleaner and avoids extra wasted renders when deriving filtered/sorted items from `items` and `minPrice` state?",
+      hint: "Spot the unnecessary double-render caused by syncing derived state in useEffect.",
+      options: [
+        "Maintain a second `useState(filtered)` + `useEffect` that updates it whenever `items` changes",
+        "Compute `const visible = useMemo(() => items.filter(...), [items, minPrice])` directly during render (no redundant state or sync effect needed)",
+        "Write filtered arrays into `window.localStorage` every render",
+        "Trigger two consecutive `setItems` calls inside `useLayoutEffect`"
+      ],
+      ans: 1,
+      exp: "Storing derivable values in separate state synced via `useEffect` causes double renders and stale frames; compute derived state cleanly inline during render (with `useMemo` if heavy)."
+    },
+    {
+      type: "mcq",
+      q: "54. [Topic 6] Which state and performance strategy best keeps a complex React fintech dashboard responsive at scale?",
+      hint: "Pair Context caveat handling with selector stores, server cache, code splitting, and table virtualization.",
+      options: [
+        "Store 100k table rows, API caches, and keystrokes together in one un-memoized top-level Context Provider",
+        "Keep local state local, split fast state out of Context (or use Zustand/RTK selectors + TanStack Query for server cache), lazy-load routes (`React.lazy`), and virtualize large lists (`react-window`)",
+        "Wrap every single HTML `<span>` tag in `useMemo` and `React.memo`",
+        "Disable React list `key` props so Reconciliation skips array diffing"
+      ],
+      ans: 1,
+      exp: "Scoped state, selector-based stores or TanStack Query (avoiding Context re-render storms), route code-splitting, and windowing/virtualization keep both bundle size and frame times tiny."
     }
   ];
 

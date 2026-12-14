@@ -89,7 +89,12 @@
         <li><a class="nav-link" href="#t5-locks" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Row Locks, Optimistic CAS &amp; Deadlocks</a></li>
         <li><a class="nav-link" href="#t5-sequelize" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Sequelize ORM, Managed Tx &amp; Migrations</a></li>
         <li><a class="nav-link" href="#t5-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 5 Q&amp;A &amp; Self-Check</a></li>
-        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (45 Qs)</a></li>
+        <li><a class="nav-link" href="#topic-6">6. React: Rendering, Hooks &amp; Perf</a></li>
+        <li><a class="nav-link" href="#t6-render" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Fiber, Reconciliation &amp; Re-Renders</a></li>
+        <li><a class="nav-link" href="#t6-hooks" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Hooks Mechanics &amp; Stale Traps</a></li>
+        <li><a class="nav-link" href="#t6-perf" style="padding-left:1.1rem; font-size:0.79rem;">&bull; State Architecture &amp; Performance</a></li>
+        <li><a class="nav-link" href="#t6-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 6 Q&amp;A &amp; Self-Check</a></li>
+        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (54 Qs)</a></li>
       </ul>
     </aside>
 
@@ -136,7 +141,11 @@
               <a class="jump-chip" href="#t5-isolation">Isolation &amp; MVCC</a>
               <a class="jump-chip" href="#t5-locks">Locks &amp; Deadlocks</a>
               <a class="jump-chip" href="#t5-sequelize">Sequelize &amp; Migrations</a>
-              <a class="jump-chip" href="#quiz-sec">Quiz (45 Qs)</a>
+              <a class="jump-chip" href="#topic-6">Topic 6: React Internals</a>
+              <a class="jump-chip" href="#t6-render">Fiber &amp; Keys</a>
+              <a class="jump-chip" href="#t6-hooks">Hooks &amp; Effects</a>
+              <a class="jump-chip" href="#t6-perf">State &amp; Memo</a>
+              <a class="jump-chip" href="#quiz-sec">Quiz (54 Qs)</a>
             </div>
           </div>
 
@@ -152,7 +161,7 @@
             <div style="margin-bottom:0.95rem;">
               <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
                 <span>Roadmap Completion Progress</span>
-                <span id="prepProgressLabel">0 / 5 Topics Mastered</span>
+                <span id="prepProgressLabel">0 / 6 Topics Mastered</span>
               </div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prepProgressBar"></div></div>
             </div>
@@ -170,8 +179,8 @@
                   <tr><td><strong>3</strong></td><td><a class="unit-link" href="#topic-3">Node.js &amp; Express Internals</a></td><td>Event Loop, Promises, Middleware</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>4</strong></td><td><a class="unit-link" href="#topic-4">Databases &amp; SQL: Schema, Normalization, Indexes &amp; Joins</a></td><td>MariaDB, MySQL, Schema Design</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>5</strong></td><td><a class="unit-link" href="#topic-5">Transactions, ACID, Isolation Levels &amp; ORMs</a></td><td>Sequelize ORM, Migrations, Locks</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
-                  <tr><td><strong>6</strong></td><td>React: Rendering, Hooks, State &amp; Performance</td><td>React.js, Fiber, Rendering</td><td><span class="status-chip">Next</span></td></tr>
-                  <tr><td><strong>7</strong></td><td>Java &amp; OOP: Pillars, SOLID, Collections, JVM &amp; Threads</td><td>Java OOP, Core Collections, GC</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>6</strong></td><td><a class="unit-link" href="#topic-6">React: Rendering, Hooks, State &amp; Performance</a></td><td>React.js, Fiber, Rendering</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
+                  <tr><td><strong>7</strong></td><td>Java &amp; OOP: Pillars, SOLID, Collections, JVM &amp; Threads</td><td>Java OOP, Core Collections, GC</td><td><span class="status-chip">Next</span></td></tr>
                   <tr><td><strong>8</strong></td><td>Design Patterns &amp; System Design Basics</td><td>Singleton, Strategy, Caching, Scaling</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>9</strong></td><td>DSA: Core Patterns &amp; Complexity</td><td>Sliding Window, Trees, Graphs, DP</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>10</strong></td><td>Deployment, CI/CD, Git &amp; Linux</td><td>Hostinger, Vercel, Render, Git, CLI</td><td><span class="status-chip">Queued</span></td></tr>
@@ -1778,14 +1787,274 @@ module.exports = {
           </article>
 
           <!-- ==============================================================
+               TOPIC 6: REACT — RENDERING, HOOKS, STATE & PERFORMANCE
+               ============================================================== -->
+          <article class="topic" id="topic-6">
+            <div class="topic-title">
+              <span>Topic 6: React &mdash; Rendering, Fiber, Hooks, State &amp; Performance</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="t6" /> Mark Done</label>
+                <span class="unit-badge">Virtual DOM &bull; Fiber &bull; Hooks &bull; Memoization</span>
+              </div>
+            </div>
+
+            <div class="solved-card" id="t6-render">
+              <div class="solved-head">
+                <span>1. Declarative UI, Virtual DOM, Fiber &amp; Why Components Re-Render</span>
+                <span class="solved-badge">Frontend Architecture</span>
+              </div>
+              <p style="margin:0 0 0.55rem; font-size:0.93rem;">
+                React models interfaces as <strong><code>UI = f(state)</code></strong>: instead of manually mutating DOM nodes everywhere (imperative code that drifts out of sync), you return lightweight immutable JS element objects (the Virtual DOM), and React computes the smallest real DOM patch via <strong>Reconciliation</strong> and the <strong>Fiber</strong> scheduler.
+              </p>
+              <p style="margin:0; font-size:0.91rem; font-weight:700; color:var(--accent);">
+                Interview Line: &ldquo;Rendering happens in two stages: a pure, interruptible Fiber Render phase (diffs elements by type and list <code>key</code>), followed by a synchronous Commit phase where DOM writes apply, <code>useLayoutEffect</code> runs pre-paint, and <code>useEffect</code> runs post-paint.&rdquo;
+              </p>
+            </div>
+
+            <div class="calc-grid">
+              <div class="calc-card">
+                <h4>3 Exact Reasons a Component Re-Renders</h4>
+                <ol style="margin:0.35rem 0 0; padding-left:1.25rem; font-size:0.86rem;">
+                  <li>Its own state changes (<code>useState</code> / <code>useReducer</code>, compared with strict <code>Object.is</code>).</li>
+                  <li><strong>Its Parent Re-Renders!</strong> React re-renders every child inside the parent recursively by default &mdash; even if props didn&rsquo;t change &mdash; unless wrapped in <code>React.memo</code> with matching prop references.</li>
+                  <li>A subscribed Context value changes (<code>useContext(Ctx)</code>).</li>
+                </ol>
+              </div>
+              <div class="calc-card">
+                <h4>Keys, Reconciliation &amp; StrictMode Nuances</h4>
+                <ul style="margin:0.35rem 0 0; padding-left:1.1rem; font-size:0.86rem;">
+                  <li><strong>Why <code>key={index}</code> Breaks Stateful Lists:</strong> React matches old/new children by <code>key</code>. If row 0 is prepended or deleted, index <code>0</code> points to a <em>different</em> data item while reusing old component state &amp; DOM input text! Always use stable database IDs (<code>key={item.id}</code>).</li>
+                  <li><strong>Same Type vs Different Type:</strong> Swapping <code>&lt;Card&gt;</code> &rarr; <code>&lt;Panel&gt;</code> destroys the subtree and state completely; keeping <code>&lt;Card&gt;</code> updates attributes in place.</li>
+                  <li><strong>StrictMode (Dev Only):</strong> Intentionally mounts &rarr; cleans up &rarr; remounts effects once in dev to catch missing timer/listener/<code>AbortController</code> cleanups early.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 id="t6-hooks">2. Hooks Mechanics Under the Hood &amp; Critical Bugs</h3>
+            <p>
+              React has <strong>no magic variable names</strong> inside a component: hooks are stored inside an ordered singly linked list of cells attached to the component&rsquo;s <strong>Fiber node</strong>, matched by call index (call #1 = hook 1, call #2 = hook 2). Calling a hook inside an <code>if</code> condition or loop shifts every downstream index on re-render and corrupts state &mdash; which is why the <strong>Rules of Hooks</strong> forbid conditional or nested hook calls!
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Hook</th><th>Primary Job</th><th>Key Interview Trap &amp; Fix</th></tr></thead>
+                <tbody>
+                  <tr><td><code>useState</code> / <code>useReducer</code></td><td>Trigger re-renders when UI state updates; batch multiple updates (React 18+ batches async/timeouts too)</td><td>Use functional updater <code>setN(c =&gt; c + 1)</code> for rapid updates; lazy init <code>useState(() =&gt; heavy())</code> runs only on mount</td></tr>
+                  <tr><td><code>useEffect(fn, deps)</code></td><td>Synchronize side effects <strong>after</strong> browser paint (HTTP calls, sockets, subscriptions)</td><td>Always return cleanup (<code>AbortController</code> / <code>clearTimeout</code>); missing dependency causes stale closures</td></tr>
+                  <tr><td><code>useLayoutEffect</code></td><td>Runs synchronously <strong>before</strong> browser paint after DOM commit</td><td>Blocks paint! Use solely for DOM measurements (tooltip positioning) to avoid layout flicker</td></tr>
+                  <tr><td><code>useRef(init)</code></td><td>Mutable <code>{ current }</code> box surviving renders with <strong>zero re-render</strong> on write</td><td>Read/write during events/effects for DOM refs, timer IDs, or tracking previous prop values cleanly</td></tr>
+                  <tr><td><code>useMemo</code> / <code>useCallback</code></td><td>Cache computed value (<code>useMemo</code>) or function identity (<code>useCallback</code>)</td><td>Useless without heavy calculation or a <code>React.memo</code> child checking shallow prop reference equality</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ul>
+              <li><strong>Bug 1 &mdash; Mutating State In-Place:</strong> Doing <code>cart.push(item); setCart(cart);</code> passes the <em>identical array pointer</em> &rarr; <code>Object.is(prev, next)</code> returns <code>true</code> &rarr; UI stays frozen! Always replace references: <code>setCart(prev =&gt; [...prev, item])</code>.</li>
+              <li><strong>Bug 2 &mdash; Stale Closure Snapshot:</strong> Clicking an action calling <code>setCount(count + 1)</code> three times in one handler reads the same closed-over <code>count = 0</code> and sets <code>1</code>. Pass updater functions <code>setCount(c =&gt; c + 1)</code> to queue <code>0 &rarr; 1 &rarr; 2 &rarr; 3</code> reliably.</li>
+              <li><strong>Bug 3 &mdash; Async Race Condition on Search/Filter:</strong> Fast keystrokes trigger overlapping HTTP responses; if query 1 arrives slower than query 2, query 1 overwrites fresh results unless cancelled via <code>AbortController</code> in <code>useEffect</code> cleanup!</li>
+              <li><strong>Bug 4 &mdash; Derived State Redundancy:</strong> Storing both <code>items</code> AND <code>filteredItems</code> in two <code>useState</code> hooks synced via <code>useEffect</code> wastes an extra render cycle and risks stale UI. Compute <code>const visible = items.filter(...)</code> directly during render (adding <code>useMemo</code> only for expensive arrays).</li>
+            </ul>
+
+            <h3 id="t6-perf">3. Fiber Execution Pipeline, Reference Equality &amp; State Architecture</h3>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 245" width="760" height="245" role="img" aria-label="React Render Phase, Commit Phase, LayoutEffect vs Effect timing, and React.memo reference equality diagram">
+                <rect x="0" y="0" width="760" height="245" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="380" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.3" font-weight="800" fill="#0f172a">REACT LIFECYCLE TIMELINE (FIBER -&gt; COMMIT -&gt; PAINT -&gt; EFFECT) &amp; MEMO REFERENCE TRAP</text>
+
+                <!-- Row 1: 5 Stage Timeline -->
+                <rect x="14" y="36" width="136" height="72" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2" />
+                <text x="82" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#1d4ed8">1. State Trigger</text>
+                <text x="82" y="70" text-anchor="middle" font-family="monospace" font-size="8" fill="#1e3a8a">setState(next)</text>
+                <text x="82" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.7" fill="#475569">Batched automatically</text>
+                <text x="82" y="96" text-anchor="middle" font-family="monospace" font-size="7.6" fill="#475569">Object.is(prev, next)</text>
+
+                <line x1="150" y1="72" x2="164" y2="72" stroke="#64748b" stroke-width="1.6" />
+                <polygon points="164,72 158,68 158,76" fill="#64748b" />
+
+                <rect x="166" y="36" width="138" height="72" rx="7" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.2" />
+                <text x="235" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#6b21a8">2. Render Phase</text>
+                <text x="235" y="70" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#581c87">Pure JS (no DOM yet!)</text>
+                <text x="235" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.7" fill="#475569">Fiber diffs by type</text>
+                <text x="235" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.7" fill="#475569">&amp; stable list key</text>
+
+                <line x1="304" y1="72" x2="318" y2="72" stroke="#64748b" stroke-width="1.6" />
+                <polygon points="318,72 312,68 312,76" fill="#64748b" />
+
+                <rect x="320" y="36" width="136" height="72" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+                <text x="388" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#92400e">3. Commit DOM</text>
+                <text x="388" y="70" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#78350f">Sync DOM patches</text>
+                <text x="388" y="83" text-anchor="middle" font-family="monospace" font-size="7.8" font-weight="700" fill="#b45309">useLayoutEffect</text>
+                <text x="388" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#78350f">runs BEFORE paint</text>
+
+                <line x1="456" y1="72" x2="470" y2="72" stroke="#64748b" stroke-width="1.6" />
+                <polygon points="470,72 464,68 464,76" fill="#64748b" />
+
+                <rect x="472" y="36" width="124" height="72" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" />
+                <text x="534" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#166534">4. Browser Paint</text>
+                <text x="534" y="71" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#15803d">User sees pixels</text>
+                <text x="534" y="85" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.7" fill="#15803d">on screen cleanly</text>
+
+                <line x1="596" y1="72" x2="610" y2="72" stroke="#64748b" stroke-width="1.6" />
+                <polygon points="610,72 604,68 604,76" fill="#64748b" />
+
+                <rect x="612" y="36" width="134" height="72" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.2" />
+                <text x="679" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#065f46">5. useEffect</text>
+                <text x="679" y="70" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#047857">Runs AFTER paint</text>
+                <text x="679" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#047857">Cleanup previous first</text>
+                <text x="679" y="96" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#065f46">AbortController()</text>
+
+                <!-- Row 2: Two Bottom Comparison Cards -->
+                <rect x="14" y="122" width="358" height="108" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1" />
+                <text x="193" y="141" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#991b1b">TRAP: Inline Prop Breaks React.memo Every Render</text>
+                <text x="193" y="160" text-anchor="middle" font-family="monospace" font-size="8.2" fill="#7f1d1d">&lt;MemoRow onClick={() =&gt; select(id)} style={{color:'blue'}} /&gt;</text>
+                <text x="193" y="177" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.1" fill="#991b1b">New function/object identity every parent render -&gt; shallow check FAILS</text>
+                <text x="193" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#065f46">FIX: MemoRow = React.memo(Row) + useCallback(onClick, [])</text>
+                <text x="193" y="212" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.9" fill="#047857">&amp; pass primitive IDs or stable memoized objects so reference stays equal</text>
+
+                <rect x="388" y="122" width="358" height="108" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+                <text x="567" y="141" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#0f172a">STATE ARCHITECTURE: CHOOSE THE SIMPLEST LAYER</text>
+                <text x="567" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.2" fill="#334155">1. Local (useState)  -&gt;  2. Lift Up to Common Parent  -&gt;  3. Custom Hooks</text>
+                <text x="567" y="177" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.1" fill="#475569">4. Context (Theme/Auth only — beware all consumers re-render on change!)</text>
+                <text x="567" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.2" font-weight="700" fill="#1d4ed8">5. External Store (Zustand / Redux Toolkit: selector-based slices)</text>
+                <text x="567" y="212" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.9" fill="#475569">6. Server Cache (TanStack Query: cache, dedupe, retries, background refetch)</text>
+              </svg>
+            </div>
+
+            <ul>
+              <li><strong>Controlled vs. Uncontrolled Inputs:</strong> Controlled inputs store value inside React state (<code>value={text} onChange={e =&gt; setText(e.target.value)}</code> &rarr; single source of truth, instant validation/disable button); uncontrolled inputs let the DOM hold the value and read on submit via <code>useRef</code> (fewer renders on massive static forms).</li>
+              <li><strong>Code Splitting &amp; High-Row Tables:</strong> Split heavy route bundles with <code>React.lazy(() =&gt; import('./Analytics'))</code> + <code>&lt;Suspense fallback={...}&gt;</code>, debounce filter inputs (<code>300ms</code>), and virtualize 5,000+ DOM table rows using windowing (<code>react-window</code> / TanStack Virtual) so only ~20 visible viewport rows exist in the DOM at once.</li>
+            </ul>
+
+            <div class="code-head">
+              <span>Race-Safe Debounced Fetcher (<code>AbortController</code>), Stable <code>React.memo</code> Row &amp; Immutable Update</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code>import { memo, useCallback, useEffect, useMemo, useState } from "react";
+
+const ProductRow = memo(function ProductRow({ item, onSelect }) {
+  return (
+    &lt;li onClick={() =&gt; onSelect(item.id)}&gt;
+      {item.name} &mdash; &#8377;{item.price}
+    &lt;/li&gt;
+  );
+});
+
+export function InventorySearch() {
+  const [query, setQuery] = useState("");
+  const [items, setItems] = useState([]);
+  const [maxPrice, setMaxPrice] = useState(5000);
+
+  // Race-safe Effect: AbortController cancels stale slower responses on rapid typing!
+  useEffect(() =&gt; {
+    const controller = new AbortController();
+    const timer = setTimeout(async () =&gt; {
+      try {
+        const res = await fetch(`/api/v1/products?q=${encodeURIComponent(query)}`, {
+          signal: controller.signal
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        setItems(data);
+      } catch (err) {
+        if (err.name !== "AbortError") console.error(err);
+      }
+    }, 300);
+
+    return () =&gt; {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query]);
+
+  // Derived state cleanly computed during render (NOT copied into extra useState!)
+  const visible = useMemo(
+    () =&gt; items.filter((p) =&gt; Number(p.price) &lt;= maxPrice),
+    [items, maxPrice]
+  );
+
+  // Stable callback reference preserves React.memo on ProductRow children
+  const handleSelect = useCallback((id) =&gt; {
+    setItems((prev) =&gt; prev.map((p) =&gt; (p.id === id ? { ...p, selected: !p.selected } : p)));
+  }, []);
+
+  return (
+    &lt;div&gt;
+      &lt;input value={query} onChange={(e) =&gt; setQuery(e.target.value)} placeholder="Search..." /&gt;
+      &lt;ul&gt;
+        {visible.map((item) =&gt; (
+          &lt;ProductRow key={item.id} item={item} onSelect={handleSelect} /&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+            </div>
+
+            <h3 id="t6-qa">4. Topic 6 Cross-Questions &amp; Memory Self-Check</h3>
+            <div class="cheat-grid" style="margin-bottom:1.15rem;">
+              <div class="cheat-card">
+                <h4>Must-Say React Internals Distinctions</h4>
+                <ul style="margin:0; padding-left:1.1rem;">
+                  <li>React hooks rely on fixed call order in the Fiber linked list &mdash; zero conditional hook calls!</li>
+                  <li>Mutating state arrays/objects breaks <code>Object.is</code> change detection; always return new references.</li>
+                  <li><code>useEffect</code> runs post-paint asynchronously; always abort fetches / clear timers on cleanup.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Topic 6 Self-Check Prompts</h4>
+                <ol style="margin:0; padding-left:1.25rem;">
+                  <li>What triggers a child re-render even when none of its props changed?</li>
+                  <li>Why does <code>setCount(count + 1)</code> twice in one click add only <code>1</code>?</li>
+                  <li>Why should derived lists be computed in render/<code>useMemo</code> instead of <code>useState</code> + <code>useEffect</code>?</li>
+                  <li>When does wrapping a handler in <code>useCallback</code> actually help performance?</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 1: Why does using an array index (<code>key={idx}</code>) corrupt row UI when deleting or sorting list items that hold checkboxes or text inputs?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t6p1">Reveal Answer</button></div>
+              <div class="practice-ans" id="t6p1">
+                React maps each rendered child Fiber node and its internal DOM state (cursor focus, uncontrolled text, local checkboxes) strictly by <code>key</code>. When you prepend or delete item #0, every subsequent item shifts down to a lower index, so React mistakenly assumes key <code>0</code> is still the same component instance and keeps item #0&rsquo;s stale local DOM/component state attached to the brand-new item now sitting at index <code>0</code>! Using immutable record IDs (<code>key={row.id}</code>) ties state permanently to the true entity.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 2: A user types <code>"re"</code> then <code>"react"</code> into a live search bar; the first API response takes 900ms while the second takes 150ms. Without cleanup, what bug appears and how do you eliminate it?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t6p2">Reveal Answer</button></div>
+              <div class="practice-ans" id="t6p2">
+                Classic <code>useEffect</code> async race condition: <code>"react"</code> resolves first at 150ms, then <code>"re"</code> resolves at 900ms and calls <code>setResults(oldData)</code>, leaving the UI showing <code>"re"</code> results while the input reads <code>"react"</code>! Fix it by creating a per-effect <code>AbortController</code>, passing <code>signal: controller.signal</code> into <code>fetch</code>, and calling <code>controller.abort()</code> inside the <code>useEffect</code> cleanup function (or ignoring stale flags).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 3: An engineer wraps <code>HeavyTable</code> in <code>React.memo</code>, passes <code>onRowClick={(id) =&gt; log(id)}</code> from Parent, and sees <code>HeavyTable</code> still re-renders every time Parent clicks an unrelated counter. Why?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t6p3">Reveal Answer</button></div>
+              <div class="practice-ans" id="t6p3">
+                When Parent re-renders on the unrelated counter update, JavaScript creates a <strong>brand-new arrow function object reference</strong> for <code>onRowClick</code> cleanly on every pass. <code>React.memo</code> performs a shallow <code>Object.is</code> prop comparison: <code>prevProps.onRowClick !== nextProps.onRowClick</code>, so memoization misses and renders <code>HeavyTable</code> anyway. Stabilizing the handler with <code>useCallback</code> (plus avoiding inline object literals like <code>filters={{ active: true }}</code>) restores reference equality so <code>React.memo</code> skips work.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 4: Why can putting rapidly changing global dashboard filters in a single giant React Context slow down an entire app, and what are the standard fixes?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t6p4">Reveal Answer</button></div>
+              <div class="practice-ans" id="t6p4">
+                Every component calling <code>useContext(AppCtx)</code> automatically re-renders whenever the Context Provider&rsquo;s <code>value</code> reference changes &mdash; even if that child only uses one untouched field (no fine-grained selector bailout). Fix it by: (1) splitting slow-changing Contexts (Auth/Theme) from fast state, (2) memoizing the Provider <code>value</code> object with <code>useMemo</code>, or (3) adopting selector-based stores like <strong>Zustand / Redux Toolkit</strong> alongside <strong>TanStack Query</strong> for server state.
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
                SELF-TEST QUIZ (GROWS PER TOPIC)
                ============================================================== -->
           <section class="quiz-card" id="quiz-sec">
             <div class="quiz-top">
               <div>
-                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (45 Questions Live &mdash; Topics 1&ndash;5)</h2>
+                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (54 Questions Live &mdash; Topics 1&ndash;6)</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  Tests Topics 1&ndash;5: HTTP/REST, JWT/RBAC, Node Event Loop &amp; Express, SQL Schema/Indexes/JOINs, and ACID Transactions/Isolation/Locks/Sequelize.
+                  Tests Topics 1&ndash;6: HTTP/REST, JWT/RBAC, Node Event Loop &amp; Express, SQL Schema/Indexes/JOINs, ACID Transactions/Sequelize, and React Fiber/Hooks/State/Performance.
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -1795,10 +2064,10 @@ module.exports = {
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:58ch; margin:0 auto 1rem;">
-                Verify mastery across Topics 1&ndash;5: REST, Auth, Node/Express, SQL &amp; Indexes, and ACID Transactions, Locks &amp; Sequelize Migrations.
+                Verify mastery across Topics 1&ndash;6: REST, Auth, Node/Express, SQL &amp; Indexes, ACID &amp; Sequelize, and React Internals.
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
-                Start Self-Test Quiz (45 Questions)
+                Start Self-Test Quiz (54 Questions)
               </button>
             </div>
 
