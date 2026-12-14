@@ -107,7 +107,13 @@
         <li><a class="nav-link" href="#t8-caching" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Caching, Stampede &amp; Rate Limiters</a></li>
         <li><a class="nav-link" href="#t8-designs" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Whiteboard: Shortener &amp; Checkout</a></li>
         <li><a class="nav-link" href="#t8-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 8 Q&amp;A &amp; Self-Check</a></li>
-        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (74 Qs)</a></li>
+        <li><a class="nav-link" href="#topic-9">9. DSA: Patterns &amp; Complexity</a></li>
+        <li><a class="nav-link" href="#t9-complexity" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Constraints &amp; Structure Picker</a></li>
+        <li><a class="nav-link" href="#t9-linear" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Window, Prefix, Binary Search &amp; Stack</a></li>
+        <li><a class="nav-link" href="#t9-trees" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Trees, Heaps, Graphs &amp; Dijkstra</a></li>
+        <li><a class="nav-link" href="#t9-dp" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Backtracking, DP &amp; Templates</a></li>
+        <li><a class="nav-link" href="#t9-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 9 Q&amp;A &amp; Self-Check</a></li>
+        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (84 Qs)</a></li>
       </ul>
     </aside>
 
@@ -167,7 +173,11 @@
               <a class="jump-chip" href="#t8-patterns">GoF Patterns</a>
               <a class="jump-chip" href="#t8-scaling">LB &amp; Sharding</a>
               <a class="jump-chip" href="#t8-caching">Cache &amp; Rate Limit</a>
-              <a class="jump-chip" href="#quiz-sec">Quiz (74 Qs)</a>
+              <a class="jump-chip" href="#topic-9">Topic 9: DSA Patterns</a>
+              <a class="jump-chip" href="#t9-linear">Window &amp; Binary Search</a>
+              <a class="jump-chip" href="#t9-trees">Trees, Heaps &amp; Graphs</a>
+              <a class="jump-chip" href="#t9-dp">DP &amp; Templates</a>
+              <a class="jump-chip" href="#quiz-sec">Quiz (84 Qs)</a>
             </div>
           </div>
 
@@ -183,7 +193,7 @@
             <div style="margin-bottom:0.95rem;">
               <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
                 <span>Roadmap Completion Progress</span>
-                <span id="prepProgressLabel">0 / 8 Topics Mastered</span>
+                <span id="prepProgressLabel">0 / 9 Topics Mastered</span>
               </div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prepProgressBar"></div></div>
             </div>
@@ -204,8 +214,8 @@
                   <tr><td><strong>6</strong></td><td><a class="unit-link" href="#topic-6">React: Rendering, Hooks, State &amp; Performance</a></td><td>React.js, Fiber, Rendering</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>7</strong></td><td><a class="unit-link" href="#topic-7">Java &amp; OOP: Pillars, SOLID, Collections, JVM &amp; Threads</a></td><td>Java OOP, Core Collections, GC</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>8</strong></td><td><a class="unit-link" href="#topic-8">Design Patterns &amp; System Design Basics</a></td><td>Singleton, Strategy, Caching, Scaling</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
-                  <tr><td><strong>9</strong></td><td>DSA: Core Patterns &amp; Complexity</td><td>Sliding Window, Trees, Graphs, DP</td><td><span class="status-chip">Next</span></td></tr>
-                  <tr><td><strong>10</strong></td><td>Deployment, CI/CD, Git &amp; Linux</td><td>Hostinger, Vercel, Render, Git, CLI</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>9</strong></td><td><a class="unit-link" href="#topic-9">DSA: Core Patterns &amp; Complexity</a></td><td>Sliding Window, Trees, Graphs, DP</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
+                  <tr><td><strong>10</strong></td><td>Deployment, CI/CD, Git &amp; Linux</td><td>Hostinger, Vercel, Render, Git, CLI</td><td><span class="status-chip">Next</span></td></tr>
                   <tr><td><strong>11</strong></td><td>OS &amp; Computer Networks</td><td>Threads, Deadlocks, Paging, TCP/TLS</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>12</strong></td><td>ML &amp; NLP Basics: BERT, Sentence-BERT, Embeddings, Classifiers</td><td>Embeddings, SVC, spaCy, Metrics</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>13</strong></td><td>RAG, Vector DBs, CV/OCR &amp; VLMs</td><td>ChromaDB, YOLOv8, OpenCLIP, EasyOCR, Qwen</td><td><span class="status-chip">Queued</span></td></tr>
@@ -2594,14 +2604,237 @@ class TimingFeeDecorator implements FeeStrategy {
           </article>
 
           <!-- ==============================================================
+               TOPIC 9: DSA — CORE PATTERNS & COMPLEXITY
+               ============================================================== -->
+          <article class="topic" id="topic-9">
+            <div class="topic-title">
+              <span>Topic 9: DSA &mdash; Core Problem-Solving Patterns &amp; Complexity</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="t9" /> Mark Done</label>
+                <span class="unit-badge">Big-O &bull; Sliding Window &bull; Trees/Graphs &bull; DP</span>
+              </div>
+            </div>
+
+            <div class="solved-card" id="t9-complexity">
+              <div class="solved-head">
+                <span>1. Complexity Analysis, Constraints Rule &amp; Data Structure Selection</span>
+                <span class="solved-badge">Coding Round Core</span>
+              </div>
+              <p style="margin:0 0 0.55rem; font-size:0.93rem;">
+                Always state <strong>Time Complexity</strong>, <strong>Auxiliary Space Complexity</strong> (remember to count recursive call stack frames!), and boundary cases before typing. Input constraint limits (<code>N</code>) reveal the intended target Big-O immediately under a ~<code>10^7</code> operations/sec budget.
+              </p>
+              <p style="margin:0; font-size:0.91rem; font-weight:700; color:var(--accent);">
+                Interview Line: &ldquo;Start with a crystal-clear brute force in 30 seconds to lock down correctness, spot the redundant repeated work (lookups, scans, or overlapping subproblems), and upgrade cleanly to the exact optimal pattern.&rdquo;
+              </p>
+            </div>
+
+            <div class="calc-grid">
+              <div class="calc-card">
+                <h4>Input Constraint <code>N</code> &rarr; Expected Complexity</h4>
+                <ul style="margin:0.35rem 0 0; padding-left:1.1rem; font-size:0.86rem;">
+                  <li><strong><code>N &le; 10&ndash;20</code>:</strong> Backtracking / Bitmask DP (<code>O(2^N)</code>, <code>O(N!)</code>)</li>
+                  <li><strong><code>N &le; 1,000&ndash;2,000</code>:</strong> Nested Pairs / 2D DP Grid (<code>O(N^2)</code>)</li>
+                  <li><strong><code>N &le; 10^5</code>:</strong> Sorting, Heap, Binary Search, Divide &amp; Conquer (<code>O(N log N)</code>) or Two Pointers / Sliding Window / Hash (<code>O(N)</code>)</li>
+                  <li><strong><code>N &le; 10^9</code>:</strong> Binary Search / Mathematical Closed Form (<code>O(log N)</code> or <code>O(1)</code>)</li>
+                </ul>
+              </div>
+              <div class="calc-card">
+                <h4>High-Frequency Data Structure Trade-Offs</h4>
+                <ul style="margin:0.35rem 0 0; padding-left:1.1rem; font-size:0.86rem;">
+                  <li><strong>Fast/Slow Pointers (Linked List):</strong> <code>O(1)</code> space cycle detection (Floyd), middle node, Kth-from-end; always keep dummy head on deletions/merges.</li>
+                  <li><strong>Monotonic Stack / Deque:</strong> Solves Next Greater Element, Daily Temperatures, Largest Rectangle &amp; Sliding Window Max in <code>O(N)</code>!</li>
+                  <li><strong>Trie (Prefix Tree):</strong> <code>O(L)</code> word prefix lookup &amp; autocomplete (<code>26</code>-slot children).</li>
+                  <li><strong>Union-Find (DSU):</strong> Dynamic graph connectivity &amp; cycle checks in <code>O(alpha(N))</code> using path compression + union by rank.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 id="t9-linear">2. Pattern Decision Map: Sliding Window, Prefix Sum, Binary Search &amp; Monotonic Stack</h3>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 245" width="760" height="245" role="img" aria-label="DSA Pattern Selection Matrix showing Array/String patterns, Binary Search on Answer, Trees/Graphs, Heaps and Dynamic Programming triggers">
+                <rect x="0" y="0" width="760" height="245" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="380" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.2" font-weight="800" fill="#0f172a">DSA CODING INTERVIEW TRIGGER-TO-PATTERN DECISION MATRIX</text>
+
+                <!-- Left 2x2 Quadrant Grid of Patterns -->
+                <rect x="14" y="36" width="218" height="92" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2" />
+                <text x="123" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#1d4ed8">SLIDING WINDOW / TWO PTR</text>
+                <text x="123" y="69" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.8" fill="#1e3a8a">Contiguous subarray / substring:</text>
+                <text x="123" y="83" text-anchor="middle" font-family="monospace" font-size="7.7" fill="#334155">expand R -&gt; shrink L while invalid</text>
+                <text x="123" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" font-weight="700" fill="#b91c1c">Negatives present? Switch to</text>
+                <text x="123" y="111" text-anchor="middle" font-family="monospace" font-size="7.6" fill="#991b1b">Prefix Sum + HashMap {0: 1}</text>
+
+                <rect x="242" y="36" width="218" height="92" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+                <text x="351" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#92400e">BINARY SEARCH ON ANSWER</text>
+                <text x="351" y="69" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.8" fill="#78350f">Min-Max / Max-Min monotonic F..T:</text>
+                <text x="351" y="83" text-anchor="middle" font-family="monospace" font-size="7.7" fill="#334155">mid = lo + (hi - lo) / 2</text>
+                <text x="351" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#78350f">Rotated sorted array / Koko /</text>
+                <text x="351" y="111" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#78350f">Capacity to Ship in D Days: O(N log R)</text>
+
+                <rect x="14" y="138" width="218" height="94" rx="7" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.2" />
+                <text x="123" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#6b21a8">MONOTONIC STACK &amp; HEAPS</text>
+                <text x="123" y="171" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.8" fill="#581c87">Next Greater / Histogram / Rain:</text>
+                <text x="123" y="185" text-anchor="middle" font-family="monospace" font-size="7.7" fill="#334155">Amortized O(N): &le; 1 push &amp; 1 pop</text>
+                <text x="123" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.7" font-weight="700" fill="#065f46">Kth Largest? Maintain MIN-Heap (size K)</text>
+                <text x="123" y="213" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#047857">Merge K sorted lists: O(N log K)</text>
+
+                <rect x="242" y="138" width="218" height="94" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.2" />
+                <text x="351" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#065f46">GRAPHS (BFS / DFS / DSU / PQ)</text>
+                <text x="351" y="171" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.7" fill="#047857">Shortest Unweighted Path: BFS (mark visited</text>
+                <text x="351" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.7" fill="#047857">AT ENQUEUE time cleanly!)</text>
+                <text x="351" y="199" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#065f46">Dependencies -&gt; Kahn Topo BFS (DAG)</text>
+                <text x="351" y="213" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#065f46">Non-neg weights -&gt; Dijkstra PriorityQueue</text>
+
+                <!-- Right Vertical Panel: Variable Sliding Window & DP -->
+                <rect x="472" y="36" width="274" height="196" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="609" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.8" font-weight="800" fill="#0f172a">CRITICAL INVARIANTS CHECKLIST</text>
+
+                <rect x="482" y="65" width="254" height="54" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="609" y="81" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.3" font-weight="800" fill="#1d4ed8">Amortized O(N) Proof (Sliding Window / Stack)</text>
+                <text x="609" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#334155">Nested while loop does NOT force O(N^2):</text>
+                <text x="609" y="108" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#1e3a8a">Left pointer L advances at most N times total</text>
+
+                <rect x="482" y="126" width="254" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="609" y="142" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.3" font-weight="800" fill="#7c3aed">Tree Recursion vs BFS Queue</text>
+                <text x="609" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#334155">BST Inorder = sorted! Bottom-up O(N) Diameter</text>
+
+                <rect x="482" y="179" width="254" height="44" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1" />
+                <text x="609" y="194" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.3" font-weight="800" fill="#991b1b">DP: Backwards vs Forwards Weight Loop</text>
+                <text x="609" y="208" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#7f1d1d">0/1 Knapsack: w=W..wt | Unbounded: w=wt..W</text>
+              </svg>
+            </div>
+
+            <ul>
+              <li><strong>Sliding Window vs. Prefix Sum Trap:</strong> A shrinking sliding window assumes adding elements only increases (or keeps monotonic) the target constraint &mdash; so it breaks on subarrays containing negative numbers! Whenever negatives exist, switch to <strong>Prefix Sum + HashMap</strong> counting occurrences of <code>prefixSum - target</code> cleanly in <code>O(N)</code> (remember to seed <code>freq.put(0, 1)</code> for subarrays starting at index 0!).</li>
+              <li><strong>Intervals Pattern:</strong> Sort intervals by start time (or end time for greedy non-overlapping interval scheduling); compare <code>curr[0] &lt;= mergedLast[1]</code> and merge via <code>Math.max</code>.</li>
+            </ul>
+
+            <h3 id="t9-trees">3. Trees, BSTs, Top-K Heaps &amp; Graph Traversal Algorithms</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Algorithm / Structure</th><th>Time &amp; Space</th><th>Must-Mention Implementation Rule</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Tree DFS (Height / LCA / Diameter)</strong></td><td><code>O(N)</code> time, <code>O(H)</code> recursion stack</td><td>Return height + update diameter bottom-up in ONE pass rather than calling <code>height()</code> inside every node (<code>O(N^2)</code>)! Note: <code>O(H)</code> = <code>O(log N)</code> balanced vs <code>O(N)</code> skewed</td></tr>
+                  <tr><td><strong>Top-K / Median Stream (Heaps)</strong></td><td><code>O(N log K)</code> time, <code>O(K)</code> space</td><td>Kth Largest uses a <strong>Min-Heap of size K</strong> cleanly; Running Median balances a Max-Heap (left half) + Min-Heap (right half)</td></tr>
+                  <tr><td><strong>Graph BFS Shortest Path</strong></td><td><code>O(V + E)</code> time &amp; space</td><td>Unweighted shortest hops! Mark nodes <strong>visited right when enqueuing</strong> (not when polling) to avoid redundant queue growth</td></tr>
+                  <tr><td><strong>Kahn&rsquo;s Topological Sort (DAG)</strong></td><td><code>O(V + E)</code> time &amp; space</td><td>Enqueue <code>indegree == 0</code> nodes; decrement neighbors cleanly; if popped count <code>&lt; V</code>, a cycle blocks scheduling!</td></tr>
+                  <tr><td><strong>Dijkstra Shortest Path</strong></td><td><code>O((V + E) log V)</code> time</td><td>Min-Heap picking lowest accumulated distance; skip stale heap pops via <code>if (d &gt; dist[u]) continue;</code>. Fails with negative weights (use Bellman-Ford <code>O(VE)</code>)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="t9-dp">4. Backtracking vs. Dynamic Programming + Ready Interview Templates</h3>
+            <p>
+              <strong>Backtracking</strong> builds every feasible subset/permutation/N-Queens path via <em>Choose &rarr; Recurse &rarr; Undo</em> (<code>O(2^N)</code> or <code>O(N!)</code>). Switch to <strong>Dynamic Programming</strong> when brute recursion repeats identical sub-states (&ldquo;overlapping subproblems&rdquo;) and optimal pieces combine cleanly (&ldquo;optimal substructure&rdquo;). Express any DP in three steps: <strong>(1) State definition <code>dp[i]</code></strong>, <strong>(2) Recurrence transition</strong>, <strong>(3) Base case &amp; space compression</strong>!
+            </p>
+
+            <div class="code-head">
+              <span>4 Core Java DSA Interview Templates (Prefix Sum, Binary Search on Answer, BFS &amp; Rolling Coin DP)</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code>// 1. Subarrays Sum Equals K (works with NEGATIVE numbers in O(N) time &amp; O(N) space!)
+int subarraySum(int[] nums, int k) {
+    Map&lt;Integer, Integer&gt; seen = new HashMap&lt;&gt;();
+    seen.put(0, 1); // Crucial: handles prefix == k starting at index 0
+    int sum = 0, count = 0;
+    for (int x : nums) {
+        sum += x;
+        count += seen.getOrDefault(sum - k, 0);
+        seen.put(sum, seen.getOrDefault(sum, 0) + 1);
+    }
+    return count;
+}
+
+// 2. Overflow-Safe Binary Search on Answer Space (find minimum valid capacity in O(N log Range))
+int minCapacity(int[] weights, int maxDays) {
+    int lo = Arrays.stream(weights).max().getAsInt();
+    int hi = Arrays.stream(weights).sum();
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (canShip(weights, maxDays, mid)) hi = mid; // feasible -&gt; shrink left cleanly
+        else lo = mid + 1;
+    }
+    return lo;
+}
+
+// 3. Unbounded Coin Change Min Coins (1D Bottom-Up DP, forward capacity loop!)
+int coinChange(int[] coins, int amount) {
+    int[] dp = new int[amount + 1];
+    Arrays.fill(dp, amount + 1); // safe sentinel &gt; max possible answer (avoids INF overflow)
+    dp[0] = 0;
+    for (int c : coins) {
+        for (int a = c; a &lt;= amount; a++) {
+            dp[a] = Math.min(dp[a], dp[a - c] + 1);
+        }
+    }
+    return dp[amount] &gt; amount ? -1 : dp[amount];
+}</code></pre>
+            </div>
+
+            <h3 id="t9-qa">5. Topic 9 Cross-Questions &amp; Memory Self-Check</h3>
+            <div class="cheat-grid" style="margin-bottom:1.15rem;">
+              <div class="cheat-card">
+                <h4>Must-Say Coding Round Habits</h4>
+                <ul style="margin:0; padding-left:1.1rem;">
+                  <li>Never write <code>(lo + hi) / 2</code> in Java/C++ &mdash; use <code>lo + (hi - lo) / 2</code> cleanly.</li>
+                  <li>Mark BFS visited <em>at enqueue time</em> so nodes never multiply exponentially inside the queue.</li>
+                  <li>Always trace empty array, single element, duplicates, and skewed-tree <code>O(N)</code> stack cases!</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Topic 9 Self-Check Prompts</h4>
+                <ol style="margin:0; padding-left:1.25rem;">
+                  <li>Why does Sliding Window fail on Subarray Sum = K with negative numbers?</li>
+                  <li>Why is a Monotonic Stack <code>O(N)</code> despite having a nested <code>while</code> loop?</li>
+                  <li>Which heap (Min or Max, size K) finds the Kth Largest element in <code>O(N log K)</code>?</li>
+                  <li>Why does 1D 0/1 Knapsack iterate capacities backward while Coin Change iterates forward?</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 1: An interviewer asks: &ldquo;Your sliding window passes positive numbers cleanly for <code>Subarray Sum == K</code>, then fails test #42 <code>[1, -1, 0], k = 0</code>. Why, and what fixes it?&rdquo;</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t9p1">Reveal Answer</button></div>
+              <div class="practice-ans" id="t9p1">
+                Shrinking the left pointer <code>L</code> relies on monotonicity (moving <code>L</code> right always lowers the sum, and expanding <code>R</code> always raises it). Negative numbers break monotonicity, so shrinking <code>L</code> when <code>sum &lt;= k</code> can skip valid negative compensations further right! Switch to <strong>Prefix Sum + HashMap</strong> seeded with <code>{ 0: 1 }</code> counting occurrences of <code>currPrefix - k</code> in <code>O(N)</code> time cleanly regardless of negative signs.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 2: Why is Next Greater Element / Daily Temperatures solved with a Monotonic Stack guaranteed to run in <code>O(N)</code> time even though a <code>while</code> loop sits inside the <code>for</code> loop?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t9p2">Reveal Answer</button></div>
+              <div class="practice-ans" id="t9p2">
+                Use amortized accounting per element: every array index enters the stack <strong>at most once</strong> and can be popped by a warmer/greater element <strong>at most once</strong>. Across all <code>N</code> iterations combined, total stack operations never exceed <code>2N</code> pushes/pops &mdash; strictly <code>O(N)</code> time and <code>O(N)</code> space.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 3: Why do we use a Min-Heap of size <code>K</code> (not a Max-Heap of size <code>N</code>) to find the Kth Largest element in a stream of 10 million numbers?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t9p3">Reveal Answer</button></div>
+              <div class="practice-ans" id="t9p3">
+                Keeping a <strong>Min-Heap bounded to size <code>K</code></strong> stores the top <code>K</code> largest numbers seen so far; its root (minimum among those top <code>K</code>) IS the exact <strong>Kth Largest</strong> element in <code>O(1)</code>! Whenever a new value beats <code>heap.peek()</code>, pushing and popping runs in <code>O(log K)</code> time and uses just <code>O(K)</code> RAM &mdash; versus <code>O(N)</code> memory and <code>O(N log N)</code> heapify for storing all 10 million items.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 4: Explain why collapsing 2D 0/1 Knapsack into a 1D <code>dp[w]</code> array requires iterating <code>w</code> BACKWARD from <code>W</code> down to <code>weight</code>, whereas Unbounded Knapsack / Coin Change iterates FORWARD!</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t9p4">Reveal Answer</button></div>
+              <div class="practice-ans" id="t9p4">
+                In <strong>0/1 Knapsack</strong>, each item may be used at most once, so computing <code>dp[w]</code> must read <code>dp[w - weight]</code> from the <em>previous</em> row (before the current item was updated) &mdash; iterating backward from <code>W</code> down to <code>weight</code> preserves unmodified smaller cells. In <strong>Unbounded Coin Change</strong>, unlimited reuse of the current coin is desired, so iterating forward lets <code>dp[a]</code> build on already-updated <code>dp[a - coin]</code> within the same pass!
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
                SELF-TEST QUIZ (GROWS PER TOPIC)
                ============================================================== -->
           <section class="quiz-card" id="quiz-sec">
             <div class="quiz-top">
               <div>
-                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (74 Questions Live &mdash; Topics 1&ndash;8)</h2>
+                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (84 Questions Live &mdash; Topics 1&ndash;9)</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  Tests Topics 1&ndash;8: HTTP/REST, Auth/RBAC, Node/Express, SQL/Indexes, ACID/Sequelize, React, Java OOP/JVM, and Design Patterns &amp; System Design.
+                  Tests Topics 1&ndash;9: HTTP/REST, Auth/RBAC, Node/Express, SQL/Indexes, ACID/Sequelize, React, Java OOP/JVM, Patterns/SysDesign, and DSA Complexity &amp; Patterns.
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -2611,10 +2844,10 @@ class TimingFeeDecorator implements FeeStrategy {
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:58ch; margin:0 auto 1rem;">
-                Verify mastery across Topics 1&ndash;8: REST, Auth, Node/Express, SQL, ACID, React, Java/JVM, and Design Patterns &amp; System Design Basics.
+                Verify mastery across Topics 1&ndash;9: Full-Stack Web, DBs, React, Java, System Design, and Core DSA Patterns &amp; Complexity.
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
-                Start Self-Test Quiz (74 Questions)
+                Start Self-Test Quiz (84 Questions)
               </button>
             </div>
 

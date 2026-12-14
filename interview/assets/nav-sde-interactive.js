@@ -975,6 +975,137 @@
       ],
       ans: 1,
       exp: "301 caches permanently in the browser skipping the shortener backend; 302 preserves click telemetry on every redirect. 62^7 provides ~3.52 trillion unique alphanumeric codes."
+    },
+    /* --- Topic 9: DSA — Core Patterns & Complexity --- */
+    {
+      type: "mcq",
+      q: "75. [Topic 9] Why does a standard shrinking Sliding Window work for 'Longest Subarray with Sum <= K' ONLY on non-negative numbers, whereas 'Count Subarrays Equal to K' with negative numbers requires Prefix Sum + HashMap?",
+      hint: "Evaluate whether shrinking left pointer L guarantees monotonic sum reduction.",
+      options: [
+        "HashMaps cannot store positive sums",
+        "Sliding Window relies on monotonicity (shrinking L shrinks sum); negative values break monotonicity so future elements might cancel excess sums — solved cleanly in O(N) via `prefixSum - k` lookup + `{0: 1}` seed",
+        "Sorting the array keeps contiguous subarray order unchanged",
+        "Two Pointers always requires O(N^2) space"
+      ],
+      ans: 1,
+      exp: "Negative values allow a window sum to jump up and down unpredictably, breaking the shrink invariant; Prefix Sum + HashMap handles arbitrary signs in O(N) time and space."
+    },
+    {
+      type: "mcq",
+      q: "76. [Topic 9] What is the true worst-case time complexity of a Monotonic Stack algorithm (e.g., Next Greater Element / Daily Temperatures) containing a `while` pop loop inside a single `for (i = 0..N-1)` loop?",
+      hint: "Count how many total times any element can ever be pushed onto or popped from the stack.",
+      options: [
+        "O(N^2) because a while loop is nested inside the for loop",
+        "Amortized O(N), because each element is pushed at most once and popped at most once across the entire run (max 2N stack ops total)",
+        "O(N log N) due to Red-Black Tree balancing",
+        "O(2^N) recursion depth"
+      ],
+      ans: 1,
+      exp: "Even though one iteration might pop multiple smaller items, across all iterations combined total pops cannot exceed N."
+    },
+    {
+      type: "mcq",
+      q: "77. [Topic 9] In Binary Search, why do experienced engineers write `int mid = lo + (hi - lo) / 2;` cleanly and when does Binary Search apply BEYOND searching sorted arrays?",
+      hint: "Address 32-bit integer overflow and monotonic predicate spaces (FFFF...TTTT).",
+      options: [
+        "Binary Search works only on LinkedLists",
+        "`(lo + hi) / 2` can overflow 32-bit signed ints when `lo + hi > Integer.MAX_VALUE`; beyond arrays, Binary Search applies to any monotonic Feasibility/Answer Space (O(N log Range))",
+        "lo + (hi - lo) / 2 runs in O(1) time on unsorted linked lists",
+        "It prevents HashMap key collisions cleanly"
+      ],
+      ans: 1,
+      exp: "Computing `lo + (hi - lo) / 2` prevents signed overflow, and monotonic `canFinish(mid)` predicates let Binary Search optimize minimum capacities/speeds efficiently."
+    },
+    {
+      type: "mcq",
+      q: "78. [Topic 9] When scanning an integer stream of 50 million events to track the **Kth Largest** element, which data structure and complexity are optimal?",
+      hint: "Keep ONLY K candidates in RAM with rapid smallest-element eviction.",
+      options: [
+        "Sort all 50M values in an ArrayList on each event — O(N^2 log N)",
+        "Maintain a Min-Heap (PriorityQueue) of max size K — O(N log K) time and O(K) space, where `heap.peek()` is the Kth Largest",
+        "Maintain a Max-Heap of size K",
+        "Use a Queue without sorting"
+      ],
+      ans: 1,
+      exp: "A Min-Heap of capacity K retains the K largest elements seen so far; its smallest item at the root (`peek()`) is the exact Kth Largest in O(1)!"
+    },
+    {
+      type: "mcq",
+      q: "79. [Topic 9] A recursive Tree Diameter function calls a separate `getHeight(node.left) + getHeight(node.right)` inside every node traversal. What complexity bug occurs on a skewed tree, and how do you fix it?",
+      hint: "Compute height once bottom-up while updating the diameter accumulator.",
+      options: [
+        "O(N log N) space overflow",
+        "Recomputing height per node degrades into O(N^2) on skewed trees; merge height return + max-diameter update in ONE bottom-up postorder DFS pass for O(N) time and O(H) stack space",
+        "Inorder BST traversal fixes time to O(1)",
+        "Converting recursion into Bubble Sort"
+      ],
+      ans: 1,
+      exp: "Postorder bottom-up DFS computes left/right heights once per edge, updating a running diameter (`leftH + rightH`) cleanly in single-pass O(N) time."
+    },
+    {
+      type: "mcq",
+      q: "80. [Topic 9] Which statement is ALWAYS true about traversals on a Binary Search Tree (BST) vs. unweighted Graph shortest path?",
+      hint: "Connect BST property to Inorder DFS, and unweighted shortest hops to BFS enqueue marking.",
+      options: [
+        "Postorder of a BST is sorted; DFS always finds the shortest unweighted path",
+        "Inorder traversal of a BST yields values in sorted ascending order; BFS finds shortest unweighted paths cleanly when `visited` is marked AT ENQUEUE TIME (before pushing into queue)",
+        "Marking BFS visited only after popping never causes duplicate queue entries",
+        "Dijkstra runs faster on unweighted trees than BFS"
+      ],
+      ans: 1,
+      exp: "BST Left <= Root <= Right makes Inorder output sorted; BFS explores wave-by-wave by edge count, and marking visited during enqueue prevents multi-parent blowups."
+    },
+    {
+      type: "mcq",
+      q: "81. [Topic 9] How do Dijkstra's Algorithm and Kahn's Topological Sort behave on directed graphs with cycles vs. negative edge weights?",
+      hint: "Separate DAG requirement for Kahn from Dijkstra's greedy non-negative weight assumption.",
+      options: [
+        "Kahn's Topological Sort succeeds even if directed cycles exist; Dijkstra handles negative edge weights accurately",
+        "Kahn's BFS processes only acyclic DAG nodes (if `processedCount < V`, a cycle exists); Dijkstra requires non-negative edge weights cleanly (negative weights break greedy relaxation, needing Bellman-Ford)",
+        "Dijkstra uses Union-Find instead of a PriorityQueue",
+        "Bellman-Ford runs in O(1) time on dense graphs"
+      ],
+      ans: 1,
+      exp: "In Kahn's algorithm, cycle members never hit indegree 0 so `count < V` proves a cycle; Dijkstra assumes adding edges only increases path cost (non-negative weights)."
+    },
+    {
+      type: "mcq",
+      q: "82. [Topic 9] Which optimizations give Disjoint Set Union (Union-Find) near-constant `O(alpha(N))` amortized time for cycle detection & connected components?",
+      hint: "Combine flat parent shortcutting with shallow tree balancing.",
+      options: [
+        "Sorting edges before every find()",
+        "Path Compression in `find()` paired with Union by Rank/Size in `union()`",
+        "Storing an N x N adjacency matrix",
+        "Replacing arrays with LinkedList iteration"
+      ],
+      ans: 1,
+      exp: "Path compression flattens lookup paths directly to the root, while union by rank/size keeps trees balanced — yielding inverse-Ackermann `O(alpha(N))` amortized performance."
+    },
+    {
+      type: "mcq",
+      q: "83. [Topic 9] When compressing a 2D Knapsack DP table into a 1D `dp[w]` array, why MUST **0/1 Knapsack** loop `w` backward (`W` down to `wt`) while **Unbounded Coin Change** loops forward (`wt` up to `W`)?",
+      hint: "Prevent vs allow reusing the same item multiple times in the current row transition.",
+      options: [
+        "Loop direction affects only Java compiler syntax",
+        "0/1 Knapsack loops backward so `dp[w - wt]` still reflects the prior item row (at most 1 use); Coin Change loops forward so the current coin can accumulate onto `dp[a - c]` repeatedly (unlimited reuse)",
+        "Both must loop backward or both miss base cases",
+        "1D Coin Change counts permutations unless looping over amount first inside outer loop"
+      ],
+      ans: 1,
+      exp: "Backward capacity iteration reads un-updated previous-row states (0/1 single choice), while forward iteration lets already-updated cells reuse the item infinitely!"
+    },
+    {
+      type: "mcq",
+      q: "84. [Topic 9] For input constraint `N <= 10^5` in a coding assessment, which algorithm families pass reliably vs. hitting Time Limit Exceeded (TLE)?",
+      hint: "Apply the ~10^7–10^8 operations/sec threshold against Big-O classes.",
+      options: [
+        "O(2^N) backtracking passes cleanly at N = 10^5",
+        "O(N^2) passes (10^10 ops), while O(N) fails",
+        "O(N) (Two Pointers, Sliding Window, Prefix Sum, Stack/Hash) and O(N log N) (Sorting, Heap, Binary Search) pass cleanly, whereas O(N^2) (~10^10 ops) hits TLE",
+        "Only O(1) math formulas pass when N = 10^5"
+      ],
+      ans: 2,
+      exp: "At N = 10^5, N^2 hits 10^10 ops (guaranteed TLE), whereas O(N log N) is ~1.7 x 10^6 ops and passes with huge margin."
     }
   ];
 
