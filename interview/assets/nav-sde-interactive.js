@@ -242,6 +242,110 @@
       ],
       ans: 0,
       exp: "OAuth 2.0 delegates scoped resource access; OIDC layers standardized identity (id_token JWT) on top for login authentication."
+    },
+    {
+      type: "mcq",
+      q: "19. [Topic 3] In Node.js internals, why does an intensive bcrypt.hash() call or fs.readFile() NOT freeze the single-threaded JS Event Loop the way a synchronous while(true){} or fs.readFileSync() does?",
+      hint: "Distinguish V8 JS execution from OS async sockets and libuv's default 4-worker thread pool.",
+      options: [
+        "V8 spawns a brand-new OS thread for every incoming HTTP request automatically",
+        "libuv offloads asynchronous fs, crypto (bcrypt), DNS lookup, and zlib tasks to its background worker thread pool (default 4 threads), freeing the main JS thread",
+        "JavaScript runs natively across all CPU cores without cluster or Worker Threads",
+        "bcrypt executes completely inside the browser DOM before reaching Node"
+      ],
+      ans: 1,
+      exp: "JS runs single-threaded on V8, while libuv handles network sockets via OS async I/O and delegates blocking fs/crypto/dns/zlib calls to its thread pool (UV_THREADPOOL_SIZE=4 by default)."
+    },
+    {
+      type: "mcq",
+      q: "20. [Topic 3] What is the exact console output order for: sync 'A' -> setTimeout(0) -> setImmediate -> Promise.resolve().then -> process.nextTick -> sync 'B' (inside the main module, where timers resolve immediately)?",
+      hint: "Order priority: sync code -> process.nextTick queue -> Promise microtasks -> timer/check phases.",
+      options: [
+        "A, B, promise, nextTick, timeout, immediate",
+        "A, timeout, immediate, promise, nextTick, B",
+        "A, B, nextTick, promise, timeout, immediate",
+        "A, nextTick, B, timeout, promise, immediate"
+      ],
+      ans: 2,
+      exp: "Synchronous logs run first ('A', 'B'), followed by the process.nextTick queue, then Promise microtasks, and finally the Event Loop phases (timers before check/setImmediate when the timer threshold has elapsed)."
+    },
+    {
+      type: "mcq",
+      q: "21. [Topic 3] When comparing setTimeout(fn, 0) vs setImmediate(fn), inside which context is setImmediate GUARANTEED to run BEFORE setTimeout(..., 0)?",
+      hint: "Think about which phase follows the 'poll' phase in libuv's loop cycle.",
+      options: [
+        "Only at the top level of a CommonJS entry script",
+        "Inside an asynchronous I/O callback (e.g., fs.readFile callback), because 'check' (setImmediate) executes immediately after the 'poll' phase before looping back to 'timers'",
+        "Never; setTimeout(fn, 0) always runs strictly before setImmediate everywhere",
+        "Only when running inside process.nextTick recursion"
+      ],
+      ans: 1,
+      exp: "Top-level timing between setTimeout(0) and setImmediate depends on OS timer jitter, whereas inside an I/O callback in the poll phase, libuv always proceeds next to the check phase (setImmediate) before wrapping around to timers."
+    },
+    {
+      type: "mcq",
+      q: "22. [Topic 3] Which statement accurately describes JavaScript Promise execution and state transitions?",
+      hint: "Separate when the new Promise((resolve, reject) => ...) executor runs from when .then() callbacks run.",
+      options: [
+        "The Promise executor runs synchronously when constructed, settled states (fulfilled or rejected) are immutable, and .then()/.catch() handlers ALWAYS run asynchronously in the microtask queue",
+        "A Promise can transition from fulfilled back to pending or rejected later",
+        "Promise.resolve('ok').then(fn) invokes fn synchronously on the current call stack",
+        "Calling await inside an async function blocks the entire Node.js Event Loop until the DB replies"
+      ],
+      ans: 0,
+      exp: "The executor runs immediately and synchronously, a settled Promise never changes state again, and .then continuations are always queued as microtasks (never synchronous)."
+    },
+    {
+      type: "mcq",
+      q: "23. [Topic 3] You need to fire 3 independent microservice calls in parallel, still collect results from the 2 that succeed even if 1 fails, and inspect every individual outcome. Which Promise combinator should you use?",
+      hint: "Compare fail-fast rejection vs collecting status objects for every input promise.",
+      options: [
+        "Promise.all([...])",
+        "Promise.race([...])",
+        "Promise.allSettled([...])",
+        "Promise.any([...])"
+      ],
+      ans: 2,
+      exp: "Promise.all fails fast as soon as any promise rejects; Promise.allSettled waits for every promise to settle and returns { status, value | reason } for each without rejecting."
+    },
+    {
+      type: "mcq",
+      q: "24. [Topic 3] Which bug occurs when an Express route handler runs `ids.forEach(async (id) => { await sendReceipt(id); }); res.json({ ok: true });`?",
+      hint: "Does Array.prototype.forEach await async callbacks returned per element?",
+      options: [
+        "forEach throws a SyntaxError because async arrows are invalid inside arrays",
+        "forEach ignores the returned Promises, so res.json() executes immediately before sendReceipt finishes (and unhandled rejections may escape); use Promise.all(ids.map(...)) instead",
+        "forEach automatically parallelizes and awaits every sendReceipt call cleanly",
+        "fetch() inside sendReceipt automatically throws an Error on HTTP 404 or 500"
+      ],
+      ans: 1,
+      exp: "Array.prototype.forEach invokes callbacks synchronously without awaiting returned Promises; use await Promise.all(ids.map(...)) for parallel async waits or for...of for sequential awaits."
+    },
+    {
+      type: "mcq",
+      q: "25. [Topic 3] In an Express application, what happens if a custom auth middleware validates a request and neither sends a response (res.status(...).json(...)) nor invokes next()?",
+      hint: "Trace the middleware pipeline when no exit or handoff occurs.",
+      options: [
+        "Express automatically advances to the route handler after 100ms",
+        "The request hangs indefinitely until the client or reverse proxy times out",
+        "Express jumps automatically to the 4-argument error middleware",
+        "Node restarts the process via cluster"
+      ],
+      ans: 1,
+      exp: "Every Express middleware must terminate the cycle (res.json/send), call next() to continue down the stack, or call next(err) to enter error handling; doing none leaves the socket hanging."
+    },
+    {
+      type: "mcq",
+      q: "26. [Topic 3] How must Express 4 error-handling middleware be defined and ordered so rejected async route handlers (via try/catch + next(err) or asyncHandler wrapper) produce a clean JSON error instead of an HTML stack trace or hang?",
+      hint: "Count the required parameters on the error middleware signature and verify registration order.",
+      options: [
+        "Define a 3-argument (err, req, res) middleware at the very top of app.js before express.json()",
+        "Define a 4-argument (err, req, res, next) middleware registered LAST after all routes/routers, and forward async rejections via next(err) (Express 5 forwards async rejections automatically)",
+        "Only wrap app.listen() in try/catch",
+        "Replace PostgreSQL/MariaDB with localStorage inside Express"
+      ],
+      ans: 1,
+      exp: "Express recognizes error middleware strictly by its 4-parameter arity (err, req, res, next) and requires registering it after routes; Express 4 does not auto-catch async throws without try/catch or a wrapper calling next(err)."
     }
   ];
 

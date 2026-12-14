@@ -71,7 +71,13 @@
         <li><a class="nav-link" href="#t2-cookies" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Client Storage, XSS &amp; CSRF</a></li>
         <li><a class="nav-link" href="#t2-rbac" style="padding-left:1.1rem; font-size:0.79rem;">&bull; RBAC DB, IDOR &amp; Attacks</a></li>
         <li><a class="nav-link" href="#t2-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 2 Q&amp;A &amp; Self-Check</a></li>
-        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (18 Qs)</a></li>
+        <li><a class="nav-link" href="#topic-3">3. Node.js &amp; Express Internals</a></li>
+        <li><a class="nav-link" href="#t3-runtime" style="padding-left:1.1rem; font-size:0.79rem;">&bull; V8, libuv &amp; Single-Thread I/O</a></li>
+        <li><a class="nav-link" href="#t3-loop" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Event Loop &amp; Microtasks</a></li>
+        <li><a class="nav-link" href="#t3-promises" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Promises &amp; async/await</a></li>
+        <li><a class="nav-link" href="#t3-express" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Express Middleware &amp; Errors</a></li>
+        <li><a class="nav-link" href="#t3-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 3 Q&amp;A &amp; Self-Check</a></li>
+        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (26 Qs)</a></li>
       </ul>
     </aside>
 
@@ -107,7 +113,11 @@
               <a class="jump-chip" href="#t2-jwt">Refresh Rotation</a>
               <a class="jump-chip" href="#t2-rbac">RBAC &amp; IDOR</a>
               <a class="jump-chip" href="#t2-qa">T2 Cross-Questions</a>
-              <a class="jump-chip" href="#quiz-sec">Quiz (18 Qs)</a>
+              <a class="jump-chip" href="#topic-3">Topic 3: Node &amp; Express</a>
+              <a class="jump-chip" href="#t3-loop">Event Loop</a>
+              <a class="jump-chip" href="#t3-promises">Promises</a>
+              <a class="jump-chip" href="#t3-express">Middleware</a>
+              <a class="jump-chip" href="#quiz-sec">Quiz (26 Qs)</a>
             </div>
           </div>
 
@@ -123,7 +133,7 @@
             <div style="margin-bottom:0.95rem;">
               <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
                 <span>Roadmap Completion Progress</span>
-                <span id="prepProgressLabel">0 / 2 Topics Mastered</span>
+                <span id="prepProgressLabel">0 / 3 Topics Mastered</span>
               </div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prepProgressBar"></div></div>
             </div>
@@ -138,8 +148,8 @@
                 <tbody>
                   <tr><td><strong>1</strong></td><td><a class="unit-link" href="#topic-1">Web Fundamentals: HTTP &amp; REST APIs</a></td><td>REST APIs, Express.js, FastAPI</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>2</strong></td><td><a class="unit-link" href="#topic-2">Authentication: JWT, Sessions, Cookies &amp; RBAC</a></td><td>JWT, Cookies, Middleware RBAC</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
-                  <tr><td><strong>3</strong></td><td>Node.js &amp; Express Internals</td><td>Event Loop, Microtasks, Middleware</td><td><span class="status-chip">Next</span></td></tr>
-                  <tr><td><strong>4</strong></td><td>Databases &amp; SQL: Schema, Normalization, Indexes &amp; Joins</td><td>MariaDB, MySQL, Schema Design</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>3</strong></td><td><a class="unit-link" href="#topic-3">Node.js &amp; Express Internals</a></td><td>Event Loop, Promises, Middleware</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
+                  <tr><td><strong>4</strong></td><td>Databases &amp; SQL: Schema, Normalization, Indexes &amp; Joins</td><td>MariaDB, MySQL, Schema Design</td><td><span class="status-chip">Next</span></td></tr>
                   <tr><td><strong>5</strong></td><td>Transactions, ACID, Isolation Levels &amp; ORMs</td><td>Sequelize ORM, Migrations, Locks</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>6</strong></td><td>React: Rendering, Hooks, State &amp; Performance</td><td>React.js, Fiber, Rendering</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>7</strong></td><td>Java &amp; OOP: Pillars, SOLID, Collections, JVM &amp; Threads</td><td>Java OOP, Core Collections, GC</td><td><span class="status-chip">Queued</span></td></tr>
@@ -888,14 +898,271 @@ app.patch("/api/v1/products/:id", requireAuth, requireRole("ADMIN", "MANAGER"), 
           </article>
 
           <!-- ==============================================================
+               TOPIC 3: NODE.JS & EXPRESS INTERNALS
+               ============================================================== -->
+          <article class="topic" id="topic-3">
+            <div class="topic-title">
+              <span>Topic 3: Node.js &amp; Express Internals (Event Loop, Promises &amp; Middleware)</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="t3" /> Mark Done</label>
+                <span class="unit-badge">V8 + libuv &bull; Promises &bull; Middleware</span>
+              </div>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head">
+                <span>1. What Node.js Actually Is &amp; Why Single-Threaded Still Scales</span>
+                <span class="solved-badge">Core Architecture</span>
+              </div>
+              <p style="margin:0 0 0.5rem; font-size:0.93rem;">
+                Node.js is a <strong>JavaScript runtime</strong> (neither a language nor a web framework) combining Google&rsquo;s <strong>V8 engine</strong> (compiles JS to native machine code) with <strong><code>libuv</code></strong> (a C library powering the Event Loop, OS async network sockets, and a background worker pool), plus server OS APIs Chrome forbids (<code>fs</code>, <code>http</code>, <code>net</code>, <code>crypto</code>, <code>process</code>).
+              </p>
+              <p style="margin:0; font-size:0.92rem; font-weight:700; color:var(--accent);">
+                Core Interview Line: &ldquo;JavaScript executes on ONE thread, so CPU loops block everything &mdash; yet I/O scales to thousands of connections because <code>libuv</code> hands network/DB waits to the OS kernel and runs callbacks asynchronously without parking idle per-request threads.&rdquo;
+              </p>
+            </div>
+
+            <h3 id="t3-runtime">2. V8 + <code>libuv</code> Execution Model (Network Sockets vs. Thread Pool)</h3>
+            <ul>
+              <li><strong>Thread-Per-Request vs. Event Loop:</strong> Traditional blocking servers spawn one OS thread per connection (10,000 idle clients waiting on SQL waste GBs of thread stack RAM and context-switching CPU). Node delegates non-blocking TCP/HTTP/SQL socket waits to the OS kernel (<code>epoll</code>/<code>kqueue</code>/<code>IOCP</code>) and picks up the next incoming request immediately.</li>
+              <li><strong>What Runs in the <code>libuv</code> Thread Pool (Default <code>UV_THREADPOOL_SIZE = 4</code>):</strong> Kernel async APIs cannot avoid blocking for disk <code>fs</code>, heavy <code>crypto</code> (<code>bcrypt</code>, <code>pbkdf2</code>), DNS <code>lookup</code>, and <code>zlib</code> compression &mdash; so <code>libuv</code> runs them on 4 C++ worker threads instead of stalling your JS event loop.</li>
+              <li><strong>Where Single-Thread Breaks:</strong> Heavy synchronous JS computation (<code>while(true)</code>, giant synchronous <code>JSON.parse</code>, image resizing in JS) freezes that one JS call stack and stalls every client!</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 236" width="760" height="236" role="img" aria-label="Node.js architecture showing V8 single-threaded call stack, microtask queues, libuv event loop phases, OS async network I/O, and 4-worker thread pool">
+                <rect x="0" y="0" width="760" height="236" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="380" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.2" font-weight="800" fill="#0f172a">NODE.JS INTERNALS: V8 CALL STACK, MICROTASKS &amp; libuv PHASE LOOP</text>
+
+                <!-- V8 Box -->
+                <rect x="18" y="42" width="166" height="168" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4" />
+                <text x="101" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.2" font-weight="800" fill="#1d4ed8">V8 Engine (1 JS Thread)</text>
+                <rect x="30" y="76" width="142" height="52" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="101" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#0f172a">Sync Call Stack First</text>
+                <text x="101" y="111" text-anchor="middle" font-family="monospace" font-size="8.2" fill="#475569">Express routes &amp; JS</text>
+                <rect x="30" y="138" width="142" height="60" rx="5" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.1" />
+                <text x="101" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#1d4ed8">Between EVERY Phase:</text>
+                <text x="101" y="172" text-anchor="middle" font-family="monospace" font-size="8.2" fill="#0f172a">1. process.nextTick()</text>
+                <text x="101" y="186" text-anchor="middle" font-family="monospace" font-size="8.2" fill="#0f172a">2. Promise Microtasks</text>
+
+                <!-- Arrow V8 -> Event Loop -->
+                <line x1="184" y1="126" x2="218" y2="126" stroke="#1d4ed8" stroke-width="1.7" />
+                <polygon points="218,126 211,122 211,130" fill="#1d4ed8" />
+
+                <!-- Event Loop Phases -->
+                <rect x="218" y="42" width="248" height="168" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.4" />
+                <text x="342" y="63" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.2" font-weight="800" fill="#0f172a">libuv Event Loop Phases (Macrotasks)</text>
+                <rect x="234" y="75" width="216" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="342" y="91" text-anchor="middle" font-family="monospace" font-size="8.7" fill="#0f172a">1. timers: setTimeout / setInterval</text>
+                <rect x="234" y="103" width="216" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="342" y="119" text-anchor="middle" font-family="monospace" font-size="8.7" fill="#475569">2. pending callbacks (system I/O errs)</text>
+                <rect x="234" y="131" width="216" height="26" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2" />
+                <text x="342" y="148" text-anchor="middle" font-family="monospace" font-size="8.7" font-weight="700" fill="#1d4ed8">3. poll: DB / HTTP / fs I/O callbacks</text>
+                <rect x="234" y="161" width="216" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="342" y="177" text-anchor="middle" font-family="monospace" font-size="8.7" fill="#0f172a">4. check: setImmediate callbacks</text>
+                <rect x="234" y="188" width="216" height="18" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+                <text x="342" y="200" text-anchor="middle" font-family="monospace" font-size="8.2" fill="#475569">5. close callbacks (socket.on('close'))</text>
+
+                <!-- Arrow Loop -> Async Backends -->
+                <line x1="466" y1="88" x2="504" y2="88" stroke="#1d4ed8" stroke-width="1.6" />
+                <polygon points="504,88 497,84 497,92" fill="#1d4ed8" />
+                <line x1="466" y1="166" x2="504" y2="166" stroke="#0f172a" stroke-width="1.6" />
+                <polygon points="504,166 497,162 497,170" fill="#0f172a" />
+
+                <!-- OS Async + Thread Pool -->
+                <rect x="504" y="42" width="238" height="78" rx="8" fill="#0f172a" stroke="#1d4ed8" stroke-width="1.4" />
+                <text x="623" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff">OS Async Non-Blocking I/O</text>
+                <text x="623" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.6" fill="#cbd5e1">epoll / kqueue / IOCP (Network Sockets)</text>
+                <text x="623" y="100" text-anchor="middle" font-family="monospace" font-size="8.3" fill="#93c5fd">TCP, HTTP, SQL sockets (Zero Threads)</text>
+
+                <rect x="504" y="132" width="238" height="78" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.4" />
+                <text x="623" y="155" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#0f172a">libuv C++ Thread Pool (4 Workers)</text>
+                <text x="623" y="173" text-anchor="middle" font-family="monospace" font-size="8.6" fill="#334155">fs.promises, crypto (bcrypt/pbkdf2),</text>
+                <text x="623" y="189" text-anchor="middle" font-family="monospace" font-size="8.6" fill="#334155">dns.lookup, zlib compression</text>
+              </svg>
+              <div class="diagram-caption">Fig 3.1: Node.js V8 single-threaded JS execution coupled with libuv event-loop phases, OS kernel socket multiplexing, and the 4-worker C++ pool.</div>
+            </div>
+
+            <h3 id="t3-loop">3. Event Loop Priority, Dry-Run Output Trace &amp; Starvation Traps</h3>
+            <p>
+              Between <em>every</em> event-loop phase tick, Node completely drains microtask queues before entering the next macrotask phase:
+              <strong>1. Synchronous JS</strong> &rarr; <strong>2. <code>process.nextTick</code> queue</strong> &rarr; <strong>3. Promise Microtasks (<code>.then</code> / post-<code>await</code>)</strong> &rarr; <strong>4. Phase Macrotasks (<code>timers</code> &rarr; <code>poll</code> &rarr; <code>check</code>)</strong>.
+            </p>
+            <ul>
+              <li><strong>Classic <code>setTimeout(0)</code> vs <code>setImmediate()</code> Nuance:</strong> In the top-level main module, timer vs check ordering is non-deterministic (depends on process startup milliseconds). Inside an I/O callback (like <code>fs.readFile</code>, executing in the <code>poll</code> phase), the loop moves immediately to <code>check</code> next &mdash; so <strong><code>setImmediate</code> ALWAYS runs before <code>setTimeout(0)</code></strong> inside I/O!</li>
+              <li><strong>Microtask Starvation Trap:</strong> Recursively queuing <code>process.nextTick()</code> (or an endless <code>Promise.then()</code> loop) starves the loop so I/O and timers never fire cleanly.</li>
+            </ul>
+
+            <div class="code-head">
+              <span>Must-Know Dry-Run Question: Predict Exact Console Output Order</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code>console.log("1 sync");
+setTimeout(() =&gt; console.log("4 timeout"), 0);
+setImmediate(() =&gt; console.log("5 immediate (check phase)"));
+Promise.resolve().then(() =&gt; console.log("3 promise microtask"));
+process.nextTick(() =&gt; console.log("2 nextTick microtask"));
+console.log("1b sync");
+
+// Output order:
+// 1 sync  -&gt;  1b sync  -&gt;  2 nextTick microtask  -&gt;  3 promise microtask  -&gt;  4 timeout  -&gt;  5 immediate</code></pre>
+            </div>
+
+            <h3 id="t3-promises">4. Promises &amp; <code>async/await</code> Internals (Chaining, Combinators &amp; Classic Traps)</h3>
+            <p>
+              A <strong>Promise</strong> is an object acting as a placeholder for the eventual result of an async operation. Think of a restaurant order pager: it isn&rsquo;t the meal, it is a guarantee you will receive either a result or a failure while remaining free to handle other tasks.
+            </p>
+            <ul>
+              <li><strong>Three Immutable States:</strong> <code>pending</code> &rarr; <code>fulfilled(value)</code> or <code>rejected(error)</code>. Once settled (fulfilled/rejected), a Promise <strong>never changes state again</strong>. Note that the Promise executor runs synchronously, while <code>.then()</code>/<code>await</code> continuations ALWAYS run asynchronously as microtasks!</li>
+              <li><strong><code>async/await</code> (Syntactic Sugar Over Promises):</strong> Every <code>async</code> function automatically returns a Promise. Calling <code>await expr</code> suspends <strong>only that function frame cleanly</strong> and frees the V8 thread to handle other requests until resolved; <code>try/catch</code> replaces <code>.catch()</code>.</li>
+            </ul>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Combinator</th><th>Resolution / Failure Behavior</th><th>When to Use on Backends</th></tr></thead>
+                <tbody>
+                  <tr><td><code>Promise.all([a, b, c])</code></td><td>Resolves once ALL fulfill; <strong>fails fast immediately</strong> if any one rejects</td><td>Fetching independent SQL/service calls together when every piece is required for the response (~<code>max(t)</code> instead of <code>sum(t)</code>)</td></tr>
+                  <tr><td><code>Promise.allSettled([...])</code></td><td>Waits for ALL, returning <code>{ status, value | reason }</code>; never rejects</td><td>Batch webhooks/notifications where partial failures shouldn&rsquo;t abort reporting</td></tr>
+                  <tr><td><code>Promise.race([...])</code></td><td>Settles with the <strong>very first</strong> Promise to settle (resolve OR reject)</td><td>Adding clean request timeout race (<code>Promise.race([apiCall, rejectAfter(3000)])</code>)</td></tr>
+                  <tr><td><code>Promise.any([...])</code></td><td>Resolves with the <strong>first success</strong>; rejects only if EVERY Promise fails (<code>AggregateError</code>)</td><td>Redundant replica reads where the fastest healthy mirror wins</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-head">
+              <span>Sequential vs Parallel Promises &amp; Common Mistakes</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code>// MISTAKE 1: Forgetting `await` -&gt; prints `Promise { &lt;pending&gt; }` instead of the user row!
+const pendingUser = User.findByPk(1);
+
+// MISTAKE 2: `array.forEach(async ...)` does NOT wait! And `await` inside a loop serializes I/O.
+// FIX for independent concurrent fetches (~max latency instead of sum latency):
+const [user, orders] = await Promise.all([User.findByPk(id), Order.findAll({ where: { userId: id } })]);
+const allUsers = await Promise.all(ids.map((uid) =&gt; User.findByPk(uid)));
+
+// MISTAKE 3: Using *Sync inside HTTP handlers freezes all users:
+// BAD:  const file = fs.readFileSync("large.csv");
+// GOOD: const file = await fs.promises.readFile("large.csv");</code></pre>
+            </div>
+
+            <h3 id="t3-express">5. Express Middleware Chain, Layered Folder Structure &amp; Error Handling</h3>
+            <p>
+              Express sits lightly atop Node&rsquo;s <code>http</code> module cleanly wiring routers and <strong>Middleware functions</strong> (<code>(req, res, next)</code>) in strict registration order:
+              <code>Request &rarr; morgan/logger &rarr; helmet &rarr; cors &rarr; express.json() &rarr; auth &rarr; requireRole &rarr; controller &rarr; Error Handler</code>.
+            </p>
+            <ul>
+              <li><strong>Three Middleware Outcomes (Never Hang!):</strong> Every middleware MUST do one of: (1) call <code>next()</code> to advance, (2) send a final response (<code>res.json(...)</code>), or (3) call <code>next(err)</code> to jump straight to error handling. Registration order matters: <code>express.json()</code> runs before routes inspect <code>req.body</code>, and the 4-argument error handler <code>(err, req, res, next)</code> MUST register <strong>last</strong> after all routes.</li>
+              <li><strong>Express 4 Async Trap vs Express 5:</strong> In Express 4, rejected Promises thrown inside <code>async</code> route handlers are NOT automatically routed to error middleware &mdash; causing silent hangs unless caught cleanly (<code>try/catch</code> + <code>next(err)</code> or a reusable <code>asyncHandler</code> wrapper). Express 5 catches rejected async promises automatically.</li>
+              <li><strong>Production Offloading, Multi-Core &amp; Modules:</strong> Run blocking CPU tasks in <strong>Worker Threads</strong> or job queues (BullMQ/RabbitMQ), scale Node across CPU cores cleanly with <strong>PM2 / <code>cluster</code></strong> behind Nginx TLS reverse proxy, and configure graceful shutdown (<code>SIGTERM</code> close HTTP server &rarr; drain Sequelize pool). CommonJS (<code>require</code>, sync) vs ES Modules (<code>import</code>, static/async).</li>
+            </ul>
+
+            <div class="code-head">
+              <span>Clean Express Architecture, Async Wrapper, 4-Arg Error Handler &amp; Request Inputs</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code>// Folder Split: routes/ -&gt; controllers/ -&gt; services/ -&gt; models/ (Sequelize) -&gt; middleware/
+const express = require("express");
+const helmet = require("helmet");
+const app = express();
+
+app.use(helmet());        // Security headers (CSP, X-Content-Type-Options, etc.)
+app.use(express.json());  // Parses JSON into req.body BEFORE route handlers
+
+// Async wrapper fixes Express 4 unhandled async rejections cleanly
+const wrap = (fn) =&gt; (req, res, next) =&gt; Promise.resolve(fn(req, res, next)).catch(next);
+
+// req.params (:id), req.query (?page=2), req.body (JSON), req.headers, req.cookies
+app.get("/api/v1/products/:id", requireAuth, wrap(async (req, res) =&gt; {
+  const item = await productService.getById(req.params.id);
+  if (!item) return res.status(404).json({ error: { code: "NOT_FOUND" } });
+  return res.status(200).json({ data: item });
+}));
+
+// MUST take 4 parameters `(err, req, res, next)` and be registered LAST after all routes!
+app.use((err, req, res, next) =&gt; {
+  console.error(`[${req.id}]`, err);
+  return res.status(err.status || 500).json({ error: { code: "INTERNAL_ERROR", message: err.publicMessage || "Server error" } });
+});</code></pre>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Backend Framework</th><th>Language &amp; Concurrency Model</th><th>Validation &amp; API Docs</th><th>Typical System Sweet Spot</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Node.js + Express</strong></td><td>JavaScript; single-threaded V8 + <code>libuv</code> event loop</td><td>Manual Zod/Joi middleware &amp; manual OpenAPI YAML</td><td>High-concurrency I/O JSON APIs, unified React + Node full-stack teams</td></tr>
+                  <tr><td><strong>Python + FastAPI</strong></td><td>Python; <code>asyncio</code> event loop + AnyIO threadpool for sync <code>def</code></td><td>Built-in Pydantic models + automatic Swagger at <code>/docs</code></td><td>AI/ML inference APIs (PyTorch/BERT/OpenCV), data/RAG pipelines</td></tr>
+                  <tr><td><strong>Java + Spring Boot</strong></td><td>Java JVM; multi-threaded Tomcat pool / Java 21 Virtual Threads</td><td>Jakarta Bean Validation + Springdoc OpenAPI</td><td>Large enterprise core systems, high-throughput banking &amp; strongly typed monoliths/services</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="t3-qa">6. Topic 3 Cross-Questions &amp; Memory Self-Check</h3>
+            <div class="cheat-grid" style="margin-bottom:1.15rem;">
+              <div class="cheat-card">
+                <h4>Must-Say Event Loop Distinctions</h4>
+                <ul style="margin:0; padding-left:1.1rem;">
+                  <li><code>process.nextTick</code> fires before Promise microtasks; both run between loop phases.</li>
+                  <li><code>bcrypt</code> uses <code>libuv</code>&rsquo;s 4-thread pool so it won&rsquo;t stall JS; <code>while(true){}</code> runs on V8&rsquo;s 1 thread and freezes all traffic.</li>
+                  <li>Express routes run top-to-bottom; missing <code>next()</code> leaves requests hanging forever.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Topic 3 Self-Check Prompts</h4>
+                <ol style="margin:0; padding-left:1.25rem;">
+                  <li>Predict order: sync log, <code>setTimeout(0)</code>, <code>Promise.then</code>, <code>process.nextTick</code>.</li>
+                  <li>Inside <code>fs.readFile</code>, which runs first: <code>setTimeout(0)</code> or <code>setImmediate()</code>?</li>
+                  <li>What are the 3 states of a Promise and why does <code>forEach(async ...)</code> misbehave?</li>
+                  <li>Why does the Express error handler require 4 parameters and sit after routes?</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 1: How does Node.js serve 10,000 concurrent connections on 1 JavaScript thread &mdash; and why doesn't <code>bcrypt.hash()</code> block other users?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t3p1">Reveal Answer</button></div>
+              <div class="practice-ans" id="t3p1">
+                V8 executes JS handlers synchronously, but whenever an async DB query or network call starts, <code>libuv</code> delegates socket waiting to non-blocking OS kernel APIs (<code>epoll</code>/<code>kqueue</code>) and continues serving other clients immediately. Operations that have no async OS syscall &mdash; specifically disk <code>fs</code> and CPU crypto like <code>bcrypt</code> &mdash; run off-thread inside <code>libuv</code>&rsquo;s 4-worker C++ thread pool so V8 never stalls (except for sync JS computation or heavy loops on the main thread).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 2: Why is <code>Promise.all([getA(), getB()])</code> faster than sequential <code>await getA(); await getB();</code>, and what happens if <code>getB()</code> rejects?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t3p2">Reveal Answer</button></div>
+              <div class="practice-ans" id="t3p2">
+                Sequential awaits take total time <code>t1 + t2</code> because <code>getB()</code> doesn&rsquo;t start until <code>getA()</code> completes. <code>Promise.all</code> fires both promises concurrently so total duration drops to <code>max(t1, t2)</code>. However, <code>Promise.all</code> <strong>fails fast</strong>: if <code>getB()</code> rejects, the outer call rejects immediately without waiting for <code>getA()</code> (use <code>Promise.allSettled</code> when partial results matter).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 3: In Express 4, an engineer writes an <code>async</code> route handler that throws a database error without <code>try/catch</code>. What happens to the HTTP client?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t3p3">Reveal Answer</button></div>
+              <div class="practice-ans" id="t3p3">
+                In Express 4, throwing inside an <code>async</code> route returns a rejected Promise that Express ignores by default &mdash; so the centralized 4-arg error middleware never executes, and the client hangs until proxy timeout (<code>504</code>) alongside an <code>UnhandledPromiseRejection</code> warning. Wrapping async handlers with <code>fn(req, res, next).catch(next)</code> (or using Express 5) routes rejections cleanly to the error middleware.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 4: Compare how a single Node server scales across all 8 cores of a production VM vs scaling horizontally across multiple servers.</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t3p4">Reveal Answer</button></div>
+              <div class="practice-ans" id="t3p4">
+                One Node process runs JS on a single core. On an 8-core machine, use the Node <code>cluster</code> module or <strong>PM2 cluster mode</strong> to fork 8 worker processes sharing port/sockets; for CPU algorithms inside one process, use <strong>Worker Threads</strong>; across machines, keep the API stateless (JWT + external MariaDB/Redis) and scale horizontally behind an Nginx or cloud load balancer.
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
                SELF-TEST QUIZ (GROWS PER TOPIC)
                ============================================================== -->
           <section class="quiz-card" id="quiz-sec">
             <div class="quiz-top">
               <div>
-                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (18 Questions Live &mdash; Topics 1&ndash;2)</h2>
+                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (26 Questions Live &mdash; Topics 1&ndash;3)</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  Tests Topic 1 (HTTP wire anatomy, CRUD handlers &amp; fetch wrapper, Idempotency, Status Codes, REST vs GraphQL, CORS) and Topic 2 (bcrypt salting, JWT internals, Refresh Rotation, Storage trade-offs, RBAC/ABAC, Attacks &amp; IDOR).
+                  Tests Topics 1&ndash;3: HTTP/REST/CORS, JWT/Cookies/RBAC, V8 + libuv Event Loop, Microtask ordering, Promises &amp; combinators, and Express middleware/error handling.
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -905,10 +1172,10 @@ app.patch("/api/v1/products/:id", requireAuth, requireRole("ADMIN", "MANAGER"), 
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:58ch; margin:0 auto 1rem;">
-                Test deep interview readiness across Topics 1&ndash;2: separate handlers vs shared client wrapper, <code>fetch()</code> error handling, PUT vs PATCH schemas, CORS, JWT storage, M-N RBAC tables, OIDC, and attack defenses.
+                Verify mastery across HTTP &amp; REST (Topic 1), Auth &amp; Security (Topic 2), and Node.js Event Loop, Promises &amp; Express internals (Topic 3).
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
-                Start Self-Test Quiz (18 Questions)
+                Start Self-Test Quiz (26 Questions)
               </button>
             </div>
 
