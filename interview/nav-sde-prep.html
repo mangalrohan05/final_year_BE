@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full-Stack &amp; Core SDE Interview Playbook — 14-Topic Roadmap</title>
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg" />
+  <link rel="stylesheet" href="../assets/css/study-neutral.css" />
+  <link rel="stylesheet" href="../assets/css/study-tools.css" />
+  <style>
+    .container { max-width: 920px; }
+    html.sidebar-collapsed .container, body.sidebar-collapsed .container { max-width: 1080px; }
+    .status-chip {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      background: var(--subtle);
+      color: var(--muted);
+      border: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    .status-chip.is-live {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+  </style>
+  <script src="../assets/js/page-shell.js"></script>
+</head>
+<body data-theme-default="dark" data-progress-key="nav_sde_prep_done" data-check-sel=".prep-check" data-check-attr="topic" data-progress-bar="prepProgressBar" data-progress-label="prepProgressLabel" data-progress-suffix="Topics Mastered">
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.6rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">&#9776; Topics</button>
+      <a href="../index.html#branches" class="btn">&larr; Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">SDE PREP</span>
+        <span>Full-Stack &amp; Core SDE Playbook</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="14-Topic SDE Interview Roadmap">
+      <div class="nav-group-title">14-Topic SDE Roadmap</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#overview">Roadmap &amp; Progress</a></li>
+        <li><a class="nav-link" href="#topic-1">1. HTTP &amp; REST APIs</a></li>
+        <li><a class="nav-link" href="#t1-http" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Request/Response &amp; HTTP/2</a></li>
+        <li><a class="nav-link" href="#t1-methods" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Methods &amp; Idempotency</a></li>
+        <li><a class="nav-link" href="#t1-status" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Status Codes &amp; Errors</a></li>
+        <li><a class="nav-link" href="#t1-rest" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Express vs FastAPI &amp; Paging</a></li>
+        <li><a class="nav-link" href="#t1-cors" style="padding-left:1.1rem; font-size:0.79rem;">&bull; CORS &amp; Preflight Mechanics</a></li>
+        <li><a class="nav-link" href="#t1-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 1 Cross-Questions (6)</a></li>
+        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (8 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.42rem; flex-wrap:wrap;">
+            <a href="../index.html#branches" style="color:var(--accent); text-decoration:none; font-weight:600;">Home</a>
+            <span>&rsaquo;</span>
+            <a href="../index.html#branches" style="color:var(--accent); text-decoration:none; font-weight:600;">Interview</a>
+            <span>&rsaquo;</span>
+            <strong style="color:var(--text);">Full-Stack &amp; Core SDE Playbook</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn btn-primary" href="nav-sde-prep.html">14-Topic SDE Playbook</a>
+            <a class="btn" href="web-dev.html">Web Development</a>
+            <a class="btn" href="sql-dbms.html">SQL &amp; DBMS</a>
+            <a class="btn" href="../index.html#branches">Portal Home</a>
+          </div>
+        </div>
+
+        <section id="sde-playbook">
+          <div class="unit-super-heading">
+            <span class="unit-label">FRESHER SDE INTERVIEW ROADMAP &bull; DEEP TECHNICAL PLAYBOOK</span>
+            <h1>Full-Stack, Java/OOP, SQL &amp; Applied AI SDE Interview Guide</h1>
+            <p>
+              Structured end-to-end interview playbook built for fresher Software Development Engineer drives at enterprise and fintech engineering teams (such as NAV Funds, Jaipur). Covers REST/HTTP APIs, Auth/RBAC, Node/Express internals, MariaDB/SQL &amp; Sequelize transactions, React, Java OOP/SOLID/Concurrency, System Design, DSA, CI/CD &amp; Linux, Core CS, ML/NLP/RAG/CV, and STAR architecture walkthroughs.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#overview">14-Topic Map</a>
+              <a class="jump-chip" href="#topic-1">Topic 1: HTTP &amp; REST</a>
+              <a class="jump-chip" href="#t1-methods">Idempotency</a>
+              <a class="jump-chip" href="#t1-status">Status Codes</a>
+              <a class="jump-chip" href="#t1-rest">Express vs FastAPI</a>
+              <a class="jump-chip" href="#t1-cors">CORS Preflight</a>
+              <a class="jump-chip" href="#t1-qa">Cross-Questions</a>
+              <a class="jump-chip" href="#quiz-sec">Self-Test Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               ROADMAP OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="overview">
+            <div class="topic-title">
+              <span>14-Topic Master Roadmap &amp; Progress Tracker</span>
+              <div class="title-meta"><span class="marks-note">Enterprise &amp; Fintech SDE Focus</span></div>
+            </div>
+
+            <div style="margin-bottom:0.95rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
+                <span>Roadmap Completion Progress</span>
+                <span id="prepProgressLabel">0 / 1 Topics Mastered</span>
+              </div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prepProgressBar"></div></div>
+            </div>
+
+            <p>
+              Fresher panels typically verify <strong>three layers simultaneously</strong>: (1) whether you deeply understand the tools on your stack rather than just library syntax, (2) whether you can protect data integrity across APIs and SQL transactions under concurrency/network failures, and (3) strong Java OOP, SQL, and problem-solving fundamentals.
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>#</th><th>Topic Focus</th><th>Key Engineering Stack Hook</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1</strong></td><td><a class="unit-link" href="#topic-1">Web Fundamentals: HTTP &amp; REST APIs</a></td><td>REST APIs, Express.js, FastAPI</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
+                  <tr><td><strong>2</strong></td><td>Authentication: JWT, Sessions, Cookies &amp; RBAC</td><td>JWT, Cookies, Middleware RBAC</td><td><span class="status-chip">Next</span></td></tr>
+                  <tr><td><strong>3</strong></td><td>Node.js &amp; Express Internals</td><td>Event Loop, Microtasks, Middleware</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>4</strong></td><td>Databases &amp; SQL: Schema, Normalization, Indexes &amp; Joins</td><td>MariaDB, MySQL, Schema Design</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>5</strong></td><td>Transactions, ACID, Isolation Levels &amp; ORMs</td><td>Sequelize ORM, Migrations, Locks</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>6</strong></td><td>React: Rendering, Hooks, State &amp; Performance</td><td>React.js, Fiber, Rendering</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>7</strong></td><td>Java &amp; OOP: Pillars, SOLID, Collections, JVM &amp; Threads</td><td>Java OOP, Core Collections, GC</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>8</strong></td><td>Design Patterns &amp; System Design Basics</td><td>Singleton, Strategy, Caching, Scaling</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>9</strong></td><td>DSA: Core Patterns &amp; Complexity</td><td>Sliding Window, Trees, Graphs, DP</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>10</strong></td><td>Deployment, CI/CD, Git &amp; Linux</td><td>Hostinger, Vercel, Render, Git, CLI</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>11</strong></td><td>OS &amp; Computer Networks</td><td>Threads, Deadlocks, Paging, TCP/TLS</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>12</strong></td><td>ML &amp; NLP Basics: BERT, Sentence-BERT, Embeddings, Classifiers</td><td>Embeddings, SVC, spaCy, Metrics</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>13</strong></td><td>RAG, Vector DBs, CV/OCR &amp; VLMs</td><td>ChromaDB, YOLOv8, OpenCLIP, EasyOCR, Qwen</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>14</strong></td><td>Behavioral &amp; Architecture Walkthroughs (STAR + Defense)</td><td>End-to-End Trade-Off Storytelling</td><td><span class="status-chip">Queued</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               TOPIC 1: WEB FUNDAMENTALS — HTTP AND REST APIS
+               ============================================================== -->
+          <article class="topic" id="topic-1">
+            <div class="topic-title">
+              <span>Topic 1: Web Fundamentals &mdash; HTTP &amp; REST APIs</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="t1" /> Mark Done</label>
+                <span class="unit-badge">REST APIs &bull; Express &bull; FastAPI</span>
+              </div>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head">
+                <span>30-Second Spoken Core Model &amp; Fintech Interview Angle</span>
+                <span class="solved-badge">Elevator Summary</span>
+              </div>
+              <p style="margin:0; font-size:0.93rem;">
+                &ldquo;HTTP is a <strong>stateless</strong> application-layer request-response protocol where every call carries full context (verb, URI, headers, auth, body) without the server remembering past connections. In a REST API (whether Express.js or FastAPI), we expose resource nouns cleanly, enforce idempotency on mutations so flaky network retries never duplicate database writes, return exact status codes (<code>401</code> vs <code>403</code> vs <code>409</code> vs <code>422</code>), paginate large ledgers with indexed cursors instead of slow <code>OFFSET</code>s, and lock cross-origin access via explicit CORS allowlists.&rdquo;
+              </p>
+            </div>
+
+            <h3 id="t1-http">1. HTTP Request/Response Anatomy &amp; Protocol Versions (1.1 vs 2 vs 3)</h3>
+            <p>
+              Before an Express router handler or FastAPI view executes a single line of business logic, a structured HTTP message arrives over TCP/TLS (HTTPS). Understanding the exact wire sections tells you <em>where</em> data lives &mdash; headers carry metadata and auth tokens, query strings carry filtering/pagination parameters, path parameters identify specific resources, and bodies carry JSON payloads.
+            </p>
+            <ul>
+              <li><strong>Statelessness Rule:</strong> HTTP preserves zero automatic session state between Request #1 and Request #2. Even if both flow over the same reused TCP <code>Connection: keep-alive</code> socket, the backend cannot assume Request #2 came from the user of Request #1 unless a signed token or <code>Cookie</code> header is explicitly transmitted every time. This is why horizontal load balancers can route Request #1 to Server A and Request #2 to Server B effortlessly.</li>
+              <li><strong>HTTP Request Anatomy:</strong>
+                <ol>
+                  <li><em>Request Line:</em> <code>POST /api/v1/inventory/adjustments HTTP/2</code> (Method + Path/Query + Protocol).</li>
+                  <li><em>Headers:</em> Key-value metadata such as <code>Host</code>, <code>Authorization: Bearer &lt;token&gt;</code>, <code>Content-Type: application/json</code>, <code>Idempotency-Key: &lt;uuid&gt;</code>, and <code>Accept</code>. Headers are case-insensitive in HTTP/1.1 and lowercased by spec in HTTP/2.</li>
+                  <li><em>Body (Optional):</em> Raw bytes parsed according to <code>Content-Type</code> (JSON, <code>multipart/form-data</code> for uploads, or URL-encoded form data).</li>
+                </ol>
+              </li>
+              <li><strong>HTTP/1.1 vs HTTP/2 vs HTTP/3:</strong> HTTP/1.1 sends plain-text messages sequentially on one TCP connection, suffering <strong>Application Head-of-Line (HoL) Blocking</strong> (browsers open 6 parallel TCP sockets per host to cope). HTTP/2 sends <strong>multiplexed binary frames</strong> cleanly interleaved over 1 single TCP connection with <code>HPACK</code> header compression, fixing app-layer HoL blocking (though packet loss still stalls TCP at transport layer). HTTP/3 swaps TCP for <strong>QUIC over UDP</strong> so lost packets in one stream never freeze independent streams.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="HTTP request lifecycle from client through reverse proxy, CORS check, auth middleware, validation, idempotency, and database commit">
+                <rect x="0" y="0" width="760" height="225" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="380" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">REST API REQUEST-TO-DATABASE EXECUTION PIPELINE (EXPRESS / FASTAPI)</text>
+
+                <!-- Step 1 Client -->
+                <rect x="16" y="48" width="112" height="106" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4" />
+                <text x="72" y="70" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#1d4ed8">Client / React</text>
+                <text x="72" y="88" text-anchor="middle" font-family="monospace" font-size="9" fill="#334155">POST /api/items</text>
+                <text x="72" y="103" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#475569">Authorization</text>
+                <text x="72" y="117" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#475569">Idempotency-Key</text>
+                <text x="72" y="135" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#1d4ed8">JSON Body</text>
+
+                <line x1="128" y1="100" x2="152" y2="100" stroke="#1d4ed8" stroke-width="1.7" />
+                <polygon points="152,100 145,96 145,104" fill="#1d4ed8" />
+
+                <!-- Step 2 Reverse Proxy -->
+                <rect x="152" y="54" width="102" height="94" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.3" />
+                <text x="203" y="76" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#0f172a">Proxy / Edge</text>
+                <text x="203" y="93" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" fill="#334155">TLS Termination</text>
+                <text x="203" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" fill="#334155">Rate Limit (429)</text>
+                <text x="203" y="123" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" fill="#334155">Timeout (504)</text>
+
+                <line x1="254" y1="100" x2="278" y2="100" stroke="#1d4ed8" stroke-width="1.7" />
+                <polygon points="278,100 271,96 271,104" fill="#1d4ed8" />
+
+                <!-- Step 3 CORS + Auth -->
+                <rect x="278" y="48" width="132" height="106" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.3" />
+                <text x="344" y="69" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8">Middleware Layer</text>
+                <text x="344" y="87" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" fill="#0f172a">1. CORS Allowlist</text>
+                <text x="344" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" fill="#0f172a">2. JSON Parse (400)</text>
+                <text x="344" y="117" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" fill="#0f172a">3. Auth Verify (401)</text>
+                <text x="344" y="132" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" fill="#0f172a">4. RBAC Role (403)</text>
+
+                <line x1="410" y1="100" x2="434" y2="100" stroke="#1d4ed8" stroke-width="1.7" />
+                <polygon points="434,100 427,96 427,104" fill="#1d4ed8" />
+
+                <!-- Step 4 Validation & Controller -->
+                <rect x="434" y="48" width="142" height="106" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.3" />
+                <text x="505" y="69" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8">Validation &amp; Logic</text>
+                <text x="505" y="87" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" fill="#0f172a">Pydantic / Zod (422)</text>
+                <text x="505" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" fill="#0f172a">Idempotency Check</text>
+                <text x="505" y="117" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" fill="#0f172a">Duplicate Guard (409)</text>
+                <text x="505" y="132" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" fill="#0f172a">Parameterized Query</text>
+
+                <line x1="576" y1="100" x2="600" y2="100" stroke="#1d4ed8" stroke-width="1.7" />
+                <polygon points="600,100 593,96 593,104" fill="#1d4ed8" />
+
+                <!-- Step 5 Database -->
+                <rect x="600" y="54" width="142" height="94" rx="8" fill="#0f172a" stroke="#1d4ed8" stroke-width="1.5" />
+                <text x="671" y="79" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff">MariaDB / SQL</text>
+                <text x="671" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" fill="#cbd5e1">ACID Transaction</text>
+                <text x="671" y="114" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" fill="#cbd5e1">UNIQUE Key Check</text>
+                <text x="671" y="132" text-anchor="middle" font-family="monospace" font-size="8.8" font-weight="700" fill="#93c5fd">201 Created + Location</text>
+
+                <!-- Return path -->
+                <line x1="671" y1="148" x2="671" y2="188" stroke="#475569" stroke-width="1.4" />
+                <line x1="671" y1="188" x2="72" y2="188" stroke="#475569" stroke-width="1.4" />
+                <line x1="72" y1="188" x2="72" y2="154" stroke="#475569" stroke-width="1.4" />
+                <polygon points="72,154 68,161 76,161" fill="#475569" />
+                <rect x="225" y="175" width="290" height="24" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1" />
+                <text x="370" y="191" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#1d4ed8">&larr; Standardized JSON Response + ETag / Cache-Control / Request-ID</text>
+              </svg>
+              <div class="diagram-caption">Fig 1.1: Full request execution order &mdash; reverse proxy &rarr; CORS/Auth/RBAC middleware &rarr; validation &amp; idempotency check &rarr; transactional SQL persistence.</div>
+            </div>
+
+            <h3 id="t1-methods">2. HTTP Methods, Safety &amp; Idempotency (Preventing Duplicate Financial Writes)</h3>
+            <p>
+              Two concepts interviewers frequently test together are <strong>Safety</strong> (the call makes zero server state change &mdash; read-only) and <strong>Idempotency</strong> (sending the identical request 1 time or 10 times leaves the backend database in the exact same final state, even if HTTP status codes or retry logs differ).
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Method</th><th>Purpose</th><th>Body?</th><th>Safe?</th><th>Idempotent?</th><th>Real Backend Behavior</th></tr></thead>
+                <tbody>
+                  <tr><td><code>GET</code></td><td>Read resource / list</td><td>No (by spec)</td><td>Yes</td><td>Yes</td><td>Cacheable (<code>ETag</code>); zero DB mutations allowed on <code>GET</code></td></tr>
+                  <tr><td><code>HEAD</code></td><td>Fetch headers only</td><td>No</td><td>Yes</td><td>Yes</td><td>Exact headers of <code>GET</code> (size/type check) with zero body bytes</td></tr>
+                  <tr><td><code>OPTIONS</code></td><td>Inspect capabilities / CORS</td><td>No</td><td>Yes</td><td>Yes</td><td>Browser preflight checking allowed origins, methods &amp; headers</td></tr>
+                  <tr><td><code>POST</code></td><td>Create resource / non-idempotent action</td><td>Yes</td><td><strong>No</strong></td><td><strong>No</strong></td><td>Creates a new record on each call unless guarded by <code>Idempotency-Key</code></td></tr>
+                  <tr><td><code>PUT</code></td><td>Replace whole target resource (or upsert at URI)</td><td>Yes</td><td>No</td><td><strong>Yes</strong></td><td>Missing fields reset/nulled; repeating same payload stays identical</td></tr>
+                  <tr><td><code>PATCH</code></td><td>Partially update listed fields only</td><td>Yes</td><td>No</td><td>Depends</td><td><code>{ "price": 500 }</code> is idempotent; <code>{ "$inc": 1 }</code> is NOT</td></tr>
+                  <tr><td><code>DELETE</code></td><td>Remove target resource</td><td>Rare</td><td>No</td><td><strong>Yes</strong></td><td>State ends deleted whether 1st call returned <code>204</code> or 2nd returns <code>404</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="solved-box" open>
+              <summary class="solved-head">Critical Production Pattern: Making Unreliable <code>POST</code> Mutations Retry-Safe (<code>Idempotency-Key</code>)</summary>
+              <p style="margin-bottom:0.55rem;">
+                Imagine a user submits a stock adjustment or fund transaction via <code>POST /api/transfers</code>. The backend inserts the database row and commits, <strong>but Wi-Fi drops 50 ms before the <code>201 Created</code> reaches the browser</strong>. The client retries automatically or clicks Submit again &mdash; charging/inserting twice!
+              </p>
+              <div class="step">
+                <span class="step-line"><strong>Step 1 (Client):</strong> Generate one UUID v4 per logical user submit action (keep the same key across network retries of that click; generate a fresh UUID only on a brand-new form submission) and send <code>Idempotency-Key: &lt;uuid&gt;</code>.</span>
+                <span class="step-line"><strong>Step 2 (Database Guarantee):</strong> Keep an <code>idempotency_keys</code> table with a <code>UNIQUE(user_id, idem_key)</code> constraint and store <code>(request_hash, response_status, response_body)</code> inside the <strong>same SQL transaction</strong> as the write.</span>
+                <span class="step-line"><strong>Step 3 (Replay vs Tamper):</strong> If the same key arrives with the same <code>request_hash</code>, return the stored response immediately without executing the mutation twice; if the payload differs under the same key, reject with <code>422 Unprocessable Entity</code> or <code>409 Conflict</code>.</span>
+              </div>
+            </details>
+
+            <h3 id="t1-status">3. HTTP Status Code Precision &amp; Consistent Error Contracts</h3>
+            <p>
+              A common fresher bug is returning <code>200 OK</code> everywhere with <code>{ "success": false }</code>, or returning <code>500</code> when a user sends bad input. Enterprise APIs signal failure semantics cleanly so reverse proxies, client retries, and monitoring dashboards behave accurately.
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Code</th><th>Exact Meaning</th><th>Contrast Trap Fixed</th></tr></thead>
+                <tbody>
+                  <tr><td><code>200 OK</code> / <code>201 Created</code> / <code>202 Accepted</code> / <code>204 No Content</code></td><td>Sync read/update / Created resource (with <code>Location</code>) / Queued background job (ML/OCR inference) / Deleted cleanly (empty body)</td><td>Long ML/OCR jobs (20+ sec) should return <code>202 Accepted</code> + job status URL instead of holding an HTTP thread until timeout.</td></tr>
+                  <tr><td><code>301</code> vs <code>302</code> vs <code>307</code> / <code>308</code></td><td>Redirects (permanent vs temporary)</td><td>Older browsers convert <code>POST</code> &rarr; <code>GET</code> on <code>301/302</code>; use <code>307</code> (temp) or <code>308</code> (perm) to preserve HTTP method strictly.</td></tr>
+                  <tr><td><code>400 Bad Request</code> vs <code>422 Unprocessable</code></td><td>Malformed syntax vs valid JSON failing domain constraints</td><td>Invalid JSON syntax (missing brace) = <code>400</code>; valid JSON with <code>quantity: -3</code> or bad email = <code>422</code> (FastAPI default via Pydantic).</td></tr>
+                  <tr><td><code>401 Unauthorized</code> vs <code>403 Forbidden</code></td><td><strong>Authentication failed</strong> vs <strong>Authorization denied</strong></td><td>Expired/missing JWT = <code>401</code> (trigger login/refresh); valid JWT with role <code>staff</code> hitting an <code>admin</code> delete = <code>403</code> (never refresh loop!).</td></tr>
+                  <tr><td><code>409 Conflict</code></td><td>State collision in database</td><td>Duplicate SKU/email on signup, stale optimistic-lock version number, or concurrent edit conflict on inventory stock.</td></tr>
+                  <tr><td><code>429 Too Many Requests</code></td><td>Rate limiter triggered</td><td>Always pair with <code>Retry-After</code> header so clients wait cleanly before backoff retry.</td></tr>
+                  <tr><td><code>500</code> vs <code>502 Bad Gateway</code> vs <code>504 Gateway Timeout</code></td><td>App exception vs dead upstream reply vs slow upstream timeout</td><td>Proxy gets invalid/dropped socket from crashed Node/FastAPI app = <code>502</code>; proxy waits past timeout limit while DB/VLM hangs = <code>504</code>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-head">
+              <span>Standard Production Error Envelope (Zero Stack Trace Leakage)</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code>{
+  "error": {
+    "code": "INSUFFICIENT_STOCK",
+    "message": "Requested quantity (15) exceeds available inventory (9) for SKU-402.",
+    "requestId": "req_8f9c2a1e",
+    "details": [{ "field": "quantity", "reason": "exceeds_on_hand" }]
+  }
+}</code></pre>
+            </div>
+
+            <h3 id="t1-rest">4. REST Design, Express.js vs. FastAPI &amp; Keyset Pagination</h3>
+            <p>
+              Having both <strong>Node.js/Express</strong> and <strong>Python/FastAPI</strong> backends in your toolkit is a huge interview strength &mdash; expect questions comparing when each fits best, how parameter extraction works (route params vs query strings vs bodies), and how to keep list endpoints fast when tables grow large.
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Dimension</th><th>Node.js + Express.js</th><th>Python + FastAPI (ASGI / Uvicorn)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Core Concurrency</strong></td><td>Single-threaded V8 + <code>libuv</code> event loop; great for high-concurrency JSON I/O</td><td><code>asyncio</code> event loop + Starlette/Uvicorn; offloads plain sync <code>def</code> routes to an AnyIO worker threadpool</td></tr>
+                  <tr><td><strong>Schema Validation</strong></td><td>Unopinionated &mdash; wire Zod, Joi, or Express-validator manually per route</td><td>Built-in <strong>Pydantic</strong> type annotations auto-parse, validate, serialize, and emit <code>422</code> cleanly</td></tr>
+                  <tr><td><strong>API Documentation</strong></td><td>Manual Swagger/OpenAPI YAML setup</td><td>Auto-generated live OpenAPI 3.1 schema (<code>/docs</code>, <code>/redoc</code>) directly from Python type hints</td></tr>
+                  <tr><td><strong>Best Workload Fit</strong></td><td>Real-time dashboards, I/O-heavy CRUD backends sharing TypeScript/JS models with React</td><td>ML/NLP model serving, OCR/vector pipelines (PyTorch, BERT, OpenCV), async microservices</td></tr>
+                  <tr><td><strong>Hidden Blocking Trap</strong></td><td>Heavy synchronous CPU loops (crypto/parsing huge CSVs) stall ALL requests on the event loop</td><td>Calling blocking sync code (<code>time.sleep()</code>, blocking DB driver) inside <code>async def</code> stalls the event loop (use <code>def</code> or <code>async</code> drivers!)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ul>
+              <li><strong>Resource Naming Rules:</strong> Use plural nouns (<code>/api/v1/products</code>, <code>/api/v1/products/42/audits</code>), NOT action verbs in paths (<code>/getProductById</code> is RPC-style, not REST). Put filtering/sorting/pagination in query strings (<code>GET /api/v1/products?category=hardware&amp;sort=-updatedAt&amp;limit=25</code>).</li>
+              <li><strong>Pagination Strategy &mdash; Offset vs. Cursor/Keyset:</strong> <code>LIMIT 25 OFFSET 50000</code> forces MySQL/MariaDB to read and discard 50,025 rows on every request and causes <em>duplicate or skipped items</em> if new records insert while paging. <strong>Cursor (Keyset) Pagination</strong> uses <code>WHERE id &lt; :cursor ORDER BY id DESC LIMIT 25</code> &mdash; jumping directly in <code>O(log N)</code> via the B+Tree index cleanly regardless of page depth.</li>
+            </ul>
+
+            <div class="code-head">
+              <span>Idempotent Create + Keyset Pagination in Express.js (Node + Zod)</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code>// POST /api/v1/items  (Zod validation + transaction-backed Idempotency-Key)
+app.post("/api/v1/items", requireAuth, requireRole("ADMIN"), async (req, res, next) =&gt; {
+  try {
+    const idemKey = req.get("Idempotency-Key");
+    if (!idemKey) return res.status(400).json({ error: { code: "MISSING_IDEMPOTENCY_KEY" } });
+
+    const parsed = ItemSchema.safeParse(req.body);
+    if (!parsed.success) return res.status(422).json({ error: { code: "VALIDATION_ERROR", details: parsed.error.issues } });
+
+    const result = await sequelize.transaction(async (t) =&gt; {
+      const existing = await IdempotencyRecord.findOne({ where: { userId: req.user.id, key: idemKey }, transaction: t });
+      if (existing) return { status: existing.status, body: existing.responseBody, replayed: true };
+
+      const item = await Item.create({ ...parsed.data, createdBy: req.user.id }, { transaction: t });
+      const payload = { data: item };
+      await IdempotencyRecord.create({ userId: req.user.id, key: idemKey, status: 201, responseBody: payload }, { transaction: t });
+      return { status: 201, body: payload, replayed: false };
+    });
+
+    if (!result.replayed) res.set("Location", `/api/v1/items/${result.body.data.id}`);
+    return res.status(result.status).json(result.body);
+  } catch (err) {
+    if (err.name === "SequelizeUniqueConstraintError") return res.status(409).json({ error: { code: "DUPLICATE_SKU" } });
+    return next(err);
+  }
+});</code></pre>
+            </div>
+
+            <div class="code-head">
+              <span>Cursor Pagination &amp; Strict Validation in FastAPI (Python + Pydantic)</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code>from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
+from pydantic import BaseModel, Field
+
+router = APIRouter(prefix="/api/v1/claims", tags=["claims"])
+
+class ClaimCreate(BaseModel):
+    headline: str = Field(min_length=10, max_length=300)
+    confidence: float = Field(ge=0.0, le=1.0)
+
+@router.get("")
+async def list_claims(
+    after_id: int | None = Query(default=None, gt=0),
+    limit: int = Query(default=20, ge=1, le=100),
+    db = Depends(get_db),
+):
+    rows = await db.fetch_claims_after(after_id=after_id, limit=limit + 1)
+    has_more = len(rows) &gt; limit
+    items = rows[:limit]
+    return {"data": items, "next_cursor": items[-1]["id"] if has_more else None}
+
+@router.post("", status_code=status.HTTP_201_CREATED)
+def submit_claim_sync(payload: ClaimCreate, x_request_id: str | None = Header(default=None)):
+    # Plain `def` route safely runs blocking ML/DB work inside FastAPI's worker threadpool
+    return {"request_id": x_request_id, "score": score_claim(payload.headline)}</code></pre>
+            </div>
+
+            <h3 id="t1-cors">5. Cross-Origin Resource Sharing (CORS) &amp; Preflight Traps</h3>
+            <p>
+              <strong>Same-Origin Policy (SOP)</strong> is a <em>browser-only</em> protection: scheme + host + port must match (<code>https://app.site.com:443</code> &ne; <code>https://api.site.com:443</code>). CORS punches controlled holes in SOP using HTTP headers.
+            </p>
+            <ul>
+              <li><strong>Why <code>OPTIONS</code> Preflight Fires:</strong> Only &ldquo;simple requests&rdquo; (<code>GET/HEAD/POST</code> with plain headers like <code>text/plain</code>) go straight to the endpoint. Sending <code>Content-Type: application/json</code>, <code>Authorization: Bearer ...</code>, <code>PUT</code>, or <code>DELETE</code> causes the browser to automatically fire a lightweight <code>OPTIONS</code> check first.</li>
+              <li><strong>Three Rules Never to Break in Prod:</strong>
+                <ol>
+                  <li>Allow only exact trusted origin URLs from env config (e.g. <code>https://portal.company.com</code>), caching preflight via <code>Access-Control-Max-Age: 600</code> to stop redundant <code>OPTIONS</code> latency spikes.</li>
+                  <li><strong>Never combine</strong> <code>Access-Control-Allow-Credentials: true</code> with <code>Access-Control-Allow-Origin: *</code> (browsers block it, and naive <code>origin: true</code> reflection leaks authenticated responses to any malicious tab).</li>
+                  <li>Remember: CORS protects browser users, <strong>NOT API servers against attackers</strong> &mdash; anyone can still call your backend directly via <code>curl</code>, so authentication and RBAC remain mandatory on every protected endpoint.</li>
+                </ol>
+              </li>
+            </ul>
+
+            <h3 id="t1-qa">6. Topic 1 Cross-Questions &amp; Interview Traps (NAV / Backend Panels)</h3>
+            <div class="cheat-grid" style="margin-bottom:1.15rem;">
+              <div class="cheat-card">
+                <h4>Key Checklist for APIs</h4>
+                <ul style="margin:0; padding-left:1.1rem;">
+                  <li>Idempotent writes on flaky networks via <code>Idempotency-Key</code></li>
+                  <li>Strict JSON validation (<code>422</code>) + parameterized queries</li>
+                  <li>Cursor pagination for live multi-user tables</li>
+                  <li>Clean separation of <code>401</code> (token) vs <code>403</code> (role)</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Top Pitfalls Interviewers Catch</h4>
+                <ul style="margin:0; padding-left:1.1rem;">
+                  <li>Putting sensitive PII/tokens in <code>GET</code> query URLs (cached in proxy/browser logs!)</li>
+                  <li>Using <code>POST</code> for everything instead of RESTful nouns &amp; verbs</li>
+                  <li>Returning raw SQL stack traces on <code>500</code> errors</li>
+                  <li>Running blocking CPU code inside <code>async def</code> / Node loop</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 1: Why does a request succeed cleanly in Postman/curl, fail with CORS in React, and why shouldn't you fix it with <code>origin: "*"</code> and <code>credentials: true</code>?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t1p1">Reveal Answer</button></div>
+              <div class="practice-ans" id="t1p1">
+                Postman and curl do not run a browser DOM sharing cookies across tabs, so they bypass the Same-Origin Policy entirely. Browsers issue an automatic <code>OPTIONS</code> preflight for <code>application/json</code> or <code>Authorization</code> headers. Pairing <code>*</code> (or blind origin reflection) with <code>Access-Control-Allow-Credentials: true</code> is rejected by the Fetch spec because any malicious website could silently borrow the user&rsquo;s cookies and exfiltrate private API data. Always validate <code>Origin</code> against an explicit allowlist.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 2: A finance or inventory write timed out on mobile after committing to MariaDB. How do you ensure a user hitting Retry never creates a second ledger entry?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t1p2">Reveal Answer</button></div>
+              <div class="practice-ans" id="t1p2">
+                Require an <code>Idempotency-Key</code> header (client-generated UUID per submit attempt) alongside a unique index <code>(user_id, idem_key)</code> inside the same SQL transaction as the write. On retry, the backend spots the committed key, skips re-inserting the mutation, and replays the exact original <code>201 Created</code> response cleanly.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 3: Contrast <code>401</code>, <code>403</code>, <code>409</code>, and <code>422</code> with concrete examples from an Inventory/Portfolio API.</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t1p3">Reveal Answer</button></div>
+              <div class="practice-ans" id="t1p3">
+                <code>401 Unauthorized</code>: expired or missing JWT (unknown identity). <code>403 Forbidden</code>: valid JWT for an intern/viewer attempting an admin-only product deletion. <code>409 Conflict</code>: valid admin request attempting to create a duplicate SKU or update a stale inventory version row. <code>422 Unprocessable Entity</code>: valid syntax JSON with invalid domain semantics, such as <code>stock: -10</code> or a malformed date string.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 4: Compare <code>PUT</code> and <code>PATCH</code> when updating a user profile or inventory item, and explain a classic data-loss bug with <code>PUT</code>.</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t1p4">Reveal Answer</button></div>
+              <div class="practice-ans" id="t1p4">
+                <code>PUT</code> specifies complete resource replacement: if the record has <code>{ name, price, category }</code> and a client sends <code>PUT</code> with only <code>{ price: 99 }</code>, true REST resets <code>name</code> and <code>category</code> to null/defaults. <code>PATCH</code> sends partial diffs (only <code>price</code> changes). The classic bug is treating a partial client form like a full <code>PUT</code> payload and wiping existing fields in SQL.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 5: Why avoid putting access tokens or SSN/filter PII in <code>GET</code> query URLs, and how do proxy logs punish it?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t1p5">Reveal Answer</button></div>
+              <div class="practice-ans" id="t1p5">
+                URLs are recorded in plaintext across browser history, Nginx/CDN access logs, APM traces, and HTTP <code>Referer</code> headers &mdash; whereas HTTPS encrypts request headers (like <code>Authorization</code>) and request bodies end-to-end in transit, and servers do not dump request bodies or auth headers to standard access logs.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 6: In FastAPI, what happens if an engineer writes <code>async def predict()</code> and calls a synchronous OpenCV/requests function inside it?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t1p6">Reveal Answer</button></div>
+              <div class="practice-ans" id="t1p6">
+                FastAPI executes <code>async def</code> handlers directly on the single main <code>asyncio</code> event loop. Calling blocking synchronous I/O or heavy CPU code freezes the entire server loop so even lightweight health-check endpoints hang until it finishes. Either use non-blocking async I/O (<code>httpx.AsyncClient</code>) inside <code>async def</code>, declare the route as synchronous <code>def</code> so FastAPI dispatches it to an AnyIO worker threadpool, or offload heavy ML/CV tasks to a background queue (<code>202 Accepted</code>).
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               SELF-TEST QUIZ (GROWS PER TOPIC)
+               ============================================================== -->
+          <section class="quiz-card" id="quiz-sec">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (8 Questions Live &mdash; Topic 1)</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  Tests HTTP semantics, idempotency, status codes, FastAPI vs Express execution, CORS, and keyset pagination. Expands cumulatively with each upcoming topic.
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-sdeprep">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:58ch; margin:0 auto 1rem;">
+                Verify mastery of HTTP methods, retry safety with Idempotency Keys, status code boundaries (<code>401</code>/<code>403</code>/<code>409</code>/<code>422</code>/<code>502</code>/<code>504</code>), CORS preflight security, cursor pagination, and FastAPI sync/async dispatch.
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Self-Test Quiz (8 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
+  <script src="../assets/js/unit-quiz.js"></script>
+  <script src="assets/nav-sde-interactive.js"></script>
+  <script defer src="../assets/data/search-index.js"></script>
+  <script src="../assets/data/formula-sheets.js"></script>
+  <script src="../assets/data/syllabus-data.js"></script>
+  <script src="../assets/js/site-tools.js"></script>
+  <script src="../assets/js/annotate.js"></script>
+</body>
+</html>
