@@ -346,6 +346,137 @@
       ],
       ans: 1,
       exp: "Express recognizes error middleware strictly by its 4-parameter arity (err, req, res, next) and requires registering it after routes; Express 4 does not auto-catch async throws without try/catch or a wrapper calling next(err)."
+    },
+    /* --- Topic 4: Databases & SQL --- */
+    {
+      type: "mcq",
+      q: "27. [Topic 4] When designing an orders/inventory schema in MariaDB or MySQL (InnoDB), why MUST financial price columns use DECIMAL(10,2) instead of FLOAT or DOUBLE?",
+      hint: "Compare exact base-10 arithmetic against binary IEEE-754 floating-point representation.",
+      options: [
+        "FLOAT does not allow numbers larger than 100",
+        "FLOAT/DOUBLE use base-2 IEEE-754 approximations that cause binary rounding drift (e.g., 0.1 + 0.2 != 0.3), whereas DECIMAL stores exact base-10 digits for currency calculations",
+        "DECIMAL automatically encrypts columns with AES-256",
+        "FLOAT triggers an automatic syntax error inside InnoDB FOREIGN KEY tables"
+      ],
+      ans: 1,
+      exp: "Financial balances and prices require exact base-10 arithmetic (DECIMAL(10,2)) because binary floating-point types suffer precision drift on decimal fractions."
+    },
+    {
+      type: "mcq",
+      q: "28. [Topic 4] Storing orders(order_id, customer_name, customer_phone, product_name, price) puts transitive dependency (customer info -> phone) and composite dependency into one table. Which normal form rule breaks when storing zip -> city alongside user_id?",
+      hint: "Remember: 1NF = atomic, 2NF = whole key, 3NF = nothing but the key (no transitive dependency).",
+      options: [
+        "1NF violation (non-atomic CSV list)",
+        "3NF violation (transitive dependency where a non-key attribute city depends on another non-key attribute zip instead of directly on the PK)",
+        "Only BCNF when using UUIDv7",
+        "None; SQL tables allow arbitrary transitive duplication in 3NF"
+      ],
+      ans: 1,
+      exp: "3NF requires zero transitive dependencies (non-key -> non-key): every non-key attribute must depend directly on the PK, the whole PK (2NF), and nothing but the PK (3NF)."
+    },
+    {
+      type: "mcq",
+      q: "29. [Topic 4] Compare DELETE FROM audit_logs, TRUNCATE TABLE audit_logs, and DROP TABLE audit_logs in MariaDB/MySQL InnoDB.",
+      hint: "Distinguish DML row logging + rollbackability from instant DDL deallocation and table destruction.",
+      options: [
+        "DELETE is DDL and cannot be rolled back; TRUNCATE supports WHERE clauses",
+        "DELETE is DML (supports WHERE, logs per row, can be rolled back, keeps AUTO_INCREMENT); TRUNCATE is DDL (drops/recreates segments fast, resets AUTO_INCREMENT, forbids WHERE); DROP deletes structure + data",
+        "TRUNCATE deletes only columns while keeping rows intact",
+        "DROP can always be undone cleanly by calling ROLLBACK"
+      ],
+      ans: 1,
+      exp: "DELETE removes rows via transactional undo logs (DML); TRUNCATE deallocates table data pages instantly and resets AUTO_INCREMENT without WHERE filtering (DDL); DROP removes the table schema itself."
+    },
+    {
+      type: "mcq",
+      q: "30. [Topic 4] Why does `SELECT price * qty AS line_total FROM order_items WHERE line_total > 1000` fail in standard SQL / MySQL?",
+      hint: "Trace logical SQL query evaluation order step by step.",
+      options: [
+        "Column aliases cannot contain underscores",
+        "The engine evaluates WHERE BEFORE SELECT, so the alias line_total does not exist yet during the WHERE pass (it can only be referenced in ORDER BY, or filtered via a CTE/subquery/expression)",
+        "MULTIPLICATION (*) is forbidden inside SELECT projections",
+        "WHERE requires HAVING right after FROM"
+      ],
+      ans: 1,
+      exp: "Logical execution runs FROM/JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> DISTINCT -> ORDER BY -> LIMIT. Because WHERE runs before SELECT, SELECT aliases are unavailable in WHERE."
+    },
+    {
+      type: "mcq",
+      q: "31. [Topic 4] Which SQL predicate and aggregate comparison correctly handles NULL values without silently miscounting or returning zero rows?",
+      hint: "Remember NULL means UNKNOWN, not zero or empty string.",
+      options: [
+        "WHERE deleted_at = NULL finds deleted rows, and COUNT(col) includes NULL rows",
+        "WHERE deleted_at IS NULL is required (= NULL evaluates to UNKNOWN/falsy), and COUNT(*) counts all rows including NULLs whereas COUNT(col) skips NULLs",
+        "COUNT(*) skips NULL rows unless GROUP BY is present",
+        "NULL = NULL evaluates to TRUE in strict mode"
+      ],
+      ans: 1,
+      exp: "Any `= NULL` comparison produces UNKNOWN (effectively false in WHERE), so always use IS NULL / IS NOT NULL; COUNT(*) counts rows while COUNT(column) counts only non-NULL values."
+    },
+    {
+      type: "mcq",
+      q: "32. [Topic 4] What happens if you write `SELECT u.id, o.id FROM users u LEFT JOIN orders o ON o.user_id = u.id WHERE o.status = 'PAID'`?",
+      hint: "Trace what happens to an unmatched user whose padded o.status is NULL when WHERE evaluates.",
+      options: [
+        "Unmatched users are still kept with o.id = NULL",
+        "WHERE rejects rows where o.status is NULL (UNKNOWN), silently turning the LEFT JOIN into an INNER JOIN — move `AND o.status = 'PAID'` into the ON clause (or use WHERE o.id IS NULL strictly to find users with zero orders)",
+        "MariaDB throws a syntax error combining LEFT JOIN and WHERE",
+        "The query automatically emulates a FULL OUTER JOIN"
+      ],
+      ans: 1,
+      exp: "Putting a right-table filter in WHERE filters out the NULL-padded unmatched rows from a LEFT JOIN. Filter the right table in the ON clause when you still want unmatched left rows preserved."
+    },
+    {
+      type: "mcq",
+      q: "33. [Topic 4] Given ties in product prices [999, 999, 750], what sequence do ROW_NUMBER(), RANK(), and DENSE_RANK() produce under ORDER BY price DESC?",
+      hint: "Differentiate unique numbering, gapped olympic ranking, and gapless ranking.",
+      options: [
+        "ROW_NUMBER: 1,1,2 | RANK: 1,2,3 | DENSE_RANK: 1,2,2",
+        "ROW_NUMBER: 1,2,3 | RANK: 1,1,3 (gap) | DENSE_RANK: 1,1,2 (no gap)",
+        "All three return 1,2,3 identically",
+        "Window functions collapse rows like GROUP BY so only 1 row returns"
+      ],
+      ans: 1,
+      exp: "Window functions keep every input row intact: ROW_NUMBER assigns unique 1,2,3; RANK skips after ties (1,1,3); DENSE_RANK keeps consecutive ranks without gaps (1,1,2)."
+    },
+    {
+      type: "mcq",
+      q: "34. [Topic 4] In MySQL/MariaDB InnoDB, how does a non-clustered Secondary Index lookup differ from a Clustered Index or a Covering Index?",
+      hint: "Recall what physical data lives inside InnoDB PK leaves vs secondary index leaves.",
+      options: [
+        "Secondary index leaves hold full table rows directly so no PK exists",
+        "InnoDB's Primary Key is the single Clustered Index storing full physical rows; a Secondary Index stores (indexed_col, PK) requiring a second B+ tree lookup unless all SELECT columns are inside the index (Covering Index / Extra: Using index)",
+        "Clustered indexes use hash tables while covering indexes force full disk scans",
+        "A table can create up to 16 clustered indexes"
+      ],
+      ans: 1,
+      exp: "Secondary index leaves store indexed columns + the PK pointer, forcing a bookmark lookup into the clustered PK tree unless the secondary index already covers every column needed by the query."
+    },
+    {
+      type: "mcq",
+      q: "35. [Topic 4] You create `CREATE INDEX idx_cat_price ON products (category_id, price)`. Which WHERE clause FAILS to use this composite B+ tree index efficiently?",
+      hint: "Apply the leftmost prefix rule and check for column-wrapping functions or leading wildcards.",
+      options: [
+        "WHERE category_id = 3",
+        "WHERE category_id = 3 AND price BETWEEN 500 AND 1500",
+        "WHERE price = 999 (or WHERE YEAR(created_at) = 2026 / LIKE '%board')",
+        "WHERE category_id = 3 ORDER BY price DESC"
+      ],
+      ans: 2,
+      exp: "Composite B+ trees sort by the leftmost column first (category_id), then price within equal categories; filtering solely on price (skipping category_id), wrapping columns in functions, or using leading `%` wildcards breaks index seeks."
+    },
+    {
+      type: "mcq",
+      q: "36. [Topic 4] Why do production backends replace deep `LIMIT 20 OFFSET 100000` pagination and sequential ORM relationship loops (`for (o of orders) await o.getUser()`)?",
+      hint: "Analyze how many rows OFFSET 100000 discards and how many round-trips 1 + N executes.",
+      options: [
+        "Deep OFFSET fails SQL syntax past 65,535 rows, while ORM loops skip HTTP cookies",
+        "OFFSET 100000 scans and discards 100k rows (replace with O(log N) keyset `WHERE id > :lastId LIMIT 20`), and ORM loops cause the N+1 query problem (fix with Sequelize `include` eager loading or batched `IN (...)`)",
+        "Keyset pagination eliminates Primary Keys altogether",
+        "Using `SELECT *` makes N+1 loops run inside a single SQL query automatically"
+      ],
+      ans: 1,
+      exp: "OFFSET scans & discards skipped rows linearly and drifts on live inserts, whereas cursor/keyset pagination seeks directly from lastId; meanwhile, looping ORM lazy loads issues 1 + N queries instead of 1 JOIN or batched IN query."
     }
   ];
 

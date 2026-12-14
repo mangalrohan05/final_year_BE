@@ -77,7 +77,13 @@
         <li><a class="nav-link" href="#t3-promises" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Promises &amp; async/await</a></li>
         <li><a class="nav-link" href="#t3-express" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Express Middleware &amp; Errors</a></li>
         <li><a class="nav-link" href="#t3-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 3 Q&amp;A &amp; Self-Check</a></li>
-        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (26 Qs)</a></li>
+        <li><a class="nav-link" href="#topic-4">4. Databases &amp; SQL</a></li>
+        <li><a class="nav-link" href="#t4-schema" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Schema, Keys &amp; Data Types</a></li>
+        <li><a class="nav-link" href="#t4-norm" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Normalization &amp; Execution Order</a></li>
+        <li><a class="nav-link" href="#t4-joins" style="padding-left:1.1rem; font-size:0.79rem;">&bull; JOINs, CTEs &amp; Window SQL</a></li>
+        <li><a class="nav-link" href="#t4-indexes" style="padding-left:1.1rem; font-size:0.79rem;">&bull; B+ Tree Indexes, EXPLAIN &amp; N+1</a></li>
+        <li><a class="nav-link" href="#t4-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 4 Q&amp;A &amp; Self-Check</a></li>
+        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (36 Qs)</a></li>
       </ul>
     </aside>
 
@@ -116,8 +122,11 @@
               <a class="jump-chip" href="#topic-3">Topic 3: Node &amp; Express</a>
               <a class="jump-chip" href="#t3-loop">Event Loop</a>
               <a class="jump-chip" href="#t3-promises">Promises</a>
-              <a class="jump-chip" href="#t3-express">Middleware</a>
-              <a class="jump-chip" href="#quiz-sec">Quiz (26 Qs)</a>
+              <a class="jump-chip" href="#topic-4">Topic 4: Databases &amp; SQL</a>
+              <a class="jump-chip" href="#t4-norm">Normalization</a>
+              <a class="jump-chip" href="#t4-joins">JOINs &amp; Windows</a>
+              <a class="jump-chip" href="#t4-indexes">B+ Tree &amp; N+1</a>
+              <a class="jump-chip" href="#quiz-sec">Quiz (36 Qs)</a>
             </div>
           </div>
 
@@ -133,7 +142,7 @@
             <div style="margin-bottom:0.95rem;">
               <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
                 <span>Roadmap Completion Progress</span>
-                <span id="prepProgressLabel">0 / 3 Topics Mastered</span>
+                <span id="prepProgressLabel">0 / 4 Topics Mastered</span>
               </div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prepProgressBar"></div></div>
             </div>
@@ -149,8 +158,8 @@
                   <tr><td><strong>1</strong></td><td><a class="unit-link" href="#topic-1">Web Fundamentals: HTTP &amp; REST APIs</a></td><td>REST APIs, Express.js, FastAPI</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>2</strong></td><td><a class="unit-link" href="#topic-2">Authentication: JWT, Sessions, Cookies &amp; RBAC</a></td><td>JWT, Cookies, Middleware RBAC</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>3</strong></td><td><a class="unit-link" href="#topic-3">Node.js &amp; Express Internals</a></td><td>Event Loop, Promises, Middleware</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
-                  <tr><td><strong>4</strong></td><td>Databases &amp; SQL: Schema, Normalization, Indexes &amp; Joins</td><td>MariaDB, MySQL, Schema Design</td><td><span class="status-chip">Next</span></td></tr>
-                  <tr><td><strong>5</strong></td><td>Transactions, ACID, Isolation Levels &amp; ORMs</td><td>Sequelize ORM, Migrations, Locks</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>4</strong></td><td><a class="unit-link" href="#topic-4">Databases &amp; SQL: Schema, Normalization, Indexes &amp; Joins</a></td><td>MariaDB, MySQL, Schema Design</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
+                  <tr><td><strong>5</strong></td><td>Transactions, ACID, Isolation Levels &amp; ORMs</td><td>Sequelize ORM, Migrations, Locks</td><td><span class="status-chip">Next</span></td></tr>
                   <tr><td><strong>6</strong></td><td>React: Rendering, Hooks, State &amp; Performance</td><td>React.js, Fiber, Rendering</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>7</strong></td><td>Java &amp; OOP: Pillars, SOLID, Collections, JVM &amp; Threads</td><td>Java OOP, Core Collections, GC</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>8</strong></td><td>Design Patterns &amp; System Design Basics</td><td>Singleton, Strategy, Caching, Scaling</td><td><span class="status-chip">Queued</span></td></tr>
@@ -1155,14 +1164,355 @@ app.use((err, req, res, next) =&gt; {
           </article>
 
           <!-- ==============================================================
+               TOPIC 4: DATABASES & SQL — SCHEMA, NORMALIZATION, INDEXES & JOINS
+               ============================================================== -->
+          <article class="topic" id="topic-4">
+            <div class="topic-title">
+              <span>Topic 4: Databases &amp; SQL &mdash; Schema Design, Normalization, Indexes &amp; JOINs</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="t4" /> Mark Done</label>
+                <span class="unit-badge">MariaDB &bull; MySQL InnoDB &bull; B+ Trees &bull; SQL</span>
+              </div>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head">
+                <span>1. Database Foundations: SQL vs. NoSQL &amp; MariaDB / InnoDB Reality</span>
+                <span class="solved-badge">Elevator Summary</span>
+              </div>
+              <p style="margin:0 0 0.55rem; font-size:0.93rem;">
+                A DBMS (MariaDB, MySQL, PostgreSQL) stores data durably on disk and coordinates concurrent reads/writes safely. <strong>MariaDB</strong> is a community fork of MySQL sharing the same SQL syntax and wire protocol &mdash; both run the <strong>InnoDB</strong> storage engine by default, giving you ACID transactions, row-level locking, crash recovery, and strict foreign-key enforcement.
+              </p>
+              <p style="margin:0; font-size:0.91rem; font-weight:700; color:var(--accent);">
+                Interview Line: &ldquo;Fintech, ledger, and inventory domains default to Relational SQL because strict schemas, foreign keys, and ACID transactions protect financial correctness; NoSQL trades joins and strong schema checks for flexible shapes or horizontal throughput.&rdquo;
+              </p>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Dimension</th><th>Relational (SQL: MariaDB, MySQL, Postgres)</th><th>Non-Relational (NoSQL: MongoDB, Redis, Cassandra)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Data Model &amp; Schema</strong></td><td>Fixed tables (relations), typed rows/columns, enforced constraints</td><td>Flexible documents, key-value pairs, wide-column, or graph nodes</td></tr>
+                  <tr><td><strong>Relationships</strong></td><td>Normalized tables linked via Foreign Keys + <code>JOIN</code>s</td><td>Usually embedded documents or duplicated (denormalized) values</td></tr>
+                  <tr><td><strong>Consistency &amp; ACID</strong></td><td>Strong ACID transactions across multi-table writes (Topic 5)</td><td>Varies &mdash; single-document atomic or eventual consistency</td></tr>
+                  <tr><td><strong>Scaling Pattern</strong></td><td>Vertical scale first + read replicas; sharding adds routing complexity</td><td>Built natively for horizontal sharding across distributed clusters</td></tr>
+                  <tr><td><strong>Best Fit</strong></td><td>Inventory, orders, double-entry accounting, RBAC users &amp; audit logs</td><td>Session/hot caching (Redis), catalogs with shifting attributes, telemetry logs</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="t4-schema">2. Data Types, Keys, Foreign Key Actions &amp; Inventory Schema Design</h3>
+            <p>
+              Before writing queries, interviewers evaluate whether you design tables cleanly. Always guard financial/quantity accuracy with exact types: use <code>DECIMAL(10,2)</code> for currency/prices (<strong>never <code>FLOAT</code> or <code>DOUBLE</code></strong>, because IEEE-754 binary floating-point produces rounding drift like <code>0.1 + 0.2 = 0.30000000000000004</code>), <code>INT</code>/<code>BIGINT</code> for counts/IDs, <code>VARCHAR(n)</code> vs <code>TEXT</code>, <code>TIMESTAMP</code>/<code>DATETIME</code>, <code>BOOLEAN</code>, and <code>JSON</code>.
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Key / Constraint</th><th>Exact Role &amp; Storage Engine Behavior</th><th>Design Choice / Interview Nuance</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Primary Key (PK)</strong></td><td>Uniquely identifies every row; strictly <code>UNIQUE + NOT NULL</code>; one per table</td><td>In InnoDB, the PK IS the physical <strong>clustered index</strong> ordering data pages on disk</td></tr>
+                  <tr><td><strong>Candidate &amp; Composite PK</strong></td><td>Candidate = any column set eligible to be PK; Composite = multi-column PK</td><td>Common in M:N join tables like <code>PRIMARY KEY (order_id, product_id)</code></td></tr>
+                  <tr><td><strong>Foreign Key (FK)</strong></td><td>Column pointing to parent table&rsquo;s PK to enforce referential integrity</td><td><code>ON DELETE CASCADE</code> (delete children), <code>SET NULL</code> (detach), or <code>RESTRICT</code> (block orphan/delete)</td></tr>
+                  <tr><td><strong>Unique Key</strong></td><td>Forbids duplicate non-null values (emails, SKUs)</td><td>Unlike PK, SQL treats two <code>NULL</code>s as distinct &mdash; nullable unique columns allow multiple <code>NULL</code>s</td></tr>
+                  <tr><td><strong>Surrogate vs Natural Key</strong></td><td>Surrogate = synthetic ID (Auto-Increment / UUID); Natural = email / ISBN</td><td>Auto-increment ints stay tiny (4&ndash;8B) &amp; append sequentially; UUIDv4 scatters B+ tree inserts (prefer UUIDv7 if distributed)</td></tr>
+                  <tr><td><strong>Value Guards</strong></td><td><code>NOT NULL</code>, <code>CHECK (qty &gt;= 0 AND price &gt;= 0)</code>, <code>DEFAULT 0</code></td><td>Database-level invariants prevent corrupted negative inventory even if an app bug slips through</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ul>
+              <li><strong>Modeling Cardinality Cleanly:</strong> <strong>1:1</strong> (user &harr; profile: FK on child with <code>UNIQUE</code>), <strong>1:N</strong> (category &rarr; products: FK <code>category_id</code> always lives on the &ldquo;many&rdquo; table), <strong>M:N</strong> (orders &harr; products: create a junction table <code>order_items</code> storing both FKs plus snapshot columns like <code>qty</code> and <code>unit_price</code> at purchase time so later catalog edits never rewrite historical invoices!).</li>
+            </ul>
+
+            <div class="code-head">
+              <span>Production-Ready Inventory Schema DDL (MariaDB / MySQL InnoDB)</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code>CREATE TABLE roles (
+  id   INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(30) NOT NULL UNIQUE
+);
+
+CREATE TABLE users (
+  id            INT AUTO_INCREMENT PRIMARY KEY,
+  email         VARCHAR(255) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role_id       INT NOT NULL,
+  created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE RESTRICT
+);
+
+CREATE TABLE categories (
+  id   INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE products (
+  id          INT AUTO_INCREMENT PRIMARY KEY,
+  name        VARCHAR(200) NOT NULL,
+  price       DECIMAL(10,2) NOT NULL CHECK (price &gt;= 0), -- NEVER FLOAT for currency
+  qty         INT NOT NULL DEFAULT 0 CHECK (qty &gt;= 0),
+  category_id INT NULL,
+  FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL
+);
+
+CREATE TABLE order_items (
+  order_id   INT NOT NULL,
+  product_id INT NOT NULL,
+  qty        INT NOT NULL CHECK (qty &gt; 0),
+  unit_price DECIMAL(10,2) NOT NULL, -- Snapshot price at checkout!
+  PRIMARY KEY (order_id, product_id),
+  FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE RESTRICT
+);</code></pre>
+            </div>
+
+            <h3 id="t4-norm">3. Normalization (1NF &rarr; BCNF), Execution Order &amp; DELETE vs TRUNCATE vs DROP</h3>
+            <p>
+              Suppose a single unnormalized table stores <code>orders(order_id, customer_name, customer_phone, product_name, price)</code>. It suffers three classic anomalies: <strong>Insert Anomaly</strong> (cannot register a customer before their first order), <strong>Update Anomaly</strong> (changing a customer&rsquo;s phone requires updating N order rows &mdash; missing one corrupts consistency), and <strong>Delete Anomaly</strong> (deleting a customer&rsquo;s only order wipes out their profile).
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Normal Form</th><th>Cumulative Rule</th><th>Violation Example &amp; Quick Litmus Test</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1NF</strong></td><td>Atomic values only; no repeating columns or lists inside one cell</td><td>Storing <code>tags = "admin,manager"</code> in one column fails; move to join/child rows</td></tr>
+                  <tr><td><strong>2NF</strong></td><td>1NF + zero <strong>partial dependency</strong> on part of a composite PK</td><td>In <code>(order_id, product_id)</code>, storing <code>product_name</code> (depends only on <code>product_id</code>) fails &rarr; move to <code>products</code></td></tr>
+                  <tr><td><strong>3NF</strong></td><td>2NF + zero <strong>transitive dependency</strong> (<code>PK &rarr; non-key &rarr; non-key</code>)</td><td>Storing <code>user_id &rarr; zip &rarr; city</code> together fails &rarr; split <code>zip_codes</code> or store <code>role_id</code> FK instead of duplicating role names</td></tr>
+                  <tr><td><strong>BCNF</strong></td><td>Every non-trivial functional determinant must be a candidate key</td><td>Stricter 3NF resolving rare overlapping multi-column candidate keys</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout callout-note" style="margin:0.8rem 0;">
+              <strong>Memory Hook &amp; Intentional Denormalization:</strong> &ldquo;Every non-key attribute must provide a fact about <em>the key, the whole key (2NF), and nothing but the key (3NF)</em>.&rdquo; Once clean in 3NF, teams selectively <strong>denormalize</strong> hot analytical/reporting tables (or snapshot <code>unit_price</code> onto <code>order_items</code>) to avoid expensive multi-way joins on read-heavy workloads at the cost of extra update sync logic.
+            </div>
+
+            <div class="calc-grid">
+              <div class="calc-card">
+                <h4>SQL Command Groups + DELETE vs TRUNCATE vs DROP</h4>
+                <ul style="margin:0.35rem 0 0; padding-left:1.1rem; font-size:0.86rem;">
+                  <li><strong>DDL:</strong> <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code> (schema/storage level).</li>
+                  <li><strong>DML / DCL / TCL:</strong> <code>SELECT/INSERT/UPDATE/DELETE</code> | <code>GRANT/REVOKE</code> | <code>COMMIT/ROLLBACK/SAVEPOINT</code>.</li>
+                  <li><strong><code>DELETE</code> (DML):</strong> Supports <code>WHERE</code>, fires triggers, logs every row to undo log &rarr; slower on whole tables, <strong>rollback-safe</strong>.</li>
+                  <li><strong><code>TRUNCATE</code> (DDL):</strong> Deallocates all data pages instantly, resets <code>AUTO_INCREMENT</code>, no <code>WHERE</code>, implicit commit in MySQL/MariaDB.</li>
+                  <li><strong><code>DROP</code> (DDL):</strong> Destroys rows, indexes, and table metadata completely.</li>
+                </ul>
+              </div>
+              <div class="calc-card">
+                <h4>Logical SQL Execution Order &amp; NULL Rules</h4>
+                <ol style="margin:0.35rem 0 0; padding-left:1.25rem; font-size:0.86rem;">
+                  <li><code>FROM / JOIN</code> &rarr; <code>WHERE</code> (row filter) &rarr; <code>GROUP BY</code> &rarr; <code>HAVING</code> (group filter) &rarr; <code>SELECT</code> &rarr; <code>DISTINCT</code> &rarr; <code>ORDER BY</code> &rarr; <code>LIMIT</code>.</li>
+                  <li><strong>Why <code>WHERE</code> Fails on Aliases:</strong> <code>SELECT price * qty AS rev ... WHERE rev &gt; 500</code> errors out because <code>WHERE</code> executes before <code>SELECT</code> computes <code>rev</code>!</li>
+                  <li><strong><code>WHERE</code> vs <code>HAVING</code>:</strong> <code>WHERE</code> filters raw rows pre-grouping; <code>HAVING</code> filters aggregated buckets post-grouping.</li>
+                  <li><strong><code>NULL</code> &amp; <code>COUNT</code> Traps:</strong> <code>NULL</code> means &ldquo;unknown&rdquo;, so <code>NULL = NULL</code> is <code>UNKNOWN</code> (never <code>TRUE</code>) &rarr; always use <code>IS NULL</code>. <code>COUNT(*)</code> counts all rows; <code>COUNT(col)</code> skips <code>NULL</code>s.</li>
+                </ol>
+              </div>
+            </div>
+
+            <h3 id="t4-joins">4. Mastering JOINs, Left-Join Filter Trap, CTEs &amp; Window Functions</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>JOIN Type</th><th>What Rows Return</th><th>Key SQL Detail / Watch-Out</th></tr></thead>
+                <tbody>
+                  <tr><td><strong><code>INNER JOIN</code></strong></td><td>Only pairs matching the <code>ON</code> condition in both tables</td><td>Drops orphaned users or unmatched parent rows</td></tr>
+                  <tr><td><strong><code>LEFT JOIN</code></strong></td><td>All left rows + matching right rows (<code>NULL</code> right cols when absent)</td><td>Classic pattern to locate missing children (append <code>WHERE right.id IS NULL</code>)</td></tr>
+                  <tr><td><strong><code>RIGHT JOIN</code></strong></td><td>Mirror of <code>LEFT JOIN</code> keeping all right rows</td><td>Prefer rewriting as <code>LEFT JOIN</code> for left-to-right readability</td></tr>
+                  <tr><td><strong><code>FULL OUTER JOIN</code></strong></td><td>All rows from both sides (unmatched padded with <code>NULL</code>)</td><td>MySQL/MariaDB lack native syntax &mdash; emulate via <code>LEFT JOIN ... UNION RIGHT JOIN ...</code></td></tr>
+                  <tr><td><strong><code>CROSS</code> / <code>SELF JOIN</code></strong></td><td><code>CROSS</code> = Cartesian <code>M &times; N</code> pairs; <code>SELF</code> = table joined to alias of itself</td><td>Use <code>SELF JOIN</code> for employee&ndash;manager or parent&ndash;category hierarchies</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ul>
+              <li><strong>The Silent <code>LEFT JOIN</code> Killer Trap:</strong> Putting a right-table condition like <code>AND o.status = 'PAID'</code> inside <code>WHERE</code> rejects <code>NULL</code>-padded rows and silently turns your <code>LEFT JOIN</code> into an <code>INNER JOIN</code>! Keep right-table match filters inside the <code>ON</code> clause (<code>LEFT JOIN orders o ON o.user_id = u.id AND o.status = 'PAID'</code>) so unmatched users stay in the output.</li>
+              <li><strong><code>UNION</code> vs <code>UNION ALL</code> &amp; <code>EXISTS</code>:</strong> <code>UNION</code> merges results AND runs an expensive sort/hash deduplication pass; use <strong><code>UNION ALL</code></strong> when duplicates don&rsquo;t exist or shouldn&rsquo;t be removed. Use <code>WHERE EXISTS (SELECT 1 ...)</code> for fast short-circuiting existence checks (avoids duplicate row fan-out from joins).</li>
+              <li><strong>Window Functions vs <code>GROUP BY</code>:</strong> <code>GROUP BY</code> collapses multiple rows into 1 summary row per bucket; window functions (<code>OVER (PARTITION BY ... ORDER BY ...)</code>) compute ranking or running values while keeping every individual detail row intact. Know <code>ROW_NUMBER()</code> (<code>1,2,3,4</code>), <code>RANK()</code> (gaps after ties: <code>1,2,2,4</code>), <code>DENSE_RANK()</code> (no gaps: <code>1,2,2,3</code>), plus <code>LAG()</code> / <code>LEAD()</code>.</li>
+            </ul>
+
+            <div class="code-head">
+              <span>Whiteboard &amp; Interview SQL Cookbook (Joins, 2nd Highest, Duplicates &amp; Window Rank)</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code>-- 1. Users with ZERO orders (anti-join: LEFT JOIN + IS NULL, or NOT EXISTS)
+SELECT u.id, u.email
+FROM users u
+LEFT JOIN orders o ON o.user_id = u.id
+WHERE o.id IS NULL;
+
+-- 2. Keep all users EVEN IF they have 0 PAID orders (filter right table inside ON!)
+SELECT u.email, COUNT(o.id) AS paid_orders
+FROM users u
+LEFT JOIN orders o ON o.user_id = u.id AND o.status = 'PAID'
+GROUP BY u.id, u.email;
+
+-- 3. Self Join: employee alongside their manager name
+SELECT e.name AS employee, m.name AS manager
+FROM employees e
+LEFT JOIN employees m ON e.manager_id = m.id;
+
+-- 4. Duplicate emails audit
+SELECT email, COUNT(*) AS dup_count
+FROM users
+GROUP BY email
+HAVING COUNT(*) &gt; 1;
+
+-- 5. Second highest unique price (scalar subquery; or DENSE_RANK() for ties!)
+SELECT MAX(price) AS second_highest_price
+FROM products
+WHERE price &lt; (SELECT MAX(price) FROM products);
+
+-- 6. Window Function + CTE: Top 2 priciest items PER category without collapsing rows
+WITH ranked AS (
+  SELECT id, name, category_id, price,
+         DENSE_RANK() OVER (PARTITION BY category_id ORDER BY price DESC) AS rnk
+  FROM products
+)
+SELECT * FROM ranked WHERE rnk &lt;= 2;</code></pre>
+            </div>
+
+            <h3 id="t4-indexes">5. B+ Tree Indexes, Leftmost Prefix, <code>EXPLAIN</code> &amp; App-Level DB Traps</h3>
+            <p>
+              An index is a balanced sorted lookup structure (<strong>B+ Tree</strong> in InnoDB) enabling <code>O(log N)</code> searches instead of <code>O(N)</code> full table scans. Internal nodes store separator keys + child pointers; leaf nodes hold sorted values connected via doubly linked pointers (making sorted range scans <code>BETWEEN</code> / <code>ORDER BY</code> rapid).
+            </p>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="InnoDB Clustered PK B+ Tree vs Composite Secondary Index showing Leftmost Prefix and Double Lookup vs Covering Index">
+                <rect x="0" y="0" width="760" height="250" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="380" y="23" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">INNODB B+ TREE: SECONDARY COMPOSITE INDEX (category_id, price) &amp; COVERING VS DOUBLE LOOKUP</text>
+
+                <!-- Left Box: Secondary B+ Tree -->
+                <rect x="14" y="38" width="322" height="196" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="175" y="57" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.2" font-weight="800" fill="#1d4ed8">SECONDARY INDEX (category_id, price)</text>
+                <text x="175" y="71" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.4" fill="#475569">Leaf holds ONLY (category_id, price) + PK Pointer (id)</text>
+
+                <!-- Root B+ -->
+                <rect x="74" y="81" width="202" height="25" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2" />
+                <text x="175" y="97" text-anchor="middle" font-family="monospace" font-size="8.6" font-weight="700" fill="#1e3a8a">Root: [(cat=2, 999) | (cat=5, 199)]</text>
+
+                <line x1="130" y1="106" x2="94" y2="127" stroke="#64748b" stroke-width="1.2" />
+                <line x1="220" y1="106" x2="256" y2="127" stroke="#64748b" stroke-width="1.2" />
+
+                <!-- Leaf nodes linked -->
+                <rect x="24" y="127" width="142" height="36" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" />
+                <text x="95" y="142" text-anchor="middle" font-family="monospace" font-size="8.2" font-weight="700" fill="#166534">(1, 499) -&gt; PK:42</text>
+                <text x="95" y="155" text-anchor="middle" font-family="monospace" font-size="8.2" fill="#166534">(1, 1499) -&gt; PK:17</text>
+
+                <path d="M 167 145 L 185 145" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3,2" />
+                <rect x="186" y="127" width="140" height="36" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" />
+                <text x="256" y="142" text-anchor="middle" font-family="monospace" font-size="8.2" font-weight="700" fill="#166534">(3, 799) -&gt; PK:88</text>
+                <text x="256" y="155" text-anchor="middle" font-family="monospace" font-size="8.2" fill="#166534">(5, 299) -&gt; PK:09</text>
+
+                <!-- Leftmost Prefix Box -->
+                <rect x="24" y="174" width="302" height="50" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
+                <text x="175" y="191" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#92400e">Leftmost Prefix Rule on INDEX(category_id, price):</text>
+                <text x="175" y="205" text-anchor="middle" font-family="monospace" font-size="7.8" fill="#78350f">HIT: category_id=1 OR (category_id=1 AND price&gt;500)</text>
+                <text x="175" y="218" text-anchor="middle" font-family="monospace" font-size="7.8" font-weight="700" fill="#b91c1c">MISS (Scan): WHERE price=1499 alone (sorted by cat!)</text>
+
+                <!-- Center Gap: Clean Arrow & Double Lookup Callout (x=340..428) -->
+                <path d="M 326 144 Q 384 144 446 110" fill="none" stroke="#dc2626" stroke-width="2" />
+                <polygon points="446,110 437,110 441,117" fill="#dc2626" />
+                <rect x="342" y="74" width="84" height="32" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" />
+                <text x="384" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.3" font-weight="800" fill="#991b1b">Double Lookup</text>
+                <text x="384" y="99" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#991b1b">if non-indexed col</text>
+
+                <!-- Right Box: Clustered PK Tree -->
+                <rect x="432" y="38" width="314" height="196" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="589" y="57" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.2" font-weight="800" fill="#7c3aed">CLUSTERED INDEX (Primary Key: id)</text>
+                <text x="589" y="71" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.4" fill="#475569">ONLY 1 per table &bull; Physical disk rows in PK leaves</text>
+
+                <rect x="446" y="83" width="288" height="44" rx="5" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.2" />
+                <text x="590" y="100" text-anchor="middle" font-family="monospace" font-size="8.2" font-weight="700" fill="#581c87">PK=42 -&gt; Row:[name:"Keycap", qty:50, price:499, cat:1]</text>
+                <text x="590" y="116" text-anchor="middle" font-family="monospace" font-size="8.2" fill="#6b21a8">PK=88 -&gt; Row:[name:"Mouse", qty:12, price:799, cat:3]</text>
+
+                <rect x="446" y="138" width="288" height="42" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.1" />
+                <text x="590" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#065f46">Covering Index Win (Zero Clustered Lookup!)</text>
+                <text x="590" y="169" text-anchor="middle" font-family="monospace" font-size="7.9" fill="#047857">SELECT id, price FROM products WHERE category_id=1</text>
+
+                <rect x="446" y="188" width="288" height="36" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="590" y="203" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.3" font-weight="700" fill="#0f172a">Index Cost Trade-Off:</text>
+                <text x="590" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.8" fill="#475569">Every INSERT/UPDATE/DELETE updates ALL B+ trees + RAM</text>
+              </svg>
+            </div>
+
+            <ul>
+              <li><strong>Clustered vs Secondary vs Covering Index:</strong> In InnoDB, the Primary Key is the <em>clustered</em> index (physical row data lives inside leaf nodes). Secondary indexes store <code>(indexed_col, PK)</code>, requiring a 2nd lookup into the PK tree unless all selected columns live inside the index already (a <strong>Covering Index</strong>, marked <code>Using index</code> in <code>EXPLAIN</code>). Remember: index columns in <code>WHERE</code>, <code>JOIN ON</code>, <code>ORDER BY</code>, <code>GROUP BY</code>, Foreign Keys (InnoDB indexes FKs automatically), and high-cardinality columns &mdash; skip low-cardinality flags like boolean <code>is_active</code>!</li>
+              <li><strong>5 Reasons MySQL/MariaDB Ignores Your Index:</strong> (1) Wrapping the column in a function (<code>WHERE YEAR(created_at) = 2026</code> &rarr; rewrite as range <code>&gt;= '2026-01-01' AND &lt; '2027-01-01'</code>), (2) leading wildcard (<code>LIKE '%phone'</code>), (3) implicit type mismatch (passing integer <code>123</code> against a <code>VARCHAR</code> column forces full-scan casting), (4) skipping the leftmost column of a composite index, and (5) tiny tables or broad queries (&gt;20&ndash;30% of rows) where sequential I/O beats random index hops.</li>
+              <li><strong>Debugging Slow Queries with <code>EXPLAIN</code>:</strong> Run <code>EXPLAIN SELECT ...</code> and check <code>type</code> (<code>ALL</code> = full scan danger; look for <code>const</code>, <code>eq_ref</code>, <code>ref</code>, or <code>range</code>), <code>key</code> (chosen index), <code>rows</code> (estimated rows scanned), and <code>Extra</code> (<code>Using filesort</code> or <code>Using temporary</code> signal missing index coverage).</li>
+              <li><strong>App-Layer DB Bottlenecks &amp; Security:</strong>
+                <ul>
+                  <li><strong>N+1 Query Problem:</strong> Fetching 50 orders in 1 query and calling <code>await order.getUser()</code> inside a loop issues <strong>51 round-trips</strong>! Fix with eager joins (<code>include</code> in Sequelize) or batched <code>WHERE id IN (...)</code>.</li>
+                  <li><strong>Avoid <code>SELECT *</code> &amp; Deep <code>OFFSET</code>:</strong> <code>SELECT *</code> wastes network egress and blocks covering indexes. <code>LIMIT 20 OFFSET 100000</code> scans and discards 100,000 rows &rarr; replace with <strong>keyset/cursor pagination</strong> (<code>WHERE id &gt; :lastId ORDER BY id LIMIT 20</code>).</li>
+                  <li><strong>SQL Injection &amp; Pooling:</strong> NEVER concatenate raw strings into SQL (<code>' OR '1'='1</code> bypasses auth); always use parameterized placeholders (<code>?</code>) or ORM bindings, and reuse TCP/auth handshakes through a connection pool.</li>
+                  <li><strong>Scaling Preview:</strong> Primary (writes) &rarr; Replicas (read scaling; watch replication lag), Table Partitioning (split inside one DB) vs <strong>Sharding</strong> (split across DB nodes by key), Redis cache-aside for hot keys, and CAP theorem (under a network partition, choose Consistency or Availability).</li>
+                </ul>
+              </li>
+            </ul>
+
+            <h3 id="t4-qa">6. Topic 4 Cross-Questions &amp; Memory Self-Check</h3>
+            <div class="cheat-grid" style="margin-bottom:1.15rem;">
+              <div class="cheat-card">
+                <h4>Must-Say SQL &amp; Index Distinctions</h4>
+                <ul style="margin:0; padding-left:1.1rem;">
+                  <li><code>DECIMAL(10,2)</code> for prices (exact base-10); <code>FLOAT</code> introduces rounding errors.</li>
+                  <li>Clustered PK orders physical disk rows once; Secondary B+ tree holds <code>(key, PK)</code>.</li>
+                  <li><code>WHERE</code> runs before grouping; <code>HAVING</code> filters aggregated buckets afterward.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Topic 4 Self-Check Prompts</h4>
+                <ol style="margin:0; padding-left:1.25rem;">
+                  <li>In <code>categories &rarr; products</code> (1:N), which table holds the foreign key?</li>
+                  <li>Why does <code>INDEX(a, b)</code> skip accelerating <code>WHERE b = 5</code>?</li>
+                  <li>What does <code>LEFT JOIN</code> + <code>WHERE right.id IS NULL</code> find?</li>
+                  <li>How do you fix <code>WHERE YEAR(created_at) = 2026</code> so it uses an index?</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 1: An engineer inspects <code>SELECT * FROM users u LEFT JOIN orders o ON o.user_id = u.id WHERE o.status = 'PAID'</code> and wonders why users without orders vanished. Why, and how do you fix it?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t4p1">Reveal Answer</button></div>
+              <div class="practice-ans" id="t4p1">
+                In SQL&rsquo;s logical execution order, <code>FROM/JOIN</code> runs first and pads unmatched users with <code>o.status = NULL</code>. Next, <code>WHERE o.status = 'PAID'</code> rejects rows where <code>o.status</code> is <code>NULL</code> (because <code>NULL = 'PAID'</code> evaluates to <code>UNKNOWN</code>), silently converting the <code>LEFT JOIN</code> into an <code>INNER JOIN</code>. Moving the condition into the <code>ON</code> clause (<code>LEFT JOIN orders o ON o.user_id = u.id AND o.status = 'PAID'</code>) filters orders <em>before</em> padding unmatched users with <code>NULL</code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 2: Why is <code>SELECT * FROM products ORDER BY id LIMIT 20 OFFSET 100000</code> slow in production, and how does cursor (keyset) pagination solve it?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t4p2">Reveal Answer</button></div>
+              <div class="practice-ans" id="t4p2">
+                <code>OFFSET 100000</code> forces the database to read and discard the first 100,000 rows on every request, creating <code>O(offset + limit)</code> latency that worsens linearly on deeper pages (plus duplicate/skipped items if inserts happen mid-scroll). Keyset pagination uses the last seen indexed PK (<code>WHERE id &gt; :lastSeenId ORDER BY id LIMIT 20</code>), letting InnoDB jump straight to that leaf in <code>O(log N)</code> and fetch just 20 rows.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 3: Compare <code>DELETE FROM logs</code>, <code>TRUNCATE TABLE logs</code>, and <code>DROP TABLE logs</code> on a 10M-row InnoDB table inside a database migration or cleanup job.</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t4p3">Reveal Answer</button></div>
+              <div class="practice-ans" id="t4p3">
+                <code>DELETE</code> (DML) scans rows, writes undo log entries per row so you can filter with <code>WHERE</code> or <code>ROLLBACK</code> inside a transaction, triggers row hooks, and leaves <code>AUTO_INCREMENT</code> intact &mdash; very slow for 10M rows. <code>TRUNCATE</code> (DDL) drops and recreates the table&rsquo;s data segments in near-constant time, resets <code>AUTO_INCREMENT</code>, forbids <code>WHERE</code>, and commits implicitly in MariaDB/MySQL. <code>DROP</code> destroys data, indexes, and the table definition itself.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 4: Given <code>orders</code> with <code>INDEX idx_user_status_date (user_id, status, created_at)</code>, which queries use this index cleanly and what happens when your ORM runs an N+1 loop?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t4p4">Reveal Answer</button></div>
+              <div class="practice-ans" id="t4p4">
+                By the leftmost prefix rule, filters on <code>(user_id)</code>, <code>(user_id, status)</code>, or <code>(user_id, status, created_at)</code> seek directly into the B+ tree, while a query filtering only on <code>status</code> or <code>created_at</code> skips the index and triggers a full scan. Meanwhile, an N+1 loop fetches <code>N</code> orders in 1 query and executes <code>N</code> separate child queries for users/items inside a JS loop &mdash; solved via Sequelize eager loading (<code>include</code>) or a batched <code>WHERE id IN (...)</code> query.
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
                SELF-TEST QUIZ (GROWS PER TOPIC)
                ============================================================== -->
           <section class="quiz-card" id="quiz-sec">
             <div class="quiz-top">
               <div>
-                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (26 Questions Live &mdash; Topics 1&ndash;3)</h2>
+                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (36 Questions Live &mdash; Topics 1&ndash;4)</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  Tests Topics 1&ndash;3: HTTP/REST/CORS, JWT/Cookies/RBAC, V8 + libuv Event Loop, Microtask ordering, Promises &amp; combinators, and Express middleware/error handling.
+                  Tests Topics 1&ndash;4: HTTP/REST/CORS, JWT/Cookies/RBAC, Node V8/libuv Event Loop &amp; Express, and SQL Schema/Normalization/JOINs/B+ Tree Indexes/N+1.
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -1172,10 +1522,10 @@ app.use((err, req, res, next) =&gt; {
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:58ch; margin:0 auto 1rem;">
-                Verify mastery across HTTP &amp; REST (Topic 1), Auth &amp; Security (Topic 2), and Node.js Event Loop, Promises &amp; Express internals (Topic 3).
+                Verify mastery across HTTP &amp; REST (Topic 1), Auth &amp; Security (Topic 2), Node.js Event Loop &amp; Express (Topic 3), and Databases &amp; SQL (Topic 4).
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
-                Start Self-Test Quiz (26 Questions)
+                Start Self-Test Quiz (36 Questions)
               </button>
             </div>
 
