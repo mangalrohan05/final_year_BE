@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRBD Unit 4 — MapReduce, Design Patterns, Scheduling, YARN, Hive, Pig, HBase, ZooKeeper &amp; Cassandra</title>
+  <link rel="manifest" href="../../manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg" />
+  <link rel="stylesheet" href="../../assets/css/study-dsa.css" />
+  <link rel="stylesheet" href="../../assets/css/study-tools.css" />
+  <style>
+    :root { --accent: #c2410c; --hero: linear-gradient(135deg, #0f172a 0%, #7c2d12 56%, #c2410c 100%); }
+    [data-theme="dark"] { --accent: #fb923c; --hero: linear-gradient(135deg, #020617 0%, #6c240e 55%, #9a3412 100%); }
+    .brand-tag { background: var(--hero); color: #fff; border: none; }
+    .btn.is-disabled { opacity: 0.6; cursor: not-allowed; pointer-events: none; }
+  </style>
+  <script src="../../assets/js/page-shell.js"></script>
+</head>
+<body data-theme-default="dark" data-sidebar-legacy-key="irbd_u4_sidebar">
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">&#9776; Parts</button>
+      <a href="../../index.html#branch/it" class="btn">&larr; Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">IRBD</span>
+        <span>Information Retrieval &amp; Big Data (IT)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 4 Table of Contents">
+      <div class="nav-group-title">Unit 4 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 4 Overview &amp; Roadmap</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: MapReduce Arch, Goals &amp; Flow</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: MapReduce Jobs &amp; Design Patterns</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: Scheduling, Failures, Tasks &amp; Formats</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: YARN Architecture &amp; Containers</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: Hive, Pig, HBase, ZooKeeper &amp; Cassandra</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: Verified Python/SQL/Pig Code &amp; Sheet</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Guided Practice Problems (5)</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: 10-Mark Exam Bank (14 Qs)</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: Unit 4 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>&rsaquo;</span>
+            <a href="../../index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>&rsaquo;</span>
+            <a href="index.html?branch=it" style="color:var(--blue); text-decoration:none; font-weight:600;">IRBD</a>
+            <span>&rsaquo;</span>
+            <strong style="color:var(--text);">Unit 4</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" href="syllabus.html?branch=it">Syllabus</a>
+            <a class="btn" href="unit-1.html?branch=it">U1: IR Basics</a>
+            <a class="btn" href="unit-2.html?branch=it">U2: Big Data</a>
+            <a class="btn" href="unit-3.html?branch=it">U3: Hadoop/HDFS</a>
+            <a class="btn btn-primary" href="unit-4.html?branch=it">U4: MapReduce &amp; YARN</a>
+            <span class="btn is-disabled" aria-disabled="true" title="Final unit next">U5: Spark/Kafka</span>
+            <a class="btn" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="unit-4">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 4 &bull; HADOOP ECOSYSTEM: MAPREDUCE, YARN &amp; NOSQL/SQL STACK</span>
+            <h1>MapReduce Architecture, Design Patterns, Scheduling, YARN &amp; Big-5 Ecosystem</h1>
+            <p>
+              <strong>Unit 4 Syllabus (Verbatim):</strong> 4. Hadoop Ecosystem: MapReduce &ndash; Architecture, Goals &amp; Features. MapReduce Jobs &amp; Design Patterns. Job Scheduling and Failures, Task Execution, Types and Formats. Introduction to YARN &ndash; ResourceManager, NodeManager, ApplicationMaster, Containers. Overview of Hive, Pig, HBase, ZooKeeper and Cassandra.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-1">P1: MapReduce</a>
+              <a class="jump-chip" href="#part-2">P2: Patterns</a>
+              <a class="jump-chip" href="#part-3">P3: Sched &amp; Formats</a>
+              <a class="jump-chip" href="#part-4">P4: YARN</a>
+              <a class="jump-chip" href="#part-5">P5: Hive&ndash;Cassandra</a>
+              <a class="jump-chip" href="#part-6">P6: Code &amp; Sheet</a>
+              <a class="jump-chip" href="#part-7">P7: Practice</a>
+              <a class="jump-chip" href="#part-8">P8: 10M Bank</a>
+              <a class="jump-chip" href="#part-9">P9: 33-Q Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit Overview, Syllabus Mapping &amp; Core Formulas</span>
+              <div class="title-meta">
+                <span class="marks-note">Compute &amp; Ecosystem Layer</span>
+              </div>
+            </div>
+
+            <div class="callout simple-box">
+              <span class="callout-head">How Unit 4 Builds Directly on Unit 3 (HDFS)</span>
+              Unit 3 solved <em>storing</em> petabytes safely on commodity disks via HDFS. Now <strong>Unit 4 adds the Brain and Hands!</strong> First, <strong>MapReduce</strong> computes across local HDFS chunks using Map &rarr; Shuffle &rarr; Reduce without forcing programmers to manage sockets or retries. Second, <strong>YARN</strong> decouples resource allocation from execution so Spark, MapReduce, and Tez share one cluster peacefully inside isolated <strong>Containers</strong>. Finally, you master the 5 famous ecosystem layers built atop them: SQL over HDFS (<strong>Hive</strong>), ETL scripting (<strong>Pig</strong>), random-access CP store (<strong>HBase</strong>), cluster lock coordinator (<strong>ZooKeeper</strong>), and masterless multi-DC NoSQL (<strong>Cassandra</strong>).
+            </div>
+
+            <h3>Syllabus-to-Part Mapping &amp; Teaching Order</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Core Concepts Covered</th><th>Verbatim Syllabus Phrase</th><th>Examples / Marks</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 1</strong></td><td>InputSplits, RecordReader, Circular Buffer Spill (80%), Combiner, Partitioner, Shuffle &amp; Sort, Goals &amp; Features</td><td>MapReduce &ndash; Architecture, Goals &amp; Features</td><td><code>E4.1</code> &bull; <strong>Fig 4.1</strong> &bull; 10M</td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Summarization, Inverted Index, Filtering/Top-K, Binning, Reduce-Side Join vs. Broadcast Map-Side Join &amp; Chaining</td><td>MapReduce Jobs &amp; Design Patterns</td><td>10M Favorite</td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>FIFO/Capacity/Fair Schedulers, Speculative Execution, 4 Failure modes, Writables, InputFormats/OutputFormats</td><td>Job Scheduling and Failures, Task Execution, Types and Formats</td><td>5M / 10M</td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Hadoop 1 JobTracker bottleneck vs. YARN RM, NM, per-job ApplicationMaster &amp; Containers</td><td>Introduction to YARN &ndash; ResourceManager, NodeManager, ApplicationMaster, Containers</td><td><code>E4.2</code> &bull; <strong>Fig 4.2</strong> &bull; 10M</td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Hive (Metastore/Partitioning), Pig (Latin DAG), HBase (Bigtable/Region/WAL), ZooKeeper (ZNodes/Chubby), Cassandra (Ring/Quorum)</td><td>Overview of Hive, Pig, HBase, ZooKeeper and Cassandra</td><td><strong>Fig 4.3</strong> &bull; 10M</td></tr>
+                  <tr><td><strong>Parts 6&ndash;9</strong></td><td>Verified Python MapReduce + Combiner &amp; Hive/Pig Snippets, Cheat Sheet, Practice Drills, 14 Scaffolds &amp; 33-Q Quiz</td><td>Exam Mastery &amp; Capacity Math</td><td><code>P1&ndash;P5</code>, <code>Q1&ndash;Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout remember-box">
+              <span class="callout-head">Quick Execution &amp; Capacity Rules (Unit 4)</span>
+              <span class="step-line">&bull; <strong>Mapper Count Rule:</strong> Default <code>1 Mapper task</code> per <code>InputSplit</code> (~1 HDFS <code>128 MB</code> block): <code>M = ceil(Total_Size / Split_Size)</code>.</span>
+              <span class="step-line">&bull; <strong>All-to-All Shuffle Fetch Count:</strong> <code>Total HTTP Partitions Fetched = M Mappers &times; R Reducers</code>.</span>
+              <span class="step-line">&bull; <strong>YARN Container Capacity per Node:</strong> <code>Max Containers = min( floor(Allocatable_RAM / Container_RAM), floor(Allocatable_vCPUs / Container_vCPU) )</code>.</span>
+              <span class="step-line">&bull; <strong>Cassandra Strong Consistency Quorum:</strong> Read replicas + Write replicas must overlap: <code>R + W &gt; RF</code> (where <code>RF</code> = replication factor).</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: MAPREDUCE ARCHITECTURE, GOALS & FEATURES
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: MapReduce Architecture, Execution Data Flow, Goals &amp; Features</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Architecture, Goals &amp; Features</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">National Election Vote-Counting Analogy</span>
+              Imagine counting 50 million paper ballots in one single room&mdash;impossible! Instead, <strong>MapReduce</strong> hands one ballot box per polling booth (<strong>InputSplit</strong>) to local clerks (<strong>Mappers</strong>), who count locally into tally chits (<strong>Combiner</strong>) and sort candidate slips into sealed trays by party symbol (<strong>Partitioner + Shuffle &amp; Sort</strong>). Finally, one dedicated chief officer per party (<strong>Reducer</strong>) adds all matching trays cleanly to announce verified winners!
+            </div>
+
+            <h3>2. End-to-End 5-Stage MapReduce Architecture &amp; Goals</h3>
+            <p>
+              <strong>MapReduce</strong> expresses distributed computations strictly as two user-defined functions operating over <code>(Key, Value)</code> pairs:
+              <code>map(k1, v1) &rarr; list(k2, v2)</code> and <code>reduce(k2, list(v2)) &rarr; list(k3, v3)</code>.
+            </p>
+            <div class="diagram">
+              <svg viewBox="0 0 760 278" width="760" height="278" role="img" aria-label="MapReduce Architecture Data Flow: InputSplits to Map to Circular RAM Spill Buffer Combiner and Partitioner to Shuffle Sort to Reduce to HDFS Output" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="744" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Fig 4.1 &mdash; Internal MapReduce Execution Flow (Splits &rarr; Map Spill &rarr; Shuffle/Sort &rarr; Reduce)</text>
+
+                <!-- Col 1: InputSplits -->
+                <rect x="20" y="54" width="108" height="176" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="74" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">1. HDFS Splits</text>
+                <rect x="32" y="88" width="84" height="36" rx="5" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="74" y="110" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Split 0 (128MB)</text>
+                <rect x="32" y="132" width="84" height="36" rx="5" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="74" y="154" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Split 1 (128MB)</text>
+                <rect x="32" y="176" width="84" height="36" rx="5" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="74" y="198" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Split 2 (128MB)</text>
+
+                <path d="M128 106 L152 106" stroke="#334155" stroke-width="1.8"/>
+                <path d="M128 150 L152 150" stroke="#334155" stroke-width="1.8"/>
+                <path d="M128 194 L152 194" stroke="#334155" stroke-width="1.8"/>
+
+                <!-- Col 2: Map + Spill + Combiner + Partitioner -->
+                <rect x="152" y="54" width="184" height="176" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+                <text x="244" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9a3412">2. Map &amp; Local Disk Spill</text>
+                <rect x="166" y="86" width="156" height="34" rx="5" fill="#ffffff" stroke="#c2410c"/>
+                <text x="244" y="101" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">map(k1,v1) &rarr; (k2,v2)</text>
+                <text x="244" y="114" text-anchor="middle" font-size="8" fill="#475569">Circular RAM Buf (100MB, 80%)</text>
+
+                <rect x="166" y="128" width="156" height="34" rx="5" fill="#fed7aa" stroke="#9a3412"/>
+                <text x="244" y="143" text-anchor="middle" font-size="9" font-weight="800" fill="#7c2d12">Optional Combiner</text>
+                <text x="244" y="156" text-anchor="middle" font-size="8" fill="#334155">Pre-aggregates on Mapper Node!</text>
+
+                <rect x="166" y="170" width="156" height="46" rx="5" fill="#ffffff" stroke="#c2410c"/>
+                <text x="244" y="187" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">Partition + Merge Sort</text>
+                <text x="244" y="201" text-anchor="middle" font-size="8" fill="#475569">hash(k2) mod R &rarr; Local Disk</text>
+                <text x="244" y="211" text-anchor="middle" font-size="7.5" fill="#b91c1c">(Intermediate NOT in HDFS!)</text>
+
+                <!-- Arrow to Shuffle -->
+                <path d="M336 142 L364 142" stroke="#6d28d9" stroke-width="2.2"/>
+                <polygon points="364,137 372,142 364,147" fill="#6d28d9"/>
+
+                <!-- Col 3: Shuffle & Sort -->
+                <rect x="372" y="54" width="126" height="176" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+                <text x="435" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4c1d95">3. Shuffle &amp; Sort</text>
+                <text x="435" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="#5b21b6">HTTP All-to-All</text>
+                <text x="435" y="122" text-anchor="middle" font-size="8.5" fill="#334155">Pull partitions (M&times;R)</text>
+                <rect x="384" y="140" width="102" height="62" rx="5" fill="#ffffff" stroke="#8b5cf6"/>
+                <text x="435" y="160" text-anchor="middle" font-size="8.5" font-weight="800" fill="#4c1d95">Group by Key:</text>
+                <text x="435" y="176" text-anchor="middle" font-size="8.5" fill="#0f172a">(k2, [v1, v2, ...])</text>
+                <text x="435" y="191" text-anchor="middle" font-size="8" fill="#64748b">Sorted Keys In</text>
+
+                <path d="M498 110 L524 110" stroke="#047857" stroke-width="2"/>
+                <path d="M498 176 L524 176" stroke="#047857" stroke-width="2"/>
+
+                <!-- Col 4: Reducers & HDFS Output -->
+                <rect x="524" y="54" width="106" height="176" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+                <text x="577" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">4. Reduce Phase</text>
+                <rect x="536" y="92" width="82" height="52" rx="5" fill="#ffffff" stroke="#047857"/>
+                <text x="577" y="113" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">Reducer 0</text>
+                <text x="577" y="129" text-anchor="middle" font-size="8" fill="#334155">reduce(k, list)</text>
+                <rect x="536" y="160" width="82" height="52" rx="5" fill="#ffffff" stroke="#047857"/>
+                <text x="577" y="181" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">Reducer 1</text>
+                <text x="577" y="197" text-anchor="middle" font-size="8" fill="#334155">reduce(k, list)</text>
+
+                <path d="M630 118 L652 118" stroke="#0f172a" stroke-width="1.8"/>
+                <path d="M630 186 L652 186" stroke="#0f172a" stroke-width="1.8"/>
+
+                <rect x="652" y="78" width="88" height="128" rx="8" fill="#0f172a" stroke="#c2410c" stroke-width="1.8"/>
+                <text x="696" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fdba74">5. HDFS Out</text>
+                <text x="696" y="135" text-anchor="middle" font-size="8.5" fill="#e2e8f0">part-r-00000</text>
+                <text x="696" y="151" text-anchor="middle" font-size="8.5" fill="#e2e8f0">part-r-00001</text>
+                <text x="696" y="176" text-anchor="middle" font-size="8.5" font-weight="700" fill="#34d399">(Stored RF = 3)</text>
+
+                <text x="380" y="252" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Goals &amp; Features: Data Locality &bull; Fault Auto-Retry &bull; Linear Commodity Scale &bull; Shared-Nothing Simplicity</text>
+              </svg>
+              <div class="diagram-caption">Crucial distinction: Intermediate Mapper spills write ONLY to temporary local Linux disk (fast cleanup); final Reducer outputs write safely to replicated HDFS!</div>
+            </div>
+
+            <h3>3. Core Goals &amp; Architecture Features</h3>
+            <ul>
+              <li><strong>Automatic Parallelization &amp; Data Locality:</strong> Programmers write only single-record <code>map()</code> and <code>reduce()</code> logic; YARN schedules Mappers right onto DataNodes holding local <code>128 MB</code> InputSplits!</li>
+              <li><strong>Built-In Fault Tolerance:</strong> Dead Mappers automatically re-run on healthy nodes; failed Reducers re-pull Mapper intermediate outputs without corrupting output (<code>_SUCCESS</code> + temporary staging commits).</li>
+              <li><strong>Circular Memory Buffer Spill &amp; Combiner Optimization:</strong> Mappers buffer KV pairs in a <code>100 MB</code> RAM ring (<code>io.sort.mb</code>) and spill sorted partitions cleanly when <code>80%</code> full, while an optional <strong>Combiner</strong> shrinks network shuffle payloads dramatically!</li>
+              <li><strong>High-Throughput Batch Limitation:</strong> Because intermediate results flush repeatedly to disk between stages, iterative ML loops (k-means, PageRank) suffer heavy disk I/O&mdash;leading directly to <strong>Apache Spark</strong> in Unit 5!</li>
+            </ul>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E4.1 &mdash; Mapper Count, Shuffle Connections &amp; Combiner Savings (Solved Numerical)</summary>
+              <div class="solved-problem"><strong>Given:</strong> A <code>640 MB</code> text file is processed by MapReduce with default <code>128 MB</code> HDFS splits and <code>R = 4</code> Reducers. Each Mapper emits <code>200,000</code> raw duplicate KV pairs, which a local Combiner collapses down to <code>1,000</code> distinct words per Mapper. Compute: (a) Mapper count, (b) Total HTTP shuffle partition fetches, and (c) Network shuffle traffic percentage saved by the Combiner!</div>
+              <div class="step">
+                <strong>Step 1 &mdash; Mapper Count:</strong> <code>M = ceil(640 MB / 128 MB) = <strong>5 Mappers</strong></code>.<br />
+                <strong>Step 2 &mdash; Shuffle Transfers:</strong> Every Mapper writes <code>R</code> sorted partitions &rarr; <code>5 Mappers &times; 4 Reducers = <strong>20 HTTP shuffle partition fetches</strong></code>.<br />
+                <strong>Step 3 &mdash; Combiner Network Reduction:</strong><br />
+                &bull; Without Combiner: <code>5 &times; 200,000 = 1,000,000</code> KV records sent over network.<br />
+                &bull; With Combiner: <code>5 &times; 1,000 = 5,000</code> KV records sent over network.<br />
+                &bull; Reduction % = <code>((1,000,000 &minus; 5,000) / 1,000,000) &times; 100 = <strong>99.5% network savings</strong></code>!
+              </div>
+              <div class="final-ans">
+                <div>Answer: 5 Mappers | 20 Shuffle Fetches | 99.5% Network Shuffle Traffic Saved by Combiner!</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: MAPREDUCE JOBS & DESIGN PATTERNS
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: MapReduce Jobs &amp; Classic Design Patterns</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Jobs &amp; Design Patterns</span>
+              </div>
+            </div>
+
+            <p>
+              Just as OOP uses Factory or Singleton patterns, Big Data engineers solve recurring problems with seven battle-tested <strong>MapReduce Design Patterns</strong>:
+            </p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Design Pattern</th><th>Mechanics (Map &rarr; Reduce)</th><th>Classic Examples &amp; Gotchas</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. Summarization (WordCount / Stats)</strong></td><td>Map emits grouping key + local stat; Combiner pre-aggregates; Reduce computes final global summary</td><td>Word Count, Min/Max, Inverted Index. <em>Mean Trap: pass <code>(sum, count)</code> pairs cleanly&mdash;never average partial averages!</em></td></tr>
+                  <tr><td><strong>2. Filtering &amp; Distributed Grep</strong></td><td>Map checks predicate/regex on each line and emits ONLY matching records</td><td><strong>Map-only job (<code>R = 0</code>)!</strong> Zero shuffle network cost!</td></tr>
+                  <tr><td><strong>3. Top-K Records</strong></td><td>Each Mapper tracks a local min-heap of size <code>K</code>, outputting at most <code>K</code> pairs in <code>cleanup()</code>; <strong>1 single Reducer (<code>R = 1</code>)</strong> picks global Top-K</td><td>Top-10 trending searches out of 10B events without shuffling 10B rows!</td></tr>
+                  <tr><td><strong>4. Binning &amp; Partitioning (Data Org)</strong></td><td>Map routes records to category paths via <code>MultipleOutputs</code> or custom <code>Partitioner</code></td><td>Split logs by country/hour or segregate <code>valid</code> vs <code>error</code> records</td></tr>
+                  <tr><td><strong>5. Total Order Sorting</strong></td><td>InputSampler estimates distribution quantiles; custom Range Partitioner assigns non-overlapping ranges across Reducers</td><td>Fixes MapReduce&rsquo;s default hash-sorting (which sorts per reducer separately, NOT globally!)</td></tr>
+                  <tr><td><strong>6. Reduce-Side Join</strong></td><td>Two Mappers read Table A &amp; B, emit same join key with table tag (<code>&quot;A:&quot;</code>/<code>&quot;B:&quot;</code>); Reducer pairs matching tags</td><td>Works for two arbitrary 100-TB tables, but shuffles BOTH full tables over network!</td></tr>
+                  <tr><td><strong>7. Map-Side / Replicated Join</strong></td><td>Small lookup table (&lt;100 MB) cached in every Mapper&rsquo;s RAM via <code>DistributedCache</code>; join happens right inside <code>map()</code></td><td><strong>Zero Shuffle (<code>R = 0</code>)!</strong> Order table joined with <code>countries</code> lookup!</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout trap-box">
+              <span class="callout-head">The Associative &amp; Commutative Combiner Rule (Exam Classic!)</span>
+              A Combiner is strictly safe ONLY for operations that are both <strong>associative and commutative</strong> (<code>SUM</code>, <code>MAX</code>, <code>MIN</code>, <code>COUNT</code>). If you compute <strong>Average / Mean</strong> or <strong>Median</strong>, running <code>avg(avg(part1), avg(part2))</code> produces the WRONG answer whenever split sizes differ! Instead, emit <strong><code>(partial_sum, partial_count)</code></strong> tuples cleanly so both Combiner and Reducer sum sums and sum counts before dividing once at the very end!
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: JOB SCHEDULING, FAILURES, TASK EXECUTION & FORMATS
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: Job Scheduling, Failures, Task Execution &amp; Data Types/Formats</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Scheduling, Failures, Tasks &amp; Formats</span>
+              </div>
+            </div>
+
+            <h3>1. Three YARN / MapReduce Job Schedulers</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Scheduler</th><th>How Cluster Resources Are Divided</th><th>Pros &amp; Best Use Case</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>FIFO Scheduler</strong></td><td>Runs jobs strictly in submission arrival order (<code>First-In, First-Out</code>)</td><td>Simple, zero config&mdash;<strong>bad for multi-tenant teams</strong> (a 4-hr batch job starves small 5-sec queries!)</td></tr>
+                  <tr><td><strong>Capacity Scheduler (Yahoo / Default)</strong></td><td>Partitions cluster into fixed named queues (e.g., <code>Marketing: 30%</code>, <code>Eng: 70%</code>) with idle slack elasticity</td><td>Enforces SLA guarantees for business units while reusing idle capacity cleanly</td></tr>
+                  <tr><td><strong>Fair Scheduler (Facebook)</strong></td><td>Dynamically balances equal resource shares across all active jobs so new jobs start fast via preemption</td><td>Eliminates starvation when mixing tiny ad-hoc interactive jobs with giant batch ETL</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>2. Task Execution, Speculative Execution &amp; Failure Recovery</h3>
+            <ul>
+              <li><strong>Speculative Execution (Slaying Stragglers):</strong> When a job reaches 99% completion and one single slow disk or degraded node stalls a straggler task, the ApplicationMaster launches a backup duplicate copy (<strong>Speculative Task</strong>) on another idle machine! Whichever finishes first commits output and kills the slower duplicate cleanly.</li>
+              <li><strong>How All 4 Failure Types Recover:</strong>
+                <ul>
+                  <li><strong>Task Failure (Code Crash / OOM):</strong> Non-zero exit or missed progress update; retried up to <code>4</code> attempts on other nodes before failing the whole job.</li>
+                  <li><strong>ApplicationMaster (AM) Failure:</strong> RM misses AM heartbeats &rarr; restarts AM cleanly in a fresh container (<code>maxAttempts=2</code>) using job recovery state.</li>
+                  <li><strong>NodeManager (Worker Node) Failure:</strong> Missed 10-min heartbeat &rarr; RM marks node dead and re-runs even already-finished Mappers on that dead node (because Map outputs sit on dead local disk!).</li>
+                  <li><strong>ResourceManager (Master) Failure:</strong> Single point of failure in classic setups; solved in YARN HA via <strong>Active/Standby RM + ZooKeeper</strong> state store failover!</li>
+                </ul>
+              </li>
+            </ul>
+
+            <h3>3. Hadoop Serialization Types (<code>Writable</code>) &amp; I/O Formats</h3>
+            <ul>
+              <li><strong>Why <code>Writable</code> Instead of Java <code>Serializable</code>?</strong> Standard Java serialization writes verbose class metadata bloating network shuffles; Hadoop <code>Writable</code> types (<code>IntWritable</code>, <code>LongWritable</code>, <code>FloatWritable</code>, <code>Text</code>, <code>NullWritable</code>) pack raw bytes tightly. Map <strong>Keys</strong> must implement <strong><code>WritableComparable</code></strong> so Shuffle/Sort can order them!</li>
+              <li><strong>InputFormats (How Splits Turn Into KV Pairs):</strong>
+                <ul>
+                  <li><code>TextInputFormat</code> (Default): Key = <code>LongWritable</code> byte offset, Value = <code>Text</code> line.</li>
+                  <li><code>KeyValueTextInputFormat</code>: Splits lines at delimiter (<code>\t</code>), Key = <code>Text</code>, Value = <code>Text</code>.</li>
+                  <li><code>SequenceFileInputFormat</code>: Binary compressed <code>(Key, Value)</code> container format ideal for fast binary pipelines.</li>
+                  <li><code>CombineFileInputFormat</code>: Packs <strong>many small files into 1 logical Map InputSplit</strong>, drastically cutting Mapper overhead without building HAR archives!</li>
+                </ul>
+              </li>
+              <li><strong>OutputFormats:</strong> <code>TextOutputFormat</code> (tab-delimited lines), <code>SequenceFileOutputFormat</code>, <code>ParquetOutputFormat</code> (columnar analytics), and <code>NullOutputFormat</code> (discards HDFS output when tasks write directly into HBase/DB).</li>
+            </ul>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: INTRODUCTION TO YARN ARCHITECTURE
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: Introduction to YARN (ResourceManager, NodeManager, AM &amp; Containers)</span>
+              <div class="title-meta">
+                <span class="marks-note">Most Important Hadoop 2+ Architecture</span>
+              </div>
+            </div>
+
+            <h3>1. Why YARN Replaced Hadoop 1.x&rsquo;s JobTracker</h3>
+            <p>
+              In Hadoop 1.x, a single overloaded <strong>JobTracker</strong> managed cluster resource slots AND monitored every individual Map/Reduce task heartbeat across 4,000+ machines&mdash;creating a severe scalability bottleneck and locking clusters strictly to batch MapReduce alone. <strong>YARN (Yet Another Resource Negotiator)</strong> split those two duties cleanly, turning Hadoop into a <strong>Multi-Framework Cluster OS</strong> capable of running MapReduce, <strong>Apache Spark</strong>, <strong>Flink</strong>, and <strong>Tez</strong> side-by-side!
+            </p>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 278" width="760" height="278" role="img" aria-label="YARN Architecture showing ResourceManager with Scheduler and ASM, per-node NodeManagers, and isolated Containers running ApplicationMasters and Tasks across Frameworks" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="744" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Fig 4.2 &mdash; YARN Architecture: Multi-Framework Resource Management</text>
+
+                <!-- Client -->
+                <rect x="24" y="64" width="118" height="72" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="83" y="94" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">Client App</text>
+                <text x="83" y="112" text-anchor="middle" font-size="9" fill="#334155">1. Submit Job</text>
+
+                <path d="M142 100 L182 100" stroke="#1d4ed8" stroke-width="2"/>
+                <polygon points="182,95 190,100 182,105" fill="#1d4ed8"/>
+
+                <!-- ResourceManager -->
+                <rect x="190" y="48" width="380" height="88" rx="8" fill="#0f172a" stroke="#c2410c" stroke-width="1.8"/>
+                <text x="380" y="69" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fdba74">ResourceManager (Global Master Arbitrator)</text>
+                <rect x="208" y="79" width="164" height="44" rx="5" fill="#1e293b" stroke="#60a5fa"/>
+                <text x="290" y="98" text-anchor="middle" font-size="9.5" font-weight="800" fill="#93c5fd">ApplicationsManager (ASM)</text>
+                <text x="290" y="113" text-anchor="middle" font-size="8" fill="#cbd5e1">Launch &amp; Restart AppMasters</text>
+
+                <rect x="388" y="79" width="164" height="44" rx="5" fill="#1e293b" stroke="#34d399"/>
+                <text x="470" y="98" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6ee7b7">Scheduler (Capacity/Fair)</text>
+                <text x="470" y="113" text-anchor="middle" font-size="8" fill="#cbd5e1">Allocate CPU+RAM Containers</text>
+
+                <!-- Side note -->
+                <rect x="590" y="54" width="150" height="76" rx="7" fill="#fffbeb" stroke="#b45309"/>
+                <text x="665" y="76" text-anchor="middle" font-size="9.5" font-weight="800" fill="#78350f">Framework Freedom</text>
+                <text x="665" y="94" text-anchor="middle" font-size="8.5" fill="#334155">MapReduce + Spark +</text>
+                <text x="665" y="110" text-anchor="middle" font-size="8.5" fill="#334155">Tez share 1 Cluster!</text>
+
+                <!-- NodeManagers -->
+                <rect x="24" y="156" width="224" height="96" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+                <text x="136" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">NodeManager 1</text>
+                <rect x="38" y="186" width="92" height="54" rx="5" fill="#fed7aa" stroke="#9a3412" stroke-width="1.4"/>
+                <text x="84" y="206" text-anchor="middle" font-size="9" font-weight="800" fill="#7c2d12">Container 0</text>
+                <text x="84" y="220" text-anchor="middle" font-size="8.5" fill="#0f172a">Job A: AppMaster</text>
+                <text x="84" y="232" text-anchor="middle" font-size="7.5" fill="#475569">(Coordinates Job A)</text>
+                <rect x="140" y="186" width="94" height="54" rx="5" fill="#ffffff" stroke="#047857"/>
+                <text x="187" y="206" text-anchor="middle" font-size="9" font-weight="800" fill="#065f46">Container</text>
+                <text x="187" y="221" text-anchor="middle" font-size="8.5" fill="#334155">Spark Task</text>
+
+                <rect x="268" y="156" width="224" height="96" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+                <text x="380" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">NodeManager 2</text>
+                <rect x="282" y="186" width="92" height="54" rx="5" fill="#ffffff" stroke="#047857"/>
+                <text x="328" y="206" text-anchor="middle" font-size="9" font-weight="800" fill="#065f46">Container</text>
+                <text x="328" y="221" text-anchor="middle" font-size="8.5" fill="#334155">Map Task A1</text>
+                <rect x="384" y="186" width="94" height="54" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+                <text x="431" y="206" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a8a">Container</text>
+                <text x="431" y="221" text-anchor="middle" font-size="8.5" fill="#0f172a">Job B: Spark AM</text>
+
+                <rect x="512" y="156" width="228" height="96" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+                <text x="626" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">NodeManager N</text>
+                <rect x="526" y="186" width="94" height="54" rx="5" fill="#ffffff" stroke="#047857"/>
+                <text x="573" y="206" text-anchor="middle" font-size="9" font-weight="800" fill="#065f46">Container</text>
+                <text x="573" y="221" text-anchor="middle" font-size="8.5" fill="#334155">Map Task A2</text>
+                <rect x="630" y="186" width="96" height="54" rx="5" fill="#ffffff" stroke="#047857"/>
+                <text x="678" y="206" text-anchor="middle" font-size="9" font-weight="800" fill="#065f46">Container</text>
+                <text x="678" y="221" text-anchor="middle" font-size="8.5" fill="#334155">Reduce Task A</text>
+
+                <path d="M290 136 L136 156" stroke="#334155" stroke-width="1.3" stroke-dasharray="3,2"/>
+                <path d="M380 136 L380 156" stroke="#334155" stroke-width="1.3" stroke-dasharray="3,2"/>
+                <path d="M470 136 L626 156" stroke="#334155" stroke-width="1.3" stroke-dasharray="3,2"/>
+              </svg>
+              <div class="diagram-caption">Each ApplicationMaster itself runs inside a normal YARN Container, eliminating central task-tracking crashes!</div>
+            </div>
+
+            <h3>2. Four Key YARN Roles Summarized</h3>
+            <ul>
+              <li><strong>ResourceManager (RM):</strong> Cluster-wide arbitrator (1 active per cluster). Decides <em>who gets how many Containers</em> via <strong>Scheduler</strong>, and spawns Container #0 for each new ApplicationMaster via <strong>ApplicationsManager</strong>.</li>
+              <li><strong>NodeManager (NM):</strong> One agent per worker machine. Launches <strong>Containers</strong>, enforces Linux cgroup CPU/RAM caps, streams logs, and sends heartbeats to RM.</li>
+              <li><strong>ApplicationMaster (AM):</strong> Per-application manager (dedicated cleanly per running job!). Negotiates Containers from RM, coordinates with NMs to start Map/Reduce/Spark tasks, tracks progress, handles speculative backups, and exits when done.</li>
+              <li><strong>Container:</strong> Resource allocation grant bounding <code>(Host, RAM MB, vCPU cores)</code> where a single task process or AM executes safely.</li>
+            </ul>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E4.2 &mdash; YARN Container Allocation &amp; Concurrency Sizing (Solved Numerical)</summary>
+              <div class="solved-problem"><strong>Given:</strong> A <code>20-node</code> Hadoop YARN cluster has nodes with <code>128 GB</code> physical RAM and <code>32 vCPUs</code> each. Reserve <code>16 GB</code> RAM and <code>4 vCPUs</code> per node for OS/DataNode/NodeManager. Every YARN task Container requests <code>4 GB RAM</code> and <code>1 vCPU</code>. Find: (a) Max Containers per node, (b) Cluster-wide concurrent Containers, and (c) Remaining Reduce capacity while <code>1</code> AM + <code>400</code> Map tasks execute concurrently!</div>
+              <div class="step">
+                <strong>Step 1 &mdash; Allocatable Node Resources:</strong> <code>RAM = 128 &minus; 16 = 112 GB</code> | <code>vCPUs = 32 &minus; 4 = 28 vCPUs</code>.<br />
+                <strong>Step 2 &mdash; Containers per Node (Limited by Tighter Resource):</strong> <code>min(112 / 4, 28 / 1) = min(28, 28) = <strong>28 Containers/node</strong></code>.<br />
+                <strong>Step 3 &mdash; Cluster Capacity &amp; Residual Slots:</strong> <code>20 &times; 28 = <strong>560 total Containers</strong></code> &rarr; subtracting <code>1 AM + 400 Mappers = 401</code> leaves <code>560 &minus; 401 = <strong>159 Containers</strong></code> available!
+              </div>
+              <div class="final-ans">
+                <div>Answer: 28 Containers/node | 560 Cluster Containers | 159 Remaining Containers!</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: HADOOP ECOSYSTEM — HIVE, PIG, HBASE, ZOOKEEPER & CASSANDRA
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: Overview of Hive, Pig, HBase, ZooKeeper &amp; Cassandra</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Big-5 Ecosystem Tools</span>
+              </div>
+            </div>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 228" width="760" height="228" role="img" aria-label="Big-5 Hadoop Ecosystem Stack: Hive and Pig batch SQL/ETL over YARN HDFS vs HBase real-time NoSQL coordinated by ZooKeeper vs Masterless Cassandra Ring" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="744" height="212" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Fig 4.3 &mdash; Positioning Hive, Pig, HBase, ZooKeeper &amp; Cassandra</text>
+
+                <!-- Track 1: Hive & Pig -->
+                <rect x="20" y="46" width="232" height="156" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="136" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">Batch OLAP &amp; ETL Layer</text>
+                <rect x="34" y="78" width="204" height="48" rx="6" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="136" y="97" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">Apache HIVE (Declarative SQL)</text>
+                <text x="136" y="113" text-anchor="middle" font-size="8.5" fill="#475569">HiveQL + Metastore Schema &rarr; MR/Tez</text>
+
+                <rect x="34" y="136" width="204" height="48" rx="6" fill="#ffffff" stroke="#c2410c"/>
+                <text x="136" y="155" text-anchor="middle" font-size="10" font-weight="800" fill="#7c2d12">Apache PIG (Data-Flow Script)</text>
+                <text x="136" y="171" text-anchor="middle" font-size="8.5" fill="#475569">Pig Latin (LOAD/FILTER) &rarr; MR DAG</text>
+
+                <!-- Track 2: HBase + ZooKeeper -->
+                <rect x="266" y="46" width="232" height="156" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+                <text x="382" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Hadoop Real-Time &amp; Coordination</text>
+                <rect x="280" y="78" width="204" height="52" rx="6" fill="#ffffff" stroke="#047857"/>
+                <text x="382" y="97" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">Apache HBASE (CP Store on HDFS)</text>
+                <text x="382" y="113" text-anchor="middle" font-size="8.5" fill="#334155">Bigtable clone: WAL + MemStore + HFile</text>
+
+                <rect x="280" y="140" width="204" height="46" rx="6" fill="#0f172a" stroke="#6d28d9"/>
+                <text x="382" y="159" text-anchor="middle" font-size="10" font-weight="800" fill="#c4b5fd">Apache ZooKeeper (Chubby)</text>
+                <text x="382" y="174" text-anchor="middle" font-size="8" fill="#e2e8f0">Leader Election, Locks &amp; Config ZNodes</text>
+
+                <!-- Track 3: Cassandra -->
+                <rect x="512" y="46" width="228" height="156" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+                <text x="626" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">Independent P2P Wide-Column</text>
+                <circle cx="626" cy="120" r="36" fill="#ffffff" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="6,3"/>
+                <text x="626" y="116" text-anchor="middle" font-size="10" font-weight="800" fill="#7c2d12">CASSANDRA</text>
+                <text x="626" y="131" text-anchor="middle" font-size="8.5" fill="#475569">Peer-to-Peer Ring</text>
+                <text x="626" y="174" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9a3412">Zero SPOF &bull; Multi-DC AP</text>
+                <text x="626" y="190" text-anchor="middle" font-size="8.5" fill="#334155">Tunable Quorum (R + W &gt; RF)</text>
+              </svg>
+              <div class="diagram-caption">HBase gives random ms lookups tightly integrated on top of HDFS+ZooKeeper (CP); Cassandra runs standalone masterless rings across datacenters (AP).</div>
+            </div>
+
+            <h3>Master Comparison: Big-5 Hadoop Ecosystem Tools</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Tool</th><th>Primary Role &amp; Language</th><th>Core Internals / Inspiration</th><th>Consistency &amp; Best Use Case</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Apache Hive</strong></td><td>Data Warehousing / Batch OLAP via <strong>HiveQL (SQL)</strong></td><td><strong>Metastore</strong> (RDBMS schema mapping onto HDFS dirs), <strong>Partitioning</strong> (dir splits) + <strong>Bucketing</strong> (hash files), compiles to MR/Tez/Spark</td><td>High-latency batch SQL analytics (NOT OLTP row inserts/updates!)</td></tr>
+                  <tr><td><strong>Apache Pig</strong></td><td>Procedural Data-Flow ETL via <strong>Pig Latin</strong></td><td>Lazy execution DAG (<code>LOAD &rarr; FILTER &rarr; JOIN &rarr; STORE</code>), handles nested tuples/bags &amp; Schema-on-Read dirty logs cleanly</td><td>Fast ETL pipelines, UDF extensions, log cleansing before Hive tables</td></tr>
+                  <tr><td><strong>Apache HBase</strong></td><td>Sparse Wide-Column NoSQL DB (Random Read/Write over HDFS)</td><td>Inspired by Google <strong>Bigtable</strong>. HMaster + RegionServers using RAM <strong>MemStore</strong>, durable <strong>WAL</strong>, and immutable <strong>HFiles</strong> on HDFS</td><td><strong>CP (Strong Consistency):</strong> real-time ms lookups by row-key over billions of rows</td></tr>
+                  <tr><td><strong>Apache ZooKeeper</strong></td><td>Distributed Coordination, Locks &amp; Config Registry</td><td>Inspired by Google <strong>Chubby</strong>. Replicated in-RAM hierarchical tree of <strong>ZNodes</strong> (Persistent, <strong>Ephemeral</strong> tied to session heartbeat, Sequential)</td><td>Split-brain prevention, <strong>Leader Election</strong> for HDFS NameNode HA, YARN HA, HBase &amp; Kafka</td></tr>
+                  <tr><td><strong>Apache Cassandra</strong></td><td>Masterless Decentralized Wide-Column DB (<strong>CQL</strong>)</td><td>Combines Amazon <strong>Dynamo</strong> (Consistent Hashing P2P Ring, Gossip) + <strong>Bigtable</strong> (MemTable + CommitLog + SSTables)</td><td><strong>AP / Tunable Quorum (<code>R + W &gt; RF</code>):</strong> Zero SPOF, linear write speed, multi-datacenter uptime (Netflix, IoT)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: VERIFIED PYTHON MAPREDUCE ENGINE + UNIT 4 CHEAT SHEET
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: Verified Python MapReduce + Combiner Simulation &amp; Unit 4 Cheat Sheet</span>
+              <div class="title-meta">
+                <span class="marks-note">Verified Executable Code</span>
+              </div>
+            </div>
+
+            <div class="code-wrap">
+              <div class="code-head">
+                <span>irbd_u4_mapreduce.py &mdash; Map + Local Combiner + Shuffle/Sort + Reduce + HiveQL/Pig Reference</span>
+                <button type="button" class="btn" data-copy-code="u4CodeRef" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+              </div>
+              <pre id="u4CodeRef">from collections import defaultdict
+
+splits = [
+    "hadoop yarn mapreduce hadoop",
+    "yarn hive mapreduce spark",
+    "hadoop hbase zookeeper hive"
+]
+
+# 1. Map + Local Combiner Phase
+mapped_combined = []
+for split_id, line in enumerate(splits):
+    local_counts = defaultdict(int)
+    for word in line.split():
+        local_counts[word] += 1          # Combiner collapses duplicates per split!
+    mapped_combined.extend(local_counts.items())
+
+# 2. Shuffle & Sort Phase (Group by Key alphabetically)
+shuffled = defaultdict(list)
+for k, v in sorted(mapped_combined, key=lambda x: x[0]):
+    shuffled[k].append(v)
+
+# 3. Reduce Phase
+final_output = {k: sum(vals) for k, vals in shuffled.items()}
+print("Shuffled Keys Groups:", dict(shuffled))
+print("Final Reduce Output:", final_output)
+# Verified Output:
+# Shuffled Keys Groups: {'hadoop': [2, 1], 'hbase': [1], 'hive': [1, 1], 'mapreduce': [1, 1], 'spark': [1], 'yarn': [1, 1], 'zookeeper': [1]}
+# Final Reduce Output: {'hadoop': 3, 'hbase': 1, 'hive': 2, 'mapreduce': 2, 'spark': 1, 'yarn': 2, 'zookeeper': 1}
+
+-- HiveQL Partitioned External Table (Zero data deletion on DROP!)
+CREATE EXTERNAL TABLE click_events (user_id STRING, action STRING)
+PARTITIONED BY (dt STRING) STORED AS PARQUET LOCATION '/user/it/clicks';
+
+-- Pig Latin Word Frequency Pipeline
+lines  = LOAD '/user/it/docs.txt' AS (line:chararray);
+words  = FOREACH lines GENERATE FLATTEN(TOKENIZE(line)) AS word;
+counts = FOREACH (GROUP words BY word) GENERATE group, COUNT(words);</pre>
+            </div>
+
+            <h3>Rapid-Fire Unit 4 Cheat Sheet</h3>
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>1. MapReduce 5-Stage Flow</h4>
+                <p>InputSplit &rarr; Map (<code>100MB</code> RAM buffer, spills @ 80% local disk) &rarr; Optional Associative Combiner &rarr; Partition (<code>hash % R</code>) &rarr; HTTP Shuffle &amp; Sort (<code>M &times; R</code>) &rarr; Reduce &rarr; HDFS Out (<code>RF=3</code>).</p>
+              </div>
+              <div class="cheat-card">
+                <h4>2. Top MapReduce Patterns</h4>
+                <p>Summarization (WordCount, Inverted Index), Filtering/Grep (<code>R=0</code>), Top-K (local top-K &rarr; 1 Reducer), Binning, Total Order Sort, <strong>Map-Side Broadcast Join</strong> (<code>R=0</code>) vs <strong>Reduce-Side Join</strong>.</p>
+              </div>
+              <div class="cheat-card">
+                <h4>3. Scheduling &amp; Speculative</h4>
+                <p><strong>FIFO:</strong> starves small queries. <strong>Capacity:</strong> guaranteed % queues. <strong>Fair:</strong> equal dynamic shares.<br /><strong>Speculative Exec:</strong> runs backup duplicate for straggler node; first to finish wins!</p>
+              </div>
+              <div class="cheat-card">
+                <h4>4. YARN 4 Pillars</h4>
+                <p><strong>RM:</strong> Global cluster scheduler + ASM.<br /><strong>NM:</strong> Per-node Container agent.<br /><strong>AM:</strong> Per-job coordinator inside Container 0.<br /><strong>Container:</strong> Isolated <code>(Host, RAM, vCPU)</code> slice enabling Spark + MR together.</p>
+              </div>
+              <div class="cheat-card">
+                <h4>5. Hive, Pig &amp; ZooKeeper</h4>
+                <p><strong>Hive:</strong> SQL (HiveQL) OLAP + Metastore over HDFS.<br /><strong>Pig:</strong> Procedural Pig Latin ETL DAG.<br /><strong>ZooKeeper:</strong> Ephemeral/Sequential ZNodes for Leader Election &amp; HA locks.</p>
+              </div>
+              <div class="cheat-card">
+                <h4>6. HBase vs. Cassandra</h4>
+                <p><strong>HBase:</strong> Master/RegionServers on HDFS+ZK, <strong>CP</strong> (Strong Consistency).<br /><strong>Cassandra:</strong> Masterless P2P Ring, <strong>AP</strong> / Tunable Quorum (<code>R + W &gt; RF</code>), multi-DC linear writes.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: GUIDED PRACTICE PROBLEMS
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Guided Practice Problems (Solve Before Revealing!)</span>
+              <div class="title-meta">
+                <span class="marks-note">5 Step-by-Step Drills</span>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P1 (MapReduce Combiner Global Mean Trap):</strong> Split 1 holds 4 rows with sum <code>200</code> (local mean = <code>50</code>). Split 2 holds 6 rows with sum <code>540</code> (local mean = <code>90</code>). Why does a naive average-of-averages yield the wrong value, and what must a MapReduce Combiner pass to output the exact global average?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p1-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p1-ans">
+                &bull; Naive average-of-averages = <code>(50 + 90) / 2 = 70</code> (<strong>WRONG!</strong> because Mean is NOT associative over unequal split counts!).<br />
+                &bull; <strong>Fix:</strong> Emit <code>(sum, count)</code> tuples: Combiner sends <code>(200, 4)</code> and <code>(540, 6)</code> &rarr; Reducer sums totals cleanly: <code>(200 + 540) / (4 + 6) = 740 / 10 = <strong>74</strong></code>!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P2 (Reduce-Side vs. Broadcast Join Shuffle Cost):</strong> You join a <code>50 MB</code> lookup catalog <code>S</code> with a <code>5,000 MB</code> click table <code>L</code> across <code>10</code> nodes. How many total MB hit the network during Shuffle in a Reduce-Side Join, vs. why is a Map-Side Replicated Join dramatically faster?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p2-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p2-ans">
+                &bull; <strong>Reduce-Side Join:</strong> Both full tables are tagged and shuffled over HTTP &rarr; <code>50 + 5,000 = <strong>5,050 MB</strong></code> transferred across network + disk sort.<br />
+                &bull; <strong>Map-Side Broadcast Join:</strong> Distribute only the <code>50 MB</code> lookup table via <code>DistributedCache</code> (<code>50 &times; 10 = 500 MB</code> once, cached in RAM), and stream local <code>5,000 MB</code> chunks right inside Mappers with <strong>zero Reduce phase (<code>R=0</code>)</strong> (~10&times; less network traffic)!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P3 (YARN Container Bottleneck Math):</strong> A YARN worker exposes <code>64 GB</code> allocatable RAM and <code>16</code> allocatable vCPUs. Each container demands <code>8 GB RAM</code> and <code>1 vCPU</code>. Across <code>15</code> identical worker nodes, what is the maximum number of concurrent Containers cluster-wide?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p3-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p3-ans">
+                &bull; Per node RAM limit: <code>64 / 8 = 8 Containers</code>.<br />
+                &bull; Per node vCPU limit: <code>16 / 1 = 16 Containers</code>.<br />
+                &bull; Bottleneck = RAM &rarr; <code>min(8, 16) = 8 Containers/node</code> &rarr; <code>15 nodes &times; 8 = <strong>120 max concurrent Containers</strong></code>!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P4 (Cassandra Quorum Read/Write Math):</strong> A financial audit cluster uses Apache Cassandra with Replication Factor <code>RF = 5</code> and Write consistency <code>W = 2</code>. What is the <strong>minimum</strong> integer Read replica count <code>R</code> needed to guarantee <strong>Strong Consistency</strong> (<code>R + W &gt; RF</code>)?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p4-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p4-ans">
+                Require <code>R + W &gt; RF</code> &rarr; <code>R + 2 &gt; 5</code> &rarr; <code>R &gt; 3</code> &rarr; minimum integer Read quorum = <code><strong>R = 4</strong></code> (guaranteeing at least <code>4 + 2 &minus; 5 = 1</code> node holds the latest timestamp!).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P5 (InputFormat Selection for Millions of Small Logs):</strong> An analyst cannot rebuild immutable HDFS files into HAR archives, yet running MapReduce over <code>100,000</code> 10-KB files spawns <code>100,000</code> slow JVMs. Which built-in Hadoop <code>InputFormat</code> fixes this inside a single MapReduce config flag?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p5-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p5-ans">
+                Switch from default <code>TextInputFormat</code> to <strong><code>CombineFileInputFormat</code></strong> (e.g., <code>CombineTextInputFormat</code>)! It packs thousands of tiny local files across the same node/rack into unified <code>128 MB</code> InputSplits so only a handful of efficient Mappers run cleanly.
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: 10-MARK UNIVERSITY EXAM QUESTION BANK
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: 10-Mark University Exam Question Bank (Structured Scaffolds)</span>
+              <div class="title-meta">
+                <span class="marks-note">14 Model Scaffolds</span>
+              </div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Explain MapReduce Architecture, Goals &amp; Features. Trace end-to-end execution from InputSplits through Shuffle/Sort to HDFS Output.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Election tally analogy + Map/Reduce signatures (2M); Draw <strong>Fig 4.1 Execution Flow</strong> showing Splits, <code>100MB</code> Buffer Spill, Combiner, Partitioner, HTTP Shuffle, Reducers &amp; HDFS <code>RF=3</code> (4M); Detail Data Locality, Fault Auto-Retry, Shared-Nothing scale, and iterative I/O bottleneck (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M): Explain the internal Shuffle &amp; Sort phase, Circular Memory Buffer (80% spill), Partitioner, and Combiner (with the Mean pitfall).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Why Shuffle is the heart of MapReduce (2M); Map RAM ring spill threshold &amp; <code>hash(k) % R</code> partitioner (3M); Combiner role + <code>E4.1</code> (<code>99.5%</code> network savings) + Associative/Commutative <code>(sum, count)</code> rule (<code>P1</code>) (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Describe at least 5 MapReduce Design Patterns (Summarization, Filtering, Top-K, Reduce-Side Join, Map-Side Broadcast Join).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Pattern catalog summary table (4M); Trace Top-K (<code>local heap + 1 Reducer</code>) &amp; Inverted Index construction (3M); Contrast Reduce-Side vs Map-Side Broadcast Join (<code>DistributedCache</code>, <code>R=0</code>) with <code>P2</code> math (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M): Compare FIFO, Capacity, and Fair Schedulers in Hadoop/YARN, and explain Speculative Execution for handling stragglers.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Multi-tenant scheduling challenge (1M); Full 3-scheduler comparison table (starvation vs queue guarantees vs equal dynamic preemption) (6M); Speculative Execution mechanics (duplicate race-to-finish on slow node, output commit cancellation) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Explain all four Failure Scenarios in MapReduce/YARN (Task, ApplicationMaster, NodeManager, ResourceManager) and their recovery steps.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Why commodity failures happen daily (1M); Task crash (<code>4</code> retries), AM failure (RM restart via state store), NodeManager failure (re-run finished local Mappers too!), ResourceManager HA (Active/Standby + ZooKeeper) (9M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Explain Hadoop Writable/WritableComparable Types and InputFormats/OutputFormats (<code>TextInputFormat</code>, <code>SequenceFile</code>, <code>CombineFileInputFormat</code>).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Why <code>Writable</code> beats bulky Java <code>Serializable</code> + why keys implement <code>WritableComparable</code> (3M); Detail all 4 InputFormats (<code>TextInputFormat</code> byte offsets, <code>KeyValueText</code>, binary <code>SequenceFile</code>, <code>CombineFile</code> small-file fix) (5M); Detail <code>OutputFormat</code> options (<code>Parquet</code>, <code>Null</code>) (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Why did YARN replace Hadoop 1.x&rsquo;s JobTracker? Draw YARN Architecture explaining ResourceManager, NodeManager, ApplicationMaster &amp; Containers.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Hadoop 1.x <code>4,000</code>-node JobTracker SPOF &amp; MapReduce-only lock-in (2M); Draw <strong>Fig 4.2 YARN Architecture Diagram</strong> (4M); Detail RM (<code>ASM + Scheduler</code>), per-job AM inside Container 0, NM host agent &amp; Container lease model supporting Spark+MR (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M &mdash; Numerical): Size YARN concurrent Container capacity on a 20-node cluster (<code>128 GB RAM, 32 vCPU</code>, reserving OS overhead) alongside remaining Reduce slots.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Follow <code>E4.2</code> step-by-step: subtract OS reservations (<code>112 GB, 28 vCPU</code>) (2M), take <code>min(RAM/4, vCPU/1) = 28 Containers/node</code> (4M), scale to <code>560</code> cluster Containers and <code>159</code> free slots during <code>1 AM + 400 Maps</code> (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): Explain Apache Hive Architecture (HiveQL, Metastore, Execution Engine) and compare External vs. Managed Tables + Partitioning/Bucketing.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> SQL-on-HDFS Schema-on-Read concept + RDBMS Metastore role (4M); Partitioning (subdirectories by <code>dt</code>) vs Hash Bucketing (<code>N</code> fixed files for skew-free joins) (3M); Managed vs External (<code>DROP TABLE</code> safety!) + OLAP vs OLTP warning (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Explain Apache Pig (Pig Latin Data-Flow, Bags/Tuples, Lazy DAG) and contrast Pig vs. Hive across schema, syntax, and users.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Procedural ETL script concept + <code>LOAD &rarr; FILTER &rarr; GROUP &rarr; FOREACH &rarr; STORE</code> example (4M); Lazy evaluation &amp; complex nested data types (3M); Pig (Data Engineer ETL) vs Hive (Analyst SQL + Metastore) comparison (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Explain Apache HBase Architecture (Google Bigtable, HMaster, RegionServers, WAL, MemStore, HFiles) supporting random ms reads/writes on HDFS.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Why batch HDFS needs HBase for random updates (2M); Write path (<code>WAL + RAM MemStore &rarr; flush immutable HFiles to HDFS</code>) + Read path (<code>BlockCache + BloomFilters</code>) (5M); CP Strong Consistency via ZooKeeper coordination (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M): Explain Apache ZooKeeper Architecture (Chubby, Hierarchical ZNodes, Ephemeral/Sequential Nodes, Watches) and its role in Hadoop HA.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Need for split-brain-free coordination across HDFS/YARN/HBase/Kafka (2M); Data model: Persistent vs Ephemeral (heartbeat-bound!) vs Sequential ZNodes + Event Watches (5M); Leader Election &amp; Distributed Lock walkthrough (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Explain Apache Cassandra Architecture (Masterless Dynamo Ring, Consistent Hashing, MemTable/SSTable, Tunable Quorum <code>R + W &gt; RF</code>).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Zero SPOF peer-to-peer Ring + Consistent Hashing &amp; Gossip (4M); LSM write speed (<code>CommitLog + MemTable &rarr; SSTable</code>) (3M); Tunable AP Consistency &amp; <code>R + W &gt; RF</code> calculation (<code>P4</code>) + multi-DC replication (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M &mdash; Compare &amp; Select): Compare Hive, Pig, HBase, ZooKeeper &amp; Cassandra in a complete matrix and recommend tools for 3 real scenarios.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Present full 5-row Ecosystem Matrix (<code>Fig 4.3</code> + Part 5 table) (6M); Scenario matching: Monthly BI reports &rarr; <strong>Hive</strong>; Messy log ETL &rarr; <strong>Pig</strong>; Bank account lookup over HDFS &rarr; <strong>HBase (+ZK)</strong>; Global active-active shopping cart &rarr; <strong>Cassandra</strong> (4M).</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: COMPREHENSIVE UNIT 4 QUIZ (BEHIND START BUTTON)
+               ============================================================== -->
+          <section class="quiz-card" id="part-9">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 9: Unit 4 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 conceptual MCQs + 8 verified numericals = 33 questions (hidden until clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-unit-4">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:56ch; margin:0 auto 1rem;">
+                Test yourself across every Unit 4 topic: MapReduce Data Flow &amp; Circular Buffer Spills, Combiners &amp; Join Patterns, FIFO/Capacity/Fair Scheduling, Speculative Execution, Failures &amp; InputFormats, YARN (RM/NM/AM/Containers), plus Hive, Pig, HBase, ZooKeeper &amp; Cassandra!
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 4 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
+  <script src="../../assets/js/unit-quiz.js"></script>
+  <script src="assets/unit4-interactive.js"></script>
+  <script defer src="../../assets/data/search-index.js"></script>
+  <script src="../../assets/data/formula-sheets.js"></script>
+  <script src="../../assets/data/syllabus-data.js"></script>
+  <script src="../../assets/js/site-tools.js"></script>
+  <script src="../../assets/js/annotate.js"></script>
+</body>
+</html>

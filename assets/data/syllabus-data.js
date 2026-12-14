@@ -174,7 +174,7 @@ window.SITE_SYLLABUS_DATA = {
       {
         id: "u4",
         code: "U4",
-        url: "subjects/irbd/syllabus.html#syl-u4",
+        url: "subjects/irbd/unit-4.html",
         text: "4. Hadoop Ecosystem: MapReduce \u2013 Architecture, Goals & Features. MapReduce Jobs & Design Patterns. Job Scheduling and Failures, Task Execution, Types and Formats. Introduction to YARN \u2013 ResourceManager, NodeManager, ApplicationMaster, Containers. Overview of Hive, Pig, HBase, ZooKeeper and Cassandra."
       },
       {

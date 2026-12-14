@@ -55,15 +55,16 @@
     </div>
 
     <section class="hero">
-      <span class="hero-kicker">B.E. IT BRANCH &bull; INFORMATION RETRIEVAL AND BIG DATA (UNITS 1&ndash;3 LIVE)</span>
+      <span class="hero-kicker">B.E. IT BRANCH &bull; INFORMATION RETRIEVAL AND BIG DATA (UNITS 1&ndash;4 LIVE)</span>
       <h1>Information Retrieval &amp; Big Data (IRBD)</h1>
-      <p>Comprehensive, beginner-friendly exam notes built unit-by-unit from the official 5-unit syllabus&mdash;covering search engines, formal IR models, vector spaces, Big Data 5Vs, RDBMS limits &amp; pipelines, Hadoop/HDFS, Federation, Flume/Sqoop &amp; HAR, MapReduce/YARN, and Spark/Kafka streaming.</p>
+      <p>Comprehensive, beginner-friendly exam notes built unit-by-unit from the official 5-unit syllabus&mdash;covering search engines, formal IR models, vector spaces, Big Data 5Vs, RDBMS limits &amp; pipelines, Hadoop/HDFS, MapReduce/YARN, Hive/Pig/HBase/ZooKeeper/Cassandra, and Spark/Kafka streaming.</p>
       <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-        <a class="btn btn-primary" href="unit-3.html?branch=it">Latest: Unit 3 (Hadoop, HDFS, Flume &amp; Sqoop) &rarr;</a>
+        <a class="btn btn-primary" href="unit-4.html?branch=it">Latest: Unit 4 (MapReduce, YARN &amp; Ecosystem) &rarr;</a>
         <a class="btn" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.4);" href="syllabus.html?branch=it">Official Syllabus (Verbatim U1&ndash;U5)</a>
+        <a class="btn" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.35);" href="unit-3.html?branch=it">Unit 3: Hadoop &amp; HDFS</a>
         <a class="btn" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.35);" href="unit-2.html?branch=it">Unit 2: Big Data</a>
         <a class="btn" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.35);" href="unit-1.html?branch=it">Unit 1: IR Basics</a>
-        <a class="btn" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.35);" href="unit-3.html?branch=it#part-9">Unit 3 Quiz (33 Qs)</a>
+        <a class="btn" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.35);" href="unit-4.html?branch=it#part-9">Unit 4 Quiz (33 Qs)</a>
       </div>
     </section>
 
@@ -109,20 +110,20 @@
           title: "Big Data Storage: Apache Hadoop, HDFS, Federation, Flume, Sqoop & HAR",
           desc: "Hadoop history (Nutch/GFS/2.x/3.x Erasure Coding), HDFS goals & WORM, NameNode vs. Secondary NN vs. DataNodes, HDFS Federation, pipelined write & proximity read flows, Flume & Sqoop ingestion, and Hadoop Archives.",
           file: "unit-3.html?branch=it",
-          highlight: true
-        },
-        {
-          code: "UNIT 4",
-          pill: "Next Up \u2022 Planned",
-          queued: true,
-          title: "Hadoop Ecosystem: MapReduce, YARN, Hive, Pig, HBase, ZooKeeper & Cassandra",
-          desc: "MapReduce architecture & design patterns, scheduling, failures & formats, YARN ResourceManager, NodeManager, ApplicationMaster, Containers, plus Hive, Pig, HBase, ZooKeeper & Cassandra.",
-          file: null,
           highlight: false
         },
         {
+          code: "UNIT 4",
+          pill: "Live \u2022 10 Parts + 33-Q Quiz",
+          queued: false,
+          title: "Hadoop Ecosystem: MapReduce, YARN, Hive, Pig, HBase, ZooKeeper & Cassandra",
+          desc: "MapReduce execution flow, circular spills, Combiners, 7 design patterns, schedulers, failures, Writable formats, YARN ResourceManager, NodeManager, ApplicationMaster & Containers, plus Hive, Pig, HBase, ZooKeeper & Cassandra.",
+          file: "unit-4.html?branch=it",
+          highlight: true
+        },
+        {
           code: "UNIT 5",
-          pill: "Planned \u2022 Unit 5",
+          pill: "Final Unit Next \u2022 Planned",
           queued: true,
           title: "Big Data Processing: Streams, Apache Spark, Kafka & SparkML",
           desc: "Stream data model, stream computing & filtering (Bloom filters, Flajolet-Martin, DGIM), Apache Spark architecture, Apache Kafka vs. Spark, and SparkML overview.",
