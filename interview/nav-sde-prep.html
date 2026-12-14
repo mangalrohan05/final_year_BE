@@ -83,7 +83,13 @@
         <li><a class="nav-link" href="#t4-joins" style="padding-left:1.1rem; font-size:0.79rem;">&bull; JOINs, CTEs &amp; Window SQL</a></li>
         <li><a class="nav-link" href="#t4-indexes" style="padding-left:1.1rem; font-size:0.79rem;">&bull; B+ Tree Indexes, EXPLAIN &amp; N+1</a></li>
         <li><a class="nav-link" href="#t4-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 4 Q&amp;A &amp; Self-Check</a></li>
-        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (36 Qs)</a></li>
+        <li><a class="nav-link" href="#topic-5">5. Transactions, ACID &amp; ORMs</a></li>
+        <li><a class="nav-link" href="#t5-acid" style="padding-left:1.1rem; font-size:0.79rem;">&bull; ACID, WAL Undo/Redo &amp; Savepoints</a></li>
+        <li><a class="nav-link" href="#t5-isolation" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Anomalies, MVCC &amp; Isolation Levels</a></li>
+        <li><a class="nav-link" href="#t5-locks" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Row Locks, Optimistic CAS &amp; Deadlocks</a></li>
+        <li><a class="nav-link" href="#t5-sequelize" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Sequelize ORM, Managed Tx &amp; Migrations</a></li>
+        <li><a class="nav-link" href="#t5-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 5 Q&amp;A &amp; Self-Check</a></li>
+        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (45 Qs)</a></li>
       </ul>
     </aside>
 
@@ -126,7 +132,11 @@
               <a class="jump-chip" href="#t4-norm">Normalization</a>
               <a class="jump-chip" href="#t4-joins">JOINs &amp; Windows</a>
               <a class="jump-chip" href="#t4-indexes">B+ Tree &amp; N+1</a>
-              <a class="jump-chip" href="#quiz-sec">Quiz (36 Qs)</a>
+              <a class="jump-chip" href="#topic-5">Topic 5: ACID &amp; Sequelize</a>
+              <a class="jump-chip" href="#t5-isolation">Isolation &amp; MVCC</a>
+              <a class="jump-chip" href="#t5-locks">Locks &amp; Deadlocks</a>
+              <a class="jump-chip" href="#t5-sequelize">Sequelize &amp; Migrations</a>
+              <a class="jump-chip" href="#quiz-sec">Quiz (45 Qs)</a>
             </div>
           </div>
 
@@ -142,7 +152,7 @@
             <div style="margin-bottom:0.95rem;">
               <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
                 <span>Roadmap Completion Progress</span>
-                <span id="prepProgressLabel">0 / 4 Topics Mastered</span>
+                <span id="prepProgressLabel">0 / 5 Topics Mastered</span>
               </div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prepProgressBar"></div></div>
             </div>
@@ -159,8 +169,8 @@
                   <tr><td><strong>2</strong></td><td><a class="unit-link" href="#topic-2">Authentication: JWT, Sessions, Cookies &amp; RBAC</a></td><td>JWT, Cookies, Middleware RBAC</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>3</strong></td><td><a class="unit-link" href="#topic-3">Node.js &amp; Express Internals</a></td><td>Event Loop, Promises, Middleware</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>4</strong></td><td><a class="unit-link" href="#topic-4">Databases &amp; SQL: Schema, Normalization, Indexes &amp; Joins</a></td><td>MariaDB, MySQL, Schema Design</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
-                  <tr><td><strong>5</strong></td><td>Transactions, ACID, Isolation Levels &amp; ORMs</td><td>Sequelize ORM, Migrations, Locks</td><td><span class="status-chip">Next</span></td></tr>
-                  <tr><td><strong>6</strong></td><td>React: Rendering, Hooks, State &amp; Performance</td><td>React.js, Fiber, Rendering</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>5</strong></td><td><a class="unit-link" href="#topic-5">Transactions, ACID, Isolation Levels &amp; ORMs</a></td><td>Sequelize ORM, Migrations, Locks</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
+                  <tr><td><strong>6</strong></td><td>React: Rendering, Hooks, State &amp; Performance</td><td>React.js, Fiber, Rendering</td><td><span class="status-chip">Next</span></td></tr>
                   <tr><td><strong>7</strong></td><td>Java &amp; OOP: Pillars, SOLID, Collections, JVM &amp; Threads</td><td>Java OOP, Core Collections, GC</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>8</strong></td><td>Design Patterns &amp; System Design Basics</td><td>Singleton, Strategy, Caching, Scaling</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>9</strong></td><td>DSA: Core Patterns &amp; Complexity</td><td>Sliding Window, Trees, Graphs, DP</td><td><span class="status-chip">Queued</span></td></tr>
@@ -1505,14 +1515,277 @@ SELECT * FROM ranked WHERE rnk &lt;= 2;</code></pre>
           </article>
 
           <!-- ==============================================================
+               TOPIC 5: TRANSACTIONS, ACID, ISOLATION LEVELS, LOCKING & ORMS
+               ============================================================== -->
+          <article class="topic" id="topic-5">
+            <div class="topic-title">
+              <span>Topic 5: Transactions, ACID, Isolation Levels, Locking &amp; ORMs (Sequelize)</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="t5" /> Mark Done</label>
+                <span class="unit-badge">ACID &bull; MVCC &bull; Locks &bull; Sequelize Migrations</span>
+              </div>
+            </div>
+
+            <div class="solved-card" id="t5-acid">
+              <div class="solved-head">
+                <span>1. Why Transactions Exist &amp; How ACID Works Under the Hood</span>
+                <span class="solved-badge">Fintech Core</span>
+              </div>
+              <p style="margin:0 0 0.55rem; font-size:0.93rem;">
+                A database transaction groups multiple SQL statements into a single indivisible unit (<code>BEGIN</code> &rarr; queries &rarr; <code>COMMIT</code> or <code>ROLLBACK</code>). In a checkout or fund-transfer flow, deducting stock or debiting Account A and inserting the order or crediting Account B <strong>must happen together</strong>; a server crash between statements cannot leave phantom debits or orphaned orders.
+              </p>
+              <p style="margin:0; font-size:0.91rem; font-weight:700; color:var(--accent);">
+                Interview Line: &ldquo;Atomicity uses Undo Logs to rewind failed writes; Durability uses Write-Ahead Redo Logs (WAL) flushed to disk on commit; Isolation combines MVCC read snapshots with InnoDB row/gap locks.&rdquo;
+              </p>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>ACID Property</th><th>Plain-English Guarantee</th><th>Engine Mechanism (MariaDB / MySQL InnoDB)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>A &mdash; Atomicity</strong></td><td>All-or-nothing execution; if step 2 fails, step 1 disappears completely</td><td><strong>Undo Logs</strong> record pre-change row images so <code>ROLLBACK</code> or crash recovery reverses partial writes</td></tr>
+                  <tr><td><strong>C &mdash; Consistency</strong></td><td>Database moves strictly from one legal state to another</td><td>Enforces <code>PK</code>, <code>FK</code>, <code>UNIQUE</code>, <code>CHECK (qty &gt;= 0)</code> + application invariants (e.g., total ledger sum unchanged)</td></tr>
+                  <tr><td><strong>I &mdash; Isolation</strong></td><td>Concurrent requests behave safely without corrupting each other&rsquo;s reads/writes</td><td><strong>MVCC (Multi-Version Concurrency Control)</strong> read views + row/next-key locks</td></tr>
+                  <tr><td><strong>D &mdash; Durability</strong></td><td>Committed data survives sudden power loss or DB restarts</td><td>Sequential <strong>Redo Log / WAL</strong> synced to disk (<code>fsync</code>) on <code>COMMIT</code> before memory pages flush</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ul>
+              <li><strong><code>SAVEPOINT</code> Nuance:</strong> Inside a long transaction, <code>SAVEPOINT check_ok; ... ROLLBACK TO check_ok;</code> lets you rewind just an inner optional step without discarding the entire outer transaction.</li>
+            </ul>
+
+            <h3 id="t5-isolation">2. Concurrency Anomalies, Read Phenomena &amp; SQL Isolation Levels</h3>
+            <p>
+              Stronger isolation prevents subtle race conditions at the cost of extra locking or MVCC overhead. Know both the <strong>four concurrency anomalies</strong> and how InnoDB behaves compared to the ANSI SQL standard:
+            </p>
+
+            <div class="calc-grid">
+              <div class="calc-card">
+                <h4>3 Classic Read Phenomena + Lost Update</h4>
+                <ul style="margin:0.35rem 0 0; padding-left:1.1rem; font-size:0.86rem;">
+                  <li><strong>Dirty Read:</strong> Tx B reads uncommitted data modified by Tx A; Tx A then rolls back, leaving Tx B acting on invalid data that never existed.</li>
+                  <li><strong>Non-Repeatable Read:</strong> Within one transaction, Tx A reads <code>price = 500</code>, Tx B updates to <code>700</code> and commits, then Tx A re-reads the same row and sees <code>700</code>.</li>
+                  <li><strong>Phantom Read:</strong> Tx A runs <code>SELECT COUNT(*) WHERE qty &lt; 5</code> (sees 2 rows); Tx B <code>INSERT</code>s a new row matching <code>qty = 2</code> and commits; Tx A&rsquo;s second range query sees a 3rd &ldquo;phantom&rdquo; row.</li>
+                  <li><strong>Lost Update (Read-Modify-Write Race):</strong> Tx A and Tx B both read <code>qty = 10</code>, compute <code>10 - 1 = 9</code>, and overwrite each other &rarr; DB ends at <code>9</code> instead of <code>8</code>! Prevent with atomic SQL (<code>SET qty = qty - 1 WHERE qty &gt;= 1</code>), <code>FOR UPDATE</code>, or Optimistic <code>version</code> CAS.</li>
+                </ul>
+              </div>
+              <div class="calc-card">
+                <h4>Isolation Levels vs InnoDB Reality</h4>
+                <ul style="margin:0.35rem 0 0; padding-left:1.1rem; font-size:0.86rem;">
+                  <li><strong><code>READ UNCOMMITTED</code>:</strong> Allows Dirty, Non-Repeatable &amp; Phantom reads (almost never used).</li>
+                  <li><strong><code>READ COMMITTED</code> (Postgres Default):</strong> Prevents Dirty Reads. Every individual statement sees a fresh MVCC snapshot of latest committed data.</li>
+                  <li><strong><code>REPEATABLE READ</code> (MySQL / MariaDB InnoDB Default):</strong> Opens ONE consistent MVCC snapshot on the first read so re-reading rows stays identical. Crucially, InnoDB uses <strong>Next-Key Locks</strong> (record + gap lock) on locking queries/updates, preventing Phantom Reads even under <code>REPEATABLE READ</code>!</li>
+                  <li><strong><code>SERIALIZABLE</code>:</strong> Plain <code>SELECT</code>s acquire shared locks automatically &mdash; acts strictly serial, lowest throughput.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Isolation Level</th><th>Dirty Read</th><th>Non-Repeatable Read</th><th>Phantom Read</th><th>Default In</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>READ UNCOMMITTED</strong></td><td>Possible</td><td>Possible</td><td>Possible</td><td>&mdash;</td></tr>
+                  <tr><td><strong>READ COMMITTED</strong></td><td>Blocked</td><td>Possible</td><td>Possible</td><td>PostgreSQL, Oracle, SQL Server</td></tr>
+                  <tr><td><strong>REPEATABLE READ</strong></td><td>Blocked</td><td>Blocked</td><td>Possible in ANSI (Blocked in InnoDB MVCC / Next-Key)</td><td><strong>MySQL &amp; MariaDB (InnoDB)</strong></td></tr>
+                  <tr><td><strong>SERIALIZABLE</strong></td><td>Blocked</td><td>Blocked</td><td>Blocked</td><td>High-strictness financial batches</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="t5-locks">3. Pessimistic Locking vs Optimistic Locking &amp; Deadlock Prevention</h3>
+            <p>
+              Plain <code>SELECT</code> in InnoDB is <strong>non-blocking</strong> (reads an old snapshot via MVCC undo chain without acquiring row locks). When you intend to read a balance or stock count and then mutate it inside the same transaction, pick either <strong>Pessimistic</strong> or <strong>Optimistic</strong> concurrency control:
+            </p>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 245" width="760" height="245" role="img" aria-label="Pessimistic SELECT FOR UPDATE locking vs Optimistic version CAS concurrency control and Deadlock cycle ordering fix">
+                <rect x="0" y="0" width="760" height="245" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="380" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">CONCURRENCY CONTROL: PESSIMISTIC (FOR UPDATE) VS OPTIMISTIC (VERSION CAS) &amp; DEADLOCK ORDERING</text>
+
+                <!-- Panel 1: Pessimistic -->
+                <rect x="14" y="36" width="234" height="196" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="131" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.2" font-weight="800" fill="#1d4ed8">1. PESSIMISTIC LOCKING</text>
+                <text x="131" y="69" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.3" fill="#475569">High contention (Payments / Last 1 Stock)</text>
+                <rect x="24" y="80" width="214" height="36" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" />
+                <text x="131" y="95" text-anchor="middle" font-family="monospace" font-size="8.1" font-weight="700" fill="#1e3a8a">Tx A: SELECT qty FROM products</text>
+                <text x="131" y="108" text-anchor="middle" font-family="monospace" font-size="8.1" font-weight="700" fill="#1e40af">WHERE id=42 FOR UPDATE;</text>
+                <rect x="24" y="124" width="214" height="34" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
+                <text x="131" y="139" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.2" font-weight="700" fill="#92400e">Tx B WAITS at X-Lock on PK=42</text>
+                <text x="131" y="151" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.7" fill="#78350f">(blocked until Tx A runs COMMIT/ROLLBACK)</text>
+                <rect x="24" y="166" width="214" height="54" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1" />
+                <text x="131" y="182" text-anchor="middle" font-family="monospace" font-size="8" font-weight="700" fill="#166534">Tx A: UPDATE qty=qty-1; COMMIT;</text>
+                <text x="131" y="197" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.9" fill="#15803d">Zero lost updates; requires indexed</text>
+                <text x="131" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.9" fill="#15803d">WHERE so InnoDB locks row not table</text>
+
+                <!-- Panel 2: Optimistic -->
+                <rect x="263" y="36" width="234" height="196" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="380" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.2" font-weight="800" fill="#047857">2. OPTIMISTIC LOCKING (CAS)</text>
+                <text x="380" y="69" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.3" fill="#475569">Low contention (Profile edits / CMS / Docs)</text>
+                <rect x="273" y="80" width="214" height="32" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1" />
+                <text x="380" y="94" text-anchor="middle" font-family="monospace" font-size="8" font-weight="700" fill="#065f46">1. Read (no lock held):</text>
+                <text x="380" y="106" text-anchor="middle" font-family="monospace" font-size="8" fill="#047857">id=42, qty=10, version=3</text>
+                <rect x="273" y="120" width="214" height="44" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" />
+                <text x="380" y="135" text-anchor="middle" font-family="monospace" font-size="7.7" font-weight="700" fill="#1e3a8a">2. Conditional UPDATE + version:</text>
+                <text x="380" y="147" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#1e40af">SET qty=9, version=version+1</text>
+                <text x="380" y="158" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#1e40af">WHERE id=42 AND version=3;</text>
+                <rect x="273" y="172" width="214" height="48" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1" />
+                <text x="380" y="188" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="800" fill="#991b1b">If affectedRows === 0:</text>
+                <text x="380" y="201" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.7" fill="#991b1b">Someone bumped version to 4!</text>
+                <text x="380" y="213" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.7" fill="#991b1b">Retry cleanly or return 409 Conflict</text>
+
+                <!-- Panel 3: Deadlock & Fix -->
+                <rect x="512" y="36" width="234" height="196" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="629" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.2" font-weight="800" fill="#b91c1c">3. DEADLOCK CYCLE &amp; FIX</text>
+                <text x="629" y="69" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.3" fill="#475569">Circular wait (ER_LOCK_DEADLOCK)</text>
+                <rect x="522" y="80" width="214" height="60" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1" />
+                <text x="629" y="95" text-anchor="middle" font-family="monospace" font-size="7.9" font-weight="700" fill="#991b1b">Tx 1: Holds Row A -&gt; Wants Row B</text>
+                <text x="629" y="109" text-anchor="middle" font-family="monospace" font-size="7.9" font-weight="700" fill="#991b1b">Tx 2: Holds Row B -&gt; Wants Row A</text>
+                <text x="629" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#7f1d1d">InnoDB detects cycle via wait-for graph</text>
+                <text x="629" y="135" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#7f1d1d">&amp; aborts smaller victim tx cleanly</text>
+                <rect x="522" y="148" width="214" height="72" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1" />
+                <text x="629" y="164" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.3" font-weight="800" fill="#065f46">3 Prevention Rules:</text>
+                <text x="629" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.7" fill="#047857">1. Lock in sorted ID order (min ID first)</text>
+                <text x="629" y="191" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.7" fill="#047857">2. Keep tx short (NO HTTP/email inside)</text>
+                <text x="629" y="204" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.7" fill="#047857">3. Retry deadlocks idempotently (3x)</text>
+                <text x="629" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#065f46">4. Always index WHERE columns</text>
+              </svg>
+            </div>
+
+            <ul>
+              <li><strong>Shared (<code>S</code>) vs Exclusive (<code>X</code>) Row Locks:</strong> <code>FOR SHARE</code> allows multiple concurrent readers but blocks writers; <code>FOR UPDATE</code> / <code>UPDATE</code> / <code>DELETE</code> acquires an exclusive <code>X</code> lock blocking both conflicting readers and writers until commit. Crucially, InnoDB places locks on <strong>index records</strong> &mdash; if a <code>WHERE</code> clause lacks an index and scans the table, InnoDB may lock every scanned row across the table!</li>
+              <li><strong>Never Hold Network I/O Inside a Transaction:</strong> Calling an external payment gateway, OpenAI API, or SMTP mail server while inside <code>BEGIN ... COMMIT</code> pins a DB connection from your finite pool and holds row locks for seconds &rarr; exhausting your pool under mild load. Reserve DB transactions strictly for fast local reads/writes.</li>
+            </ul>
+
+            <h3 id="t5-sequelize">4. Sequelize ORM, Managed Transactions, Associations &amp; Migrations</h3>
+            <p>
+              An ORM (<strong>Sequelize</strong> in Node/Express, Prisma, TypeORM, SQLAlchemy, Hibernate) maps relational tables into JS/object models, binds parameters automatically against SQL injection, configures connection pooling (<code>pool: { max, min, acquire, idle }</code>), and defines typed associations (<code>hasOne</code>, <code>hasMany</code>, <code>belongsTo</code>, <code>belongsToMany</code> with join model <code>through</code>).
+            </p>
+            <ul>
+              <li><strong>The #1 Sequelize Bug in Production (Missing <code>{ transaction: t }</code>):</strong> Creating a transaction object does <em>nothing</em> by itself unless you pass <code>{ transaction: t }</code> to <strong>every single query</strong> inside that flow (<code>findByPk(id, { transaction: t })</code>, <code>order.save({ transaction: t })</code>, <code>Product.update(..., { transaction: t })</code>). Omitting <code>{ transaction: t }</code> runs that statement on a separate connection outside the transaction &mdash; causing silent non-atomic partial writes or self-deadlocks against your own uncommitted lock!</li>
+              <li><strong>Managed vs Unmanaged Transactions:</strong> Prefer <strong>Managed</strong> <code>await sequelize.transaction(async (t) =&gt; { ... })</code> &mdash; Sequelize auto-commits when your async callback resolves and auto-rolls back if anything throws (remember to still pass <code>{ transaction: t }</code>, or enable CLS/AsyncLocalStorage namespace carefully).</li>
+              <li><strong>Never Use <code>sequelize.sync({ force: true })</code> or <code>{ alter: true }</code> in Production:</strong> <code>force: true</code> drops and recreates tables wiping all data; <code>alter: true</code> computes fragile live diffs that can truncate columns or lock tables. Always ship <strong>versioned Migrations</strong> (<code>npx sequelize-cli db:migrate</code> with explicit <code>up</code> &amp; reversible <code>down</code> steps tracked in <code>SequelizeMeta</code>).</li>
+            </ul>
+
+            <div class="code-head">
+              <span>Sequelize Managed Checkout Transaction (FOR UPDATE + Atomic Guard) &amp; Safe Migration</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code>// 1. Safe Managed Transaction (Checkout / Ledger Transfer Pattern)
+async function placeOrder(userId, productId, reqQty) {
+  return sequelize.transaction(async (t) =&gt; {
+    // Lock target row inside THIS transaction so two checkouts serialize cleanly
+    const product = await Product.findByPk(productId, {
+      transaction: t,
+      lock: t.LOCK.UPDATE,
+      attributes: ["id", "price", "qty"]
+    });
+    if (!product || product.qty &lt; reqQty) {
+      const err = new Error("Insufficient stock");
+      err.status = 409;
+      throw err; // Automatically triggers ROLLBACK!
+    }
+
+    // Double defense: atomic SQL decrement + pass { transaction: t }
+    const [updated] = await Product.update(
+      { qty: sequelize.literal("qty - " + Number(reqQty)) },
+      { where: { id: productId, qty: { [Op.gte]: reqQty } }, transaction: t }
+    );
+    if (!updated) throw new Error("Stock contention");
+
+    const order = await Order.create(
+      { user_id: userId, total_amount: (product.price * reqQty).toFixed(2) },
+      { transaction: t }
+    );
+    await OrderItem.create(
+      { order_id: order.id, product_id: productId, qty: reqQty, unit_price: product.price },
+      { transaction: t }
+    );
+    return order; // Auto-COMMIT on return!
+  });
+}
+
+// 2. Versioned Migration (never sequelize.sync in production!)
+module.exports = {
+  async up(queryInterface, Sequelize) {
+    await queryInterface.addColumn("products", "version", {
+      type: Sequelize.INTEGER, allowNull: false, defaultValue: 0
+    });
+    await queryInterface.addIndex("orders", ["user_id", "created_at"], {
+      name: "idx_orders_user_created"
+    });
+  },
+  async down(queryInterface) {
+    await queryInterface.removeIndex("orders", "idx_orders_user_created");
+    await queryInterface.removeColumn("products", "version");
+  }
+};</code></pre>
+            </div>
+
+            <h3 id="t5-qa">5. Topic 5 Cross-Questions &amp; Memory Self-Check</h3>
+            <div class="cheat-grid" style="margin-bottom:1.15rem;">
+              <div class="cheat-card">
+                <h4>Must-Say ACID &amp; ORM Distinctions</h4>
+                <ul style="margin:0; padding-left:1.1rem;">
+                  <li>InnoDB defaults to <code>REPEATABLE READ</code> + Next-Key gap locks (Postgres defaults to <code>READ COMMITTED</code>).</li>
+                  <li>Undo log = Atomicity + MVCC history; Redo/WAL = Durability across power loss.</li>
+                  <li>Always pass <code>{ transaction: t }</code> everywhere and deploy schema changes via <code>up/down</code> migrations, not <code>sync()</code>.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Topic 5 Self-Check Prompts</h4>
+                <ol style="margin:0; padding-left:1.25rem;">
+                  <li>Explain Dirty Read vs Non-Repeatable Read vs Phantom Read vs Lost Update.</li>
+                  <li>How does InnoDB prevent Phantom Reads under <code>REPEATABLE READ</code>?</li>
+                  <li>When do you choose <code>SELECT ... FOR UPDATE</code> over Optimistic <code>version</code> CAS?</li>
+                  <li>What happens if you omit <code>{ transaction: t }</code> on 1 query inside a Sequelize checkout?</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 1: An engineer uses <code>await sequelize.transaction(async (t) =&gt; { ... })</code>, locks the product with <code>t</code>, then runs <code>await Order.create(...)</code> without passing <code>{ transaction: t }</code>, and finally an error triggers rollback. What goes wrong?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t5p1">Reveal Answer</button></div>
+              <div class="practice-ans" id="t5p1">
+                <code>Order.create(...)</code> executes on a completely separate autocommit connection from the Sequelize pool outside transaction <code>t</code>! First, if it tries modifying rows locked by <code>t</code>, the request deadlocks or times out against itself; second, even when subsequent logic throws and rolls back <code>t</code>, that <code>Order</code> row already committed permanently, corrupting database Atomicity.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 2: How does InnoDB achieve non-blocking reads via MVCC, and how does <code>REPEATABLE READ</code> differ between MySQL/MariaDB and PostgreSQL?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t5p2">Reveal Answer</button></div>
+              <div class="practice-ans" id="t5p2">
+                InnoDB stamps each row version with a modifying transaction ID and keeps older row versions in Undo Logs. Plain <code>SELECT</code> reads reconstruct the version visible as of the transaction&rsquo;s Read View without blocking concurrent writers. PostgreSQL defaults to <code>READ COMMITTED</code> (fresh snapshot per query), whereas MySQL/MariaDB InnoDB defaults to <code>REPEATABLE READ</code> (one snapshot per transaction) and pairs locking writes with Next-Key gap locks to prevent Phantom Reads too.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 3: Two payment requests debit Account 101 and credit Account 202 vs. debit Account 202 and credit Account 101 simultaneously. How do you stop the deadlock in code?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t5p3">Reveal Answer</button></div>
+              <div class="practice-ans" id="t5p3">
+                Lock accounts in a globally deterministic order inside the transaction: sort the two IDs (<code>const [firstId, secondId] = [a, b].sort((x, y) =&gt; x - y)</code>) and run <code>SELECT ... FOR UPDATE</code> on <code>firstId</code> before <code>secondId</code>. Because every worker acquires locks in strictly ascending ID order, a circular wait cycle cannot form. Pair this with short lock scope (no external HTTP calls inside DB tx) and 2&ndash;3 idempotent deadlock retries.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 4: Why should a backend team replace <code>sequelize.sync({ alter: true })</code> with versioned migrations in CI/CD?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t5p4">Reveal Answer</button></div>
+              <div class="practice-ans" id="t5p4">
+                <code>sync({ force: true })</code> drops tables and destroys production data, while <code>sync({ alter: true })</code> diffs live DB schemas heuristically &mdash; risking unintended column drops, silent truncation, missing composite index tweaks, or blocking table rebuilds across horizontally scaled app replicas starting up together. Explicit migrations (<code>up/down</code> tracked in <code>SequelizeMeta</code>) run once per release, stay code-reviewed in Git, and support clean backfills and rollbacks.
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
                SELF-TEST QUIZ (GROWS PER TOPIC)
                ============================================================== -->
           <section class="quiz-card" id="quiz-sec">
             <div class="quiz-top">
               <div>
-                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (36 Questions Live &mdash; Topics 1&ndash;4)</h2>
+                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (45 Questions Live &mdash; Topics 1&ndash;5)</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  Tests Topics 1&ndash;4: HTTP/REST/CORS, JWT/Cookies/RBAC, Node V8/libuv Event Loop &amp; Express, and SQL Schema/Normalization/JOINs/B+ Tree Indexes/N+1.
+                  Tests Topics 1&ndash;5: HTTP/REST, JWT/RBAC, Node Event Loop &amp; Express, SQL Schema/Indexes/JOINs, and ACID Transactions/Isolation/Locks/Sequelize.
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -1522,10 +1795,10 @@ SELECT * FROM ranked WHERE rnk &lt;= 2;</code></pre>
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:58ch; margin:0 auto 1rem;">
-                Verify mastery across HTTP &amp; REST (Topic 1), Auth &amp; Security (Topic 2), Node.js Event Loop &amp; Express (Topic 3), and Databases &amp; SQL (Topic 4).
+                Verify mastery across Topics 1&ndash;5: REST, Auth, Node/Express, SQL &amp; Indexes, and ACID Transactions, Locks &amp; Sequelize Migrations.
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
-                Start Self-Test Quiz (36 Questions)
+                Start Self-Test Quiz (45 Questions)
               </button>
             </div>
 

@@ -477,6 +477,124 @@
       ],
       ans: 1,
       exp: "OFFSET scans & discards skipped rows linearly and drifts on live inserts, whereas cursor/keyset pagination seeks directly from lastId; meanwhile, looping ORM lazy loads issues 1 + N queries instead of 1 JOIN or batched IN query."
+    },
+    /* --- Topic 5: Transactions, ACID, Isolation Levels & Sequelize ORMs --- */
+    {
+      type: "mcq",
+      q: "37. [Topic 5] Inside InnoDB (MariaDB/MySQL), which internal storage logs enforce Atomicity and Durability across crashes?",
+      hint: "Pair pre-change rollback images with sequential Write-Ahead Logs synced at COMMIT.",
+      options: [
+        "Binary cache files in localStorage provide ACID durability",
+        "Undo Logs store pre-change row versions to implement Atomicity/ROLLBACK & MVCC, while sequential Redo Logs (WAL) flushed to disk on COMMIT guarantee Durability",
+        "Redo logs reverse failed queries, while Undo logs persist committed buffers after power loss",
+        "CHECK constraints flush every index B+ tree synchronously after every SELECT"
+      ],
+      ans: 1,
+      exp: "Atomicity rewinds partial failures using Undo Logs; Durability flushes sequential Redo/WAL records to disk on COMMIT before asynchronous dirty-page flushes."
+    },
+    {
+      type: "mcq",
+      q: "38. [Topic 5] Two concurrent API requests both read `products.qty = 10`, subtract 1 in JavaScript, and run `UPDATE products SET qty = 9 WHERE id = 42`. What concurrency anomaly just occurred, and how is it fixed cleanly?",
+      hint: "Both requests succeeded cleanly yet one checkout vanished from inventory.",
+      options: [
+        "Dirty Read; solved by switching to READ UNCOMMITTED",
+        "Lost Update (read-modify-write race); prevented by atomic SQL (`SET qty = qty - 1 WHERE qty >= 1`), `SELECT ... FOR UPDATE`, or an Optimistic `version` check",
+        "Phantom Read; fixed solely by removing Primary Keys",
+        "SQL Injection; fixed by calling JSON.stringify()"
+      ],
+      ans: 1,
+      exp: "Overwriting another transaction's committed update using stale JS reads is a Lost Update; solve it via atomic conditional SQL, pessimistic row locking (FOR UPDATE), or optimistic CAS versioning."
+    },
+    {
+      type: "mcq",
+      q: "39. [Topic 5] Which statement accurately contrasts default isolation behavior in MariaDB/MySQL InnoDB vs. PostgreSQL?",
+      hint: "Remember both engines' defaults plus how InnoDB Next-Key Locks close gaps.",
+      options: [
+        "Both engines default to READ UNCOMMITTED",
+        "PostgreSQL defaults to READ COMMITTED (new snapshot per statement), whereas MariaDB/MySQL InnoDB defaults to REPEATABLE READ (single transaction MVCC snapshot + Next-Key Gap Locks stopping phantoms on locking reads)",
+        "InnoDB defaults to SERIALIZABLE so all SELECT queries block writers",
+        "READ COMMITTED allows Dirty Reads in PostgreSQL"
+      ],
+      ans: 1,
+      exp: "PostgreSQL defaults to READ COMMITTED (blocking dirty reads with per-statement snapshots); InnoDB defaults to REPEATABLE READ and uses Next-Key Locks on locking scans/writes to prevent phantoms too."
+    },
+    {
+      type: "mcq",
+      q: "40. [Topic 5] In InnoDB, why can running `SELECT ... FOR UPDATE` on a column with NO index severely degrade application concurrency?",
+      hint: "Recall what structure InnoDB actually attaches row/next-key locks onto.",
+      options: [
+        "Unindexed FOR UPDATE forces a browser CORS preflight",
+        "InnoDB acquires row locks along index records — if no index supports the WHERE clause, InnoDB scans and places next-key locks across the whole clustered table index, blocking unrelated writes",
+        "FOR UPDATE disables ACID Durability completely",
+        "InnoDB automatically switches the column to READ UNCOMMITTED"
+      ],
+      ans: 1,
+      exp: "InnoDB attaches record and gap locks to index entries; without an index on the filter predicate, a full clustered scan locks scanned ranges across the table."
+    },
+    {
+      type: "mcq",
+      q: "41. [Topic 5] You design an admin product editor where humans read details and click Save 45 seconds later (low conflict rate). Which locking strategy fits best vs. high-contention bank debits?",
+      hint: "Never hold a DB exclusive lock while waiting on human think time.",
+      options: [
+        "Hold `SELECT ... FOR UPDATE` open across the 45-second human think time",
+        "Optimistic Locking using a `version` column (`UPDATE ... SET version = version + 1 WHERE id = ? AND version = :seen`, returning 409 Conflict if affectedRows === 0); reserve Pessimistic `FOR UPDATE` for short high-contention debits",
+        "Disable transactions completely for admin saves and financial debits",
+        "Call `sequelize.sync({ force: true })` before each save"
+      ],
+      ans: 1,
+      exp: "Optimistic locking holds zero DB locks during read/think intervals and checks `version` at commit (ideal for low contention); pessimistic FOR UPDATE serializes high-contention short transactions cleanly."
+    },
+    {
+      type: "mcq",
+      q: "42. [Topic 5] How do production backend services prevent frequent `ER_LOCK_DEADLOCK` failures when transferring balances between arbitrary account pairs (A <-> B)?",
+      hint: "Eliminate circular wait cycles, keep external I/O out of DB transactions, and add idempotent retries.",
+      options: [
+        "Set JWT expiration to 7 days",
+        "Acquire row locks in a consistent sorted ID order (`minId` before `maxId`), keep transactions fast without external HTTP/email calls inside, and retry aborted deadlock victims idempotently",
+        "Randomize lock order on every request",
+        "Wrap every SELECT in READ UNCOMMITTED"
+      ],
+      ans: 1,
+      exp: "Sorting lock targets prevents circular wait cycles, keeping HTTP/SMTP outside the DB transaction minimizes lock hold duration, and short retries handle rare engine-aborted deadlocks gracefully."
+    },
+    {
+      type: "mcq",
+      q: "43. [Topic 5] What bug happens inside `await sequelize.transaction(async (t) => { ... })` if you run `await Order.create(payload)` WITHOUT passing `{ transaction: t }`?",
+      hint: "Track which pool connection executes a query missing `{ transaction: t }`.",
+      options: [
+        "Sequelize throws a compile-time TypeScript error at app startup automatically",
+        "Order.create runs on a separate autocommit connection outside transaction `t` — risking partial non-atomic commits on rollback or self-deadlocks against `t`'s locks",
+        "Sequelize converts Order.create into a SAVEPOINT inside `t` automatically without CLS",
+        "It forces READ COMMITTED only for PostgreSQL"
+      ],
+      ans: 1,
+      exp: "Without explicit `{ transaction: t }` (or CLS configuration), a Sequelize call fires on another connection outside `t`, breaking Atomicity and risking self-locking against open row locks."
+    },
+    {
+      type: "mcq",
+      q: "44. [Topic 5] Which Sequelize pattern eliminates the N+1 problem when fetching orders together with buyer emails while avoiding unneeded column bloat?",
+      hint: "Combine eager JOIN loading with explicit attribute selection.",
+      options: [
+        "Looping over orders with `for (o of orders) await o.getUser()`",
+        "Using `Order.findAll({ attributes: ['id', 'total'], include: [{ model: User, attributes: ['email'] }] })`",
+        "Running `sequelize.sync({ alter: true })` inside the GET handler",
+        "Storing passwords inside JWT payloads"
+      ],
+      ans: 1,
+      exp: "Eager loading with `include` runs a single SQL JOIN / batched fetch, while `attributes` prevents over-fetching unneeded columns like `password_hash` or blobs."
+    },
+    {
+      type: "mcq",
+      q: "45. [Topic 5] Why do production Node + Sequelize deployments forbid `sequelize.sync({ force: true })` and `sequelize.sync({ alter: true })`, favoring versioned CLI migrations instead?",
+      hint: "Contrast live heuristic table syncing against tracked, reversible `up/down` scripts.",
+      options: [
+        "sync() works only on NoSQL Redis clusters",
+        "force: true drops and wipes all tables; alter: true runs risky heuristic table alters on live prod tables. CLI migrations (`up`/`down` in `SequelizeMeta`) are versioned in Git, code-reviewed, safe, and reversible",
+        "CLI migrations run automatically inside React browser state",
+        "Migrations eliminate the need for Foreign Keys or indexes"
+      ],
+      ans: 1,
+      exp: "Versioned Sequelize migrations apply deterministic, peer-reviewed schema transitions (`up`/`down` tracked in `SequelizeMeta`) instead of destructive drops or unsafe live auto-altering."
     }
   ];
 
