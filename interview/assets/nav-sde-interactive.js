@@ -1368,6 +1368,137 @@
       ],
       ans: 1,
       exp: "22=SSH, 53=DNS, 80=HTTP, 443=HTTPS, 3306=MySQL/MariaDB, 5432=Postgres, 6379=Redis — vital for `ss -tulpn` and firewall rule checks."
+    },
+    /* --- Topic 12: ML & NLP Basics — BERT, Sentence-BERT, Embeddings & Classifiers --- */
+    {
+      type: "mcq",
+      q: "105. [Topic 12] Why does contextual BERT differentiate 'bank deposit' from 'river bank', whereas TF-IDF and classic Word2Vec treat both instances identically?",
+      hint: "Look at how Bidirectional Self-Attention adjusts token vectors per context vs. fixed lookup tables.",
+      options: [
+        "BERT removes all nouns before scoring",
+        "BERT computes dynamic contextual embeddings using Bidirectional Self-Attention (`softmax(QK^T/sqrt(d_k))V`) over surrounding tokens, whereas Word2Vec stores 1 fixed vector per word",
+        "Word2Vec uses 10x more Transformer layers than BERT",
+        "TF-IDF runs multi-head attention across entire PDFs automatically"
+      ],
+      ans: 1,
+      exp: "Self-attention mixes query/key/value representations across the whole input sentence so every token vector captures contextual meaning (solving polysemy)."
+    },
+    {
+      type: "mcq",
+      q: "106. [Topic 12] Why do retrieval pipelines embed documents once with a **Sentence-BERT Bi-Encoder** (`mean pooling`) instead of feeding every `(Query, Doc)` pair into a vanilla BERT Cross-Encoder?",
+      hint: "Contrast O(N) pre-computed vector storage + O(1) dot products against O(N) live GPU cross-attention passes per query.",
+      options: [
+        "Cross-Encoders cannot score pairwise similarity",
+        "Cross-Encoders require running full joint Transformer forward passes per `(Query, Doc)` candidate pair (too slow over 10k+ docs); SBERT encodes docs independently ONCE into L2-normalized vectors for sub-ms retrieval",
+        "Bi-Encoders forbid cosine similarity metrics",
+        "SBERT uses regex matching instead of neural weights"
+      ],
+      ans: 1,
+      exp: "Bi-Encoders enable pre-indexing document embeddings in vector DBs for millisecond ANN search, while Cross-Encoders can optionally rerank just the top 20–50 results."
+    },
+    {
+      type: "mcq",
+      q: "107. [Topic 12] When embedding vectors `u` and `v` are L2-normalized (`||u|| = ||v|| = 1`), what does computing their simple dot product `u . v` equal?",
+      hint: "Plug `||u|| = ||v|| = 1` cleanly into `cos(u, v) = (u . v) / (||u|| * ||v||)`.",
+      options: [
+        "Euclidean distance squared",
+        "Exact Cosine Similarity ranging from -1 to +1",
+        "TF-IDF Term Frequency",
+        "ROC-AUC probability threshold"
+      ],
+      ans: 1,
+      exp: "When norms equal 1, dividing by `||u|| * ||v||` disappears — making unit dot product identical to Cosine Similarity and ultra-fast on CPUs/GPUs."
+    },
+    {
+      type: "mcq",
+      q: "108. [Topic 12] Why should you avoid stripping stopwords (`not`, `no`, `without`) when feeding text into BERT or Sentence-BERT, unlike classic Bag-of-Words/TF-IDF baselines?",
+      hint: "Think about negation and syntactic dependencies inside self-attention.",
+      options: [
+        "Stopwords cause Python syntax errors in PyTorch",
+        "Self-Attention depends on negation and prepositions (`'not fraudulent'` vs `'fraudulent'`) cleanly to compute contextual polarity; removing them corrupts meaning",
+        "WordPiece tokenizers cannot tokenize spaces cleanly",
+        "TF-IDF requires BERT logits to calculate word frequency"
+      ],
+      ans: 1,
+      exp: "Transformers preserve order and grammatical modifiers like `not`/`without`; dropping stopwords destroys contextual negation cues."
+    },
+    {
+      type: "mcq",
+      q: "109. [Topic 12] How does BERT's WordPiece / Subword tokenization handle unseen domain jargon (e.g., `'cryptojacking'` or typos) without throwing Unknown (`<UNK>`) collapse?",
+      hint: "Contrast word-level vocabularies against frequent subword unit splitting.",
+      options: [
+        "It deletes unrecognized words cleanly",
+        "It breaks rare words into known subword pieces (`crypto`, `##jack`, `##ing`) learned by frequency, preserving compositional meaning without `<UNK>` blind spots",
+        "It falls back to SQL LIKE `%word%` queries",
+        "It converts all unknown text to numeric zero vectors"
+      ],
+      ans: 1,
+      exp: "Subword tokenization bridges character and full-word models so unseen compound words still compose cleanly from meaningful pieces."
+    },
+    {
+      type: "mcq",
+      q: "110. [Topic 12] An ML team runs `X_scaled = StandardScaler().fit_transform(X_all)` BEFORE `train_test_split()`. What flaw occurs and how does scikit-learn fix it cleanly?",
+      hint: "Spot statistical information leaking across validation boundaries.",
+      options: [
+        "Overfitting decreases cleanly across test data",
+        "Data Leakage: global mean/variance from test samples leaks into training; fit transformers strictly on `X_train` inside a scikit-learn `Pipeline` after splitting",
+        "Stratified K-Fold eliminates scaling cleanly",
+        "StandardScaler requires JSON serialization"
+      ],
+      ans: 1,
+      exp: "Fitting preprocessors on combined data inflates offline validation scores artificially; always isolate `.fit()` to training folds via `Pipeline`."
+    },
+    {
+      type: "mcq",
+      q: "111. [Topic 12] On an imbalanced fraud dataset (99.5% Genuine, 0.5% Fraud), a dummy classifier predicting 'Genuine' every time scores 99.5% Accuracy cleanly. Which metrics expose the failure?",
+      hint: "Evaluate Recall (`TP / (TP + FN)`), Precision, F1-Score, and PR-AUC.",
+      options: [
+        "Training Accuracy alone cleanly",
+        "Recall (0% fraud caught!), Precision, F1-Score, and Precision-Recall AUC",
+        "Euclidean Mean Squared Error",
+        "Vector Embedding Norm"
+      ],
+      ans: 1,
+      exp: "Accuracy misleads heavily under class imbalance; Fraud Recall (`TP/(TP+FN)`), Precision (`TP/(TP+FP)`), F1, and PR-AUC capture real minority-class detection."
+    },
+    {
+      type: "mcq",
+      q: "112. [Topic 12] Compare `Random Forest` (Bagging) vs. `XGBoost / Gradient Boosting` on how each ensemble improves base Decision Trees:",
+      hint: "Separate variance-reducing parallel averaging from bias-reducing sequential error fitting.",
+      options: [
+        "Random Forest fixes residual errors sequentially; XGBoost averages deep independent trees",
+        "Random Forest builds deep independent trees in parallel on bootstrap samples to reduce Variance; XGBoost builds sequential trees fitting prior residual gradients to reduce Bias",
+        "Both algorithms require L2 distance normalization on tree splits",
+        "LinearSVC uses bagging trees cleanly"
+      ],
+      ans: 1,
+      exp: "Bagging reduces Variance across noisy deep trees concurrently; Boosting reduces Bias iteratively by focusing each step on prior mistakes."
+    },
+    {
+      type: "mcq",
+      q: "113. [Topic 12] When training `LinearSVC` or `LogisticRegression` on mixed numeric features (age `0..90` and income `0..5,000,000`), why MUST you scale features while `XGBoost` doesn't need it?",
+      hint: "Compare margin/gradient dot-product magnitudes against monotonic axis-aligned tree thresholds.",
+      options: [
+        "LinearSVC cannot multiply floats cleanly",
+        "Linear/SVM weights depend on feature scale in dot products and L2 penalties (so huge income dominates margin), whereas decision trees split monotonically on single thresholds regardless of scale",
+        "XGBoost deletes negative columns cleanly",
+        "Tree models run exclusively inside React WebAssembly"
+      ],
+      ans: 1,
+      exp: "Gradient/margin models distort decision boundaries under unscaled features, whereas single-feature inequality splits (`x > c`) stay invariant under scaling."
+    },
+    {
+      type: "mcq",
+      q: "114. [Topic 12] How do L1 (Lasso) and L2 (Ridge) regularization penalties prevent overfitting differently?",
+      hint: "Recall sparse zero weights (`|w|`) vs. uniform weight shrinkage (`w^2`).",
+      options: [
+        "L1 shrinks gradients uniformly without zeroing weights; L2 forces sparse feature deletion",
+        "L1 adds `|w|` penalty producing sparse zero weights (built-in feature selection); L2 adds `w^2` penalty shrinking correlated weights smoothly toward zero cleanly",
+        "Both increase training loss variance deliberately",
+        "Regularization is identical to increasing epochs cleanly"
+      ],
+      ans: 1,
+      exp: "L1 diamond geometry pushes unhelpful weights directly to 0, while smooth L2 shrinks large weights proportionally to curb overfitting."
     }
   ];
 

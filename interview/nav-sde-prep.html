@@ -125,7 +125,13 @@
         <li><a class="nav-link" href="#t11-net" style="padding-left:1.1rem; font-size:0.79rem;">&bull; OSI Stack, TCP/UDP &amp; Congestion</a></li>
         <li><a class="nav-link" href="#t11-url" style="padding-left:1.1rem; font-size:0.79rem;">&bull; DNS &rarr; TCP &rarr; TLS &rarr; Render Trace</a></li>
         <li><a class="nav-link" href="#t11-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 11 Q&amp;A &amp; Self-Check</a></li>
-        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (104 Qs)</a></li>
+        <li><a class="nav-link" href="#topic-12">12. ML &amp; NLP: BERT, SBERT &amp; Models</a></li>
+        <li><a class="nav-link" href="#t12-nlp" style="padding-left:1.1rem; font-size:0.79rem;">&bull; TF-IDF, Word2Vec &amp; BERT Attention</a></li>
+        <li><a class="nav-link" href="#t12-sbert" style="padding-left:1.1rem; font-size:0.79rem;">&bull; SBERT Bi-Encoder vs Cross-Encoder</a></li>
+        <li><a class="nav-link" href="#t12-ml" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Classifiers, Leakage &amp; Metrics</a></li>
+        <li><a class="nav-link" href="#t12-code" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Python Pipeline &amp; Cosine Similarity</a></li>
+        <li><a class="nav-link" href="#t12-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 12 Q&amp;A &amp; Self-Check</a></li>
+        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (114 Qs)</a></li>
       </ul>
     </aside>
 
@@ -197,7 +203,10 @@
               <a class="jump-chip" href="#t11-os">Threads &amp; Deadlocks</a>
               <a class="jump-chip" href="#t11-mem">Paging &amp; TLB</a>
               <a class="jump-chip" href="#t11-url">URL-to-Render</a>
-              <a class="jump-chip" href="#quiz-sec">Quiz (104 Qs)</a>
+              <a class="jump-chip" href="#topic-12">Topic 12: ML &amp; NLP</a>
+              <a class="jump-chip" href="#t12-sbert">BERT vs SBERT</a>
+              <a class="jump-chip" href="#t12-ml">SVC &amp; Metrics</a>
+              <a class="jump-chip" href="#quiz-sec">Quiz (114 Qs)</a>
             </div>
           </div>
 
@@ -213,7 +222,7 @@
             <div style="margin-bottom:0.95rem;">
               <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
                 <span>Roadmap Completion Progress</span>
-                <span id="prepProgressLabel">0 / 11 Topics Mastered</span>
+                <span id="prepProgressLabel">0 / 12 Topics Mastered</span>
               </div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prepProgressBar"></div></div>
             </div>
@@ -237,8 +246,8 @@
                   <tr><td><strong>9</strong></td><td><a class="unit-link" href="#topic-9">DSA: Core Patterns &amp; Complexity</a></td><td>Sliding Window, Trees, Graphs, DP</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>10</strong></td><td><a class="unit-link" href="#topic-10">Deployment, CI/CD, Git &amp; Linux</a></td><td>Hostinger, Vercel, Render, Git, CLI</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>11</strong></td><td><a class="unit-link" href="#topic-11">OS &amp; Computer Networks</a></td><td>Threads, Deadlocks, Paging, TCP/TLS</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
-                  <tr><td><strong>12</strong></td><td>ML &amp; NLP Basics: BERT, Sentence-BERT, Embeddings, Classifiers</td><td>Embeddings, SVC, spaCy, Metrics</td><td><span class="status-chip">Next</span></td></tr>
-                  <tr><td><strong>13</strong></td><td>RAG, Vector DBs, CV/OCR &amp; VLMs</td><td>ChromaDB, YOLOv8, OpenCLIP, EasyOCR, Qwen</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>12</strong></td><td><a class="unit-link" href="#topic-12">ML &amp; NLP Basics: BERT, Sentence-BERT, Embeddings, Classifiers</a></td><td>Embeddings, SVC, spaCy, Metrics</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
+                  <tr><td><strong>13</strong></td><td>RAG, Vector DBs, CV/OCR &amp; VLMs</td><td>ChromaDB, YOLOv8, OpenCLIP, EasyOCR, Qwen</td><td><span class="status-chip">Next</span></td></tr>
                   <tr><td><strong>14</strong></td><td>Behavioral &amp; Architecture Walkthroughs (STAR + Defense)</td><td>End-to-End Trade-Off Storytelling</td><td><span class="status-chip">Queued</span></td></tr>
                 </tbody>
               </table>
@@ -3237,14 +3246,216 @@ server {
           </article>
 
           <!-- ==============================================================
+               TOPIC 12: ML & NLP BASICS — BERT, SBERT, EMBEDDINGS & CLASSIFIERS
+               ============================================================== -->
+          <article class="topic" id="topic-12">
+            <div class="topic-title">
+              <span>Topic 12: Applied ML &amp; NLP &mdash; BERT, Sentence-BERT, Embeddings &amp; Classifiers</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="t12" /> Mark Done</label>
+                <span class="unit-badge">BERT &bull; SBERT &bull; Cosine Sim &bull; LinearSVC &bull; Metrics</span>
+              </div>
+            </div>
+
+            <div class="solved-card" id="t12-nlp">
+              <div class="solved-head">
+                <span>1. Text Representations: From Sparse TF-IDF to Contextual BERT Attention</span>
+                <span class="solved-badge">NLP Foundations</span>
+              </div>
+              <p style="margin:0 0 0.55rem; font-size:0.93rem;">
+                Machine learning models cannot compute dot products on raw Unicode strings. Every NLP system first maps text into numerical vectors &mdash; evolving from bag-of-word counts toward deep bidirectional semantic context.
+              </p>
+              <p style="margin:0; font-size:0.91rem; font-weight:700; color:var(--accent);">
+                Interview Line: &ldquo;TF-IDF + LinearSVC delivers a sub-millisecond baseline for keyword-driven document classification, whereas BERT/Sentence-BERT uses bidirectional Self-Attention and WordPiece subwords to match paraphrases cleanly when exact keywords differ.&rdquo;
+              </p>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Representation</th><th>How It Encodes Text</th><th>Key Strength &amp; Limitation</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>TF-IDF Sparse Vector</strong></td><td>Weights term frequency vs inverse document rarity: <code>tf * log(N / df)</code></td><td>Blazing fast + strong linear classifier features cleanly; fails on synonyms (<code>"ML Engineer"</code> vs <code>"AI Developer"</code> have zero overlap!)</td></tr>
+                  <tr><td><strong>Static Embeddings</strong><br /><span style="font-size:0.78rem; color:var(--muted);">(Word2Vec / GloVe)</span></td><td>Dense 100&ndash;300d vector learned from nearby word co-occurrence windows</td><td>Captures global semantic analogies, but forces <strong>one fixed vector per word</strong> &mdash; ignores polysemy (<code>"bank"</code> account vs river bank!)</td></tr>
+                  <tr><td><strong>BERT Encoder</strong><br /><span style="font-size:0.78rem; color:var(--muted);">(Transformer MLM + WordPiece)</span></td><td>Multi-Head Self-Attention: <code>softmax((Q*K^T) / sqrt(d_k)) * V</code> across left &amp; right tokens</td><td>Handles context + Out-Of-Vocabulary subwords cleanly; standard Cross-Encoder pair scoring takes <code>O(N^2)</code> time across large search pools!</td></tr>
+                  <tr><td><strong>spaCy NLP Pipeline</strong></td><td>Rule + statistical tokenizer, POS tagger, lemmatizer &amp; Named Entity Recognizer (NER)</td><td>Great for extracting entities/skills cleanly (<code>"Java"</code>, dates, orgs); avoid aggressive stopword stripping before Transformer models (<code>"not"</code> alters meaning!)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="t12-sbert">2. Sentence-BERT (SBERT) Bi-Encoders vs. Cross-Encoders &amp; Cosine Search</h3>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 245" width="760" height="245" role="img" aria-label="Comparing Cross-Encoder BERT O(N^2) vs Sentence-BERT Siamese Bi-Encoder with Mean Pooling, L2 Normalization, Cosine Similarity and Confusion Matrix">
+                <rect x="0" y="0" width="760" height="245" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="380" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.1" font-weight="800" fill="#0f172a">CROSS-ENCODER (RERANKER) VS SENTENCE-BERT BI-ENCODER + IMBALANCED METRICS</text>
+
+                <!-- Panel 1: Cross-Encoder -->
+                <rect x="14" y="36" width="234" height="196" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1" />
+                <text x="131" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#991b1b">VANILLA BERT CROSS-ENCODER</text>
+                <text x="131" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.8" fill="#7f1d1d">Slow Retrieval (Great for Top-50 Rerank)</text>
+                <rect x="24" y="79" width="214" height="32" rx="5" fill="#ffffff" stroke="#fca5a5" stroke-width="1" />
+                <text x="131" y="99" text-anchor="middle" font-family="monospace" font-size="8" font-weight="700" fill="#991b1b">[CLS] Query [SEP] Document [SEP]</text>
+                <line x1="131" y1="111" x2="131" y2="127" stroke="#dc2626" stroke-width="1.5" />
+                <polygon points="131,127 127,121 135,121" fill="#dc2626" />
+                <rect x="34" y="128" width="194" height="32" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1" />
+                <text x="131" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#7f1d1d">Full Joint Cross-Attention</text>
+                <text x="131" y="155" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#991b1b">Outputs 0..1 Similarity Score</text>
+                <rect x="24" y="168" width="214" height="52" rx="5" fill="#ffffff" stroke="#dc2626" stroke-width="1" />
+                <text x="131" y="185" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="800" fill="#991b1b">Why It Fails Solo at Scale:</text>
+                <text x="131" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#334155">10,000 docs x 1 query = 10,000 GPU passes!</text>
+                <text x="131" y="211" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#334155">Cannot pre-index vectors in ChromaDB</text>
+
+                <!-- Panel 2: SBERT Bi-Encoder -->
+                <rect x="262" y="36" width="248" height="196" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2" />
+                <text x="386" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#065f46">SENTENCE-BERT (BI-ENCODER)</text>
+                <text x="386" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.8" fill="#047857">Independent Vectors + O(1) Dot Product</text>
+
+                <rect x="274" y="79" width="104" height="28" rx="4" fill="#ffffff" stroke="#10b981" stroke-width="1" />
+                <text x="326" y="96" text-anchor="middle" font-family="monospace" font-size="7.8" font-weight="700" fill="#065f46">Doc Text -&gt; BERT</text>
+                <rect x="394" y="79" width="104" height="28" rx="4" fill="#ffffff" stroke="#10b981" stroke-width="1" />
+                <text x="446" y="96" text-anchor="middle" font-family="monospace" font-size="7.8" font-weight="700" fill="#065f46">Query -&gt; BERT</text>
+
+                <line x1="326" y1="107" x2="326" y2="122" stroke="#059669" stroke-width="1.4" />
+                <line x1="446" y1="107" x2="446" y2="122" stroke="#059669" stroke-width="1.4" />
+
+                <rect x="274" y="123" width="224" height="34" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1" />
+                <text x="386" y="138" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="800" fill="#166534">Mean Pooling + L2 Normalization</text>
+                <text x="386" y="150" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#15803d">u (384d / 768d)      vs      v (384d / 768d)</text>
+
+                <rect x="274" y="166" width="224" height="54" rx="5" fill="#ffffff" stroke="#059669" stroke-width="1" />
+                <text x="386" y="183" text-anchor="middle" font-family="monospace" font-size="8" font-weight="800" fill="#065f46">cos(u, v) = (u . v) / (||u|| ||v||)</text>
+                <text x="386" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#334155">Pre-compute doc embeddings ONCE (Chroma)</text>
+                <text x="386" y="211" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#047857">Search 100k vectors in &lt;5ms cleanly!</text>
+
+                <!-- Panel 3: Leakage & Metrics -->
+                <rect x="524" y="36" width="222" height="196" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+                <text x="635" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#1d4ed8">METRICS &amp; LEAKAGE GUARD</text>
+
+                <rect x="534" y="65" width="202" height="50" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" />
+                <text x="635" y="81" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.9" font-weight="800" fill="#1e3a8a">99:1 Imbalanced Class Trap:</text>
+                <text x="635" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#334155">Always predict &quot;Genuine&quot; = 99% Acc, 0% Recall!</text>
+                <text x="635" y="107" text-anchor="middle" font-family="monospace" font-size="7.3" font-weight="700" fill="#1d4ed8">F1 = 2*P*R/(P+R) | Check PR-AUC</text>
+
+                <rect x="534" y="122" width="202" height="48" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
+                <text x="635" y="138" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.9" font-weight="800" fill="#92400e">Zero Data Leakage Rule:</text>
+                <text x="635" y="151" text-anchor="middle" font-family="monospace" font-size="7.3" fill="#78350f">Split FIRST -&gt; fit(train) ONLY</text>
+                <text x="635" y="163" text-anchor="middle" font-family="monospace" font-size="7.3" fill="#78350f">pipe.transform(test) cleanly</text>
+
+                <rect x="534" y="177" width="202" height="44" rx="5" fill="#f3e8ff" stroke="#9333ea" stroke-width="1" />
+                <text x="635" y="193" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.9" font-weight="800" fill="#6b21a8">Precision vs Recall Trade-Off:</text>
+                <text x="635" y="207" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" fill="#581c87">Fraud Detection -&gt; High Recall (low FN)</text>
+              </svg>
+            </div>
+
+            <h3 id="t12-ml">3. Classifiers, Overfitting, Data Leakage &amp; Evaluation Metrics</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Algorithm / Concept</th><th>How It Works &amp; Bias-Variance Role</th><th>Key Engineering Hyperparameter / Rule</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Logistic Regression</strong></td><td>Linear hyperplane + Sigmoid probability output minimizing Log-Loss (Binary Cross-Entropy)</td><td>Fast baseline, calibrated probabilities; requires feature scaling when using L1/L2 penalties</td></tr>
+                  <tr><td><strong>Support Vector Classifier (SVC)</strong></td><td>Finds maximum-margin separating boundary guided cleanly by boundary <strong>Support Vectors</strong></td><td>High regularization <code>C</code> = strict margin (risk overfit); small <code>C</code> = wider margin; always <code>StandardScaler</code> features first!</td></tr>
+                  <tr><td><strong>Random Forest vs XGBoost</strong></td><td><strong>Random Forest:</strong> parallel bootstrap bagging trees (lowers <strong>Variance</strong>). <strong>XGBoost:</strong> sequential residual-fitting trees (lowers <strong>Bias</strong>)</td><td>Tree models are monotonic-scale invariant cleanly &amp; dominate tabular financial datasets</td></tr>
+                  <tr><td><strong>Overfitting &amp; Regularization</strong></td><td>High variance (e.g., 99% train vs 62% test score &mdash; memorized noise)</td><td>Cure via L2 Ridge / L1 Lasso penalties, Dropout (neural nets), Early Stopping, Stratified K-Fold CV, and class weighting</td></tr>
+                  <tr><td><strong>Precision / Recall / F1 / AUC</strong></td><td><strong>Precision:</strong> <code>TP/(TP+FP)</code> (trust in positive flags). <strong>Recall:</strong> <code>TP/(TP+FN)</code> (coverage of true positives). <strong>ROC-AUC:</strong> threshold-free ranking separation</td><td>Use <strong>PR-AUC &amp; F1</strong> over raw Accuracy on skewed datasets (spam, fraud, rare failures); raise decision threshold &uarr; for higher Precision, lower &darr; for Recall</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="t12-code">4. Leakage-Safe Classification Pipeline &amp; Normalized SBERT Similarity (Python)</h3>
+            <div class="code-head">
+              <span>Zero-Leakage scikit-learn Pipeline (<code>Tfidf + LinearSVC</code>) &amp; Normalized SBERT Cosine Matching</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code>from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.svm import LinearSVC
+from sklearn.metrics import classification_report
+
+# 1. Split FIRST so test IDF frequencies &amp; vocabulary NEVER leak into training!
+X_tr, X_te, y_tr, y_te = train_test_split(texts, labels, test_size=0.2, stratify=labels, random_state=42)
+
+clf = Pipeline([
+    ("tfidf", TfidfVectorizer(ngram_range=(1, 2), max_features=20000)),
+    ("svc", LinearSVC(C=1.0, class_weight="balanced"))
+])
+clf.fit(X_tr, y_tr)
+print(classification_report(y_te, clf.predict(X_te), digits=3))
+
+# 2. Bi-Encoder (Sentence-BERT): Encode candidates ONCE, score queries in microseconds!
+from sentence_transformers import SentenceTransformer
+import numpy as np
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+doc_vecs = model.encode(candidate_docs, normalize_embeddings=True) # L2 norm = 1.0
+q_vec = model.encode(["Python backend engineer SQL REST"], normalize_embeddings=True)[0]
+scores = doc_vecs @ q_vec  # Pure dot product == Cosine Similarity!</code></pre>
+            </div>
+
+            <h3 id="t12-qa">5. Topic 12 Cross-Questions &amp; Memory Self-Check</h3>
+            <div class="cheat-grid" style="margin-bottom:1.15rem;">
+              <div class="cheat-card">
+                <h4>Must-Say ML &amp; NLP Distinctions</h4>
+                <ul style="margin:0; padding-left:1.1rem;">
+                  <li>SBERT Bi-Encoders enable pre-computed ANN vector search; Cross-Encoders rerank top candidates accurately.</li>
+                  <li>Mean Pooling over token vectors + L2 normalization turns cosine similarity into fast dot products.</li>
+                  <li>Always fit TF-IDF/Scalers exclusively inside <code>Pipeline</code> on <code>X_train</code> to avoid validation data leakage.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Topic 12 Self-Check Prompts</h4>
+                <ol style="margin:0; padding-left:1.25rem;">
+                  <li>Why does contextual BERT solve polysemy cleanly whereas Word2Vec &amp; TF-IDF fail?</li>
+                  <li>Compare L1 vs L2 regularization and Bagging (RF) vs Boosting (XGBoost).</li>
+                  <li>A fraud model gets 99.2% accuracy on test data with 0% recall cleanly &mdash; explain why &amp; what metric to optimize.</li>
+                  <li>How does Self-Attention compute token weights in Transformers?</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 1: Why can&rsquo;t you index raw vanilla BERT <code>[CLS]</code> pairs directly in ChromaDB for 50,000 documents, and how does Sentence-BERT fix it?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t12p1">Reveal Answer</button></div>
+              <div class="practice-ans" id="t12p1">
+                Vanilla BERT uses a Cross-Encoder design requiring <code>[CLS] A [SEP] B [SEP]</code> concatenated together cleanly per pair, forcing <code>O(N)</code> full Transformer forward passes on every search query (plus raw untuned <code>[CLS]</code> performs worse than GloVe on cosine retrieval!). <strong>Sentence-BERT</strong> trains a Siamese network with <strong>Mean Pooling</strong> + cosine/triplet objectives so each text becomes a standalone L2-normalized vector (e.g., 384d) indexed once cleanly for millisecond dot-product retrieval.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 2: An engineer calls <code>vectorizer.fit_transform(all_texts)</code> before <code>train_test_split()</code>, getting 96% CV accuracy that drops to 71% in production. What mistake occurred?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t12p2">Reveal Answer</button></div>
+              <div class="practice-ans" id="t12p2">
+                <strong>Train-Test Data Leakage!</strong> Computing IDF vocabulary weights, imputation medians, or scaler mean/variance across the whole dataset leaks validation/test statistical distributions into the training run cleanly. Wrapping transformations inside scikit-learn&rsquo;s <code>Pipeline</code> AFTER <code>train_test_split</code> guarantees only training folds compute transformer state.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 3: Compare Random Forest vs. Gradient Boosted Trees (XGBoost), and L1 vs. L2 regularization cleanly.</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t12p3">Reveal Answer</button></div>
+              <div class="practice-ans" id="t12p3">
+                <strong>Random Forest</strong> trains many deep independent trees concurrently on bootstrap data + feature subsets and averages them &mdash; drastically reducing <strong>Variance</strong> cleanly without overfitting easily. <strong>XGBoost</strong> trains shallow trees sequentially where each tree fits residual errors of prior ones &mdash; lowering <strong>Bias</strong> for top tabular accuracy (watch learning rate/depth tuning against overfit). Meanwhile, <strong>L1 Lasso</strong> penalizes <code>|w|</code> driving sparse zero feature weights (feature selection), whereas <strong>L2 Ridge</strong> penalizes <code>w^2</code> shrinking weights smoothly together!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 4: In NLP preprocessing, why do engineers strip stopwords for TF-IDF + SVC classifiers, yet KEEP stopwords and raw punctuation intact for BERT / Sentence-BERT?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t12p4">Reveal Answer</button></div>
+              <div class="practice-ans" id="t12p4">
+                In bag-of-words TF-IDF, frequent function words (<code>"the"</code>, <code>"is"</code>, <code>"in"</code>) bloat feature dimensions and add noise without carrying keyword weight. By contrast, Transformer Multi-Head Self-Attention reads full grammatical relations across the entire window &mdash; stripping words like <code>"not"</code>, <code>"before"</code>, or <code>"without"</code> flips sentence polarity completely (e.g., <code>"not approved"</code> becomes <code>"approved"</code>!).
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
                SELF-TEST QUIZ (GROWS PER TOPIC)
                ============================================================== -->
           <section class="quiz-card" id="quiz-sec">
             <div class="quiz-top">
               <div>
-                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (104 Questions Live &mdash; Topics 1&ndash;11)</h2>
+                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (114 Questions Live &mdash; Topics 1&ndash;12)</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  Tests Topics 1&ndash;11: Full-Stack Web, DBs, ACID/ORM, React, Java/JVM, Patterns/SysDesign, DSA, CI/CD/Git/Linux, and Core OS &amp; Networks.
+                  Tests Topics 1&ndash;12: Full-Stack Web, DBs/ACID, React, Java/JVM, System Design, DSA, DevOps/Linux, Core CS, and ML/NLP (BERT, SBERT, Classifiers &amp; Metrics).
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -3254,10 +3465,10 @@ server {
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:58ch; margin:0 auto 1rem;">
-                Verify mastery across Topics 1&ndash;11: Full-Stack Web, SQL/ACID, React, Java, System Design, DSA, CI/CD/Linux, and OS &amp; Computer Networks.
+                Verify mastery across Topics 1&ndash;12: Full-Stack, SQL/ACID, React, Java, System Design, DSA, CI/CD/Linux, OS/Networks, and ML/NLP Embeddings.
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
-                Start Self-Test Quiz (104 Questions)
+                Start Self-Test Quiz (114 Questions)
               </button>
             </div>
 
