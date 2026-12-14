@@ -131,7 +131,13 @@
         <li><a class="nav-link" href="#t12-ml" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Classifiers, Leakage &amp; Metrics</a></li>
         <li><a class="nav-link" href="#t12-code" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Python Pipeline &amp; Cosine Similarity</a></li>
         <li><a class="nav-link" href="#t12-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 12 Q&amp;A &amp; Self-Check</a></li>
-        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (114 Qs)</a></li>
+        <li><a class="nav-link" href="#topic-13">13. RAG, Vector DBs, CV/OCR &amp; VLMs</a></li>
+        <li><a class="nav-link" href="#t13-rag" style="padding-left:1.1rem; font-size:0.79rem;">&bull; RAG, Chunking &amp; Hybrid RRF</a></li>
+        <li><a class="nav-link" href="#t13-vectordb" style="padding-left:1.1rem; font-size:0.79rem;">&bull; ChromaDB HNSW &amp; Metadata RBAC</a></li>
+        <li><a class="nav-link" href="#t13-cv" style="padding-left:1.1rem; font-size:0.79rem;">&bull; YOLOv8, OpenCLIP &amp; EasyOCR</a></li>
+        <li><a class="nav-link" href="#t13-vlm" style="padding-left:1.1rem; font-size:0.79rem;">&bull; VLMs (Qwen), Gating &amp; Metrics</a></li>
+        <li><a class="nav-link" href="#t13-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 13 Q&amp;A &amp; Self-Check</a></li>
+        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (124 Qs)</a></li>
       </ul>
     </aside>
 
@@ -206,7 +212,11 @@
               <a class="jump-chip" href="#topic-12">Topic 12: ML &amp; NLP</a>
               <a class="jump-chip" href="#t12-sbert">BERT vs SBERT</a>
               <a class="jump-chip" href="#t12-ml">SVC &amp; Metrics</a>
-              <a class="jump-chip" href="#quiz-sec">Quiz (114 Qs)</a>
+              <a class="jump-chip" href="#topic-13">Topic 13: RAG &amp; Multimodal CV</a>
+              <a class="jump-chip" href="#t13-rag">Chunking &amp; RRF</a>
+              <a class="jump-chip" href="#t13-cv">YOLO, CLIP &amp; OCR</a>
+              <a class="jump-chip" href="#t13-vlm">VLMs &amp; Gating</a>
+              <a class="jump-chip" href="#quiz-sec">Quiz (124 Qs)</a>
             </div>
           </div>
 
@@ -222,7 +232,7 @@
             <div style="margin-bottom:0.95rem;">
               <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
                 <span>Roadmap Completion Progress</span>
-                <span id="prepProgressLabel">0 / 12 Topics Mastered</span>
+                <span id="prepProgressLabel">0 / 13 Topics Mastered</span>
               </div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prepProgressBar"></div></div>
             </div>
@@ -247,8 +257,8 @@
                   <tr><td><strong>10</strong></td><td><a class="unit-link" href="#topic-10">Deployment, CI/CD, Git &amp; Linux</a></td><td>Hostinger, Vercel, Render, Git, CLI</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>11</strong></td><td><a class="unit-link" href="#topic-11">OS &amp; Computer Networks</a></td><td>Threads, Deadlocks, Paging, TCP/TLS</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>12</strong></td><td><a class="unit-link" href="#topic-12">ML &amp; NLP Basics: BERT, Sentence-BERT, Embeddings, Classifiers</a></td><td>Embeddings, SVC, spaCy, Metrics</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
-                  <tr><td><strong>13</strong></td><td>RAG, Vector DBs, CV/OCR &amp; VLMs</td><td>ChromaDB, YOLOv8, OpenCLIP, EasyOCR, Qwen</td><td><span class="status-chip">Next</span></td></tr>
-                  <tr><td><strong>14</strong></td><td>Behavioral &amp; Architecture Walkthroughs (STAR + Defense)</td><td>End-to-End Trade-Off Storytelling</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>13</strong></td><td><a class="unit-link" href="#topic-13">RAG, Vector DBs, CV/OCR &amp; VLMs</a></td><td>ChromaDB, YOLOv8, OpenCLIP, EasyOCR, Qwen</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
+                  <tr><td><strong>14</strong></td><td>Behavioral &amp; Architecture Walkthroughs (STAR + Defense)</td><td>End-to-End Trade-Off Storytelling</td><td><span class="status-chip">Next</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -3448,14 +3458,228 @@ scores = doc_vecs @ q_vec  # Pure dot product == Cosine Similarity!</code></pre>
           </article>
 
           <!-- ==============================================================
+               TOPIC 13: RAG, VECTOR DBS, CV/OCR & VLMS
+               ============================================================== -->
+          <article class="topic" id="topic-13">
+            <div class="topic-title">
+              <span>Topic 13: RAG, Vector Databases (ChromaDB), CV/OCR &amp; VLMs</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="t13" /> Mark Done</label>
+                <span class="unit-badge">RAG/HNSW &bull; YOLOv8 &bull; OpenCLIP &bull; EasyOCR &bull; VLM</span>
+              </div>
+            </div>
+
+            <div class="solved-card" id="t13-rag">
+              <div class="solved-head">
+                <span>1. Retrieval-Augmented Generation (RAG): Chunking, Hybrid Search &amp; Grounding</span>
+                <span class="solved-badge">Applied GenAI</span>
+              </div>
+              <p style="margin:0 0 0.55rem; font-size:0.93rem;">
+                RAG augments an LLM cleanly with relevant retrieved snippets from private knowledge bases at inference time &mdash; eliminating stale cutoffs, supporting live deletes/permissions, and anchoring answers in verifiable citations instead of brittle full-weight fine-tuning.
+              </p>
+              <p style="margin:0; font-size:0.91rem; font-weight:700; color:var(--accent);">
+                Interview Line: &ldquo;Use fine-tuning to adapt model tone or structured style, and RAG for live proprietary facts, verifiable citations, and tenant-level access control.&rdquo;
+              </p>
+            </div>
+
+            <ul>
+              <li><strong>Chunking Window &amp; Overlap Trade-Off:</strong> Very small chunks (50 tokens) lose surrounding context; giant chunks (2,000 tokens) dilute semantic vector embeddings and trigger <em>Lost-in-the-Middle</em> attention drop-offs. Standard sweet spot: <strong>Recursive character/sentence splitting at ~300&ndash;512 tokens with 10&ndash;15% overlap</strong> + rich metadata (<code>doc_id</code>, <code>page</code>, <code>tenant_id</code>).</li>
+              <li><strong>Hybrid Search (BM25 + Dense Vector + RRF):</strong> Dense semantic vectors match paraphrased intent (<code>"fund NAV lag"</code> &harr; <code>"pricing delay"</code>), yet miss exact rare alphanumeric identifiers (error codes <code>ERR_504</code>, SKU codes, ticker IDs!). Combine exact keyword <strong>BM25</strong> scores with dense cosine scores via <strong>Reciprocal Rank Fusion (RRF)</strong> cleanly, then optionally pass Top-50 through a Cross-Encoder reranker down to Top-5.</li>
+              <li><strong>Anti-Hallucination Prompt Guardrails:</strong> Instruct the generator to cite chunk IDs, forbid extrapolation outside retrieved snippets, and abstain cleanly (&ldquo;Not found in provided documents&rdquo;) when retrieval similarity drops below threshold!</li>
+            </ul>
+
+            <h3 id="t13-vectordb">2. Vector Databases (ChromaDB), HNSW Indexing &amp; Dual Pipelines Architecture</h3>
+            <p>
+              Linear vector comparison (<code>O(N * D)</code>) degrades as collections scale past tens of thousands of chunks. <strong>ChromaDB</strong> and production vector stores build hierarchical proximity graphs called <strong>HNSW (Hierarchical Navigable Small World)</strong>: coarse upper graph layers take giant hops across the embedding space while dense bottom layers refine nearest neighbors in <strong><code>O(log N)</code> time</strong> with &gt;95% recall. Always enforce strict tenant isolation via ChromaDB <strong>metadata <code>where</code> pre-filtering</strong> (never retrieve unrestricted chunks first and filter only after generation!).
+            </p>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="Dual Pipelines showing RAG Retrieval with ChromaDB HNSW + BM25 Hybrid Search and Cascaded CV Pipeline from OpenCV to YOLOv8, OpenCLIP, EasyOCR and Qwen VLM">
+                <rect x="0" y="0" width="760" height="250" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="380" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#0f172a">DUAL AI ARCHITECTURE: GROUNDED RAG RETRIEVAL &amp; CASCADED CV/OCR -&gt; VLM PIPELINE</text>
+
+                <!-- Top Track: RAG Pipeline -->
+                <rect x="14" y="33" width="732" height="88" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+                <text x="24" y="48" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#1d4ed8">RAG + CHROMADB HNSW PIPELINE</text>
+
+                <rect x="22" y="56" width="122" height="54" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" />
+                <text x="83" y="73" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#1e3a8a">1. Recursive Chunk</text>
+                <text x="83" y="87" text-anchor="middle" font-family="monospace" font-size="7.3" fill="#334155">300-512 tok + 15% ovlp</text>
+                <text x="83" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.2" fill="#475569">Attach tenant metadata</text>
+
+                <line x1="144" y1="83" x2="162" y2="83" stroke="#64748b" stroke-width="1.4" />
+                <polygon points="162,83 156,79 156,87" fill="#64748b" />
+
+                <rect x="164" y="56" width="144" height="54" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1" />
+                <text x="236" y="73" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#065f46">2. ChromaDB + HNSW</text>
+                <text x="236" y="87" text-anchor="middle" font-family="monospace" font-size="7.3" fill="#047857">O(log N) ANN + where filter</text>
+                <text x="236" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.2" fill="#065f46">Cosine / L2 unit vectors</text>
+
+                <line x1="308" y1="83" x2="326" y2="83" stroke="#64748b" stroke-width="1.4" />
+                <polygon points="326,83 320,79 320,87" fill="#64748b" />
+
+                <rect x="328" y="56" width="186" height="54" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
+                <text x="421" y="73" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#92400e">3. Hybrid BM25 + RRF + Rerank</text>
+                <text x="421" y="87" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" fill="#78350f">Catches exact IDs + semantics</text>
+                <text x="421" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.2" fill="#92400e">Top-50 -&gt; Top-5 Cross-Encoder</text>
+
+                <line x1="514" y1="83" x2="532" y2="83" stroke="#64748b" stroke-width="1.4" />
+                <polygon points="532,83 526,79 526,87" fill="#64748b" />
+
+                <rect x="534" y="56" width="202" height="54" rx="5" fill="#f3e8ff" stroke="#9333ea" stroke-width="1" />
+                <text x="635" y="73" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#6b21a8">4. Cited Grounded Response</text>
+                <text x="635" y="87" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" fill="#581c87">Abstain if low sim; evaluate via</text>
+                <text x="635" y="100" text-anchor="middle" font-family="monospace" font-size="7.2" fill="#6b21a8">RAGAS Faithfulness + Recall</text>
+
+                <!-- Bottom Track: CV / OCR / VLM Cascade -->
+                <rect x="14" y="131" width="732" height="106" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+                <text x="24" y="146" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#b91c1c">COST- &amp; LATENCY-GATED CV / OCR -&gt; VLM VERIFICATION CASCADE</text>
+
+                <rect x="22" y="155" width="128" height="68" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" />
+                <text x="86" y="172" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.1" font-weight="800" fill="#1e3a8a">1. OpenCV Prep</text>
+                <text x="86" y="186" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" fill="#334155">CLAHE contrast, blur</text>
+                <text x="86" y="199" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" fill="#334155">denoise, deskew warp</text>
+                <text x="86" y="212" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.1" fill="#1d4ed8">Clean normalized crop</text>
+
+                <line x1="150" y1="189" x2="166" y2="189" stroke="#64748b" stroke-width="1.4" />
+                <polygon points="166,189 160,185 160,193" fill="#64748b" />
+
+                <rect x="168" y="155" width="144" height="68" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1" />
+                <text x="240" y="172" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.1" font-weight="800" fill="#166534">2. YOLOv8 ROI (~20ms)</text>
+                <text x="240" y="186" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" fill="#15803d">Single-pass bbox detect</text>
+                <text x="240" y="199" text-anchor="middle" font-family="monospace" font-size="7.2" fill="#166534">IoU + NMS dedup boxes</text>
+                <text x="240" y="212" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.1" fill="#15803d">Isolate seal / label / code</text>
+
+                <line x1="312" y1="189" x2="328" y2="189" stroke="#64748b" stroke-width="1.4" />
+                <polygon points="328,189 322,185 322,193" fill="#64748b" />
+
+                <rect x="330" y="155" width="184" height="68" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
+                <text x="422" y="172" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.1" font-weight="800" fill="#92400e">3. OpenCLIP + EasyOCR</text>
+                <text x="422" y="186" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" fill="#78350f">CLIP: joint Image+Text cos</text>
+                <text x="422" y="199" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" fill="#78350f">EasyOCR: CRAFT + CRNN/CTC</text>
+                <text x="422" y="212" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.1" font-weight="700" fill="#065f46">80% solved FAST (&lt;80ms)!</text>
+
+                <line x1="514" y1="189" x2="532" y2="189" stroke="#dc2626" stroke-width="1.4" />
+                <polygon points="532,189 526,185 526,193" fill="#dc2626" />
+
+                <rect x="534" y="155" width="202" height="68" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1" />
+                <text x="635" y="172" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.1" font-weight="800" fill="#991b1b">4. Low Conf? Qwen VLM</text>
+                <text x="635" y="186" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" fill="#7f1d1d">Escalate edge / tampered cases</text>
+                <text x="635" y="199" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" fill="#7f1d1d">Rich visual-layout reasoning +</text>
+                <text x="635" y="212" text-anchor="middle" font-family="monospace" font-size="7.1" fill="#991b1b">Pydantic JSON schema check</text>
+              </svg>
+            </div>
+
+            <h3 id="t13-cv">3. Multimodal CV &amp; OCR Stack: OpenCV, YOLOv8, OpenCLIP &amp; EasyOCR</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Component</th><th>Core Internal Mechanism</th><th>Why Used &amp; Accuracy/Latency Metric</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>OpenCV Preprocessing</strong></td><td>CLAHE adaptive lighting contrast, perspective homography deskewing, bilateral denoising, adaptive binarization</td><td>Rescues blurry/skewed phone camera shots cleanly <em>before</em> OCR or embedding models see them!</td></tr>
+                  <tr><td><strong>YOLOv8 Detector</strong></td><td>Single-stage anchor-free CNN grid predicting <code>[x, y, w, h, conf, class]</code> in one forward pass</td><td>Real-time ROI cropping (~20ms); applies <strong>IoU (Intersection over Union)</strong> + <strong>NMS (Non-Maximum Suppression)</strong> to remove duplicate overlapping boxes. Metric: <strong>mAP@0.5 / mAP@0.5:0.95</strong></td></tr>
+                  <tr><td><strong>OpenCLIP</strong><br /><span style="font-size:0.78rem; color:var(--muted);">(Vision + Text Latent Space)</span></td><td>Dual ViT/ResNet Image Encoder + Text Transformer trained via Contrastive Loss (match paired pairs cleanly on diagonal)</td><td>Places images and text prompts in ONE shared embedding space (<code>cos(img, txt)</code>), enabling zero-shot logo/label classification &amp; visual anomaly similarity!</td></tr>
+                  <tr><td><strong>EasyOCR</strong></td><td><strong>1. Text Detection</strong> (CRAFT character-affinity boxes) &rarr; <strong>2. Recognition</strong> (CRNN feature CNN + BiLSTM + CTC sequence decoding)</td><td>Running EasyOCR strictly on tightened <strong>YOLOv8 cropped ROIs</strong> beats full-frame OCR dramatically on complex backgrounds! Metric: <strong>CER / WER</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="t13-vlm">4. Vision-Language Models (Qwen VLM), Confidence Gating &amp; ChromaDB Code</h3>
+            <p>
+              <strong>Vision-Language Models (such as Qwen2-VL / Qwen2.5-VL)</strong> fuse dynamic-resolution visual patch tokens directly into an LLM attention decoder &mdash; understanding complex visual context, tiny print alignment anomalies, or multi-field receipts that rigid regex rules miss. However, running a 7B+ parameter VLM unconditionally on every image burns GPU cost and adds multi-second latency. Instead, architect a <strong>confidence-gated cascade</strong>: run fast OpenCV + YOLOv8 + OpenCLIP + EasyOCR first, resolve high-confidence matches immediately, and route only ambiguous cases cleanly to the VLM returning structured JSON!
+            </p>
+
+            <div class="code-head">
+              <span>ChromaDB Tenant Pre-Filtered RAG Query &amp; Confidence-Gated CV -&gt; VLM Verification (Python)</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code>import chromadb
+
+client = chromadb.PersistentClient(path="./chroma_store")
+col = client.get_or_create_collection(name="policy_docs", metadata={"hnsw:space": "cosine"})
+
+# 1. Tenant-isolated ANN vector search (filter metadata INSIDE Chroma before prompt injection!)
+results = col.query(
+    query_embeddings=[embed_model.encode("What is the NAV valuation cutoff?", normalize_embeddings=True).tolist()],
+    n_results=5,
+    where={"tenant_id": "fund_alpha", "active": True}
+)
+
+# 2. Confidence-gated CV -&gt; OCR -&gt; VLM Cascade
+def verify_document_region(img):
+    clean_img = preprocess_clahe(img)
+    crop_roi, box_conf = yolo_detect_seal(clean_img)  # Fast ~20ms with NMS
+    ocr_text, ocr_conf = run_easyocr(crop_roi)
+    clip_sim = cosine_sim(clip_encode_img(crop_roi), reference_vec)
+
+    if box_conf &gt; 0.85 and ocr_conf &gt; 0.88 and clip_sim &gt; 0.82:
+        return {"status": "VERIFIED_FAST", "serial": ocr_text, "source": "YOLO+CLIP+OCR"}
+    return call_qwen_vlm_structured(clean_img)  # Escalate ONLY low-confidence edge cases!</code></pre>
+            </div>
+
+            <h3 id="t13-qa">5. Topic 13 Cross-Questions &amp; Memory Self-Check</h3>
+            <div class="cheat-grid" style="margin-bottom:1.15rem;">
+              <div class="cheat-card">
+                <h4>Must-Say RAG &amp; Multimodal Distinctions</h4>
+                <ul style="margin:0; padding-left:1.1rem;">
+                  <li>Dense vector search misses exact codes/IDs &rarr; merge BM25 + Cosine cleanly via Hybrid RRF!</li>
+                  <li>YOLOv8 crops + NMS dramatically boost EasyOCR accuracy over scanning cluttered raw images.</li>
+                  <li>Enforce ChromaDB <code>where</code> tenant metadata filters before passing retrieved chunks to LLMs.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Topic 13 Self-Check Prompts</h4>
+                <ol style="margin:0; padding-left:1.25rem;">
+                  <li>Why use RAG instead of fine-tuning an LLM on private enterprise PDFs?</li>
+                  <li>What do IoU and Non-Maximum Suppression (NMS) do inside YOLOv8 inference?</li>
+                  <li>How does OpenCLIP compare an uploaded product photo directly against a text prompt?</li>
+                  <li>Name 3 RAGAS metrics that catch bad retrieval vs. hallucinated LLM generation separately.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 1: Your semantic RAG bot using ChromaDB + SBERT answers conceptual questions cleanly, yet fails completely whenever users search exact document codes like <code>ERR-409-B</code>. Why, and how do you fix it?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t13p1">Reveal Answer</button></div>
+              <div class="practice-ans" id="t13p1">
+                Sentence embedding models compress whole meanings into dense semantic geometry and often split unknown ID codes cleanly into subword fragments, losing exact token precision. Solve it with <strong>Hybrid Search</strong>: run sparse keyword matching (<strong>BM25</strong>) alongside ChromaDB dense vector search cleanly and merge rankings with <strong>Reciprocal Rank Fusion (RRF)</strong> before reranking!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 2: Inside a YOLOv8 object detector, why does the raw neural head emit dozens of overlapping boxes around the same seal/barcode, and how do IoU + NMS fix it?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t13p2">Reveal Answer</button></div>
+              <div class="practice-ans" id="t13p2">
+                Adjacent anchor/grid cells predict candidate boxes around the same object center simultaneously. <strong>NMS (Non-Maximum Suppression)</strong> picks the highest-confidence box cleanly, computes <strong>IoU (<code>Area of Intersection / Area of Union</code>)</strong> against remaining same-class boxes, and discards duplicates exceeding the IoU threshold (e.g., <code>0.45</code>) so each real object keeps exactly one crisp bounding box.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 3: Why run EasyOCR specifically inside cropped YOLOv8 bounding boxes after OpenCV preprocessing rather than passing full 4K smartphone images straight to EasyOCR or a VLM?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t13p3">Reveal Answer</button></div>
+              <div class="practice-ans" id="t13p3">
+                Background patterns, glare, perspective skew, and unrelated text in full 4K photos produce noisy CRAFT detections and slow CRNN runtime. Cropping exact ROIs via YOLOv8 and normalizing illumination/orientation via OpenCV CLAHE boosts OCR precision dramatically at tiny cost &mdash; reserving heavy Qwen VLMs cleanly for only the uncertain fraction flagged by confidence thresholds.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 4: How do you prove objectively in an evaluation suite that a RAG bug came from poor ChromaDB retrieval rather than the LLM hallucinating despite good context?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t13p4">Reveal Answer</button></div>
+              <div class="practice-ans" id="t13p4">
+                Decouple evaluation with <strong>RAGAS</strong>-style metrics: measure <strong>Context Recall &amp; Context Precision</strong> independently on retrieved chunks vs. ground-truth facts (bad scores prove chunking/embedding/BM25 retrieval broke!), and measure <strong>Faithfulness</strong> checking whether every sentence emitted by the LLM is logically entailed by the retrieved chunks cleanly (low Faithfulness despite high Context Recall proves generation hallucination!).
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
                SELF-TEST QUIZ (GROWS PER TOPIC)
                ============================================================== -->
           <section class="quiz-card" id="quiz-sec">
             <div class="quiz-top">
               <div>
-                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (114 Questions Live &mdash; Topics 1&ndash;12)</h2>
+                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (124 Questions Live &mdash; Topics 1&ndash;13)</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  Tests Topics 1&ndash;12: Full-Stack Web, DBs/ACID, React, Java/JVM, System Design, DSA, DevOps/Linux, Core CS, and ML/NLP (BERT, SBERT, Classifiers &amp; Metrics).
+                  Tests Topics 1&ndash;13: Full-Stack Web, DBs/ACID, React, Java/JVM, System Design, DSA, DevOps/Linux, OS/Networks, ML/NLP, and RAG, ChromaDB &amp; CV/OCR/VLM.
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -3465,10 +3689,10 @@ scores = doc_vecs @ q_vec  # Pure dot product == Cosine Similarity!</code></pre>
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:58ch; margin:0 auto 1rem;">
-                Verify mastery across Topics 1&ndash;12: Full-Stack, SQL/ACID, React, Java, System Design, DSA, CI/CD/Linux, OS/Networks, and ML/NLP Embeddings.
+                Verify mastery across Topics 1&ndash;13: Full-Stack, SQL/ACID, React, Java, System Design, DSA, CI/CD/Linux, OS/Networks, NLP, and RAG + Multimodal CV.
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
-                Start Self-Test Quiz (114 Questions)
+                Start Self-Test Quiz (124 Questions)
               </button>
             </div>
 

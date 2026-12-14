@@ -1499,6 +1499,137 @@
       ],
       ans: 1,
       exp: "L1 diamond geometry pushes unhelpful weights directly to 0, while smooth L2 shrinks large weights proportionally to curb overfitting."
+    },
+    /* --- Topic 13: RAG, Vector DBs (ChromaDB), CV/OCR & VLMs --- */
+    {
+      type: "mcq",
+      q: "115. [Topic 13] When an enterprise needs grounded Q&A over daily updated internal policy PDFs with clickable page citations and per-tenant RBAC, why choose RAG over fine-tuning?",
+      hint: "Contrast parametric weight updates against dynamic non-parametric retrieval + instant updates.",
+      options: [
+        "Fine-tuning deletes hallucinations completely across arbitrary fresh facts without retrieval",
+        "Fine-tuning adapts format/tone slowly on frozen snapshots, whereas RAG injects live authorized chunks cleanly at query time with source citations and instant deletion/updates",
+        "RAG removes the need for Vector or Keyword indexing",
+        "Vector Databases execute SQL transactions faster than MariaDB"
+      ],
+      ans: 1,
+      exp: "RAG separates factual knowledge storage (retrievable, auditable, RBAC-filterable) from LLM reasoning weights cleanly."
+    },
+    {
+      type: "mcq",
+      q: "116. [Topic 13] Why do production RAG chunkers use overlapping windows (e.g., 300-512 tokens with 15% overlap) instead of splitting cleanly with zero overlap every 50 tokens or 3,000 tokens?",
+      hint: "Balance semantic boundary continuity against embedding dilution and Lost-in-the-Middle.",
+      options: [
+        "Overlap prevents ChromaDB from reading UTF-8 characters",
+        "Tiny chunks drop context cleanly; huge chunks blur topic vectors and worsen LLM Lost-in-the-Middle misses; moderate recursive chunks + overlap preserve sentences split across borders",
+        "3,000-token chunks take O(1) dot-product RAM without compression",
+        "ChromaDB rejects chunks smaller than 1,000 words"
+      ],
+      ans: 1,
+      exp: "Moderate recursive chunks keep embeddings topically focused while overlap ensures key clauses straddling boundaries remain retrievable."
+    },
+    {
+      type: "mcq",
+      q: "117. [Topic 13] Users search exact error strings ('ERR-904B') and ISIN codes inside your RAG knowledge base, but dense SBERT search misses exact matches. How do you fix this?",
+      hint: "Combine sparse exact lexical matching with dense semantic vectors.",
+      options: [
+        "Lower cosine similarity threshold to 0.01",
+        "Use Hybrid Search pairing sparse BM25 exact keyword scoring with dense vector similarity fused via Reciprocal Rank Fusion (RRF)",
+        "Replace Python FastAPI with HTML iframes cleanly",
+        "Drop chunk metadata cleanly before indexing"
+      ],
+      ans: 1,
+      exp: "Hybrid retrieval (BM25 + dense vector + RRF) excels at both exact opaque codes/identifiers AND paraphrased conceptual questions."
+    },
+    {
+      type: "mcq",
+      q: "118. [Topic 13] How does ChromaDB's HNSW index achieve millisecond Approximate Nearest Neighbor (ANN) vector queries across 500k+ chunks instead of O(N * D) brute-force scanning?",
+      hint: "Picture multi-layer navigable skip-list proximity graphs.",
+      options: [
+        "It sorts all vectors alphabetically in SQL ORDER BY",
+        "HNSW constructs layered proximity graphs where sparse upper layers take wide jumps near the target cluster before dense bottom layers converge locally in ~O(log N) hops",
+        "HNSW runs full BERT cross-attention per stored chunk on every query",
+        "It hashes vectors into MD5 strings"
+      ],
+      ans: 1,
+      exp: "HNSW trades tiny exact-recall margins (>95% typical) for orders-of-magnitude faster logarithmic graph traversal over high-dimensional vectors."
+    },
+    {
+      type: "mcq",
+      q: "119. [Topic 13] In a multi-tenant RAG app storing all funds inside ChromaDB, where MUST tenant access filtering happen?",
+      hint: "Prevent cross-tenant context leakage cleanly BEFORE the top-K context reaches the LLM.",
+      options: [
+        "Ask the LLM politely inside the prompt to hide competitor chunks if leaked",
+        "Apply strict ChromaDB `where` metadata pre-filtering (`where: { tenant_id: user.tenantId }`) during retrieval so unauthorized vectors are never returned or placed in prompts",
+        "Filter strings on the React frontend after LLM generation",
+        "Disable HTTPS between client and FastAPI"
+      ],
+      ans: 1,
+      exp: "Never trust LLM system prompts for RBAC boundaries; isolate tenant permissions cleanly inside retrieval metadata filters before context assembly."
+    },
+    {
+      type: "mcq",
+      q: "120. [Topic 13] What exact problem do IoU (Intersection over Union) and NMS (Non-Maximum Suppression) solve in a YOLOv8 detection pipeline?",
+      hint: "Deduplicate multiple overlapping candidate grid bounding boxes around one physical object.",
+      options: [
+        "IoU generates SQL joins cleanly; NMS converts audio WAV to MP3",
+        "YOLOv8 emits overlapping boxes around an object; NMS retains the top-confidence box and suppresses same-class neighbors exceeding an IoU overlap threshold",
+        "NMS trains ResNet weights during browser render",
+        "IoU strips stopwords from EasyOCR output cleanly"
+      ],
+      ans: 1,
+      exp: "NMS ranks predictions by score and removes redundant candidate detections overlapping heavily (`IoU > threshold`) on the same target object."
+    },
+    {
+      type: "mcq",
+      q: "121. [Topic 13] What unique capability makes **OpenCLIP** effective for checking whether an image crop matches a visual/textual class without training custom classifiers per SKU?",
+      hint: "Look at OpenCLIP's dual-tower contrastive alignment between image patches and text descriptions.",
+      options: [
+        "OpenCLIP performs CTC sequence decoding on handwriting",
+        "Contrastive pretraining projects both images and text descriptions into one shared vector space so similarity works via cosine dot product zero-shot",
+        "OpenCLIP creates relational Postgres tables automatically",
+        "OpenCLIP encrypts JWT refresh cookies"
+      ],
+      ans: 1,
+      exp: "Shared multimodal latent alignment enables image-to-image AND image-to-text zero-shot verification with fast normalized embeddings."
+    },
+    {
+      type: "mcq",
+      q: "122. [Topic 13] Why do real-world verification pipelines crop detected regions with YOLOv8 and apply OpenCV CLAHE contrast/deskewing BEFORE calling EasyOCR?",
+      hint: "Consider EasyOCR's CRAFT + CRNN sensitivity to cluttered backgrounds, shadows, and skew.",
+      options: [
+        "EasyOCR crashes on PNG images smaller than 100MB",
+        "Cluttered backgrounds, shadows, and tilt distort CRAFT text boxes and CRNN CTC decoding; tight deskewed ROI crops isolate characters and boost OCR precision/speed sharply",
+        "OpenCV replaces FastAPI event loops cleanly",
+        "EasyOCR requires BERT Cross-Encoders per pixel"
+      ],
+      ans: 1,
+      exp: "Tight ROI cropping + lighting normalization (CLAHE/deskew) removes visual clutter, lifting OCR accuracy while cutting inference pixels."
+    },
+    {
+      type: "mcq",
+      q: "123. [Topic 13] Why architect a verification system to run YOLOv8 + OpenCLIP + EasyOCR first and escalate ONLY uncertain low-confidence frames to a Vision-Language Model (like Qwen VLM)?",
+      hint: "Balance ~20–80ms lightweight CV latency/cost against multi-second heavyweight VLM inference.",
+      options: [
+        "VLMs cannot process PNG or JPEG images",
+        "Cascaded confidence gating resolves ~80% of clear frames locally in <80ms at near-zero GPU cost while reserving heavyweight VLM visual reasoning solely for borderline edge cases",
+        "YOLOv8 requires a VLM to calculate Non-Maximum Suppression",
+        "EasyOCR always generates slower outputs than a 72B VLM"
+      ],
+      ans: 1,
+      exp: "Gated escalation delivers fast p95 latency and low compute bills without sacrificing VLM semantic/layout accuracy on tricky edge inputs."
+    },
+    {
+      type: "mcq",
+      q: "124. [Topic 13] Which RAGAS metric pair cleanly isolates whether a bad RAG response resulted from broken retrieval vs. the LLM hallucinating despite correct retrieved snippets?",
+      hint: "Separate evaluating the retrieved documents (`Recall/Precision`) from checking answer entailment (`Faithfulness`).",
+      options: [
+        "Train Accuracy vs Inference Batch Size",
+        "Context Recall / Context Precision (measures retrieval quality) vs. Faithfulness (measures whether generated claims actually match retrieved chunks)",
+        "IoU vs CER solely",
+        "Time-to-First-Byte vs DNS TTL"
+      ],
+      ans: 1,
+      exp: "RAGAS separates retriever metrics (`Context Recall/Precision`) from generator grounding (`Faithfulness`), showing exactly which stage needs tuning."
     }
   ];
 
