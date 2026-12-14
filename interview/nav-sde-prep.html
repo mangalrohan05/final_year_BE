@@ -119,7 +119,13 @@
         <li><a class="nav-link" href="#t10-git" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Git Merge/Rebase &amp; Reset/Revert</a></li>
         <li><a class="nav-link" href="#t10-linux" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Linux CLI, Ports &amp; Permissions</a></li>
         <li><a class="nav-link" href="#t10-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 10 Q&amp;A &amp; Self-Check</a></li>
-        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (94 Qs)</a></li>
+        <li><a class="nav-link" href="#topic-11">11. OS &amp; Computer Networks</a></li>
+        <li><a class="nav-link" href="#t11-os" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Processes, Threads &amp; Deadlocks</a></li>
+        <li><a class="nav-link" href="#t11-mem" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Virtual Memory, Paging &amp; TLB</a></li>
+        <li><a class="nav-link" href="#t11-net" style="padding-left:1.1rem; font-size:0.79rem;">&bull; OSI Stack, TCP/UDP &amp; Congestion</a></li>
+        <li><a class="nav-link" href="#t11-url" style="padding-left:1.1rem; font-size:0.79rem;">&bull; DNS &rarr; TCP &rarr; TLS &rarr; Render Trace</a></li>
+        <li><a class="nav-link" href="#t11-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 11 Q&amp;A &amp; Self-Check</a></li>
+        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (104 Qs)</a></li>
       </ul>
     </aside>
 
@@ -187,7 +193,11 @@
               <a class="jump-chip" href="#t10-deploy">Nginx &amp; Docker</a>
               <a class="jump-chip" href="#t10-cicd">CI/CD Pipeline</a>
               <a class="jump-chip" href="#t10-git">Git &amp; CLI</a>
-              <a class="jump-chip" href="#quiz-sec">Quiz (94 Qs)</a>
+              <a class="jump-chip" href="#topic-11">Topic 11: OS &amp; Networks</a>
+              <a class="jump-chip" href="#t11-os">Threads &amp; Deadlocks</a>
+              <a class="jump-chip" href="#t11-mem">Paging &amp; TLB</a>
+              <a class="jump-chip" href="#t11-url">URL-to-Render</a>
+              <a class="jump-chip" href="#quiz-sec">Quiz (104 Qs)</a>
             </div>
           </div>
 
@@ -203,7 +213,7 @@
             <div style="margin-bottom:0.95rem;">
               <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
                 <span>Roadmap Completion Progress</span>
-                <span id="prepProgressLabel">0 / 10 Topics Mastered</span>
+                <span id="prepProgressLabel">0 / 11 Topics Mastered</span>
               </div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prepProgressBar"></div></div>
             </div>
@@ -226,8 +236,8 @@
                   <tr><td><strong>8</strong></td><td><a class="unit-link" href="#topic-8">Design Patterns &amp; System Design Basics</a></td><td>Singleton, Strategy, Caching, Scaling</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>9</strong></td><td><a class="unit-link" href="#topic-9">DSA: Core Patterns &amp; Complexity</a></td><td>Sliding Window, Trees, Graphs, DP</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>10</strong></td><td><a class="unit-link" href="#topic-10">Deployment, CI/CD, Git &amp; Linux</a></td><td>Hostinger, Vercel, Render, Git, CLI</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
-                  <tr><td><strong>11</strong></td><td>OS &amp; Computer Networks</td><td>Threads, Deadlocks, Paging, TCP/TLS</td><td><span class="status-chip">Next</span></td></tr>
-                  <tr><td><strong>12</strong></td><td>ML &amp; NLP Basics: BERT, Sentence-BERT, Embeddings, Classifiers</td><td>Embeddings, SVC, spaCy, Metrics</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>11</strong></td><td><a class="unit-link" href="#topic-11">OS &amp; Computer Networks</a></td><td>Threads, Deadlocks, Paging, TCP/TLS</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
+                  <tr><td><strong>12</strong></td><td>ML &amp; NLP Basics: BERT, Sentence-BERT, Embeddings, Classifiers</td><td>Embeddings, SVC, spaCy, Metrics</td><td><span class="status-chip">Next</span></td></tr>
                   <tr><td><strong>13</strong></td><td>RAG, Vector DBs, CV/OCR &amp; VLMs</td><td>ChromaDB, YOLOv8, OpenCLIP, EasyOCR, Qwen</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>14</strong></td><td>Behavioral &amp; Architecture Walkthroughs (STAR + Defense)</td><td>End-to-End Trade-Off Storytelling</td><td><span class="status-chip">Queued</span></td></tr>
                 </tbody>
@@ -3044,14 +3054,197 @@ server {
           </article>
 
           <!-- ==============================================================
+               TOPIC 11: OS & COMPUTER NETWORKS (CORE CS)
+               ============================================================== -->
+          <article class="topic" id="topic-11">
+            <div class="topic-title">
+              <span>Topic 11: Operating Systems &amp; Computer Networks (Core CS)</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="t11" /> Mark Done</label>
+                <span class="unit-badge">Processes &bull; Virtual Memory &bull; TCP/UDP &bull; DNS &rarr; TLS</span>
+              </div>
+            </div>
+
+            <div class="solved-card" id="t11-os">
+              <div class="solved-head">
+                <span>1. Processes vs. Threads, CPU Scheduling, Mutex/Semaphore &amp; Deadlocks</span>
+                <span class="solved-badge">Core OS</span>
+              </div>
+              <p style="margin:0 0 0.55rem; font-size:0.93rem;">
+                Fresher Core CS rounds tie hardware concepts directly back to how runtimes behave: why Node clustering spawns processes, why Java pools threads, and how OS locks avoid circular hangs.
+              </p>
+              <p style="margin:0; font-size:0.91rem; font-weight:700; color:var(--accent);">
+                Interview Line: &ldquo;Processes own isolated Virtual Address Spaces (safe but costly TLB-flushing context switches); Threads share Heap, Code &amp; File Descriptors inside one process cleanly while keeping private Stacks and Registers.&rdquo;
+              </p>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>OS Concept</th><th>Key Mechanism &amp; Distinction</th><th>Practical Interview Takeaway</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Process vs. Thread</strong></td><td>Independent PCB + isolated Virtual Memory vs. shared Heap/FDs + private Stack/PC/Registers</td><td>IPC (pipes, sockets, shared RAM) needed between processes; thread synchronization guards shared Heap against data races</td></tr>
+                  <tr><td><strong>CPU Scheduling</strong></td><td>FCFS (convoy effect), SJF/SRTF (min avg wait, starvation risk), <strong>Round Robin</strong> (time quantum <code>q</code>)</td><td><code>q</code> too large &rarr; degrades to FCFS; <code>q</code> too tiny &rarr; CPU burns cycles on context-switching!</td></tr>
+                  <tr><td><strong>Mutex vs. Semaphore</strong></td><td><strong>Mutex:</strong> binary mutual exclusion WITH ownership (only locking thread unlocks!). <strong>Semaphore:</strong> signaling counter <code>S</code> (any worker can <code>signal/V</code>)</td><td>Use Mutex for critical-section protection; use Counting Semaphore cleanly to bound N concurrent connections (e.g., pool size 10)</td></tr>
+                  <tr><td><strong>Deadlock (4 Coffman Rules)</strong></td><td>1. Mutual Exclusion, 2. Hold &amp; Wait, 3. No Preemption, 4. <strong>Circular Wait</strong></td><td>Prevent by breaking ANY one &mdash; sorted resource lock ordering eliminates Circular Wait cleanly! Contrast with <strong>Livelock</strong> (yielding infinitely) &amp; <strong>Starvation</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="t11-mem">2. Virtual Memory, Paging, TLB, Page Faults &amp; Thrashing</h3>
+            <ul>
+              <li><strong>Virtual Memory &amp; Paging:</strong> Every process sees contiguous <strong>Virtual Addresses</strong> split into fixed-size Pages (typically <code>4 KB</code>). The hardware <strong>MMU</strong> uses OS Page Tables to map virtual pages onto scattered physical RAM Frames (eliminating external fragmentation while isolating processes!).</li>
+              <li><strong>TLB (Translation Lookaside Buffer):</strong> Hardware associative cache storing recent Virtual &rarr; Physical page mappings inside the CPU. Switching between <em>processes</em> invalidates/flushes non-tagged TLB entries, making inter-process switches far costlier than thread switches!</li>
+              <li><strong>Page Fault vs. Thrashing vs. Replacement:</strong> Accessing a valid page currently swapped to disk raises a <strong>Page Fault</strong> trap &rarr; OS suspends the thread, loads the page from disk into a RAM frame, updates the Page Table, and retries cleanly (invalid address raises Segmentation Fault / <code>SIGSEGV</code>). If RAM overcommits and working sets exceed frames, the OS spends &gt;90% of time swapping pages (<strong>Thrashing</strong>). Remember <strong>LRU</strong> approximation beats FIFO (which can suffer Belady&rsquo;s Anomaly: adding frames increases faults!).</li>
+            </ul>
+
+            <h3 id="t11-net">3. Computer Networks: Layers, TCP vs. UDP, Congestion Control &amp; Ports</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Protocol / Mechanism</th><th>Layer &amp; Core Behavior</th><th>High-Yield Detail / Gotcha</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>TCP vs. UDP</strong></td><td>Transport Layer (L4): Reliable ordered byte stream (<code>SYN/SYN-ACK/ACK</code>, Seq/Ack, retries) vs. Connectionless low-latency datagrams</td><td>UDP skips handshake &amp; Head-of-Line blocking &rarr; powers <strong>DNS, QUIC (HTTP/3), gaming &amp; WebRTC</strong>; TCP powers HTTP/1.1, HTTP/2, Postgres/MariaDB, SSH</td></tr>
+                  <tr><td><strong>Flow vs Congestion Control</strong></td><td><strong>Flow Control (<code>rwnd</code>):</strong> receiver-side buffer window prevents drowning slow client. <strong>Congestion Control (<code>cwnd</code>):</strong> Slow Start + AIMD protects router links</td><td>Effective send rate = <code>min(rwnd, cwnd)</code>; packet drops trigger congestion backoff cleanly</td></tr>
+                  <tr><td><strong>TCP 4-Way Close &amp; <code>TIME_WAIT</code></strong></td><td><code>FIN &rarr; ACK &rarr; FIN &rarr; ACK</code>; closing active socket waits <code>2 * MSL</code> (~60s)</td><td><code>TIME_WAIT</code> catches delayed stale packets and ensures remote retransmitted <code>FIN</code> receives final <code>ACK</code> cleanly; ephemeral port exhaustion uses connection pooling!</td></tr>
+                  <tr><td><strong>ARP, NAT &amp; Ports Cheat</strong></td><td><strong>ARP:</strong> resolves IP &rarr; MAC inside LAN; <strong>NAT:</strong> maps private LAN IP:Port &harr; public gateway IP</td><td>Ports: <code>22</code> SSH, <code>53</code> DNS, <code>80</code> HTTP, <code>443</code> HTTPS, <code>3306</code> MySQL/MariaDB, <code>5432</code> Postgres, <code>6379</code> Redis</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="t11-url">4. End-to-End Trace: What Happens When You Type a URL and Press Enter?</h3>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="Complete URL Enter trace showing DNS lookup, TCP 3-way handshake, TLS 1.3 handshake, HTTP request/response, and browser Critical Rendering Path">
+                <rect x="0" y="0" width="760" height="250" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="380" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.2" font-weight="800" fill="#0f172a">URL BAR TO BROWSER PIXELS: DNS -&gt; TCP -&gt; TLS 1.3 -&gt; HTTP -&gt; DOM / RENDER TREE</text>
+
+                <!-- Top Row: 5 Pipeline Phases -->
+                <rect x="14" y="36" width="134" height="82" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2" />
+                <text x="81" y="53" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#1d4ed8">1. DNS Lookup (53)</text>
+                <text x="81" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#1e3a8a">Browser -&gt; OS -&gt; ISP Resolver</text>
+                <text x="81" y="81" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#1e3a8a">Root -&gt; TLD (.com) -&gt; Auth</text>
+                <text x="81" y="95" text-anchor="middle" font-family="monospace" font-size="7.4" font-weight="700" fill="#065f46">Returns IP (e.g. 93.184...)</text>
+                <text x="81" y="109" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.1" fill="#475569">UDP fast query / TTL cached</text>
+
+                <line x1="148" y1="77" x2="162" y2="77" stroke="#64748b" stroke-width="1.5" />
+                <polygon points="162,77 156,73 156,81" fill="#64748b" />
+
+                <rect x="164" y="36" width="134" height="82" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+                <text x="231" y="53" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#92400e">2. TCP 3-Way (1 RTT)</text>
+                <text x="231" y="69" text-anchor="middle" font-family="monospace" font-size="7.6" fill="#78350f">Client -&gt; SYN</text>
+                <text x="231" y="82" text-anchor="middle" font-family="monospace" font-size="7.6" fill="#78350f">Server -&gt; SYN-ACK</text>
+                <text x="231" y="96" text-anchor="middle" font-family="monospace" font-size="7.6" fill="#78350f">Client -&gt; ACK</text>
+                <text x="231" y="109" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.1" fill="#92400e">Sync Seq numbers &amp; rwnd</text>
+
+                <line x1="298" y1="77" x2="312" y2="77" stroke="#64748b" stroke-width="1.5" />
+                <polygon points="312,77 306,73 306,81" fill="#64748b" />
+
+                <rect x="314" y="36" width="142" height="82" rx="6" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.2" />
+                <text x="385" y="53" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#6b21a8">3. TLS 1.3 (1 RTT)</text>
+                <text x="385" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#581c87">ClientHello + ECDHE Key</text>
+                <text x="385" y="81" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#581c87">Verify CA X.509 Cert Chain</text>
+                <text x="385" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" font-weight="700" fill="#6b21a8">Derive symmetric AES-GCM</text>
+                <text x="385" y="109" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.1" fill="#475569">HTTP/3 QUIC merges 2+3</text>
+
+                <line x1="456" y1="77" x2="470" y2="77" stroke="#64748b" stroke-width="1.5" />
+                <polygon points="470,77 464,73 464,81" fill="#64748b" />
+
+                <rect x="472" y="36" width="132" height="82" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2" />
+                <text x="538" y="53" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#065f46">4. HTTPS Req/Res</text>
+                <text x="538" y="68" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#047857">GET / HTTP/2</text>
+                <text x="538" y="81" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" fill="#047857">Nginx -&gt; App -&gt; SQL/Redis</text>
+                <text x="538" y="95" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#065f46">200 OK (gzip HTML)</text>
+                <text x="538" y="109" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.1" fill="#047857">First byte (TTFB)</text>
+
+                <line x1="604" y1="77" x2="618" y2="77" stroke="#64748b" stroke-width="1.5" />
+                <polygon points="618,77 612,73 612,81" fill="#64748b" />
+
+                <rect x="620" y="36" width="126" height="82" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" />
+                <text x="683" y="53" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#991b1b">5. Browser Render</text>
+                <text x="683" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#7f1d1d">HTML -&gt; DOM Tree</text>
+                <text x="683" y="81" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#7f1d1d">CSS -&gt; CSSOM Tree</text>
+                <text x="683" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" font-weight="700" fill="#991b1b">Render -&gt; Layout -&gt; Paint</text>
+                <text x="683" y="109" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.1" fill="#7f1d1d">Hydrate React JS / APIs</text>
+
+                <!-- Bottom Row: 2 Summary Cards -->
+                <rect x="14" y="130" width="358" height="106" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+                <text x="193" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#0f172a">WHY BOTH ASYMMETRIC &amp; SYMMETRIC IN TLS?</text>
+                <text x="26" y="168" font-family="system-ui, sans-serif" font-size="7.9" fill="#334155">1. Asymmetric crypto (ECDSA/RSA + ECDHE) solves key distribution</text>
+                <text x="26" y="182" font-family="system-ui, sans-serif" font-size="7.9" fill="#334155">&amp; verifies server X.509 certificate, but is ~1000x too slow per packet.</text>
+                <text x="26" y="201" font-family="system-ui, sans-serif" font-size="7.9" font-weight="700" fill="#1d4ed8">2. Handshake establishes shared AES-GCM session key cleanly,</text>
+                <text x="26" y="216" font-family="system-ui, sans-serif" font-size="7.9" fill="#334155">encrypting all actual HTTP bytes symmetrically at wire speed!</text>
+
+                <rect x="388" y="130" width="358" height="106" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+                <text x="567" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#0f172a">OS PAGING + TLB + THREAD CONTEXT QUICK RULE</text>
+                <text x="400" y="168" font-family="system-ui, sans-serif" font-size="7.9" fill="#334155"><tspan font-weight="700" fill="#065f46">Thread Switch:</tspan> Saves Registers/Stack/PC; keeps shared Heap + TLB!</text>
+                <text x="400" y="186" font-family="system-ui, sans-serif" font-size="7.9" fill="#334155"><tspan font-weight="700" fill="#991b1b">Process Switch:</tspan> Swaps address space &amp; invalidates cached TLB entries.</text>
+                <text x="400" y="205" font-family="system-ui, sans-serif" font-size="7.9" fill="#334155"><tspan font-weight="700" fill="#92400e">Thrashing:</tspan> RAM overcommit forces nonstop swap disk I/O (reduce</text>
+                <text x="400" y="219" font-family="system-ui, sans-serif" font-size="7.9" fill="#334155">working set / cap JVM heap &amp; Node max concurrency cleanly).</text>
+              </svg>
+            </div>
+
+            <h3 id="t11-qa">5. Topic 11 Cross-Questions &amp; Memory Self-Check</h3>
+            <div class="cheat-grid" style="margin-bottom:1.15rem;">
+              <div class="cheat-card">
+                <h4>Must-Say Core CS Distinctions</h4>
+                <ul style="margin:0; padding-left:1.1rem;">
+                  <li>Mutex has strict thread ownership; Semaphore is a non-owned counting signal.</li>
+                  <li>TLS uses Asymmetric crypto ONLY during handshake to negotiate fast Symmetric AES-GCM keys.</li>
+                  <li>TCP balances Receiver Flow Control (<code>rwnd</code>) and Network Congestion Control (<code>cwnd</code>).</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Topic 11 Self-Check Prompts</h4>
+                <ol style="margin:0; padding-left:1.25rem;">
+                  <li>Name all 4 Coffman deadlock conditions and which one sorted lock acquisition breaks.</li>
+                  <li>Why is switching OS processes slower than switching two threads in one process?</li>
+                  <li>Why does TCP keep sockets in <code>TIME_WAIT</code> for <code>2 * MSL</code> after closing?</li>
+                  <li>Trace the 4 hierarchical caches/servers checked during a cold DNS resolution.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 1: Explain the exact difference between a Mutex and a Binary Semaphore &mdash; why can&rsquo;t Thread B unlock Thread A&rsquo;s Mutex?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t11p1">Reveal Answer</button></div>
+              <div class="practice-ans" id="t11p1">
+                A <strong>Mutex</strong> enforces locking ownership: only the thread that acquired it can release it, preventing accidental cross-thread unlocks inside critical sections (plus supporting priority inheritance). A <strong>Semaphore</strong> is a signaling mechanism holding an integer permit count without ownership &mdash; Worker A can decrement (<code>wait()</code>) and Producer Thread B or an ISR can increment (<code>signal()</code>) safely!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 2: Why is TLS asymmetric at handshake time and symmetric afterward, and how does HTTP/3 (QUIC) trim connection latency?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t11p2">Reveal Answer</button></div>
+              <div class="practice-ans" id="t11p2">
+                Asymmetric math (ECDHE + signature verification on X.509 certificates) lets browser and server prove authenticity and derive a shared secret over an untrusted wire without pre-sharing passwords, but asymmetric encryption per packet would crush CPU throughput (~1000x slower than AES). Once agreed, both switch to fast <strong>AES-GCM / ChaCha20 symmetric keys</strong>. HTTP/3 runs <strong>QUIC over UDP</strong>, bundling transport + TLS 1.3 handshake cleanly into fewer RTTs while multiplexing streams independently without TCP Head-of-Line stalls.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 3: What causes Virtual Memory Thrashing on a Linux backend box, and what is the difference between a Page Fault and a Segfault?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t11p3">Reveal Answer</button></div>
+              <div class="practice-ans" id="t11p3">
+                A <strong>Page Fault</strong> occurs when a valid virtual page isn&rsquo;t loaded in RAM yet &mdash; the kernel transparently loads it from swap/file into a physical frame and resumes the instruction (minor vs major disk fault). A <strong>Segfault (<code>SIGSEGV</code>)</strong> happens when touching an unmapped or permission-violating virtual address (e.g., null/read-only write). <strong>Thrashing</strong> occurs when aggregate active working memory exceeds physical RAM frames, causing continuous disk page-ins/page-outs and near-zero useful CPU work!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 4: Walk cleanly from pressing Enter on <code>https://api.example.com/orders</code> in Chrome to pixels appearing on screen.</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t11p4">Reveal Answer</button></div>
+              <div class="practice-ans" id="t11p4">
+                (1) Parse URL &rarr; resolve IP via DNS hierarchy (Browser/OS cache &rarr; Recursive resolver &rarr; Root &rarr; TLD &rarr; Authoritative NS), (2) TCP 3-way handshake (<code>SYN</code>, <code>SYN-ACK</code>, <code>ACK</code>), (3) TLS 1.3 handshake verifying CA certificate chain and deriving AES-GCM key via ECDHE, (4) HTTP GET sent over encrypted socket through Nginx/LB &rarr; Express/FastAPI &rarr; DB/Redis &rarr; HTTP 200 JSON/HTML returned, (5) Browser builds DOM + CSSOM &rarr; Render Tree &rarr; Layout geometry &rarr; Composite Paint on screen!
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
                SELF-TEST QUIZ (GROWS PER TOPIC)
                ============================================================== -->
           <section class="quiz-card" id="quiz-sec">
             <div class="quiz-top">
               <div>
-                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (94 Questions Live &mdash; Topics 1&ndash;10)</h2>
+                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (104 Questions Live &mdash; Topics 1&ndash;11)</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  Tests Topics 1&ndash;10: HTTP/REST, Auth/RBAC, Node/Express, SQL/Indexes, ACID/Sequelize, React, Java/JVM, Patterns/SysDesign, DSA, and Deployment/CI-CD/Git/Linux.
+                  Tests Topics 1&ndash;11: Full-Stack Web, DBs, ACID/ORM, React, Java/JVM, Patterns/SysDesign, DSA, CI/CD/Git/Linux, and Core OS &amp; Networks.
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -3061,10 +3254,10 @@ server {
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:58ch; margin:0 auto 1rem;">
-                Verify mastery across Topics 1&ndash;10: Full-Stack Web, DBs, React, Java, System Design, DSA, and Production CI/CD, Git &amp; Linux.
+                Verify mastery across Topics 1&ndash;11: Full-Stack Web, SQL/ACID, React, Java, System Design, DSA, CI/CD/Linux, and OS &amp; Computer Networks.
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
-                Start Self-Test Quiz (94 Questions)
+                Start Self-Test Quiz (104 Questions)
               </button>
             </div>
 

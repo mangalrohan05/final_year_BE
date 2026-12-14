@@ -1237,6 +1237,137 @@
       ],
       ans: 1,
       exp: "Client bundles run in untrusted browsers — any value in `VITE_*` / `NEXT_PUBLIC_*` is readable by anyone inspecting Network or Sources."
+    },
+    /* --- Topic 11: OS & Computer Networks --- */
+    {
+      type: "mcq",
+      q: "95. [Topic 11] Why is a context switch between two OS Processes significantly heavier than switching two Threads inside the same Process?",
+      hint: "Look at Virtual Address Space separation and the CPU TLB cache.",
+      options: [
+        "Threads cannot use CPU registers",
+        "Threads share the same virtual address space, Heap, code segment, and open File Descriptors; switching Processes swaps address spaces and flushes/invalidates TLB page mappings",
+        "Processes share local call stacks cleanly while Threads isolate Heap",
+        "Threads run strictly at OSI Layer 7"
+      ],
+      ans: 1,
+      exp: "Each Thread holds its own registers, PC, and stack inside the shared process memory map, sparing costly page-table switches and TLB flushes."
+    },
+    {
+      type: "mcq",
+      q: "96. [Topic 11] Which synchronization tool has strict thread ownership (only the locking thread may unlock), and how do you break the 4 Coffman deadlock conditions cleanly in code?",
+      hint: "Separate Mutex vs Counting Semaphore, then look at Circular Wait.",
+      options: [
+        "Semaphore enforces ownership; break Mutual Exclusion by disabling memory",
+        "Mutex enforces ownership for critical sections while Semaphore counts permits for signaling; break Circular Wait reliably by ordering lock acquisitions consistently",
+        "Round Robin scheduling eliminates deadlocks automatically",
+        "TIME_WAIT prevents Thread starvation"
+      ],
+      ans: 1,
+      exp: "Mutexes require the acquiring thread to release them (critical section protection), while ordered resource locking eliminates Circular Wait."
+    },
+    {
+      type: "mcq",
+      q: "97. [Topic 11] What happens in Virtual Memory when a process accesses an unswapped valid page vs. an unmapped null/protected pointer vs. RAM overcommitment?",
+      hint: "Distinguish OS Page Fault recovery, SIGSEGV termination, and Disk Thrashing.",
+      options: [
+        "All three halt the CPU with BIOS panic",
+        "Valid non-resident access raises a recoverable Page Fault (OS loads from disk into RAM frame); illegal address raises Segmentation Fault (SIGSEGV); RAM overcommit causes Thrashing (nonstop swapping)",
+        "TLB miss deletes physical RAM frames",
+        "Thrashing speeds up FIFO page replacement cleanly (Belady improvement)"
+      ],
+      ans: 1,
+      exp: "Page Faults transparently fetch swapped valid pages, illegal accesses raise SIGSEGV, and overcommitted active working sets cause severe disk Thrashing."
+    },
+    {
+      type: "mcq",
+      q: "98. [Topic 11] Why does FIFO page replacement sometimes generate MORE page faults when given MORE physical RAM frames?",
+      hint: "Name the classic OS anomaly solved by stack algorithms like LRU.",
+      options: [
+        "Thrashing Inversion",
+        "Belady's Anomaly (FIFO ignores recency of use; LRU avoids it completely)",
+        "TLB Aliasing",
+        "ARP Spoofing"
+      ],
+      ans: 1,
+      exp: "Belady's Anomaly demonstrates FIFO is non-monotonic under frame increases, whereas stack-property algorithms like LRU never worsen when given more frames."
+    },
+    {
+      type: "mcq",
+      q: "99. [Topic 11] In OS CPU Scheduling, what breaks if you set the Round Robin time quantum `q` extremely small (e.g., 10 microseconds) vs. arbitrarily huge?",
+      hint: "Compare context-switch overhead fraction against FCFS convoy behavior.",
+      options: [
+        "Small q guarantees zero page faults; huge q eliminates I/O",
+        "Tiny q wastes most CPU cycles performing context switches; huge q turns Round Robin into non-preemptive FCFS (causing Convoy Effect)",
+        "Round Robin runs only on single-user DOS",
+        "SJF always causes higher average waiting time than FCFS"
+      ],
+      ans: 1,
+      exp: "An overly tiny quantum stalls useful throughput under context switching, while a huge quantum lets CPU-bound tasks starve interactive ones like FCFS."
+    },
+    {
+      type: "mcq",
+      q: "100. [Topic 11] Compare TCP Flow Control (`rwnd`) vs. TCP Congestion Control (`cwnd`) vs. `TIME_WAIT` on socket close:",
+      hint: "Separate protecting the receiver buffer from protecting intermediate network routers, and 2*MSL packet draining.",
+      options: [
+        "`rwnd` speeds up DNS; `cwnd` encrypts TLS packets",
+        "`rwnd` keeps the sender from overwhelming the receiver's buffer; `cwnd` (Slow Start/AIMD) prevents flooding intermediate network links; `TIME_WAIT` (2*MSL) drains delayed packets & re-acks lost FIN ACKs",
+        "TCP uses UDP handshakes when rwnd hits zero",
+        "TIME_WAIT only applies to HTTP GET requests with status 200"
+      ],
+      ans: 1,
+      exp: "TCP caps in-flight bytes to `min(rwnd, cwnd)` and holds closed active sockets in `TIME_WAIT` cleanly for `2 * MSL` so stray duplicate segments never corrupt fresh sockets."
+    },
+    {
+      type: "mcq",
+      q: "101. [Topic 11] Why do DNS queries, real-time audio/video streams, and HTTP/3 (QUIC) choose UDP over classic TCP?",
+      hint: "Look at connection setup latency and TCP Head-of-Line blocking across streams.",
+      options: [
+        "UDP automatically encrypts payloads with AES-256 without certificates",
+        "UDP skips the 3-way handshake and retransmission stalls (no Head-of-Line blocking), giving ultra-low latency for short queries (DNS), real-time media, or QUIC user-space streams",
+        "TCP cannot run over Ethernet LAN switches",
+        "UDP works strictly on ports below 100"
+      ],
+      ans: 1,
+      exp: "Avoiding mandatory connection handshakes and single-packet stall blocking lets UDP deliver instant short requests or independent QUIC/media streams cleanly."
+    },
+    {
+      type: "mcq",
+      q: "102. [Topic 11] Why does HTTPS/TLS use BOTH asymmetric cryptography (ECDHE/RSA) AND symmetric encryption (AES-GCM) cleanly?",
+      hint: "Balance trust/key-agreement over public networks against high-throughput packet encryption speed.",
+      options: [
+        "AES-GCM cannot run inside Node.js V8",
+        "Asymmetric crypto proves CA identity & derives a shared secret securely over an untrusted network during handshake, then switches to ~1000x faster Symmetric AES-GCM for actual HTTP data",
+        "Symmetric keys verify X.509 browser certificates without a CA",
+        "TLS runs purely inside HTML `<script>` tags"
+      ],
+      ans: 1,
+      exp: "Asymmetric primitives solve key exchange + server authentication cleanly during handshake, while symmetric ciphers encrypt bulk traffic at hardware speed."
+    },
+    {
+      type: "mcq",
+      q: "103. [Topic 11] Arrange the exact order of a cold `https://api.example.com` browser request before pixels appear on screen:",
+      hint: "Resolve IP -> establish reliable socket -> verify cert/encrypt -> send GET -> parse DOM/CSSOM/Paint.",
+      options: [
+        "TCP Handshake -> DNS Lookup -> HTTP GET -> TLS Handshake -> DOM",
+        "DNS Resolution (Browser/OS/Resolver -> Root -> TLD -> Auth) -> TCP 3-Way Handshake -> TLS 1.3 Handshake -> HTTP Request/Response -> DOM + CSSOM -> Layout -> Paint",
+        "TLS Handshake -> ARP -> Browser Paint -> DNS Lookup",
+        "DOM Paint -> HTTP GET -> DNS Lookup -> TCP SYN"
+      ],
+      ans: 1,
+      exp: "Chrome needs the IP first (DNS), then opens the socket (TCP), secures it (TLS), exchanges HTTP bytes, and finally parses DOM/CSSOM to compute Layout and Paint."
+    },
+    {
+      type: "mcq",
+      q: "104. [Topic 11] Match these critical infrastructure protocols and default TCP/UDP ports cleanly: DNS, HTTPS, SSH, MySQL/MariaDB, Postgres, Redis:",
+      hint: "Memorize standard server port numbers used during prod debugging and firewall setup.",
+      options: [
+        "DNS: 22 | HTTPS: 80 | SSH: 443 | MariaDB: 6379",
+        "DNS: 53 | HTTPS: 443 | SSH: 22 | MySQL/MariaDB: 3306 | Postgres: 5432 | Redis: 6379",
+        "DNS: 5432 | HTTPS: 3306 | SSH: 53 | Redis: 25",
+        "HTTPS: 8080 | SSH: 21 | Postgres: 27017 | Redis: 80"
+      ],
+      ans: 1,
+      exp: "22=SSH, 53=DNS, 80=HTTP, 443=HTTPS, 3306=MySQL/MariaDB, 5432=Postgres, 6379=Redis — vital for `ss -tulpn` and firewall rule checks."
     }
   ];
 
