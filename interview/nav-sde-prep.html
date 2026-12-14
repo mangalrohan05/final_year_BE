@@ -94,7 +94,14 @@
         <li><a class="nav-link" href="#t6-hooks" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Hooks Mechanics &amp; Stale Traps</a></li>
         <li><a class="nav-link" href="#t6-perf" style="padding-left:1.1rem; font-size:0.79rem;">&bull; State Architecture &amp; Performance</a></li>
         <li><a class="nav-link" href="#t6-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 6 Q&amp;A &amp; Self-Check</a></li>
-        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (54 Qs)</a></li>
+        <li><a class="nav-link" href="#topic-7">7. Java &amp; OOP, JVM &amp; Threads</a></li>
+        <li><a class="nav-link" href="#t7-oop" style="padding-left:1.1rem; font-size:0.79rem;">&bull; 4 Pillars, Polymorphism &amp; Interfaces</a></li>
+        <li><a class="nav-link" href="#t7-solid" style="padding-left:1.1rem; font-size:0.79rem;">&bull; SOLID, String Pool &amp; Value Passing</a></li>
+        <li><a class="nav-link" href="#t7-collections" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Collections, HashMap &amp; hashCode</a></li>
+        <li><a class="nav-link" href="#t7-jvm" style="padding-left:1.1rem; font-size:0.79rem;">&bull; JVM Heap/Stack, GC &amp; Exceptions</a></li>
+        <li><a class="nav-link" href="#t7-threads" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Multithreading, volatile &amp; Pools</a></li>
+        <li><a class="nav-link" href="#t7-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 7 Q&amp;A &amp; Self-Check</a></li>
+        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (64 Qs)</a></li>
       </ul>
     </aside>
 
@@ -145,7 +152,12 @@
               <a class="jump-chip" href="#t6-render">Fiber &amp; Keys</a>
               <a class="jump-chip" href="#t6-hooks">Hooks &amp; Effects</a>
               <a class="jump-chip" href="#t6-perf">State &amp; Memo</a>
-              <a class="jump-chip" href="#quiz-sec">Quiz (54 Qs)</a>
+              <a class="jump-chip" href="#topic-7">Topic 7: Java &amp; OOP</a>
+              <a class="jump-chip" href="#t7-solid">SOLID &amp; Strings</a>
+              <a class="jump-chip" href="#t7-collections">HashMap &amp; Contracts</a>
+              <a class="jump-chip" href="#t7-jvm">JVM &amp; GC</a>
+              <a class="jump-chip" href="#t7-threads">Threads &amp; volatile</a>
+              <a class="jump-chip" href="#quiz-sec">Quiz (64 Qs)</a>
             </div>
           </div>
 
@@ -161,7 +173,7 @@
             <div style="margin-bottom:0.95rem;">
               <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
                 <span>Roadmap Completion Progress</span>
-                <span id="prepProgressLabel">0 / 6 Topics Mastered</span>
+                <span id="prepProgressLabel">0 / 7 Topics Mastered</span>
               </div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prepProgressBar"></div></div>
             </div>
@@ -180,8 +192,8 @@
                   <tr><td><strong>4</strong></td><td><a class="unit-link" href="#topic-4">Databases &amp; SQL: Schema, Normalization, Indexes &amp; Joins</a></td><td>MariaDB, MySQL, Schema Design</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>5</strong></td><td><a class="unit-link" href="#topic-5">Transactions, ACID, Isolation Levels &amp; ORMs</a></td><td>Sequelize ORM, Migrations, Locks</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>6</strong></td><td><a class="unit-link" href="#topic-6">React: Rendering, Hooks, State &amp; Performance</a></td><td>React.js, Fiber, Rendering</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
-                  <tr><td><strong>7</strong></td><td>Java &amp; OOP: Pillars, SOLID, Collections, JVM &amp; Threads</td><td>Java OOP, Core Collections, GC</td><td><span class="status-chip">Next</span></td></tr>
-                  <tr><td><strong>8</strong></td><td>Design Patterns &amp; System Design Basics</td><td>Singleton, Strategy, Caching, Scaling</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>7</strong></td><td><a class="unit-link" href="#topic-7">Java &amp; OOP: Pillars, SOLID, Collections, JVM &amp; Threads</a></td><td>Java OOP, Core Collections, GC</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
+                  <tr><td><strong>8</strong></td><td>Design Patterns &amp; System Design Basics</td><td>Singleton, Strategy, Caching, Scaling</td><td><span class="status-chip">Next</span></td></tr>
                   <tr><td><strong>9</strong></td><td>DSA: Core Patterns &amp; Complexity</td><td>Sliding Window, Trees, Graphs, DP</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>10</strong></td><td>Deployment, CI/CD, Git &amp; Linux</td><td>Hostinger, Vercel, Render, Git, CLI</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>11</strong></td><td>OS &amp; Computer Networks</td><td>Threads, Deadlocks, Paging, TCP/TLS</td><td><span class="status-chip">Queued</span></td></tr>
@@ -2047,14 +2059,299 @@ export function InventorySearch() {
           </article>
 
           <!-- ==============================================================
+               TOPIC 7: JAVA & OOP — FOUR PILLARS, SOLID, COLLECTIONS, JVM & THREADS
+               ============================================================== -->
+          <article class="topic" id="topic-7">
+            <div class="topic-title">
+              <span>Topic 7: Java &amp; OOP &mdash; Four Pillars, SOLID, Collections, JVM &amp; Multithreading</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="t7" /> Mark Done</label>
+                <span class="unit-badge">OOP &bull; SOLID &bull; HashMap &bull; JVM/GC &bull; Concurrency</span>
+              </div>
+            </div>
+
+            <div class="solved-card" id="t7-oop">
+              <div class="solved-head">
+                <span>1. The Four OOP Pillars, Dispatch Mechanics &amp; Abstract Class vs. Interface</span>
+                <span class="solved-badge">Enterprise Java Core</span>
+              </div>
+              <p style="margin:0 0 0.55rem; font-size:0.93rem;">
+                Enterprise fintech backends rely heavily on Java&rsquo;s strong static typing, clean object modeling, JVM stability, and concurrent runtime. Object-Oriented Programming organizes complex business domains into cohesive objects holding validated invariants rather than brittle global state.
+              </p>
+              <p style="margin:0; font-size:0.91rem; font-weight:700; color:var(--accent);">
+                Interview Line: &ldquo;Prefer Composition (HAS-A injected abstractions) over deep Inheritance chains (IS-A), enforce class invariants through Encapsulation, and program to Interfaces cleanly for SOLID extensibility.&rdquo;
+              </p>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>OOP Pillar / Contrast</th><th>Core Mechanism</th><th>Classic Interview Nuance / Trap</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Encapsulation</strong></td><td>Hide mutable state (<code>private</code> fields); expose invariant-checked behavior (e.g., <code>debit(BigDecimal)</code>)</td><td>For immutable classes: mark class <code>final</code>, fields <code>private final</code>, omit setters, and return defensive copies of mutable lists</td></tr>
+                  <tr><td><strong>Inheritance vs Composition</strong></td><td><code>extends</code> (single class tree, <code>IS-A</code>) vs injecting collaborator objects (<code>HAS-A</code>)</td><td>Java avoids multiple class inheritance (Diamond Problem); composition beats inheritance whenever behavior varies dynamically</td></tr>
+                  <tr><td><strong>Polymorphism (Compile vs Runtime)</strong></td><td><strong>Overloading:</strong> same method name, different params (resolved at compile time). <strong>Overriding:</strong> subclass redefines signature via JVM <em>vtable</em> at runtime</td><td><strong><code>static</code> methods cannot be overridden</strong> &mdash; they are method-hidden and resolve at compile time using the <em>reference</em> variable&rsquo;s declared type!</td></tr>
+                  <tr><td><strong>Abstraction (<code>abstract class</code> vs <code>interface</code>)</strong></td><td><code>abstract class</code> holds constructors &amp; mutable instance fields (partial implementation); <code>interface</code> defines pure capability contracts</td><td>Java 8+ allows <code>default</code>/<code>static</code> methods on interfaces (Java 9+ adds <code>private</code> helpers); multiple interface diamond ambiguity must be explicitly disambiguated (<code>A.super.run()</code>)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="t7-solid">2. SOLID Principles, Java Memory Quirks (<code>==</code>, String Pool, Pass-by-Value)</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Principle</th><th>Definition in One Line</th><th>Fintech / Backend Code Example</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>S &mdash; Single Responsibility</strong></td><td>A class should have only one axis of change</td><td>Keep <code>NavCalculator</code> separate from <code>ReportPdfExporter</code> and <code>TradeRepository</code></td></tr>
+                  <tr><td><strong>O &mdash; Open / Closed</strong></td><td>Open for extension, closed for modifying tested existing code</td><td>Define <code>interface PricingRule</code> and add <code>TaxRule</code> instead of editing giant <code>if/else</code> blocks</td></tr>
+                  <tr><td><strong>L &mdash; Liskov Substitution</strong></td><td>Subtypes must fulfill the base contract without breaking caller assumptions</td><td>Classic trap: <code>Square extends Rectangle</code> violating independent <code>setWidth()</code> expectations</td></tr>
+                  <tr><td><strong>I &mdash; Interface Segregation</strong></td><td>Split bloated fat interfaces into focused, minimal capabilities</td><td>Split <code>Tradeable</code> &amp; <code>Auditable</code> rather than forcing read-only ledgers to stub empty <code>executeTrade()</code></td></tr>
+                  <tr><td><strong>D &mdash; Dependency Inversion</strong></td><td>High-level services depend on interfaces, wired from outside via constructor injection</td><td><code>OrderService(PaymentGateway gw)</code> accepts <code>RazorpayGateway</code> or <code>MockGateway</code> in unit tests</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="calc-grid">
+              <div class="calc-card">
+                <h4>String Pool, Immutability &amp; <code>==</code> vs <code>.equals()</code></h4>
+                <ul style="margin:0.35rem 0 0; padding-left:1.1rem; font-size:0.86rem;">
+                  <li><strong><code>==</code> vs <code>.equals()</code>:</strong> <code>==</code> checks primitive values or <em>memory pointer equality</em>; <code>.equals()</code> checks logical content equality (inherited <code>Object.equals</code> uses <code>==</code> unless overridden!).</li>
+                  <li><strong>String Constant Pool (in Heap):</strong> <code>String a = "NAV"; String b = "NAV";</code> share ONE pooled instance (<code>a == b</code> is <code>true</code>), while <code>new String("NAV")</code> allocates a fresh heap object (<code>a == c</code> is <code>false</code>) &mdash; always compare Strings via <code>Objects.equals(a, b)</code>!</li>
+                  <li><strong>Why Strings Are Immutable:</strong> Enables safe String Pool sharing, caches <code>hashCode</code> for fast <code>HashMap</code> keys, keeps credentials/file paths tamper-proof, and provides automatic thread safety.</li>
+                  <li><strong><code>StringBuilder</code> vs <code>StringBuffer</code>:</strong> Concatenating inside loops with <code>+</code> allocates <code>O(n^2)</code> garbage objects &rarr; use <code>StringBuilder</code> (fast, unsynchronized) or thread-safe legacy <code>StringBuffer</code>.</li>
+                </ul>
+              </div>
+              <div class="calc-card">
+                <h4>Pass-by-Value, <code>final</code>/<code>finally</code> &amp; Money Rule</h4>
+                <ul style="margin:0.35rem 0 0; padding-left:1.1rem; font-size:0.86rem;">
+                  <li><strong>Java Is Strictly Pass-by-Value:</strong> Passing an object passes a copy of its <em>reference pointer</em>. Mutating <code>obj.setQty(5)</code> affects the caller&rsquo;s object, whereas reassigning <code>obj = new Item()</code> inside the callee NEVER rebinds the caller&rsquo;s variable!</li>
+                  <li><strong><code>final</code> vs <code>finally</code> vs <code>finalize</code>:</strong> <code>final</code> locks variable reference / prevents method override / blocks class subclassing; <code>finally</code> executes cleanup after <code>try/catch</code> (prefer <strong><code>try-with-resources</code></strong> implementing <code>AutoCloseable</code>); <code>finalize()</code> is deprecated/unreliable.</li>
+                  <li><strong>Wrapper Caching &amp; Finance Types:</strong> <code>Integer.valueOf</code> caches values <code>[-128, 127]</code> (so <code>127 == 127</code> is <code>true</code> while <code>200 == 200</code> is <code>false</code> for boxed <code>Integer</code>!). Always use <strong><code>BigDecimal</code></strong> (initialized via String constructor <code>new BigDecimal("19.99")</code>) for monetary amounts, never <code>double</code>!</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 id="t7-collections">3. Collections Framework, <code>HashMap</code> Internals &amp; The <code>hashCode</code> Contract</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Structure</th><th>Backing Engine &amp; Time Complexity</th><th>Key Constraints &amp; Thread-Safe Choice</th></tr></thead>
+                <tbody>
+                  <tr><td><strong><code>ArrayList</code> vs <code>LinkedList</code></strong></td><td>Dynamic contiguous array (<code>1.5x</code> grow; <code>O(1)</code> index, <code>O(n)</code> middle shift) vs Doubly Linked List</td><td><code>ArrayList</code> wins nearly always due to CPU L1/L2 cache locality; use <code>ArrayDeque</code> for stack/queue</td></tr>
+                  <tr><td><strong><code>HashMap</code> / <code>LinkedHashMap</code></strong></td><td>Array of buckets (<code>cap 16</code>, load factor <code>0.75</code>); <code>O(1)</code> avg get/put; preserves insertion/LRU order with doubly-linked chain</td><td>Java 8+: long collision chains (&ge; 8 items &amp; cap &ge; 64) <strong>treeify into Red-Black Trees</strong> &rarr; <strong><code>O(log n)</code> worst case</strong>! Allows 1 <code>null</code> key</td></tr>
+                  <tr><td><strong><code>TreeMap</code> / <code>TreeSet</code></strong></td><td>Self-balancing Red-Black Tree; strictly sorted keys/elements in <code>O(log n)</code></td><td>Requires <code>Comparable</code> or <code>Comparator</code>; forbids <code>null</code> keys cleanly</td></tr>
+                  <tr><td><strong><code>ConcurrentHashMap</code></strong></td><td>CAS reads/inserts + per-bucket <code>synchronized</code> bin locks (Java 8+); non-blocking reads</td><td>Replaces legacy whole-table locking <code>Hashtable</code> / <code>Collections.synchronizedMap</code>; forbids <code>null</code> keys &amp; values</td></tr>
+                  <tr><td><strong><code>PriorityQueue</code></strong></td><td>Array-backed Binary Min-Heap; <code>peek()</code> <code>O(1)</code>, <code>offer/poll</code> <code>O(log n)</code></td><td>Pass custom Comparator for Max-Heap / Top-K problems cleanly</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ul>
+              <li><strong>Ironclad <code>equals()</code> &amp; <code>hashCode()</code> Rule:</strong> If <code>a.equals(b)</code> is <code>true</code>, then <code>a.hashCode() == b.hashCode()</code> <strong>MUST</strong> also be <code>true</code> (equal hashcodes may still collide, which is fine). Overriding <code>equals()</code> WITHOUT <code>hashCode()</code> makes equal objects hash to different buckets &rarr; <code>map.get(new Key(1))</code> returns <code>null</code> and <code>HashSet</code> stores silent duplicates! Never mutate key fields while an object sits inside a <code>HashMap</code>.</li>
+              <li><strong><code>Comparable</code> vs <code>Comparator</code>, Streams &amp; <code>Optional</code>:</strong> <code>Comparable&lt;T&gt;</code> defines a class&rsquo;s natural sort order via <code>compareTo</code>; <code>Comparator&lt;T&gt;</code> lets callers pass multiple external orders cleanly (<code>Comparator.comparing(Trade::amount).reversed()</code>). Streams process pipelines lazily (intermediate ops like <code>filter</code>/<code>map</code> run only when a terminal op like <code>toList()</code> executes). Use <code>Optional&lt;T&gt;</code> strictly for nullable method return contracts, not fields/parameters.</li>
+            </ul>
+
+            <h3 id="t7-jvm">4. JVM Memory Architecture, Generational GC &amp; Exception Hierarchy</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 245" width="760" height="245" role="img" aria-label="JVM Memory Layout showing Thread Stacks vs Shared Generational Heap and Metaspace alongside Java Thread Lifecycle states">
+                <rect x="0" y="0" width="760" height="245" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="380" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.3" font-weight="800" fill="#0f172a">JVM MEMORY MODEL (THREAD STACKS VS SHARED HEAP/METASPACE) &amp; THREAD LIFECYCLE</text>
+
+                <!-- Left Panel: JVM Memory -->
+                <rect x="14" y="36" width="388" height="196" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="208" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8">JVM RUNTIME MEMORY ARCHITECTURE</text>
+
+                <!-- Thread Stacks -->
+                <rect x="24" y="64" width="138" height="96" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.1" />
+                <text x="93" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#1e3a8a">Per-Thread Stack &amp; PC</text>
+                <text x="93" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.7" fill="#334155">Isolated per thread (LIFO)</text>
+                <rect x="32" y="102" width="122" height="22" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="1" />
+                <text x="93" y="116" text-anchor="middle" font-family="monospace" font-size="7.6" fill="#1e40af">Frame: int qty, ref -&gt;</text>
+                <rect x="32" y="129" width="122" height="22" rx="4" fill="#ffffff" stroke="#93c5fd" stroke-width="1" />
+                <text x="93" y="143" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#1e40af">StackOverflowError if deep</text>
+
+                <!-- Shared Heap -->
+                <rect x="176" y="64" width="216" height="114" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.1" />
+                <text x="284" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#065f46">Shared Heap (All Objects + GC)</text>
+                <rect x="184" y="88" width="108" height="44" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1" />
+                <text x="238" y="103" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.8" font-weight="700" fill="#166534">Young Gen (Minor GC)</text>
+                <text x="238" y="116" text-anchor="middle" font-family="monospace" font-size="7.2" fill="#15803d">Eden | S0 | S1</text>
+                <rect x="298" y="88" width="86" height="44" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
+                <text x="341" y="103" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.8" font-weight="700" fill="#92400e">Old / Tenured</text>
+                <text x="341" y="116" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.1" fill="#78350f">Aged / Full GC</text>
+                <rect x="184" y="138" width="200" height="32" rx="4" fill="#ffffff" stroke="#10b981" stroke-width="1" />
+                <text x="284" y="152" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.7" font-weight="700" fill="#065f46">String Constant Pool + Arrays</text>
+                <text x="284" y="164" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.2" fill="#047857">OutOfMemoryError: Java heap space</text>
+
+                <!-- Ref arrow Stack -> Heap -->
+                <path d="M 154 113 L 182 113" stroke="#2563eb" stroke-width="1.6" />
+                <polygon points="182,113 176,109 176,117" fill="#2563eb" />
+
+                <!-- Metaspace Bottom -->
+                <rect x="24" y="186" width="368" height="36" rx="5" fill="#f3e8ff" stroke="#9333ea" stroke-width="1" />
+                <text x="208" y="201" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#6b21a8">Metaspace (Native OS Memory &bull; Java 8+)</text>
+                <text x="208" y="214" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#581c87">Loaded class metadata, method bytecode &amp; runtime constant pool info</text>
+
+                <!-- Right Panel: Thread Lifecycle & Sync -->
+                <rect x="414" y="36" width="332" height="196" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <text x="580" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#b91c1c">JAVA THREAD STATES &amp; CONCURRENCY TOOLS</text>
+
+                <rect x="426" y="66" width="84" height="28" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" />
+                <text x="468" y="84" text-anchor="middle" font-family="monospace" font-size="8.2" font-weight="700" fill="#1e3a8a">NEW</text>
+
+                <line x1="510" y1="80" x2="532" y2="80" stroke="#64748b" stroke-width="1.5" />
+                <polygon points="532,80 526,76 526,84" fill="#64748b" />
+
+                <rect x="534" y="66" width="96" height="28" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.1" />
+                <text x="582" y="84" text-anchor="middle" font-family="monospace" font-size="8.2" font-weight="700" fill="#166534">RUNNABLE</text>
+
+                <line x1="630" y1="80" x2="652" y2="80" stroke="#64748b" stroke-width="1.5" />
+                <polygon points="652,80 646,76 646,84" fill="#64748b" />
+
+                <rect x="654" y="66" width="82" height="28" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1" />
+                <text x="695" y="84" text-anchor="middle" font-family="monospace" font-size="7.9" font-weight="700" fill="#334155">TERMINATED</text>
+
+                <path d="M 582 94 L 582 114" stroke="#d97706" stroke-width="1.5" />
+                <polygon points="582,114 578,108 586,108" fill="#d97706" />
+
+                <rect x="426" y="116" width="310" height="44" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
+                <text x="581" y="131" text-anchor="middle" font-family="monospace" font-size="8" font-weight="800" fill="#92400e">BLOCKED (monitor) | WAITING (wait/join) | TIMED</text>
+                <text x="581" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#78350f">wait() RELEASES lock; Thread.sleep() HOLDS lock! Check in while(!ok)</text>
+                <text x="581" y="155" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#92400e">Notify waiting workers via notifyAll() inside synchronized block</text>
+
+                <rect x="426" y="168" width="310" height="54" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="581" y="183" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.1" font-weight="800" fill="#0f172a">Modern Java Concurrency Checklist:</text>
+                <text x="581" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#334155">volatile = cross-core visibility (NOT count++ atomicity!)</text>
+                <text x="581" y="209" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#334155">AtomicInteger (CAS) | ReentrantLock | ExecutorService | CompletableFuture</text>
+              </svg>
+            </div>
+
+            <ul>
+              <li><strong>JDK vs. JRE vs. JVM &amp; Bytecode Portability:</strong> <code>javac</code> compiles <code>.java</code> to platform-independent <code>.class</code> bytecode; the OS-specific <strong>JVM</strong> classloader loads (Bootstrap &rarr; Platform &rarr; Application delegation) &amp; JIT-compiles hot paths into native machine instructions. JDK = JRE + compiler/debugger tools.</li>
+              <li><strong>Generational Garbage Collection:</strong> Most objects die young. New objects allocate in <strong>Eden</strong> (Young Gen); <strong>Minor GC</strong> copies live survivors cleanly between <code>S0</code>/<code>S1</code> until age threshold promotes them to <strong>Old/Tenured Gen</strong>. Objects are collected once unreachable from <strong>GC Roots</strong> (active stacks, static references, live thread monitors). Stop-The-World pauses occur during Full GC, mitigated by G1GC/ZGC.</li>
+              <li><strong>Exception Hierarchy:</strong> <code>Throwable</code> splits into <strong><code>Error</code></strong> (<code>OutOfMemoryError</code>, <code>StackOverflowError</code> &mdash; unrecoverable JVM faults) and <strong><code>Exception</code></strong>: <em>Checked Exceptions</em> (<code>IOException</code>, <code>SQLException</code> &mdash; compiler forces <code>try/catch</code> or <code>throws</code>) vs <em>Unchecked / <code>RuntimeException</code></em> (<code>NullPointerException</code>, <code>IllegalArgumentException</code> &mdash; domain/bug errors).</li>
+            </ul>
+
+            <h3 id="t7-threads">5. Multithreading, <code>volatile</code> vs. <code>synchronized</code> &amp; Modern Concurrency</h3>
+            <ul>
+              <li><strong>Creating Work Safely:</strong> Prefer implementing <code>Runnable</code> or <code>Callable&lt;V&gt;</code> (returns result + checked exceptions via <code>Future&lt;V&gt;</code>) submitted to a bounded <strong><code>ExecutorService</code></strong> thread pool rather than spawning raw <code>new Thread()</code> per request. Use <strong><code>CompletableFuture</code></strong> for non-blocking async pipelines, and remember Java 21 <strong>Virtual Threads</strong> scale blocking I/O to hundreds of thousands of lightweight tasks!</li>
+              <li><strong><code>volatile</code> vs. <code>Atomic*</code> vs. <code>synchronized</code> / <code>ReentrantLock</code>:</strong> Marking a boolean flag <code>volatile</code> guarantees immediate visibility across CPU caches and forbids reordering &mdash; but <code>volatile int count; count++;</code> is STILL broken (read + increment + write is 3 non-atomic steps)! Use <strong><code>AtomicInteger</code></strong> (lock-free CPU CAS) for single counters or <strong><code>synchronized</code> / <code>ReentrantLock</code></strong> (mutual exclusion + visibility) for multi-field invariants.</li>
+            </ul>
+
+            <div class="code-head">
+              <span>Java Interview Code: Immutable Key Contract + Strategy DIP + Thread-Safe Pool &amp; Try-With-Resources</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code>import java.math.BigDecimal;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+
+// 1. Immutable Key Object honoring equals() &amp; hashCode() contract (Java 17+ record also handles this!)
+public final class AccountKey {
+    private final String tenantId;
+    private final long accountId;
+
+    public AccountKey(String tenantId, long accountId) {
+        this.tenantId = Objects.requireNonNull(tenantId);
+        this.accountId = accountId;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof AccountKey other)) return false;
+        return accountId == other.accountId &amp;&amp; tenantId.equals(other.tenantId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(tenantId, accountId); // Consistent with equals()!
+    }
+}
+
+// 2. SOLID Open/Closed + DIP Strategy with BigDecimal finance precision + Thread-safe counter
+interface FeeRule { BigDecimal computeFee(BigDecimal amount); }
+
+class LedgerService {
+    private final FeeRule feeRule; // Constructor Injection (DIP)
+    private final ConcurrentHashMap&lt;AccountKey, BigDecimal&gt; cache = new ConcurrentHashMap&lt;&gt;();
+    private final AtomicInteger processedCount = new AtomicInteger(0);
+
+    public LedgerService(FeeRule feeRule) { this.feeRule = feeRule; }
+
+    public CompletableFuture&lt;BigDecimal&gt; settleAsync(AccountKey key, BigDecimal amount, ExecutorService pool) {
+        return CompletableFuture.supplyAsync(() -&gt; {
+            BigDecimal net = amount.subtract(feeRule.computeFee(amount));
+            cache.put(key, net);
+            processedCount.incrementAndGet(); // Atomic lock-free CAS!
+            return net;
+        }, pool);
+    }
+}</code></pre>
+            </div>
+
+            <h3 id="t7-qa">6. Topic 7 Cross-Questions &amp; Memory Self-Check</h3>
+            <div class="cheat-grid" style="margin-bottom:1.15rem;">
+              <div class="cheat-card">
+                <h4>Must-Say Java &amp; OOP Distinctions</h4>
+                <ul style="margin:0; padding-left:1.1rem;">
+                  <li>Java is strictly <strong>pass-by-value</strong> (even object pointers are copied values).</li>
+                  <li><code>static</code> methods resolve by reference type at compile time (hiding, not polymorphism).</li>
+                  <li><code>volatile</code> gives visibility, NOT <code>count++</code> atomicity; use <code>AtomicInteger</code> or locks.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Topic 7 Self-Check Prompts</h4>
+                <ol style="margin:0; padding-left:1.25rem;">
+                  <li>Why does <code>new String("A") == "A"</code> evaluate to <code>false</code>?</li>
+                  <li>What happens in a <code>HashMap</code> if you override <code>equals()</code> without <code>hashCode()</code>?</li>
+                  <li>How does Java 8 <code>HashMap</code> prevent <code>O(n)</code> hash-collision attacks?</li>
+                  <li>Contrast <code>Thread.sleep(1000)</code> vs <code>lock.wait(1000)</code> inside a <code>synchronized</code> block.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 1: Predict the output of <code>String s1 = "NAV"; String s2 = new String("NAV"); System.out.println(s1 == s2); System.out.println(s1.equals(s2));</code> &mdash; and why shouldn&rsquo;t you assemble CSV rows in a loop with <code>+=</code>?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t7p1">Reveal Answer</button></div>
+              <div class="practice-ans" id="t7p1">
+                Prints <code>false</code> then <code>true</code>. <code>s1</code> points to the interned literal inside the String Constant Pool, whereas <code>new String("NAV")</code> forces allocation of a separate Heap object (different memory addresses, so <code>==</code> is <code>false</code>), while <code>.equals()</code> compares characters (<code>true</code>). Because <code>String</code> is immutable, looping with <code>row += col</code> allocates a brand-new copied array on every iteration (<code>O(n^2)</code> GC churn) &mdash; use <strong><code>StringBuilder</code></strong> (<code>O(n)</code>) instead.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 2: An engineer puts two identical <code>new AccountKey("t1", 42)</code> objects into a <code>HashSet</code> &mdash; one on insert, one on lookup &mdash; after overriding ONLY <code>equals()</code>. Why does <code>set.contains(new AccountKey("t1", 42))</code> return <code>false</code>?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t7p2">Reveal Answer</button></div>
+              <div class="practice-ans" id="t7p2">
+                <code>HashSet</code> (backed by <code>HashMap</code>) checks <code>hashCode()</code> <strong>first</strong> to pick which bucket to inspect, and only calls <code>equals()</code> if an entry already sits inside that exact bucket! With default <code>Object.hashCode()</code> (derived from memory identity), two distinct instances generate completely different hash buckets, so <code>contains()</code> lands in an empty bucket and never even reaches <code>equals()</code>. Always override both <code>equals()</code> and <code>hashCode()</code> symmetrically (or use Java 17+ <code>record</code>).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 3: Why does marking an integer <code>volatile int hits = 0;</code> fail to fix lost updates across 8 threads running <code>hits++;</code>?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t7p3">Reveal Answer</button></div>
+              <div class="practice-ans" id="t7p3">
+                <code>volatile</code> only guarantees memory visibility across CPU cores and prevents instruction reordering; it never locks compound read-modify-write steps. Thread A and Thread B can both read <code>hits = 5</code> cleanly from main memory at the same instant, compute <code>6</code> locally, and both write <code>6</code> back (losing one increment!). Use <strong><code>AtomicInteger</code></strong> (hardware CAS) or <code>synchronized</code> / <code>ReentrantLock</code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 4: Explain Checked vs. Unchecked exceptions, why <code>try-with-resources</code> beats manual <code>finally</code>, and what makes a heap object eligible for GC.</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t7p4">Reveal Answer</button></div>
+              <div class="practice-ans" id="t7p4">
+                <strong>Checked exceptions</strong> (<code>IOException</code>, <code>SQLException</code>) must be caught or declared in <code>throws</code> at compile time; <strong>Unchecked (<code>RuntimeException</code>)</strong> represent caller/programming bugs (<code>NullPointerException</code>, <code>IllegalArgumentException</code>). <strong><code>try (var conn = ds.getConnection())</code></strong> auto-closes <code>AutoCloseable</code> resources in reverse order without masking primary exceptions inside clunky nested <code>finally</code> cleanups. Objects become GC-eligible once zero reference paths reach them from any <strong>GC Root</strong> (active thread stacks, static fields, JNI locals).
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
                SELF-TEST QUIZ (GROWS PER TOPIC)
                ============================================================== -->
           <section class="quiz-card" id="quiz-sec">
             <div class="quiz-top">
               <div>
-                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (54 Questions Live &mdash; Topics 1&ndash;6)</h2>
+                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (64 Questions Live &mdash; Topics 1&ndash;7)</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  Tests Topics 1&ndash;6: HTTP/REST, JWT/RBAC, Node Event Loop &amp; Express, SQL Schema/Indexes/JOINs, ACID Transactions/Sequelize, and React Fiber/Hooks/State/Performance.
+                  Tests Topics 1&ndash;7: HTTP/REST, JWT/RBAC, Node/Express, SQL/Indexes, ACID/Sequelize, React, and Java OOP/SOLID/Collections/JVM/Concurrency.
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -2064,10 +2361,10 @@ export function InventorySearch() {
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:58ch; margin:0 auto 1rem;">
-                Verify mastery across Topics 1&ndash;6: REST, Auth, Node/Express, SQL &amp; Indexes, ACID &amp; Sequelize, and React Internals.
+                Verify mastery across Topics 1&ndash;7: REST, Auth, Node/Express, SQL, ACID/Sequelize, React, and Java OOP, Collections, JVM &amp; Multithreading.
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
-                Start Self-Test Quiz (54 Questions)
+                Start Self-Test Quiz (64 Questions)
               </button>
             </div>
 

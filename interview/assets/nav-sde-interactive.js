@@ -713,6 +713,137 @@
       ],
       ans: 1,
       exp: "Scoped state, selector-based stores or TanStack Query (avoiding Context re-render storms), route code-splitting, and windowing/virtualization keep both bundle size and frame times tiny."
+    },
+    /* --- Topic 7: Java & OOP, SOLID, Collections, JVM & Multithreading --- */
+    {
+      type: "mcq",
+      q: "55. [Topic 7] Suppose Parent defines `static void greet()` and `void run()`, and Child subclasses Parent overriding `run()` and hiding `greet()`. Calling `Parent p = new Child(); p.greet(); p.run();` invokes:",
+      hint: "Separate compile-time static method binding from runtime dynamic polymorphism (vtable).",
+      options: [
+        "Child.greet() and Child.run()",
+        "Parent.greet() (static methods resolve by compile-time reference type) and Child.run() (instance dispatch resolves at runtime)",
+        "Parent.greet() and Parent.run()",
+        "Compile error because static methods cannot share names across subclasses"
+      ],
+      ans: 1,
+      exp: "Static methods belong to classes and undergo method hiding resolved by reference type at compile time; overridden instance methods use dynamic dispatch based on the actual object."
+    },
+    {
+      type: "mcq",
+      q: "56. [Topic 7] Which SOLID principle directly explains why `OrderService` should accept an injected `PaymentGateway` interface via its constructor instead of calling `new StripeClient()` directly?",
+      hint: "High-level modules should depend on abstractions rather than concrete details.",
+      options: [
+        "Liskov Substitution Principle (LSP) only",
+        "Dependency Inversion Principle (DIP) paired with Open/Closed extensibility",
+        "Java String Pool Interning",
+        "Checked Exception Propagation"
+      ],
+      ans: 1,
+      exp: "Dependency Inversion decouples high-level business logic from concrete vendor classes via constructor-injected interfaces, making mocking and swapping gateways trivial."
+    },
+    {
+      type: "mcq",
+      q: "57. [Topic 7] Given `String a = \"NAV\"; String b = \"NAV\"; String c = new String(\"NAV\");`, what do `a == b` and `a == c` evaluate to, and why should loop concatenation use `StringBuilder`?",
+      hint: "Trace String Constant Pool sharing vs Heap allocation and immutable string copying.",
+      options: [
+        "a == b is false; a == c is true; StringBuilder uses Red-Black Trees",
+        "a == b is true (same String Pool entry), a == c is false (new allocates separate Heap object); `StringBuilder` avoids O(n^2) temporary array copies inside loops",
+        "Both == checks return true automatically",
+        "StringBuilder is only for SQL JDBC statements"
+      ],
+      ans: 1,
+      exp: "String literals share one pooled instance, whereas `new String(...)` forces a distinct heap allocation. Always compare Strings with `.equals()`, and concatenate in loops using `StringBuilder`."
+    },
+    {
+      type: "mcq",
+      q: "58. [Topic 7] Why is Java strictly considered pass-by-value even when mutating an object passed into a method updates the caller's object?",
+      hint: "Differentiate copying the object reference pointer from rebinding the caller's variable itself.",
+      options: [
+        "Primitives pass by value while Objects pass strictly by reference",
+        "Java copies the value of the reference pointer into the parameter; mutating fields through that copy changes the shared heap object, whereas reassigning the parameter never updates the caller's variable",
+        "Java allocates every method parameter inside Metaspace",
+        "Only final parameters pass by value"
+      ],
+      ans: 1,
+      exp: "In Java, references themselves are passed by value (copied pointer). You can mutate the target heap object's state, but reassigning `param = new Obj()` is strictly local."
+    },
+    {
+      type: "mcq",
+      q: "59. [Topic 7] What bug breaks `HashMap` and `HashSet` lookups if a class overrides `equals()` without overriding `hashCode()`?",
+      hint: "Trace the two-step bucket-then-equals lookup contract inside HashMap.",
+      options: [
+        "The JVM throws OutOfMemoryError on insertion",
+        "Two logically equal keys get distinct default memory hashCodes, land in different buckets, and `map.get(equalKey)` returns `null` (and HashSet permits duplicates)",
+        "The HashMap automatically turns into a TreeSet",
+        "equals() stops working on String objects"
+      ],
+      ans: 1,
+      exp: "Equal objects MUST produce identical `hashCode()` values so HashMap inspects the right bucket before testing `equals()`."
+    },
+    {
+      type: "mcq",
+      q: "60. [Topic 7] How does Java 8+ `HashMap` avoid degrading into `O(n)` lookup performance under heavy hash collisions inside a single bucket?",
+      hint: "Recall what structure replaces a long bucket linked list above the threshold.",
+      options: [
+        "It drops colliding entries automatically",
+        "Once a bucket reaches 8 nodes (and map capacity >= 64), it converts the bucket's linked list into a balanced Red-Black Tree for O(log n) lookup",
+        "It spawns a background Thread Pool to scan arrays in parallel",
+        "It disables load factor resizing permanently"
+      ],
+      ans: 1,
+      exp: "Treeification in Java 8 `HashMap` (`TREEIFY_THRESHOLD = 8`) transforms colliding chains into balanced Red-Black Trees, bounding worst-case bucket operations to `O(log n)`."
+    },
+    {
+      type: "mcq",
+      q: "61. [Topic 7] Compare `ArrayList`, `TreeMap`, and `ConcurrentHashMap` when choosing a Java collection cleanly.",
+      hint: "Match index speed/cache locality, sorted key ordering, and thread-safe map concurrency.",
+      options: [
+        "LinkedList beats ArrayList at random access; TreeMap allows null keys and gives O(1)",
+        "ArrayList gives O(1) indexed access with strong cache locality; TreeMap keeps keys sorted in O(log n) (no null key); ConcurrentHashMap uses CAS + per-bucket locking (no null keys/values)",
+        "Hashtable is faster than ConcurrentHashMap because it uses a single global lock",
+        "TreeSet stores key-value pairs faster than HashMap"
+      ],
+      ans: 1,
+      exp: "`ConcurrentHashMap` provides scalable concurrency via CAS and bin-level synchronization; `TreeMap` maintains sorted Red-Black Tree keys in `O(log n)`; `ArrayList` dominates sequential/indexed lists."
+    },
+    {
+      type: "mcq",
+      q: "62. [Topic 7] Inside the JVM memory layout, where do local primitive variables/method frames live vs. object instances (`new Order()`) vs. loaded class metadata?",
+      hint: "Separate thread-private frames, generational shared storage, and native OS Metaspace.",
+      options: [
+        "All objects and local primitives live inside Metaspace",
+        "Local primitives and references live per-thread on the JVM Stack; object instances & String Pool live on the Shared Heap (Young/Old Gen); class metadata lives in native Metaspace",
+        "Young Gen objects allocate on each thread's PC Register",
+        "StackOverflowError happens when Old Gen fills up with large arrays"
+      ],
+      ans: 1,
+      exp: "Stacks are thread-private (frames hold primitives & heap pointers); the Shared Heap stores instances managed by Generational GC; Java 8+ stores class metadata in native Metaspace."
+    },
+    {
+      type: "mcq",
+      q: "63. [Topic 7] Why is `volatile int count = 0; count++;` unsafe for concurrent counters, and how do `Thread.sleep()` and `Object.wait()` behave differently on locks?",
+      hint: "Check visibility vs compound read-modify-write atomicity, plus monitor lock release.",
+      options: [
+        "volatile makes count++ atomic cleanly, while sleep() releases monitor locks",
+        "volatile only guarantees cross-thread memory visibility/ordering (count++ is 3 steps, so use `AtomicInteger` or `synchronized`); `wait()` RELEASES the monitor lock whereas `sleep()` KEEPS holding it",
+        "wait() works outside synchronized blocks without IllegalMonitorStateException",
+        "ReentrantLock creates a brand-new Heap per thread"
+      ],
+      ans: 1,
+      exp: "Use `AtomicInteger` (CAS) or locks for compound updates because `volatile` handles visibility only. Inside `synchronized`, `wait()` releases the lock so other threads can signal `notifyAll()`; `sleep()` holds any acquired lock."
+    },
+    {
+      type: "mcq",
+      q: "64. [Topic 7] Which statement accurately distinguishes Checked Exceptions, Unchecked Exceptions, Errors, and `try-with-resources` in Java?",
+      hint: "Contrast compiler-checked external recovery, RuntimeException bugs, JVM Errors, and AutoCloseable.",
+      options: [
+        "NullPointerException is checked at compile time and forces `throws`",
+        "Checked exceptions (IOException, SQLException) require handling/throws; Unchecked (`RuntimeException` like NPE) represent logic errors; `Error` (OOM) is fatal; `try-with-resources` auto-closes `AutoCloseable` cleanly",
+        "Error subclasses must always be caught with `catch (OutOfMemoryError)` to prevent compilation",
+        "try-with-resources skips closing resources when an exception is thrown"
+      ],
+      ans: 1,
+      exp: "Checked exceptions guard recoverable external I/O faults; RuntimeExceptions reflect code/contract bugs; Errors signal unrecoverable JVM faults; try-with-resources closes `AutoCloseable` safely even on throw."
     }
   ];
 
