@@ -222,8 +222,8 @@
 }
 .st-syl-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.28rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.24rem;
   padding: 0.26rem;
   border-radius: 12px;
   background: var(--subtle, #f1f5f9);
@@ -288,6 +288,7 @@
 .st-syl-dot[data-sub="cc"] { background: #2563eb; }
 .st-syl-dot[data-sub="dsa"] { background: #7c3aed; }
 .st-syl-dot[data-sub="cns"] { background: #059669; }
+.st-syl-dot[data-sub="irbd"] { background: #ea580c; }
 
 .st-syl-toolbar {
   display: flex;

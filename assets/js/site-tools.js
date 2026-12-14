@@ -277,6 +277,7 @@
           '<button type="button" class="btn btn-primary" data-ftab="page">Current Page</button>',
           '<button type="button" class="btn" data-ftab="iot">IoT Equations</button>',
           '<button type="button" class="btn" data-ftab="cns">CNS &amp; Crypto</button>',
+          '<button type="button" class="btn" data-ftab="irbd">IRBD</button>',
           '<button type="button" class="btn" data-ftab="web_sql">Web &amp; SQL</button>',
         '</div>',
         '<div class="st-drawer-body" id="stFormulaBody"></div>',
@@ -361,6 +362,7 @@
             '<button type="button" class="st-syl-tab" role="tab" data-stab="cc"><span class="st-syl-dot" data-sub="cc"></span>Cloud</button>',
             '<button type="button" class="st-syl-tab" role="tab" data-stab="dsa"><span class="st-syl-dot" data-sub="dsa"></span>DSA</button>',
             '<button type="button" class="st-syl-tab" role="tab" data-stab="cns"><span class="st-syl-dot" data-sub="cns"></span>CNS</button>',
+            '<button type="button" class="st-syl-tab" role="tab" data-stab="irbd"><span class="st-syl-dot" data-sub="irbd"></span>IRBD</button>',
           '</div>',
         '</div>',
         '<div class="st-syl-toolbar">',
@@ -419,7 +421,7 @@
 
     function detectPageContext() {
       var p = (window.location.pathname || "").replace(/\\/g, "/");
-      var subMatch = p.match(/\/subjects\/(iot|cc|dsa|cns)\//i);
+      var subMatch = p.match(/\/subjects\/(iot|cc|dsa|cns|irbd)\//i);
       var unitMatch = p.match(/unit-(\d+)\.html/i);
       return {
         sub: subMatch ? subMatch[1].toLowerCase() : "iot",

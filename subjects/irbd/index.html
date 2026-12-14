@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRBD — Information Retrieval and Big Data (IT Branch)</title>
+  <link rel="manifest" href="../../manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg" />
+  <link rel="stylesheet" href="../../assets/css/hub.css" />
+  <link rel="stylesheet" href="../../assets/css/study-tools.css" />
+  <style>
+    :root { --accent: #c2410c; --blue: #1d4ed8; --blue-bg: #eff6ff; --blue-border: #bfdbfe; --green: #047857; --green-bg: #ecfdf5; --green-border: #a7f3d0; --amber: #b45309; --amber-bg: #fffbeb; --amber-border: #fde68a; --hero: linear-gradient(135deg, #0f172a 0%, #7c2d12 56%, #c2410c 100%); }
+    [data-theme="dark"] { --accent: #fb923c; --blue: #60a5fa; --blue-bg: rgba(96, 165, 250, 0.12); --blue-border: rgba(96, 165, 250, 0.35); --green: #34d399; --green-bg: rgba(52, 211, 153, 0.12); --green-border: rgba(52, 211, 153, 0.35); --amber: #fbbf24; --amber-bg: rgba(251, 191, 36, 0.12); --amber-border: rgba(251, 191, 36, 0.35); }
+    .brand-tag { background: var(--hero); color: #fff; border: none; }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: #c2410c; border-color: #c2410c; color: #fff; }
+    .btn-primary:hover { background: #9a3412; border-color: #9a3412; color: #fff; }
+    .btn.is-disabled { opacity: 0.62; cursor: not-allowed; pointer-events: none; }
+    .crumb a { color: var(--blue); }
+    .hero-kicker { color: #fed7aa; }
+    .hero p { color: rgba(248, 250, 252, 0.9); }
+    .card.highlight { border-color: rgba(234, 88, 12, 0.5); }
+    .badge { background: rgba(234, 88, 12, 0.12); color: #ea580c; border-color: rgba(234, 88, 12, 0.35); }
+    [data-theme="dark"] .badge { color: #fdba74; border-color: rgba(251, 146, 60, 0.35); }
+    .pill { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .pill.is-queued { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+    @media (max-width: 720px) {
+      .topbar { padding: 0 0.75rem; gap: 0.45rem; }
+      .brand > span:not(.brand-tag) { display: none; }
+      .top-actions { display: flex; align-items: center; gap: 0.35rem; overflow-x: auto; scrollbar-width: none; }
+      .top-actions .btn { padding: 0.32rem 0.52rem; font-size: 0.76rem; white-space: nowrap; flex-shrink: 0; }
+    }
+  </style>
+  <script src="../../assets/js/page-shell.js"></script>
+</head>
+<body data-theme-default="dark">
+  <header class="topbar">
+    <a class="brand" href="../../index.html">
+      <span class="brand-tag">IRBD</span>
+      <span>Information Retrieval &amp; Big Data</span>
+    </a>
+    <div class="top-actions" style="display:flex; gap:0.5rem;">
+      <a class="btn" id="backBranchBtn" href="../../index.html#branch/it">&larr; All Subjects</a>
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="crumb">
+      <a href="../../index.html">Home (Branches)</a>
+      <span>&rsaquo;</span>
+      <a id="branchLink" href="../../index.html#branch/it">IT (Information Technology)</a>
+      <span>&rsaquo;</span>
+      <strong style="color:var(--text);">IRBD Subject Overview</strong>
+    </div>
+
+    <section class="hero">
+      <span class="hero-kicker">B.E. IT BRANCH &bull; INFORMATION RETRIEVAL AND BIG DATA (UNIT 1 LIVE)</span>
+      <h1>Information Retrieval &amp; Big Data (IRBD)</h1>
+      <p>Comprehensive, beginner-friendly exam notes built unit-by-unit from the official 5-unit syllabus&mdash;covering search engines, formal IR models, vector spaces, Hadoop/HDFS, MapReduce/YARN, and Spark/Kafka streaming.</p>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <a class="btn btn-primary" href="unit-1.html?branch=it">Study Unit 1: IR Models &amp; Retrieval Process &rarr;</a>
+        <a class="btn" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.4);" href="syllabus.html?branch=it">Official Syllabus (Verbatim U1&ndash;U5)</a>
+        <a class="btn" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.35);" href="unit-1.html?branch=it#part-9">Unit 1 Quiz (33 Qs)</a>
+      </div>
+    </section>
+
+    <div class="grid" id="unitsGrid"></div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var UNITS = [
+        {
+          code: "SYLLABUS",
+          pill: "Official \u2022 Units 1\u20135 Verbatim",
+          queued: false,
+          title: "Complete Official Syllabus (Word-for-Word)",
+          desc: "Exact word-for-word 5-unit syllabus for Information Retrieval and Big Data (IT Branch), with copy-ready verbatim transcript, unit revision checkboxes, and study links.",
+          file: "syllabus.html?branch=it",
+          highlight: false
+        },
+        {
+          code: "UNIT 1",
+          pill: "Live \u2022 10 Parts + 33-Q Quiz",
+          queued: false,
+          title: "IR Fundamentals, Document Views, Formal IR Models & UI Visualization",
+          desc: "Learn Information vs. Data Retrieval, logical document views (tokenization, stopwords, stemming), offline/online retrieval pipelines, Boolean, Vector Space (TF-IDF & Cosine) & Probabilistic models, evaluation metrics, and Berrypicking / UI visualizations.",
+          file: "unit-1.html?branch=it",
+          highlight: true
+        },
+        {
+          code: "UNIT 2",
+          pill: "Next Up \u2022 Planned",
+          queued: true,
+          title: "Introduction to Big Data & Data Pipelines",
+          desc: "Traits of Big Data (Volume, Velocity, Variety, Veracity, Value), need and importance, challenges of conventional RDBMS systems, drivers of Big Data, and Data Pipelines.",
+          file: null,
+          highlight: false
+        },
+        {
+          code: "UNIT 3",
+          pill: "Planned \u2022 Unit 3",
+          queued: true,
+          title: "Big Data Storage: Apache Hadoop, HDFS, Flume & Sqoop",
+          desc: "Hadoop history, HDFS architecture & goals, NameNode vs. DataNode, HDFS Federation, read/write data flow, data ingest via Flume & Sqoop, and Hadoop Archives (HAR).",
+          file: null,
+          highlight: false
+        },
+        {
+          code: "UNIT 4",
+          pill: "Planned \u2022 Unit 4",
+          queued: true,
+          title: "Hadoop Ecosystem: MapReduce, YARN, Hive, Pig, HBase, ZooKeeper & Cassandra",
+          desc: "MapReduce architecture & design patterns, scheduling, failures & formats, YARN ResourceManager, NodeManager, ApplicationMaster, Containers, plus Hive, Pig, HBase, ZooKeeper & Cassandra.",
+          file: null,
+          highlight: false
+        },
+        {
+          code: "UNIT 5",
+          pill: "Planned \u2022 Unit 5",
+          queued: true,
+          title: "Big Data Processing: Streams, Apache Spark, Kafka & SparkML",
+          desc: "Stream data model, stream computing & filtering (Bloom filters, Flajolet-Martin, DGIM), Apache Spark architecture, Apache Kafka vs. Spark, and SparkML overview.",
+          file: null,
+          highlight: false
+        }
+      ];
+
+      var grid = document.getElementById("unitsGrid");
+      UNITS.forEach(function (u) {
+        var card = document.createElement("div");
+        card.className = "card" + (u.highlight ? " highlight" : "");
+        var actionHtml = u.file
+          ? '<a class="btn ' + (u.highlight ? 'btn-primary' : '') + '" href="' + u.file + '">Study ' + u.code + ' \u2192</a>'
+          : '<span class="btn is-disabled" aria-disabled="true">Upcoming (' + u.code + ')</span>';
+        card.innerHTML =
+          '<div>' +
+            '<div class="card-top">' +
+              '<span class="badge">' + u.code + '</span>' +
+              '<span class="pill' + (u.queued ? ' is-queued' : '') + '">' + u.pill + '</span>' +
+            '</div>' +
+            '<h2>' + u.title + '</h2>' +
+            '<p>' + u.desc + '</p>' +
+          '</div>' +
+          '<div>' + actionHtml + '</div>';
+        grid.appendChild(card);
+      });
+    })();
+  </script>
+  <script defer src="../../assets/data/search-index.js"></script>
+  <script src="../../assets/data/formula-sheets.js"></script>
+  <script src="../../assets/data/syllabus-data.js"></script>
+  <script src="../../assets/js/site-tools.js"></script>
+  <script src="../../assets/js/annotate.js"></script>
+</body>
+</html>

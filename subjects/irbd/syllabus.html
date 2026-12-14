@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRBD Official Syllabus (Units 1 to 5 Verbatim) — Information Retrieval and Big Data</title>
+  <link rel="manifest" href="../../manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg" />
+  <link rel="stylesheet" href="../../assets/css/study-dsa.css" />
+  <link rel="stylesheet" href="../../assets/css/study-tools.css" />
+  <style>
+    :root { --sidebar-w: 288px; --accent: var(--blue); --hero: linear-gradient(135deg, #0f172a 0%, #7c2d12 56%, #c2410c 100%); }
+    [data-theme="dark"] { --hero: linear-gradient(135deg, #020617 0%, #6c240e 55%, #9a3412 100%); }
+    .container { max-width: 900px; }
+    html.sidebar-collapsed .container, body.sidebar-collapsed .container { max-width: 1060px; }
+    .unit-badge {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.16rem 0.54rem;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+    }
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .done-toggle input { accent-color: var(--blue); width: 15px; height: 15px; cursor: pointer; }
+    .progress-bar-wrap {
+      margin-top: 0.45rem;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--blue);
+      transition: width 0.25s ease;
+    }
+    .unit-link {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .unit-link:hover { text-decoration: underline; }
+    .syllabus-verbatim {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: var(--text);
+    }
+    .syllabus-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+    .btn.is-disabled { opacity: 0.62; cursor: not-allowed; pointer-events: none; }
+    @media print {
+      .code-head button { display: none !important; }
+      .topic { break-inside: avoid; }
+    }
+  </style>
+  <script src="../../assets/js/page-shell.js"></script>
+</head>
+<body data-theme-default="dark" data-sidebar-legacy-key="irbd_syl_sidebar" data-menu-mobile-open="&#10005; Close" data-menu-mobile-closed="&#9776; Syllabus" data-progress-key="irbd_syl_done" data-check-sel=".topic-check" data-check-attr="topic" data-progress-bar="unitProgressBar" data-progress-label="unitProgressLabel" data-progress-suffix="Units Reviewed">
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.55rem;">
+      <button class="btn" id="menuBtn" type="button" aria-label="Toggle navigation side panel" aria-expanded="true">&#9776; Hide Panel</button>
+      <a href="../../index.html#branch/it" class="btn">&larr; Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">IRBD</span>
+        <span>IRBD Official Syllabus</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" onclick="window.print()" type="button">Print / PDF</button>
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="IRBD Syllabus Navigation">
+      <div class="nav-group-title">Verbatim Syllabus (U1&ndash;U5)</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#syl-overview">Overview &amp; Progress</a></li>
+        <li><a class="nav-link" href="#syl-u1">Unit 1 (U1) &mdash; Live</a></li>
+        <li><a class="nav-link" href="#syl-u2">Unit 2 (U2)</a></li>
+        <li><a class="nav-link" href="#syl-u3">Unit 3 (U3)</a></li>
+        <li><a class="nav-link" href="#syl-u4">Unit 4 (U4)</a></li>
+        <li><a class="nav-link" href="#syl-u5">Unit 5 (U5)</a></li>
+        <li><a class="nav-link nav-link-unit" href="#syl-raw">Full Verbatim Copy Block</a></li>
+      </ul>
+
+      <div class="nav-group-title">Switch IRBD Pages</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html?branch=it">Subject Hub (Overview)</a></li>
+        <li><a class="nav-link" href="unit-1.html?branch=it">Unit 1 Full Chapter</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>&rsaquo;</span>
+            <a href="../../index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>&rsaquo;</span>
+            <a href="index.html?branch=it" style="color:var(--blue); text-decoration:none; font-weight:600;">IRBD</a>
+            <span>&rsaquo;</span>
+            <strong style="color:var(--text);">Syllabus</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn btn-primary" href="syllabus.html?branch=it">Syllabus</a>
+            <a class="btn" href="unit-1.html?branch=it">U1: IR Basics</a>
+            <span class="btn is-disabled" aria-disabled="true" title="Queued Next">U2</span>
+            <span class="btn is-disabled" aria-disabled="true" title="Queued">U3</span>
+            <span class="btn is-disabled" aria-disabled="true" title="Queued">U4</span>
+            <span class="btn is-disabled" aria-disabled="true" title="Queued">U5</span>
+            <a class="btn" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="irbd-syllabus">
+          <div class="unit-super-heading">
+            <span class="unit-label">INFORMATION RETRIEVAL &amp; BIG DATA (IT) &bull; COMPLETE VERBATIM SYLLABUS (UNITS 1&ndash;5)</span>
+            <h1>Information Retrieval &amp; Big Data (IRBD) &mdash; Complete Official Syllabus</h1>
+            <p>
+              Exact word-for-word 5-unit university syllabus for Information Retrieval and Big Data under IT, with progress checkboxes, copy-ready raw transcript, live chapter links, and screen annotation (<code>Alt + A</code>).
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#syl-u1">Unit 1</a>
+              <a class="jump-chip" href="#syl-u2">Unit 2</a>
+              <a class="jump-chip" href="#syl-u3">Unit 3</a>
+              <a class="jump-chip" href="#syl-u4">Unit 4</a>
+              <a class="jump-chip" href="#syl-u5">Unit 5</a>
+              <a class="jump-chip" href="#syl-raw">Verbatim Block</a>
+            </div>
+          </div>
+
+          <article class="topic" id="syl-overview">
+            <div class="topic-title">
+              <span>Syllabus Checklist &amp; Completion Tracker</span>
+              <div class="title-meta"><span class="unit-badge">5 Units (Verbatim)</span></div>
+            </div>
+            <p style="margin-bottom:0.65rem; color:var(--text-soft);">
+              Every unit box below reproduces the official syllabus word-for-word without edits or omissions. Check off units as you cover them, or press <code>Alt + A</code> to annotate or cross out topics directly on screen.
+            </p>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <strong style="font-size:0.9rem;">Syllabus Revision Progress</strong>
+              <span id="unitProgressLabel" style="font-family:var(--mono); font-size:0.84rem; color:var(--blue); font-weight:700;">0 / 5 Units Reviewed</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" id="unitProgressBar"></div>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-u1">
+            <div class="topic-title">
+              <span>Unit 1</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="irbd-syl-u1" /> Done</label>
+              </div>
+            </div>
+            <div class="syllabus-verbatim">
+              1. Introduction, Information retrieval V/S Data Retrieval, logical view of documents, retrieval process. Basic models for IR and their formal characterization. User interfaces and visualizations, Information access process.
+            </div>
+            <div class="syllabus-meta-row">
+              <a class="btn btn-primary" href="unit-1.html?branch=it">Study Unit 1 Full Chapter &rarr;</a>
+              <a class="unit-link" href="unit-1.html?branch=it#part-9">Jump to Unit 1 Quiz (33 Qs) &rarr;</a>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-u2">
+            <div class="topic-title">
+              <span>Unit 2</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="irbd-syl-u2" /> Done</label>
+              </div>
+            </div>
+            <div class="syllabus-verbatim">
+              2. Introduction to Big Data &ndash; Traits of Big Data. Need and importance of Big Data. Challenges of Conventional Systems. Drivers of Big Data. Introduction to Data Pipelines.
+            </div>
+            <div class="syllabus-meta-row">
+              <span class="unit-badge">Queued Next &bull; Unit-by-Unit Build</span>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-u3">
+            <div class="topic-title">
+              <span>Unit 3</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="irbd-syl-u3" /> Done</label>
+              </div>
+            </div>
+            <div class="syllabus-verbatim">
+              3. Big Data Storage &ndash; Introduction to Apache Hadoop, History of Hadoop. Hadoop Distributed File System (HDFS), Architecture and Goals. Namenodes and Datanodes. Federation. Storing and Retrieving Data. Hadoop Data flow, Data Ingest with Flume and Sqoop. Hadoop Archives.
+            </div>
+            <div class="syllabus-meta-row">
+              <span class="unit-badge">Upcoming &bull; Unit 3</span>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-u4">
+            <div class="topic-title">
+              <span>Unit 4</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="irbd-syl-u4" /> Done</label>
+              </div>
+            </div>
+            <div class="syllabus-verbatim">
+              4. Hadoop Ecosystem: MapReduce &ndash; Architecture, Goals &amp; Features. MapReduce Jobs &amp; Design Patterns. Job Scheduling and Failures, Task Execution, Types and Formats. Introduction to YARN &ndash; ResourceManager, NodeManager, ApplicationMaster, Containers. Overview of Hive, Pig, HBase, ZooKeeper and Cassandra.
+            </div>
+            <div class="syllabus-meta-row">
+              <span class="unit-badge">Upcoming &bull; Unit 4</span>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-u5">
+            <div class="topic-title">
+              <span>Unit 5</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="topic-check" data-topic="irbd-syl-u5" /> Done</label>
+              </div>
+            </div>
+            <div class="syllabus-verbatim">
+              5. Big Data Processing &ndash; Stream Data Model and Architecture, Stream Computing, Filtering Streams. Introduction to Apache Spark: Architecture &amp; Applications. Introduction to Apache Kafka, Spark vs Kafka, Architecture &amp; Applications. Overview of SparkML.
+            </div>
+            <div class="syllabus-meta-row">
+              <span class="unit-badge">Upcoming &bull; Unit 5</span>
+            </div>
+          </article>
+
+          <article class="topic" id="syl-raw">
+            <div class="topic-title">
+              <span>Complete Raw Verbatim Transcript (Copy-Ready)</span>
+              <div class="title-meta"><span class="unit-badge">Word-for-Word Original</span></div>
+            </div>
+            <div class="code-wrap">
+              <div class="code-head">
+                <span>irbd-syllabus-verbatim.txt</span>
+                <button type="button" class="btn" data-copy-code="rawSyllabusText" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Exact Syllabus</button>
+              </div>
+              <pre id="rawSyllabusText" style="white-space:pre-wrap; word-break:break-word;">1. Introduction, Information retrieval V/S Data Retrieval, logical view of documents, retrieval process. Basic models for IR and their formal characterization. User interfaces and visualizations, Information access process.
+
+2. Introduction to Big Data &ndash; Traits of Big Data. Need and importance of Big Data. Challenges of Conventional Systems. Drivers of Big Data. Introduction to Data Pipelines.
+
+3. Big Data Storage &ndash; Introduction to Apache Hadoop, History of Hadoop. Hadoop Distributed File System (HDFS), Architecture and Goals. Namenodes and Datanodes. Federation. Storing and Retrieving Data. Hadoop Data flow, Data Ingest with Flume and Sqoop. Hadoop Archives.
+
+4. Hadoop Ecosystem: MapReduce &ndash; Architecture, Goals &amp; Features. MapReduce Jobs &amp; Design Patterns. Job Scheduling and Failures, Task Execution, Types and Formats. Introduction to YARN &ndash; ResourceManager, NodeManager, ApplicationMaster, Containers. Overview of Hive, Pig, HBase, ZooKeeper and Cassandra.
+
+5. Big Data Processing &ndash; Stream Data Model and Architecture, Stream Computing, Filtering Streams. Introduction to Apache Spark: Architecture &amp; Applications. Introduction to Apache Kafka, Spark vs Kafka, Architecture &amp; Applications. Overview of SparkML.</pre>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
+  <script src="../../assets/js/unit-quiz.js"></script>
+  <script src="assets/syllabus-interactive.js"></script>
+  <script defer src="../../assets/data/search-index.js"></script>
+  <script src="../../assets/data/formula-sheets.js"></script>
+  <script src="../../assets/data/syllabus-data.js"></script>
+  <script src="../../assets/js/site-tools.js"></script>
+  <script src="../../assets/js/annotate.js"></script>
+</body>
+</html>

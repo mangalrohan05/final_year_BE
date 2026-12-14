@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRBD Unit 1 — Introduction, IR vs Data Retrieval, Logical View, Retrieval Models &amp; UI Visualization</title>
+  <link rel="manifest" href="../../manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg" />
+  <link rel="stylesheet" href="../../assets/css/study-dsa.css" />
+  <link rel="stylesheet" href="../../assets/css/study-tools.css" />
+  <style>
+    :root { --accent: #c2410c; --hero: linear-gradient(135deg, #0f172a 0%, #7c2d12 56%, #c2410c 100%); }
+    [data-theme="dark"] { --accent: #fb923c; --hero: linear-gradient(135deg, #020617 0%, #6c240e 55%, #9a3412 100%); }
+    .brand-tag { background: var(--hero); color: #fff; border: none; }
+    .btn.is-disabled { opacity: 0.6; cursor: not-allowed; pointer-events: none; }
+  </style>
+  <script src="../../assets/js/page-shell.js"></script>
+</head>
+<body data-theme-default="dark" data-sidebar-legacy-key="irbd_u1_sidebar">
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">&#9776; Parts</button>
+      <a href="../../index.html#branch/it" class="btn">&larr; Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">IRBD</span>
+        <span>Information Retrieval &amp; Big Data (IT)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 1 Table of Contents">
+      <div class="nav-group-title">Unit 1 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 1 Overview &amp; Roadmap</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: Intro &amp; IR vs. Data Retrieval</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: Logical View of Documents</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: Retrieval Process &amp; Inverted Index</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: Formal IR Models (Boolean, VSM, Prob)</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: UI, Visualizations &amp; Info Access</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: Verified Python Code &amp; Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Guided Practice Problems (5)</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: 10-Mark Exam Bank (14 Qs)</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: Unit 1 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>&rsaquo;</span>
+            <a href="../../index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>&rsaquo;</span>
+            <a href="index.html?branch=it" style="color:var(--blue); text-decoration:none; font-weight:600;">IRBD</a>
+            <span>&rsaquo;</span>
+            <strong style="color:var(--text);">Unit 1</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" href="syllabus.html?branch=it">Syllabus</a>
+            <a class="btn btn-primary" href="unit-1.html?branch=it">U1: IR Basics &amp; Models</a>
+            <span class="btn is-disabled" aria-disabled="true" title="Next unit coming soon">U2: Big Data</span>
+            <span class="btn is-disabled" aria-disabled="true" title="Planned">U3: Hadoop/HDFS</span>
+            <span class="btn is-disabled" aria-disabled="true" title="Planned">U4: MapReduce/YARN</span>
+            <span class="btn is-disabled" aria-disabled="true" title="Planned">U5: Spark/Kafka</span>
+            <a class="btn" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="unit-1">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 1 &bull; INFORMATION RETRIEVAL FOUNDATIONS, MODELS &amp; INTERFACES</span>
+            <h1>IR vs. Data Retrieval, Logical Views, Formal Models &amp; Information Access</h1>
+            <p>
+              <strong>Unit 1 Syllabus (Verbatim):</strong> 1. Introduction, Information retrieval V/S Data Retrieval, logical view of documents, retrieval process. Basic models for IR and their formal characterization. User interfaces and visualizations, Information access process.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-1">P1: IR vs DR</a>
+              <a class="jump-chip" href="#part-2">P2: Logical View</a>
+              <a class="jump-chip" href="#part-3">P3: Retrieval Process</a>
+              <a class="jump-chip" href="#part-4">P4: IR Models</a>
+              <a class="jump-chip" href="#part-5">P5: UI &amp; Berrypicking</a>
+              <a class="jump-chip" href="#part-6">P6: Code &amp; Sheet</a>
+              <a class="jump-chip" href="#part-7">P7: Practice</a>
+              <a class="jump-chip" href="#part-8">P8: 10M Bank</a>
+              <a class="jump-chip" href="#part-9">P9: 33-Q Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit Overview, Syllabus Mapping &amp; Mathematical Notation</span>
+              <div class="title-meta">
+                <span class="marks-note">Search Engine Foundations</span>
+              </div>
+            </div>
+
+            <div class="callout simple-box">
+              <span class="callout-head">How This Unit Connects Together (Simple Story)</span>
+              Every time you type a vague search like <em>&ldquo;best way to fix slow SQL query&rdquo;</em> into Google, no database table matches those exact words cleanly. <strong>Information Retrieval (IR)</strong> bridges messy human language and useful ranked results: first we simplify raw documents into clean keywords (<strong>Logical View</strong>), store them inside a fast back-of-the-book lookup table called an <strong>Inverted Index</strong> inside the two-stage <strong>Retrieval Process</strong>, score every candidate using mathematical rules (<strong>Boolean, Vector Space, and Probabilistic Models</strong>), and display snippets, facets, and visual cues so users refine their hunt through the iterative <strong>Information Access Process</strong>.
+            </div>
+
+            <h3>Syllabus-to-Part Mapping &amp; Teaching Order</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Topic &amp; Intuition</th><th>Verbatim Syllabus Phrase</th><th>Examples / Marks</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 1</strong></td><td>What IR solves, Vocabulary Mismatch, 10-point IR vs. DR contrast &amp; Precision/Recall/F1/MAP</td><td>Introduction, Information retrieval V/S Data Retrieval</td><td><code>E1.1</code> &bull; 10M Fav</td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Preprocessing spectrum: Lexing, Case-folding, Stopwords, Porter Stemming vs. Lemmatization, Zipf &amp; Heaps laws</td><td>logical view of documents</td><td><code>E2.1</code> &bull; 5M/10M</td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>Offline Indexing + Online Querying + Relevance Feedback; Positional Inverted Index &amp; Merge Intersect</td><td>retrieval process</td><td><code>E3.1</code> + <strong>Fig 3.1</strong></td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Quadruple <code>[D, Q, F, R(q_i, d_j)]</code>, Boolean Model, Vector Space (TF-IDF + Cosine), Probabilistic (BIM + BM25)</td><td>Basic models for IR and their formal characterization</td><td><code>E4.1</code>, <code>E4.2</code> &bull; 10M</td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>Iterative Information Access, Bates Berrypicking, Facets, KWIC, TileBars, Scatter/Gather &amp; Rocchio Feedback</td><td>User interfaces and visualizations, Information access process</td><td><strong>Fig 5.1</strong></td></tr>
+                  <tr><td><strong>Parts 6&ndash;9</strong></td><td>Verified Python IR Engine, Cheat Sheet, 5 Guided Practice Numericals, 14 Exam Scaffolds &amp; 33-Q Quiz</td><td>Complete Exam Readiness</td><td><code>P1&ndash;P5</code>, <code>Q1&ndash;Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout remember-box">
+              <span class="callout-head">Standard IR Symbols Used Throughout Unit 1</span>
+              <span class="step-line">&bull; <strong><code>N</code></strong> = Total number of documents in collection <code>D = {d<sub>1</sub>, d<sub>2</sub>, &hellip;, d<sub>N</sub>}</code>.</span>
+              <span class="step-line">&bull; <strong><code>k<sub>i</sub></code></strong> = An index term (normalized keyword); vocabulary <code>V</code> has size <code>t = |V|</code> unique terms.</span>
+              <span class="step-line">&bull; <strong><code>tf<sub>i,j</sub></code></strong> = Term Frequency: how many times term <code>k<sub>i</sub></code> appears inside document <code>d<sub>j</sub></code>.</span>
+              <span class="step-line">&bull; <strong><code>df<sub>i</sub></code></strong> = Document Frequency: number of documents across collection <code>D</code> that contain term <code>k<sub>i</sub></code> at least once.</span>
+              <span class="step-line">&bull; <strong><code>idf<sub>i</sub></code></strong> = Inverse Document Frequency = <code>log<sub>10</sub>(N / df<sub>i</sub>)</code> (penalizes common words like &ldquo;the&rdquo;, boosts rare words).</span>
+              <span class="step-line">&bull; <strong><code>R(q, d<sub>j</sub>)</code></strong> = Similarity/Ranking score function ordering documents for query <code>q</code>.</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: INTRODUCTION & IR VS DATA RETRIEVAL
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: Introduction to IR &amp; Information Retrieval vs. Data Retrieval</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Intro &amp; IR V/S DR</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Librarian vs. ATM Lookup Analogy</span>
+              Imagine asking an ATM: <em>&ldquo;Give me the balance of Account #88412.&rdquo;</em> There is only ONE exact truth&mdash;wrong by 1 digit and it fails completely. That is <strong>Data Retrieval (DR)</strong> (like SQL databases). Now imagine asking a helpful librarian: <em>&ldquo;I need easy books explaining big data storage.&rdquo;</em> The librarian cannot verify one &ldquo;exact&rdquo; answer; instead they scan unstructured text, deal with messy synonyms (<em>&ldquo;HDFS&rdquo;, &ldquo;distributed filesystem&rdquo;</em>), and hand you a <strong>ranked pile of best matches</strong>. That is <strong>Information Retrieval (IR)</strong>!
+            </div>
+
+            <h3>2. Formal Definitions &amp; Why IR Is Hard</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definitions (Salton / Baeza-Yates)</span>
+              <span class="step-line">&bull; <strong>Information Retrieval (IR):</strong> Finding unstructured material (usually text documents, web pages, emails, code, or multimedia) from within large collections that satisfies a user&rsquo;s <strong>information need</strong>, typically ranked by predicted relevance.</span>
+              <span class="step-line">&bull; <strong>Information Need vs. Query:</strong> The <em>Information Need</em> is the mental topic the user wants to learn about; the <em>Query</em> is the imperfect keyword string (2&ndash;4 words) typed into the search box to express that need.</span>
+              <span class="step-line">&bull; <strong>Relevance:</strong> Subjective judgment by the user on whether a retrieved document truly helps solve their real-world problem (depends on context, novelty, authority, and reading level&mdash;never purely objective).</span>
+              <span class="step-line">&bull; <strong>Data Retrieval (DR):</strong> Deterministic extraction of structured records matching explicit, unambiguous formal criteria (e.g., SQL <code>SELECT * FROM users WHERE age &gt; 25</code>).</span>
+            </div>
+
+            <p>
+              Three fundamental linguistic traps make IR much harder than SQL lookups:
+            </p>
+            <ul>
+              <li><strong>Synonymy (Low Recall risk):</strong> Different words express the same concept&mdash;searching <code>&ldquo;car&rdquo;</code> misses a great article titled <code>&ldquo;Automobile Engines&rdquo;</code>.</li>
+              <li><strong>Polysemy (Low Precision risk):</strong> One spelling holds multiple meanings&mdash;searching <code>&ldquo;Java&rdquo;</code> pulls coffee beans, an Indonesian island, and OOP programming tutorials.</li>
+              <li><strong>Vocabulary Mismatch Problem:</strong> Authors and searchers rarely guess identical phrasing unless query expansion, stemming, or semantic models bridge the gap.</li>
+            </ul>
+
+            <h3>3. Complete Comparison: Information Retrieval (IR) vs. Data Retrieval (DR)</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Comparison Criterion</th><th>Information Retrieval (IR)</th><th>Data Retrieval (DR)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Primary Goal</strong></td><td>Retrieve documents relevant to a user&rsquo;s <em>information need</em></td><td>Retrieve all objects strictly matching exact query rules</td></tr>
+                  <tr><td><strong>Data Organization</strong></td><td><strong>Unstructured / Semi-structured</strong> free text, HTML, PDFs, XML</td><td><strong>Strictly structured</strong> relational tables, schemas, typed fields</td></tr>
+                  <tr><td><strong>Matching Type</strong></td><td><strong>Partial / Best match</strong> (approximate similarity score)</td><td><strong>Exact match</strong> (Boolean condition must be 100% True)</td></tr>
+                  <tr><td><strong>Inference Nature</strong></td><td><strong>Inductive / Probabilistic</strong> (guesses what likely helps)</td><td><strong>Deductive / Deterministic</strong> (logical certainty)</td></tr>
+                  <tr><td><strong>Query Language</strong></td><td>Natural language, unstructured keywords (ambiguous)</td><td>Artificial, formal, unambiguous (SQL, XPath, GraphQL)</td></tr>
+                  <tr><td><strong>Query Specification</strong></td><td>Usually incomplete (user types 2&ndash;3 words from large idea)</td><td>Complete specification of columns, joins &amp; predicates</td></tr>
+                  <tr><td><strong>Result Ordering</strong></td><td><strong>Ranked list</strong> ordered by decreasing relevance score <code>R(q, d)</code></td><td><strong>Unordered set</strong> unless user explicitly runs <code>ORDER BY</code></td></tr>
+                  <tr><td><strong>Error Sensitivity</strong></td><td><strong>Tolerant:</strong> 1&ndash;2 noisy docs in top 10 barely hurt UX</td><td><strong>Zero tolerance:</strong> missing 1 row or extra wrong row = bug</td></tr>
+                  <tr><td><strong>Success Metrics</strong></td><td>Precision, Recall, F1 Score, MAP, NDCG</td><td>Latency (ms), Throughput (QPS), ACID correctness</td></tr>
+                  <tr><td><strong>Real-World Examples</strong></td><td>Google Search, Elasticsearch, Apache Lucene, RAG search</td><td>MySQL, MariaDB, PostgreSQL, Oracle SQL queries</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. How We Measure IR Success: Precision, Recall, F1 &amp; The Accuracy Trap</h3>
+            <div class="formula">
+              <strong>Core Evaluation Formulas:</strong><br />
+              Precision (P) = TP / (TP + FP) = |Relevant &cap; Retrieved| / |Retrieved|<br />
+              Recall (R) &nbsp;&nbsp;&nbsp;= TP / (TP + FN) = |Relevant &cap; Retrieved| / |Total Relevant|<br />
+              F<sub>1</sub> Score &nbsp;&nbsp;&nbsp;= (2 &times; P &times; R) / (P + R) &nbsp;&nbsp;[Harmonic Mean]<br />
+              MAP &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (1 / |Q|) &times; &Sigma;<sub>q&isin;Q</sub> ( (1 / m<sub>q</sub>) &times; &Sigma;<sub>k=1..m<sub>q</sub></sub> Precision@rank(d<sub>k</sub>) )<br />
+              <strong>In Simple Words:</strong> Precision asks &ldquo;How clean/pure were the results I showed you?&rdquo;; Recall asks &ldquo;How many of ALL good documents out there did I manage to find?&rdquo;; F<sub>1</sub> balances both so cheating with 1 doc or returning everything cannot score high.
+            </div>
+
+            <div class="callout trap-box">
+              <span class="callout-head">Why Standard ML &ldquo;Accuracy&rdquo; Fails in Information Retrieval (Exam Trap!)</span>
+              Suppose a collection has <code>1,000,000</code> web pages, and only <code>20</code> pages are relevant to your query. A lazy, broken search engine that returns <strong>ZERO documents</strong> gets <code>999,980 True Negatives</code> out of <code>1,000,000</code>&mdash;a fake <strong>99.998% Accuracy</strong> while finding <strong>0% Recall</strong>! Therefore IR NEVER evaluates with plain Accuracy; it always evaluates with <strong>Precision, Recall, F<sub>1</sub>, and Rank-aware MAP/NDCG</strong>.
+            </div>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E1.1 &mdash; Compute Precision, Recall &amp; F<sub>1</sub> Score (Solved Numerical)</summary>
+              <div class="solved-problem"><strong>Given:</strong> A database has <code>1,000</code> research papers, of which <code>20</code> are truly relevant to <em>&ldquo;Hadoop MapReduce&rdquo;</em>. An IR search engine returns <code>25</code> results, and <code>15</code> of those 25 are truly relevant. Find Precision, Recall, and F<sub>1</sub> Score.</div>
+              <div class="step">
+                <strong>Step 1 &mdash; Build Contingency Counts:</strong>
+                <span class="step-line">&bull; <code>TP</code> (Relevant &amp; Retrieved) = <strong>15</strong></span>
+                <span class="step-line">&bull; <code>FP</code> (Irrelevant &amp; Retrieved) = <code>25 &minus; 15 = <strong>10</strong></code></span>
+                <span class="step-line">&bull; <code>FN</code> (Relevant &amp; Missed) = <code>20 &minus; 15 = <strong>5</strong></code></span>
+                <span class="step-line"><strong>Step 2 &mdash; Compute Formulas:</strong></span>
+                <span class="step-line">&bull; <code>Precision (P) = 15 / 25 = 0.60</code> (<strong>60.0%</strong>)</span>
+                <span class="step-line">&bull; <code>Recall (R) = 15 / 20 = 0.75</code> (<strong>75.0%</strong>)</span>
+                <span class="step-line">&bull; <code>F<sub>1</sub> = (2 &times; 0.60 &times; 0.75) / (0.60 + 0.75) = 0.90 / 1.35 = <strong>0.6667</strong></code> (<strong>66.67%</strong>)</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Precision = 60.0% (0.60) | Recall = 75.0% (0.75) | F1 = 66.67% (0.6667)</div>
+                <div>Verification: Harmonic mean 0.6667 sits strictly below arithmetic average (0.675), confirming balanced trade-off &check;</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: LOGICAL VIEW OF DOCUMENTS
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: Logical View of Documents (Preprocessing Pipeline)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: logical view of documents</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Newspaper Article vs. Library Card Analogy</span>
+              Searching billions of full raw sentences with punctuation, capitalization, HTML tags, and plurals at runtime would crawl like molasses. Instead, an IR engine converts every rich physical document into a streamlined <strong>Logical View</strong>&mdash;just like a library catalog card extracts standardized root keywords (plus structural zones like Title and Author) so computers can compare meanings fast without re-reading every comma.
+            </div>
+
+            <h3>2. The Logical View Spectrum &amp; Text Operations Pipeline</h3>
+            <p>
+              Historically, early IR systems used tiny human-assigned <strong>manually curated index terms</strong> (low storage, high editorial cost). Modern computers handle <strong>Full Text</strong>, shifting the logical view through an automated preprocessing pipeline that turns raw character streams into canonical <strong>Index Terms</strong> (plus optional structural tags like headings and links):
+            </p>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 215" width="760" height="215" role="img" aria-label="Logical View of Documents pipeline transforming raw Full Text through Accents, Lexing, Stopwords, Stemming and Noun Selection to Index Terms" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="744" height="199" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Fig 2.1 &mdash; Transforming Physical Document (Full Text) to Logical View (Index Terms)</text>
+
+                <!-- Box 1: Raw Doc -->
+                <rect x="20" y="54" width="106" height="92" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
+                <text x="73" y="78" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7f1d1d">Raw Text</text>
+                <text x="73" y="96" text-anchor="middle" font-size="10" fill="#334155">&amp; Structure</text>
+                <text x="73" y="114" text-anchor="middle" font-size="9.5" fill="#475569">(HTML, PDF,</text>
+                <text x="73" y="128" text-anchor="middle" font-size="9.5" fill="#475569">Accents, Tags)</text>
+
+                <path d="M126 100 L144 100" stroke="#334155" stroke-width="1.8" marker-end="url(#arr1)"/>
+
+                <!-- Box 2: Lexical & Case -->
+                <rect x="148" y="54" width="106" height="92" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="201" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">1. Lexical</text>
+                <text x="201" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">Analysis</text>
+                <text x="201" y="110" text-anchor="middle" font-size="9.5" fill="#334155">Tokenization</text>
+                <text x="201" y="124" text-anchor="middle" font-size="9.5" fill="#334155">Case-folding</text>
+                <text x="201" y="138" text-anchor="middle" font-size="9.5" fill="#334155">Hyphens/Digits</text>
+
+                <path d="M254 100 L272 100" stroke="#334155" stroke-width="1.8"/>
+
+                <!-- Box 3: Stopwords -->
+                <rect x="276" y="54" width="106" height="92" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+                <text x="329" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f">2. Stopword</text>
+                <text x="329" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f">Removal</text>
+                <text x="329" y="110" text-anchor="middle" font-size="9.5" fill="#334155">Drop high-freq</text>
+                <text x="329" y="124" text-anchor="middle" font-size="9.5" fill="#334155">articles/preps</text>
+                <text x="329" y="138" text-anchor="middle" font-size="9.5" fill="#334155">(the, is, of, in)</text>
+
+                <path d="M382 100 L400 100" stroke="#334155" stroke-width="1.8"/>
+
+                <!-- Box 4: Stem / Lemma -->
+                <rect x="404" y="54" width="106" height="92" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+                <text x="457" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#4c1d95">3. Stemming /</text>
+                <text x="457" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="#4c1d95">Lemmatize</text>
+                <text x="457" y="110" text-anchor="middle" font-size="9.5" fill="#334155">Porter suffix cut</text>
+                <text x="457" y="124" text-anchor="middle" font-size="9.5" fill="#334155">or Dictionary</text>
+                <text x="457" y="138" text-anchor="middle" font-size="9.5" fill="#334155">base root form</text>
+
+                <path d="M510 100 L528 100" stroke="#334155" stroke-width="1.8"/>
+
+                <!-- Box 5: Selection -->
+                <rect x="532" y="54" width="102" height="92" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+                <text x="583" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">4. Term</text>
+                <text x="583" y="92" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Selection</text>
+                <text x="583" y="110" text-anchor="middle" font-size="9.5" fill="#334155">Noun groups</text>
+                <text x="583" y="124" text-anchor="middle" font-size="9.5" fill="#334155">Zone tags</text>
+                <text x="583" y="138" text-anchor="middle" font-size="9.5" fill="#334155">(Title &gt; Body)</text>
+
+                <path d="M634 100 L650 100" stroke="#334155" stroke-width="1.8"/>
+
+                <!-- Box 6: Output -->
+                <rect x="652" y="54" width="88" height="92" rx="8" fill="#0f172a" stroke="#c2410c" stroke-width="2"/>
+                <text x="696" y="84" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fdba74">Index</text>
+                <text x="696" y="100" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fdba74">Terms</text>
+                <text x="696" y="119" text-anchor="middle" font-size="9.5" fill="#e2e8f0">Compact Set /</text>
+                <text x="696" y="133" text-anchor="middle" font-size="9.5" fill="#e2e8f0">Weighted Vec</text>
+
+                <!-- Bottom Bar: Compression & Structural Views -->
+                <rect x="20" y="162" width="720" height="32" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+                <text x="380" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Parallel Tracks: Structural Views (DOM/XML Title, Abstract, Author) &amp; Zipf/Heaps Laws Shrink Index by ~40&ndash;60%</text>
+              </svg>
+              <div class="diagram-caption">Every stage reduces vocabulary bloat and unites inflectional variants into clean canonical index terms.</div>
+            </div>
+
+            <h3>3. Five Core Stages Explained Simply</h3>
+            <ol>
+              <li><strong>Lexical Analysis &amp; Tokenization:</strong> Converts byte stream into normalized word tokens (recognizing whitespace boundaries while solving tricky edge cases: hyphens like <code>co-education</code>, apostrophes like <code>O&rsquo;Reilly</code>, IP addresses <code>192.168.1.1</code>, dates, and C++/C# symbols). <strong>Case-folding</strong> merges <code>&ldquo;Hadoop&rdquo;</code>, <code>&ldquo;HADOOP&rdquo;</code>, and <code>&ldquo;hadoop&rdquo;</code> cleanly, while <strong>Accent/Unicode Normalization</strong> folds <code>&ldquo;r&eacute;sum&eacute;&rdquo; &rarr; &ldquo;resume&rdquo;</code>.</li>
+              <li><strong>Elimination of Stopwords:</strong> Removes ultra-frequent grammatical glue words (<code>a, an, the, is, of, and, with</code>) that carry minimal topic discrimination yet can consume <strong>20&ndash;35%</strong> of total index postings. <em>Modern caveat:</em> aggressive removal breaks phrases like <code>&ldquo;to be or not to be&rdquo;</code> or <code>&ldquo;flights to London&rdquo;</code>, so modern engines retain stopwords positionally and down-weight them via IDF instead!</li>
+              <li><strong>Stemming vs. Lemmatization:</strong> Both collapse word inflections so searching <code>&ldquo;retrieval&rdquo;</code> matches <code>&ldquo;retrieving&rdquo;</code> and <code>&ldquo;retrieved&rdquo;</code>:</li>
+            </ol>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Dimension</th><th>Stemming (e.g., Porter Stemmer)</th><th>Lemmatization (e.g., WordNet + POS)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Mechanism</strong></td><td>Heuristic, rule-based suffix chopping (no dictionary)</td><td>Morphological dictionary + Part-of-Speech context analysis</td></tr>
+                  <tr><td><strong>Output Word</strong></td><td>Often non-word root (<code>studies &rarr; studi</code>, <code>retrieve &rarr; retriev</code>)</td><td>Valid dictionary lemma (<code>studies &rarr; study</code>, <code>better &rarr; good</code>)</td></tr>
+                  <tr><td><strong>Speed &amp; Cost</strong></td><td>Extremely fast (microseconds, tiny memory)</td><td>Slower, requires language lexicon &amp; POS tagger</td></tr>
+                  <tr><td><strong>Errors</strong></td><td><strong>Over-stemming</strong> (<code>university &amp; universe &rarr; univers</code>) / <strong>Under-stemming</strong> (<code>alumnus / alumni</code>)</td><td>Far fewer semantic errors; handles irregular verbs (<code>went &rarr; go</code>)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ol start="4">
+              <li><strong>Selection of Index Terms (Noun Groups &amp; Luhn&rsquo;s Insight):</strong> Nouns and noun phrases (<em>&ldquo;distributed file system&rdquo;</em>) carry the strongest subject semantics compared to adjectives/adverbs. By <strong>Zipf&rsquo;s Law</strong> (word frequency &prop; <code>1 / rank</code>), a tiny handful of words occur constantly while half the dictionary appears only once (<em>hapax legomena</em>). <strong>Luhn&rsquo;s Thesis</strong> concludes that the <strong>most discriminating index terms lie in the middle frequency band</strong> (discard overly common stopwords and typos/singletons).</li>
+              <li><strong>Document Structure &amp; Metadata Views:</strong> Beyond flat bag-of-words text, <strong>Structured/Zoned Logical Views</strong> preserve fields (<code>&lt;title&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;author&gt;</code>, <code>&lt;date&gt;</code>, anchor text) so matches inside Title can receive higher weights (e.g., <code>3&times;</code> body weight). Meanwhile, <strong>Heaps&rsquo; Law</strong> (<code>|V| = K &middot; n<sup>&beta;</sup></code>, typically <code>0.4 &le; &beta; &le; 0.6</code>) predicts dictionary size grows sub-linearly as corpus tokens <code>n</code> scale.</li>
+            </ol>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E2.1 &mdash; Trace Raw Document Text Into Its Logical View Index Terms</summary>
+              <div class="solved-problem"><strong>Given Raw Document:</strong> <code>&lt;title&gt;Searching Big-Data Files!&lt;/title&gt; &lt;body&gt;The distributed indexes were searched rapidly in 2026.&lt;/body&gt;</code></div>
+              <div class="step">
+                <strong>Stage 1 &mdash; Markup Parse &amp; Zone Tagging:</strong> Extract Title tokens separately from Body tokens so zone weighting stays possible.<br />
+                <strong>Stage 2 &mdash; Tokenization &amp; Case Folding:</strong> Drop punctuation (<code>!</code>, <code>.</code>), split hyphen <code>Big-Data</code> into <code>big</code>, <code>data</code> (plus optionally keep compound <code>bigdata</code>), lowercase all: <code>[searching, big, data, files, the, distributed, indexes, were, searched, rapidly, in, 2026]</code>.<br />
+                <strong>Stage 3 &mdash; Stopword Elimination:</strong> Drop <code>the</code>, <code>were</code>, <code>in</code>.<br />
+                <strong>Stage 4 &mdash; Porter-Style Stemming:</strong> <code>searching &rarr; search</code>, <code>searched &rarr; search</code>, <code>files &rarr; file</code>, <code>distributed &rarr; distribut</code>, <code>indexes &rarr; index</code>, <code>rapidly &rarr; rapid</code>.<br />
+                <strong>Stage 5 &mdash; Resulting Logical View:</strong> Weighted bag/zones: Title: <code>{search, big, data, file}</code>; Body: <code>{distribut, index, search, rapid, 2026}</code>.
+              </div>
+              <div class="final-ans">
+                <div>Result: Notice how &ldquo;Searching&rdquo; and &ldquo;searched&rdquo; both collapsed cleanly to canonical stem &ldquo;search&rdquo; (tf = 2 across zones)!</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: THE RETRIEVAL PROCESS & INVERTED INDEX
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: The Retrieval Process &amp; Inverted Index Architecture</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: retrieval process</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Back-of-the-Book Index vs. Reading Every Page</span>
+              Suppose a 600-page textbook has no index at the back, and you want every page mentioning <em>&ldquo;Vector Space&rdquo;</em>. Scanning from page 1 to page 600 takes an hour! That linear scan is <strong>O(N)</strong>&mdash;completely impossible for 50 billion web pages. Instead, search engines build an <strong>Inverted Index</strong> beforehand (offline), flipping the book inside out from <code>Page &rarr; Words</code> into <code>Word &rarr; List of Pages + Exact Positions</code>. Then at query time (online), answering your search takes milliseconds!
+            </div>
+
+            <h3>2. End-to-End IR Retrieval Process Diagram (Offline + Online + Feedback)</h3>
+            <div class="diagram">
+              <svg viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Information Retrieval Process showing Offline Indexing creating Inverted Index DB and Online Querying with Ranking and User Relevance Feedback loop" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="744" height="304" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Fig 3.1 &mdash; Complete Information Retrieval Architecture (Offline Indexing vs. Online Querying)</text>
+
+                <!-- TOP BAND: OFFLINE INDEXING -->
+                <rect x="20" y="42" width="720" height="106" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="5,3"/>
+                <text x="34" y="59" font-size="10.5" font-weight="800" fill="#1d4ed8">OFFLINE INDEXING PIPELINE (Done Before Users Search)</text>
+
+                <rect x="34" y="72" width="128" height="60" rx="7" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="98" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Text Collection</text>
+                <text x="98" y="114" text-anchor="middle" font-size="9.5" fill="#475569">Crawler / Doc DB</text>
+
+                <path d="M162 102 L196 102" stroke="#1d4ed8" stroke-width="2"/>
+                <polygon points="196,97 205,102 196,107" fill="#1d4ed8"/>
+
+                <rect x="205" y="72" width="142" height="60" rx="7" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="276" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Text Operations</text>
+                <text x="276" y="114" text-anchor="middle" font-size="9.5" fill="#475569">Tokenize, Stop, Stem</text>
+
+                <path d="M347 102 L381 102" stroke="#1d4ed8" stroke-width="2"/>
+                <polygon points="381,97 390,102 381,107" fill="#1d4ed8"/>
+
+                <rect x="390" y="72" width="132" height="60" rx="7" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="456" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Indexer</text>
+                <text x="456" y="114" text-anchor="middle" font-size="9.5" fill="#475569">Compute df, tf, pos</text>
+
+                <path d="M522 102 L554 102" stroke="#1d4ed8" stroke-width="2"/>
+                <polygon points="554,97 563,102 554,107" fill="#1d4ed8"/>
+
+                <rect x="563" y="68" width="162" height="68" rx="8" fill="#0f172a" stroke="#ea580c" stroke-width="2"/>
+                <text x="644" y="94" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fdba74">INVERTED INDEX</text>
+                <text x="644" y="111" text-anchor="middle" font-size="9.5" fill="#e2e8f0">Lexicon + Postings DB</text>
+                <text x="644" y="125" text-anchor="middle" font-size="9" fill="#94a3b8">(Shared Bridge)</text>
+
+                <!-- Arrow down from Inverted Index to Searching/Ranking -->
+                <path d="M644 136 L644 190 L574 190" fill="none" stroke="#c2410c" stroke-width="2.2"/>
+                <polygon points="574,185 565,190 574,195" fill="#c2410c"/>
+
+                <!-- BOTTOM BAND: ONLINE QUERYING -->
+                <rect x="20" y="160" width="720" height="138" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2" stroke-dasharray="5,3"/>
+                <text x="34" y="177" font-size="10.5" font-weight="800" fill="#9a3412">ONLINE QUERYING PIPELINE (Real-Time Sub-Second Execution)</text>
+
+                <rect x="34" y="190" width="108" height="62" rx="7" fill="#ffffff" stroke="#c2410c" stroke-width="1.6"/>
+                <text x="88" y="213" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">User Need</text>
+                <text x="88" y="230" text-anchor="middle" font-size="9.5" fill="#475569">&amp; Search UI</text>
+
+                <path d="M142 221 L170 221" stroke="#c2410c" stroke-width="2"/>
+                <polygon points="170,216 179,221 170,226" fill="#c2410c"/>
+
+                <rect x="179" y="190" width="128" height="62" rx="7" fill="#ffffff" stroke="#c2410c" stroke-width="1.6"/>
+                <text x="243" y="212" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Query Ops</text>
+                <text x="243" y="229" text-anchor="middle" font-size="9.5" fill="#475569">Same Preprocessing</text>
+                <text x="243" y="242" text-anchor="middle" font-size="9" fill="#64748b">+ Expansion</text>
+
+                <path d="M307 221 L338 221" stroke="#c2410c" stroke-width="2"/>
+                <polygon points="338,216 347,221 338,226" fill="#c2410c"/>
+
+                <rect x="347" y="186" width="218" height="70" rx="7" fill="#ffffff" stroke="#047857" stroke-width="1.8"/>
+                <text x="456" y="208" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Searching &amp; Ranking Engine</text>
+                <text x="456" y="225" text-anchor="middle" font-size="9.5" fill="#334155">1. Fetch Postings &rarr; Candidates</text>
+                <text x="456" y="240" text-anchor="middle" font-size="9.5" fill="#334155">2. Compute R(q, d): Cosine / BM25</text>
+
+                <!-- Feedback loop at bottom -->
+                <rect x="592" y="190" width="132" height="62" rx="7" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+                <text x="658" y="213" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Ranked Docs</text>
+                <text x="658" y="230" text-anchor="middle" font-size="9.5" fill="#334155">+ Snippets / UI</text>
+
+                <path d="M565 221 L584 221" stroke="#047857" stroke-width="2"/>
+                <polygon points="584,216 592,221 584,226" fill="#047857"/>
+
+                <path d="M658 252 L658 282 L88 282 L88 260" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="4,2"/>
+                <polygon points="83,260 88,252 93,260" fill="#6d28d9"/>
+                <rect x="265" y="269" width="230" height="20" rx="4" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1"/>
+                <text x="380" y="283" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6">User Feedback Loop (Clicks / Reformulation)</text>
+              </svg>
+              <div class="diagram-caption">Crucial design rule: Queries MUST run through the identical Text Operations pipeline (same stemmer, lowercase, stopwords) used during Offline Indexing!</div>
+            </div>
+
+            <h3>3. Inside the Inverted Index &amp; Query Merge Algorithm</h3>
+            <p>
+              An <strong>Inverted Index</strong> consists of two cooperative data structures:
+            </p>
+            <ul>
+              <li><strong>Dictionary (Lexicon / Vocabulary):</strong> Typically stored in RAM (using a Hash Table or B-Tree / Trie for prefix autocomplete) containing every unique normalized term <code>k<sub>i</sub></code>, its Document Frequency <code>df<sub>i</sub></code>, and a disk/memory pointer to its Postings List.</li>
+              <li><strong>Postings Lists (Stored sorted by <code>docID</code>):</strong> Linked arrays stored contiguously on disk/SSD. Each posting entry holds <code>(docID, tf<sub>i,j</sub>, [pos<sub>1</sub>, pos<sub>2</sub>, &hellip;])</code>.</li>
+            </ul>
+            <div class="callout remember-box">
+              <span class="callout-head">Why Sorting Postings by docID Matters: O(x + y) Intersect</span>
+              Suppose <code>&ldquo;big&rdquo;</code> appears in <code>x</code> documents and <code>&ldquo;data&rdquo;</code> appears in <code>y</code> documents. Because both postings lists are pre-sorted in ascending <code>docID</code> order, finding <code>big AND data</code> works like merge-sort&rsquo;s two-pointer walk: compare pointers <code>p1</code> and <code>p2</code>, advance the smaller one, record matches, and finish in guaranteed <strong>O(x + y)</strong> linear time! Storing positional offsets <code>[pos<sub>1</sub>, &hellip;]</code> also lets us solve exact phrase queries (<code>&ldquo;big data&rdquo;</code> matches iff <code>pos(&ldquo;data&rdquo;) &minus; pos(&ldquo;big&rdquo;) == 1</code>) and proximity queries (<code>NEAR/3</code>).
+            </div>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E3.1 &mdash; Build a Positional Inverted Index &amp; Trace Phrase Search</summary>
+              <div class="solved-problem">
+                <strong>Given Preprocessed Docs (0-indexed word positions):</strong><br />
+                <code>D1:</code> <code>[0:big, 1:data, 2:model]</code><br />
+                <code>D2:</code> <code>[0:data, 1:big, 2:storage]</code><br />
+                <code>D3:</code> <code>[0:hadoop, 1:big, 2:data, 3:hadoop]</code>
+              </div>
+              <div class="step">
+                <strong>1. Inverted Index Dictionary &amp; Postings:</strong>
+                <span class="step-line">&bull; <code>big</code> (df = 3) &rarr; <code>D1(tf=1):[0] &rarr; D2(tf=1):[1] &rarr; D3(tf=1):[1]</code></span>
+                <span class="step-line">&bull; <code>data</code> (df = 3) &rarr; <code>D1(tf=1):[1] &rarr; D2(tf=1):[0] &rarr; D3(tf=1):[2]</code></span>
+                <span class="step-line">&bull; <code>hadoop</code> (df = 1) &rarr; <code>D3(tf=2):[0, 3]</code></span>
+                <span class="step-line">&bull; <code>model</code> (df = 1) &rarr; <code>D1(tf=1):[2]</code> &nbsp;|&nbsp; <code>storage</code> (df = 1) &rarr; <code>D2(tf=1):[2]</code></span>
+                <span class="step-line"><strong>2. Query <code>big AND data</code>:</strong> Intersect sorted docIDs <code>{1, 2, 3} &cap; {1, 2, 3}</code> &rarr; returns <strong>{D1, D2, D3}</strong>.</span>
+                <span class="step-line"><strong>3. Phrase Query <code>&ldquo;big data&rdquo;</code> (require <code>pos(data) = pos(big) + 1</code>):</strong></span>
+                <span class="step-line">&bull; <code>D1</code>: <code>pos(big)=0, pos(data)=1</code> &rarr; <code>1 &minus; 0 = 1</code> &check; Match!</span>
+                <span class="step-line">&bull; <code>D2</code>: <code>pos(big)=1, pos(data)=0</code> &rarr; <code>0 &minus; 1 = &minus;1 &ne; 1</code> &times; Wrong order!</span>
+                <span class="step-line">&bull; <code>D3</code>: <code>pos(big)=1, pos(data)=2</code> &rarr; <code>2 &minus; 1 = 1</code> &check; Match!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Phrase Query &ldquo;big data&rdquo; returns ONLY {D1, D3}, rejecting false match D2 (&ldquo;data big&rdquo;)!</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: BASIC IR MODELS & FORMAL CHARACTERIZATION
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: Basic Models for IR &amp; Formal Characterization</span>
+              <div class="title-meta">
+                <span class="marks-note">Most Important 10M Topic</span>
+              </div>
+            </div>
+
+            <h3>1. Formal Characterization of Any IR Model: The Quadruple</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Baeza-Yates &amp; Ribeiro-Neto Formal Characterization: [D, Q, F, R(q<sub>i</sub>, d<sub>j</sub>)]</span>
+              <span class="step-line">&bull; <strong><code>D</code> (Document Representation Space):</strong> Mathematical structure representing the logical view of every document (e.g., sets of terms in Boolean, vectors in VSM, binary presence vectors in BIM).</span>
+              <span class="step-line">&bull; <strong><code>Q</code> (Query Representation Space):</strong> Mathematical structure representing the user&rsquo;s information need (e.g., Boolean DNF expression vs. keyword vector).</span>
+              <span class="step-line">&bull; <strong><code>F</code> (Framework):</strong> Underlying mathematical theory used to model relationships between documents and queries (e.g., Set Theory, Linear Algebra, or Probability Theory).</span>
+              <span class="step-line">&bull; <strong><code>R(q<sub>i</sub>, d<sub>j</sub>)</code> (Ranking Function):</strong> Function assigning a real number to pair <code>(q<sub>i</sub>, d<sub>j</sub>)</code> defining document ordering by predicted relevance to query <code>q<sub>i</sub></code>.</span>
+            </div>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 218" width="760" height="218" role="img" aria-label="Three Classic IR Models: Boolean Venn Set Intersection, Vector Space Cosine Angle, and Probabilistic Relevant vs Non-Relevant Odds" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="744" height="202" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Fig 4.1 &mdash; Mathematical Intuition of the Three Classic IR Models</text>
+
+                <!-- Panel A: Boolean -->
+                <rect x="20" y="42" width="228" height="154" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="134" y="61" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">A. Boolean (Set Theory)</text>
+                <circle cx="106" cy="116" r="36" fill="rgba(29, 78, 216, 0.16)" stroke="#1d4ed8" stroke-width="1.5"/>
+                <circle cx="160" cy="116" r="36" fill="rgba(234, 88, 12, 0.16)" stroke="#c2410c" stroke-width="1.5"/>
+                <text x="86" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">k1</text>
+                <text x="180" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">k2</text>
+                <text x="133" y="119" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">AND</text>
+                <text x="134" y="176" text-anchor="middle" font-size="10" fill="#334155">Exact Binary {0, 1} &bull; No Ranking</text>
+
+                <!-- Panel B: Vector Space -->
+                <rect x="266" y="42" width="228" height="154" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+                <text x="380" y="61" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">B. Vector Space (Algebra)</text>
+                <line x1="312" y1="154" x2="312" y2="82" stroke="#475569" stroke-width="1.5"/>
+                <line x1="312" y1="154" x2="452" y2="154" stroke="#475569" stroke-width="1.5"/>
+                <text x="303" y="88" font-size="9.5" font-weight="700" fill="#334155">t2</text>
+                <text x="456" y="157" font-size="9.5" font-weight="700" fill="#334155">t1</text>
+                <!-- Vectors -->
+                <line x1="312" y1="154" x2="412" y2="95" stroke="#c2410c" stroke-width="2.4"/>
+                <text x="424" y="95" font-size="10.5" font-weight="800" fill="#c2410c">d1</text>
+                <line x1="312" y1="154" x2="430" y2="122" stroke="#1d4ed8" stroke-width="2.4"/>
+                <text x="441" y="124" font-size="10.5" font-weight="800" fill="#1d4ed8">q</text>
+                <path d="M358 128 Q367 136 364 142" fill="none" stroke="#047857" stroke-width="1.6"/>
+                <text x="373" y="138" font-size="10" font-weight="800" fill="#065f46">&theta;</text>
+                <text x="380" y="176" text-anchor="middle" font-size="10" fill="#334155">Ranked by cos(&theta;) &isin; [0, 1]</text>
+
+                <!-- Panel C: Probabilistic -->
+                <rect x="512" y="42" width="228" height="154" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+                <text x="626" y="61" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4c1d95">C. Probabilistic (PRP / Odds)</text>
+                <rect x="536" y="82" width="180" height="40" rx="6" fill="#ffffff" stroke="#a78bfa" stroke-width="1.2"/>
+                <text x="626" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4c1d95">P(R | d) / P(Not-R | d)</text>
+                <text x="626" y="114" text-anchor="middle" font-size="9" fill="#475569">Estimate odds doc fits info need</text>
+                <rect x="536" y="129" width="180" height="28" rx="6" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1"/>
+                <text x="626" y="147" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6">BM25: TF Sat (k1) + Len Norm (b)</text>
+                <text x="626" y="176" text-anchor="middle" font-size="10" fill="#334155">Ranked by Decreasing Relevance Prob</text>
+              </svg>
+              <div class="diagram-caption">Each model picks a different Framework (F): crisp Sets (Boolean), Cosine Geometry (VSM), or Bayes Odds / Saturation (Probabilistic).</div>
+            </div>
+
+            <h3>2. Model 1 &mdash; The Classic Boolean Model (Set-Theoretic)</h3>
+            <p>
+              The earliest practical IR model treats every document simply as an unweighted set of index terms: either a term exists in the document (<code>w<sub>i,j</sub> = 1</code>) or it does not (<code>w<sub>i,j</sub> = 0</code>).
+            </p>
+            <div class="formula">
+              <strong>Boolean Formal Characterization [D, Q, F, R(q, d<sub>j</sub>)]:</strong><br />
+              &bull; <strong>D:</strong> Binary vectors / subsets of index terms (<code>w<sub>i,j</sub> &isin; {0, 1}</code>).<br />
+              &bull; <strong>Q:</strong> Boolean expressions built with <code>AND</code>, <code>OR</code>, and <code>NOT</code>, rewritten in Disjunctive Normal Form (<code>q<sub>dnf</sub></code>).<br />
+              &bull; <strong>F:</strong> Boolean Algebra &amp; Set Theory.<br />
+              &bull; <strong>R(q, d<sub>j</sub>):</strong> Binary similarity <code>sim(d<sub>j</sub>, q) = 1</code> if some conjunctive component matches <code>d<sub>j</sub></code> completely, else <code>0</code>.<br />
+              <strong>In Simple Words:</strong> A strict bouncer with a clipboard&mdash;you meet 100% of the exact word rules (score = 1, enter), or you fail even one condition (score = 0, rejected forever).
+            </div>
+            <ul>
+              <li><strong>Pros:</strong> Clean formal semantics, ultra-fast bitwise/set execution, gives power users predictable legal/medical compliance filtering.</li>
+              <li><strong>Fatal Flaws:</strong> <strong>Zero ranking</strong> (all matching documents tie equally!), binary partial matching is impossible (matching 4 of 5 query words still gets score 0), and users hit the <em>&ldquo;Feast or Famine&rdquo;</em> dilemma (<code>AND</code> gives 0 results; <code>OR</code> floods 50,000 unordered hits).</li>
+            </ul>
+
+            <h3>3. Model 2 &mdash; The Vector Space Model (Algebraic &mdash; Gerard Salton)</h3>
+            <p>
+              To solve Boolean&rsquo;s ranking failure, the <strong>Vector Space Model (VSM)</strong> assigns continuous non-binary weights <code>w<sub>i,j</sub> &ge; 0</code> to index terms and represents both document <code>d<sub>j</sub></code> and query <code>q</code> as <code>t</code>-dimensional vectors inside Euclidean space <code>&Ropf;<sup>t</sup></code>.
+            </p>
+            <div class="formula">
+              <strong>Vector Space TF-IDF &amp; Cosine Similarity Equations:</strong><br />
+              &bull; <strong>Formal Characterization:</strong> <code>D = {t-dim real vectors}</code>, <code>Q = {t-dim query vector}</code>, <code>F = Vector Algebra</code>, <code>R(q, d<sub>j</sub>) = cos(&theta;)</code><br />
+              &bull; <strong>TF Weight (Raw or Sublinear):</strong> <code>tf<sub>i,j</sub> = freq<sub>i,j</sub></code> (or damped <code>1 + log<sub>10</sub>(freq<sub>i,j</sub>)</code> if <code>freq &gt; 0</code>)<br />
+              &bull; <strong>IDF Weight (Specificity):</strong> <code>idf<sub>i</sub> = log<sub>10</sub>(N / df<sub>i</sub>)</code> &nbsp;&nbsp;|&nbsp;&nbsp; <strong>TF-IDF Weight:</strong> <code>w<sub>i,j</sub> = tf<sub>i,j</sub> &times; idf<sub>i</sub></code><br />
+              &bull; <strong>Cosine Similarity:</strong> <code>sim(d<sub>j</sub>, q) = (d<sub>j</sub> &middot; q) / (||d<sub>j</sub>|| &times; ||q||) = &Sigma;<sub>i=1..t</sub>(w<sub>i,j</sub> &middot; w<sub>i,q</sub>) / ( &radic;&Sigma;(w<sub>i,j</sub><sup>2</sup>) &times; &radic;&Sigma;(w<sub>i,q</sub><sup>2</sup>) )</code><br />
+              <strong>In Simple Words:</strong> Words frequent inside THIS document (high TF) yet rare across all OTHER documents (high IDF) get big weights. Dividing the dot product by both vector lengths measures the <em>angle</em> between Document and Query so a 10,000-word book cannot unfairly beat a crisp 200-word summary!
+            </div>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E4.1 &mdash; Complete TF-IDF + Cosine Similarity Ranking Numerical (10M Exam Classic!)</summary>
+              <div class="solved-problem">
+                <strong>Given:</strong> A collection has <code>N = 100</code> documents, and we evaluate 3 candidate documents across vocabulary terms <code>t1 = inverted</code> (<code>df = 1</code>), <code>t2 = index</code> (<code>df = 10</code>), <code>t3 = web</code> (<code>df = 10</code>) for query <code>Q</code>:<br />
+                &bull; <code>D1</code> raw counts: <code>(1, 2, 0)</code> &nbsp;|&nbsp; <code>D2</code> raw counts: <code>(0, 3, 4)</code> &nbsp;|&nbsp; <code>D3</code> raw counts: <code>(1, 0, 1)</code> &nbsp;|&nbsp; Query <code>Q</code>: <code>(1, 1, 0)</code>.<br />
+                Use <code>w = tf &times; log<sub>10</sub>(N / df)</code> to compute TF-IDF weights, L2 norms, Cosine Similarities, and rank <code>D1, D2, D3</code>!
+              </div>
+              <div class="step">
+                <strong>Step 1 &mdash; Compute IDF for each vocabulary term:</strong>
+                <span class="step-line">&bull; <code>idf(inverted) = log<sub>10</sub>(100 / 1) = log<sub>10</sub>(100) = <strong>2</strong></code></span>
+                <span class="step-line">&bull; <code>idf(index) = log<sub>10</sub>(100 / 10) = log<sub>10</sub>(10) = <strong>1</strong></code></span>
+                <span class="step-line">&bull; <code>idf(web) = log<sub>10</sub>(100 / 10) = log<sub>10</sub>(10) = <strong>1</strong></code></span>
+
+                <span class="step-line"><strong>Step 2 &mdash; Build TF-IDF Vectors &amp; Compute L2 Lengths:</strong></span>
+                <span class="step-line">&bull; <code>D1 = (1&times;2, 2&times;1, 0&times;1) = <strong>(2, 2, 0)</strong></code> &rarr; <code>||D1|| = &radic;(2<sup>2</sup> + 2<sup>2</sup> + 0<sup>2</sup>) = &radic;8 &approx; <strong>2.8284</strong></code></span>
+                <span class="step-line">&bull; <code>D2 = (0&times;2, 3&times;1, 4&times;1) = <strong>(0, 3, 4)</strong></code> &rarr; <code>||D2|| = &radic;(0<sup>2</sup> + 3<sup>2</sup> + 4<sup>2</sup>) = &radic;25 = <strong>5</strong></code></span>
+                <span class="step-line">&bull; <code>D3 = (1&times;2, 0&times;1, 1&times;1) = <strong>(2, 0, 1)</strong></code> &rarr; <code>||D3|| = &radic;(2<sup>2</sup> + 0<sup>2</sup> + 1<sup>2</sup>) = &radic;5 &approx; <strong>2.2361</strong></code></span>
+                <span class="step-line">&bull; <code>Q &nbsp;= (1&times;2, 1&times;1, 0&times;1) = <strong>(2, 1, 0)</strong></code> &rarr; <code>||Q|| &nbsp;= &radic;(2<sup>2</sup> + 1<sup>2</sup> + 0<sup>2</sup>) = &radic;5 &approx; <strong>2.2361</strong></code></span>
+
+                <span class="step-line"><strong>Step 3 &mdash; Compute Dot Products &amp; Cosine Similarities:</strong></span>
+                <span class="step-line">&bull; <code>cos(D1, Q) = (2&times;2 + 2&times;1 + 0&times;0) / (&radic;8 &times; &radic;5) = 6 / &radic;40 = 6 / 6.3246 = <strong>0.9487</strong></code></span>
+                <span class="step-line">&bull; <code>cos(D2, Q) = (0&times;2 + 3&times;1 + 4&times;0) / (5 &times; &radic;5) = 3 / 11.1803 = <strong>0.2683</strong></code></span>
+                <span class="step-line">&bull; <code>cos(D3, Q) = (2&times;2 + 0&times;1 + 1&times;0) / (&radic;5 &times; &radic;5) = 4 / 5 = <strong>0.8000</strong></code></span>
+              </div>
+              <div class="final-ans">
+                <div>Final Ranking Order: Rank #1: D1 (0.9487) &gt; Rank #2: D3 (0.8000) &gt; Rank #3: D2 (0.2683)</div>
+                <div>Notice: D3 beat D2 even though D2 had more total matching keywords (tf=3 for &ldquo;index&rdquo; vs tf=1), because D3 matched the rare high-IDF term &ldquo;inverted&rdquo; (idf=2) cleanly!</div>
+              </div>
+            </details>
+
+            <h3>4. Model 3 &mdash; The Probabilistic Model (PRP, BIM &amp; Okapi BM25)</h3>
+            <p>
+              Built upon Robertson&rsquo;s <strong>Probability Ranking Principle (PRP)</strong>: <em>If a retrieval system orders documents by decreasing probability of relevance <code>P(R | d<sub>j</sub>, q)</code>, overall retrieval effectiveness is theoretically optimal!</em>
+            </p>
+            <div class="formula">
+              <strong>Binary Independence Model (BIM) &amp; Practical Okapi BM25:</strong><br />
+              &bull; <strong>BIM Ranking Odds:</strong> <code>sim(d<sub>j</sub>, q) &prop; P(R | d<sub>j</sub>) / P(R&#772; | d<sub>j</sub>) &rarr; &Sigma;<sub>i</sub> w<sub>i,q</sub> &middot; w<sub>i,j</sub> &middot; log( [p<sub>i</sub>(1 &minus; q<sub>i</sub>)] / [q<sub>i</sub>(1 &minus; p<sub>i</sub>)] )</code><br />
+              &nbsp;&nbsp;(where <code>p<sub>i</sub> = P(k<sub>i</sub> present | doc is Relevant)</code> and <code>q<sub>i</sub> = P(k<sub>i</sub> present | doc is Non-Relevant)</code>)<br />
+              &bull; <strong>Okapi BM25 Score (Industry Standard in Lucene / Elasticsearch):</strong><br />
+              <code>BM25(d, q) = &Sigma;<sub>i&isin;q</sub> IDF(i) &times; [ tf<sub>i,d</sub> &middot; (k<sub>1</sub> + 1) ] / [ tf<sub>i,d</sub> + k<sub>1</sub> &middot; (1 &minus; b + b &middot; (dl / avgdl)) ]</code><br />
+              <strong>In Simple Words:</strong> BIM estimates the log-odds that a document belongs in the &ldquo;Relevant&rdquo; bucket instead of the &ldquo;Non-Relevant&rdquo; bucket. Modern <strong>BM25</strong> improves on raw TF-IDF in two genius ways: parameter <code>k<sub>1</sub></code> (&approx;1.2&ndash;2.0) <strong>saturates term frequency</strong> so repeating a word 100 times cannot spam the score, and <code>b</code> (&approx;0.75) penalizes bloated documents longer than average length <code>avgdl</code>!
+            </div>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E4.2 &mdash; Verify Okapi BM25 Term-Frequency Saturation (Spam Proofing)</summary>
+              <div class="solved-problem"><strong>Given:</strong> Collection average document length <code>avgdl = 100</code> words, document length <code>dl = 100</code> words, <code>k<sub>1</sub> = 1.5</code>, <code>b = 0.75</code>. Compare the BM25 TF multiplier when term frequency <code>tf</code> equals <code>1</code>, <code>3</code>, and <code>100</code> (keyword stuffing!).</div>
+              <div class="step">
+                <strong>Step 1 &mdash; Simplify Length Factor:</strong> Since <code>dl = avgdl = 100</code>, <code>1 &minus; b + b(100/100) = 1.0</code>.<br />
+                Thus TF multiplier simplifies to <code>(tf &times; 2.5) / (tf + 1.5)</code>:<br />
+                &bull; <strong>At <code>tf = 1</code>:</strong> <code>(1 &times; 2.5) / (1 + 1.5) = 2.5 / 2.5 = <strong>1.0000</strong></code><br />
+                &bull; <strong>At <code>tf = 3</code>:</strong> <code>(3 &times; 2.5) / (3 + 1.5) = 7.5 / 4.5 = <strong>1.6667</strong></code><br />
+                &bull; <strong>At <code>tf = 100</code>:</strong> <code>(100 &times; 2.5) / (100 + 1.5) = 250 / 101.5 = <strong>2.4631</strong></code> (always strictly below ceiling <code>k<sub>1</sub> + 1 = 2.5</code>!)
+              </div>
+              <div class="final-ans">
+                <div>Answer: Going from tf=1 to tf=100 increases raw TF by 100&times;, yet BM25 only rises 2.46&times;&mdash;stopping keyword spam completely!</div>
+              </div>
+            </details>
+
+            <h3>5. Side-by-Side Comparison of the Three Classic IR Models</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Feature</th><th>Boolean Model</th><th>Vector Space Model (VSM)</th><th>Probabilistic Model (BIM / BM25)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Framework <code>F</code></strong></td><td>Set Theory &amp; Boolean Algebra</td><td>Linear Algebra (Euclidean space)</td><td>Probability &amp; Bayes Odds Ratio</td></tr>
+                  <tr><td><strong>Term Weights</strong></td><td>Binary <code>{0, 1}</code></td><td>Continuous <code>TF-IDF</code></td><td>Binary (BIM) or Saturated TF-IDF (BM25)</td></tr>
+                  <tr><td><strong>Term Independence?</strong></td><td>Not applicable</td><td>Assumes orthogonal axes (independent)</td><td>Assumes term independence within R / R&#772;</td></tr>
+                  <tr><td><strong>Partial Matching</strong></td><td>No (strict pass/fail)</td><td>Yes (smooth cosine score)</td><td>Yes (smooth probability score)</td></tr>
+                  <tr><td><strong>Ranked Results</strong></td><td>No</td><td>Yes (Cosine similarity)</td><td>Yes (Odds / BM25 score)</td></tr>
+                  <tr><td><strong>Key Strength</strong></td><td>Exact control for legal/DB filters</td><td>Simple, intuitive, fast, strong baseline</td><td>Theoretically optimal (PRP), BM25 wins benchmarks</td></tr>
+                  <tr><td><strong>Key Weakness</strong></td><td>0 or 10,000 results; no ranking</td><td>Assumes term independence; no length cap in raw TF</td><td>Needs initial relevance guesses (<code>p<sub>i</sub></code>); ignores phrase order</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout check-box">
+              <span class="callout-head">Beyond the Big Three (Good 10M Closing Line!)</span>
+              Structured/alternative classic extensions include the <strong>Fuzzy Set Model</strong> (thesaurus membership degrees), <strong>Extended Boolean Model</strong> (soft p-norm ranking for AND/OR), <strong>Generalized Vector Space</strong> (non-orthogonal correlated terms), and <strong>Query Likelihood Language Models</strong> (probability a doc&rsquo;s word distribution generated query <code>q</code>)&mdash;leading into modern dense semantic vectors (BERT/RAG).
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: USER INTERFACES, VISUALIZATIONS & INFO ACCESS PROCESS
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: User Interfaces, Visualizations &amp; Information Access Process</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: UI, Viz &amp; Info Access</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Window-Shopping Berrypicking vs. Single Dart Throw</span>
+              Old textbooks pretended users think of one perfect query, fire once, read results, and leave forever. Real humans do NOT search like that! Imagine picking wild berries in a forest: you see one bush, walk closer, spot a better trail, change direction, taste one, and refine what you are looking for. <strong>Marcia Bates</strong> named this the <strong>Berrypicking Model</strong>&mdash;search UIs exist precisely to help users discover clues, inspect summaries visually, and steer their search smoothly across multiple turns!
+            </div>
+
+            <h3>2. Static Classic IR vs. Dynamic Information Access Process</h3>
+            <p>
+              Whereas <strong>retrieval</strong> means a single backend matching step (<code>Query &rarr; Ranked List</code>), the broader <strong>Information Access Process</strong> covers the full human-computer cognitive cycle (Hearst / Marchionini / Ingwersen):
+            </p>
+            <ol>
+              <li><strong>Recognize Information Problem:</strong> Realize an anomaly or gap in knowledge.</li>
+              <li><strong>Specify Query / Browse Interface:</strong> Translate need into keywords, facets, or Boolean fields.</li>
+              <li><strong>Execute &amp; Present Results:</strong> Engine returns surrogates (titles, URLs, KWIC snippets).</li>
+              <li><strong>Examine &amp; Judge Relevance:</strong> User scans, clicks, or sees <em>why</em> a document matched (or missed).</li>
+              <li><strong>Reformulate / Pivot (Berrypicking!):</strong> User updates query terms, clicks related topics, applies facets, or gives feedback until satisfied or switching strategy.</li>
+            </ol>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 265" width="760" height="265" role="img" aria-label="Information Access Process Berrypicking iterative cycle paired with Hearst TileBars result visualization" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="744" height="249" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Fig 5.1 &mdash; Iterative Information Access (Berrypicking) &amp; TileBars Visualization</text>
+
+                <!-- Left: Berrypicking Loop -->
+                <rect x="20" y="44" width="380" height="200" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+                <text x="210" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">A. Bates Berrypicking &amp; Iterative Access Loop</text>
+
+                <rect x="38" y="80" width="96" height="44" rx="6" fill="#ffffff" stroke="#c2410c" stroke-width="1.4"/>
+                <text x="86" y="99" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">Query 1</text>
+                <text x="86" y="113" text-anchor="middle" font-size="9" fill="#475569">(&ldquo;big data&rdquo;)</text>
+
+                <path d="M134 102 L160 102" stroke="#c2410c" stroke-width="1.8"/>
+                <rect x="162" y="80" width="96" height="44" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.4"/>
+                <text x="210" y="99" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">Inspect Hits</text>
+                <text x="210" y="113" text-anchor="middle" font-size="9" fill="#334155">Pick clues/berri</text>
+
+                <path d="M258 102 L284 102" stroke="#c2410c" stroke-width="1.8"/>
+                <rect x="286" y="80" width="98" height="44" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+                <text x="335" y="99" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">Query 2</text>
+                <text x="335" y="113" text-anchor="middle" font-size="9" fill="#475569">(&ldquo;spark vs kafka&rdquo;)</text>
+
+                <!-- Feedback curve down -->
+                <path d="M335 124 L335 162 L86 162 L86 132" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="4,2"/>
+                <polygon points="81,132 86,124 91,132" fill="#6d28d9"/>
+                <rect x="114" y="148" width="194" height="24" rx="5" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1"/>
+                <text x="211" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6">Need Evolves Using Discovered Clues</text>
+
+                <text x="210" y="196" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">6 Tactics: Footnote Chase &bull; Citation Search &bull; Journal Run</text>
+                <text x="210" y="212" text-anchor="middle" font-size="9.5" fill="#475569">Area Scan &bull; Subject Search &bull; Author Search</text>
+
+                <!-- Right: TileBars Visualization -->
+                <rect x="416" y="44" width="324" height="200" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="578" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">B. Hearst TileBars Result Visualization</text>
+
+                <!-- Doc 1 Bar -->
+                <text x="430" y="92" font-size="10" font-weight="800" fill="#0f172a">Doc 1 (Medium, Tight Co-occurrence)</text>
+                <rect x="430" y="99" width="22" height="11" fill="#e2e8f0" stroke="#64748b"/>
+                <rect x="452" y="99" width="22" height="11" fill="#1e293b" stroke="#64748b"/>
+                <rect x="474" y="99" width="22" height="11" fill="#94a3b8" stroke="#64748b"/>
+                <rect x="496" y="99" width="22" height="11" fill="#e2e8f0" stroke="#64748b"/>
+                <text x="528" y="108" font-size="8.5" fill="#334155">Term A: &ldquo;vector&rdquo;</text>
+
+                <rect x="430" y="110" width="22" height="11" fill="#ffffff" stroke="#64748b"/>
+                <rect x="452" y="110" width="22" height="11" fill="#1e293b" stroke="#64748b"/>
+                <rect x="474" y="110" width="22" height="11" fill="#1e293b" stroke="#64748b"/>
+                <rect x="496" y="110" width="22" height="11" fill="#ffffff" stroke="#64748b"/>
+                <text x="528" y="119" font-size="8.5" fill="#334155">Term B: &ldquo;cosine&rdquo;</text>
+
+                <!-- Doc 2 Bar -->
+                <text x="430" y="144" font-size="10" font-weight="800" fill="#0f172a">Doc 2 (Long, Disconnected Sections)</text>
+                <rect x="430" y="151" width="22" height="11" fill="#1e293b" stroke="#64748b"/>
+                <rect x="452" y="151" width="22" height="11" fill="#ffffff" stroke="#64748b"/>
+                <rect x="474" y="151" width="22" height="11" fill="#ffffff" stroke="#64748b"/>
+                <rect x="496" y="151" width="22" height="11" fill="#ffffff" stroke="#64748b"/>
+                <rect x="518" y="151" width="22" height="11" fill="#ffffff" stroke="#64748b"/>
+                <rect x="540" y="151" width="22" height="11" fill="#ffffff" stroke="#64748b"/>
+
+                <rect x="430" y="162" width="22" height="11" fill="#ffffff" stroke="#64748b"/>
+                <rect x="452" y="162" width="22" height="11" fill="#ffffff" stroke="#64748b"/>
+                <rect x="474" y="162" width="22" height="11" fill="#ffffff" stroke="#64748b"/>
+                <rect x="496" y="162" width="22" height="11" fill="#ffffff" stroke="#64748b"/>
+                <rect x="518" y="162" width="22" height="11" fill="#ffffff" stroke="#64748b"/>
+                <rect x="540" y="162" height="11" width="22" fill="#1e293b" stroke="#64748b"/>
+
+                <text x="430" y="195" font-size="9.5" font-weight="700" fill="#047857">&check; Pick Doc 1: both terms overlap in Segment 2!</text>
+                <text x="430" y="211" font-size="9" fill="#475569">Darkness = Term Density &bull; Width = Doc Length</text>
+              </svg>
+              <div class="diagram-caption">Good IR interfaces expose WHY a document scored high (dark vertical overlap in TileBars!) and help refine queries across hops.</div>
+            </div>
+
+            <h3>3. User Interfaces &amp; Visualization Toolkit (Exam Reference Table)</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Phase &amp; Technique</th><th>How It Works</th><th>Why Users Love It</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Query Autocomplete &amp; Spellcheck</strong></td><td>Prefix trie suggests popular completions + phonetic/edit-distance fixes (<em>&ldquo;Did you mean&hellip;&rdquo;</em>)</td><td>Prevents zero-hit typos and bridges vocabulary gaps early</td></tr>
+                  <tr><td><strong>Faceted Search / Dynamic Filters</strong></td><td>Sidebars aggregate counts by metadata categories (Price, Year, Author, Format) cleanly</td><td>Combines free keyword browsing with structured DR filtering cleanly</td></tr>
+                  <tr><td><strong>KWIC (Keyword-in-Context) Snippets</strong></td><td>Extracts 2&ndash;3 lines surrounding matched query terms in <strong>bold</strong> within SERP cards</td><td>Lets users verify relevance in 1 second without opening full PDFs</td></tr>
+                  <tr><td><strong>TileBars (Marti Hearst)</strong></td><td>Horizontal rectangle grid per result: bar length = doc length, columns = text passages, rows = query terms, shading = density</td><td>Spot instantly whether query terms discuss the same topic together vs. sitting 40 pages apart!</td></tr>
+                  <tr><td><strong>Scatter/Gather &amp; Clustering</strong></td><td>Automatically groups hits into labeled topic clusters (e.g., <em>&ldquo;Java&rdquo; &rarr; Language / Island / Coffee</em>)</td><td>Disambiguates polysemy queries when users browse results</td></tr>
+                  <tr><td><strong>Relevance Feedback (Rocchio)</strong></td><td>User marks Relevant (<code>D<sub>r</sub></code>) vs. Non-Relevant (<code>D<sub>nr</sub></code>) docs; <strong>Implicit Feedback</strong> tracks clicks/dwell time; <strong>Pseudo-RF</strong> assumes top-<code>k</code> are relevant</td><td>Automatically pulls query vector toward relevant documents and away from irrelevant noise!</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="formula">
+              <strong>Rocchio Relevance Feedback Formula (Vector Space Query Steering):</strong><br />
+              q<sub>new</sub> = &alpha;&middot;q<sub>0</sub> + (&beta; / |D<sub>r</sub>|) &middot; &Sigma;<sub>d&isin;D<sub>r</sub></sub> d &minus; (&gamma; / |D<sub>nr</sub>|) &middot; &Sigma;<sub>d&isin;D<sub>nr</sub></sub> d &nbsp;&nbsp;(typical &alpha;=1, &beta;=0.75, &gamma;=0.15)<br />
+              <strong>In Simple Words:</strong> Keep your original query (<code>&alpha;</code>), pull the search direction closer to the average of liked documents (<code>+&beta;</code>), and gently push it away from disliked ones (<code>&minus;&gamma;</code>). Positive feedback usually receives much higher weight than negative feedback!
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: VERIFIED PYTHON IMPLEMENTATION & UNIT 1 CHEAT SHEET
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: Verified Mini Search Engine (Python) &amp; Unit 1 Cheat Sheet</span>
+              <div class="title-meta">
+                <span class="marks-note">Verified Executable Code</span>
+              </div>
+            </div>
+
+            <div class="code-wrap">
+              <div class="code-head">
+                <span>irbd_u1_engine.py &mdash; Logical View + Positional Inverted Index + TF-IDF Cosine</span>
+                <button type="button" class="btn" data-copy-code="pyIrEngine" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Python Code</button>
+              </div>
+              <pre id="pyIrEngine">import math, re
+from collections import defaultdict
+
+docs = {
+    "D1": "Information retrieval model ranks unstructured text",
+    "D2": "Database system queries structured tables using SQL",
+    "D3": "Vector space retrieval model ranks documents with TF-IDF cosine"
+}
+STOPWORDS = {"and", "the", "of", "with", "using"}
+
+def preprocess(text):
+    tokens = re.findall(r"[a-z0-9]+", text.lower())
+    return [t for t in tokens if t not in STOPWORDS]
+
+# 1. Offline Indexing: Build Positional Inverted Index
+inv_index = defaultdict(lambda: defaultdict(list))
+doc_tokens = {}
+for doc_id, text in docs.items():
+    toks = preprocess(text)
+    doc_tokens[doc_id] = toks
+    for pos, term in enumerate(toks):
+        inv_index[term][doc_id].append(pos)
+
+# 2. Online Querying: TF-IDF + Cosine Similarity Ranking
+query_terms = preprocess("retrieval model cosine")
+N = len(docs)
+
+def idf(term):
+    df = len(inv_index.get(term, {}))
+    return math.log10(N / df) if df &gt; 0 else 0.0
+
+q_vec = {t: query_terms.count(t) * idf(t) for t in set(query_terms)}
+q_norm = math.sqrt(sum(v * v for v in q_vec.values()))
+
+scores = {}
+for doc_id, toks in doc_tokens.items():
+    d_vec = {t: toks.count(t) * idf(t) for t in set(toks)}
+    d_norm = math.sqrt(sum(v * v for v in d_vec.values()))
+    dot = sum(q_vec[t] * d_vec.get(t, 0.0) for t in q_vec)
+    scores[doc_id] = dot / (q_norm * d_norm) if (q_norm and d_norm) else 0.0
+
+for doc_id, sc in sorted(scores.items(), key=lambda x: x[1], reverse=True):
+    print(f"{doc_id}: cosine={sc:.4f}")
+print("Posting for 'retrieval':", dict(inv_index["retrieval"]))
+# Verified Output:
+# D3: cosine=0.4456
+# D1: cosine=0.1308
+# D2: cosine=0.0000
+# Posting for 'retrieval': {'D1': [1], 'D3': [2]}</pre>
+            </div>
+
+            <h3>Rapid-Fire Unit 1 Cheat Sheet</h3>
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>1. IR vs. Data Retrieval</h4>
+                <p><strong>IR:</strong> Unstructured text, partial/best-match, inductive/probabilistic, natural keywords, ranked list <code>R(q,d)</code>, error-tolerant, scored via Precision/Recall/F1/MAP.<br /><strong>DR:</strong> Relational SQL tables, 100% deterministic match, unordered set, zero error tolerance.</p>
+              </div>
+              <div class="cheat-card">
+                <h4>2. Logical View Pipeline</h4>
+                <p><code>Full Text &rarr; Lexer/Tokenize &amp; Case-fold &rarr; Stopwords &rarr; Stemming (Porter heuristic) vs. Lemmatization (Dictionary + POS) &rarr; Noun Groups &amp; Zones &rarr; Index Terms</code>.<br />Zipf&rsquo;s Law: <code>freq &prop; 1/rank</code>; Heaps&rsquo; Law: <code>|V| = K&middot;n<sup>&beta;</sup></code>.</p>
+              </div>
+              <div class="cheat-card">
+                <h4>3. Retrieval Process &amp; Index</h4>
+                <p><strong>Offline:</strong> Crawl &rarr; Text Ops &rarr; Indexer builds Inverted Index (<code>Dictionary + sorted docID Postings</code>).<br /><strong>Online:</strong> Query Ops (identical pipeline!) &rarr; Postings Merge <code>O(x+y)</code> &rarr; Score &amp; Rank &rarr; Feedback.</p>
+              </div>
+              <div class="cheat-card">
+                <h4>4. Formal Quadruple &amp; Models</h4>
+                <p><strong><code>[D, Q, F, R(q_i, d_j)]</code></strong>:<br />&bull; <strong>Boolean:</strong> Sets, DNF, binary <code>{0,1}</code>, no ranking.<br />&bull; <strong>Vector Space:</strong> <code>cos(&theta;) = (d&middot;q)/(||d||||q||)</code> with <code>w = tf &middot; log(N/df)</code>.<br />&bull; <strong>Probabilistic:</strong> PRP Bayes odds (BIM) &amp; BM25 (<code>k<sub>1</sub></code> saturation + <code>b</code> length).</p>
+              </div>
+              <div class="cheat-card">
+                <h4>5. Core Formulas</h4>
+                <p><code>P = TP/(TP+FP)</code> &bull; <code>R = TP/(TP+FN)</code><br /><code>F<sub>1</sub> = 2PR/(P+R)</code> &bull; <code>IDF = log<sub>10</sub>(N/df)</code><br /><code>Jaccard(A,B) = |A&cap;B|/|A&cup;B|</code></p>
+              </div>
+              <div class="cheat-card">
+                <h4>6. Info Access &amp; Visual UIs</h4>
+                <p><strong>Berrypicking:</strong> User need &amp; queries evolve over multiple steps.<br /><strong>UIs:</strong> Autocomplete, Facets, KWIC bold snippets, <strong>TileBars</strong> (length + segment term density), Scatter/Gather clusters, Rocchio feedback.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: GUIDED PRACTICE PROBLEMS
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Guided Practice Problems (Solve Before Revealing!)</span>
+              <div class="title-meta">
+                <span class="marks-note">5 Step-by-Step Drills</span>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P1 (Precision, Recall &amp; F<sub>1</sub>):</strong> A corpus has <code>500</code> documents, with <code>40</code> actually relevant to a query. Your engine returns <code>30</code> documents, of which <code>24</code> are truly relevant. Find Precision, Recall, and F<sub>1</sub> Score.</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p1-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p1-ans">
+                <code>TP = 24</code>, <code>Retrieved = 30</code>, <code>Total Relevant = 40</code>.<br />
+                &bull; <code>Precision = 24 / 30 = <strong>0.80 (80%)</strong></code><br />
+                &bull; <code>Recall = 24 / 40 = <strong>0.60 (60%)</strong></code><br />
+                &bull; <code>F<sub>1</sub> = (2 &times; 0.80 &times; 0.60) / (0.80 + 0.60) = 0.96 / 1.40 = <strong>0.6857 (68.57%)</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P2 (Cosine Similarity &amp; Length Invariance):</strong> Two documents share query terms <code>(hadoop, spark)</code> with TF-IDF weights <code>D<sub>A</sub> = (3, 4)</code> and <code>D<sub>B</sub> = (6, 8)</code> (suppose <code>D<sub>B</sub></code> is literally <code>D<sub>A</sub></code> copy-pasted twice!). Query vector is <code>Q = (4, 3)</code>. Compute <code>cos(D<sub>A</sub>, Q)</code> and <code>cos(D<sub>B</sub>, Q)</code> and explain what happens!</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p2-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p2-ans">
+                &bull; <code>||D<sub>A</sub>|| = &radic;(9 + 16) = 5</code>, <code>||Q|| = 5</code>, Dot <code>D<sub>A</sub>&middot;Q = 12 + 12 = 24</code> &rarr; <code>cos(D<sub>A</sub>, Q) = 24 / 25 = <strong>0.9600</strong></code>.<br />
+                &bull; <code>||D<sub>B</sub>|| = &radic;(36 + 64) = 10</code>, Dot <code>D<sub>B</sub>&middot;Q = 24 + 24 = 48</code> &rarr; <code>cos(D<sub>B</sub>, Q) = 48 / (10 &times; 5) = 48 / 50 = <strong>0.9600</strong></code>!<br />
+                <strong>Insight:</strong> Doubling document length leaves Cosine Similarity <strong>identical</strong> (length-invariant), whereas raw dot product doubled from 24 to 48!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P3 (Inverted Index Merge Complexity):</strong> Postings list for term <code>&ldquo;big&rdquo;</code> has <code>1,200</code> sorted docIDs and <code>&ldquo;retrieval&rdquo;</code> has <code>350</code> sorted docIDs. What is the maximum number of pointer comparisons required to evaluate <code>big AND retrieval</code> using the sorted merge algorithm?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p3-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p3-ans">
+                In standard sorted two-pointer merge intersection, each comparison advances at least one pointer (or both on match). Worst case touches every element before finishing: <code>x + y = 1,200 + 350 = <strong>1,550 comparisons (O(x + y))</strong></code>&mdash;never <code>O(x &times; y)</code>!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P4 (Mean Average Precision &mdash; MAP):</strong> For a single query having exactly <code>2</code> relevant documents in the corpus, the engine ranks the two relevant documents at positions <strong>#1</strong> and <strong>#4</strong>. Compute Average Precision (AP).</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p4-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p4-ans">
+                Calculate Precision at each rank where a relevant hit occurs:<br />
+                &bull; At Rank #1 (1st relevant found): <code>P@1 = 1 / 1 = 1.00</code><br />
+                &bull; At Rank #4 (2nd relevant found out of 4 seen): <code>P@4 = 2 / 4 = 0.50</code><br />
+                &bull; Average across the 2 relevant docs: <code>AP = (1.00 + 0.50) / 2 = <strong>0.75 (75%)</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P5 (Porter Stemmer Trap + Logical View):</strong> If an indexer stems <code>&ldquo;retrieval&rdquo;</code> with Porter Stemmer during indexing, what happens if the runtime query parser forgets to run stemming on <code>&ldquo;retrieving&rdquo;</code>? Why?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p5-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p5-ans">
+                Index stores stem <code>&ldquo;retriev&rdquo;</code>, whereas unstemmed query searches dictionary for exact token <code>&ldquo;retrieving&rdquo;</code> &rarr; <strong>dictionary lookup miss (0 results / broken Recall!)</strong>. Both Offline Indexing and Online Query Processing MUST apply the exact same normalization &amp; stemming pipeline!
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: 10-MARK UNIVERSITY EXAM QUESTION BANK
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: 10-Mark University Exam Question Bank (Structured Scaffolds)</span>
+              <div class="title-meta">
+                <span class="marks-note">14 Model Scaffolds</span>
+              </div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Define Information Retrieval. Distinguish thoroughly between Information Retrieval (IR) and Data Retrieval (DR) across at least 8 criteria.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Define IR, Information Need, Query &amp; Relevance + ATM vs Librarian analogy (3M); Complete 10-row comparison table: Matching (Partial vs Exact), Inference (Inductive vs Deductive), Data (Unstructured vs Relational), Ordering (Ranked vs Unordered), Error Sensitivity, Query Lang &amp; Metrics (5M); Synonymy/Polysemy challenge note (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M): Explain what is meant by the Logical View of a Document. Describe each step in transforming full text into index terms.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Spectrum from Full Text to Manual/Automated Index Terms &amp; Metadata Zones (2M); Draw <strong>Fig 2.1 Pipeline Diagram</strong> (2M); Unpack Lexical Analysis/Case-folding, Stopword removal (+ phrase hazard), Stemming vs Lemmatization comparison, Noun-group selection, Zipf&rsquo;s/Heaps&rsquo; laws + Worked trace <code>E2.1</code> (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Compare Stemming vs. Lemmatization with examples, edge-case errors (over-stemming &amp; under-stemming), and trade-offs.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Morphological goal in Logical View (2M); Porter rule-based suffix chopping vs dictionary + POS lemmatizer (3M); Side-by-side 4-row table + concrete errors (<code>studies &rarr; studi/study</code>, <code>better &rarr; good</code>, <code>universe/university</code>) (3M); Index consistency requirement between offline and query side (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M): Draw and explain the complete Information Retrieval Process (Offline Indexing vs. Online Querying + Feedback).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw full labeled <strong>Fig 3.1 Architecture</strong> showing Collection, Text Ops, Indexer, Inverted Index, Query Ops, Searching/Ranking, Ranked UI &amp; Feedback loop (4M); Explain Offline vs Online roles cleanly (4M); Why both pipelines must mirror identical preprocessing (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Explain the Inverted Index data structure (Dictionary + Postings Lists) and how Boolean AND vs. Phrase Queries execute efficiently.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Limitations of linear full-text scan <code>O(N)</code> vs Inverted Index (2M); Dictionary (<code>V, df</code>) vs sorted Postings <code>(docID, tf, positions)</code> (3M); Sorted two-pointer intersection <code>O(x+y)</code> + positional proximity check &amp; worked <code>E3.1</code> trace on 3 docs (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Give the Formal Characterization of an IR model [D, Q, F, R(q_i, d_j)]. Explain the Boolean Model with its strengths and limitations.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Define all four elements <code>D, Q, F, R</code> accurately (3M); Formal Boolean quadruple <code>w &isin; {0,1}, DNF, Set Algebra, R &isin; {0,1}</code> + Venn diagram (4M); Crisp semantics benefit vs 4 drawbacks: No ranking, no partial match, Feast-or-Famine query burden, equal term importance (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Explain the Vector Space Model (VSM) in detail. Derive TF-IDF weighting and Cosine Similarity, and explain why Cosine normalizes length.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Formal quadruple + geometry diagram (<code>d, q &isin; &Ropf;<sup>t</sup>, angle &theta;</code>) (3M); TF, IDF <code>log(N/df)</code>, and TF-IDF roles (suppress common noise, reward discriminative terms) (3M); Cosine formula + proof why raw dot product penalizes concise docs while <code>cos(&theta;)</code> stays length-invariant (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M &mdash; Numerical): Compute TF-IDF weights and Cosine Similarity scores to rank candidate documents D1, D2, D3 against query Q.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Present full <code>IDF = log<sub>10</sub>(N/df)</code> table (2M), multiply weights into <code>d<sub>j</sub></code> and <code>q</code> vectors (3M), compute Euclidean L2 norms <code>||d<sub>j</sub>||</code> and <code>||q||</code> (2M), evaluate dot products &rarr; Cosine scores &rarr; Final sorted ranking (e.g. <code>E4.1</code> style) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): Explain the Probabilistic Model for IR (Probability Ranking Principle, Binary Independence Model, and Okapi BM25).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Probability Ranking Principle (PRP) &amp; Bayes Odds ratio <code>P(R|d)/P(R&#772;|d)</code> (3M); BIM log-odds weight equation with <code>p<sub>i</sub>, q<sub>i</sub></code> &amp; two-phase estimation (3M); Okapi BM25 enhancements: <code>k<sub>1</sub></code> term saturation (spam-proofing) + <code>b</code> length normalization + <code>E4.2</code> check (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Compare Boolean, Vector Space, and Probabilistic IR models in a structured table across framework, ranking, assumptions, and use cases.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Short overview of <code>[D, Q, F, R]</code> taxonomy (2M); Draw <strong>Fig 4.1 3-panel intuition diagram</strong> (3M); Full 7-row comparison table (Framework, Weights, Independence Assumption, Ranking, Partial Match, Strengths, Weaknesses) (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Why is Accuracy unsuitable for evaluating search engines? Define Precision, Recall, F1 Score, and MAP with a worked numerical.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Unbalanced corpus TN trap (<code>99.99%</code> accuracy with <code>0%</code> recall) (2M); Precision, Recall, Harmonic Mean F1 &amp; Rank-aware MAP formulas (4M); Worked numerical <code>E1.1</code> (<code>TP=15, FP=10, FN=5 &rarr; P=0.60, R=0.75, F1=0.6667</code>) + P/R trade-off curve note (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M): Explain the Information Access Process and Marcia Bates&rsquo; Berrypicking Model. Contrast it with the classic static IR loop.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Limitations of single-shot static query assumption (2M); 5-step human-in-the-loop Information Access cycle (3M); Berrypicking model &amp; <strong>Fig 5.1A</strong> loop diagram + 6 real tactics (Footnote chasing, Citation searching, Journal run, Area scan, Subject/Author search) (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): Describe Search User Interfaces and Result Visualization techniques: Autocomplete, Facets, KWIC, TileBars, and Clustering.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Query specification aids (Autocomplete, Spellcheck, Faceted filters combining IR + DR) (3M); Presentation &amp; KWIC bold context snippets (2M); Hearst&rsquo;s <strong>TileBars</strong> diagram (<strong>Fig 5.1B</strong> explaining segment shading + doc width) + Scatter/Gather clustering to resolve polysemy (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M): Explain Relevance Feedback in IR (Explicit, Implicit, Pseudo-Blind) and derive query steering via the Rocchio algorithm.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Motivation: bridging user&rsquo;s initial incomplete query toward true information need (2M); Explicit checkboxes vs Implicit click/dwell signals vs Pseudo-RF (top-<code>k</code> blind assumption &amp; drift risk) (4M); Rocchio formula <code>q<sub>new</sub> = &alpha;q<sub>0</sub> + &beta;&mu;(R) &minus; &gamma;&mu;(NR)</code> + hyperparameter intuition (4M).</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: COMPREHENSIVE UNIT 1 QUIZ (BEHIND START BUTTON)
+               ============================================================== -->
+          <section class="quiz-card" id="part-9">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 9: Unit 1 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 conceptual MCQs + 8 verified numericals = 33 questions (hidden until clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-unit-1">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:56ch; margin:0 auto 1rem;">
+                Test yourself across every Unit 1 concept: IR vs. Data Retrieval, Precision/Recall/F1/MAP, Logical View (Stopwords, Stemming, Lemmatization, Zipf/Heaps), Inverted Index &amp; Phrase Search, Formal Quadruple, Boolean/Vector Space (TF-IDF + Cosine)/Probabilistic (BIM + BM25), and Berrypicking/TileBars/Rocchio UIs.
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 1 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
+  <script src="../../assets/js/unit-quiz.js"></script>
+  <script src="assets/unit1-interactive.js"></script>
+  <script defer src="../../assets/data/search-index.js"></script>
+  <script src="../../assets/data/formula-sheets.js"></script>
+  <script src="../../assets/data/syllabus-data.js"></script>
+  <script src="../../assets/js/site-tools.js"></script>
+  <script src="../../assets/js/annotate.js"></script>
+</body>
+</html>

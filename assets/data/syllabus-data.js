@@ -147,5 +147,42 @@ window.SITE_SYLLABUS_DATA = {
         text: "U5 : Introduction to Application Security and Penetration Testing. Authorization Mechanisms: Single Sign-On, Biometrics, OTP, Open Authentication Standards. Overview of Secure Sockets Layer (SSL) and Pretty Good Privacy (PGP)"
       }
     ]
+  },
+  irbd: {
+    label: "IRBD (IT)",
+    title: "Information Retrieval & Big Data (IRBD)",
+    fullPage: "subjects/irbd/syllabus.html",
+    units: [
+      {
+        id: "u1",
+        code: "U1",
+        url: "subjects/irbd/unit-1.html",
+        text: "1. Introduction, Information retrieval V/S Data Retrieval, logical view of documents, retrieval process. Basic models for IR and their formal characterization. User interfaces and visualizations, Information access process."
+      },
+      {
+        id: "u2",
+        code: "U2",
+        url: "subjects/irbd/syllabus.html#syl-u2",
+        text: "2. Introduction to Big Data \u2013 Traits of Big Data. Need and importance of Big Data. Challenges of Conventional Systems. Drivers of Big Data. Introduction to Data Pipelines."
+      },
+      {
+        id: "u3",
+        code: "U3",
+        url: "subjects/irbd/syllabus.html#syl-u3",
+        text: "3. Big Data Storage \u2013 Introduction to Apache Hadoop, History of Hadoop. Hadoop Distributed File System (HDFS), Architecture and Goals. Namenodes and Datanodes. Federation. Storing and Retrieving Data. Hadoop Data flow, Data Ingest with Flume and Sqoop. Hadoop Archives."
+      },
+      {
+        id: "u4",
+        code: "U4",
+        url: "subjects/irbd/syllabus.html#syl-u4",
+        text: "4. Hadoop Ecosystem: MapReduce \u2013 Architecture, Goals & Features. MapReduce Jobs & Design Patterns. Job Scheduling and Failures, Task Execution, Types and Formats. Introduction to YARN \u2013 ResourceManager, NodeManager, ApplicationMaster, Containers. Overview of Hive, Pig, HBase, ZooKeeper and Cassandra."
+      },
+      {
+        id: "u5",
+        code: "U5",
+        url: "subjects/irbd/syllabus.html#syl-u5",
+        text: "5. Big Data Processing \u2013 Stream Data Model and Architecture, Stream Computing, Filtering Streams. Introduction to Apache Spark: Architecture & Applications. Introduction to Apache Kafka, Spark vs Kafka, Architecture & Applications. Overview of SparkML."
+      }
+    ]
   }
 };

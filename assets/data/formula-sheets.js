@@ -19,5 +19,10 @@ window.SITE_FORMULA_SHEETS = {
       { t: "Ranking Ties: 100, 90, 90, 80", b: "ROW_NUMBER() = 1, 2, 3, 4 (unique sequence)\nRANK()       = 1, 2, 2, 4 (skips rank 3)\nDENSE_RANK() = 1, 2, 2, 3 (zero gaps -> use for Nth Highest!)" },
       { t: "HTTP Status Codes & Caching Rules", b: "200 OK | 201 Created | 304 Not Modified (ETag valid)\n401 Unauthenticated | 403 Forbidden (No Role) | 409 Conflict\n429 Rate Limited | 502 Bad Gateway | 504 Gateway Timeout\nno-cache = local copy + server ETag check | no-store = ZERO caching" },
       { t: "Web Security & React Essentials", b: "IDOR Fix: WHERE id = @id AND owner_id = @tokenUserId\nXSS Defense: Escape output + HttpOnly Cookies + CSP\nReact Race Fix: useEffect cleanup return () => controller.abort()\nReflow-Free 60fps CSS: animate transform & opacity (GPU)" }
+    ],
+    irbd: [
+      { t: "IR Evaluation & Accuracy Trap (Unit 1)", b: "Precision = TP / (TP + FP) | Recall = TP / (TP + FN)\nF1 = 2*P*R / (P + R) | AP = (1/m) * Sum(Precision@rank_k)\nAccuracy fails on imbalanced web corpora (TN inflates near 100%)" },
+      { t: "TF-IDF & Vector Space Cosine (Unit 1)", b: "IDF_i = log10(N / df_i) | Weight w_ij = tf_ij * IDF_i\ncos(d, q) = (d . q) / (||d|| * ||q||)\nCosine normalizes doc length so long docs don't outscore concise ones" },
+      { t: "Probabilistic BM25, Jaccard & Rocchio (Unit 1)", b: "BM25 TF Factor = tf*(k1+1) / (tf + k1*(1 - b + b*(dl/avgdl)))\nBIM Odds Weight = log( [p_i*(1 - q_i)] / [q_i*(1 - p_i)] )\nJaccard(A, B) = |A cap B| / |A cup B|\nRocchio = a*q0 + b*mean(Dr) - c*mean(Dnr)" }
     ]
 };
