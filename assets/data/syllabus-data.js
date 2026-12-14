@@ -180,7 +180,7 @@ window.SITE_SYLLABUS_DATA = {
       {
         id: "u5",
         code: "U5",
-        url: "subjects/irbd/syllabus.html#syl-u5",
+        url: "subjects/irbd/unit-5.html",
         text: "5. Big Data Processing \u2013 Stream Data Model and Architecture, Stream Computing, Filtering Streams. Introduction to Apache Spark: Architecture & Applications. Introduction to Apache Kafka, Spark vs Kafka, Architecture & Applications. Overview of SparkML."
       }
     ]

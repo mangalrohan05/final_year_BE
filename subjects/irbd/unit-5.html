@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRBD Unit 5 — Stream Computing, Bloom Filters, Apache Spark, Kafka &amp; SparkML</title>
+  <link rel="manifest" href="../../manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg" />
+  <link rel="stylesheet" href="../../assets/css/study-dsa.css" />
+  <link rel="stylesheet" href="../../assets/css/study-tools.css" />
+  <style>
+    :root { --accent: #c2410c; --hero: linear-gradient(135deg, #0f172a 0%, #7c2d12 56%, #c2410c 100%); }
+    [data-theme="dark"] { --accent: #fb923c; --hero: linear-gradient(135deg, #020617 0%, #6c240e 55%, #9a3412 100%); }
+    .brand-tag { background: var(--hero); color: #fff; border: none; }
+    code { overflow-wrap: anywhere; }
+  </style>
+  <script src="../../assets/js/page-shell.js"></script>
+</head>
+<body data-theme-default="dark" data-sidebar-legacy-key="irbd_u5_sidebar">
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">&#9776; Parts</button>
+      <a href="../../index.html#branch/it" class="btn">&larr; Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">IRBD</span>
+        <span>Information Retrieval &amp; Big Data (IT)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 5 Table of Contents">
+      <div class="nav-group-title">Unit 5 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 5 Overview &amp; Formulas</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: Stream Data Model, Computing &amp; Filtering</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: Apache Spark Architecture, DAG &amp; Apps</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: Apache Kafka Architecture &amp; Mechanics</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: Spark vs. Kafka &amp; Joint Pipelines</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: Overview of SparkML (Pipelines &amp; Algos)</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: Verified Python/PySpark Code &amp; Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Guided Practice Problems (5)</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: 10-Mark Exam Bank (14 Qs)</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: Unit 5 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>&rsaquo;</span>
+            <a href="../../index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>&rsaquo;</span>
+            <a href="index.html?branch=it" style="color:var(--blue); text-decoration:none; font-weight:600;">IRBD</a>
+            <span>&rsaquo;</span>
+            <strong style="color:var(--text);">Unit 5</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" href="syllabus.html?branch=it">Syllabus</a>
+            <a class="btn" href="unit-1.html?branch=it">U1: IR Basics</a>
+            <a class="btn" href="unit-2.html?branch=it">U2: Big Data</a>
+            <a class="btn" href="unit-3.html?branch=it">U3: Hadoop/HDFS</a>
+            <a class="btn" href="unit-4.html?branch=it">U4: MapReduce/YARN</a>
+            <a class="btn btn-primary" href="unit-5.html?branch=it">U5: Spark &amp; Kafka</a>
+            <a class="btn" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="unit-5">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 5 &bull; STREAM COMPUTING, BLOOM FILTERS, APACHE SPARK, KAFKA &amp; SPARKML</span>
+            <h1>Stream Processing, Apache Spark, Apache Kafka &amp; SparkML Pipelines</h1>
+            <p>
+              <strong>Unit 5 Syllabus (Verbatim):</strong> 5. Big Data Processing &ndash; Stream Data Model and Architecture, Stream Computing, Filtering Streams. Introduction to Apache Spark: Architecture &amp; Applications. Introduction to Apache Kafka, Spark vs Kafka, Architecture &amp; Applications. Overview of SparkML.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-1">P1: Streams &amp; Bloom</a>
+              <a class="jump-chip" href="#part-2">P2: Apache Spark</a>
+              <a class="jump-chip" href="#part-3">P3: Apache Kafka</a>
+              <a class="jump-chip" href="#part-4">P4: Spark vs Kafka</a>
+              <a class="jump-chip" href="#part-5">P5: SparkML</a>
+              <a class="jump-chip" href="#part-6">P6: Code &amp; Sheet</a>
+              <a class="jump-chip" href="#part-7">P7: Practice</a>
+              <a class="jump-chip" href="#part-8">P8: 10M Bank</a>
+              <a class="jump-chip" href="#part-9">P9: 33-Q Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit Overview, Syllabus Mapping &amp; Real-Time Equations</span>
+              <div class="title-meta">
+                <span class="marks-note">Real-Time Computing &amp; ML Finale</span>
+              </div>
+            </div>
+
+            <div class="callout simple-box">
+              <span class="callout-head">How Unit 5 Completes the IRBD Journey</span>
+              Units 3&ndash;4 gave you batch reliability (HDFS + MapReduce), yet MapReduce writes to disk after every single map-reduce loop&mdash;too slow for fraud blocking in 30 ms or training 50-pass ML classifiers! <strong>Unit 5 shifts into modern real-time Big Data processing:</strong> first, probabilistic single-pass algorithms (<strong>Stream Computing &amp; Bloom Filters</strong>) tame unbounded live data in tight RAM; next, <strong>Apache Kafka</strong> moves streams safely at million-events/sec velocity; <strong>Apache Spark</strong> processes data 10&ndash;100&times; faster inside Executor RAM using DAGs; and <strong>SparkML</strong> trains scalable Machine Learning pipelines right on top of Spark DataFrames!
+            </div>
+
+            <h3>Syllabus-to-Part Mapping &amp; Teaching Order</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Core Concepts Covered</th><th>Verbatim Syllabus Phrase</th><th>Examples / Marks</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 1</strong></td><td>Unbounded Streams, Working vs. Archival Store, Standing Queries/Windows, Reservoir/DGIM/FM, Bloom Filters</td><td>Stream Data Model and Architecture, Stream Computing, Filtering Streams</td><td><code>E5.1</code> &bull; <strong>Fig 5.1</strong> &bull; 10M Fav</td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Why Spark beats MR I/O, Driver/Executors, RDD Lineage, Narrow vs. Wide Stages, DataFrames/Catalyst &amp; 4 Spark Modules</td><td>Introduction to Apache Spark: Architecture &amp; Applications</td><td><code>E5.2</code> &bull; <strong>Fig 5.2</strong> &bull; 10M</td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>Kafka Topics, Partitions, Offsets, Producers, Brokers/ISR, KRaft, Consumer Group Concurrency &amp; Zero-Copy I/O</td><td>Introduction to Apache Kafka, Architecture &amp; Applications</td><td><code>E5.3</code> &bull; <strong>Fig 5.3</strong> &bull; 10M</td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>Decoupling Highway (Kafka) vs. Compute Engine (Spark) &mdash; 8-row comparison + Joint Production Pattern</td><td>Spark vs Kafka</td><td>10M Guaranteed</td></tr>
+                  <tr><td><strong>Part 5</strong></td><td><code>spark.ml</code> DataFrame Pipelines, Estimators, Transformers, VectorAssembler, Evaluators, CrossValidator &amp; ALS/ML Algos</td><td>Overview of SparkML</td><td>5M / 10M</td></tr>
+                  <tr><td><strong>Parts 6&ndash;9</strong></td><td>Verified Python Bloom Filter + PySpark Pipeline Snippet, Cheat Sheet, Practice Drills, 14 Scaffolds &amp; 33-Q Quiz</td><td>Full Exam Mastery</td><td><code>P1&ndash;P5</code>, <code>Q1&ndash;Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout remember-box">
+              <span class="callout-head">Essential Unit 5 Mathematical &amp; Scaling Rules</span>
+              <span class="step-line">&bull; <strong>Optimal Bloom Filter Hash Count:</strong> <code>k = (m / n) &times; ln(2)</code> &nbsp;(where <code>ln(2) &approx; 0.693</code>, <code>m</code> = bits in array, <code>n</code> = inserted items).</span>
+              <span class="step-line">&bull; <strong>Bloom False Positive Rate:</strong> <code>p &approx; (1 &minus; e<sup>&minus;k&middot;n/m</sup>)<sup>k</sup></code> &nbsp;(<strong>False Negative Rate = 0% always!</strong>).</span>
+              <span class="step-line">&bull; <strong>Kafka Max Consumer Parallelism:</strong> Inside one Consumer Group, <code>Max Active Consumers = Partition Count P</code> (extra consumers sit idle!).</span>
+              <span class="step-line">&bull; <strong>Kafka Broker Retention Storage:</strong> <code>Disk = Ingestion_MB_per_sec &times; 86,400 s/day &times; Days &times; RF</code>.</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: STREAM DATA MODEL, COMPUTING & FILTERING STREAMS
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: Stream Data Model &amp; Architecture, Stream Computing &amp; Filtering Streams</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Stream Model, Computing &amp; Filtering</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Warehouse Ledger vs. Highway Radar Camera Analogy</span>
+              Classic Hadoop analyzes data already resting calmly inside an HDFS warehouse&mdash;you can walk back and re-count crates whenever you want. A <strong>Data Stream</strong> is a 10-lane expressway where cars fly past once at 100 km/h! You cannot freeze traffic to sort every car; you get <strong>one single glance</strong> as tuples pass through limited working memory!
+            </div>
+
+            <h3>2. Stream Data Model &amp; Architecture Components</h3>
+            <p>
+              Unlike static finite relations, a <strong>Stream</strong> is a continuous, unbounded, time-ordered sequence of events arriving rapidly with shifting bursts. A <strong>Stream Management Architecture</strong> balances four components cleanly:
+            </p>
+            <ul>
+              <li><strong>Stream Sources:</strong> Sensors, web clicks, stock market ticks, NetFlow packets pushing data into the system (system cannot dictate input rate!).</li>
+              <li><strong>Stream Processor &amp; Standing Queries:</strong> Executes continuously-running <strong>Standing Queries</strong> (e.g., <em>&ldquo;Alert immediately whenever 5-minute avg temperature exceeds 80 C!&rdquo;</em>) alongside optional <strong>Ad-Hoc Queries</strong>.</li>
+              <li><strong>Limited Working Memory (RAM Windows):</strong> Holds only recent summaries/windows because fitting infinite past streams in RAM is impossible! Supports <strong>Tumbling Windows</strong> (fixed disjoint <code>[0-5m), [5-10m)</code>), <strong>Sliding Windows</strong> (<code>last 10m updated every 1m</code>), <strong>Session Windows</strong> (grouped by inactivity gap), and <strong>Watermarks</strong> (bounded wait threshold for delayed network packets!).</li>
+              <li><strong>Archival Store (Cold Disk):</strong> Receives compressed snapshots or aggregates when historical audits are needed later (too slow for inline live lookup).</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 282" width="760" height="282" role="img" aria-label="Stream Data Model Architecture with Sources, Working Memory Windows and Archival Store alongside Bloom Filter Bit Array Check" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="744" height="266" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Fig 5.1 &mdash; Stream Computing Architecture &amp; Bloom Filter Bit-Array Membership</text>
+
+                <!-- Left: Stream Data Model Architecture -->
+                <rect x="20" y="44" width="352" height="218" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="196" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">A. Stream Data Model Architecture</text>
+
+                <rect x="34" y="84" width="96" height="54" rx="6" fill="#ffffff" stroke="#1d4ed8"/>
+                <text x="82" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Stream Inputs</text>
+                <text x="82" y="122" text-anchor="middle" font-size="8.5" fill="#475569">IoT / Clicks (Unbounded)</text>
+
+                <path d="M130 111 L156 111" stroke="#1d4ed8" stroke-width="2"/>
+
+                <rect x="158" y="76" width="122" height="70" rx="6" fill="#0f172a" stroke="#c2410c" stroke-width="1.6"/>
+                <text x="219" y="97" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fdba74">Stream Processor</text>
+                <text x="219" y="113" text-anchor="middle" font-size="8" fill="#e2e8f0">Standing Queries</text>
+                <text x="219" y="127" text-anchor="middle" font-size="8" fill="#e2e8f0">Windows + Sketch</text>
+
+                <path d="M280 111 L302 111" stroke="#047857" stroke-width="2"/>
+                <rect x="302" y="84" width="58" height="54" rx="6" fill="#ecfdf5" stroke="#047857"/>
+                <text x="331" y="107" text-anchor="middle" font-size="8.5" font-weight="800" fill="#065f46">Live</text>
+                <text x="331" y="121" text-anchor="middle" font-size="8.5" font-weight="800" fill="#065f46">Alerts</text>
+
+                <!-- Working & Archival Storage -->
+                <rect x="38" y="172" width="146" height="68" rx="6" fill="#fff7ed" stroke="#c2410c"/>
+                <text x="111" y="192" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9a3412">Working RAM</text>
+                <text x="111" y="208" text-anchor="middle" font-size="8.5" fill="#334155">Sliding Windows &amp;</text>
+                <text x="111" y="222" text-anchor="middle" font-size="8.5" fill="#334155">Bloom/DGIM Sketches</text>
+
+                <rect x="206" y="172" width="148" height="68" rx="6" fill="#ffffff" stroke="#64748b"/>
+                <text x="280" y="192" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Archival Store</text>
+                <text x="280" y="208" text-anchor="middle" font-size="8.5" fill="#475569">Large Historical Disk</text>
+                <text x="280" y="222" text-anchor="middle" font-size="8.5" fill="#475569">(Slow Batch Audits)</text>
+
+                <path d="M180 146 L130 172" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="3,2"/>
+                <path d="M250 146 L276 172" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2"/>
+
+                <!-- Right: Bloom Filter -->
+                <rect x="388" y="44" width="352" height="218" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+                <text x="564" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">B. Filtering Streams: Bloom Filter (m-Bit Array)</text>
+
+                <rect x="406" y="78" width="90" height="34" rx="5" fill="#ecfdf5" stroke="#047857"/>
+                <text x="451" y="99" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">Add &ldquo;apple&rdquo;</text>
+
+                <!-- 8-bit array -->
+                <rect x="414" y="132" width="36" height="28" fill="#ffffff" stroke="#64748b"/>
+                <text x="432" y="150" text-anchor="middle" font-size="10" font-weight="800" fill="#64748b">0</text>
+                <rect x="450" y="132" width="36" height="28" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+                <text x="468" y="150" text-anchor="middle" font-size="10" font-weight="800" fill="#9a3412">1</text>
+                <rect x="486" y="132" width="36" height="28" fill="#ffffff" stroke="#64748b"/>
+                <text x="504" y="150" text-anchor="middle" font-size="10" font-weight="800" fill="#64748b">0</text>
+                <rect x="522" y="132" width="36" height="28" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+                <text x="540" y="150" text-anchor="middle" font-size="10" font-weight="800" fill="#9a3412">1</text>
+                <rect x="558" y="132" width="36" height="28" fill="#ffffff" stroke="#64748b"/>
+                <text x="576" y="150" text-anchor="middle" font-size="10" font-weight="800" fill="#64748b">0</text>
+                <rect x="594" y="132" width="36" height="28" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+                <text x="612" y="150" text-anchor="middle" font-size="10" font-weight="800" fill="#9a3412">1</text>
+                <rect x="630" y="132" width="36" height="28" fill="#ffffff" stroke="#64748b"/>
+                <text x="648" y="150" text-anchor="middle" font-size="10" font-weight="800" fill="#64748b">0</text>
+                <rect x="666" y="132" width="36" height="28" fill="#ffffff" stroke="#64748b"/>
+                <text x="684" y="150" text-anchor="middle" font-size="10" font-weight="800" fill="#64748b">0</text>
+
+                <path d="M460 112 L468 130" stroke="#047857" stroke-width="1.5"/>
+                <path d="M490 112 L540 130" stroke="#047857" stroke-width="1.5"/>
+                <text x="564" y="182" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Test query x across k independent hashes:</text>
+                <text x="564" y="202" text-anchor="middle" font-size="9" font-weight="800" fill="#047857">&bull; Any bit == 0 &rarr; 100% NOT PRESENT (Zero False Negatives!)</text>
+                <text x="564" y="220" text-anchor="middle" font-size="9" font-weight="800" fill="#b91c1c">&bull; All bits == 1 &rarr; PROBABLY PRESENT (Tiny False Positive risk)</text>
+                <text x="564" y="242" text-anchor="middle" font-size="8.5" fill="#475569">Also know: Reservoir Sampling &bull; DGIM Windowing &bull; Flajolet-Martin</text>
+              </svg>
+              <div class="diagram-caption">Bloom Filters let streams test billions of allowed/blocked keys inside megabytes of RAM before hitting slow disk!</div>
+            </div>
+
+            <h3>3. Classic Stream Computing &amp; Filtering Algorithms</h3>
+            <ul>
+              <li><strong>Reservoir Sampling (Fixed Unbiased Sample of Size <code>s</code>):</strong> Keeps an unbiased random sample of size <code>s</code> from an unknown-length stream by accepting the <code>n</code>-th arriving item with exact probability <code>s / n</code> and replacing a random existing slot!</li>
+              <li><strong>DGIM Algorithm (Datar-Gionis-Indyk-Motwani):</strong> Estimates how many <code>1</code>-bits occurred in the last <code>N</code> stream elements using exponentially-sized power-of-2 buckets consuming only <code>O(log<sup>2</sup> N)</code> bits of memory (max 50% error on the single oldest boundary bucket).</li>
+              <li><strong>Flajolet-Martin / HyperLogLog (Distinct Element Count):</strong> Estimates distinct unique visitors/IPs in tiny RAM by hashing elements and tracking the longest run of trailing zero bits (observing max <code>R</code> trailing zeros implies roughly <code>2<sup>R</sup></code> unique elements!).</li>
+              <li><strong>Bloom Filter (Filtering Streams):</strong> Ultra-compact bit-vector (<code>m</code> bits initialized to <code>0</code>) with <code>k</code> hash functions filtering good vs. spam/malicious keys in O(k) time. Notice standard Bloom filters do <em>not</em> support deleting items cleanly without Switching to Counting Bloom Filters!</li>
+            </ul>
+
+            <div class="formula">
+              <strong>Bloom Filter Optimal Hash Count &amp; False Positive Rate:</strong><br />
+              Optimal Hashes: k = (m / n) &times; ln(2) &nbsp;[ln(2) &approx; 0.693]<br />
+              False Positive Rate: p &approx; (1 &minus; e<sup>&minus;k&middot;n/m</sup>)<sup>k</sup><br />
+              <strong>In Simple Words:</strong> Use roughly <code>0.693</code> hashes per bit-per-item budget. Even with <code>10 bits</code> per stored key and <code>7 hashes</code>, your false alarm probability drops under <code>1%</code> while consuming tiny RAM!
+            </div>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E5.1 &mdash; Bloom Filter Optimal Hashes &amp; False Positive Rate (Solved Numerical)</summary>
+              <div class="solved-problem"><strong>Given:</strong> A stream security gateway allocates <code>m = 1,000,000</code> bits (<code>125 KB</code> RAM!) to store <code>n = 100,000</code> malicious URLs in a Bloom Filter. Calculate: (a) Optimal number of hash functions <code>k</code>, and (b) Resulting False Positive Probability using rounded <code>k = 7</code>!</div>
+              <div class="step">
+                <strong>Step 1 &mdash; Bits per Element &amp; Optimal Hash Count:</strong>
+                <span class="step-line"><code>m / n = 1,000,000 / 100,000 = 10 bits/element</code> &rarr; <code>k = 10 &times; 0.693 = 6.93 &approx; <strong>7 hash functions</strong></code>.</span>
+                <span class="step-line"><strong>Step 2 &mdash; False Positive Probability (k = 7):</strong></span>
+                <span class="step-line"><code>p = (1 &minus; e<sup>&minus;7 &times; 0.1</sup>)<sup>7</sup> = (1 &minus; e<sup>&minus;0.7</sup>)<sup>7</sup> = (1 &minus; 0.4966)<sup>7</sup> = (0.5034)<sup>7</sup> &approx; <strong>0.0082 (0.82%)</strong></code>!</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Optimal k &approx; 7 hashes | False Positive Rate = 0.82% (with 0% False Negatives in just 125 KB RAM!)</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: APACHE SPARK ARCHITECTURE & APPLICATIONS
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: Introduction to Apache Spark &mdash; Architecture, RDDs, DAG &amp; Applications</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Spark Architecture &amp; Applications</span>
+              </div>
+            </div>
+
+            <h3>1. Why Spark Replaced MapReduce (In-Memory DAG Execution)</h3>
+            <p>
+              Hadoop MapReduce hits a brick wall on iterative Machine Learning (where algorithms loop 20&ndash;100 times over the same matrix) and multi-step pipelines because it writes intermediate outputs back to replicated HDFS disk after <em>every single MapReduce pass</em>! <strong>Apache Spark</strong> keeps intermediate partitions cached inside distributed <strong>Executor RAM</strong>, chaining transformations cleanly into an optimized <strong>Directed Acyclic Graph (DAG)</strong> running <strong>10&times;&ndash;100&times; faster</strong> in memory!
+            </p>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 278" width="760" height="278" role="img" aria-label="Apache Spark Master-Worker Architecture (Driver SparkContext, Cluster Manager, Worker Executors caching RAM RDDs) alongside Lazy Lineage DAG Narrow vs Wide Shuffle Stages" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="744" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Fig 5.2 &mdash; Apache Spark Driver/Executor Architecture &amp; Narrow vs. Wide DAG Stages</text>
+
+                <!-- Left: Driver + Cluster Mgr + Executors -->
+                <rect x="20" y="44" width="370" height="214" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                <text x="205" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">A. Spark Runtime Architecture</text>
+
+                <rect x="34" y="76" width="150" height="58" rx="6" fill="#0f172a" stroke="#c2410c" stroke-width="1.5"/>
+                <text x="109" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#fdba74">Driver Program</text>
+                <text x="109" y="112" text-anchor="middle" font-size="8.5" fill="#e2e8f0">SparkSession + DAG</text>
+                <text x="109" y="125" text-anchor="middle" font-size="8" fill="#94a3b8">TaskScheduler</text>
+
+                <rect x="220" y="76" width="154" height="58" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+                <text x="297" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">Cluster Manager</text>
+                <text x="297" y="112" text-anchor="middle" font-size="8.5" fill="#334155">(YARN / K8s / Stand)</text>
+                <text x="297" y="125" text-anchor="middle" font-size="8" fill="#64748b">Allocates Executors</text>
+
+                <path d="M184 105 L218 105" stroke="#1d4ed8" stroke-width="1.8"/>
+
+                <rect x="34" y="156" width="160" height="86" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+                <text x="114" y="175" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">Worker Executor 1</text>
+                <rect x="46" y="184" width="64" height="22" rx="4" fill="#ffffff" stroke="#047857"/>
+                <text x="78" y="198" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Task T1</text>
+                <rect x="118" y="184" width="64" height="22" rx="4" fill="#ffffff" stroke="#047857"/>
+                <text x="150" y="198" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Task T2</text>
+                <rect x="46" y="212" width="136" height="22" rx="4" fill="#fed7aa" stroke="#9a3412"/>
+                <text x="114" y="226" text-anchor="middle" font-size="8.5" font-weight="800" fill="#7c2d12">RAM Cache (RDD Part)</text>
+
+                <rect x="214" y="156" width="160" height="86" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+                <text x="294" y="175" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">Worker Executor N</text>
+                <rect x="226" y="184" width="64" height="22" rx="4" fill="#ffffff" stroke="#047857"/>
+                <text x="258" y="198" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Task T3</text>
+                <rect x="298" y="184" width="64" height="22" rx="4" fill="#ffffff" stroke="#047857"/>
+                <text x="330" y="198" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">Task T4</text>
+                <rect x="226" y="212" width="136" height="22" rx="4" fill="#fed7aa" stroke="#9a3412"/>
+                <text x="294" y="226" text-anchor="middle" font-size="8.5" font-weight="800" fill="#7c2d12">RAM Cache (RDD Part)</text>
+
+                <path d="M109 134 L109 154" stroke="#047857" stroke-width="1.6"/>
+                <path d="M140 134 L260 154" stroke="#047857" stroke-width="1.6"/>
+
+                <!-- Right: Narrow vs Wide DAG -->
+                <rect x="406" y="44" width="334" height="214" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+                <text x="573" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#4c1d95">B. Lazy DAG: Narrow vs. Wide Shuffle Stages</text>
+
+                <rect x="424" y="80" width="134" height="86" rx="6" fill="#ffffff" stroke="#047857" stroke-width="1.4"/>
+                <text x="491" y="98" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">Stage 1 (Narrow)</text>
+                <text x="491" y="116" text-anchor="middle" font-size="8.5" fill="#334155">textFile &rarr; map &rarr; filter</text>
+                <text x="491" y="132" text-anchor="middle" font-size="8.5" font-weight="700" fill="#047857">1-to-1 In-RAM Pipeline</text>
+                <text x="491" y="148" text-anchor="middle" font-size="8" fill="#64748b">(ZERO Network Shuffle!)</text>
+
+                <path d="M558 122 L592 122" stroke="#c2410c" stroke-width="2.2" stroke-dasharray="4,2"/>
+                <text x="575" y="112" text-anchor="middle" font-size="8" font-weight="800" fill="#9a3412">SHUFFLE</text>
+
+                <rect x="594" y="80" width="130" height="86" rx="6" fill="#ffffff" stroke="#c2410c" stroke-width="1.5"/>
+                <text x="659" y="98" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9a3412">Stage 2 (Wide)</text>
+                <text x="659" y="116" text-anchor="middle" font-size="8.5" fill="#334155">reduceByKey / join</text>
+                <text x="659" y="132" text-anchor="middle" font-size="8.5" font-weight="700" fill="#c2410c">&rarr; Action: collect()</text>
+                <text x="659" y="148" text-anchor="middle" font-size="8" fill="#64748b">(Network Partition Mix)</text>
+
+                <rect x="424" y="182" width="300" height="60" rx="6" fill="#ffffff" stroke="#8b5cf6"/>
+                <text x="574" y="201" text-anchor="middle" font-size="9.5" font-weight="800" fill="#4c1d95">4 Core Spark Libraries &amp; Applications</text>
+                <text x="574" y="218" text-anchor="middle" font-size="8.5" fill="#334155">1. Spark SQL (DataFrames + Catalyst Optimizer) &bull; 2. Structured Streaming</text>
+                <text x="574" y="233" text-anchor="middle" font-size="8.5" fill="#334155">3. MLlib / SparkML (Scale ML) &bull; 4. GraphX (PageRank / Social Networks)</text>
+              </svg>
+              <div class="diagram-caption">Narrow transformations pipeline instantaneously inside Executor RAM; ONLY Wide dependencies cut Stage boundaries via Shuffle!</div>
+            </div>
+
+            <h3>2. Core Spark Mechanics &amp; Performance Golden Rules</h3>
+            <ul>
+              <li><strong>RDD (Resilient Distributed Dataset):</strong> Immutable distributed collection partitioned across Executors. If an Executor crashes losing Partition 3 in RAM, Spark simply inspects its <strong>Lineage Graph</strong> (how it was derived) and recomputes ONLY Partition 3 cleanly!</li>
+              <li><strong>Lazy Evaluation:</strong> Calling <code>map()</code>, <code>filter()</code>, or <code>join()</code> builds a logical DAG plan without running a single byte&mdash;execution triggers ONLY when an <strong>Action</strong> (<code>count()</code>, <code>collect()</code>, <code>write()</code>) fires, letting Catalyst push filters down and eliminate redundant scans!</li>
+              <li><strong><code>reduceByKey()</code> vs. <code>groupByKey()</code> Trap (Top Interview Question!):</strong> <code>groupByKey()</code> shuffles EVERY raw un-aggregated KV pair across the network (<code>O(N)</code> disaster), whereas <code>reduceByKey()</code> runs local map-side pre-aggregation first (just like a MapReduce Combiner!), cutting network traffic drastically!</li>
+            </ul>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E5.2 &mdash; Iterative Machine Learning Speedup: MapReduce Disk vs. Spark RAM</summary>
+              <div class="solved-problem"><strong>Given:</strong> A clustering algorithm iterates <code>10 passes</code> over a cached dataset. Initial HDFS read takes <code>100 s</code>, RAM compute per pass takes <code>20 s</code>, and Hadoop MapReduce incurs <code>280 s</code> per iteration re-reading/spilling HDFS intermediate writes (so total MR pass time = <code>300 s</code>). Compare total runtime in MapReduce vs. Spark caching RDD in Executor RAM!</div>
+              <div class="step">
+                &bull; <strong>MapReduce Total (No RAM persistence across iterations):</strong> <code>10 passes &times; (280 + 20) s = <strong>3,000 seconds (50 mins)</strong></code>.<br />
+                &bull; <strong>Spark In-Memory (1 HDFS load + 10 RAM compute passes):</strong> <code>100 s + (10 &times; 20 s) = <strong>300 seconds (5 mins)</strong></code>.<br />
+                &bull; <strong>Speedup Ratio:</strong> <code>3,000 / 300 = <strong>10&times; faster</strong></code> (growing to 50&ndash;100&times; on interactive sub-second queries!).
+              </div>
+              <div class="final-ans">
+                <div>Answer: MapReduce = 3,000 s vs. Spark In-Memory = 300 s (10&times; Speedup)!</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: APACHE KAFKA ARCHITECTURE & APPLICATIONS
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: Introduction to Apache Kafka &mdash; Architecture &amp; Applications</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Kafka Architecture &amp; Applications</span>
+              </div>
+            </div>
+
+            <h3>1. What Apache Kafka Is &amp; Why It Exists</h3>
+            <p>
+              Originally built at <strong>LinkedIn</strong> to untangle spaghetti point-to-point connections (<code>N producers &times; M consumers = N&middot;M pipes</code>), <strong>Apache Kafka</strong> is a high-throughput distributed <strong>Event Streaming Platform / Publish-Subscribe Commit Log</strong>. Unlike traditional queues (RabbitMQ) that *delete* messages the instant one consumer reads them, Kafka retains ordered messages durably on disk for configurable days (<code>7 days</code>) so <strong>multiple independent Consumer Groups</strong> can read, replay, and rewind streams cleanly by offset!
+            </p>
+
+            <h3>2. Core Architecture Components &amp; Why Kafka Is Blazingly Fast</h3>
+            <ul>
+              <li><strong>Topics &amp; Partitions:</strong> Every Topic (<code>orders</code>, <code>clicks</code>) splits into <code>P</code> append-only ordered <strong>Partitions</strong>. Every message gets an immutable <strong>Offset (<code>0, 1, 2, ...</code>)</strong>. Messages with the same partition key (<code>user_id</code>) land in the exact same partition, guaranteeing strict order per key!</li>
+              <li><strong>Brokers &amp; Leader/ISR Replication:</strong> Cluster of Kafka Broker servers hosting Partitions; 1 <strong>Leader Broker</strong> handles all client reads/writes for a partition while <strong>Followers (<code>ISR</code> = In-Sync Replicas)</strong> mirror it for automatic failover (coordinated by <strong>KRaft</strong> Raft quorum in Kafka 3.x+, replacing external ZooKeeper!).</li>
+              <li><strong>Consumer Groups &amp; Offset Tracking:</strong> Multiple services (<code>Billing_Group</code>, <code>Analytics_Group</code>) each track their own read offset! <strong>Rule:</strong> Within ANY single Consumer Group, each partition maps strictly to at most ONE consumer instance (<code>Max Parallel Consumers = P</code>)!</li>
+              <li><strong>Zero-Copy <code>sendfile()</code> + PageCache Speed:</strong> Appending sequentially to disk (<code>O(1)</code>) is virtually as fast as RAM on modern OSes; Kafka writes straight through Linux OS PageCache and uses OS <strong><code>sendfile()</code> zero-copy</strong> syscalls passing NIC bytes directly without copying into JVM heap!</li>
+            </ul>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E5.3 &mdash; Kafka Partition Parallelism &amp; 7-Day Broker Storage Sizing</summary>
+              <div class="solved-problem"><strong>Part A:</strong> Topic <code>telemetry</code> has <code>8 Partitions</code>. Consumer Group <code>A</code> deploys <code>10</code> consumer instances simultaneously. How many sit idle?<br /><strong>Part B:</strong> Sustained ingestion hits <code>100 MB/s</code> (SI: <code>1 TB = 10^6 MB</code>) retained for <code>7 days</code> across Replication Factor <code>RF = 3</code>. Compute total Broker storage needed!</div>
+              <div class="step">
+                &bull; <strong>Part A (Group Parallelism Cap):</strong> One partition serves at most one consumer per group &rarr; <code>8</code> consumers stay busy, and <code>10 &minus; 8 = <strong>2 consumers sit completely IDLE</strong></code>!<br />
+                &bull; <strong>Part B (Retention Footprint):</strong><br />
+                &nbsp;&nbsp;1 day raw = <code>100 MB/s &times; 86,400 s = 8,640,000 MB = 8.64 TB/day</code>.<br />
+                &nbsp;&nbsp;7 days replicated (<code>RF = 3</code>) = <code>8.64 TB/day &times; 7 days &times; 3 = <strong>181.44 TB total Kafka Broker disk</strong></code>!
+              </div>
+              <div class="final-ans">
+                <div>Answer: (A) 2 Idle Consumers | (B) 181.44 TB across Kafka Brokers!</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: SPARK VS KAFKA & JOINT STREAMING ARCHITECTURE
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: Apache Spark vs. Apache Kafka (Complementary Roles!)</span>
+              <div class="title-meta">
+                <span class="marks-note">Guaranteed Exam Comparison</span>
+              </div>
+            </div>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 238" width="760" height="238" role="img" aria-label="Production Joint Architecture: Producers feed Apache Kafka Brokers and Partitions, read concurrently by Spark Structured Streaming Consumer Group for SparkML and Sinks" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="744" height="222" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Fig 5.3 &mdash; How Kafka (Transport Highway) &amp; Spark (Compute Engine) Work Together</text>
+
+                <!-- Col 1: Producers -->
+                <rect x="20" y="56" width="118" height="148" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+                <text x="79" y="78" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7f1d1d">Producers</text>
+                <text x="79" y="106" text-anchor="middle" font-size="9" fill="#334155">&bull; Mobile App</text>
+                <text x="79" y="128" text-anchor="middle" font-size="9" fill="#334155">&bull; Payment POS</text>
+                <text x="79" y="150" text-anchor="middle" font-size="9" fill="#334155">&bull; IoT Gateways</text>
+                <text x="79" y="182" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b91c1c">Key-Hashed Push</text>
+
+                <path d="M138 130 L164 130" stroke="#334155" stroke-width="2"/>
+
+                <!-- Col 2: Apache Kafka Cluster -->
+                <rect x="166" y="48" width="234" height="164" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+                <text x="283" y="69" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">APACHE KAFKA (Event Hub)</text>
+
+                <rect x="180" y="82" width="206" height="32" rx="5" fill="#ffffff" stroke="#c2410c"/>
+                <text x="283" y="102" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">Partition 0: [0] [1] [2] [3] &rarr; Append</text>
+
+                <rect x="180" y="122" width="206" height="32" rx="5" fill="#ffffff" stroke="#c2410c"/>
+                <text x="283" y="142" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">Partition 1: [0] [1] [2] &rarr; Leader/ISR</text>
+
+                <text x="283" y="176" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9a3412">Durable Commit Log &bull; Offset Replay &bull; Zero-Copy</text>
+                <text x="283" y="194" text-anchor="middle" font-size="8" fill="#475569">Decouples Producers &amp; Multi Consumer Groups</text>
+
+                <path d="M400 100 L432 100" stroke="#1d4ed8" stroke-width="2"/>
+                <path d="M400 156 L432 156" stroke="#047857" stroke-width="2"/>
+
+                <!-- Col 3: Spark Structured Streaming & ML -->
+                <rect x="434" y="48" width="174" height="86" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="521" y="69" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">APACHE SPARK</text>
+                <text x="521" y="86" text-anchor="middle" font-size="8.5" fill="#334155">Structured Streaming +</text>
+                <text x="521" y="101" text-anchor="middle" font-size="8.5" fill="#334155">SQL Windows + SparkML</text>
+                <text x="521" y="118" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">Consumer Group #1</text>
+
+                <rect x="434" y="146" width="174" height="66" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+                <text x="521" y="167" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">Audit S3 / HDFS Sink</text>
+                <text x="521" y="183" text-anchor="middle" font-size="8.5" fill="#334155">Consumer Group #2</text>
+                <text x="521" y="198" text-anchor="middle" font-size="8" fill="#475569">(Independent Offsets!)</text>
+
+                <path d="M608 91 L632 91" stroke="#0f172a" stroke-width="2"/>
+                <rect x="634" y="56" width="106" height="78" rx="7" fill="#0f172a" stroke="#047857" stroke-width="1.6"/>
+                <text x="687" y="84" text-anchor="middle" font-size="9.5" font-weight="800" fill="#34d399">Predictions</text>
+                <text x="687" y="101" text-anchor="middle" font-size="8.5" fill="#e2e8f0">Fraud Blocks</text>
+                <text x="687" y="117" text-anchor="middle" font-size="8.5" fill="#e2e8f0">&amp; Gold BI</text>
+              </svg>
+              <div class="diagram-caption">In real companies, you rarely choose &ldquo;Spark OR Kafka&rdquo;&mdash;Kafka buffers streams reliably while Spark runs analytics and ML over them!</div>
+            </div>
+
+            <h3>Comparison Table: Apache Spark vs. Apache Kafka</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Comparison Criterion</th><th>Apache Spark</th><th>Apache Kafka</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Core System Type</strong></td><td><strong>Distributed In-Memory Compute Engine</strong> (Batch + Stream Processing + ML + Graph)</td><td><strong>Distributed Streaming Event Bus / Message Broker</strong> (Pub-Sub Commit Log)</td></tr>
+                  <tr><td><strong>Primary Job</strong></td><td>Transforms, aggregates, joins, queries, and trains ML models across huge datasets</td><td>Ingests, buffers, partitions, replicates, and delivers event streams reliably</td></tr>
+                  <tr><td><strong>Data Storage Role</strong></td><td>Stateless compute over external stores (HDFS, S3, Kafka, DBs); caches RDDs temporarily in RAM</td><td>Persistently retains ordered disk logs for configurable retention (hours/days/compacted forever)</td></tr>
+                  <tr><td><strong>Latency Profile</strong></td><td>Sub-second micro-batches / continuous processing (~100 ms&ndash;minutes)</td><td>Ultra-low single-digit millisecond message broker delivery (&lt; 10 ms)</td></tr>
+                  <tr><td><strong>Internal Abstractions</strong></td><td>Driver, Executors, RDDs, DataFrames, Stages/Tasks, Catalyst Optimizer</td><td>Brokers, Topics, Partitions, Offsets, Producers, Consumer Groups, KRaft</td></tr>
+                  <tr><td><strong>Scaling Unit</strong></td><td>Add Spark Executor nodes / cores + RAM</td><td>Add Topic Partitions + Kafka Broker nodes</td></tr>
+                  <tr><td><strong>Fault Recovery</strong></td><td>Recomputes lost partitions deterministically via RDD Lineage DAG</td><td>Promotes In-Sync Replica (<code>ISR</code>) Follower to Partition Leader automatically</td></tr>
+                  <tr><td><strong>Top Applications</strong></td><td>Large-scale ETL, Churn/Fraud ML (<code>SparkML</code>), Ad-hoc SQL over Parquet, Recommendations</td><td>Microservice event decoupling, Log aggregation, Change Data Capture (CDC), Clickstream buffer</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: OVERVIEW OF SPARKML
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: Overview of SparkML (<code>spark.ml</code> Pipelines &amp; Algorithms)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Overview of SparkML</span>
+              </div>
+            </div>
+
+            <h3>1. Why SparkML Replaced Legacy <code>spark.mllib</code></h3>
+            <p>
+              Early Spark had RDD-based <strong><code>spark.mllib</code></strong> (now in maintenance mode). Modern <strong><code>spark.ml</code> (SparkML)</strong> runs cleanly on top of <strong>DataFrames</strong> (benefiting from Catalyst SQL optimization &amp; Tungsten memory packing) and introduces a clean, standardized <strong>ML Pipeline API</strong> inspired by Python&rsquo;s <code>scikit-learn</code>!
+            </p>
+
+            <h3>2. Four Essential Pipeline Abstractions in SparkML</h3>
+            <ul>
+              <li><strong>1. DataFrame:</strong> Holds raw input columns (<code>text</code>, <code>age</code>, <code>salary</code>), assembled dense/sparse feature <strong><code>Vectors</code></strong>, labels, and final predictions together in one tabular schema.</li>
+              <li><strong>2. Transformer (<code>transform(df) &rarr; df</code>):</strong> Stateless stage turning one DataFrame into an augmented DataFrame without learning global dataset statistics:
+                <ul>
+                  <li>Feature transformers: <code>Tokenizer</code>, <code>StopWordsRemover</code>, <code>HashingTF</code>, <code>OneHotEncoder</code>, and the mandatory <strong><code>VectorAssembler</code></strong> (packs numeric/one-hot columns into ONE single <code>features</code> Vector!).</li>
+                  <li>Trained ML Models (<code>LogisticRegressionModel</code>, <code>KMeansModel</code>) are also Transformers appending <code>prediction</code> &amp; <code>probability</code> columns!</li>
+                </ul>
+              </li>
+              <li><strong>3. Estimator (<code>fit(df) &rarr; Model/Transformer</code>):</strong> Stateful stage that scans training data to learn parameters and outputs a Transformer (<code>IDF</code>, <code>StringIndexer</code>, <code>StandardScaler</code>, <code>RandomForestClassifier</code>, <code>ALS</code>).</li>
+              <li><strong>4. Pipeline &amp; Evaluator / CrossValidator:</strong> Chains ordered stages (<code>Pipeline(stages=[tok, htf, idf, lr])</code>) so calling <code>pipeline.fit(trainDF)</code> produces ONE deployable <code>PipelineModel</code> preventing train-test preprocessing bugs, tuned cleanly via <code>CrossValidator</code> + <code>BinaryClassificationEvaluator</code>!</li>
+            </ul>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>ML Category</th><th>SparkML Algorithms Built-In</th><th>Typical Big Data Applications</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Classification (Supervised)</strong></td><td>Logistic Regression, Decision Tree, Random Forest, Gradient-Boosted Trees (GBT), Naive Bayes</td><td>Email spam filter, transaction fraud classification, customer churn prediction</td></tr>
+                  <tr><td><strong>Regression (Supervised)</strong></td><td>Linear Regression, Generalized Linear Models (GLM), Decision Tree / RF / GBT Regressor</td><td>Dynamic surge price forecasting, house valuation, demand demand estimation</td></tr>
+                  <tr><td><strong>Clustering (Unsupervised)</strong></td><td>K-Means, Bisecting K-Means, Gaussian Mixture Model (GMM), LDA Topic Modeling</td><td>User behavioral segmentation, grouping similar news stories/search results</td></tr>
+                  <tr><td><strong>Collaborative Filtering</strong></td><td><strong>ALS (Alternating Least Squares)</strong> matrix factorization</td><td>Netflix movie / Spotify song / Amazon product recommendation matrices!</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: VERIFIED PYTHON CODE + UNIT 5 CHEAT SHEET
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: Verified Python Bloom Filter + PySpark Pipeline Code &amp; Cheat Sheet</span>
+              <div class="title-meta">
+                <span class="marks-note">Verified Executable Code</span>
+              </div>
+            </div>
+
+            <div class="code-wrap">
+              <div class="code-head">
+                <span>irbd_u5_bloom_sparkml.py &mdash; Verified Bloom Filter + SparkML PySpark Pipeline</span>
+                <button type="button" class="btn" data-copy-code="u5CodeRef" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+              </div>
+              <pre id="u5CodeRef">import hashlib
+
+# --- Part A: Verified 16-bit Bloom Filter with 2 Hash Functions ---
+M = 16
+bits = [0] * M
+
+def hashes(item):
+    h1 = int(hashlib.md5(("s1:" + item).encode()).hexdigest(), 16) % M
+    h2 = int(hashlib.md5(("s2:" + item).encode()).hexdigest(), 16) % M
+    return h1, h2
+
+def add(item):
+    i1, i2 = hashes(item)
+    bits[i1] = bits[i2] = 1
+
+def might_contain(item):
+    i1, i2 = hashes(item)
+    return bits[i1] == 1 and bits[i2] == 1
+
+for safe_domain in ["wikipedia.org", "apache.org", "spark.apache.org"]:
+    add(safe_domain)
+
+print("Bloom Bit Vector:", bits)
+print("Check wikipedia.org (Inserted -> True, 0% FN):", might_contain("wikipedia.org"))
+print("Check random-spam.biz (Not Inserted):", might_contain("random-spam.biz"))
+# Verified Output:
+# Bloom Bit Vector: [0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0]
+# Check wikipedia.org (Inserted -> True, 0% FN): True
+# Check random-spam.biz (Not Inserted): False
+
+# --- Part B: PySpark + Kafka + SparkML Pipeline Syntax Reference ---
+# df = spark.readStream.format("kafka").option("subscribe", "clicks").load()
+# pipeline = Pipeline(stages=[
+#     Tokenizer(inputCol="text", outputCol="words"),
+#     HashingTF(inputCol="words", outputCol="rawFeatures", numFeatures=4096),
+#     IDF(inputCol="rawFeatures", outputCol="features"),
+#     LogisticRegression(featuresCol="features", labelCol="label")
+# ])
+# model = pipeline.fit(train_df)
+# preds = model.transform(test_df)</pre>
+            </div>
+
+            <h3>Rapid-Fire Unit 5 Cheat Sheet</h3>
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>1. Stream Model &amp; Computing</h4>
+                <p>Unbounded fast stream processed once in RAM Windows (Tumbling/Sliding/Session) + Watermarks.<br /><strong>Reservoir:</strong> sample <code>s/n</code>. <strong>DGIM:</strong> power-of-2 buckets. <strong>Flajolet-Martin:</strong> trailing zeros estimate distinct count.</p>
+              </div>
+              <div class="cheat-card">
+                <h4>2. Filtering: Bloom Filter</h4>
+                <p><code>m</code>-bit array + <code>k</code> hashes.<br />Any <code>0</code> &rarr; <strong>0% False Negatives</strong>.<br />All <code>1</code> &rarr; tiny FP <code>(1 &minus; e<sup>&minus;kn/m</sup>)<sup>k</sup></code>.<br />Optimal hashes: <code>k = (m/n) ln 2</code>.</p>
+              </div>
+              <div class="cheat-card">
+                <h4>3. Apache Spark Core</h4>
+                <p>Driver (<code>SparkSession</code>, DAG) + Executors caching RDDs/DataFrames in RAM (10&ndash;100&times; faster than MR).<br /><strong>Narrow</strong> (<code>map/filter</code>) = 1 Stage; <strong>Wide</strong> (<code>reduceByKey/join</code>) = Shuffle Stage boundary!</p>
+              </div>
+              <div class="cheat-card">
+                <h4>4. Apache Kafka Core</h4>
+                <p>Pub-Sub Commit Log: Topics &rarr; Partitions (<code>0..P-1</code>) &rarr; Offsets.<br />Max Consumers per Group = <code>P</code>.<br />Zero-Copy <code>sendfile()</code> + OS PageCache + Leader/ISR + KRaft!</p>
+              </div>
+              <div class="cheat-card">
+                <h4>5. Spark vs. Kafka</h4>
+                <p><strong>Kafka</strong> = Durable distributed event highway (Storage + Transport + Replay).<br /><strong>Spark</strong> = In-memory distributed compute engine (Joins + Windows + ML). Usually deployed TOGETHER!</p>
+              </div>
+              <div class="cheat-card">
+                <h4>6. SparkML Pipelines</h4>
+                <p>DataFrame-based <code>spark.ml</code>: <strong>Transformer</strong> (<code>transform</code>, <code>Tokenizer</code>, <code>VectorAssembler</code>), <strong>Estimator</strong> (<code>fit</code>, <code>IDF</code>, <code>LR</code>, <code>ALS</code>), chained in <strong>Pipeline</strong> + tuned via <code>CrossValidator</code>.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: GUIDED PRACTICE PROBLEMS
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Guided Practice Problems (Solve Before Revealing!)</span>
+              <div class="title-meta">
+                <span class="marks-note">5 Step-by-Step Drills</span>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P1 (Bloom Filter Hash Count &amp; Bit Check):</strong> A Bloom Filter uses <code>m = 20,000</code> bits for <code>n = 2,000</code> keys. Compute the optimal integer hash count <code>k = (m/n) &times; 0.693</code>. Separately, in a 10-bit filter starting all 0s, after inserting keys hashing to <code>[1, 4, 7]</code> and <code>[4, 9]</code>, how many distinct bits are <code>1</code>?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p1-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p1-ans">
+                &bull; Optimal <code>k = (20,000 / 2,000) &times; 0.693 = 10 &times; 0.693 = 6.93 &rarr; <strong>7 hash functions</strong></code>.<br />
+                &bull; Distinct set bits = union <code>{1, 4, 7} &cup; {4, 9} = {1, 4, 7, 9}</code> = <strong>4 bits set to 1</strong>!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P2 (Spark Stage Count &amp; Narrow vs. Wide):</strong> Trace how many <strong>Stages</strong> Spark compiles for: <code>rdd = sc.textFile("logs")<wbr>.map(...)<wbr>.filter(...)<wbr>.reduceByKey(...)<wbr>.map(...)<wbr>.collect()</code>, and explain why swapping <code>reduceByKey</code> to <code>groupByKey</code> hurts performance!</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p2-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p2-ans">
+                &bull; <strong>1 Wide Shuffle boundary</strong> occurs at <code>reduceByKey()</code>, splitting the DAG into <strong>2 Stages</strong> (Stage 1 pipelines <code>textFile &rarr; map &rarr; filter</code> in memory; Stage 2 executes post-shuffle <code>reduceByKey &rarr; map &rarr; collect</code>).<br />
+                &bull; Using <code>groupByKey()</code> transmits EVERY un-aggregated duplicate record across the network before grouping, risking Executor OOM crashes, whereas <code>reduceByKey()</code> combines duplicates locally BEFORE shuffling!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P3 (Kafka Consumer Group Scaling &amp; Retention Math):</strong> A Kafka topic has <code>6</code> Partitions receiving <code>50 MB/s</code> retained for <code>2 days</code> with <code>RF = 2</code>. If a single Consumer Group starts <code>9</code> consumers, how many sit idle, and how many <code>TB</code> (SI: <code>1 TB = 10^6 MB</code>) of disk do Brokers require?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p3-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p3-ans">
+                &bull; Idle Consumers = <code>9 &minus; 6 = <strong>3 idle consumers</strong></code> (<code>Active Consumers &le; Partitions</code>).<br />
+                &bull; Broker Disk = <code>50 MB/s &times; 86,400 s/day &times; 2 days &times; 2 copies = 17,280,000 MB = <strong>17.28 TB</strong></code>!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P4 (Multi-Iteration Speedup Ratio):</strong> An iterative graph job runs 5 passes. MapReduce takes <code>120 s</code> per pass (<code>600 s</code> total due to disk I/O). Spark spends <code>50 s</code> loading from HDFS once, then executes <code>20 s</code> per pass strictly inside RAM. What is Spark&rsquo;s total time and exact speedup factor?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p4-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p4-ans">
+                &bull; Spark Total Time = <code>50 + (5 &times; 20) = 50 + 100 = <strong>150 seconds</strong></code>.<br />
+                &bull; Speedup = <code>600 s / 150 s = <strong>4&times; speedup</strong></code>!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P5 (SparkML VectorAssembler Output Size + Leakage Guard):</strong> <code>VectorAssembler</code> merges two scalar columns (<code>[age, salary]</code>) with a 5-dimensional vector output from <code>OneHotEncoder(city)</code>. What is the exact length of the assembled <code>features</code> vector, and why must <code>IDF</code> (<code>Estimator</code>) sit INSIDE the <code>Pipeline</code> rather than being <code>.fit()</code> on test data separately?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p5-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p5-ans">
+                &bull; Feature Vector Dimension = <code>2 + 5 = <strong>7</strong></code>.<br />
+                &bull; Keeping <code>IDF</code> (<code>Estimator</code>) inside <code>Pipeline</code> ensures <code>fit()</code> computes document frequencies strictly on <strong>training splits</strong> and reuses identical frozen weights on test/streaming records (<code>transform()</code>), preventing data leakage and vocabulary mismatch!
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: 10-MARK UNIVERSITY EXAM QUESTION BANK
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: 10-Mark University Exam Question Bank (Structured Scaffolds)</span>
+              <div class="title-meta">
+                <span class="marks-note">14 Model Scaffolds</span>
+              </div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Explain the Stream Data Model &amp; Architecture. Contrast Standing Queries vs. Ad-Hoc Queries and Tumbling, Sliding, and Session Windows.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Highway vs warehouse analogy + infinite stream traits (2M); Draw <strong>Fig 5.1A Architecture</strong> (Sources, Processor, Working Memory, Archival Store) (4M); Standing vs Ad-hoc queries + Tumbling/Sliding/Session Windows + Watermarks for late events (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M): Explain Stream Computing approximation techniques: Reservoir Sampling, DGIM Window Bit Counting, and Flajolet-Martin Distinct Counting.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Why exact infinite sorting/sets crash single-pass RAM (2M); Reservoir Sampling (<code>s/n</code> replacement proof intuition) (3M); DGIM power-of-2 buckets (<code>O(log^2 N)</code>) &amp; Flajolet-Martin trailing-zero <code>2^R</code> rule (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Explain Bloom Filters for Filtering Streams. Show insertion/lookup mechanics, False Positive vs. 0% False Negative guarantees, and E5.1 math.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Draw <strong>Fig 5.1B Bit-Array Diagram</strong> + <code>add()</code>/<code>might_contain()</code> step-by-step (4M); Explain why FN = 0% always while colliding bits cause small FP + deletion caveat (3M); Work <code>k=(m/n)ln 2</code> &amp; <code>E5.1</code> (<code>m=1M, n=100k &rarr; k=7, FP=0.82%</code>) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M): Why does Apache Spark outperform MapReduce by 10&ndash;100x? Explain Spark Architecture (Driver, Cluster Manager, Executors) and Applications.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> MapReduce iterative HDFS disk bottleneck (<code>E5.2</code>) (2M); Draw <strong>Fig 5.2A Architecture</strong> (Driver/SparkSession, Cluster Manager, Long-lived Executors with RAM caches) (4M); 4 ecosystem applications: Spark SQL, Structured Streaming, SparkML, GraphX (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Define Resilient Distributed Datasets (RDDs). Explain Lazy Evaluation, Lineage Fault Tolerance, and Narrow vs. Wide Dependencies with Stage DAGs.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> 5 RDD properties + why Lineage recomputes lost partitions without 3&times; replication (3M); Lazy evaluation &amp; Action triggers (<code>count/collect</code>) (2M); Draw <strong>Fig 5.2B</strong> + contrast Narrow (<code>map/filter</code>, 1 Stage) vs Wide (<code>reduceByKey/join</code>, Shuffle Stage boundary) + <code>reduceByKey</code> vs <code>groupByKey</code> (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): Compare MapReduce vs. Apache Spark cleanly across Execution Medium, Iterative ML, Fault Recovery, Latency, and Ease of Programming.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Core architectural contrast (disk stages vs RAM DAGs) (3M); 6-row table covering Storage vs RAM, Iterative Speed (<code>E5.2</code>), API lines of code, Fault Recovery (re-run task vs RDD lineage), Cost trade-offs (RAM price!), and YARN co-existence (7M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Explain Apache Kafka Architecture (Producers, Brokers, Topics, Partitions, Offsets, Leader/ISR, Consumer Groups &amp; KRaft).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Point-to-point decoupling motivation (2M); Draw <strong>Fig 5.3 Kafka Highway</strong> showing Topics, Partitions, immutable Offsets &amp; multi-Consumer-Group isolation (4M); Explain <code>Max Consumers = Partitions</code>, Leader/ISR + KRaft mode, and <code>sendfile()</code> zero-copy performance (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M &mdash; Numerical): Compute Kafka Consumer idle count (8 partitions, 10 group consumers) and 7-day 3x-replicated Broker retention footprint at 100 MB/s.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Follow <code>E5.3</code>: prove 1-partition-per-consumer-in-group rule (<code>2</code> idle) (4M); compute <code>8.64 TB/day &times; 7 days &times; 3 = 181.44 TB</code> step-by-step (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): Compare Apache Spark vs. Apache Kafka in detail across 7 dimensions, AND show how they combine in production streaming.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> End the myth (&ldquo;Compute Engine vs Event Highway&rdquo;) (2M); Draw <strong>Fig 5.3 Joint Pipeline</strong> (Kafka buffers into Spark Structured Streaming) (3M); Present full 8-row comparison table from Part 4 (5M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Explain SparkML (<code>spark.ml</code>) Architecture. Distinguish DataFrames, Transformers, Estimators, Pipelines, VectorAssembler &amp; CrossValidator.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Legacy RDD <code>mllib</code> vs DataFrame Catalyst <code>spark.ml</code> (2M); Define and give concrete examples for DataFrame, Transformer (<code>transform</code>, <code>Tokenizer</code>, <code>VectorAssembler</code>), Estimator (<code>fit</code>, <code>IDF</code>, <code>LR</code>) (5M); Why <code>Pipeline</code> stops train-test skew + <code>CrossValidator</code> tuning (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M): Survey core Algorithms supported in SparkML (Classification, Regression, Clustering &amp; ALS Recommendation) with Big Data use cases.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Distributed training advantage over single-machine scikit-learn (2M); Explain each of the 4 families + algorithms (LR/RF/GBT, GLM, K-Means/LDA, Alternating Least Squares ALS) with industry cases cleanly (8M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M): Why does Kafka achieve millions of messages per second using disk storage while naive databases stall on disk?</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Sequential append-only writes vs random B-Tree disk seeks (4M); Linux OS PageCache exploitation bypassing bulky JVM GC pauses (3M); OS <strong><code>sendfile()</code> zero-copy</strong> transfer skipping user-space buffer copies straight from PageCache to Network Card (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M &mdash; Numerical): Compute Optimal Bloom Filter hashes <code>k</code> and False Positive rate <code>p</code> for <code>m=1,000,000</code> bits and <code>n=100,000</code> items (plus trade-off if <code>n</code> triples).</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Work <code>E5.1</code> cleanly (<code>k = 7</code>, <code>p = 0.82%</code>) (6M); explain what happens if <code>n</code> grows 3&times; without resizing <code>m</code>: bits fill near saturation and FP spikes sharply (so production uses Scalable Bloom Filters!) (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M &mdash; End-to-End IRBD Architecture): Design a complete real-time Search + Fraud + Analytics Big Data system integrating ALL 5 Units!</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Producers/IoT push via <strong>Kafka</strong> (<strong>U5</strong>) &amp; <strong>Flume/Sqoop</strong> (<strong>U3</strong>); <strong>Spark Structured Streaming</strong> + <strong>Bloom Filter</strong> detects fraud (&lt;1s) &amp; runs <strong>SparkML</strong> (<strong>U5</strong>); raw/Silver Parquet archives into <strong>HDFS Federation</strong> (<strong>U3</strong>) processed via <strong>MapReduce/YARN/Hive</strong> (<strong>U4</strong>) and indexed into a <strong>Vector Space / BM25 Inverted Index</strong> (<strong>U1</strong>) avoiding RDBMS walls (<strong>U2</strong>)!</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: COMPREHENSIVE UNIT 5 QUIZ (BEHIND START BUTTON)
+               ============================================================== -->
+          <section class="quiz-card" id="part-9">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 9: Unit 5 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 conceptual MCQs + 8 verified numericals = 33 questions (hidden until clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-unit-5">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:56ch; margin:0 auto 1rem;">
+                Test yourself across every Unit 5 concept: Stream Data Model &amp; Windows, Reservoir/DGIM/Flajolet-Martin, Bloom Filters, Apache Spark (Driver/Executor/RDD/Narrow-vs-Wide/<code>reduceByKey</code>), Apache Kafka (Topics/Partitions/Consumer Groups/Zero-Copy), Spark vs. Kafka, and SparkML Pipelines!
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 5 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
+  <script src="../../assets/js/unit-quiz.js"></script>
+  <script src="assets/unit5-interactive.js"></script>
+  <script defer src="../../assets/data/search-index.js"></script>
+  <script src="../../assets/data/formula-sheets.js"></script>
+  <script src="../../assets/data/syllabus-data.js"></script>
+  <script src="../../assets/js/site-tools.js"></script>
+  <script src="../../assets/js/annotate.js"></script>
+</body>
+</html>
