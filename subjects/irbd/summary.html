@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRBD Complete One-Go Exam Revision Summary — Units 1 to 5 (IT Branch)</title>
+  <link rel="manifest" href="../../manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg" />
+  <link rel="stylesheet" href="../../assets/css/study-neutral.css" />
+  <link rel="stylesheet" href="../../assets/css/study-tools.css" />
+  <style>
+    :root {
+      --sidebar-w: 288px;
+      --accent: #c2410c;
+      --accent-bg: rgba(194, 65, 12, 0.08);
+      --accent-border: rgba(194, 65, 12, 0.28);
+      --hero: linear-gradient(135deg, #0f172a 0%, #7c2d12 56%, #c2410c 100%);
+      --blue: #c2410c;
+    }
+    [data-theme="dark"] {
+      --accent: #fb923c;
+      --accent-bg: rgba(251, 146, 60, 0.12);
+      --accent-border: rgba(251, 146, 60, 0.34);
+      --hero: linear-gradient(135deg, #020617 0%, #6c240e 55%, #9a3412 100%);
+      --blue: #fb923c;
+    }
+    .brand-tag { background: var(--hero); color: #ffffff; border: none; }
+    .container { max-width: 900px; }
+    html.sidebar-collapsed .container, body.sidebar-collapsed .container { max-width: 1060px; }
+    code { overflow-wrap: anywhere; }
+    @media (max-width: 720px) {
+      .diagram-row, .calc-grid { grid-template-columns: 1fr; }
+      .topic { padding: 1.15rem 1rem; }
+      .unit-super-heading { padding: 1.25rem 1.1rem; }
+      .topbar { padding: 0 0.7rem; gap: 0.4rem; }
+      .topbar .brand > span:not(.brand-tag) { display: none; }
+      .top-actions { display: flex; align-items: center; gap: 0.35rem; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+      .top-actions .btn { padding: 0.34rem 0.54rem; font-size: 0.76rem; white-space: nowrap; flex-shrink: 0; }
+      .print-top-btn { display: none; }
+    }
+  </style>
+  <script src="../../assets/js/page-shell.js"></script>
+</head>
+<body data-theme-default="dark" data-sidebar-legacy-key="irbd_sum_sidebar" data-menu-mobile-closed="&#9776; Summary" data-progress-key="irbd_sum_done" data-check-sel=".sum-check" data-check-attr="unit" data-progress-bar="sumProgressBar" data-progress-label="sumProgressLabel" data-progress-suffix="Units Reviewed">
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.55rem;">
+      <button class="btn" id="menuBtn" type="button" aria-label="Toggle navigation side panel" aria-expanded="true">&#9776; Hide Panel</button>
+      <a id="homeTopBtn" href="../../index.html#branch/it" class="btn">&larr; Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">IRBD</span>
+        <span>Complete Summary (Units 1&ndash;5)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn print-top-btn" onclick="window.print()" type="button">Print / PDF</button>
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Complete Summary Navigation">
+      <div class="nav-group-title">One-Go Exam Navigation</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#sum-overview">Roadmap &amp; Master Formulas</a></li>
+        <li><a class="nav-link" href="#sum-u1">Unit 1: IR Foundations &amp; Models</a></li>
+        <li><a class="nav-link" href="#sum-u2">Unit 2: Big Data 5Vs &amp; Pipelines</a></li>
+        <li><a class="nav-link" href="#sum-u3">Unit 3: Hadoop, HDFS &amp; Ingest</a></li>
+        <li><a class="nav-link" href="#sum-u4">Unit 4: MapReduce, YARN &amp; Tools</a></li>
+        <li><a class="nav-link" href="#sum-u5">Unit 5: Streams, Spark, Kafka &amp; ML</a></li>
+        <li><a class="nav-link nav-link-unit" href="#sum-numericals">Numerical Formula Playbook</a></li>
+        <li><a class="nav-link nav-link-unit" href="#master-recall">10M Blueprint &amp; 15 Recall Checks</a></li>
+      </ul>
+
+      <div class="nav-group-title">Jump to Deep Unit Pages</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" id="sideSylLink" href="syllabus.html?branch=it">Official Syllabus (U1&ndash;U5)</a></li>
+        <li><a class="nav-link" id="sideU1Link" href="unit-1.html?branch=it">Unit 1 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideU2Link" href="unit-2.html?branch=it">Unit 2 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideU3Link" href="unit-3.html?branch=it">Unit 3 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideU4Link" href="unit-4.html?branch=it">Unit 4 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideU5Link" href="unit-5.html?branch=it">Unit 5 Full Chapter</a></li>
+        <li><a class="nav-link" id="sideHubLink" href="index.html?branch=it">Subject Hub (Overview)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--accent); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>&rsaquo;</span>
+            <a href="../../index.html#branch/it" style="color:var(--accent); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>&rsaquo;</span>
+            <a href="index.html?branch=it" style="color:var(--accent); text-decoration:none; font-weight:600;">IRBD</a>
+            <span>&rsaquo;</span>
+            <strong style="color:var(--text);">Complete Summary</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" href="syllabus.html?branch=it">Syllabus</a>
+            <a class="btn" href="unit-1.html?branch=it">U1</a>
+            <a class="btn" href="unit-2.html?branch=it">U2</a>
+            <a class="btn" href="unit-3.html?branch=it">U3</a>
+            <a class="btn" href="unit-4.html?branch=it">U4</a>
+            <a class="btn" href="unit-5.html?branch=it">U5</a>
+            <a class="btn btn-primary" href="summary.html?branch=it">Complete Summary</a>
+            <a class="btn" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="irbd-summary">
+          <div class="unit-super-heading">
+            <span class="unit-label">INFORMATION RETRIEVAL &amp; BIG DATA (IT) &bull; SELF-CONTAINED ONE-GO EXAM PLAYBOOK</span>
+            <h1>Information Retrieval &amp; Big Data Complete Syllabus Summary (Units 1 to 5)</h1>
+            <p>
+              Built for clear pre-exam revision across all five IT units in one pass. Every section opens with intuitive plain-English explanations paired directly with university exam terminology, 5 architecture diagrams, comparison tables, 12 verified numerical templates, a 10-mark answer blueprint, and 15 active recall checks.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#sum-overview">Formulas</a>
+              <a class="jump-chip" href="#sum-u1">Unit 1</a>
+              <a class="jump-chip" href="#sum-u2">Unit 2</a>
+              <a class="jump-chip" href="#sum-u3">Unit 3</a>
+              <a class="jump-chip" href="#sum-u4">Unit 4</a>
+              <a class="jump-chip" href="#sum-u5">Unit 5</a>
+              <a class="jump-chip" href="#sum-numericals">Numericals</a>
+              <a class="jump-chip" href="#master-recall">10M Strategy &amp; Recall</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               OVERVIEW & MASTER FORMULAS
+               ============================================================== -->
+          <article class="topic" id="sum-overview">
+            <div class="topic-title">
+              <span>Syllabus Architecture Map &amp; Master Equation Sheet</span>
+              <div class="title-meta"><span class="marks-note">One-Go Framework</span></div>
+            </div>
+
+            <div style="margin-bottom:0.95rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; color:var(--text-soft);">
+                <span>Pre-Exam Summary Completion</span>
+                <span id="sumProgressLabel">0 / 5 Units Reviewed</span>
+              </div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="sumProgressBar"></div></div>
+            </div>
+
+            <ul>
+              <li><strong>Unit 1 &mdash; Information Retrieval Foundations &amp; Formal Models:</strong> Contrasts semantic <strong>IR</strong> against exact <strong>Data Retrieval (SQL)</strong>, explains how documents are distilled into logical views (tokenization, stopwords, Porter stemming, Zipf/Luhn/Heaps laws), maps offline indexing vs. online ranked retrieval, characterizes models formally as <code>[D, Q, F, R(q_i, d_j)]</code> across <strong>Boolean</strong>, <strong>Vector Space (TF-IDF &amp; Cosine)</strong>, and <strong>Probabilistic (BIM / Okapi BM25)</strong> models, and covers <strong>Berrypicking</strong> UIs, <strong>KWIC</strong>, <strong>TileBars</strong>, and <strong>Rocchio Relevance Feedback</strong>.</li>
+              <li><strong>Unit 2 &mdash; Big Data Traits, Conventional Limits, Drivers &amp; Data Pipelines:</strong> Covers Doug Laney&rsquo;s 3Vs expanded to the <strong>5Vs / 7Vs</strong> (Volume, Velocity, Variety, Veracity, Value, Variability, Visualization), explains the business ROI behind <code>N = All</code> analytics, proves why single-node RDBMS hits <strong>Scale-Up</strong>, <strong>Disk I/O scan</strong>, <strong>Network Move</strong>, and <strong>Schema-on-Write</strong> walls, reviews the 6 global adoption drivers, and breaks down <strong>Medallion Architecture</strong> (Bronze &rarr; Silver &rarr; Gold), <strong>ETL vs. ELT</strong>, and <strong>CDC</strong> pipelines.</li>
+              <li><strong>Unit 3 &mdash; Apache Hadoop, HDFS Architecture, Federation, Flume, Sqoop &amp; HAR:</strong> Traces Hadoop&rsquo;s journey from Nutch &amp; Google&rsquo;s GFS/MapReduce papers up to Hadoop 3.x Erasure Coding <code>RS(6,3)</code>, explains HDFS <strong>WORM</strong> storage goals, distinguishes <strong>NameNode (RAM FsImage + EditLog)</strong>, <strong>Secondary NN</strong> checkpointing vs. <strong>QJM HA</strong>, and <strong>DataNodes</strong> (<code>128 MB</code> blocks, heartbeats, <code>630 s</code> dead timeout), covers <strong>HDFS Federation</strong>, <strong>64 KB pipelined writes</strong> with 3-rack placement, streaming <strong>Flume</strong> vs. bulk SQL <strong>Sqoop</strong> ingestion, and solving the Small-Files NameNode bottleneck with <strong>Hadoop Archives (HAR)</strong>.</li>
+              <li><strong>Unit 4 &mdash; MapReduce, YARN &amp; Ecosystem Tools:</strong> Traces the 5-stage <strong>MapReduce</strong> pipeline (InputSplits, <code>100 MB</code> 80% spill buffer, Combiner, HashPartitioner, <code>M &times; R</code> HTTP shuffle/sort, Reducer), walks through all 7 MapReduce design patterns (including <strong>Reduce-Side vs. Map-Side Broadcast Join</strong>), contrasts <strong>FIFO / Capacity / Fair Schedulers</strong> and <strong>Speculative Execution</strong>, details <strong>YARN</strong> (ResourceManager, NodeManager, ApplicationMaster, Containers), and compares the Big-5 tools: <strong>Hive</strong>, <strong>Pig</strong>, <strong>HBase</strong>, <strong>ZooKeeper</strong>, and <strong>Cassandra</strong>.</li>
+              <li><strong>Unit 5 &mdash; Stream Computing, Apache Spark, Kafka &amp; SparkML:</strong> Introduces infinite unbounded streams (Tumbling, Sliding, Session windows &amp; Watermarks), sketches exact memory-saving algorithms (<strong>Reservoir Sampling</strong>, <strong>DGIM</strong>, <strong>Flajolet-Martin</strong>, and <strong>Bloom Filters</strong> with <code>0%</code> False Negatives), breaks down <strong>Apache Spark</strong> (Driver, Executors, RDD Lineage, Narrow vs. Wide Shuffle DAGs, Catalyst DataFrames, <code>10&ndash;100&times;</code> RAM speedup), <strong>Apache Kafka</strong> (Topics, Partitions, Offsets, ISR, KRaft, Zero-Copy <code>sendfile</code>), <strong>Spark vs. Kafka</strong> joint streaming, and <strong>SparkML</strong> leak-free <code>Transformer/Estimator</code> Pipelines.</li>
+            </ul>
+
+            <div class="metric-block">
+              [U1] Precision = TP / (TP + FP) &nbsp;|&nbsp; Recall = TP / (TP + FN) &nbsp;|&nbsp; F1 = 2&middot;P&middot;R / (P + R) &nbsp;|&nbsp; cos(d,q) = (d &middot; q) / (||d||&middot;||q||)<br />
+              [U1] IDF_i = log10(N / df_i) &nbsp;|&nbsp; BM25_TF = tf&middot;(k1 + 1) / [tf + k1&middot;(1 &minus; b + b&middot;dl/avgdl)] &nbsp;|&nbsp; Heaps V(n) = K&middot;n^b<br />
+              [U2] Bandwidth (B/s) = Events/s &times; Event_B &nbsp;|&nbsp; Cluster Scan = Data / (Nodes &times; Disk_Speed) &nbsp;|&nbsp; Payback (mo) = CapEx / (Net_Yr / 12)<br />
+              [U3] HDFS Blocks = ceil(Size_MB / 128) &nbsp;|&nbsp; NN RAM &approx; 150B/file + 150B/blk &nbsp;|&nbsp; Dead Timeout = 630 s &nbsp;|&nbsp; EC RS(6,3) = 1.5&times; Raw<br />
+              [U4] Shuffle Fetches = M &times; R &nbsp;|&nbsp; YARN Node Cap = min(floor(RAM / C_RAM), floor(vCPU / C_vCPU)) &nbsp;|&nbsp; Cassandra Quorum: R + W &gt; RF<br />
+              [U5] Bloom Optimal k = (m / n)&middot;ln(2) &nbsp;|&nbsp; Bloom FP = (1 &minus; e^(-kn/m))^k &nbsp;|&nbsp; Max Group Consumers = P &nbsp;|&nbsp; Kafka Disk = Rate &times; 86400 &times; Days &times; RF
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               UNIT 1 COMPLETE BULLETED SYNTHESIS
+               ============================================================== -->
+          <article class="topic" id="sum-u1">
+            <div class="topic-title">
+              <span>Unit 1: IR Foundations, Logical Document View, Formal Models &amp; Info Access</span>
+              <div class="title-meta">
+                <a class="unit-link" id="u1FullLink" href="unit-1.html?branch=it">Open Full Unit 1 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="sum-check" data-unit="u1" /> Done</label>
+              </div>
+            </div>
+
+            <h3>1. Information Retrieval (IR) vs. Data Retrieval (DR) &amp; Core Metrics</h3>
+            <ul>
+              <li><strong>IR Purpose &amp; Two Vocabulary Traps:</strong> <strong>IR</strong> retrieves unstructured or semi-structured documents ordered by estimated relevance to vague human queries, battling <strong>Synonymy</strong> (different words, same meaning: <em>car</em> vs. <em>automobile</em>, which hurts <strong>Recall</strong>) and <strong>Polysemy</strong> (same word, different meanings: <em>apple</em> fruit vs. company, which hurts <strong>Precision</strong>).</li>
+              <li><strong>Evaluation Metrics &amp; Accuracy Trap:</strong> Never use Classification Accuracy on IR because millions of irrelevant web pages inflate True Negatives near <code>100%</code>. Instead, score engines using <strong>Precision</strong> (exactness of returned hits), <strong>Recall</strong> (completeness across true matches), <strong>F1</strong> (harmonic mean), and ranked <strong>MAP / nDCG</strong>.</li>
+            </ul>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>Dimension</th><th>Information Retrieval (IR)</th><th>Data Retrieval (DR / SQL RDBMS)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Matching Style</strong></td><td>Partial, probabilistic best-match ranking</td><td>Exact deterministic match (100% pass/fail)</td></tr>
+                  <tr><td><strong>Query Input</strong></td><td>Ambiguous natural language keywords</td><td>Artificial formal language (SQL / XPath)</td></tr>
+                  <tr><td><strong>Data Schema</strong></td><td>Unstructured free text, PDFs, HTML</td><td>Rigid structured relational tables &amp; types</td></tr>
+                  <tr><td><strong>Error Tolerance</strong></td><td>Small irrelevant hits acceptable; ranked list</td><td>Even one wrong/missing row fails transaction</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>2. Logical View of Documents &amp; Statistical Laws</h3>
+            <ul>
+              <li><strong>Document Distillation Pipeline:</strong> Raw text converts into clean index tokens across six ordered stages: <strong>1. Lexical Analysis / Tokenization</strong> (split words, drop punctuation), <strong>2. Case Folding</strong> (lowercase normalization), <strong>3. Stopword Removal</strong> (cut frequent low-value words like <em>the</em>, <em>is</em>), <strong>4. Stemming vs. Lemmatization</strong> (heuristic Porter suffix chopping like <em>studies &rarr; studi</em> vs. dictionary-aware base words like <em>better &rarr; good</em>), <strong>5. Zone &amp; Noun Group Indexing</strong> (boost title tags), and <strong>6. Index Term Selection</strong>.</li>
+              <li><strong>Three Classical IR Laws:</strong> <strong>Zipf&rsquo;s Law</strong> says a word&rsquo;s frequency is inversely proportional to its rank (<code>f &prop; 1/r</code>). <strong>Luhn&rsquo;s Cut-Off</strong> discards hyper-frequent stopwords and ultra-rare typos, keeping mid-frequency words with highest resolving power. <strong>Heaps&rsquo; Law</strong> predicts vocabulary growth sub-linearly as <code>V(n) = K &middot; n^b</code> (<code>b &approx; 0.4&ndash;0.6</code>).</li>
+            </ul>
+
+            <h3>3. Offline vs. Online Retrieval Process &amp; Inverted Index</h3>
+            <ul>
+              <li><strong>Dual Pipelines:</strong> The <strong>Offline Indexer</strong> crawls documents, applies the Logical View pipeline, sorts term-doc pairs, and writes an <strong>Inverted Index</strong> (Dictionary of terms with Document Frequency <code>df</code> + sorted <strong>Postings Lists</strong> storing <code>DocID</code>, <code>tf</code>, and word positions). During <strong>Online Search</strong>, the user&rsquo;s query passes through the <strong>exact same analyzer</strong>, fetches compressed postings, performs an <code>O(x + y)</code> two-pointer sorted merge (or checks consecutive <code>pos2 = pos1 + 1</code> offsets for phrase queries), scores candidates, and returns the ranked Top-K snippet list.</li>
+            </ul>
+
+            <h3>4. Formal IR Model Characterization &amp; The Three Classic Models</h3>
+            <ul>
+              <li><strong>Formal Quadruple <code>[D, Q, F, R(q_i, d_j)]</code>:</strong> Any IR model specifies <strong><code>D</code></strong> (logical document representations), <strong><code>Q</code></strong> (query representations), <strong><code>F</code></strong> (modeling framework such as sets, vector geometry, or probability), and <strong><code>R(q_i, d_j)</code></strong> (ranking function sorting documents for a query).</li>
+              <li><strong>1. Boolean Model (Set Theory):</strong> Combines exact query terms with <code>AND</code>, <code>OR</code>, <code>NOT</code>. Simple and fast, but gives binary <code>{0, 1}</code> output with <strong>zero relevance ranking</strong> (&ldquo;all-or-nothing&rdquo; feast or famine).</li>
+              <li><strong>2. Vector Space Model (VSM &mdash; Geometry):</strong> Treats documents and queries as <code>|V|</code>-dimensional vectors weighted by <strong>TF-IDF</strong> (<code>w_ij = tf_ij &times; log10(N / df_i)</code>) and ranked by <strong>Cosine Similarity</strong>, which measures angle rather than raw Euclidean length so long essays do not unfairly beat focused short articles.</li>
+              <li><strong>3. Probabilistic Model (PRP, BIM &amp; Okapi BM25):</strong> Ranks documents by decreasing probability of relevance given the query (<strong>Probability Ranking Principle</strong>). Classical <strong>Binary Independence Model (BIM)</strong> estimates log-odds weights iteratively, while modern production search uses <strong>Okapi BM25</strong> to saturate repeated term frequency via tuning parameter <code>k1</code> (stopping keyword spam) and normalize length via <code>b</code>.</li>
+            </ul>
+
+            <h3>5. User Interfaces, Visualizations &amp; Information Access Process</h3>
+            <ul>
+              <li><strong>Search Loops &amp; Bates&rsquo;s Berrypicking:</strong> Unlike rigid single-shot SQL, real humans refine needs mid-search as snippets spark new ideas (evolving queries across <strong>Berrypicking</strong> paths using pearl growing, footnote chasing, and journal browsing).</li>
+              <li><strong>Classic Visual Exploration Tools &amp; Query Refinement:</strong> <strong>KWIC (Keyword-in-Context)</strong> highlights query hits inside local snippets. <strong>Hearst TileBars</strong> show query-term density per document section as compact shaded horizontal blocks. <strong>Scatter/Gather</strong> clusters unlabeled search results dynamically for browsing without typing exact terms. <strong>Rocchio Relevance Feedback</strong> shifts the next query vector toward relevant documents and away from non-relevant ones (<code>q_m = &alpha; q_0 + &beta; &mu;(D_r) &minus; &gamma; &mu;(D_nr)</code>).</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 210" width="760" height="210" role="img" aria-label="Unit 1 Summary Diagram: Offline Indexing Pipeline and Online Retrieval Models">
+                <defs><marker id="arS1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#c2410c"/></marker></defs>
+                <rect x="0" y="0" width="760" height="210" fill="#ffffff"/>
+                <rect x="18" y="16" width="724" height="76" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
+                <text x="32" y="34" font-size="9.5" font-weight="800" fill="#9a3412">OFFLINE DOCUMENT INDEXING PIPELINE</text>
+                <rect x="30" y="44" width="136" height="36" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="98" y="61" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">Raw Corpus (D)</text><text x="98" y="73" text-anchor="middle" font-size="7.5" fill="#475569">HTML / PDF / Text</text>
+                <line x1="166" y1="62" x2="196" y2="62" stroke="#c2410c" stroke-width="1.8" marker-end="url(#arS1)"/>
+                <rect x="200" y="44" width="182" height="36" rx="5" fill="#ffffff" stroke="#c2410c"/><text x="291" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#c2410c">Logical View Pipeline</text><text x="291" y="73" text-anchor="middle" font-size="7.5" fill="#334155">Tokenize &bull; Stopwords &bull; Stem</text>
+                <line x1="382" y1="62" x2="412" y2="62" stroke="#c2410c" stroke-width="1.8" marker-end="url(#arS1)"/>
+                <rect x="416" y="44" width="310" height="36" rx="5" fill="#c2410c"/><text x="571" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">Inverted Index [Term, df] &rarr; Postings</text><text x="571" y="73" text-anchor="middle" font-size="7.5" fill="#ffedd5">Sorted DocID + tf + Phrase Offsets [pos]</text>
+
+                <rect x="18" y="106" width="724" height="90" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="32" y="124" font-size="9.5" font-weight="800" fill="#0f172a">ONLINE QUERY EVALUATION &amp; INTERACTIVE ACCESS [D, Q, F, R]</text>
+                <rect x="30" y="136" width="142" height="46" rx="5" fill="#ffffff" stroke="#334155"/><text x="101" y="154" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">User Query (Q)</text><text x="101" y="168" text-anchor="middle" font-size="7.5" fill="#475569">Same Analyzer + Expand</text>
+                <line x1="172" y1="159" x2="202" y2="159" stroke="#c2410c" stroke-width="1.8" marker-end="url(#arS1)"/>
+                <rect x="206" y="136" width="234" height="46" rx="5" fill="#eff6ff" stroke="#1d4ed8"/><text x="323" y="153" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">Formal Ranking R(q, d)</text><text x="323" y="166" text-anchor="middle" font-size="7.5" fill="#0f172a">Boolean {0,1} | VSM Cosine | Okapi BM25</text><text x="323" y="177" text-anchor="middle" font-size="7" fill="#475569">Postings Merge O(x + y)</text>
+                <line x1="440" y1="159" x2="470" y2="159" stroke="#c2410c" stroke-width="1.8" marker-end="url(#arS1)"/>
+                <rect x="474" y="136" width="252" height="46" rx="5" fill="#ffffff" stroke="#047857"/><text x="600" y="153" text-anchor="middle" font-size="9" font-weight="800" fill="#047857">Ranked UI + Info Access</text><text x="600" y="166" text-anchor="middle" font-size="7.5" fill="#334155">KWIC, TileBars, Scatter/Gather</text><text x="600" y="177" text-anchor="middle" font-size="7" fill="#047857">Berrypicking &amp; Rocchio Feedback</text>
+                <line x1="571" y1="80" x2="571" y2="100" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="3 2"/><line x1="571" y1="100" x2="323" y2="100" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="3 2"/><line x1="323" y1="100" x2="323" y2="134" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#arS1)"/>
+              </svg>
+              <div class="diagram-caption">Fig S1 &mdash; Complete Unit 1 IR architecture linking offline logical-view indexing to online formal ranking and Berrypicking feedback.</div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               UNIT 2 COMPLETE BULLETED SYNTHESIS
+               ============================================================== -->
+          <article class="topic" id="sum-u2">
+            <div class="topic-title">
+              <span>Unit 2: Big Data Traits (5Vs/7Vs), RDBMS Challenges, Drivers &amp; Data Pipelines</span>
+              <div class="title-meta">
+                <a class="unit-link" id="u2FullLink" href="unit-2.html?branch=it">Open Full Unit 2 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="sum-check" data-unit="u2" /> Done</label>
+              </div>
+            </div>
+
+            <h3>1. Traits of Big Data (Laney 3Vs &rarr; 5Vs &amp; 7Vs) &amp; Variety Mix</h3>
+            <ul>
+              <li><strong>The 5 Core Vs (+ 2 Modern Vs):</strong> <strong>Volume</strong> (TB&ndash;EB scale beyond single servers), <strong>Velocity</strong> (high-speed millisecond streams requiring low-latency ingest), <strong>Variety</strong> (Structured SQL rows <code>~15%</code>, Semi-Structured JSON/XML <code>~20%</code>, and Unstructured logs/video/text <code>~65&ndash;80%</code>), <strong>Veracity</strong> (noisy, missing, duplicated, or untrusted data), and <strong>Value</strong> (turning raw logs into fraud alerts, predictive maintenance ROI, or customer insights). Modern platforms add <strong>Variability</strong> (bursty traffic spikes &amp; shifting meanings) and <strong>Visualization</strong>.</li>
+              <li><strong>Data Lake vs. Data Swamp:</strong> Storing raw unstructured files without metadata catalogs, access rules, or lineage turns a flexible Data Lake into an unsearchable <strong>Data Swamp</strong>.</li>
+            </ul>
+
+            <h3>2. Need, Importance &amp; Six Global Drivers of Big Data</h3>
+            <ul>
+              <li><strong>Why Statistical Samples Aren&rsquo;t Enough (<code>N = All</code>):</strong> Traditional random sampling misses rare <code>0.01%</code> fraud rings, niche segments, and subtle equipment micro-vibrations. Big Data feeds hungry Machine Learning models, cuts downtime (predictive maintenance payback in months), and enables personalized recommendations.</li>
+              <li><strong>Six Key Drivers:</strong> (1) Cheap ubiquitous <strong>IoT sensors &amp; telemetry</strong>, (2) Exploding <strong>Social Media, Mobile &amp; Digital Payments (UPI)</strong>, (3) Steep drop in <strong>disk storage cost per TB</strong>, (4) Elastic pay-as-you-go <strong>Cloud Compute &amp; Object Storage</strong>, (5) Open-source blueprints sparked by <strong>Google GFS &amp; MapReduce</strong>, and (6) <strong>AI / Deep Learning</strong> appetite for massive labeled datasets.</li>
+            </ul>
+
+            <h3>3. Eight Challenges of Conventional Systems (Why RDBMS Breaks)</h3>
+            <ul>
+              <li><strong>Hardware &amp; Architectural Ceilings:</strong> Conventional SQL servers rely on <strong>Vertical Scale-Up</strong> (expensive single-chassis ceilings) instead of cheap horizontal commodity racks. Single mechanical disks sustain only <code>~150 MB/s</code> (scanning <code>120 TB</code> takes <code>~9.26 days</code> on 1 disk vs. <code>~2.22 hrs</code> on 100 cluster nodes), and <strong>Move-Data-to-Compute</strong> bottlenecks drown Ethernet links&mdash;Big Data flips this to <strong>Data Locality</strong> (move lightweight code directly to storage nodes).</li>
+              <li><strong>Schema &amp; Transaction Limits:</strong> <strong>Schema-on-Write</strong> blocks unknown JSON/images until rigid tables are altered, <strong>2PC / ACID locks</strong> stall distributed writes across regions (governed by <strong>CAP Theorem</strong> tradeoffs), and B-Tree joins degrade severely at multi-billion row scale.</li>
+            </ul>
+
+            <h3>4. Data Pipelines, Medallion Layers &amp; Production Safeguards</h3>
+            <ul>
+              <li><strong>Six-Stage Pipeline Lifecycle:</strong> <strong>Ingest</strong> (Kafka/Sqoop/CDC) &rarr; <strong>Raw Landing (Bronze)</strong> &rarr; <strong>Cleanse &amp; Conform (Silver)</strong> &rarr; <strong>Aggregate &amp; Feature Engineering (Gold)</strong> &rarr; <strong>Serve</strong> (BI Dashboards / ML / REST APIs) &rarr; <strong>Orchestrate &amp; Monitor</strong> (Airflow / SLA alerts).</li>
+              <li><strong>Critical Pipeline Engineering Choices:</strong> Capture live database mutations incrementally via log-based <strong>CDC (Change Data Capture)</strong> rather than full nightly table dumps; guarantee safe retries using <strong>Idempotent Upserts</strong>; route broken malformed rows into a <strong>Dead-Letter Queue (DLQ / Quarantine)</strong> so bad events never halt the entire run.</li>
+            </ul>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>Comparison Axis</th><th>ETL (Extract &rarr; Transform &rarr; Load)</th><th>ELT (Extract &rarr; Load &rarr; Transform)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Order &amp; Target</strong></td><td>Cleans on external engine before writing to DB</td><td>Dumps raw data straight to Data Lake/Warehouse first</td></tr>
+                  <tr><td><strong>Schema Approach</strong></td><td>Schema-on-Write (strict upfront schema)</td><td>Schema-on-Read (interpret at query time)</td></tr>
+                  <tr><td><strong>Best Fit</strong></td><td>Compliance scrubbing / legacy tight RDBMS</td><td>Unstructured Big Data, fast raw landing, cloud warehouses</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 205" width="760" height="205" role="img" aria-label="Unit 2 Summary Diagram: Conventional RDBMS Bottleneck vs Big Data Medallion Pipeline">
+                <defs><marker id="arS2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#c2410c"/></marker></defs>
+                <rect x="0" y="0" width="760" height="205" fill="#ffffff"/>
+                <rect x="18" y="14" width="724" height="68" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="32" y="32" font-size="9.5" font-weight="800" fill="#334155">CONVENTIONAL SYSTEM WALL (Vertical Scale-Up + Schema-on-Write + Move Data to Compute)</text>
+                <rect x="32" y="42" width="180" height="30" rx="5" fill="#ffffff" stroke="#64748b"/><text x="122" y="61" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">Strict Tables Only (~15% Data)</text>
+                <line x1="212" y1="57" x2="256" y2="57" stroke="#64748b" stroke-width="1.6" marker-end="url(#arS2)"/>
+                <rect x="260" y="42" width="215" height="30" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="367" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#991b1b">1-Disk I/O Wall (~150 MB/s)</text>
+                <line x1="475" y1="57" x2="518" y2="57" stroke="#64748b" stroke-width="1.6" marker-end="url(#arS2)"/>
+                <rect x="522" y="42" width="206" height="30" rx="5" fill="#ffffff" stroke="#64748b"/><text x="625" y="61" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">120 TB Scan = 9.26 Days</text>
+
+                <rect x="18" y="96" width="724" height="94" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
+                <text x="32" y="114" font-size="9.5" font-weight="800" fill="#9a3412">MODERN BIG DATA MEDALLION PIPELINE (Horizontal Scale-Out + ELT + Data Locality)</text>
+                <rect x="32" y="126" width="128" height="48" rx="5" fill="#ffffff" stroke="#c2410c"/><text x="96" y="146" text-anchor="middle" font-size="8.5" font-weight="800" fill="#c2410c">1. Ingest (CDC)</text><text x="96" y="162" text-anchor="middle" font-size="7.5" fill="#475569">Kafka / Sqoop / API</text>
+                <line x1="160" y1="150" x2="188" y2="150" stroke="#c2410c" stroke-width="1.8" marker-end="url(#arS2)"/>
+                <rect x="192" y="126" width="132" height="48" rx="5" fill="#ffedd5" stroke="#c2410c"/><text x="258" y="146" text-anchor="middle" font-size="8.5" font-weight="800" fill="#9a3412">2. Bronze (Raw)</text><text x="258" y="162" text-anchor="middle" font-size="7.5" fill="#334155">Immutable + Schema-Read</text>
+                <line x1="324" y1="150" x2="352" y2="150" stroke="#c2410c" stroke-width="1.8" marker-end="url(#arS2)"/>
+                <rect x="356" y="126" width="132" height="48" rx="5" fill="#e2e8f0" stroke="#334155"/><text x="422" y="146" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">3. Silver (Clean)</text><text x="422" y="162" text-anchor="middle" font-size="7.5" fill="#475569">Dedup, Types &amp; DLQ</text>
+                <line x1="488" y1="150" x2="516" y2="150" stroke="#c2410c" stroke-width="1.8" marker-end="url(#arS2)"/>
+                <rect x="520" y="126" width="208" height="48" rx="5" fill="#c2410c"/><text x="624" y="146" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">4. Gold (Serve &amp; KPI)</text><text x="624" y="162" text-anchor="middle" font-size="7.5" fill="#ffedd5">BI / ML Features &bull; 100 Nodes = 2.22 hrs</text>
+              </svg>
+              <div class="diagram-caption">Fig S2 &mdash; Conventional single-node I/O wall versus scalable Bronze-Silver-Gold Big Data Medallion pipelines.</div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               UNIT 3 COMPLETE BULLETED SYNTHESIS
+               ============================================================== -->
+          <article class="topic" id="sum-u3">
+            <div class="topic-title">
+              <span>Unit 3: Apache Hadoop, HDFS Architecture, Federation, Flume, Sqoop &amp; HAR</span>
+              <div class="title-meta">
+                <a class="unit-link" id="u3FullLink" href="unit-3.html?branch=it">Open Full Unit 3 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="sum-check" data-unit="u3" /> Done</label>
+              </div>
+            </div>
+
+            <h3>1. Apache Hadoop History &amp; Four Core Modules</h3>
+            <ul>
+              <li><strong>Evolution Timeline:</strong> Started in <code>2002</code> inside Doug Cutting &amp; Mike Cafarella&rsquo;s <strong>Apache Nutch</strong> search engine, catalyzed by Google&rsquo;s <strong>GFS (2003)</strong> and <strong>MapReduce (2004)</strong> papers, spun out at Yahoo! in <code>2006</code>, hit <strong>Hadoop 1.x</strong> (HDFS + JobTracker MR, single NameNode), added <strong>Hadoop 2.x</strong> (<strong>YARN</strong> resource split, HA NameNodes, Federation), and modernized in <strong>Hadoop 3.x</strong> with <strong>Erasure Coding <code>RS(6,3)</code></strong> cutting storage overhead from <code>3&times;</code> (<code>200%</code>) down to <code>1.5&times;</code> (<code>50%</code>).</li>
+              <li><strong>Four Core Modules:</strong> <strong>Hadoop Common</strong> (Java utilities/RPC/codecs), <strong>HDFS</strong> (distributed storage), <strong>YARN</strong> (cluster resource manager), and <strong>MapReduce</strong> (distributed batch compute engine).</li>
+            </ul>
+
+            <h3>2. HDFS Architecture, Goals, NameNode, Secondary NN &amp; DataNodes</h3>
+            <ul>
+              <li><strong>Six HDFS Design Goals:</strong> Automated <strong>hardware failure recovery</strong>, <strong>large streaming reads</strong> over low-latency random writes, huge gigabyte&ndash;petabyte files, <strong>WORM (Write-Once-Read-Many)</strong> simplicity (append allowed, arbitrary mid-file updates disallowed), <strong>Data Locality</strong> (compute shifts to block racks), and cross-platform hardware portability.</li>
+              <li><strong>NameNode (Master Brain):</strong> Stores the complete namespace hierarchy and file-to-block mappings purely in <strong>RAM</strong> for microsecond metadata lookups, persisted via disk snapshots (<code>FsImage</code>) + sequential transaction log (<code>EditLog</code>).</li>
+              <li><strong>Secondary NameNode Trap:</strong> It is <strong>NOT a hot-standby failover</strong>! It is purely a periodic checkpoint helper merging <code>FsImage + EditLog</code> so restarts do not hang. True automatic zero-downtime failover uses <strong>HDFS HA (Active/Standby NameNodes + Quorum Journal Manager QJM + ZooKeeper Failover Controller)</strong>.</li>
+              <li><strong>DataNodes (Worker Storage):</strong> Store physical <code>128 MB</code> chunks (partial final blocks consume only actual payload bytes, not padded space), verify <code>CRC32</code> checksums, send <strong>Heartbeats every <code>3 s</code></strong> (marked Dead after <code>630 s</code> / 10.5 min) and full <strong>BlockReports every <code>6 hrs</code></strong>.</li>
+            </ul>
+
+            <h3>3. HDFS Federation &amp; End-to-End Read / Write Data Flows</h3>
+            <ul>
+              <li><strong>HDFS Federation:</strong> Removes single-NameNode RAM bottlenecks by running multiple independent NameNodes managing isolated <strong>Namespaces &amp; Block Pools</strong> (e.g., <code>/logs</code>, <code>/finance</code>, <code>/ml</code>) while sharing one unified pool of physical DataNodes across all racks.</li>
+              <li><strong>Write Pipeline (<code>RF = 3</code>):</strong> Client asks NameNode for blocks &rarr; NameNode picks 3 DataNodes using <strong>Rack Placement Policy</strong> (1st local rack, 2nd distinct remote rack, 3rd distinct node on that remote rack) &rarr; Client streams <code>64 KB</code> packets into DN1, which pipelines directly to DN2 &rarr; DN3 while backward ACKs confirm persistence before NameNode commits metadata.</li>
+              <li><strong>Proximity Read:</strong> Client fetches sorted block locations from NameNode, streams directly in parallel from the network-closest healthy replica (local node &rarr; same rack &rarr; remote rack) without passing data bytes through NameNode.</li>
+            </ul>
+
+            <h3>4. Data Ingestion (Flume vs. Sqoop) &amp; Small-Files / HAR Fix</h3>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>Feature</th><th>Apache Flume</th><th>Apache Sqoop</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Primary Purpose</strong></td><td>Event-driven streaming logs/tweets/clickstreams</td><td>Bulk structured SQL-to-Hadoop import &amp; export</td></tr>
+                  <tr><td><strong>Architecture</strong></td><td><code>Source &rarr; Channel (RAM/File) &rarr; Sink</code> Agents</td><td><strong>Map-only MR job</strong> opening parallel JDBC splits</td></tr>
+                  <tr><td><strong>Parallelism &amp; Safety</strong></td><td>Multi-hop agent tiers; File Channel survives crashes</td><td><code>--split-by</code> PK range splits across Mappers + staging tables</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul>
+              <li><strong>The Small-Files Crisis &amp; HAR Cure:</strong> Each HDFS file and block uses ~<code>150 B</code> of NameNode RAM (<code>~300 B</code> per tiny 1-block file), so millions of tiny logs exhaust master heap even while DataNode disks sit mostly empty. <strong>Hadoop Archives (<code>hadoop archive</code> / <code>har://</code>)</strong> packs millions of small files inside large part files (<code>part-0..N</code>) alongside a compact <code>_masterindex</code> and <code>_index</code>, slashing NameNode RAM by over <code>180,000&times;</code> while keeping original logical paths readable!</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 216" width="760" height="216" role="img" aria-label="Unit 3 Summary Diagram: HDFS NameNode, Federation, Pipelined Write, Flume, Sqoop, and HAR">
+                <defs><marker id="arS3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#c2410c"/></marker></defs>
+                <rect x="0" y="0" width="760" height="216" fill="#ffffff"/>
+                <rect x="20" y="16" width="144" height="184" rx="7" fill="#fff7ed" stroke="#fed7aa"/>
+                <text x="92" y="36" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9a3412">INGEST LAYER</text>
+                <rect x="30" y="48" width="124" height="58" rx="5" fill="#ffffff" stroke="#c2410c"/><text x="92" y="67" text-anchor="middle" font-size="8.5" font-weight="800" fill="#c2410c">Apache Flume</text><text x="92" y="81" text-anchor="middle" font-size="7.2" fill="#334155">Logs: Source &rarr; Channel</text><text x="92" y="94" text-anchor="middle" font-size="7.2" fill="#334155">&rarr; Sink Streaming</text>
+                <rect x="30" y="122" width="124" height="62" rx="5" fill="#ffffff" stroke="#1d4ed8"/><text x="92" y="141" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8">Apache Sqoop</text><text x="92" y="155" text-anchor="middle" font-size="7.2" fill="#334155">SQL RDBMS &harr; HDFS</text><text x="92" y="168" text-anchor="middle" font-size="7.2" fill="#334155">Map-Only --split-by</text>
+
+                <line x1="164" y1="108" x2="196" y2="108" stroke="#c2410c" stroke-width="1.8" marker-end="url(#arS3)"/>
+
+                <rect x="200" y="16" width="248" height="74" rx="7" fill="#c2410c"/>
+                <text x="324" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">NameNode Master(s)</text>
+                <text x="324" y="52" text-anchor="middle" font-size="7.8" fill="#ffedd5">RAM Tree + FsImage + EditLog</text>
+                <text x="324" y="66" text-anchor="middle" font-size="7.8" fill="#ffedd5">Federation Namespaces + HA (QJM/ZK)</text>
+                <text x="324" y="80" text-anchor="middle" font-size="7.2" fill="#ffffff">Metadata Only (Never Stores Data Bytes)</text>
+
+                <rect x="200" y="106" width="248" height="94" rx="7" fill="#f8fafc" stroke="#334155"/>
+                <text x="324" y="126" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">64 KB Write Pipeline (RF = 3)</text>
+                <rect x="212" y="138" width="66" height="48" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="245" y="159" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">DN 1</text><text x="245" y="172" text-anchor="middle" font-size="7" fill="#334155">Rack 1 (Loc)</text>
+                <line x1="278" y1="162" x2="294" y2="162" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arS3)"/>
+                <rect x="296" y="138" width="66" height="48" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="329" y="159" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">DN 2</text><text x="329" y="172" text-anchor="middle" font-size="7" fill="#334155">Rack 2 (Rem)</text>
+                <line x1="362" y1="162" x2="378" y2="162" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arS3)"/>
+                <rect x="380" y="138" width="58" height="48" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="409" y="159" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">DN 3</text><text x="409" y="172" text-anchor="middle" font-size="7" fill="#334155">Rack 2</text>
+
+                <line x1="324" y1="90" x2="324" y2="104" stroke="#334155" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+                <rect x="466" y="16" width="276" height="184" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="604" y="36" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">STORAGE OPTIMIZATION &amp; ARCHIVING</text>
+                <rect x="480" y="48" width="248" height="62" rx="5" fill="#ffffff" stroke="#047857"/><text x="604" y="67" text-anchor="middle" font-size="8.5" font-weight="800" fill="#047857">DataNode Heartbeat &amp; Hadoop 3 EC</text><text x="604" y="81" text-anchor="middle" font-size="7.4" fill="#334155">128 MB Blocks | CRC32 | 3s HB / 630s Dead</text><text x="604" y="95" text-anchor="middle" font-size="7.4" fill="#047857">RS(6,3) Erasure Coding: 1.5x Space (Saves 50%)</text>
+                <rect x="480" y="122" width="248" height="64" rx="5" fill="#ffffff" stroke="#c2410c"/><text x="604" y="141" text-anchor="middle" font-size="8.5" font-weight="800" fill="#c2410c">Hadoop Archives (HAR) Fix</text><text x="604" y="155" text-anchor="middle" font-size="7.4" fill="#334155">Packs Tiny Files into part-0..N Blocks</text><text x="604" y="169" text-anchor="middle" font-size="7.4" fill="#c2410c">_masterindex + _index Slashes NN RAM &gt;180k&times;</text>
+              </svg>
+              <div class="diagram-caption">Fig S3 &mdash; Unified Unit 3 HDFS ecosystem: Flume &amp; Sqoop ingest, Federation/HA NameNode, 3-node pipelined writes, and HAR small-files packing.</div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               UNIT 4 COMPLETE BULLETED SYNTHESIS
+               ============================================================== -->
+          <article class="topic" id="sum-u4">
+            <div class="topic-title">
+              <span>Unit 4: MapReduce, YARN &amp; Ecosystem Tools (Hive, Pig, HBase, ZooKeeper, Cassandra)</span>
+              <div class="title-meta">
+                <a class="unit-link" id="u4FullLink" href="unit-4.html?branch=it">Open Full Unit 4 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="sum-check" data-unit="u4" /> Done</label>
+              </div>
+            </div>
+
+            <h3>1. MapReduce 5-Stage Pipeline, Buffers, Combiners &amp; Formats</h3>
+            <ul>
+              <li><strong>Execution Flow:</strong> (1) Logical <strong>InputSplits</strong> (<code>TextInputFormat</code> handles line boundaries gracefully vs. <code>CombineFileInputFormat</code> merging small files) launch data-local Mappers &rarr; (2) <strong>Map</strong> writes emitted KV pairs into a <code>100 MB</code> circular RAM buffer that spills to local disk at <code>80%</code> threshold &rarr; (3) Optional local <strong>Combiner</strong> collapses associative partial sums/counts (not raw averages! Averages need <code>(sum, count)</code> pairs) &rarr; (4) <strong>HashPartitioner</strong> splits keys across <code>R</code> Reducers &rarr; (5) <code>M &times; R</code> HTTP Shuffle &amp; Merge-Sort feeds each Reducer before writing final sorted output to HDFS <code>RF=3</code>.</li>
+              <li><strong>Custom Types:</strong> Hadoop serializes network data via lightweight binary <code>Writable</code> and sortable key interface <code>WritableComparable</code> (such as <code>Text</code> and <code>IntWritable</code>) instead of bloated Java serialization.</li>
+            </ul>
+
+            <h3>2. Seven Design Patterns, Schedulers &amp; Failure Recovery</h3>
+            <ul>
+              <li><strong>Core Design Patterns:</strong> <strong>Summarization</strong> (WordCount / <code>(sum, count)</code> mean), <strong>Filtering / Grep</strong> (Mapper-only <code>R = 0</code>), <strong>Inverted Index Builder</strong>, <strong>Top-K</strong> (local Top-K on every Mapper &rarr; global <code>R = 1</code> Reducer), <strong>Binning</strong> (<code>MultipleOutputs</code>), <strong>Total Order Sorting</strong> (<code>InputSampler + TotalOrderPartitioner</code> across multiple Reducers), and <strong>Joins</strong> (<strong>Map-Side Broadcast Join</strong> via <code>DistributedCache</code> avoiding shuffle when one table fits in RAM vs. <strong>Reduce-Side Composite Key Tagged Join</strong> when both tables are huge).</li>
+              <li><strong>Schedulers &amp; Resilience:</strong> Pick <strong>FIFO</strong> (single sequential queue), <strong>Capacity Scheduler</strong> (guaranteed percentage queues per department), or <strong>Fair Scheduler</strong> (preemptive dynamic sharing so quick queries finish immediately). When a straggler task drags due to bad hardware, <strong>Speculative Execution</strong> launches a duplicate backup attempt cleanly and uses whichever finishes first; failed tasks automatically retry on healthy nodes without restarting the whole job.</li>
+            </ul>
+
+            <h3>3. YARN Architecture (Separating Cluster Management From Compute)</h3>
+            <ul>
+              <li><strong>Four YARN Actors:</strong> <strong>ResourceManager (RM)</strong> acts as global arbitrator split into <em>Scheduler</em> (allocates capacity) + <em>ApplicationsManager</em> (negotiates Container 0); <strong>NodeManager (NM)</strong> runs on each worker supervising resource usage, logs, and heartbeats; per-job <strong>ApplicationMaster (AM)</strong> lives inside Container 0, asks RM for worker containers, monitors tasks, and handles retries cleanly; and <strong>Containers</strong> bundle isolated slices of <code>(RAM, vCPU)</code> leased to MapReduce, Spark, or Tez alike.</li>
+            </ul>
+
+            <h3>4. Overview of the Big-5 Hadoop Ecosystem Tools</h3>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>Tool</th><th>Inspired By / Core Role</th><th>Data Model &amp; CAP</th><th>Exam Sweet Spot</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Apache Hive</strong></td><td>Data Warehouse SQL (HiveQL) + Metastore</td><td>External vs. Managed tables; Partitions &amp; Hash Buckets</td><td>Ad-hoc batch SQL analytics over cold HDFS/ORC files</td></tr>
+                  <tr><td><strong>Apache Pig</strong></td><td>Procedural Dataflow (Pig Latin)</td><td>Lazy DAG (<code>LOAD &rarr; FILTER &rarr; STORE</code>)</td><td>Messy semi-structured log/ETL pipelines without raw Java</td></tr>
+                  <tr><td><strong>Apache HBase</strong></td><td>Google Bigtable column-family store</td><td>WAL &rarr; MemStore &rarr; HFiles on HDFS (<strong>CP</strong> strong consistency)</td><td>Fast random millisecond row reads/writes on billions of rows</td></tr>
+                  <tr><td><strong>ZooKeeper</strong></td><td>Google Chubby distributed coordination</td><td>ZNodes (Persistent, Ephemeral, Sequential) + Watches</td><td>Leader election, HDFS HA fencing, Kafka configs (no big files)</td></tr>
+                  <tr><td><strong>Cassandra</strong></td><td>Dynamo Ring + Bigtable column store</td><td>Masterless Consistent Hashing + Quorum <code>R + W &gt; RF</code> (<strong>AP</strong>)</td><td>Multi-datacenter zero-SPOF high write throughput</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Unit 4 Summary Diagram: YARN Resource Allocation, MapReduce Shuffle Flow, and Ecosystem Tools">
+                <defs><marker id="arS4" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#c2410c"/></marker></defs>
+                <rect x="0" y="0" width="760" height="220" fill="#ffffff"/>
+                <rect x="20" y="14" width="720" height="62" rx="7" fill="#fff7ed" stroke="#fed7aa"/>
+                <text x="32" y="32" font-size="9.5" font-weight="800" fill="#9a3412">MAPREDUCE 5-STAGE BATCH PIPELINE (Data-Local Compute + Network Shuffle)</text>
+                <rect x="30" y="40" width="110" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1"/><text x="85" y="58" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">1. InputSplits (128MB)</text>
+                <line x1="140" y1="54" x2="158" y2="54" stroke="#c2410c" stroke-width="1.6" marker-end="url(#arS4)"/>
+                <rect x="160" y="40" width="142" height="28" rx="4" fill="#ffffff" stroke="#c2410c"/><text x="231" y="58" text-anchor="middle" font-size="8" font-weight="800" fill="#c2410c">2. Map + 80% RAM Spill</text>
+                <line x1="302" y1="54" x2="320" y2="54" stroke="#c2410c" stroke-width="1.6" marker-end="url(#arS4)"/>
+                <rect x="322" y="40" width="136" height="28" rx="4" fill="#ffedd5" stroke="#c2410c"/><text x="390" y="58" text-anchor="middle" font-size="8" font-weight="800" fill="#9a3412">3. Combiner + Hash</text>
+                <line x1="458" y1="54" x2="476" y2="54" stroke="#c2410c" stroke-width="1.6" marker-end="url(#arS4)"/>
+                <rect x="478" y="40" width="132" height="28" rx="4" fill="#eff6ff" stroke="#1d4ed8"/><text x="544" y="58" text-anchor="middle" font-size="8" font-weight="800" fill="#1d4ed8">4. HTTP M&times;R Shuffle</text>
+                <line x1="610" y1="54" x2="628" y2="54" stroke="#c2410c" stroke-width="1.6" marker-end="url(#arS4)"/>
+                <rect x="630" y="40" width="98" height="28" rx="4" fill="#c2410c"/><text x="679" y="58" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">5. Reduce &rarr; HDFS</text>
+
+                <rect x="20" y="88" width="352" height="118" rx="7" fill="#f8fafc" stroke="#334155"/>
+                <text x="196" y="108" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">YARN ARCHITECTURE</text>
+                <rect x="34" y="118" width="150" height="36" rx="4" fill="#1d4ed8"/><text x="109" y="134" text-anchor="middle" font-size="8.2" font-weight="800" fill="#ffffff">ResourceManager</text><text x="109" y="147" text-anchor="middle" font-size="7" fill="#dbeafe">Scheduler + ASM Master</text>
+                <rect x="206" y="118" width="152" height="36" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="282" y="134" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">NodeManager</text><text x="282" y="147" text-anchor="middle" font-size="7" fill="#334155">Per-Node Resource Agent</text>
+                <line x1="184" y1="136" x2="204" y2="136" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arS4)"/>
+                <rect x="34" y="162" width="150" height="34" rx="4" fill="#ffffff" stroke="#c2410c"/><text x="109" y="177" text-anchor="middle" font-size="8" font-weight="800" fill="#c2410c">AppMaster (Cont 0)</text><text x="109" y="189" text-anchor="middle" font-size="7" fill="#475569">Per-Job Coordinator</text>
+                <rect x="206" y="162" width="152" height="34" rx="4" fill="#ffffff" stroke="#047857"/><text x="282" y="177" text-anchor="middle" font-size="8" font-weight="800" fill="#047857">Worker Containers</text><text x="282" y="189" text-anchor="middle" font-size="7" fill="#334155">MR / Spark / Tez (RAM, vCPU)</text>
+
+                <rect x="388" y="88" width="352" height="118" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+                <text x="564" y="108" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">BIG-5 ECOSYSTEM MAP</text>
+                <rect x="402" y="118" width="102" height="36" rx="4" fill="#ffffff" stroke="#334155"/><text x="453" y="134" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">Hive</text><text x="453" y="146" text-anchor="middle" font-size="7" fill="#475569">SQL Warehouse</text>
+                <rect x="513" y="118" width="102" height="36" rx="4" fill="#ffffff" stroke="#334155"/><text x="564" y="134" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">Pig</text><text x="564" y="146" text-anchor="middle" font-size="7" fill="#475569">Lazy ETL DAG</text>
+                <rect x="624" y="118" width="102" height="36" rx="4" fill="#ffffff" stroke="#1d4ed8"/><text x="675" y="134" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d4ed8">HBase (CP)</text><text x="675" y="146" text-anchor="middle" font-size="7" fill="#334155">WAL + MemStore</text>
+                <rect x="444" y="162" width="128" height="34" rx="4" fill="#fff7ed" stroke="#c2410c"/><text x="508" y="177" text-anchor="middle" font-size="8.2" font-weight="800" fill="#c2410c">ZooKeeper</text><text x="508" y="189" text-anchor="middle" font-size="7" fill="#475569">ZNodes + Watches</text>
+                <rect x="584" y="162" width="128" height="34" rx="4" fill="#ecfdf5" stroke="#047857"/><text x="648" y="177" text-anchor="middle" font-size="8.2" font-weight="800" fill="#047857">Cassandra (AP)</text><text x="648" y="189" text-anchor="middle" font-size="7" fill="#047857">Dynamo Ring Quorum</text>
+              </svg>
+              <div class="diagram-caption">Fig S4 &mdash; Unit 4 overview linking MapReduce stages, YARN ResourceManager/Container lifecycle, and the Big-5 ecosystem tools.</div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               UNIT 5 COMPLETE BULLETED SYNTHESIS
+               ============================================================== -->
+          <article class="topic" id="sum-u5">
+            <div class="topic-title">
+              <span>Unit 5: Stream Computing, Bloom Filters, Apache Spark, Kafka &amp; SparkML</span>
+              <div class="title-meta">
+                <a class="unit-link" id="u5FullLink" href="unit-5.html?branch=it">Open Full Unit 5 &rarr;</a>
+                <label class="done-toggle"><input type="checkbox" class="sum-check" data-unit="u5" /> Done</label>
+              </div>
+            </div>
+
+            <h3>1. Stream Data Model, Windows &amp; Classical Stream Filtering Algorithms</h3>
+            <ul>
+              <li><strong>Standing Queries &amp; Windows:</strong> Streams are infinite time-ordered tuples analyzed in single pass using limited Working Memory while Archival Storage persists cold logs. Split unbounded time cleanly using <strong>Tumbling Windows</strong> (disjoint fixed chunks), <strong>Sliding Windows</strong> (overlapping moving windows), or <strong>Session Windows</strong> (inactivity gaps), with <strong>Watermarks</strong> tolerating out-of-order late mobile events.</li>
+              <li><strong>Four Space-Saving Stream Algorithms:</strong> <strong>Reservoir Sampling</strong> keeps a uniform sample of size <code>s</code> by accepting element <code>n</code> with probability <code>s / n</code>. <strong>DGIM</strong> estimates recent 1-bits over window <code>N</code> in just <code>O(log^2 N)</code> space using power-of-two timestamped buckets. <strong>Flajolet-Martin</strong> estimates distinct count via trailing zeroes (<code>2^R</code>). <strong>Bloom Filters</strong> use an <code>m</code>-bit array + <code>k</code> hashes for ultra-fast set filtering with <strong>0% False Negatives</strong> and small tunable False Positives!</li>
+            </ul>
+
+            <h3>2. Apache Spark Architecture, RDD Lineage &amp; Stage Execution</h3>
+            <ul>
+              <li><strong>In-Memory Cluster Model:</strong> <strong>Driver (SparkSession)</strong> turns user code into an optimized <strong>DAG</strong> of stages; Cluster Manager grants worker <strong>Executors</strong> caching reusable working datasets directly in <strong>RAM</strong> (delivering <code>10&ndash;100&times;</code> speedups over Hadoop MapReduce disk spills between ML iterations).</li>
+              <li><strong>Lazy Evaluation &amp; Narrow vs. Wide Transformations:</strong> Transformations (<code>map</code>, <code>filter</code>, <code>flatMap</code>) build lineage graphs lazily without computing until an <strong>Action</strong> (<code>count</code>, <code>collect</code>, <code>save</code>) fires. <strong>Narrow dependencies</strong> pipeline inside one Stage, whereas <strong>Wide transformations</strong> (<code>groupByKey</code>, <code>repartition</code>) cross Stage boundaries via costly network shuffles. Always prefer <code>reduceByKey</code> (map-side pre-aggregation!) over <code>groupByKey</code>, and use <strong>Catalyst + Tungsten DataFrames</strong> for SQL optimization.</li>
+            </ul>
+
+            <h3>3. Apache Kafka Architecture &amp; Spark vs. Kafka</h3>
+            <ul>
+              <li><strong>Distributed Commit Log:</strong> <strong>Producers</strong> append events into <strong>Topics</strong> sliced across ordered append-only <strong>Partitions</strong> stamped with monotonic <strong>Offsets</strong>. Each partition maintains 1 <strong>Leader</strong> + replicated <strong>ISRs (In-Sync Replicas)</strong> metadata managed via modern <strong>KRaft</strong> consensus (replacing legacy ZooKeeper). <strong>Consumer Groups</strong> scale readers up to a strict parallel ceiling equal to <strong>Partition Count <code>P</code></strong>, achieving millions of messages/sec via OS PageCache + <strong>Zero-Copy <code>sendfile()</code></strong>.</li>
+            </ul>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>Comparison Axis</th><th>Apache Kafka</th><th>Apache Spark (Structured Streaming)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Core Role</strong></td><td>Durable distributed Event Bus &amp; Commit Log</td><td>Distributed In-Memory Compute &amp; Analytics Engine</td></tr>
+                  <tr><td><strong>Delivery &amp; State</strong></td><td>Push/Pull pub-sub buffer retaining days/weeks</td><td>Micro-batch / continuous DAG joins, windows &amp; ML</td></tr>
+                  <tr><td><strong>Together In Prod</strong></td><td colspan="2"><strong>Joint Standard:</strong> Kafka buffers bursty spikes durably &rarr; Spark consumes partitions in parallel &rarr; writes Lakehouse / ML alerts.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>4. Overview of SparkML (DataFrame-Native Machine Learning)</h3>
+            <ul>
+              <li><strong>Core Abstractions (<code>spark.ml</code>):</strong> Modern DataFrame-native API built over <strong>Transformers</strong> (<code>transform()</code> converts DataFrames, e.g., <code>Tokenizer</code>, <code>IDFModel</code>, trained models), <strong>Estimators</strong> (<code>fit()</code> learns parameters to emit a Transformer, e.g., <code>LogisticRegression</code>), <strong><code>VectorAssembler</code></strong> (packs numeric feature columns into a single ML vector), <strong><code>Pipeline</code></strong> (bundles preprocessing + model into one atomic artifact preventing <strong>train/test data leakage</strong>!), and <code>CrossValidator</code> grid tuning across Classification, Regression, K-Means Clustering, and <strong>ALS Recommendations</strong>.</li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 215" width="760" height="215" role="img" aria-label="Unit 5 Summary Diagram: Streaming Filters, Kafka Commit Log, Spark DAG Executors, and SparkML Pipeline">
+                <defs><marker id="arS5" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#c2410c"/></marker></defs>
+                <rect x="0" y="0" width="760" height="215" fill="#ffffff"/>
+                <rect x="18" y="16" width="154" height="182" rx="7" fill="#fff7ed" stroke="#fed7aa"/>
+                <text x="95" y="36" text-anchor="middle" font-size="9.2" font-weight="800" fill="#9a3412">STREAM FILTERS</text>
+                <rect x="28" y="48" width="134" height="62" rx="5" fill="#ffffff" stroke="#c2410c"/><text x="95" y="66" text-anchor="middle" font-size="8.5" font-weight="800" fill="#c2410c">Bloom Filter</text><text x="95" y="80" text-anchor="middle" font-size="7.2" fill="#334155">m bits + k Hashes</text><text x="95" y="93" text-anchor="middle" font-size="7.2" fill="#047857">0% False Negatives</text>
+                <rect x="28" y="122" width="134" height="64" rx="5" fill="#ffffff" stroke="#334155"/><text x="95" y="140" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">Stream Sketches</text><text x="95" y="154" text-anchor="middle" font-size="7" fill="#475569">Reservoir (s/n) &bull; DGIM</text><text x="95" y="167" text-anchor="middle" font-size="7" fill="#475569">FM Distinct (2^R) &bull; Windows</text>
+
+                <line x1="172" y1="107" x2="196" y2="107" stroke="#c2410c" stroke-width="1.8" marker-end="url(#arS5)"/>
+
+                <rect x="200" y="16" width="222" height="182" rx="7" fill="#eff6ff" stroke="#1d4ed8"/>
+                <text x="311" y="36" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">APACHE KAFKA (Event Bus)</text>
+                <rect x="214" y="48" width="194" height="44" rx="5" fill="#ffffff" stroke="#1d4ed8"/><text x="311" y="66" text-anchor="middle" font-size="8.3" font-weight="800" fill="#1d4ed8">Topic Partition Logs [0..N]</text><text x="311" y="80" text-anchor="middle" font-size="7.2" fill="#334155">Append Offsets &bull; Zero-Copy sendfile</text>
+                <rect x="214" y="102" width="194" height="40" rx="5" fill="#ffffff" stroke="#334155"/><text x="311" y="119" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">Brokers: Leader + ISR + KRaft</text><text x="311" y="132" text-anchor="middle" font-size="7.1" fill="#475569">Durable Multi-Day Replay Buffer</text>
+                <rect x="214" y="152" width="194" height="34" rx="5" fill="#ffffff" stroke="#047857"/><text x="311" y="168" text-anchor="middle" font-size="8" font-weight="800" fill="#047857">Consumer Group (Max Active = P)</text><text x="311" y="180" text-anchor="middle" font-size="7" fill="#475569">P &lt; Consumers &rarr; Extra Sit Idle</text>
+
+                <line x1="422" y1="107" x2="446" y2="107" stroke="#c2410c" stroke-width="1.8" marker-end="url(#arS5)"/>
+
+                <rect x="450" y="16" width="292" height="182" rx="7" fill="#f8fafc" stroke="#c2410c" stroke-width="1.6"/>
+                <text x="596" y="36" text-anchor="middle" font-size="9.5" font-weight="800" fill="#c2410c">APACHE SPARK + SPARKML</text>
+                <rect x="464" y="48" width="264" height="58" rx="5" fill="#ffffff" stroke="#c2410c"/><text x="596" y="65" text-anchor="middle" font-size="8.3" font-weight="800" fill="#c2410c">Driver DAG &rarr; RAM Executors</text><text x="596" y="79" text-anchor="middle" font-size="7.2" fill="#334155">Lazy Eval | Narrow (Pipeline) vs. Wide (Shuffle)</text><text x="596" y="93" text-anchor="middle" font-size="7.2" fill="#c2410c">reduceByKey &gt; groupByKey | 10-100x Iterative Speedup</text>
+                <rect x="464" y="118" width="264" height="68" rx="5" fill="#c2410c"/><text x="596" y="137" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">SparkML DataFrame Pipeline</text><text x="596" y="152" text-anchor="middle" font-size="7.3" fill="#ffedd5">VectorAssembler (Transformer) &rarr; Estimator.fit()</text><text x="596" y="166" text-anchor="middle" font-size="7.3" fill="#ffffff">Leak-Free CV + ALS / K-Means / Logistic</text>
+              </svg>
+              <div class="diagram-caption">Fig S5 &mdash; Unit 5 end-to-end streaming architecture: probabilistic filters, Kafka partition commit logs, Spark RAM DAG executors, and SparkML.</div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               ALL-UNITS NUMERICAL FORMULA PLAYBOOK (12 TEMPLATES)
+               ============================================================== -->
+          <article class="topic" id="sum-numericals">
+            <div class="topic-title">
+              <span>All-Units Numerical Formula Playbook (12 Ready-to-Write Templates)</span>
+              <div class="title-meta"><span class="marks-note">Verified Numericals</span></div>
+            </div>
+
+            <div class="calc-grid">
+              <div class="calc-card">
+                <h4>1. Precision, Recall &amp; F1 Score (U1 &mdash; E1.1)</h4>
+                <code>P = TP / (TP + FP)</code> &nbsp;|&nbsp; <code>R = TP / (TP + FN)</code> &nbsp;|&nbsp; <code>F1 = 2PR / (P + R)</code><br />
+                Out of <code>1,000</code> docs with <code>20</code> truly relevant, retrieving <code>25</code> docs containing <code>15</code> hits gives <code>P = 15/25 = 60.0%</code>, <code>R = 15/20 = 75.0%</code>, and harmonic mean <code>F1 = 66.67%</code>.
+              </div>
+              <div class="calc-card">
+                <h4>2. TF-IDF &amp; Cosine Similarity (U1 &mdash; E4.1)</h4>
+                <code>IDF_i = log10(N / df_i)</code> &nbsp;|&nbsp; <code>cos(d, q) = (d &middot; q) / (||d|| &times; ||q||)</code><br />
+                With <code>N = 100</code> docs across terms (<code>df = 1, 10, 10</code> &rarr; <code>IDF = 2, 1, 1</code>), vector normalization prevents long pages from outscoring concise hits: <code>D1 (0.9487) &gt; D3 (0.8000) &gt; D2 (0.2683)</code>.
+              </div>
+              <div class="calc-card">
+                <h4>3. Okapi BM25 TF Saturation (U1 &mdash; E4.2)</h4>
+                <code>TF_BM25 = tf(k1 + 1) / [tf + k1(1 &minus; b + b(dl / avgdl))]</code><br />
+                With <code>dl = avgdl = 100</code>, <code>k1 = 1.5</code>, <code>b = 0.75</code>, repeating a keyword <code>100&times;</code> (<code>tf = 1 &rarr; 100</code>) lifts BM25 score only <code>2.46&times;</code>, defeating keyword spam cleanly.
+              </div>
+              <div class="calc-card">
+                <h4>4. Clickstream Volume &amp; 3&times; Disk Sizing (U2 &mdash; E2.1)</h4>
+                <code>Rate = Events/s &times; Bytes</code> &nbsp;|&nbsp; <code>Disk = Raw/day &times; Days &times; RF</code><br />
+                Capturing <code>25,000 events/s</code> at <code>2 KB</code> produces <code>50 MB/s</code> &rarr; <code>4.32 TB/day</code> raw &rarr; storing <code>30 days</code> at <code>RF = 3</code> needs <code>388.8 TB (0.3888 PB)</code> physical disk.
+              </div>
+              <div class="calc-card">
+                <h4>5. Predictive ROI &amp; Disk Scan Wall (U2 &mdash; E2.2/E2.3)</h4>
+                <code>Payback = CapEx / (Net_Yr / 12)</code> &nbsp;|&nbsp; <code>Scan = TB / (Nodes &times; Speed)</code><br />
+                Preventing <code>80%</code> of <code>10 &times; USD 120k</code> failures (<code>USD 860k/yr</code> net) pays back <code>USD 300k</code> in <code>~4.2 mo</code>. Scanning <code>120 TB</code> @ <code>150 MB/s</code> takes <code>9.26 days</code> on 1 disk vs. <code>2.22 hrs</code> on 100 nodes!
+              </div>
+              <div class="calc-card">
+                <h4>6. Batch Pipeline SLA Runtime Check (U2 &mdash; E2.4)</h4>
+                <code>Time_eff = (Data_GB / Throughput_GBs) &times; (1 + Skew_Frac)</code><br />
+                Processing <code>18 TB (18,000 GB)</code> at <code>1.5 GB/s</code> base (<code>12,000 s</code>) plus <code>20%</code> shuffle skew hits <code>14,400 s (4.00 hrs)</code>&mdash;meeting a 4-hr SLA with zero safety buffer.
+              </div>
+              <div class="calc-card">
+                <h4>7. HDFS Blocks &amp; Erasure Coding RS(6,3) (U3 &mdash; E3.1)</h4>
+                <code>Blocks = ceil(MB / 128)</code> &nbsp;|&nbsp; <code>EC_Size = Raw &times; (k + m) / k</code><br />
+                A <code>600 MB</code> file creates <code>5 blocks</code> (<code>4 &times; 128 MB + 1 &times; 88 MB</code> unpadded; <code>1,800 MB</code> across <code>RF=3</code>). On <code>100 TB</code>, Hadoop 3 <code>RS(6,3)</code> uses <code>150 TB</code> vs. <code>300 TB</code> (<code>3&times;</code>), saving <code>50%</code>!
+              </div>
+              <div class="calc-card">
+                <h4>8. NameNode RAM &amp; HAR Archiving (U3 &mdash; E3.3)</h4>
+                <code>NN_RAM &approx; Files &times; 150 B + Blocks &times; 150 B (~300 B / tiny file)</code><br />
+                Natively, <code>2,000,000</code> <code>1 KB</code> logs eat <code>600 MB</code> of NameNode RAM (for just <code>2 GB</code> disk!). Packing into a <strong>HAR archive</strong> (<code>16</code> part blocks + 4 HAR metadata entries) shrinks NN RAM to <code>~3.3 KB</code> (<code>&gt;180,000&times;</code> cut).
+              </div>
+              <div class="calc-card">
+                <h4>9. MR Shuffle Fetches, Combiner &amp; Sqoop (U4/U3 &mdash; E4.1/E3.2)</h4>
+                <code>Fetches = M &times; R</code> &nbsp;|&nbsp; <code>Saved% = (Raw &minus; Comb) / Raw &times; 100</code><br />
+                <code>640 MB</code> input with <code>R = 4</code> spawns <code>M = 5</code> Mappers and <code>5 &times; 4 = 20</code> HTTP fetches; Combiner collapsing <code>200k &rarr; 1k</code> pairs saves <code>99.5%</code> traffic. Sqoop <code>--num-mappers 4</code> on <code>1M</code> rows assigns <code>250k</code> rows each (<code>4&times;</code> faster).
+              </div>
+              <div class="calc-card">
+                <h4>10. YARN Container Slots &amp; Quorum (U4 &mdash; E4.2)</h4>
+                <code>Cap = min(floor(RAM / C_RAM), floor(vCPU / C_vCPU))</code> &nbsp;|&nbsp; <code>R + W &gt; RF</code><br />
+                <code>20 nodes</code> with usable <code>112 GB RAM</code> &amp; <code>28 vCPU</code> and <code>(4 GB, 1 vCPU)</code> containers support <code>28/node</code> = <code>560</code> cluster slots (<code>559</code> after AM &rarr; <code>159</code> reduce slots alongside 400 maps). Cassandra strong reads need <code>R + W &gt; RF</code>.
+              </div>
+              <div class="calc-card">
+                <h4>11. Bloom Filter Optimal k &amp; False Positive (U5 &mdash; E5.1)</h4>
+                <code>k_opt = (m / n) &times; 0.693</code> &nbsp;|&nbsp; <code>p &approx; (1 &minus; e^(-kn/m))^k</code><br />
+                Allocating <code>m = 1,000,000 bits</code> (<code>125 KB</code>) for <code>n = 100,000</code> URLs gives <code>m/n = 10</code> &rarr; optimal <code>k &approx; 7</code> hash functions, yielding just <code>p = 0.82%</code> False Positives and strictly <code>0%</code> False Negatives.
+              </div>
+              <div class="calc-card">
+                <h4>12. Spark Iteration Speedup &amp; Kafka Sizing (U5 &mdash; E5.2/E5.3)</h4>
+                <code>Spark = Read + Passes &times; RAM</code> &nbsp;|&nbsp; <code>Disk = Rate &times; 86400 &times; Days &times; RF</code><br />
+                Across <code>10</code> ML iterations: MR writes HDFS every pass (<code>10 &times; 300 s = 3,000 s</code>) vs. cached Spark RAM (<code>100 s + 10 &times; 20 s = 300 s</code>, <strong>10&times; faster</strong>). Kafka <code>P = 8</code> + <code>10</code> readers &rarr; <code>2</code> idle; <code>100 MB/s &times; 7 d &times; RF=3 = 181.44 TB</code>.
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               10M EXAM WRITING BLUEPRINT & 15 RECALL CHECKS
+               ============================================================== -->
+          <section class="topic" id="master-recall">
+            <div class="topic-title">
+              <span>10-Mark Exam Answer Blueprint &amp; 15 Rapid Self-Check Cards</span>
+              <div class="title-meta recall-toggle-row" style="gap:0.45rem;">
+                <button class="btn" id="revealAllBtn" type="button">Reveal All</button>
+                <button class="btn" id="hideAllBtn" type="button">Hide All</button>
+              </div>
+            </div>
+
+            <h3>Fast 4-Step Structure to Turn Any Syllabus Point into a 10-Mark Answer</h3>
+            <ul>
+              <li><strong>Step 1 (2 Marks) &mdash; Clear Definition + Pipeline Role:</strong> Open with two crisp sentences explaining the concept in plain English and naming where it sits in the IR or Big Data pipeline (Ingestion, Storage, Compute, Streaming, or Serving).</li>
+              <li><strong>Step 2 (2 Marks) &mdash; Clean Architecture Diagram:</strong> Sketch the matching architecture box flow (<code>Fig S1&ndash;S5</code>) with neat arrows marking metadata/control flow separately from heavy bulk data flow.</li>
+              <li><strong>Step 3 (4 Marks) &mdash; Ordered Steps or Comparison Table:</strong> Write 5&ndash;6 numbered working steps (like HDFS write pipeline or MapReduce shuffle) OR a clean 4-row table (IR vs. DR, Flume vs. Sqoop, Spark vs. Kafka, Hive vs. HBase vs. Cassandra).</li>
+              <li><strong>Step 4 (2 Marks) &mdash; Verified Numbers + Formula:</strong> Anchor the close with exact default parameters and verified numbers (<code>128 MB</code> HDFS blocks, <code>630 s</code> timeout, <code>RS(6,3)</code> <code>50%</code> savings, <code>99.5%</code> Combiner reduction, or <code>0%</code> Bloom Filter False Negatives).</li>
+            </ul>
+
+            <h3>Rapid-Fire Pre-Exam Recall Checks (All 5 Units)</h3>
+            <div class="recall-card">
+              <div><strong>R1 (U1):</strong> Contrast Synonymy vs. Polysemy and explain which metric (Precision or Recall) each error degrades. <button class="btn" data-recall-target="irbd-sum-r1" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="irbd-sum-r1"><strong>Synonymy</strong> (two different words sharing one meaning, e.g., <em>car / automobile</em>) causes missed relevant documents, hurting <strong>Recall</strong>. <strong>Polysemy</strong> (one spelling having multiple unrelated meanings, e.g., <em>apple</em> or <em>java</em>) pulls irrelevant hits into top results, hurting <strong>Precision</strong>.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R2 (U1):</strong> Why does Cosine Similarity beat raw Euclidean distance in the Vector Space Model, and how does Okapi BM25 stop keyword stuffing? <button class="btn" data-recall-target="irbd-sum-r2" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="irbd-sum-r2"><strong>Cosine Similarity</strong> measures the angle between document and query vectors (length-normalized), so long documents do not dominate short focused ones. <strong>Okapi BM25</strong> applies saturation parameter <code>k1</code> so raising term count from <code>1</code> to <code>100</code> adds tiny diminishing credit instead of 100&times;.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R3 (U1):</strong> Distinguish Porter Stemming from Lemmatization, and name what Bates&rsquo;s Berrypicking, KWIC, and TileBars do. <button class="btn" data-recall-target="irbd-sum-r3" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="irbd-sum-r3"><strong>Stemming</strong> applies fast rule-based suffix chopping (<em>studies &rarr; studi</em>), while <strong>Lemmatization</strong> uses vocabulary/POS lookup to emit valid root words (<em>better &rarr; good</em>). <strong>Berrypicking</strong> models evolving queries across hits; <strong>KWIC</strong> shows local matched context; <strong>TileBars</strong> display per-section term hit density strips.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R4 (U2):</strong> List the 5 core Vs of Big Data (+ 2 extended Vs) and distinguish a Data Lake from a Data Swamp. <button class="btn" data-recall-target="irbd-sum-r4" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="irbd-sum-r4">Core 5Vs: <strong>Volume</strong>, <strong>Velocity</strong>, <strong>Variety</strong> (Structured ~15%, Semi ~20%, Unstructured ~65&ndash;80%), <strong>Veracity</strong> (noise/trust), and <strong>Value</strong>, plus <strong>Variability</strong> &amp; <strong>Visualization</strong>. A <strong>Data Lake</strong> turns into an unusable <strong>Data Swamp</strong> when raw files pile up without catalogs, lineage, or schema governance.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R5 (U2):</strong> Why do conventional RDBMS clusters struggle on 120 TB scans, and what does &ldquo;Data Locality&rdquo; mean? <button class="btn" data-recall-target="irbd-sum-r5" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="irbd-sum-r5">Single-server RDBMS hits expensive <strong>Vertical Scale-Up</strong> walls, <code>~150 MB/s</code> single-disk read bottlenecks (<code>9.26 days</code> vs. <code>2.22 hrs</code> on 100 nodes), rigid <strong>Schema-on-Write</strong>, and heavy network transfers. <strong>Data Locality</strong> flips the bottleneck by executing computation tasks on the exact storage node holding each data block.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R6 (U2):</strong> Explain Bronze, Silver, and Gold Medallion layers, CDC, and Dead-Letter Queues (DLQ) in data pipelines. <button class="btn" data-recall-target="irbd-sum-r6" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="irbd-sum-r6"><strong>Bronze</strong> lands immutable raw events (Schema-on-Read), <strong>Silver</strong> cleanses/deduplicates types, and <strong>Gold</strong> builds fast business KPIs/ML features. <strong>CDC</strong> streams incremental row inserts/updates from DB redo logs without full re-dumps, while a <strong>DLQ</strong> quarantines malformed records so pipelines stay resilient.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R7 (U3):</strong> Clarify the exact difference between the Secondary NameNode and true Active/Standby HDFS High Availability (HA). <button class="btn" data-recall-target="irbd-sum-r7" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="irbd-sum-r7">A <strong>Secondary NameNode</strong> is NOT a standby failover&mdash;it merely merges <code>FsImage + EditLog</code> periodically to keep startup fast. True zero-downtime <strong>HDFS HA</strong> runs an Active + synchronized Standby NameNode sharing writes via a <strong>Quorum Journal Manager (QJM)</strong> with <strong>ZooKeeper</strong> automatic failover.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R8 (U3):</strong> Trace the 3-node HDFS Write Placement Policy and explain what HDFS Federation solves. <button class="btn" data-recall-target="irbd-sum-r8" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="irbd-sum-r8">For <code>RF = 3</code>, HDFS puts Replica 1 on the client&rsquo;s <strong>local node/rack</strong>, Replica 2 on a <strong>different remote rack</strong>, and Replica 3 on a <strong>different node in that remote rack</strong>, streaming <code>64 KB</code> packets down the pipeline. <strong>Federation</strong> scales metadata RAM horizontally by running multiple independent NameNodes over shared DataNodes.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R9 (U3):</strong> Contrast Apache Flume vs. Apache Sqoop, and explain how Hadoop Archives (HAR) fix the Small-Files Problem. <button class="btn" data-recall-target="irbd-sum-r9" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="irbd-sum-r9"><strong>Flume</strong> streams unstructured event logs through <code>Source &rarr; Channel &rarr; Sink</code> agents, while <strong>Sqoop</strong> imports/exports structured SQL rows via Map-only JDBC splits (<code>--split-by</code>). Millions of tiny files exhaust NameNode RAM (<code>~300 B</code> each); <strong>HAR</strong> bundles them into large <code>part-N</code> blocks indexed by <code>_masterindex</code> + <code>_index</code>.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R10 (U4):</strong> When does a MapReduce Combiner silently corrupt answers, and how do you fix Mean calculations properly? <button class="btn" data-recall-target="irbd-sum-r10" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="irbd-sum-r10">A Combiner requires <strong>associative &amp; commutative</strong> functions (Sum, Min, Max). Computing an <strong>Average</strong> in a Combiner gives wrong &ldquo;averages of averages&rdquo; unless Mappers emit <code>(partial_sum, partial_count)</code> pairs for the Combiner to sum separately before the Reducer divides once.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R11 (U4):</strong> Name all 4 YARN components and distinguish Map-Side Broadcast Join from Reduce-Side Join. <button class="btn" data-recall-target="irbd-sum-r11" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="irbd-sum-r11">YARN actors: <strong>ResourceManager</strong> (global Scheduler + ASM), per-node <strong>NodeManager</strong>, per-job <strong>ApplicationMaster</strong> (in Container 0), and isolated <code>(RAM, vCPU)</code> <strong>Containers</strong>. <strong>Broadcast Join</strong> caches a small lookup table via <code>DistributedCache</code> (zero shuffle), whereas <strong>Reduce-Side Join</strong> tags &amp; shuffles two huge tables to Reducers.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R12 (U4):</strong> Contrast Hive, Pig, HBase, ZooKeeper, and Cassandra in one clean distinguishing phrase each. <button class="btn" data-recall-target="irbd-sum-r12" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="irbd-sum-r12"><strong>Hive</strong> translates SQL into batch DAGs; <strong>Pig</strong> runs procedural ETL scripts cleanly on unstructured logs; <strong>HBase</strong> serves consistent <code>CP</code> real-time column-family lookups over HDFS; <strong>ZooKeeper</strong> handles distributed locks/leader ZNodes; <strong>Cassandra</strong> delivers masterless <code>AP</code> ring writes with tunable Quorum (<code>R + W &gt; RF</code>).</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R13 (U5):</strong> Compare Tumbling vs. Sliding vs. Session windows, and explain why Bloom Filters have 0% False Negatives. <button class="btn" data-recall-target="irbd-sum-r13" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="irbd-sum-r13"><strong>Tumbling</strong> slices fixed non-overlapping windows, <strong>Sliding</strong> overlaps windows every slide step, and <strong>Session</strong> groups activity separated by quiet gaps. <strong>Bloom Filters</strong> set bits to <code>1</code> without ever clearing them, so a key finding even one <code>0</code> bit is guaranteed <strong>never seen</strong> (0% False Negative).</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R14 (U5):</strong> Why does Spark crush MapReduce on iterative ML, and why should developers prefer <code>reduceByKey</code> over <code>groupByKey</code>? <button class="btn" data-recall-target="irbd-sum-r14" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="irbd-sum-r14"><strong>Spark</strong> pins RDDs/DataFrames directly in Executor <strong>RAM</strong> across stages via lazy DAG optimization instead of flushing to HDFS disk every pass (<code>10&ndash;100&times;</code> faster). <strong><code>reduceByKey</code></strong> aggregates duplicates locally inside each partition before shuffling over the network, whereas <code>groupByKey</code> ships every raw record across nodes.</div>
+            </div>
+            <div class="recall-card">
+              <div><strong>R15 (U5):</strong> Explain Kafka Consumer Group parallelism limits, Zero-Copy <code>sendfile()</code>, and SparkML data-leakage prevention. <button class="btn" data-recall-target="irbd-sum-r15" type="button" style="margin-left:0.45rem;">Reveal Answer</button></div>
+              <div class="recall-ans" id="irbd-sum-r15">At most one consumer in a group reads any given partition, capping active group parallelism at <strong>Partition Count <code>P</code></strong>; <strong>Zero-Copy <code>sendfile()</code></strong> copies disk pagecache straight to the NIC socket without user-space RAM copies. <strong>SparkML <code>Pipeline</code></strong> encapsulates all Transformers/Estimators so scalers fit strictly on training folds inside CV.</div>
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
+  <script src="../../assets/js/unit-quiz.js"></script>
+  <script src="assets/summary-interactive.js"></script>
+  <script defer src="../../assets/data/search-index.js"></script>
+  <script src="../../assets/data/formula-sheets.js"></script>
+  <script src="../../assets/data/syllabus-data.js"></script>
+  <script src="../../assets/js/site-tools.js"></script>
+  <script src="../../assets/js/annotate.js"></script>
+</body>
+</html>
