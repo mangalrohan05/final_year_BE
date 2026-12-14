@@ -190,6 +190,58 @@
       ],
       ans: 1,
       exp: "RBAC checks role capability; row-level ownership/tenant predicates in SQL/ORM queries stop authenticated users from editing another branch or user's resource ID."
+    },
+    {
+      type: "mcq",
+      q: "15. [Topic 1] In a browser client wrapper using native fetch(), what happens by default when a backend REST API returns HTTP 404 or 500?",
+      hint: "Native fetch() behaves differently from axios on HTTP error status codes.",
+      options: [
+        "fetch() resolves normally instead of throwing (so you must explicitly check res.ok before parsing/returning success); it rejects ONLY on network failures or aborted requests",
+        "fetch() automatically throws a SyntaxError and retries 3 times",
+        "fetch() converts 404 into 204 No Content automatically",
+        "Browser CORS deletes all 500 error responses"
+      ],
+      ans: 0,
+      exp: "Checking if (!res.ok) inside a reusable client wrapper is essential because native fetch() only rejects promises on network errors."
+    },
+    {
+      type: "mcq",
+      q: "16. [Topic 1] In FastAPI, why define two separate Pydantic models (ProductIn vs ProductPatch with Optional fields + p.model_dump(exclude_unset=True)) for PUT vs PATCH?",
+      hint: "Contrast full replacement against updating ONLY fields explicitly sent in the JSON payload.",
+      options: [
+        "So PUT validates the complete object replacement while PATCH extracts strictly fields provided by the caller without overwriting omitted columns with null defaults",
+        "Because Pydantic cannot validate integers on PUT routes",
+        "So PATCH skips authentication dependencies automatically",
+        "To expose database passwords in OpenAPI /docs"
+      ],
+      ans: 0,
+      exp: "ProductPatch + exclude_unset=True distinguishes fields the client intentionally omitted from explicit null resets."
+    },
+    {
+      type: "mcq",
+      q: "17. [Topic 2] How does normalizing RBAC with join tables (users, roles, permissions, user_roles, role_permissions) compare to ABAC?",
+      hint: "Look at many-to-many role assignment vs runtime resource-ownership attributes.",
+      options: [
+        "M:N RBAC assigns users to reusable roles holding permissions cleanly at database level; ABAC evaluates contextual attributes (owner_id, tenant_id, time) for fine-grained per-record decisions",
+        "RBAC runs inside React CSS while ABAC runs inside DNS",
+        "M:N RBAC limits each user to exactly one fixed role string",
+        "ABAC replaces bcrypt password hashing"
+      ],
+      ans: 0,
+      exp: "Normalized M:N tables support multiple roles per user cleanly; combining RBAC with ABAC/row-level attributes enforces tenant and document ownership."
+    },
+    {
+      type: "mcq",
+      q: "18. [Topic 2] On an enterprise single sign-on login flow using 'Sign in with Google', what does OpenID Connect (OIDC) add on top of OAuth 2.0?",
+      hint: "Separate delegated authorization tokens from signed caller identity.",
+      options: [
+        "OAuth 2.0 handles delegated authorization; OIDC adds an authentication/identity layer via a signed ID Token (JWT) confirming who the user is",
+        "OIDC disables HTTPS certificates cleanly",
+        "OAuth 2.0 stores plaintext passwords in localStorage",
+        "OIDC converts JWT into raw SQL SELECT queries"
+      ],
+      ans: 0,
+      exp: "OAuth 2.0 delegates scoped resource access; OIDC layers standardized identity (id_token JWT) on top for login authentication."
     }
   ];
 
