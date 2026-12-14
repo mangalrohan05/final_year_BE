@@ -1630,6 +1630,85 @@
       ],
       ans: 1,
       exp: "RAGAS separates retriever metrics (`Context Recall/Precision`) from generator grounding (`Faithfulness`), showing exactly which stage needs tuning."
+    },
+    /* --- Topic 14: Behavioral & Architecture Walkthroughs (STAR + Defense) --- */
+    {
+      type: "mcq",
+      q: "125. [Topic 14] When explaining a past team or internship system to an SDE panel using STAR, what distinguishes a top-tier answer from a generic walkthrough?",
+      hint: "Evaluate ownership ('I' vs vague 'we'), measurable reasoning, and honest trade-off awareness.",
+      options: [
+        "Reciting marketing buzzwords without naming endpoints, SQL tables, or bottlenecks",
+        "Keeping Context brief (15s), speaking cleanly with 'I' on exact components owned, defending architectural trade-offs (e.g., why SQL FOR UPDATE or SBERT), and citing measurable improvements",
+        "Claiming the first draft had zero bugs and needs zero scaling changes",
+        "Blaming teammates cleanly whenever latency spiked"
+      ],
+      ans: 1,
+      exp: "Panels hire engineers who own clear technical boundaries, articulate why one architecture beat alternatives cleanly, and diagnose bugs objectively."
+    },
+    {
+      type: "mcq",
+      q: "126. [Topic 14] Suppose your prototype stored JWTs in `localStorage`, and an interviewer challenges XSS exposure. Which response scores highest?",
+      hint: "Demonstrate self-awareness, exact mechanism knowledge, and the production upgrade.",
+      options: [
+        "Insist `localStorage` is completely immune to injected JavaScript",
+        "Acknowledge candidly it was a rapid dev choice, explain the XSS token-read risk cleanly, and describe migrating to short-lived in-memory access tokens + HttpOnly/SameSite refresh rotation cookies",
+        "Claim HTTP status 302 fixes XSS permanently",
+        "Move passwords directly into browser React props"
+      ],
+      ans: 1,
+      exp: "Candid trade-off awareness plus a concrete production remediation beats bluffing every single time in senior engineering interviews."
+    },
+    {
+      type: "mcq",
+      q: "127. [Topic 14] Why does choosing a Relational SQL engine (MariaDB/MySQL) with 3NF foreign keys beat NoSQL document embedding for an enterprise inventory and ledger portal?",
+      hint: "Connect entity relationships, monetary decimal precision, and multi-table transactional atomicity.",
+      options: [
+        "MongoDB cannot store JSON objects cleanly",
+        "Strict Foreign Key integrity, exact `DECIMAL(10,2)` financial types, composite B+ tree queries, and multi-table ACID transactions (order + stock + audit log) protect correctness without app-level join glue",
+        "SQL removes all indexing overhead completely",
+        "Relational databases never need backups or migrations"
+      ],
+      ans: 1,
+      exp: "Structured financial/inventory workflows depend heavily on cross-table consistency, referential constraints, and ACID atomicity."
+    },
+    {
+      type: "mcq",
+      q: "128. [Topic 14] During a live coding or design round, what is the strongest first 60 seconds BEFORE writing any code on a whiteboard?",
+      hint: "Prevent solving the wrong problem by confirming constraints, edge cases, and complexity targets upfront.",
+      options: [
+        "Start coding blindly as fast as possible cleanly without asking anything",
+        "Restate the problem cleanly, clarify constraints (`N`, duplicates, negative values, null inputs), verify one small example trace, and confirm target Big-O before coding",
+        "Immediately write a brute-force O(2^N) loop without mentioning complexity",
+        "Skip testing boundary cases after writing code"
+      ],
+      ans: 1,
+      exp: "Aligning on inputs, constraints, and Big-O budgets upfront avoids wasted rewrites and shows real-world engineering communication."
+    },
+    {
+      type: "mcq",
+      q: "129. [Topic 14] You built a flagship dashboard with an ORM and now get asked: 'What breaks first at 10x traffic and how do you prepare it cleanly?' Which checklist is complete?",
+      hint: "Cover compute statefulness, database queries/replicas, caching, and async queues.",
+      options: [
+        "Add console.log inside every route and increase React CSS font sizes",
+        "Keep APIs stateless behind an L7 LB, fix ORM N+1 queries with eager `include` + composite indexes (`EXPLAIN`), add Read Replicas + Redis Cache-Aside, and offload heavy work to Queues with Rate Limiting",
+        "Switch from DECIMAL to FLOAT cleanly",
+        "Run `sequelize.sync({ force: true })` on every horizontal replica boot"
+      ],
+      ans: 1,
+      exp: "Systematically addressing stateless horizontal scaling, DB index/query efficiency, read replicas/caching, async decoupling, and rate limiting shows full-stack maturity."
+    },
+    {
+      type: "mcq",
+      q: "130. [Topic 14] At the close of a technical interview, which question demonstrates strong engineering ownership to the panel?",
+      hint: "Focus on engineering craft, testing, deployment rigor, and team onboarding.",
+      options: [
+        "'Can I skip writing unit tests and git commits if my code compiles locally?'",
+        "'How does your engineering team handle CI checks, schema migrations, and code reviews before releasing financial/production updates?'",
+        "'Does the office provide free snacks only on Fridays?'",
+        "'What does your company actually build?'"
+      ],
+      ans: 1,
+      exp: "Thoughtful questions about engineering quality bars, release safety, and 90-day onboarding signal immediate readiness for production software teams."
     }
   ];
 

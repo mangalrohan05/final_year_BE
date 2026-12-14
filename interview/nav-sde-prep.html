@@ -137,7 +137,12 @@
         <li><a class="nav-link" href="#t13-cv" style="padding-left:1.1rem; font-size:0.79rem;">&bull; YOLOv8, OpenCLIP &amp; EasyOCR</a></li>
         <li><a class="nav-link" href="#t13-vlm" style="padding-left:1.1rem; font-size:0.79rem;">&bull; VLMs (Qwen), Gating &amp; Metrics</a></li>
         <li><a class="nav-link" href="#t13-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 13 Q&amp;A &amp; Self-Check</a></li>
-        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (124 Qs)</a></li>
+        <li><a class="nav-link" href="#topic-14">14. Behavioral &amp; STAR Walkthroughs</a></li>
+        <li><a class="nav-link" href="#t14-star" style="padding-left:1.1rem; font-size:0.79rem;">&bull; STAR Engine &amp; Panel Signals</a></li>
+        <li><a class="nav-link" href="#t14-arch" style="padding-left:1.1rem; font-size:0.79rem;">&bull; 90-Sec Architecture Pitch</a></li>
+        <li><a class="nav-link" href="#t14-defense" style="padding-left:1.1rem; font-size:0.79rem;">&bull; 6 HR &amp; Stress Defenses</a></li>
+        <li><a class="nav-link" href="#t14-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 14 Q&amp;A &amp; Readiness</a></li>
+        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (130 Qs)</a></li>
       </ul>
     </aside>
 
@@ -216,7 +221,10 @@
               <a class="jump-chip" href="#t13-rag">Chunking &amp; RRF</a>
               <a class="jump-chip" href="#t13-cv">YOLO, CLIP &amp; OCR</a>
               <a class="jump-chip" href="#t13-vlm">VLMs &amp; Gating</a>
-              <a class="jump-chip" href="#quiz-sec">Quiz (124 Qs)</a>
+              <a class="jump-chip" href="#topic-14">Topic 14: STAR &amp; Defense</a>
+              <a class="jump-chip" href="#t14-arch">Architecture Pitch</a>
+              <a class="jump-chip" href="#t14-defense">Behavioral Q&amp;A</a>
+              <a class="jump-chip" href="#quiz-sec">Quiz (130 Qs)</a>
             </div>
           </div>
 
@@ -226,13 +234,13 @@
           <article class="topic" id="overview">
             <div class="topic-title">
               <span>14-Topic Master Roadmap &amp; Progress Tracker</span>
-              <div class="title-meta"><span class="marks-note">Enterprise &amp; Fintech SDE Focus</span></div>
+              <div class="title-meta"><span class="marks-note">All 14 Topics Complete &bull; Ready for Drives</span></div>
             </div>
 
             <div style="margin-bottom:0.95rem;">
               <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
                 <span>Roadmap Completion Progress</span>
-                <span id="prepProgressLabel">0 / 13 Topics Mastered</span>
+                <span id="prepProgressLabel">0 / 14 Topics Mastered</span>
               </div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prepProgressBar"></div></div>
             </div>
@@ -258,7 +266,7 @@
                   <tr><td><strong>11</strong></td><td><a class="unit-link" href="#topic-11">OS &amp; Computer Networks</a></td><td>Threads, Deadlocks, Paging, TCP/TLS</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>12</strong></td><td><a class="unit-link" href="#topic-12">ML &amp; NLP Basics: BERT, Sentence-BERT, Embeddings, Classifiers</a></td><td>Embeddings, SVC, spaCy, Metrics</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>13</strong></td><td><a class="unit-link" href="#topic-13">RAG, Vector DBs, CV/OCR &amp; VLMs</a></td><td>ChromaDB, YOLOv8, OpenCLIP, EasyOCR, Qwen</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
-                  <tr><td><strong>14</strong></td><td>Behavioral &amp; Architecture Walkthroughs (STAR + Defense)</td><td>End-to-End Trade-Off Storytelling</td><td><span class="status-chip">Next</span></td></tr>
+                  <tr><td><strong>14</strong></td><td><a class="unit-link" href="#topic-14">Behavioral &amp; Architecture Walkthroughs (STAR + Defense)</a></td><td>End-to-End Trade-Off Storytelling</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -3672,14 +3680,192 @@ def verify_document_region(img):
           </article>
 
           <!-- ==============================================================
-               SELF-TEST QUIZ (GROWS PER TOPIC)
+               TOPIC 14: BEHAVIORAL & ARCHITECTURE WALKTHROUGHS (STAR + DEFENSE)
+               ============================================================== -->
+          <article class="topic" id="topic-14">
+            <div class="topic-title">
+              <span>Topic 14: Behavioral &amp; Architecture Walkthroughs (STAR + Trade-Off Defense)</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="t14" /> Mark Done</label>
+                <span class="unit-badge">STAR Stories &bull; Architecture Defense &bull; HR Fit</span>
+              </div>
+            </div>
+
+            <div class="solved-card" id="t14-star">
+              <div class="solved-head">
+                <span>1. What Interview Panels Actually Evaluate &amp; The 90-Second STAR Formula</span>
+                <span class="solved-badge">Capstone Defense</span>
+              </div>
+              <p style="margin:0 0 0.55rem; font-size:0.93rem;">
+                In technical deep-dives and hiring-manager/HR rounds, interviewers are not checking if you memorized textbook trivia &mdash; they verify <strong>ownership</strong> (&ldquo;Did you genuinely build and debug your components?&rdquo;), <strong>trade-off clarity</strong> (&ldquo;Do you know why SQL vs. NoSQL, Bi-Encoder vs. Cross-Encoder, or FOR UPDATE vs. optimistic locks mattered?&rdquo;), and <strong>humble honesty</strong> (&ldquo;Can you name one limitation in your project cleanly without bluffing?&rdquo;).
+              </p>
+              <p style="margin:0; font-size:0.91rem; font-weight:700; color:var(--accent);">
+                Interview Rule: &ldquo;Own your exact part using &lsquo;I&rsquo;, tie every technology choice to a real constraint, keep project pitches under 2 minutes cleanly, and never claim a feature you cannot trace on a whiteboard.&rdquo;
+              </p>
+            </div>
+
+            <div class="calc-grid">
+              <div class="calc-card">
+                <h4>STAR Storytelling Timer (~90&ndash;120s Total)</h4>
+                <ul style="margin:0.35rem 0 0; padding-left:1.1rem; font-size:0.86rem;">
+                  <li><strong>S &mdash; Situation (15s):</strong> Domain, scale/users, and the problem block cleanly.</li>
+                  <li><strong>T &mdash; Task (10s):</strong> Exact component or SLA you owned directly.</li>
+                  <li><strong>A &mdash; Action (55s):</strong> Step-by-step engineering choices, security/data guards, debugging method, and <em>why Option A beat Option B</em>!</li>
+                  <li><strong>R &mdash; Result + Reflection (20s):</strong> Measurable outcome (zero oversell bugs, p95 latency win, clean schema, or regression caught) + 1 prod upgrade note.</li>
+                </ul>
+              </div>
+              <div class="calc-card">
+                <h4>3 Red Flags Panels Reject Quickly</h4>
+                <ul style="margin:0.35rem 0 0; padding-left:1.1rem; font-size:0.86rem;">
+                  <li>Vague <code>"we did everything"</code> &mdash; cannot point to an exact route, table, middleware, or function they wrote.</li>
+                  <li>Bluffing when probed deeper (e.g., claiming &ldquo;zero XSS&rdquo; while using <code>localStorage</code> instead of admitting the trade-off + production upgrade!).</li>
+                  <li>Blaming teammates or frameworks cleanly without inspecting logs/code first.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 id="t14-arch">2. 90-Second Architecture Pitch Blueprint Across System Archetypes</h3>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 245" width="760" height="245" role="img" aria-label="4-Step 90-Second Architecture Walkthrough Flow alongside Trade-Off Defense across Full-Stack SQL, NLP/SBERT/RAG and Multimodal CV Pipelines">
+                <rect x="0" y="0" width="760" height="245" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="380" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.1" font-weight="800" fill="#0f172a">WHITEBOARD ARCHITECTURE PITCH TEMPLATE &amp; CROSS-STACK DEFENSE MAP</text>
+
+                <!-- Top Row: 4-Step Pitch Flow -->
+                <rect x="14" y="34" width="166" height="62" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.1" />
+                <text x="97" y="51" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#1d4ed8">1. Problem &amp; Goal (15s)</text>
+                <text x="97" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#1e3a8a">Who uses it + core reliability,</text>
+                <text x="97" y="79" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#1e3a8a">auth, latency or accuracy target</text>
+
+                <line x1="180" y1="65" x2="196" y2="65" stroke="#64748b" stroke-width="1.4" />
+                <polygon points="196,65 190,61 190,69" fill="#64748b" />
+
+                <rect x="198" y="34" width="174" height="62" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.1" />
+                <text x="285" y="51" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#065f46">2. Data &amp; API Shape (30s)</text>
+                <text x="285" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#047857">Client -&gt; Middleware/Auth -&gt;</text>
+                <text x="285" y="79" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#047857">Service -&gt; Normalized DB / Store</text>
+
+                <line x1="372" y1="65" x2="388" y2="65" stroke="#64748b" stroke-width="1.4" />
+                <polygon points="388,65 382,61 382,69" fill="#64748b" />
+
+                <rect x="390" y="34" width="174" height="62" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" />
+                <text x="477" y="51" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#92400e">3. Deepest Fix (30s)</text>
+                <text x="477" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#78350f">Walk through ONE real bottleneck:</text>
+                <text x="477" y="79" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#78350f">N+1 / Lock / Race / O(N^2) search</text>
+
+                <line x1="564" y1="65" x2="580" y2="65" stroke="#64748b" stroke-width="1.4" />
+                <polygon points="580,65 574,61 574,69" fill="#64748b" />
+
+                <rect x="582" y="34" width="164" height="62" rx="6" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.1" />
+                <text x="664" y="51" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#6b21a8">4. 10x Prod Upgrade (15s)</text>
+                <text x="664" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#581c87">Refresh cookie, Redis cache,</text>
+                <text x="664" y="79" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#581c87">queues, replicas, CI checks</text>
+
+                <!-- Bottom Row: 3 Defense Pillars -->
+                <rect x="14" y="108" width="234" height="124" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+                <text x="131" y="126" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#1d4ed8">FULL-STACK INVENTORY / RBAC</text>
+                <text x="131" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#334155">Why MariaDB/Sequelize? Strict 3NF FKs</text>
+                <text x="131" y="157" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#334155">+ DECIMAL money + ACID transactions.</text>
+                <text x="131" y="174" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" font-weight="700" fill="#065f46">Follow-up ready: Auth (401/403),</text>
+                <text x="131" y="188" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#047857">{ transaction: t }, FOR UPDATE, include,</text>
+                <text x="131" y="202" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#047857">&amp; versioned migrations (no sync)</text>
+
+                <rect x="263" y="108" width="234" height="124" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+                <text x="380" y="126" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#065f46">NLP / SEMANTIC / RAG ENGINE</text>
+                <text x="380" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#334155">Why SBERT Bi-Encoder + ChromaDB?</text>
+                <text x="380" y="157" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#334155">Paraphrase recall + ms HNSW cosine.</text>
+                <text x="380" y="174" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" font-weight="700" fill="#92400e">Follow-up ready: Pipeline split first</text>
+                <text x="380" y="188" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#78350f">(zero leakage), BM25+RRF hybrid IDs,</text>
+                <text x="380" y="202" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#78350f">F1/Recall vs Accuracy, where RBAC</text>
+
+                <rect x="512" y="108" width="234" height="124" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+                <text x="629" y="126" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#b91c1c">MULTIMODAL CV / OCR -&gt; VLM</text>
+                <text x="629" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#334155">Why YOLO + CLIP + OCR before VLM?</text>
+                <text x="629" y="157" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#334155">Resolve ~80% fast (&lt;80ms) cheaply.</text>
+                <text x="629" y="174" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" font-weight="700" fill="#6b21a8">Follow-up ready: OpenCV CLAHE,</text>
+                <text x="629" y="188" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#581c87">IoU+NMS deduplication, crop accuracy,</text>
+                <text x="629" y="202" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.6" fill="#581c87">&amp; VLM JSON escalation on low conf</text>
+              </svg>
+            </div>
+
+            <h3 id="t14-defense">3. High-Frequency Behavioral &amp; Hiring-Manager Questions</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Interview Prompt</th><th>Strong Engineering Answer Blueprint</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>&ldquo;Tell me about yourself.&rdquo;</strong><br /><span style="font-size:0.78rem; color:var(--muted);">(45&ndash;60 seconds)</span></td><td>Final-year B.E. IT student focused on full-stack backend integrity (Node/Express, Java OOP, MariaDB/SQL, React) and applied ML/RAG services. Highlight 1 shipped internship/team module cleanly + 1 deep engineering project + readiness for production financial software craftsmanship.</td></tr>
+                  <tr><td><strong>&ldquo;What happens when your app gets 10x traffic tomorrow?&rdquo;</strong></td><td>Keep API nodes stateless (JWT/Redis) behind Nginx L7 LB, add composite B+ tree SQL indexes + Read Replicas + Redis Cache-Aside with TTL jitter, fix ORM N+1 queries with eager joins, move slow jobs (OCR/PDFs/emails) to a Queue Worker, and add Token Bucket rate limiting cleanly.</td></tr>
+                  <tr><td><strong>&ldquo;Tell me a production flaw in your own project you&rsquo;d upgrade.&rdquo;</strong></td><td>Say it candidly! Example: shifting development <code>localStorage</code> JWTs to memory + <code>HttpOnly SameSite</code> refresh rotation cookies against XSS, replacing un-batched loops with eager joins / cursor pagination, or migrating local file storage to Object Storage (S3).</td></tr>
+                  <tr><td><strong>&ldquo;Tell me about a teammate disagreement.&rdquo;</strong></td><td>Stay objective and collaborative: measure both options with data (e.g., query <code>EXPLAIN</code> plan or benchmark payload latency), align around system correctness/deadline, adopt the best verified option cleanly without ego, and document why in the PR!</td></tr>
+                  <tr><td><strong>&ldquo;Why this SDE role &amp; fintech engineering?&rdquo;</strong></td><td>Point cleanly to building systems where correctness, security (<code>401/403</code> RBAC, auditability), transactional ACID guarantees, and crisp SQL/Java fundamentals have direct measurable financial impact &mdash; matching your backend &amp; data engineering depth.</td></tr>
+                  <tr><td><strong>&ldquo;Do you have any questions for us?&rdquo;</strong></td><td>1. &ldquo;How does the team structure code reviews, automated CI checks, and database migrations before a release?&rdquo;<br />2. &ldquo;What does the first 90 days look like for a fresher SDE joining your backend/full-stack services?&rdquo;<br />3. &ldquo;What is one scaling or reliability challenge the team recently solved?&rdquo;</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="t14-qa">4. Topic 14 Cross-Questions &amp; Final Pre-Interview Checklist</h3>
+            <div class="cheat-grid" style="margin-bottom:1.15rem;">
+              <div class="cheat-card">
+                <h4>15-Minute Pre-Interview Sanity Drill</h4>
+                <ul style="margin:0; padding-left:1.1rem;">
+                  <li>Practice drawing your flagship REST API + SQL schema + ACID transaction flow cleanly on blank paper in 90 seconds.</li>
+                  <li>Verify crisp 1-liners for: <code>401 vs 403</code>, Event Loop order, <code>LEFT JOIN WHERE</code> trap, <code>equals/hashCode</code>, and <code>SELECT ... FOR UPDATE</code>.</li>
+                  <li>Always speak edge cases first in coding rounds (<code>null</code>, empty, negative values, integer overflow).</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Topic 14 Self-Check Prompts</h4>
+                <ol style="margin:0; padding-left:1.25rem;">
+                  <li>Can you explain your hardest bug using S-T-A-R in under 90 seconds?</li>
+                  <li>Why did you choose SQL (MariaDB/MySQL) over MongoDB on relational inventory/ledger work?</li>
+                  <li>What happens if a user refreshes mid-flight during a multi-step checkout request?</li>
+                  <li>Which honest production improvement would you prioritize next on your flagship app?</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 1: An interviewer asks: &ldquo;Why did your team choose MariaDB/MySQL with Sequelize rather than MongoDB for an inventory &amp; RBAC platform?&rdquo;</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t14p1">Reveal Answer</button></div>
+              <div class="practice-ans" id="t14p1">
+                Inventory, user roles, and order line-items are strictly relational (<code>users &rarr; roles</code>, <code>categories &rarr; products</code>, <code>orders &harr; products</code>). Relational SQL enforces referential integrity through Foreign Keys, exact base-10 pricing via <code>DECIMAL(10,2)</code>, multi-table ACID atomicity when decrementing stock alongside inserting orders, and clean composite indexing cleanly &mdash; whereas NoSQL would push joins and cross-document consistency back onto application code.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 2: Give a crisp 60-second STAR walkthrough for fixing a slow list endpoint on an enterprise dashboard.</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t14p2">Reveal Answer</button></div>
+              <div class="practice-ans" id="t14p2">
+                <strong>S:</strong> Our order-history endpoint slowed down past 800ms as rows grew. <strong>T:</strong> Bring p95 response time below 50ms without breaking pagination. <strong>A:</strong> Enabling Sequelize SQL logging exposed an N+1 loop fetching line-item products separately per order, plus a deep <code>OFFSET</code> scan without a composite index. I replaced lazy loops with a single eager <code>include</code> selecting only required <code>attributes</code>, added a composite <code>(user_id, created_at)</code> index verified with <code>EXPLAIN</code>, and switched to cursor/keyset paging. <strong>R:</strong> Query count dropped from 1+N down to 1 indexed lookup, cutting latency dramatically cleanly.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 3: How do you handle the curveball: &ldquo;I see you know Node, FastAPI, React, Java, and ML/RAG &mdash; are you a generalist or can you go deep on our backend stack?&rdquo;</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t14p3">Reveal Answer</button></div>
+              <div class="practice-ans" id="t14p3">
+                Frame breadth around strong core fundamentals rather than scattered frameworks: &ldquo;My anchor is core Java OOP/DSA and backend API &amp; relational SQL reliability &mdash; whether in Express/Sequelize or FastAPI, the hard engineering problems are identical: authentication boundaries (<code>401/403</code>), transaction isolation, N+1 and B+ tree index tuning, and clean modular services. Using FastAPI/Python simply let me bridge core backend discipline cleanly into production NLP and RAG pipelines when needed.&rdquo;
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 4: A panel pushes hard on security: &ldquo;Suppose someone steals an admin&rsquo;s JWT from DevTools &mdash; how does your design limit damage?&rdquo;</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t14p4">Reveal Answer</button></div>
+              <div class="practice-ans" id="t14p4">
+                Deliver a layered production response cleanly: (1) Keep Access Tokens short-lived (10&ndash;15 min) in React memory instead of persistent <code>localStorage</code> to shrink XSS theft windows, (2) keep Refresh Tokens inside <code>HttpOnly; Secure; SameSite=Lax</code> cookies with hashed DB rotation tracking so token reuse revokes the entire session family on theft, (3) enforce HTTPS TLS everywhere + strict CORS allowlists + server-side RBAC re-verification on critical mutations, and (4) log admin mutations in an immutable audit trail!
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               SELF-TEST QUIZ (ALL 14 TOPICS COMPLETE — 130 QUESTIONS)
                ============================================================== -->
           <section class="quiz-card" id="quiz-sec">
             <div class="quiz-top">
               <div>
-                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (124 Questions Live &mdash; Topics 1&ndash;13)</h2>
+                <h2 style="margin:0;">Complete 14-Topic SDE Mastery Quiz (130 Questions Live &mdash; Topics 1&ndash;14)</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  Tests Topics 1&ndash;13: Full-Stack Web, DBs/ACID, React, Java/JVM, System Design, DSA, DevOps/Linux, OS/Networks, ML/NLP, and RAG, ChromaDB &amp; CV/OCR/VLM.
+                  Full end-to-end assessment across Topics 1&ndash;14: HTTP/REST, Auth/RBAC, Node/Express, SQL/Indexes, ACID/Sequelize, React, Java/JVM, Patterns/SysDesign, DSA, CI/CD/Linux, OS/Networks, ML/NLP, RAG/CV/VLM, and Architecture Defense.
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -3689,10 +3875,10 @@ def verify_document_region(img):
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:58ch; margin:0 auto 1rem;">
-                Verify mastery across Topics 1&ndash;13: Full-Stack, SQL/ACID, React, Java, System Design, DSA, CI/CD/Linux, OS/Networks, NLP, and RAG + Multimodal CV.
+                Test your full-stack, SQL, Java, CS, DSA, DevOps, and Applied AI interview readiness across all <strong>130 questions</strong>.
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
-                Start Self-Test Quiz (124 Questions)
+                Start Complete Self-Test Quiz (130 Questions)
               </button>
             </div>
 
