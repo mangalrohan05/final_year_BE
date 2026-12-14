@@ -1106,6 +1106,137 @@
       ],
       ans: 2,
       exp: "At N = 10^5, N^2 hits 10^10 ops (guaranteed TLE), whereas O(N log N) is ~1.7 x 10^6 ops and passes with huge margin."
+    },
+    /* --- Topic 10: Deployment, CI/CD, Git & Linux --- */
+    {
+      type: "mcq",
+      q: "85. [Topic 10] Why should a Dockerfile run `COPY package*.json ./` and `RUN npm ci` BEFORE `COPY . .`?",
+      hint: "Understand how Docker build cache invalidates downstream layers.",
+      options: [
+        "npm ci fails if JavaScript files exist in the folder",
+        "Docker caches layers top-down and invalidates every step after a changed layer — putting package manifests first avoids reinstalling node_modules on every source code tweak",
+        "COPY package*.json enables TLS certificates automatically",
+        "Docker images do not allow `.js` files after node_modules"
+      ],
+      ans: 1,
+      exp: "Ordering immutable manifests + dependency installation before source code keeps heavy dependency layers cached across rapid edits."
+    },
+    {
+      type: "mcq",
+      q: "86. [Topic 10] A developer builds a file upload feature saving PDFs to `/app/uploads` on a Render / PaaS web container, then discovers uploads vanish after redeploy. Why?",
+      hint: "Recall container / PaaS local disk lifecycle behavior vs. object storage.",
+      options: [
+        "Express deletes files over 10KB automatically",
+        "PaaS / container filesystems are ephemeral and reset on every restart/redeploy or horizontal scale — store user assets in persistent Object Storage (S3/Blob/R2)",
+        "Nginx compresses `/app/uploads` into React chunks cleanly",
+        "Node.js lacks filesystem write support on Linux"
+      ],
+      ans: 1,
+      exp: "Cloud PaaS containers recreate stateless local disks across deploys and scale-outs; store uploads outside the container in durable object storage."
+    },
+    {
+      type: "mcq",
+      q: "87. [Topic 10] Why do production Linux VPS stacks place Nginx in front of Node.js or FastAPI rather than exposing the app server directly to public traffic?",
+      hint: "Identify Nginx's strengths: TLS, static assets, slow-client buffering, rate limits, and multi-upstream routing.",
+      options: [
+        "Node.js cannot bind ports above 1024",
+        "Nginx handles TLS termination, gzipped static files, slow-client buffering (Slowloris defense), edge rate limits, and load-balancing cleanly without tying up Node's event loop",
+        "Nginx automatically migrates Sequelize tables cleanly",
+        "Browser CORS preflights bypass Nginx completely"
+      ],
+      ans: 1,
+      exp: "Offloading TLS, compression, static caching, request buffering, and routing to Nginx protects backend runtime threads and simplifies zero-downtime restarts."
+    },
+    {
+      type: "mcq",
+      q: "88. [Topic 10] How should database schema updates and new application code be ordered during a zero-downtime Rolling or Blue-Green deployment?",
+      hint: "Apply the Expand-and-Contract rule so both old and new versions run safely together.",
+      options: [
+        "Drop legacy columns before draining old servers",
+        "Deploy backward-compatible additive DB migrations FIRST (e.g., nullable columns) so old and new pods both succeed, swap/roll healthy app pods via `/health`, then drop legacy columns in a later release",
+        "Run `sequelize.sync({ force: true })` inside every container startup",
+        "Shut down Nginx cleanly for 30 minutes on every deploy"
+      ],
+      ans: 1,
+      exp: "Expand-and-contract migrations guarantee old running nodes never crash during the rolling transition while the new schema activates."
+    },
+    {
+      type: "mcq",
+      q: "89. [Topic 10] You committed and pushed a regression commit `abc123` to shared `main`. Which Git command is safest for teammates' branches?",
+      hint: "Separate safe additive inverse commits from rewriting shared branch SHA history.",
+      options: [
+        "git reset --hard HEAD~1 && git push --force",
+        "git revert abc123 (creates a clean new inverse commit while preserving shared commit history)",
+        "git rebase -i HEAD~5 && git push --force",
+        "Delete the `.git` folder locally cleanly"
+      ],
+      ans: 1,
+      exp: "`git revert` creates a new safe inverse commit without rewriting shared history (`rebase` / `reset --force` breaks teammates' local branches)."
+    },
+    {
+      type: "mcq",
+      q: "90. [Topic 10] Contrast `git reset --soft HEAD~1`, `git reset --mixed HEAD~1`, and `git reset --hard HEAD~1` cleanly.",
+      hint: "Track what survives in the Staging Index vs Working Directory vs wiped permanently.",
+      options: [
+        "All three delete all uncommitted edits permanently",
+        "--soft moves HEAD back keeping changes STAGED; --mixed (default) keeps edits in working dir UNSTAGED; --hard discards index AND working directory changes",
+        "--hard pushes commits to GitHub automatically",
+        "--soft reverts commits on shared branches without changing HEAD"
+      ],
+      ans: 1,
+      exp: "Only `--hard` wipes working tree changes; `--soft` leaves edits ready to recommit and `--mixed` leaves edits unstaged for selective re-staging."
+    },
+    {
+      type: "mcq",
+      q: "91. [Topic 10] On a Linux production server, an app crashes with `EADDRINUSE: address already in use :::4000`. Which command sequence locates the process and shuts it down cleanly?",
+      hint: "Find listening TCP port PID cleanly (`ss`/`lsof`) and issue graceful `SIGTERM` before `SIGKILL`.",
+      options: [
+        "rm -rf /tmp && chmod 777 /",
+        "Run `ss -tulpn | grep :4000` (or `lsof -i :4000`) to find the PID, then send `kill -15 <pid>` (SIGTERM) for graceful shutdown before ever resorting to `kill -9` (SIGKILL)",
+        "git bisect start",
+        "df -i"
+      ],
+      ans: 1,
+      exp: "`ss -tulpn` / `lsof` identifies the socket owner; `kill -15` triggers app graceful cleanup (`SIGTERM`), whereas `kill -9` terminates immediately without closing pools."
+    },
+    {
+      type: "mcq",
+      q: "92. [Topic 10] Why might Linux throw `ENOSPC: No space left on device` even when `df -h` shows only 40% disk block usage, and which CLI command reveals it?",
+      hint: "Think beyond byte blocks to filesystem file-entry table limits.",
+      options: [
+        "Nginx ran out of SSL ports cleanly",
+        "Inode exhaustion caused by millions of tiny uncleaned files — verify with `df -i` (and track bloated folders with `du -sh * | sort -h`)",
+        "JavaScript Integer cache exceeded 127 cleanly",
+        "Docker ignored COPY . ."
+      ],
+      ans: 1,
+      exp: "Every file requires an inode; `df -i` reveals 100% inode usage cleanly when gigabytes of blocks remain free."
+    },
+    {
+      type: "mcq",
+      q: "93. [Topic 10] What do Linux permissions `chmod 600 ~/.ssh/id_ed25519` and `chmod 755 ./start.sh` enforce cleanly?",
+      hint: "Decode octal bits (`read=4`, `write=2`, `execute=1`) across Owner | Group | Others.",
+      options: [
+        "600 grants full world read/write; 755 denies owner execution",
+        "600 gives Owner read+write only (`rw-------`, required by SSH private keys); 755 gives Owner full `rwx` while Group & Others get read+execute (`r-x`)",
+        "755 encrypts files with SHA-256",
+        "600 allows everyone root sudo access cleanly"
+      ],
+      ans: 1,
+      exp: "In octal bits: `6 = 4+2 (rw)` and `0 = none`; `7 = 4+2+1 (rwx)` and `5 = 4+1 (r-x)`."
+    },
+    {
+      type: "mcq",
+      q: "94. [Topic 10] Why should frontend build env vars (`VITE_API_URL`, `NEXT_PUBLIC_*`) NEVER store JWT secrets or MariaDB credentials, even when hidden in a private Git repo?",
+      hint: "Trace where Vite/Next public env prefixes end up during `npm run build`.",
+      options: [
+        "Vite ignores `.env` files on Windows",
+        "Frontend bundlers inline public-prefixed vars as plain text directly inside browser JavaScript bundles downloadable by every visitor via DevTools",
+        "Private Git repos are encrypted differently for CI/CD",
+        "MariaDB rejects HTTP requests from Vercel IPs automatically"
+      ],
+      ans: 1,
+      exp: "Client bundles run in untrusted browsers — any value in `VITE_*` / `NEXT_PUBLIC_*` is readable by anyone inspecting Network or Sources."
     }
   ];
 

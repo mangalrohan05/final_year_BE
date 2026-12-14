@@ -113,7 +113,13 @@
         <li><a class="nav-link" href="#t9-trees" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Trees, Heaps, Graphs &amp; Dijkstra</a></li>
         <li><a class="nav-link" href="#t9-dp" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Backtracking, DP &amp; Templates</a></li>
         <li><a class="nav-link" href="#t9-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 9 Q&amp;A &amp; Self-Check</a></li>
-        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (84 Qs)</a></li>
+        <li><a class="nav-link" href="#topic-10">10. Deployment, CI/CD, Git &amp; Linux</a></li>
+        <li><a class="nav-link" href="#t10-deploy" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Cloud, Nginx Proxy &amp; Docker</a></li>
+        <li><a class="nav-link" href="#t10-cicd" style="padding-left:1.1rem; font-size:0.79rem;">&bull; CI/CD, Rollouts &amp; SIGTERM</a></li>
+        <li><a class="nav-link" href="#t10-git" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Git Merge/Rebase &amp; Reset/Revert</a></li>
+        <li><a class="nav-link" href="#t10-linux" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Linux CLI, Ports &amp; Permissions</a></li>
+        <li><a class="nav-link" href="#t10-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 10 Q&amp;A &amp; Self-Check</a></li>
+        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (94 Qs)</a></li>
       </ul>
     </aside>
 
@@ -177,7 +183,11 @@
               <a class="jump-chip" href="#t9-linear">Window &amp; Binary Search</a>
               <a class="jump-chip" href="#t9-trees">Trees, Heaps &amp; Graphs</a>
               <a class="jump-chip" href="#t9-dp">DP &amp; Templates</a>
-              <a class="jump-chip" href="#quiz-sec">Quiz (84 Qs)</a>
+              <a class="jump-chip" href="#topic-10">Topic 10: Deploy &amp; Linux</a>
+              <a class="jump-chip" href="#t10-deploy">Nginx &amp; Docker</a>
+              <a class="jump-chip" href="#t10-cicd">CI/CD Pipeline</a>
+              <a class="jump-chip" href="#t10-git">Git &amp; CLI</a>
+              <a class="jump-chip" href="#quiz-sec">Quiz (94 Qs)</a>
             </div>
           </div>
 
@@ -193,7 +203,7 @@
             <div style="margin-bottom:0.95rem;">
               <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
                 <span>Roadmap Completion Progress</span>
-                <span id="prepProgressLabel">0 / 9 Topics Mastered</span>
+                <span id="prepProgressLabel">0 / 10 Topics Mastered</span>
               </div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prepProgressBar"></div></div>
             </div>
@@ -215,8 +225,8 @@
                   <tr><td><strong>7</strong></td><td><a class="unit-link" href="#topic-7">Java &amp; OOP: Pillars, SOLID, Collections, JVM &amp; Threads</a></td><td>Java OOP, Core Collections, GC</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>8</strong></td><td><a class="unit-link" href="#topic-8">Design Patterns &amp; System Design Basics</a></td><td>Singleton, Strategy, Caching, Scaling</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>9</strong></td><td><a class="unit-link" href="#topic-9">DSA: Core Patterns &amp; Complexity</a></td><td>Sliding Window, Trees, Graphs, DP</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
-                  <tr><td><strong>10</strong></td><td>Deployment, CI/CD, Git &amp; Linux</td><td>Hostinger, Vercel, Render, Git, CLI</td><td><span class="status-chip">Next</span></td></tr>
-                  <tr><td><strong>11</strong></td><td>OS &amp; Computer Networks</td><td>Threads, Deadlocks, Paging, TCP/TLS</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>10</strong></td><td><a class="unit-link" href="#topic-10">Deployment, CI/CD, Git &amp; Linux</a></td><td>Hostinger, Vercel, Render, Git, CLI</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
+                  <tr><td><strong>11</strong></td><td>OS &amp; Computer Networks</td><td>Threads, Deadlocks, Paging, TCP/TLS</td><td><span class="status-chip">Next</span></td></tr>
                   <tr><td><strong>12</strong></td><td>ML &amp; NLP Basics: BERT, Sentence-BERT, Embeddings, Classifiers</td><td>Embeddings, SVC, spaCy, Metrics</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>13</strong></td><td>RAG, Vector DBs, CV/OCR &amp; VLMs</td><td>ChromaDB, YOLOv8, OpenCLIP, EasyOCR, Qwen</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>14</strong></td><td>Behavioral &amp; Architecture Walkthroughs (STAR + Defense)</td><td>End-to-End Trade-Off Storytelling</td><td><span class="status-chip">Queued</span></td></tr>
@@ -2827,14 +2837,221 @@ int coinChange(int[] coins, int amount) {
           </article>
 
           <!-- ==============================================================
+               TOPIC 10: DEPLOYMENT, CI/CD, GIT & LINUX
+               ============================================================== -->
+          <article class="topic" id="topic-10">
+            <div class="topic-title">
+              <span>Topic 10: Deployment, CI/CD, Git &amp; Linux Production Ops</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="t10" /> Mark Done</label>
+                <span class="unit-badge">Nginx/Docker &bull; CI/CD &bull; Git Internals &bull; Linux CLI</span>
+              </div>
+            </div>
+
+            <div class="solved-card" id="t10-deploy">
+              <div class="solved-head">
+                <span>1. Hosting Topologies, Nginx Reverse Proxy &amp; Container Basics</span>
+                <span class="solved-badge">Ship To Prod</span>
+              </div>
+              <p style="margin:0 0 0.55rem; font-size:0.93rem;">
+                Production deployments separate static asset edge delivery from stateful/compute backends, protect secrets cleanly outside Git, and place a reverse proxy in front of app runtimes.
+              </p>
+              <p style="margin:0; font-size:0.91rem; font-weight:700; color:var(--accent);">
+                Interview Line: &ldquo;Vercel/CDNs serve static Vite/Next bundles near users; PaaS (Render) or VPS containers sit behind Nginx TLS termination, inject runtime secrets cleanly via env stores, and store uploads in S3/Blob rather than ephemeral container disks.&rdquo;
+              </p>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Platform / Layer</th><th>Role in Production Stack</th><th>Key Engineering Caveat / Why Used</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Vercel / Static CDN</strong></td><td>Hosts React/Next static bundles across global edge PoPs with zero-config Git preview URLs</td><td>Browser env vars (<code>VITE_*</code>, <code>NEXT_PUBLIC_*</code>) are baked into public JS cleanly &mdash; NEVER put DB/JWT secrets there!</td></tr>
+                  <tr><td><strong>Render / PaaS</strong></td><td>Runs managed Node, FastAPI, or Docker services from Git without VPS sysadmin maintenance</td><td>Container filesystems are <strong>ephemeral</strong> (reset every deploy/restart) &rarr; persist files in Object Storage / DB! Watch cold starts on free tiers</td></tr>
+                  <tr><td><strong>Hostinger / Linux VPS</strong></td><td>Full OS root control running Nginx, PM2/Docker, and local or managed DBs over SSH</td><td>Requires strict OS hardening: UFW firewall (80/443/22 only), non-root user, SSH keys, systemd/PM2 auto-restart, and automated DB backups</td></tr>
+                  <tr><td><strong>Nginx Reverse Proxy</strong></td><td>Sits in front of Node (<code>127.0.0.1:4000</code>) or FastAPI (<code>:8000</code>)</td><td>Terminates TLS (Certbot), serves gzipped static assets without tying up V8, buffers slow clients, sets <code>X-Forwarded-*</code> &amp; rate limits</td></tr>
+                  <tr><td><strong>Docker Containers</strong></td><td>Packages exact OS libs + Node/Python binaries reproducibly (&ldquo;runs identically everywhere&rdquo;)</td><td>Multi-stage build shrinks image size; copy <code>package.json</code> &amp; run <code>npm ci</code> <em>before</em> <code>COPY . .</code> so dependency cache layers hit!</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="t10-cicd">2. CI/CD Pipelines, Zero-Downtime Rollouts &amp; DB Migration Ordering</h3>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 245" width="760" height="245" role="img" aria-label="GitHub Actions CI/CD Flow from Feature PR through Checks, Expand-and-Contract DB Migration, Healthcheck Rollout, Nginx Reverse Proxy and SIGTERM Graceful Shutdown">
+                <rect x="0" y="0" width="760" height="245" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="380" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.2" font-weight="800" fill="#0f172a">CI/CD DEPLOYMENT PIPELINE, EXPAND-CONTRACT MIGRATION &amp; GRACEFUL CUTOVER</text>
+
+                <!-- Pipeline Top Row (5 Steps) -->
+                <rect x="14" y="36" width="124" height="68" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2" />
+                <text x="76" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.9" font-weight="800" fill="#1d4ed8">1. Git PR Push</text>
+                <text x="76" y="69" text-anchor="middle" font-family="monospace" font-size="7.7" fill="#1e3a8a">feature -&gt; main</text>
+                <text x="76" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#475569">Protect main branch</text>
+                <text x="76" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#475569">(require green checks)</text>
+
+                <line x1="138" y1="70" x2="154" y2="70" stroke="#64748b" stroke-width="1.5" />
+                <polygon points="154,70 148,66 148,74" fill="#64748b" />
+
+                <rect x="156" y="36" width="136" height="68" rx="6" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.2" />
+                <text x="224" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.9" font-weight="800" fill="#6b21a8">2. CI Checks</text>
+                <text x="224" y="69" text-anchor="middle" font-family="monospace" font-size="7.7" fill="#581c87">lint + unit test</text>
+                <text x="224" y="83" text-anchor="middle" font-family="monospace" font-size="7.6" fill="#6b21a8">npm ci &amp;&amp; build</text>
+                <text x="224" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" fill="#475569">Docker cache hit</text>
+
+                <line x1="292" y1="70" x2="308" y2="70" stroke="#64748b" stroke-width="1.5" />
+                <polygon points="308,70 302,66 302,74" fill="#64748b" />
+
+                <rect x="310" y="36" width="134" height="68" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+                <text x="377" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.9" font-weight="800" fill="#92400e">3. Migrate First</text>
+                <text x="377" y="69" text-anchor="middle" font-family="monospace" font-size="7.6" fill="#78350f">db:migrate (additive)</text>
+                <text x="377" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" fill="#78350f">Backward-compatible so</text>
+                <text x="377" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" fill="#78350f">old + new code coexist</text>
+
+                <line x1="444" y1="70" x2="460" y2="70" stroke="#64748b" stroke-width="1.5" />
+                <polygon points="460,70 454,66 454,74" fill="#64748b" />
+
+                <rect x="462" y="36" width="136" height="68" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" />
+                <text x="530" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.9" font-weight="800" fill="#166534">4. Zero-Downtime</text>
+                <text x="530" y="69" text-anchor="middle" font-family="monospace" font-size="7.6" fill="#15803d">GET /health -&gt; 200</text>
+                <text x="530" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#15803d">Rolling / Blue-Green</text>
+                <text x="530" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#166534">Switch LB / Nginx upstream</text>
+
+                <line x1="598" y1="70" x2="614" y2="70" stroke="#64748b" stroke-width="1.5" />
+                <polygon points="614,70 608,66 608,74" fill="#64748b" />
+
+                <rect x="616" y="36" width="130" height="68" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" />
+                <text x="681" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.9" font-weight="800" fill="#991b1b">5. SIGTERM &amp; Watch</text>
+                <text x="681" y="69" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#7f1d1d">Stop new sockets cleanly</text>
+                <text x="681" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#7f1d1d">Finish in-flight DB tx</text>
+                <text x="681" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#991b1b">Instant rollback if 5xx</text>
+
+                <!-- Bottom Left: Git Branching & Undos -->
+                <rect x="14" y="118" width="358" height="114" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+                <text x="193" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.3" font-weight="800" fill="#0f172a">GIT SURVIVAL: REBASE VS MERGE &amp; RESET VS REVERT</text>
+                <text x="26" y="155" font-family="system-ui, sans-serif" font-size="7.9" fill="#334155"><tspan font-weight="700" fill="#1d4ed8">merge vs rebase:</tspan> Rebase replays local commits cleanly onto main; NEVER</text>
+                <text x="26" y="169" font-family="system-ui, sans-serif" font-size="7.9" fill="#334155">rebase commits already pushed to shared team branches (rewrites SHAs!)</text>
+                <text x="26" y="188" font-family="system-ui, sans-serif" font-size="7.9" fill="#334155"><tspan font-weight="700" fill="#991b1b">reset vs revert:</tspan> reset --hard erases history locally only; ALWAYS use</text>
+                <text x="26" y="202" font-family="monospace" font-size="7.7" fill="#065f46">git revert &lt;sha&gt; on shared main (safe inverse commit)</text>
+                <text x="26" y="220" font-family="system-ui, sans-serif" font-size="7.6" fill="#475569">Tools: git bisect (find breaking commit) | cherry-pick | git stash</text>
+
+                <!-- Bottom Right: Linux Troubleshooting -->
+                <rect x="388" y="118" width="358" height="114" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+                <text x="567" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.3" font-weight="800" fill="#0f172a">LINUX PROD TRIAGE CHEAT SHEET</text>
+                <text x="400" y="155" font-family="monospace" font-size="7.8" fill="#1e3a8a">ss -tulpn | grep :3000    # Which PID owns port (EADDRINUSE)?</text>
+                <text x="400" y="172" font-family="monospace" font-size="7.8" fill="#065f46">df -h &amp;&amp; du -sh *         # Disk full? Check inodes: df -i</text>
+                <text x="400" y="189" font-family="monospace" font-size="7.8" fill="#6b21a8">tail -f /var/log/nginx/error.log | journalctl -u api -n 100</text>
+                <text x="400" y="206" font-family="monospace" font-size="7.8" fill="#92400e">kill -15 &lt;pid&gt; (SIGTERM) vs kill -9 &lt;pid&gt; (SIGKILL last resort)</text>
+                <text x="400" y="222" font-family="monospace" font-size="7.6" fill="#475569">chmod 600 ~/.ssh/id_ed25519 (rw-------) | chmod 755 app.sh</text>
+              </svg>
+            </div>
+
+            <ul>
+              <li><strong>CI vs. CD:</strong> <strong>Continuous Integration</strong> merges developer code frequently, running automated linters, unit/integration suites, and builds cleanly in GitHub Actions before PR merge. <strong>Continuous Delivery/Deployment</strong> releases passing artifacts via <strong>Rolling</strong> updates, <strong>Blue-Green</strong> (instant router swap with zero downtime + fast rollback), or <strong>Canary</strong> (gradual 5% &rarr; 100% ramp).</li>
+              <li><strong>Healthcheck &amp; Expand-and-Contract Rule:</strong> Expose a <code>GET /health</code> probe checking DB connectivity (returning <code>200</code> vs <code>503</code>). Run backward-compatible additive migrations <em>before</em> starting new app containers, and handle <code>SIGTERM</code> gracefully (<code>server.close()</code> &rarr; finish open requests &rarr; <code>sequelize.close()</code> &rarr; <code>process.exit(0)</code>) so zero active checkouts abort mid-flight!</li>
+            </ul>
+
+            <h3 id="t10-git">3. Git Internals, <code>merge</code> vs. <code>rebase</code> &amp; Safe History Fixes</h3>
+            <ul>
+              <li><strong>How Git Works:</strong> Commits store complete tree snapshots identified by SHA hashes linked to parent commits across three areas: <strong>Working Directory &rarr; Staging Index (<code>git add</code>) &rarr; Local Repo (<code>git commit</code>)</strong>. Branch pointers (like <code>main</code>) are tiny 41-byte files moving forward on commit!</li>
+              <li><strong><code>git merge</code> vs. <code>git rebase</code>:</strong> Merge ties two branch histories together cleanly with a merge commit (preserving accurate history on shared branches). Rebase moves your feature commits one by one onto the tip of <code>main</code> for a flat history &mdash; great for cleaning a private feature branch before PR review, <strong>forbidden on shared branches already pulled by teammates</strong> because rebasing rewrites SHA commit IDs!</li>
+              <li><strong><code>git reset</code> Modes vs. <code>git revert</code>:</strong> <code>--soft HEAD~1</code> keeps edits staged; <code>--mixed</code> (default) keeps changes unstaged in working tree; <code>--hard</code> permanently discards uncommitted local work. Once pushed to shared <code>main</code>, NEVER force-push resets; run <code>git revert &lt;bad-sha&gt;</code> to append a safe inverse commit cleanly! Keep <code>git bisect start</code> in mind to locate a regression across 1,000 commits in <code>~10</code> binary-search steps.</li>
+            </ul>
+
+            <h3 id="t10-linux">4. Essential Linux CLI, Permissions &amp; Nginx / Dockerfile Config</h3>
+
+            <div class="code-head">
+              <span>Production Multi-Stage Dockerfile + Nginx Reverse Proxy Config</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code># 1. Layer-Cached Dockerfile (copies package manifests BEFORE app source!)
+FROM node:20-alpine AS runtime
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY . .
+USER node
+EXPOSE 4000
+CMD ["node", "server.js"]
+
+# 2. Nginx Reverse Proxy (/etc/nginx/sites-available/app)
+server {
+    listen 443 ssl http2;
+    server_name api.example.com;
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:4000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}</code></pre>
+            </div>
+
+            <h3 id="t10-qa">5. Topic 10 Cross-Questions &amp; Memory Self-Check</h3>
+            <div class="cheat-grid" style="margin-bottom:1.15rem;">
+              <div class="cheat-card">
+                <h4>Must-Say DevOps &amp; Git Habits</h4>
+                <ul style="margin:0; padding-left:1.1rem;">
+                  <li>Never save user uploads inside ephemeral Render/Docker containers &mdash; use Object Storage/S3!</li>
+                  <li>Copy <code>package.json</code> + run <code>npm ci</code> before <code>COPY . .</code> to hit Docker build layer cache.</li>
+                  <li><code>kill -15</code> sends catchable <code>SIGTERM</code> for cleanup; <code>kill -9</code> (<code>SIGKILL</code>) kills immediately with zero cleanup.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Topic 10 Self-Check Prompts</h4>
+                <ol style="margin:0; padding-left:1.25rem;">
+                  <li>Why shouldn&rsquo;t you run <code>git rebase</code> cleanly on a shared branch others already pulled?</li>
+                  <li>An app server fails to start with <code>EADDRINUSE :4000</code> &mdash; trace the 2 commands to find &amp; cleanly stop the blocker.</li>
+                  <li>What does <code>chmod 600 id_ed25519</code> vs <code>chmod 755 deploy.sh</code> mean in octal bits?</li>
+                  <li>How do you roll out a breaking column rename in production with zero downtime?</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 1: Your backend container rebuilds take 4 minutes on every minor code tweak because <code>npm install</code> runs from scratch every build. Why, and how do you fix the Dockerfile?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t10p1">Reveal Answer</button></div>
+              <div class="practice-ans" id="t10p1">
+                Docker invalidates a layer and every layer <em>after</em> it whenever inputs change. Putting <code>COPY . .</code> before <code>RUN npm ci</code> invalidates the dependency step whenever any JS/HTML file changes! Fix it by copying ONLY <code>package.json</code> + <code>package-lock.json</code> first, running <code>RUN npm ci --omit=dev</code>, and running <code>COPY . .</code> afterward so dependencies stay cached across source edits (pair with a clean <code>.dockerignore</code> skipping <code>node_modules</code> &amp; <code>.git</code>).
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 2: A teammate accidentally pushed a buggy commit breaking production logins directly onto shared <code>main</code>. How do you roll it back cleanly, and why shouldn&rsquo;t you <code>git reset --hard</code> + force-push?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t10p2">Reveal Answer</button></div>
+              <div class="practice-ans" id="t10p2">
+                Use <strong><code>git revert &lt;bad-commit-sha&gt;</code></strong> and push cleanly! Reverting appends a new commit recording the inverse diff without mutating existing commit SHAs. Running <code>git reset --hard</code> + force-pushing rewrites public history, silently breaks every developer&rsquo;s pulled branches (they re-introduce the bug on next push!), and destroys audit trails.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 3: An app deployed on a Linux VPS crashes with &ldquo;No space left on device&rdquo;, yet <code>df -h</code> shows only 45% disk used. What else runs out on Linux, and how do you inspect logs &amp; ports?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t10p3">Reveal Answer</button></div>
+              <div class="practice-ans" id="t10p3">
+                <strong>Inode exhaustion!</strong> Millions of tiny un-rotated temp/session files can consume 100% of filesystem inodes even with gigabytes free &mdash; check with <code>df -i</code> alongside <code>du -sh * | sort -h</code> to locate noisy directories. Inspect ports cleanly via <code>ss -tulpn | grep 4000</code>, stream live logs with <code>tail -f</code> / <code>journalctl -u service -n 100</code>, and verify health via <code>curl -I http://localhost:4000/health</code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 4: Why do production architectures place Nginx in front of Node.js/FastAPI instead of exposing Node directly on port 443?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t10p4">Reveal Answer</button></div>
+              <div class="practice-ans" id="t10p4">
+                Nginx runs highly optimized non-blocking C workers for TLS termination, HTTP/2 multiplexing, static file caching/gzip compression (sparing Node&rsquo;s single JS thread!), slow-client buffering (preventing Slowloris socket exhaustion), edge rate limiting, and zero-downtime routing/load-balancing across multiple local PM2/Docker worker ports while forwarding client metadata cleanly via <code>X-Forwarded-For</code> and <code>X-Forwarded-Proto</code>.
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
                SELF-TEST QUIZ (GROWS PER TOPIC)
                ============================================================== -->
           <section class="quiz-card" id="quiz-sec">
             <div class="quiz-top">
               <div>
-                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (84 Questions Live &mdash; Topics 1&ndash;9)</h2>
+                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (94 Questions Live &mdash; Topics 1&ndash;10)</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  Tests Topics 1&ndash;9: HTTP/REST, Auth/RBAC, Node/Express, SQL/Indexes, ACID/Sequelize, React, Java OOP/JVM, Patterns/SysDesign, and DSA Complexity &amp; Patterns.
+                  Tests Topics 1&ndash;10: HTTP/REST, Auth/RBAC, Node/Express, SQL/Indexes, ACID/Sequelize, React, Java/JVM, Patterns/SysDesign, DSA, and Deployment/CI-CD/Git/Linux.
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -2844,10 +3061,10 @@ int coinChange(int[] coins, int amount) {
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:58ch; margin:0 auto 1rem;">
-                Verify mastery across Topics 1&ndash;9: Full-Stack Web, DBs, React, Java, System Design, and Core DSA Patterns &amp; Complexity.
+                Verify mastery across Topics 1&ndash;10: Full-Stack Web, DBs, React, Java, System Design, DSA, and Production CI/CD, Git &amp; Linux.
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
-                Start Self-Test Quiz (84 Questions)
+                Start Self-Test Quiz (94 Questions)
               </button>
             </div>
 
