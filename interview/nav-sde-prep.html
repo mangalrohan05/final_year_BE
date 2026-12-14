@@ -11,6 +11,9 @@
   <style>
     .container { max-width: 920px; }
     html.sidebar-collapsed .container, body.sidebar-collapsed .container { max-width: 1080px; }
+    code { overflow-wrap: anywhere; word-break: break-word; }
+    pre code { overflow-wrap: normal; word-break: normal; }
+    @media (max-width: 720px) { .brand > span:last-child { display: none; } }
     .status-chip {
       font-family: var(--mono);
       font-size: 0.72rem;
@@ -58,7 +61,13 @@
         <li><a class="nav-link" href="#t1-rest" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Express vs FastAPI &amp; Paging</a></li>
         <li><a class="nav-link" href="#t1-cors" style="padding-left:1.1rem; font-size:0.79rem;">&bull; CORS &amp; Preflight Mechanics</a></li>
         <li><a class="nav-link" href="#t1-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 1 Cross-Questions (6)</a></li>
-        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (8 Qs)</a></li>
+        <li><a class="nav-link" href="#topic-2">2. Auth: JWT, Sessions, Cookies &amp; RBAC</a></li>
+        <li><a class="nav-link" href="#t2-hash" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Password Hashing &amp; Salt</a></li>
+        <li><a class="nav-link" href="#t2-jwt" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Sessions vs JWT &amp; Rotation</a></li>
+        <li><a class="nav-link" href="#t2-cookies" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Cookies, XSS &amp; CSRF Flags</a></li>
+        <li><a class="nav-link" href="#t2-rbac" style="padding-left:1.1rem; font-size:0.79rem;">&bull; RBAC &amp; IDOR Prevention</a></li>
+        <li><a class="nav-link" href="#t2-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 2 Cross-Questions (6)</a></li>
+        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (14 Qs)</a></li>
       </ul>
     </aside>
 
@@ -90,12 +99,11 @@
             <div class="quick-jump">
               <a class="jump-chip" href="#overview">14-Topic Map</a>
               <a class="jump-chip" href="#topic-1">Topic 1: HTTP &amp; REST</a>
-              <a class="jump-chip" href="#t1-methods">Idempotency</a>
-              <a class="jump-chip" href="#t1-status">Status Codes</a>
-              <a class="jump-chip" href="#t1-rest">Express vs FastAPI</a>
-              <a class="jump-chip" href="#t1-cors">CORS Preflight</a>
-              <a class="jump-chip" href="#t1-qa">Cross-Questions</a>
-              <a class="jump-chip" href="#quiz-sec">Self-Test Quiz</a>
+              <a class="jump-chip" href="#topic-2">Topic 2: JWT, Cookies &amp; RBAC</a>
+              <a class="jump-chip" href="#t2-jwt">Refresh Rotation</a>
+              <a class="jump-chip" href="#t2-rbac">RBAC &amp; IDOR</a>
+              <a class="jump-chip" href="#t2-qa">T2 Cross-Questions</a>
+              <a class="jump-chip" href="#quiz-sec">Quiz (14 Qs)</a>
             </div>
           </div>
 
@@ -111,7 +119,7 @@
             <div style="margin-bottom:0.95rem;">
               <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
                 <span>Roadmap Completion Progress</span>
-                <span id="prepProgressLabel">0 / 1 Topics Mastered</span>
+                <span id="prepProgressLabel">0 / 2 Topics Mastered</span>
               </div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prepProgressBar"></div></div>
             </div>
@@ -125,8 +133,8 @@
                 <thead><tr><th>#</th><th>Topic Focus</th><th>Key Engineering Stack Hook</th><th>Status</th></tr></thead>
                 <tbody>
                   <tr><td><strong>1</strong></td><td><a class="unit-link" href="#topic-1">Web Fundamentals: HTTP &amp; REST APIs</a></td><td>REST APIs, Express.js, FastAPI</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
-                  <tr><td><strong>2</strong></td><td>Authentication: JWT, Sessions, Cookies &amp; RBAC</td><td>JWT, Cookies, Middleware RBAC</td><td><span class="status-chip">Next</span></td></tr>
-                  <tr><td><strong>3</strong></td><td>Node.js &amp; Express Internals</td><td>Event Loop, Microtasks, Middleware</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>2</strong></td><td><a class="unit-link" href="#topic-2">Authentication: JWT, Sessions, Cookies &amp; RBAC</a></td><td>JWT, Cookies, Middleware RBAC</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
+                  <tr><td><strong>3</strong></td><td>Node.js &amp; Express Internals</td><td>Event Loop, Microtasks, Middleware</td><td><span class="status-chip">Next</span></td></tr>
                   <tr><td><strong>4</strong></td><td>Databases &amp; SQL: Schema, Normalization, Indexes &amp; Joins</td><td>MariaDB, MySQL, Schema Design</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>5</strong></td><td>Transactions, ACID, Isolation Levels &amp; ORMs</td><td>Sequelize ORM, Migrations, Locks</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>6</strong></td><td>React: Rendering, Hooks, State &amp; Performance</td><td>React.js, Fiber, Rendering</td><td><span class="status-chip">Queued</span></td></tr>
@@ -488,14 +496,310 @@ def submit_claim_sync(payload: ClaimCreate, x_request_id: str | None = Header(de
           </article>
 
           <!-- ==============================================================
+               TOPIC 2: AUTHENTICATION — JWT, SESSIONS, COOKIES & RBAC
+               ============================================================== -->
+          <article class="topic" id="topic-2">
+            <div class="topic-title">
+              <span>Topic 2: Authentication &mdash; JWT, Sessions, Cookies &amp; RBAC</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="t2" /> Mark Done</label>
+                <span class="unit-badge">JWT &bull; Cookies &bull; RBAC &bull; IDOR</span>
+              </div>
+            </div>
+
+            <div class="solved-card">
+              <div class="solved-head">
+                <span>30-Second Spoken Core Model &amp; Fintech Security Boundary</span>
+                <span class="solved-badge">Elevator Summary</span>
+              </div>
+              <p style="margin:0; font-size:0.93rem;">
+                &ldquo;Authentication (<code>AuthN &rarr; 401</code>) proves who a caller is; Authorization (<code>AuthZ &rarr; 403</code>) checks what roles and specific database rows that verified caller owns. In production backends, passwords are salted and hashed with adaptive slow functions like <code>bcrypt</code> or <code>Argon2id</code>, short-lived JWT access tokens (10&ndash;15 min) verify identity statelessly without a DB lookup per call, long-lived rotating refresh tokens sit safely inside <code>HttpOnly; Secure; SameSite</code> cookies for instant revocation, and RBAC middleware plus row-level ownership queries prevent privilege escalation and IDOR.&rdquo;
+              </p>
+            </div>
+
+            <h3 id="t2-hash">1. Password Hashing Under the Hood: Why SHA-256 Fails &amp; Why Salt + Cost Matter</h3>
+            <p>
+              Before issuing any session cookie or JWT token on login, the backend must verify the user&rsquo;s password safely without ever storing passwords recoverably in SQL.
+            </p>
+            <ul>
+              <li><strong>Encryption vs. Hashing vs. Encoding:</strong> <code>Base64</code> is reversible encoding with zero secret key (merely changes bytes into ASCII text). <code>AES/RSA</code> is reversible encryption meant for recovering plaintext later. Passwords strictly use <strong>one-way salted hashing</strong> &mdash; even database admins with full SQL dump access cannot invert hashes back to passwords.</li>
+              <li><strong>Why Fast Cryptographic Hashes (<code>SHA-256</code> / <code>MD5</code>) Fail for Passwords:</strong> Modern GPUs evaluate tens of billions of raw SHA-256 hashes per second. Worse, unsalted <code>SHA-256("admin123")</code> yields the identical digest for every user sharing that password, allowing instant lookup via precomputed <strong>Rainbow Tables</strong>.</li>
+              <li><strong>Two Non-Negotiable Defenses in <code>bcrypt</code> / <code>Argon2id</code>:</strong>
+                <ol>
+                  <li><em>Unique Per-User Cryptographic Salt:</em> A random 128-bit string generated per user signup ensures two accounts with identical passwords produce completely unrelated hashes, defeating Rainbow Tables and duplicate hash detection.</li>
+                  <li><em>Adaptive Slow Work Factor:</em> <code>bcrypt</code> with cost factor <code>12</code> runs <code>2^12 = 4,096</code> expensive key-schedule rounds (~150&ndash;250 ms per check on CPU; Argon2id additionally burns configured RAM to neutralize ASIC/GPU cracking). That ~0.2s delay is invisible during a human login yet makes brute-forcing billion-password wordlists practically impossible.</li>
+                </ol>
+              </li>
+              <li><strong>Verify Safely:</strong> Always use constant-time comparison (<code>bcrypt.compare(plain, storedHash)</code>) so subtle early-exit string timing differences never leak characters.</li>
+            </ul>
+
+            <h3 id="t2-jwt">2. Stateful Cookie Sessions vs. Stateless JWT + Refresh Token Rotation</h3>
+            <p>
+              Once login succeeds, how does the server recognize Request #2, #3, and #50 cleanly? Interviewers love contrasting server-side session stores with JSON Web Tokens and asking how you revoke a stolen JWT before it expires.
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Dimension</th><th>Stateful Session (Session ID in Cookie)</th><th>Stateless JWT (Short Access Token + Refresh)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Where Auth State Lives</strong></td><td>Central server store (Redis / MariaDB <code>sessions</code> table); cookie carries an opaque random 128-bit ID</td><td>Inside the signed JSON payload carried by the client; server validates cryptographic signature locally</td></tr>
+                  <tr><td><strong>DB Hit on Every API Call?</strong></td><td><strong>Yes</strong> (fast in Redis, extra query in SQL) to fetch user identity &amp; check active status</td><td><strong>No</strong> for access token verification &mdash; zero DB lookup needed if key/signature validates &amp; <code>exp</code> is valid</td></tr>
+                  <tr><td><strong>Instant Force-Logout / Revocation?</strong></td><td><strong>Instant:</strong> deleting that row/key from Redis logs out the user on their very next request</td><td><strong>Hard for pure JWTs:</strong> valid until <code>exp</code> unless paired with short TTL (10 min), refresh revocation, or a small Redis denylist (<code>jti</code>)</td></tr>
+                  <tr><td><strong>Multi-Service Scaling</strong></td><td>Needs shared session Redis across microservices/nodes</td><td>Works cleanly across Express, FastAPI, and edge proxies via shared public key (<code>RS256</code>) or secret</td></tr>
+                  <tr><td><strong>Payload Confidentiality</strong></td><td>Opaque ID reveals <strong>zero</strong> user details on wire</td><td><strong>Base64URL decoded by anyone!</strong> Header &amp; Payload are readable plaintext unless JWE encrypted</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <ul>
+              <li><strong>Inside a JWT (<code>Header.Payload.Signature</code>):</strong>
+                <br /><code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9</code> <strong>.</strong> <code>eyJzdWIiOiI0MiIsInJvbGUiOiJzdGFmZiIsImlhdCI6MTczNDE5MDAwMCwiZXhwIjoxNzM0MTkwOTAwfQ</code> <strong>.</strong> <code>HMACSHA256_SIG</code>
+                <br />The signature hashes the exact encoded <code>header + "." + payload</code> with the server&rsquo;s secret (<code>HS256</code> symmetric) or private key (<code>RS256</code> asymmetric). If an attacker edits <code>role</code> from <code>"staff"</code> to <code>"admin"</code> in DevTools and re-encodes base64, the signature fails immediately on the backend and triggers <code>401 Unauthorized</code>.</li>
+              <li><strong>Two Classic JWT Pitfalls to Call Out in Interviews:</strong>
+                <ol>
+                  <li><code>alg: "none"</code> &amp; Key Confusion: Always explicitly pass <code>algorithms: ["HS256"]</code> (or <code>["RS256"]</code>) in <code>jwt.verify()</code> so attackers cannot force an empty signature check or verify an HMAC token using a public RSA certificate!</li>
+                  <li><strong>Sensitive Data Exposure:</strong> Never embed passwords, salary numbers, SSNs, or raw DB secrets inside JWT claims &mdash; anyone with browser access can decode the middle segment via <code>JSON.parse(atob(...))</code>.</li>
+                </ol>
+              </li>
+            </ul>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 236" width="760" height="236" role="img" aria-label="Access token plus HttpOnly rotating refresh token flow showing instant family revocation on token reuse">
+                <rect x="0" y="0" width="760" height="236" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="380" y="23" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.2" font-weight="800" fill="#0f172a">PRODUCTION HYBRID AUTH: SHORT ACCESS JWT + ROTATING HttpOnly REFRESH TOKEN</text>
+
+                <!-- Left: Client -->
+                <rect x="18" y="46" width="175" height="162" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4" />
+                <text x="105" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#1d4ed8">React SPA Client</text>
+                <rect x="30" y="82" width="151" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="105" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#0f172a">Access JWT (In JS Memory)</text>
+                <text x="105" y="114" text-anchor="middle" font-family="monospace" font-size="8.2" fill="#475569">TTL: 10-15 min | Bearer</text>
+                <rect x="30" y="138" width="151" height="54" rx="5" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.1" />
+                <text x="105" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#1d4ed8">Refresh Cookie (Browser)</text>
+                <text x="105" y="170" text-anchor="middle" font-family="monospace" font-size="8" fill="#334155">HttpOnly; Secure; SameSite</text>
+                <text x="105" y="182" text-anchor="middle" font-family="monospace" font-size="8" fill="#334155">Path=/api/auth/refresh</text>
+
+                <!-- Arrow 1: Normal API -->
+                <line x1="193" y1="88" x2="310" y2="88" stroke="#1d4ed8" stroke-width="1.6" />
+                <polygon points="310,88 303,84 303,92" fill="#1d4ed8" />
+                <text x="251" y="81" text-anchor="middle" font-family="monospace" font-size="8.3" font-weight="700" fill="#1d4ed8">GET /api/items</text>
+
+                <!-- Center: API Gateway / Express -->
+                <rect x="310" y="46" width="210" height="72" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.3" />
+                <text x="415" y="67" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#0f172a">API Stateless Verification</text>
+                <text x="415" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.7" fill="#334155">1. Verify HMAC/RSA sig + exp</text>
+                <text x="415" y="99" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.7" fill="#334155">2. Check RBAC role &amp; owner_id</text>
+
+                <!-- Arrow 2: Refresh Rotation -->
+                <line x1="193" y1="164" x2="310" y2="164" stroke="#0f172a" stroke-width="1.6" />
+                <polygon points="310,164 303,160 303,168" fill="#0f172a" />
+                <text x="251" y="156" text-anchor="middle" font-family="monospace" font-size="8.2" font-weight="700" fill="#0f172a">POST /refresh</text>
+                <text x="251" y="177" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#475569">(when Access expires)</text>
+
+                <!-- Center Bottom: Auth Rotation Engine -->
+                <rect x="310" y="130" width="210" height="78" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4" />
+                <text x="415" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#1d4ed8">Rotation &amp; Reuse Guard</text>
+                <text x="415" y="166" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.6" fill="#0f172a">Hash incoming cookie &rarr; DB lookup</text>
+                <text x="415" y="181" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.6" fill="#0f172a">Mark old used; issue NEW pair</text>
+                <text x="415" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.3" font-weight="700" fill="#b91c1c">If used_at != NULL &rarr; REVOKE ALL!</text>
+
+                <!-- Arrow to DB -->
+                <line x1="520" y1="164" x2="564" y2="164" stroke="#1d4ed8" stroke-width="1.6" />
+                <polygon points="564,164 557,160 557,168" fill="#1d4ed8" />
+
+                <!-- Right: SQL Refresh Table -->
+                <rect x="564" y="46" width="178" height="162" rx="8" fill="#0f172a" stroke="#1d4ed8" stroke-width="1.5" />
+                <text x="653" y="69" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff">refresh_tokens (SQL)</text>
+                <text x="653" y="92" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#93c5fd">token_hash (SHA-256)</text>
+                <text x="653" y="110" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#cbd5e1">family_id, user_id</text>
+                <text x="653" y="128" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#cbd5e1">used_at, revoked_at</text>
+                <text x="653" y="146" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#cbd5e1">expires_at</text>
+                <text x="653" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.4" fill="#93c5fd">Enables logout-all-devices</text>
+                <text x="653" y="191" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.4" fill="#93c5fd">&amp; stolen-token revocation</text>
+              </svg>
+              <div class="diagram-caption">Fig 2.1: Hybrid JWT + Rotating Refresh Cookie flow &mdash; balances stateless API latency with instant revocation and stolen-token reuse detection.</div>
+            </div>
+
+            <h3 id="t2-cookies">3. Browser Storage &amp; Cookie Attributes: Defending XSS vs. CSRF</h3>
+            <p>
+              Storing authentication tokens in the wrong browser container opens immediate security holes. Panels expect you to justify <code>HttpOnly</code> cookies vs <code>localStorage</code> cleanly using XSS and CSRF attack mechanics.
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Attribute / Storage</th><th>Who Can Read It?</th><th>Auto-Sent by Browser?</th><th>Security Role</th></tr></thead>
+                <tbody>
+                  <tr><td><code>localStorage</code> / <code>sessionStorage</code></td><td>Any running script on the origin (<code>window.localStorage</code>)</td><td>No &mdash; JS reads &amp; manually sets <code>Authorization</code> header</td><td>Zero CSRF risk, <strong>high XSS theft risk</strong> (any injected third-party or XSS script steals token immediately)</td></tr>
+                  <tr><td>Cookie with <code>HttpOnly</code></td><td><strong>Server HTTP only</strong> (<code>document.cookie</code> returns empty for it)</td><td>Yes &mdash; automatically attached on matching requests</td><td><strong>Blocks JS/XSS exfiltration</strong> of long-lived secrets; pair with <code>SameSite</code> + CSRF guard</td></tr>
+                  <tr><td><code>Secure</code> flag</td><td>HTTPS / localhost encrypted TLS connections only</td><td>Dropped completely over plaintext HTTP</td><td>Prevents credential sniffing on open Wi-Fi or misconfigured links</td></tr>
+                  <tr><td><code>SameSite=Strict</code> vs <code>Lax</code> vs <code>None</code></td><td>Controls cross-site automatic cookie attachment</td><td><code>Strict</code>: never cross-site; <code>Lax</code>: top-level safe GETs only (default); <code>None</code>: always (needs <code>Secure</code>)</td><td><code>Lax</code> blocks forged cross-site <code>POST/PUT/DELETE</code> forms cleanly; <code>Strict</code> gives strongest protection for fintech actions</td></tr>
+                  <tr><td><code>Path=/api/v1/auth</code></td><td>Sent solely to auth refresh/logout endpoints</td><td>Excluded from ordinary CDN/CRUD API traffic</td><td>Minimizes cookie exposure surface &amp; request header overhead</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="t2-rbac">4. Middleware RBAC &amp; Row-Level Ownership (Stopping IDOR / BOLA)</h3>
+            <p>
+              <strong>Role-Based Access Control (RBAC)</strong> maps <em>Users &rarr; Roles (Admin, Manager, Staff) &rarr; Permissions</em> cleanly via centralized middleware &mdash; avoiding brittle <code>if (user.role === ...)</code> duplication in every controller. Crucially, RBAC alone only checks &ldquo;Can a Staff member edit <em>some</em> order?&rdquo; You MUST also enforce <strong>Row-Level Ownership</strong> inside SQL/Sequelize so Staff A cannot tamper with Staff B&rsquo;s or Tenant B&rsquo;s ID simply by modifying the URL <code>/api/v1/items/902</code> (known as <strong>IDOR / BOLA</strong>, OWASP API #1 vulnerability).
+            </p>
+
+            <div class="code-head">
+              <span>Express.js AuthN, RBAC Middleware &amp; Ownership IDOR Guard (Sequelize)</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code>// 1. Authentication (401 on missing/invalid/expired JWT — pin explicit algorithm!)
+function requireAuth(req, res, next) {
+  const header = req.get("Authorization") || "";
+  const token = header.startsWith("Bearer ") ? header.slice(7) : null;
+  if (!token) return res.status(401).json({ error: { code: "UNAUTHENTICATED" } });
+
+  try {
+    const payload = jwt.verify(token, process.env.JWT_ACCESS_SECRET, {
+      algorithms: ["HS256"],
+      issuer: "inventory-api"
+    });
+    req.user = { id: payload.sub, role: payload.role, warehouseId: payload.wid };
+    return next();
+  } catch (_) {
+    return res.status(401).json({ error: { code: "INVALID_OR_EXPIRED_TOKEN" } });
+  }
+}
+
+// 2. RBAC Factory Middleware (403 Forbidden when authenticated role lacks authority)
+function requireRole(...allowedRoles) {
+  return (req, res, next) =&gt; {
+    if (!req.user) return res.status(401).json({ error: { code: "UNAUTHENTICATED" } });
+    if (!allowedRoles.includes(req.user.role)) {
+      return res.status(403).json({ error: { code: "FORBIDDEN_INSUFFICIENT_ROLE" } });
+    }
+    return next();
+  };
+}
+
+// 3. IDOR / BOLA Defense: Enforce BOTH role AND warehouse/tenant scope in query!
+app.patch("/api/v1/items/:id", requireAuth, requireRole("ADMIN", "MANAGER"), async (req, res, next) =&gt; {
+  try {
+    const whereClause = req.user.role === "ADMIN"
+      ? { id: req.params.id }
+      : { id: req.params.id, warehouseId: req.user.warehouseId };
+
+    const [updatedCount] = await Item.update({ price: req.body.price }, { where: whereClause });
+    if (updatedCount === 0) return res.status(404).json({ error: { code: "ITEM_NOT_FOUND" } });
+    return res.status(200).json({ message: "Updated" });
+  } catch (err) {
+    return next(err);
+  }
+});</code></pre>
+            </div>
+
+            <div class="code-head">
+              <span>Clean FastAPI Security Dependency Injection (<code>Depends</code> Chain)</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code>from fastapi import Depends, HTTPException, status
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+import jwt
+
+security = HTTPBearer(auto_error=False)
+
+def get_current_user(creds: HTTPAuthorizationCredentials | None = Depends(security)):
+    if not creds:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Missing token")
+    try:
+        return jwt.decode(creds.credentials, ACCESS_SECRET, algorithms=["HS256"])
+    except jwt.PyJWTError:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
+
+def require_roles(*roles: str):
+    def checker(user: dict = Depends(get_current_user)):
+        if user.get("role") not in roles:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Insufficient role")
+        return user
+    return checker</code></pre>
+            </div>
+
+            <h3 id="t2-qa">5. Topic 2 Cross-Questions &amp; Interview Traps</h3>
+            <div class="cheat-grid" style="margin-bottom:1.15rem;">
+              <div class="cheat-card">
+                <h4>Auth Architecture Checklist</h4>
+                <ul style="margin:0; padding-left:1.1rem;">
+                  <li><code>bcrypt</code> / <code>Argon2id</code> (never SHA-256)</li>
+                  <li>Short Access JWT (10&ndash;15m) + hashed DB Refresh Token</li>
+                  <li>Pin <code>algorithms: ["HS256"]</code> in <code>jwt.verify()</code></li>
+                  <li><code>HttpOnly; Secure; SameSite=Strict/Lax</code> on refresh cookie</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Must-Avoid Auth Traps</h4>
+                <ul style="margin:0; padding-left:1.1rem;">
+                  <li>Trusting <code>req.body.userId</code> or <code>req.body.role</code> from client</li>
+                  <li>Storing long-lived refresh tokens in <code>localStorage</code></li>
+                  <li>Checking role without checking record ownership (IDOR!)</li>
+                  <li>Leaving user permissions stale after admin demotes them</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 1: A client reports an employee was fired/demoted 2 minutes ago, yet their existing 15-minute JWT still works. How do systems handle immediate revocation without destroying stateless performance?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t2p1">Reveal Answer</button></div>
+              <div class="practice-ans" id="t2p1">
+                1) First, keep access tokens short-lived (5&ndash;15 min) and immediately revoke the user&rsquo;s <code>refresh_tokens</code> rows in SQL on logout/demotion so no fresh token can ever be minted. 2) Second, for truly critical operations (payouts, password reset, admin termination), maintain a lightweight Redis <strong>revocation denylist / token-version counter</strong> keyed by <code>user_id</code> or <code>jti</code> (storing revoked entries only for the remaining 15-minute TTL) so compromised/demoted accounts drop instantaneously.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 2: Why is JWT Payload decoding via <code>atob()</code> possible by anyone, and what happens if a candidate says &ldquo;JWT encrypts user info&rdquo;?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t2p2">Reveal Answer</button></div>
+              <div class="practice-ans" id="t2p2">
+                Standard signed JWTs (JWS) only <strong>Base64URL-encode</strong> the Header and Payload and append an HMAC or RSA cryptographic signature. Anyone holding the token can decode the claims cleanly without keys; the signature guarantees <strong>integrity &amp; tamper detection</strong>, NOT confidentiality. If claims must stay hidden from clients/proxies, either omit sensitive fields and query them via ID on the server, or use nested <strong>JWE</strong> encryption.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 3: Compare Refresh Token Rotation reuse detection &mdash; if Hacker H steals User U's refresh cookie, how does rotation catch it?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t2p3">Reveal Answer</button></div>
+              <div class="practice-ans" id="t2p3">
+                Each refresh cookie is strictly single-use (<code>RT1 &rarr; RT2</code>) stored by SHA-256 hash inside a token <code>family_id</code>. Whichever party (User or Hacker) refreshes second presents the already-spent token (<code>RT1</code> where <code>used_at != NULL</code>). Seeing a replay of an already-rotated token immediately flags compromise, revokes every token across that <code>family_id</code>, and forces a clean login.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 4: In your inventory or portfolio app, why check <code>WHERE id = :id AND warehouse_id = :wid</code> inside SQL even after passing <code>requireRole("MANAGER")</code> middleware?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t2p4">Reveal Answer</button></div>
+              <div class="practice-ans" id="t2p4">
+                Middleware RBAC proves the user holds the <code>MANAGER</code> role, not which tenant/warehouse owns item #902. Without scoping the SQL predicate by the authenticated token&rsquo;s <code>warehouseId</code> or <code>userId</code>, Manager A can increment a numeric URL ID (<code>/items/902</code>) and mutate Manager B&rsquo;s private warehouse inventory &mdash; a textbook IDOR/BOLA vulnerability.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 5: Why should a login endpoint return <code>"Invalid email or password"</code> for both wrong email and wrong password, plus hash on missing emails?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t2p5">Reveal Answer</button></div>
+              <div class="practice-ans" id="t2p5">
+                Returning <code>404 Account does not exist</code> vs <code>401 Wrong password</code> leaks which corporate emails exist (<strong>User Enumeration</strong>). Similarly, skipping <code>bcrypt.compare()</code> when email is missing finishes in 2 ms vs 200 ms, exposing valid accounts via timing analysis. Returning one unified error and running a dummy hash compare defeats both message and timing enumeration cleanly.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 6: How do <code>HttpOnly</code>, <code>SameSite=Lax</code>, and <code>Bearer Authorization</code> interact to stop both XSS token theft and CSRF?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t2p6">Reveal Answer</button></div>
+              <div class="practice-ans" id="t2p6">
+                Keeping the refresh token inside an <code>HttpOnly; Secure; SameSite=Strict/Lax</code> cookie prevents XSS scripts from stealing the long-lived token via <code>document.cookie</code>, while keeping short access tokens in React in-memory state (and sent via custom <code>Authorization: Bearer</code> headers rather than auto-sent cookies) stops cross-site CSRF completely because external attacker sites cannot inject custom headers on cross-origin requests cleanly without passing CORS.
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
                SELF-TEST QUIZ (GROWS PER TOPIC)
                ============================================================== -->
           <section class="quiz-card" id="quiz-sec">
             <div class="quiz-top">
               <div>
-                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (8 Questions Live &mdash; Topic 1)</h2>
+                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (14 Questions Live &mdash; Topics 1&ndash;2)</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  Tests HTTP semantics, idempotency, status codes, FastAPI vs Express execution, CORS, and keyset pagination. Expands cumulatively with each upcoming topic.
+                  Tests Topic 1 (HTTP, Idempotency, Status Codes, FastAPI/Express, CORS) and Topic 2 (bcrypt salting, JWT internals, Refresh Rotation, Cookies, RBAC &amp; IDOR).
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -505,10 +809,10 @@ def submit_claim_sync(payload: ClaimCreate, x_request_id: str | None = Header(de
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:58ch; margin:0 auto 1rem;">
-                Verify mastery of HTTP methods, retry safety with Idempotency Keys, status code boundaries (<code>401</code>/<code>403</code>/<code>409</code>/<code>422</code>/<code>502</code>/<code>504</code>), CORS preflight security, cursor pagination, and FastAPI sync/async dispatch.
+                Test deep interview readiness across Topics 1&ndash;2: REST retries, status precision, cursor pagination, CORS preflight, bcrypt vs SHA-256, JWT tamper/alg checks, refresh reuse detection, cookie flags, and RBAC ownership guards.
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
-                Start Self-Test Quiz (8 Questions)
+                Start Self-Test Quiz (14 Questions)
               </button>
             </div>
 
