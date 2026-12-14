@@ -55,13 +55,14 @@
     </div>
 
     <section class="hero">
-      <span class="hero-kicker">B.E. IT BRANCH &bull; INFORMATION RETRIEVAL AND BIG DATA (UNIT 1 LIVE)</span>
+      <span class="hero-kicker">B.E. IT BRANCH &bull; INFORMATION RETRIEVAL AND BIG DATA (UNITS 1&ndash;2 LIVE)</span>
       <h1>Information Retrieval &amp; Big Data (IRBD)</h1>
-      <p>Comprehensive, beginner-friendly exam notes built unit-by-unit from the official 5-unit syllabus&mdash;covering search engines, formal IR models, vector spaces, Hadoop/HDFS, MapReduce/YARN, and Spark/Kafka streaming.</p>
+      <p>Comprehensive, beginner-friendly exam notes built unit-by-unit from the official 5-unit syllabus&mdash;covering search engines, formal IR models, vector spaces, Big Data 5Vs, RDBMS limits &amp; pipelines, Hadoop/HDFS, MapReduce/YARN, and Spark/Kafka streaming.</p>
       <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-        <a class="btn btn-primary" href="unit-1.html?branch=it">Study Unit 1: IR Models &amp; Retrieval Process &rarr;</a>
+        <a class="btn btn-primary" href="unit-2.html?branch=it">Latest: Unit 2 (Big Data &amp; Pipelines) &rarr;</a>
         <a class="btn" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.4);" href="syllabus.html?branch=it">Official Syllabus (Verbatim U1&ndash;U5)</a>
-        <a class="btn" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.35);" href="unit-1.html?branch=it#part-9">Unit 1 Quiz (33 Qs)</a>
+        <a class="btn" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.35);" href="unit-1.html?branch=it">Unit 1: IR Models &amp; UI</a>
+        <a class="btn" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.35);" href="unit-2.html?branch=it#part-9">Unit 2 Quiz (33 Qs)</a>
       </div>
     </section>
 
@@ -89,20 +90,20 @@
           title: "IR Fundamentals, Document Views, Formal IR Models & UI Visualization",
           desc: "Learn Information vs. Data Retrieval, logical document views (tokenization, stopwords, stemming), offline/online retrieval pipelines, Boolean, Vector Space (TF-IDF & Cosine) & Probabilistic models, evaluation metrics, and Berrypicking / UI visualizations.",
           file: "unit-1.html?branch=it",
-          highlight: true
-        },
-        {
-          code: "UNIT 2",
-          pill: "Next Up \u2022 Planned",
-          queued: true,
-          title: "Introduction to Big Data & Data Pipelines",
-          desc: "Traits of Big Data (Volume, Velocity, Variety, Veracity, Value), need and importance, challenges of conventional RDBMS systems, drivers of Big Data, and Data Pipelines.",
-          file: null,
           highlight: false
         },
         {
+          code: "UNIT 2",
+          pill: "Live \u2022 10 Parts + 33-Q Quiz",
+          queued: false,
+          title: "Introduction to Big Data, Conventional Challenges, Drivers & Data Pipelines",
+          desc: "Learn the 5Vs & 7Vs of Big Data, structured vs. unstructured variety, need & predictive ROI, why conventional RDBMS hits Scale-Up/Disk I/O walls, 6 Big Data drivers, ETL vs. ELT, Medallion layers & Data Pipelines.",
+          file: "unit-2.html?branch=it",
+          highlight: true
+        },
+        {
           code: "UNIT 3",
-          pill: "Planned \u2022 Unit 3",
+          pill: "Next Up \u2022 Planned",
           queued: true,
           title: "Big Data Storage: Apache Hadoop, HDFS, Flume & Sqoop",
           desc: "Hadoop history, HDFS architecture & goals, NameNode vs. DataNode, HDFS Federation, read/write data flow, data ingest via Flume & Sqoop, and Hadoop Archives (HAR).",

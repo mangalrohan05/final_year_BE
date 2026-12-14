@@ -23,6 +23,7 @@ window.SITE_FORMULA_SHEETS = {
     irbd: [
       { t: "IR Evaluation & Accuracy Trap (Unit 1)", b: "Precision = TP / (TP + FP) | Recall = TP / (TP + FN)\nF1 = 2*P*R / (P + R) | AP = (1/m) * Sum(Precision@rank_k)\nAccuracy fails on imbalanced web corpora (TN inflates near 100%)" },
       { t: "TF-IDF & Vector Space Cosine (Unit 1)", b: "IDF_i = log10(N / df_i) | Weight w_ij = tf_ij * IDF_i\ncos(d, q) = (d . q) / (||d|| * ||q||)\nCosine normalizes doc length so long docs don't outscore concise ones" },
-      { t: "Probabilistic BM25, Jaccard & Rocchio (Unit 1)", b: "BM25 TF Factor = tf*(k1+1) / (tf + k1*(1 - b + b*(dl/avgdl)))\nBIM Odds Weight = log( [p_i*(1 - q_i)] / [q_i*(1 - p_i)] )\nJaccard(A, B) = |A cap B| / |A cup B|\nRocchio = a*q0 + b*mean(Dr) - c*mean(Dnr)" }
+      { t: "Probabilistic BM25, Jaccard & Rocchio (Unit 1)", b: "BM25 TF Factor = tf*(k1+1) / (tf + k1*(1 - b + b*(dl/avgdl)))\nBIM Odds Weight = log( [p_i*(1 - q_i)] / [q_i*(1 - p_i)] )\nJaccard(A, B) = |A cap B| / |A cup B|\nRocchio = a*q0 + b*mean(Dr) - c*mean(Dnr)" },
+      { t: "Big Data Sizing & Pipeline SLA (Unit 2)", b: "Bandwidth (B/s) = Events_per_sec * Avg_Event_Bytes\nDaily Raw (B/day) = Bandwidth * 86,400 s | Physical = Raw * Days * RF (3)\nCluster Scan Time = Total_Data / (Nodes * Single_Disk_Speed)\nReal Batch Time = (Data_GB / Throughput_GBs) * (1 + Skew_Overhead)" }
     ]
 };

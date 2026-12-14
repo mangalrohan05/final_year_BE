@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRBD Unit 2 — Traits, Need, Conventional Challenges, Drivers &amp; Data Pipelines</title>
+  <link rel="manifest" href="../../manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg" />
+  <link rel="stylesheet" href="../../assets/css/study-dsa.css" />
+  <link rel="stylesheet" href="../../assets/css/study-tools.css" />
+  <style>
+    :root { --accent: #c2410c; --hero: linear-gradient(135deg, #0f172a 0%, #7c2d12 56%, #c2410c 100%); }
+    [data-theme="dark"] { --accent: #fb923c; --hero: linear-gradient(135deg, #020617 0%, #6c240e 55%, #9a3412 100%); }
+    .brand-tag { background: var(--hero); color: #fff; border: none; }
+    .btn.is-disabled { opacity: 0.6; cursor: not-allowed; pointer-events: none; }
+  </style>
+  <script src="../../assets/js/page-shell.js"></script>
+</head>
+<body data-theme-default="dark" data-sidebar-legacy-key="irbd_u2_sidebar">
+
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:0.65rem;">
+      <button class="btn menu-btn" id="menuBtn" type="button" aria-label="Toggle section navigation">&#9776; Parts</button>
+      <a href="../../index.html#branch/it" class="btn">&larr; Home</a>
+      <a href="#top" class="brand">
+        <span class="brand-tag">IRBD</span>
+        <span>Information Retrieval &amp; Big Data (IT)</span>
+      </a>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" type="button">&#9728;&#65039; Light</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Unit 2 Table of Contents">
+      <div class="nav-group-title">Unit 2 Study Map</div>
+      <ul class="nav-list" id="sidebarNav">
+        <li><a class="nav-link nav-link-unit" href="#unit-overview">Unit 2 Overview &amp; Roadmap</a></li>
+        <li><a class="nav-link" href="#part-1">Part 1: Intro &amp; Traits (3V &rarr; 5V / 7V)</a></li>
+        <li><a class="nav-link" href="#part-2">Part 2: Need &amp; Importance of Big Data</a></li>
+        <li><a class="nav-link" href="#part-3">Part 3: Challenges of Conventional Systems</a></li>
+        <li><a class="nav-link" href="#part-4">Part 4: Drivers of Big Data</a></li>
+        <li><a class="nav-link" href="#part-5">Part 5: Introduction to Data Pipelines</a></li>
+        <li><a class="nav-link" href="#part-6">Part 6: Verified Python Code &amp; Cheat Sheet</a></li>
+        <li><a class="nav-link" href="#part-7">Part 7: Guided Practice Problems (5)</a></li>
+        <li><a class="nav-link" href="#part-8">Part 8: 10-Mark Exam Bank (14 Qs)</a></li>
+        <li><a class="nav-link" href="#part-9">Part 9: Unit 2 Quiz (33 Qs)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="container">
+        <div class="crumb-bar">
+          <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+            <a href="../../index.html" style="color:var(--blue); text-decoration:none; font-weight:600;">Home (Branches)</a>
+            <span>&rsaquo;</span>
+            <a href="../../index.html#branch/it" style="color:var(--blue); text-decoration:none; font-weight:600;">IT (Information Technology)</a>
+            <span>&rsaquo;</span>
+            <a href="index.html?branch=it" style="color:var(--blue); text-decoration:none; font-weight:600;">IRBD</a>
+            <span>&rsaquo;</span>
+            <strong style="color:var(--text);">Unit 2</strong>
+          </div>
+          <div class="unit-tabs">
+            <a class="btn" href="syllabus.html?branch=it">Syllabus</a>
+            <a class="btn" href="unit-1.html?branch=it">U1: IR Basics</a>
+            <a class="btn btn-primary" href="unit-2.html?branch=it">U2: Big Data &amp; Pipelines</a>
+            <span class="btn is-disabled" aria-disabled="true" title="Next unit coming soon">U3: Hadoop/HDFS</span>
+            <span class="btn is-disabled" aria-disabled="true" title="Planned">U4: MapReduce/YARN</span>
+            <span class="btn is-disabled" aria-disabled="true" title="Planned">U5: Spark/Kafka</span>
+            <a class="btn" href="index.html?branch=it">Subject Hub</a>
+          </div>
+        </div>
+
+        <section id="unit-2">
+          <div class="unit-super-heading">
+            <span class="unit-label">UNIT 2 &bull; BIG DATA TRAITS, ARCHITECTURE LIMITS &amp; DATA PIPELINES</span>
+            <h1>Big Data Fundamentals, System Bottlenecks, Drivers &amp; Data Pipelines</h1>
+            <p>
+              <strong>Unit 2 Syllabus (Verbatim):</strong> 2. Introduction to Big Data &ndash; Traits of Big Data. Need and importance of Big Data. Challenges of Conventional Systems. Drivers of Big Data. Introduction to Data Pipelines.
+            </p>
+            <div class="quick-jump">
+              <a class="jump-chip" href="#unit-overview">Overview</a>
+              <a class="jump-chip" href="#part-1">P1: 5Vs &amp; Traits</a>
+              <a class="jump-chip" href="#part-2">P2: Need &amp; ROI</a>
+              <a class="jump-chip" href="#part-3">P3: RDBMS Limits</a>
+              <a class="jump-chip" href="#part-4">P4: Big Data Drivers</a>
+              <a class="jump-chip" href="#part-5">P5: Data Pipelines</a>
+              <a class="jump-chip" href="#part-6">P6: Code &amp; Sheet</a>
+              <a class="jump-chip" href="#part-7">P7: Practice</a>
+              <a class="jump-chip" href="#part-8">P8: 10M Bank</a>
+              <a class="jump-chip" href="#part-9">P9: 33-Q Quiz</a>
+            </div>
+          </div>
+
+          <!-- ==============================================================
+               UNIT OVERVIEW
+               ============================================================== -->
+          <article class="topic" id="unit-overview">
+            <div class="topic-title">
+              <span>Unit Overview, Syllabus Mapping &amp; Scale Benchmarks</span>
+              <div class="title-meta">
+                <span class="marks-note">Bridge From IR to Distributed Systems</span>
+              </div>
+            </div>
+
+            <div class="callout simple-box">
+              <span class="callout-head">How Unit 2 Connects Unit 1 (IR) to Units 3&ndash;5 (Hadoop, Spark, Kafka)</span>
+              In Unit 1 you learned how a single search engine indexes text and ranks results. Now ask the next unavoidable engineering question: <strong>what happens when your documents aren&rsquo;t 100 academic papers, but 50 billion web pages, 10 million IoT sensor ticks per second, and petabytes of messy video logs?</strong> Traditional single-machine databases crack under the weight. Unit 2 explains <strong>what Big Data truly is (the Vs)</strong>, <strong>why businesses need it</strong>, <strong>exact hardware and architectural reasons conventional SQL databases hit a brick wall</strong>, <strong>the technological drivers behind the explosion</strong>, and <strong>how Data Pipelines ferry dirty raw events into clean analytics gold</strong>.
+            </div>
+
+            <h3>Syllabus-to-Part Mapping &amp; Study Order</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Part</th><th>Core Concepts Covered</th><th>Verbatim Syllabus Phrase</th><th>Examples / Marks</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Part 1</strong></td><td>Big Data definition, 3Vs &rarr; 5Vs &amp; Extended 7Vs, Structured vs. Semi-Structured vs. Unstructured spectrum</td><td>Introduction to Big Data &ndash; Traits of Big Data</td><td><code>E2.1</code> &bull; <strong>Fig 2.1</strong> &bull; 10M</td></tr>
+                  <tr><td><strong>Part 2</strong></td><td>Full-population vs. sampling, anomaly hunting, ML hunger, 6 industry domains &amp; predictive maintenance ROI</td><td>Need and importance of Big Data</td><td><code>E2.2</code> &bull; 5M/10M</td></tr>
+                  <tr><td><strong>Part 3</strong></td><td>Vertical Scale-Up ceiling vs. Horizontal Scale-Out, Schema-on-Write vs. Read, Disk I/O wall, CAP/2PC &amp; 9-row table</td><td>Challenges of Conventional Systems</td><td><code>E2.3</code> &bull; <strong>Fig 2.2</strong> &bull; 10M Fav</td></tr>
+                  <tr><td><strong>Part 4</strong></td><td>IoT/Edge sensors, Social/UPI digitization, falling storage cost/TB, Elastic Cloud, Open-source OSS &amp; Deep Learning demand</td><td>Drivers of Big Data</td><td>5M/10M</td></tr>
+                  <tr><td><strong>Part 5</strong></td><td>6-stage Pipeline Anatomy, Batch vs. Streaming, ETL vs. ELT, Medallion Bronze/Silver/Gold, Idempotency &amp; SLA math</td><td>Introduction to Data Pipelines</td><td><code>E2.4</code> &bull; <strong>Fig 2.3</strong> &bull; 10M Fav</td></tr>
+                  <tr><td><strong>Parts 6&ndash;9</strong></td><td>Verified Python Quarantine Pipeline, Cheat Sheet, 5 Guided Numericals, 14 Exam Scaffolds &amp; 33-Q Quiz</td><td>Exam Mastery &amp; Sizing Drills</td><td><code>P1&ndash;P5</code>, <code>Q1&ndash;Q33</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout remember-box">
+              <span class="callout-head">Standard Data Scale Units &amp; Sizing Assumptions (Exam Sheet)</span>
+              <span class="step-line">&bull; <strong>SI Decimal Prefixes (Standard for Network Bandwidth, Disks &amp; Sizing Numericals):</strong> <code>1 KB = 10<sup>3</sup> B</code>, <code>1 MB = 10<sup>6</sup> B</code>, <code>1 GB = 10<sup>9</sup> B</code>, <code>1 TB = 10<sup>12</sup> B</code>, <code>1 PB = 10<sup>15</sup> B</code> (1,000 TB), <code>1 EB = 10<sup>18</sup> B</code>, <code>1 ZB = 10<sup>21</sup> B</code>.</span>
+              <span class="step-line">&bull; <strong>Seconds in a Time Window:</strong> <code>1 hour = 3,600 s</code> &nbsp;|&nbsp; <code>1 day = 86,400 s</code> &nbsp;|&nbsp; <code>30-day month = 2,592,000 s</code>.</span>
+              <span class="step-line">&bull; <strong>Rule of Thumb for Distributed Storage:</strong> Raw logical data multiplied by <strong>Replication Factor (RF = 3 in HDFS)</strong> equals physical cluster disk footprint!</span>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 1: INTRO TO BIG DATA & TRAITS OF BIG DATA
+               ============================================================== -->
+          <article class="topic" id="part-1">
+            <div class="topic-title">
+              <span>Part 1: Introduction to Big Data &amp; Traits of Big Data (5Vs &amp; 7Vs)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Traits of Big Data</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Teacup vs. City Reservoir Analogy</span>
+              Filling one drinking glass from a kitchen tap is normal &ldquo;Small Data&rdquo;&mdash;Excel opens it cleanly on your laptop. Trying to catch a roaring firehose inside a single glass shatters the glass and floods the floor! <strong>Big Data</strong> isn&rsquo;t just a specific fixed number of gigabytes; it is data arriving so <strong>big</strong>, so <strong>fast</strong>, in so many <strong>wild shapes</strong>, and with so much <strong>noise</strong> that no ordinary single server can store or analyze it on time&mdash;forcing us to distribute work across clusters of everyday machines.
+            </div>
+
+            <h3>2. Formal Definition &amp; Evolution From 3Vs to 5Vs (and 7Vs)</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definition</span>
+              <span class="step-line">&bull; <strong>Big Data:</strong> High-volume, high-velocity, and/or high-variety information assets that outgrow the capture, curation, storage, search, and processing capabilities of traditional RDBMS and single-node hardware within acceptable cost and latency budgets.</span>
+              <span class="step-line">&bull; <strong>Origin:</strong> Gartner analyst <strong>Doug Laney (2001)</strong> defined the foundational <strong>3Vs (Volume, Velocity, Variety)</strong>; modern enterprise engineering extends them to the <strong>5Vs (+ Veracity, Value)</strong> and <strong>7Vs (+ Variability, Visualization)</strong>.</span>
+            </div>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 278" width="760" height="278" role="img" aria-label="The 5Vs of Big Data: Volume, Velocity, Variety (Structured/Semi-Structured/Unstructured share), Veracity, and Value" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="744" height="262" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Fig 2.1 &mdash; The Five Core Traits (5Vs) of Big Data &amp; Variety Breakdown</text>
+
+                <!-- Row of 5 cards -->
+                <rect x="20" y="46" width="134" height="118" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="87" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">1. VOLUME</text>
+                <text x="87" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">(Scale &amp; Size)</text>
+                <text x="87" y="106" text-anchor="middle" font-size="9.5" fill="#334155">TB &rarr; PB &rarr; EB &rarr; ZB</text>
+                <text x="87" y="124" text-anchor="middle" font-size="9" fill="#475569">Clickstreams, video,</text>
+                <text x="87" y="138" text-anchor="middle" font-size="9" fill="#475569">IoT telemetry archives</text>
+
+                <rect x="166" y="46" width="134" height="118" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+                <text x="233" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">2. VELOCITY</text>
+                <text x="233" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c2410c">(Ingress &amp; SLA)</text>
+                <text x="233" y="106" text-anchor="middle" font-size="9.5" fill="#334155">Batch &rarr; Real-Time</text>
+                <text x="233" y="124" text-anchor="middle" font-size="9" fill="#475569">Fraud alert &lt; 50 ms,</text>
+                <text x="233" y="138" text-anchor="middle" font-size="9" fill="#475569">UPI / stock ticks/sec</text>
+
+                <rect x="312" y="46" width="134" height="118" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.6"/>
+                <text x="379" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#4c1d95">3. VARIETY</text>
+                <text x="379" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6d28d9">(Data Shapes)</text>
+                <text x="379" y="106" text-anchor="middle" font-size="9.5" fill="#334155">Tables + JSON + Media</text>
+                <text x="379" y="124" text-anchor="middle" font-size="9" fill="#475569">Breaks rigid SQL</text>
+                <text x="379" y="138" text-anchor="middle" font-size="9" fill="#475569">fixed row/col schemas</text>
+
+                <rect x="458" y="46" width="134" height="118" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
+                <text x="525" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#7f1d1d">4. VERACITY</text>
+                <text x="525" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">(Trust &amp; Noise)</text>
+                <text x="525" y="106" text-anchor="middle" font-size="9.5" fill="#334155">Missing, skew, spam</text>
+                <text x="525" y="124" text-anchor="middle" font-size="9" fill="#475569">Needs cleaning, dedup</text>
+                <text x="525" y="138" text-anchor="middle" font-size="9" fill="#475569">&amp; lineage audits</text>
+
+                <rect x="604" y="46" width="136" height="118" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+                <text x="672" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">5. VALUE</text>
+                <text x="672" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">(Business ROI)</text>
+                <text x="672" y="106" text-anchor="middle" font-size="9.5" fill="#334155">Insights &rarr; Profit</text>
+                <text x="672" y="124" text-anchor="middle" font-size="9" fill="#475569">Avoids &ldquo;Data Swamp&rdquo;</text>
+                <text x="672" y="138" text-anchor="middle" font-size="9" fill="#475569">cost without payoff</text>
+
+                <!-- Bottom: Variety Bar -->
+                <text x="380" y="190" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Real-World Enterprise Data Breakdown (Why Variety Breaks SQL)</text>
+                <rect x="30" y="202" width="110" height="32" rx="4" fill="#1d4ed8"/>
+                <text x="85" y="222" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Structured ~15%</text>
+                <rect x="142" y="202" width="145" height="32" rx="4" fill="#7c3aed"/>
+                <text x="214" y="222" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Semi-Struct ~20%</text>
+                <rect x="289" y="202" width="441" height="32" rx="4" fill="#c2410c"/>
+                <text x="510" y="222" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">Unstructured ~65&ndash;80% (Text, Video, PDFs, Logs, Audio, Images)</text>
+                <text x="380" y="254" text-anchor="middle" font-size="9.5" fill="#475569">+ Extended 7Vs: 6. Variability (bursty spikes / shifting semantics) &bull; 7. Visualization (human-readable dashboards &amp; charts)</text>
+              </svg>
+              <div class="diagram-caption">Volume without Veracity or Value merely creates an expensive &ldquo;Data Swamp&rdquo;&mdash;all 5Vs work together as an engineering checklist.</div>
+            </div>
+
+            <h3>3. Unpacking All Traits (3Vs &rarr; 5Vs &rarr; 7Vs)</h3>
+            <ul>
+              <li><strong>Volume (Size):</strong> Total bytes accumulated. Driven by every click, image, and log being retained indefinitely rather than sampled or pruned. Scale spans Terabytes (<code>10<sup>12</sup> B</code>) to Petabytes (<code>10<sup>15</sup> B</code>) and Zettabytes (<code>10<sup>21</sup> B</code>).</li>
+              <li><strong>Velocity (Speed of Generation + Decision Latency):</strong> Captures two speeds&mdash;how fast rows arrive (<code>events/sec</code>) AND how fast a decision must fire back (fraud blocked in <code>&lt; 50 ms</code> before card payment settles, vs. next-morning batch sales reports).</li>
+              <li><strong>Variety (Format Diversity):</strong>
+                <ul>
+                  <li><em>Structured (~10&ndash;20%):</em> Fixed rows &amp; columns matching a rigid schema (SQL tables, bank ledgers, CSV).</li>
+                  <li><em>Semi-Structured (~15&ndash;25%):</em> Self-describing tags/key-values without strict tabular uniformity (JSON, XML, YAML, Apache Parquet, server logs).</li>
+                  <li><em>Unstructured (~65&ndash;80%):</em> No predefined schema&mdash;free prose, emails, WhatsApp audio, CCTV video streams, medical X-rays, tweets.</li>
+                </ul>
+              </li>
+              <li><strong>Veracity (Quality, Uncertainty &amp; Trust):</strong> Sensor jitter, bot traffic, null IDs, timezone mismatches, and duplicate retries. Without cleansing checks, petabyte-scale automation simply creates <strong>Garbage In, Garbage Out (GIGO)</strong> at blazing speed.</li>
+              <li><strong>Value (Actionable Utility):</strong> Storage costs money; Value justifies the cluster by cutting churn, flagging fraud, improving IR search rankings, or preventing machine failures.</li>
+              <li><strong>Extended Vs (Great 10M Add-Ons):</strong> <strong>Variability</strong> (erratic load surges like cricket finals or flash sales&mdash;<code>10&times;</code> normal traffic&mdash;plus shifting word meanings) and <strong>Visualization</strong> (turning billion-row aggregates into clear visual charts/KPIs).</li>
+            </ul>
+
+            <div class="formula">
+              <strong>Volume &amp; Replication Sizing Equations:</strong><br />
+              Ingestion Bandwidth (B/s) = Events_per_Sec &times; Avg_Event_Size (Bytes)<br />
+              Daily Raw Volume (B/day) = Ingestion Bandwidth (B/s) &times; 86,400 s/day<br />
+              Physical Cluster Storage = Raw Volume &times; Days &times; Replication_Factor (e.g., RF = 3 in HDFS)<br />
+              <strong>In Simple Words:</strong> Multiply rate by event size and 86,400 seconds per day, then multiply by your safety copy count (typically 3&times;) to know true hard-disk space needed!
+            </div>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E2.1 &mdash; Real-World Volume &amp; Bandwidth Sizing (Solved Numerical)</summary>
+              <div class="solved-problem"><strong>Given:</strong> A large e-commerce platform captures <code>25,000</code> user clickstream events every second, averaging <code>2 KB</code> (<code>2,000 B</code>) per JSON event. Calculate: (a) Ingestion bandwidth in <code>MB/s</code>, (b) Raw daily volume in <code>TB/day</code>, and (c) Total physical storage for <code>30 days</code> using HDFS <code>3&times;</code> replication in <code>PB</code>. (Use SI decimal units: <code>1 KB = 10<sup>3</sup> B</code>, <code>1 TB = 10<sup>12</sup> B</code>.)</div>
+              <div class="step">
+                <strong>Step 1 &mdash; Ingestion Bandwidth:</strong>
+                <span class="step-line"><code>25,000 events/s &times; 2,000 B/event = 50,000,000 B/s = <strong>50 MB/s</strong></code> (sustainable every second!).</span>
+                <span class="step-line"><strong>Step 2 &mdash; Daily Raw Volume:</strong></span>
+                <span class="step-line"><code>50 &times; 10<sup>6</sup> B/s &times; 86,400 s/day = 4,320,000 &times; 10<sup>6</sup> B = 4.32 &times; 10<sup>12</sup> B = <strong>4.32 TB/day</strong></code>.</span>
+                <span class="step-line"><strong>Step 3 &mdash; 30-Day Replicated Physical Footprint (RF = 3):</strong></span>
+                <span class="step-line"><code>4.32 TB/day &times; 30 days &times; 3 copies = <strong>388.8 TB = 0.3888 PB</strong></code> (~<code>388.8 TB</code> before compression!).</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: (a) 50 MB/s | (b) 4.32 TB/day | (c) 388.8 TB (0.3888 PB) physical storage</div>
+                <div>Verification: Using columnar Parquet + Snappy compression (~4:1) shrinks physical footprint from 388.8 TB to ~97.2 TB &check;</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 2: NEED & IMPORTANCE OF BIG DATA
+               ============================================================== -->
+          <article class="topic" id="part-2">
+            <div class="topic-title">
+              <span>Part 2: Need &amp; Importance of Big Data</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Need and importance</span>
+              </div>
+            </div>
+
+            <h3>1. Why Sampling &amp; Small Datasets Fail Modern Problems</h3>
+            <p>
+              For decades, statisticians studied 1,000-person polls to estimate 100 million people. Why do modern tech companies spend millions storing <em>every single event</em> instead of discarding 99% via random sampling?
+            </p>
+            <ul>
+              <li><strong>Catching Rare Tail Anomalies (0.01% Needles):</strong> Credit card fraud, zero-day cyber intrusions, or micro-crack turbine vibrations occur in &lt;0.1% of rows&mdash;small random samples erase the very signal you are hunting!</li>
+              <li><strong>N = All Hyper-Personalization:</strong> Netflix recommendations or e-commerce rankings require <em>per-user</em> history vectors, not national averages. Sampling deletes individual behavioral preferences.</li>
+              <li><strong>Data Hungry Machine Learning &amp; AI:</strong> Deep Neural Networks and LLMs show dramatic accuracy jumps when scaled across billions of diverse unstructured text, image, and click examples (*&ldquo;Unreasonable Effectiveness of Data&rdquo;*).</li>
+              <li><strong>360&deg; Unified Entity Resolution:</strong> Merging CRM sales, call-center voice transcripts, web browsing logs, and mobile app crashes exposes cross-channel churn triggers invisible inside isolated silos.</li>
+            </ul>
+
+            <h3>2. Importance Across Six High-Impact Domains</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Domain</th><th>Big Data Input Signals</th><th>Business Value &amp; Real Outcome</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Banking &amp; FinTech</strong></td><td>Real-time card swipes, UPI requests, IP/device telemetry, KYC PDFs</td><td>Blocks stolen-card fraud in <code>&lt; 30 ms</code>; builds real-time risk &amp; algorithmic execution engines</td></tr>
+                  <tr><td><strong>Healthcare &amp; Genomics</strong></td><td>DNA sequences (<code>~200 GB</code>/patient), wearable ECG streams, MRI/CT scans, EHR prose</td><td>Early sepsis/arrhythmia alerts, personalized oncology drugs, epidemic surge forecasting</td></tr>
+                  <tr><td><strong>E-Commerce &amp; Media</strong></td><td>Clickstreams, cart abandonment, search queries, watch-time seconds</td><td>1-to-1 product ranking (35%+ of Amazon/Netflix discovery), dynamic surge pricing</td></tr>
+                  <tr><td><strong>IoT &amp; Smart Manufacturing</strong></td><td>High-frequency temperature, acoustic &amp; vibration sensors on CNC machines &amp; turbines</td><td><strong>Predictive Maintenance:</strong> replaces parts days before failure instead of after catastrophic outage</td></tr>
+                  <tr><td><strong>Cybersecurity &amp; Cloud Ops</strong></td><td>Firewall NetFlow logs, DNS requests, auth traces across 10,000 servers</td><td>Instant DDoS spike mitigation, lateral-movement detection inside SIEM lakes</td></tr>
+                  <tr><td><strong>Search &amp; Information Retrieval</strong></td><td>Web crawls + user click/dwell feedback (connecting straight to Unit 1!)</td><td>Continuously re-ranks links, updates autocomplete tries, detects spam content farms</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E2.2 &mdash; Predictive Maintenance ROI Calculation (Quantifying &ldquo;Value&rdquo;)</summary>
+              <div class="solved-problem"><strong>Scenario:</strong> A manufacturing plant loses <code>USD 120,000</code> per unexpected motor breakdown (happening <code>10 times/year</code>). Deploying a Big Data IoT pipeline costs <code>USD 300,000</code> upfront + <code>USD 100,000/year</code> to run, and prevents <code>80%</code> of unplanned breakdowns via early vibration alerts. Compute Net Annual Savings and Payback Period.</div>
+              <div class="step">
+                <strong>Step 1 &mdash; Gross Loss Avoided:</strong> <code>10 failures &times; USD 120,000 = USD 1,200,000</code> baseline loss &rarr; preventing <code>80%</code> saves <code>0.80 &times; USD 1,200,000 = <strong>USD 960,000/yr</strong></code>.<br />
+                <strong>Step 2 &mdash; Net Recurring Annual Savings:</strong> <code>USD 960,000 &minus; USD 100,000/yr operating cost = <strong>USD 860,000/yr</strong></code>.<br />
+                <strong>Step 3 &mdash; Payback Period:</strong> <code>CapEx / Net Annual Savings = USD 300,000 / USD 860,000 &approx; 0.349 years = <strong>4.19 months</strong></code>!
+              </div>
+              <div class="final-ans">
+                <div>Answer: Net Savings = USD 860,000/yr | Infrastructure pays for itself in ~4.2 months!</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 3: CHALLENGES OF CONVENTIONAL SYSTEMS
+               ============================================================== -->
+          <article class="topic" id="part-3">
+            <div class="topic-title">
+              <span>Part 3: Challenges of Conventional Systems (Why RDBMS Fails Big Data)</span>
+              <div class="title-meta">
+                <span class="marks-note">Most Asked 10M Question</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">Super-Truck vs. Fleet of Vans Analogy</span>
+              Suppose your parcel company must deliver 10,000 boxes an hour. A <strong>Conventional System (Vertical Scaling / Scale-Up)</strong> tries to build one gigantic super-truck with a bigger engine and 64 wheels. Very quickly, buying a 10&times; bigger truck costs 50&times; more money, hits highway bridge limits, and a single flat tire stops ALL deliveries! <strong>Big Data Systems (Horizontal Scaling / Scale-Out)</strong> run 50 cheap, ordinary delivery vans in parallel&mdash;cheap to expand linearly, and if one van breaks, 49 keep moving seamlessly!
+            </div>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 232" width="760" height="232" role="img" aria-label="Conventional Vertical Scale-Up Ceiling vs Big Data Horizontal Scale-Out Commodity Cluster and Compute-to-Data Principle" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="744" height="216" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Fig 2.2 &mdash; Why Conventional Systems Hit Walls vs. Distributed Big Data Clusters</text>
+
+                <!-- Left: Vertical Scaling -->
+                <rect x="20" y="44" width="346" height="164" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
+                <text x="193" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7f1d1d">A. Conventional RDBMS (Vertical Scale-Up)</text>
+
+                <rect x="44" y="80" width="124" height="72" rx="7" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/>
+                <text x="106" y="102" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">1 Monolithic Box</text>
+                <text x="106" y="118" text-anchor="middle" font-size="9" fill="#475569">Expensive RAM/CPU</text>
+                <text x="106" y="132" text-anchor="middle" font-size="9" fill="#b91c1c">Single Point of Failure</text>
+                <text x="106" y="145" text-anchor="middle" font-size="9" fill="#475569">150 MB/s I/O Limit</text>
+
+                <rect x="196" y="80" width="150" height="72" rx="7" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/>
+                <text x="271" y="102" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7f1d1d">Move Data to Code</text>
+                <text x="271" y="118" text-anchor="middle" font-size="9" fill="#475569">Pull 100 TB over LAN</text>
+                <text x="271" y="132" text-anchor="middle" font-size="9" fill="#475569">&rarr; Network Saturation</text>
+                <text x="271" y="145" text-anchor="middle" font-size="9" fill="#7f1d1d">Schema-on-Write Lock</text>
+
+                <text x="193" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">Hardware Ceiling + Non-Linear Enterprise Cost</text>
+
+                <!-- Right: Horizontal Scaling -->
+                <rect x="386" y="44" width="354" height="164" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+                <text x="563" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">B. Big Data Cluster (Horizontal Scale-Out)</text>
+
+                <rect x="404" y="80" width="98" height="72" rx="6" fill="#ffffff" stroke="#047857" stroke-width="1.4"/>
+                <text x="453" y="102" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">Node 1</text>
+                <text x="453" y="118" text-anchor="middle" font-size="9" fill="#065f46">Chunk A + B</text>
+                <text x="453" y="134" text-anchor="middle" font-size="8.5" fill="#475569">Local CPU runs here!</text>
+
+                <rect x="514" y="80" width="98" height="72" rx="6" fill="#ffffff" stroke="#047857" stroke-width="1.4"/>
+                <text x="563" y="102" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">Node 2</text>
+                <text x="563" y="118" text-anchor="middle" font-size="9" fill="#065f46">Chunk C + A</text>
+                <text x="563" y="134" text-anchor="middle" font-size="8.5" fill="#475569">Local CPU runs here!</text>
+
+                <rect x="624" y="80" width="98" height="72" rx="6" fill="#ffffff" stroke="#047857" stroke-width="1.4"/>
+                <text x="673" y="102" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">Node N</text>
+                <text x="673" y="118" text-anchor="middle" font-size="9" fill="#065f46">Chunk B + C</text>
+                <text x="673" y="134" text-anchor="middle" font-size="8.5" fill="#475569">Auto-Rebalanced RF=3</text>
+
+                <text x="563" y="176" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">Data Locality: Move Compute (KB) &rarr; Data (PB)!</text>
+                <text x="563" y="192" text-anchor="middle" font-size="9.5" fill="#334155">Schema-on-Read &bull; Fault Tolerant &bull; Linear Commodity Scaling</text>
+              </svg>
+              <div class="diagram-caption">Moving tiny compiled code (kilobytes) to 1,000 storage nodes avoids shipping petabytes across network switches.</div>
+            </div>
+
+            <h3>2. Eight Specific Technical Challenges of Conventional Systems</h3>
+            <ol>
+              <li><strong>Vertical Scaling Wall &amp; Non-Linear Cost:</strong> Single-machine CPU clock speed plateaued (~3&ndash;5 GHz due to thermal/power limits), while upgrading from 16-core/64 GB RAM enterprise servers to 256-core/4 TB boxes explodes cost exponentially and still stops at one motherboard ceiling.</li>
+              <li><strong>Storage I/O &amp; Disk Bandwidth Bottleneck:</strong> Rotational HDD capacity grew 100&times; faster than seek/read throughput! While disks hold 20 TB+, sustained sequential read speed sits around <code>100&ndash;200 MB/s</code>&mdash;taking days to scan one large disk unless 100+ disks read shards simultaneously.</li>
+              <li><strong>Network Bottleneck (Moving Data to Compute):</strong> Traditional ETL pulls raw tables across 1/10 Gbps network switches to one centralized compute server, saturating links before processing even begins.</li>
+              <li><strong>Rigid Schema-on-Write Penalty:</strong> Relational DBMS demands predefined strict columns (<code>CREATE TABLE</code>) and checks every constraint <em>before</em> saving. Messy JSON logs with fluctuating attributes or unexpected fields get rejected outright, and running <code>ALTER TABLE</code> locks multi-terabyte tables.</li>
+              <li><strong>ACID &amp; Distributed Join Lock Contention:</strong> Guaranteeing strict ACID across distributed nodes requires blocking protocols (like Two-Phase Commit, <code>2PC</code>) that slash write throughput and availability whenever network latency spikes (see Brewer&rsquo;s <strong>CAP Theorem</strong>).</li>
+              <li><strong>Inability to Index Unstructured Multimedia &amp; Graphs:</strong> RDBMS B+ Trees excel at range queries on numbers/dates (<code>WHERE price &gt; 500</code>), NOT full-text relevance ranking, images, MP4 streams, or billion-edge social graphs.</li>
+              <li><strong>Single Point of Failure (SPOF) &amp; Costly Proprietary Hardware:</strong> Monolithic enterprise SAN/RDBMS servers lack built-in multi-rack self-healing replication across cheap commodity hardware and carry prohibitive per-core/per-TB licensing fees.</li>
+              <li><strong>Isolated Departmental Silos:</strong> Separate ERP, CRM, and log servers prevent cross-system joins without brittle, manual midnight CSV dumps.</li>
+            </ol>
+
+            <h3>3. Conventional RDBMS vs. Distributed Big Data Architecture Comparison</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Dimension</th><th>Conventional Systems (RDBMS)</th><th>Big Data Systems (Hadoop / Spark / NoSQL)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Scaling Strategy</strong></td><td><strong>Vertical (Scale-Up):</strong> bigger CPU/RAM box</td><td><strong>Horizontal (Scale-Out):</strong> add commodity nodes</td></tr>
+                  <tr><td><strong>Data Schema Timing</strong></td><td><strong>Schema-on-Write</strong> (enforced before ingest)</td><td><strong>Schema-on-Read</strong> (stored raw, parsed at query time)</td></tr>
+                  <tr><td><strong>Data Varieties</strong></td><td>Mainly Structured (GBs to low TBs)</td><td>Structured, Semi-Structured &amp; Unstructured (TBs to PBs)</td></tr>
+                  <tr><td><strong>Execution Locality</strong></td><td>Move Data &rarr; Compute node</td><td><strong>Data Locality:</strong> Move Code &rarr; Data blocks</td></tr>
+                  <tr><td><strong>Consistency Model</strong></td><td>Strict <strong>ACID</strong> (Atomicity, Consistency, Isolation, Durability)</td><td>Typically <strong>BASE</strong> / Tunable Eventual Consistency</td></tr>
+                  <tr><td><strong>Hardware &amp; Cost</strong></td><td>High-end proprietary SAN servers (Very High Cost/TB)</td><td>Commodity x86 Linux nodes + open-source (Low Cost/TB)</td></tr>
+                  <tr><td><strong>Fault Tolerance</strong></td><td>Expensive RAID / Active-Passive hardware</td><td>Software-level multi-rack block replication (RF = 3)</td></tr>
+                  <tr><td><strong>Best Workload</strong></td><td>OLTP transactions (banking ledgers, inventory orders)</td><td>OLAP petabyte scans, ML training, real-time logs</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E2.3 &mdash; Quantifying the Disk Scan Wall (1 Node vs. 100 Nodes)</summary>
+              <div class="solved-problem"><strong>Given:</strong> You must scan a <code>120 TB</code> raw sensor archive. A conventional single disk sustains <code>150 MB/s</code> sequential read throughput. Contrast total scan time on <strong>(a) 1 conventional node</strong> vs. <strong>(b) 100 Big Data cluster nodes reading partitioned chunks in parallel</strong> (using SI units: <code>1 TB = 10<sup>6</sup> MB</code>).</div>
+              <div class="step">
+                <strong>Part (a) &mdash; Conventional Single-Disk Sequential Scan:</strong>
+                <span class="step-line">&bull; <code>Total Data = 120 TB = 120,000,000 MB</code></span>
+                <span class="step-line">&bull; <code>Time = 120,000,000 MB / 150 MB/s = 800,000 seconds</code></span>
+                <span class="step-line">&bull; Convert to hours &amp; days: <code>800,000 / 3,600 = <strong>222.22 hours</strong> = <strong>9.26 days</strong></code>!</span>
+                <span class="step-line"><strong>Part (b) &mdash; 100-Node Distributed Parallel Scan (1.2 TB per node):</strong></span>
+                <span class="step-line">&bull; <code>Time = 800,000 s / 100 = 8,000 seconds = <strong>2.22 hours</strong></code> (<strong>100&times; speedup</strong> using identical cheap disks!).</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Single server = 222.22 hrs (~9.26 days) vs. 100-node cluster = 2.22 hrs</div>
+                <div>Exam Takeaway: Horizontal parallelism solves the mechanical disk throughput wall that faster single-node CPUs cannot fix!</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 4: DRIVERS OF BIG DATA
+               ============================================================== -->
+          <article class="topic" id="part-4">
+            <div class="topic-title">
+              <span>Part 4: Drivers of Big Data (Why Did Big Data Happen Now?)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Drivers of Big Data</span>
+              </div>
+            </div>
+
+            <div class="callout trap-box">
+              <span class="callout-head">Exam Distinction: &ldquo;Need&rdquo; vs. &ldquo;Drivers&rdquo;</span>
+              Students lose marks by writing identical points for both headings! Remember cleanly: <strong>Need &amp; Importance</strong> = <em>why organizations want insights</em> (fraud defense, personalization, ROI). <strong>Drivers</strong> = <em>what external technological, economic &amp; social forces made massive data generation + cheap distributed storage suddenly possible</em>!
+            </div>
+
+            <h3>Six Primary Drivers Behind the Big Data Explosion</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Driver Category</th><th>Concrete Catalyst &amp; Trend</th><th>How It Fuelled Big Data</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. IoT, Edge Sensors &amp; Smartphones</strong></td><td>Billions of smartwatches, connected cars, smart meters, RFID tags &amp; mobile GPS devices online 24/7</td><td>Machine-generated sensor data now vastly dwarfs human-typed text in both volume and velocity</td></tr>
+                  <tr><td><strong>2. Social Media &amp; Digital Commerce</strong></td><td>YouTube/Instagram Reels, UPI digital payments, micro-blogging, automated click-event tracking</td><td>Exploded unstructured multimedia &amp; semi-structured behavioral logs every millisecond</td></tr>
+                  <tr><td><strong>3. Collapse in Storage &amp; RAM Costs</strong></td><td>Hard disk cost plunged from <code>USD 10,000+/GB</code> (1990s) to <code>&lt; USD 0.02/GB</code>; NVMe &amp; DDR RAM prices plummeted</td><td>Organizations switched from &ldquo;delete raw logs weekly&rdquo; to &ldquo;keep everything in a Data Lake forever&rdquo;</td></tr>
+                  <tr><td><strong>4. Cloud Computing &amp; Virtualization</strong></td><td>AWS S3, GCP, Azure provide instant elastic storage &amp; pay-per-hour compute clusters</td><td>Removed million-dollar CapEx barriers; even startups spin up 500-node analytics jobs in minutes</td></tr>
+                  <tr><td><strong>5. Open-Source Distributed Stack</strong></td><td>Google GFS (2003) &amp; MapReduce (2004) papers inspired <strong>Apache Hadoop, Spark, Kafka, Hive &amp; NoSQL</strong></td><td>Freed teams from expensive proprietary database licenses with community-tested fault tolerance</td></tr>
+                  <tr><td><strong>6. AI, Deep Learning &amp; Vector Search</strong></td><td>Neural networks, computer vision &amp; Transformer/RAG pipelines demand huge diverse datasets</td><td>Created direct engineering demand to retain, label, embed, and pipe petabytes into models</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 5: INTRODUCTION TO DATA PIPELINES
+               ============================================================== -->
+          <article class="topic" id="part-5">
+            <div class="topic-title">
+              <span>Part 5: Introduction to Data Pipelines (Architecture, ETL vs. ELT, Batch vs. Stream)</span>
+              <div class="title-meta">
+                <span class="marks-note">Syllabus: Intro to Data Pipelines</span>
+              </div>
+            </div>
+
+            <h3>1. In Plain Words</h3>
+            <div class="callout simple-box">
+              <span class="callout-head">City Water Supply Utility Analogy</span>
+              You never drink straight from a muddy river. Instead, engineers build a pipeline: <strong>Intake Pumps (Sources &amp; Ingestion)</strong> draw river water &rarr; <strong>Settling Tanks (Raw Staging / Bronze)</strong> hold it &rarr; <strong>Filtration &amp; Chlorination (Transformation / Cleaning)</strong> remove impurities &rarr; <strong>Pressurized Reservoirs (Warehouse / Serving Layer)</strong> deliver safe water to every home tap, monitored continuously by pressure gauges (<strong>Orchestration &amp; Data Quality Alerts</strong>). A <strong>Data Pipeline</strong> does the exact same automated plumbing for raw organizational data!
+            </div>
+
+            <h3>2. Formal Definition &amp; Six Core Pipeline Stages</h3>
+            <div class="callout def-box">
+              <span class="callout-head">Exam-Ready Definition</span>
+              <span class="step-line">&bull; <strong>Data Pipeline:</strong> An automated, fault-tolerant, orchestrated sequence of software steps that reliably moves, validates, transforms, enriches, and delivers data from one or more source systems into target analytics, storage, or ML destinations on a defined schedule or continuous stream.</span>
+              <span class="step-line">&bull; <strong>Idempotency (Crucial Reliability Property):</strong> Re-running the same pipeline stage on the same partition/date after a crash produces the <strong>exact same output state without creating duplicate records</strong>!</span>
+            </div>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 264" width="760" height="264" role="img" aria-label="End-to-End Modern Data Pipeline Architecture: Sources, Ingestion, Medallion Bronze Silver Gold Storage and Processing, Serving, and Orchestration Layer" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="8" width="744" height="248" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Fig 2.3 &mdash; End-to-End Data Pipeline Architecture (Medallion Flow)</text>
+
+                <!-- 1. Sources -->
+                <rect x="20" y="54" width="114" height="122" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+                <text x="77" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7f1d1d">1. SOURCES</text>
+                <text x="77" y="96" text-anchor="middle" font-size="9" fill="#334155">&bull; RDBMS (SQL/CDC)</text>
+                <text x="77" y="114" text-anchor="middle" font-size="9" fill="#334155">&bull; App Logs / JSON</text>
+                <text x="77" y="132" text-anchor="middle" font-size="9" fill="#334155">&bull; IoT MQTT Streams</text>
+                <text x="77" y="150" text-anchor="middle" font-size="9" fill="#334155">&bull; REST / SaaS APIs</text>
+
+                <path d="M134 115 L154 115" stroke="#334155" stroke-width="2"/>
+                <polygon points="154,110 162,115 154,120" fill="#334155"/>
+
+                <!-- 2. Ingestion -->
+                <rect x="162" y="54" width="116" height="122" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+                <text x="220" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9a3412">2. INGESTION</text>
+                <text x="220" y="96" text-anchor="middle" font-size="9" font-weight="700" fill="#c2410c">Batch / Stream</text>
+                <text x="220" y="116" text-anchor="middle" font-size="9" fill="#334155">Kafka &bull; Flume</text>
+                <text x="220" y="134" text-anchor="middle" font-size="9" fill="#334155">Sqoop &bull; NiFi</text>
+                <text x="220" y="152" text-anchor="middle" font-size="8.5" fill="#475569">(Schema Check)</text>
+
+                <path d="M278 115 L298 115" stroke="#334155" stroke-width="2"/>
+                <polygon points="298,110 306,115 298,120" fill="#334155"/>
+
+                <!-- 3 & 4. Medallion Storage & Processing -->
+                <rect x="306" y="48" width="276" height="134" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="444" y="67" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">3&ndash;4. STORAGE &amp; TRANSFORM (Bronze &rarr; Gold)</text>
+
+                <rect x="318" y="80" width="76" height="86" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.3"/>
+                <text x="356" y="100" text-anchor="middle" font-size="9.5" font-weight="800" fill="#78350f">Bronze</text>
+                <text x="356" y="116" text-anchor="middle" font-size="8.5" fill="#334155">Raw Lake</text>
+                <text x="356" y="130" text-anchor="middle" font-size="8.5" fill="#334155">(HDFS / S3)</text>
+                <text x="356" y="144" text-anchor="middle" font-size="8" fill="#64748b">Immutable</text>
+
+                <path d="M394 123 L405 123" stroke="#1d4ed8" stroke-width="1.6"/>
+
+                <rect x="406" y="80" width="76" height="86" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.3"/>
+                <text x="444" y="100" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">Silver</text>
+                <text x="444" y="116" text-anchor="middle" font-size="8.5" fill="#334155">Cleaned</text>
+                <text x="444" y="130" text-anchor="middle" font-size="8.5" fill="#334155">Dedup + Null</text>
+                <text x="444" y="144" text-anchor="middle" font-size="8" fill="#64748b">Quarantine</text>
+
+                <path d="M482 123 L493 123" stroke="#1d4ed8" stroke-width="1.6"/>
+
+                <rect x="494" y="80" width="76" height="86" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4"/>
+                <text x="532" y="100" text-anchor="middle" font-size="9.5" font-weight="800" fill="#713f12">Gold</text>
+                <text x="532" y="116" text-anchor="middle" font-size="8.5" fill="#334155">KPI Marts</text>
+                <text x="532" y="130" text-anchor="middle" font-size="8.5" fill="#334155">Parquet Agg</text>
+                <text x="532" y="144" text-anchor="middle" font-size="8" fill="#64748b">BI / ML Ready</text>
+
+                <path d="M582 115 L602 115" stroke="#334155" stroke-width="2"/>
+                <polygon points="602,110 610,115 602,120" fill="#334155"/>
+
+                <!-- 5. Serving -->
+                <rect x="610" y="54" width="130" height="122" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+                <text x="675" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">5. SERVING SINK</text>
+                <text x="675" y="96" text-anchor="middle" font-size="9" fill="#334155">&bull; BI Dashboards</text>
+                <text x="675" y="114" text-anchor="middle" font-size="9" fill="#334155">&bull; Search / IR Index</text>
+                <text x="675" y="132" text-anchor="middle" font-size="9" fill="#334155">&bull; ML Feature Store</text>
+                <text x="675" y="150" text-anchor="middle" font-size="9" fill="#334155">&bull; Real-Time Alerts</text>
+
+                <!-- 6. Bottom Orchestration Bar -->
+                <rect x="20" y="196" width="720" height="44" rx="8" fill="#0f172a" stroke="#6d28d9" stroke-width="1.8"/>
+                <text x="380" y="216" text-anchor="middle" font-size="11" font-weight="800" fill="#c4b5fd">6. ORCHESTRATION, QUALITY &amp; OBSERVABILITY LAYER (Airflow DAGs &bull; Retries &bull; Lineage &bull; SLA Alerts)</text>
+                <text x="380" y="232" text-anchor="middle" font-size="9.5" fill="#e2e8f0">Enforces Idempotency, Dead-Letter Queues (Quarantine Bad Records), Backpressure &amp; Schema Evolution Checks</text>
+              </svg>
+              <div class="diagram-caption">Medallion stages protect downstream dashboards from dirty ingest logs: never serve directly from unvalidated Bronze raw storage!</div>
+            </div>
+
+            <h3>3. Pipeline Paradigms: ETL vs. ELT &amp; Batch vs. Streaming</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Criterion</th><th>ETL (Extract &rarr; Transform &rarr; Load)</th><th>ELT (Extract &rarr; Load &rarr; Transform)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Where Transform Runs</strong></td><td>On an intermediate ETL server <em>before</em> writing to Warehouse</td><td>Directly inside the scalable Cloud Warehouse / Data Lake</td></tr>
+                  <tr><td><strong>Schema Timing</strong></td><td><strong>Schema-on-Write</strong> (only pre-modeled columns land)</td><td><strong>Schema-on-Read</strong> (raw unmodified Bronze copy preserved!)</td></tr>
+                  <tr><td><strong>Data Retention / Rework</strong></td><td>Dropped fields are lost forever if requirements change</td><td>Re-run new SQL/Spark transforms anytime over raw Bronze archive</td></tr>
+                  <tr><td><strong>Best Fit</strong></td><td>Strict PII compliance masking before load, legacy smaller SQL sets</td><td>Modern Petabyte Big Data Lakes, flexible ad-hoc exploration</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Criterion</th><th>Batch Data Pipeline</th><th>Streaming Data Pipeline</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Trigger &amp; Cadence</strong></td><td>Scheduled intervals (hourly, midnight daily cron/DAG)</td><td>Continuous, unbounded event-by-event processing (24/7)</td></tr>
+                  <tr><td><strong>Latency</strong></td><td>Minutes to hours</td><td>Milliseconds to few seconds</td></tr>
+                  <tr><td><strong>Typical Tools</strong></td><td>Apache Sqoop, MapReduce, Spark Batch, Airflow</td><td>Apache Kafka, Flume, Spark Structured Streaming, Flink</td></tr>
+                  <tr><td><strong>Use Cases</strong></td><td>Monthly invoices, historical ML model retraining, payroll</td><td>Fraud card decline, Uber surge pricing, live DDoS alerts</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="formula">
+              <strong>Pipeline Batch Window SLA Check:</strong><br />
+              Raw Processing Time (s) = Data_Volume (GB) / Effective_Cluster_Throughput (GB/s)<br />
+              Real Execution Time (s) = Raw Processing Time &times; (1 + Skew_Overhead_Fraction)<br />
+              SLA Condition: Real Execution Time &le; Allowed Batch Window (e.g., 4 hours = 14,400 s)<br />
+              <strong>In Simple Words:</strong> Real clusters rarely run at 100% theoretical disk speed because network shuffles and skewed partitions slow down straggler tasks&mdash;always add overhead slack (15&ndash;25%) when validating batch SLAs!
+            </div>
+
+            <details open class="solved-box">
+              <summary class="solved-head">E2.4 &mdash; Batch Pipeline Window SLA Check (Solved Numerical)</summary>
+              <div class="solved-problem"><strong>Given:</strong> A nightly batch ETL pipeline must ingest and transform <code>18 TB</code> (<code>18,000 GB</code>) of retail clickstream data within a strict <code>4-hour</code> (<code>14,400 s</code>) maintenance window. The cluster delivers a sustained pipeline throughput of <code>1.5 GB/s</code>, but experiences a <code>20%</code> runtime overhead due to shuffle skew and schema checks. Does the cluster meet the 4-hour SLA?</div>
+              <div class="step">
+                <strong>Step 1 &mdash; Ideal (Zero-Overhead) Transfer/Compute Time:</strong>
+                <span class="step-line"><code>Raw Time = 18,000 GB / 1.5 GB/s = 12,000 seconds</code> (<code>3 hours 20 minutes = 3.33 hrs</code>).</span>
+                <span class="step-line"><strong>Step 2 &mdash; Apply 20% Cluster Overhead Factor:</strong></span>
+                <span class="step-line"><code>Effective Runtime = 12,000 s &times; (1 + 0.20) = 12,000 &times; 1.20 = <strong>14,400 seconds</strong></code>.</span>
+                <span class="step-line"><strong>Step 3 &mdash; Compare Against SLA Window:</strong></span>
+                <span class="step-line"><code>14,400 s / 3,600 s/hr = <strong>4.00 hours</strong></code> &le; <code>4.00-hour window</code> (hits the SLA boundary with zero safety margin!).</span>
+              </div>
+              <div class="final-ans">
+                <div>Answer: Effective Runtime = 14,400 s (4.00 hrs) &mdash; Barely meets the 4-hour SLA with ZERO buffer!</div>
+                <div>Production Recommendation: Add 25% extra worker nodes or compact raw JSON into Parquet so a sudden Diwali traffic spike doesn&rsquo;t breach morning dashboards!</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- ==============================================================
+               PART 6: VERIFIED PYTHON PIPELINE + UNIT 2 CHEAT SHEET
+               ============================================================== -->
+          <article class="topic" id="part-6">
+            <div class="topic-title">
+              <span>Part 6: Verified Python Schema-on-Read Pipeline &amp; Unit 2 Cheat Sheet</span>
+              <div class="title-meta">
+                <span class="marks-note">Verified Executable Code</span>
+              </div>
+            </div>
+
+            <div class="code-wrap">
+              <div class="code-head">
+                <span>irbd_u2_pipeline.py &mdash; Bronze &rarr; Silver Validation, Quarantine &amp; Idempotent Dedup</span>
+                <button type="button" class="btn" data-copy-code="pyPipelineCode" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Python Code</button>
+              </div>
+              <pre id="pyPipelineCode">import json, hashlib
+
+raw_events = [
+    '{"user_id": "U101", "event": "click", "amount": 499.0}',
+    '{"user_id": "U101", "event": "click", "amount": 499.0}',   # duplicate!
+    'CORRUPT_PACKET_###_NO_JSON',                                 # malformed!
+    '{"user_id": null, "event": "purchase", "amount": 1200.0}',   # missing ID (veracity)!
+    '{"user_id": "U204", "event": "purchase", "amount": -50.0}',  # invalid negative price!
+    '{"user_id": "U204", "event": "purchase", "amount": 1500.0}'
+]
+
+seen_hashes = set()
+silver_clean, quarantine = [], []
+
+for idx, raw in enumerate(raw_events, 1):
+    try:
+        rec = json.loads(raw)
+        if not rec.get("user_id") or float(rec.get("amount", 0)) &lt; 0:
+            raise ValueError("Veracity check failed: missing user_id or negative amount")
+        sig = hashlib.md5(json.dumps(rec, sort_keys=True).encode()).hexdigest()
+        if sig in seen_hashes:
+            raise ValueError("Duplicate event suppressed (Idempotent dedup)")
+        seen_hashes.add(sig)
+        silver_clean.append(rec)
+    except Exception as err:
+        quarantine.append({"row": idx, "reason": str(err)})
+
+print("Silver Clean Rows:", len(silver_clean), silver_clean)
+print("Quarantined/Dropped:", len(quarantine), quarantine)
+# Verified Output:
+# Silver Clean Rows: 2 [{'user_id': 'U101', 'event': 'click', 'amount': 499.0}, ...]
+# Quarantined/Dropped: 4 [{'row': 2, 'reason': 'Duplicate event suppressed...'}, ...]</pre>
+            </div>
+
+            <h3>Rapid-Fire Unit 2 Cheat Sheet</h3>
+            <div class="cheat-grid">
+              <div class="cheat-card">
+                <h4>1. The 5Vs + Extended Vs</h4>
+                <p><strong>Volume</strong> (TB&ndash;ZB scale), <strong>Velocity</strong> (rate &amp; SLA), <strong>Variety</strong> (Structured ~15%, Semi ~20%, Unstructured ~65&ndash;80%), <strong>Veracity</strong> (noise/trust), <strong>Value</strong> (ROI).<br />+ <strong>Variability</strong> (traffic spikes) &amp; <strong>Visualization</strong>.</p>
+              </div>
+              <div class="cheat-card">
+                <h4>2. Need &amp; Importance</h4>
+                <p>Sampling misses 0.01% fraud/anomalies; N=All builds 1-to-1 personalization; deep ML needs billions of raw examples; Predictive Maintenance saves unplanned downtime.</p>
+              </div>
+              <div class="cheat-card">
+                <h4>3. Conventional System Limits</h4>
+                <p>Vertical Scale-Up ceiling &amp; cost, single-disk sequential I/O wall (~150 MB/s), moving data over network, Schema-on-Write locks, 2PC/ACID stalls, SPOF, silos.</p>
+              </div>
+              <div class="cheat-card">
+                <h4>4. Six Big Data Drivers</h4>
+                <p>1) IoT/Edge &amp; mobiles, 2) Social/UPI digitization, 3) Falling cost-per-TB hardware prices, 4) Elastic Cloud, 5) Open-source (Hadoop/Spark/Kafka), 6) AI/DL demand.</p>
+              </div>
+              <div class="cheat-card">
+                <h4>5. Data Pipelines &amp; ETL vs. ELT</h4>
+                <p><strong>6 Stages:</strong> Sources &rarr; Ingest &rarr; Staging &rarr; Transform &rarr; Serve &rarr; Orchestrate.<br /><strong>ETL:</strong> Schema-on-Write.<br /><strong>ELT:</strong> Load raw Bronze Lake first (Schema-on-Read) + Silver clean + Gold KPIs.</p>
+              </div>
+              <div class="cheat-card">
+                <h4>6. Key Sizing Formulas</h4>
+                <p><code>BW = Rate &times; EventSize</code><br /><code>Daily = BW &times; 86,400 s</code><br /><code>Physical = Raw &times; Days &times; RF</code><br /><code>Scan Time = Data / (Nodes &times; DiskSpeed)</code></p>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 7: GUIDED PRACTICE PROBLEMS
+               ============================================================== -->
+          <article class="topic" id="part-7">
+            <div class="topic-title">
+              <span>Part 7: Guided Practice Problems (Solve Before Revealing!)</span>
+              <div class="title-meta">
+                <span class="marks-note">5 Step-by-Step Drills</span>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P1 (IoT Ingestion &amp; Storage Sizing):</strong> A smart factory tracks <code>50,000</code> IoT temperature sensors, each emitting a <code>500-Byte</code> packet every <code>10 seconds</code>. Calculate: (a) daily raw volume in <code>GB/day</code> (SI: <code>1 GB = 10<sup>9</sup> B</code>) and (b) 10-day physical storage in <code>TB</code> with <code>3&times;</code> HDFS replication.</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p1-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p1-ans">
+                &bull; Per-second byte rate = <code>(50,000 &times; 500) / 10 = 2,500,000 B/s = 2.5 MB/s</code>.<br />
+                &bull; Daily raw volume = <code>2,500,000 B/s &times; 86,400 s = 216,000,000,000 B = <strong>216 GB/day</strong></code> (<code>0.216 TB/day</code>).<br />
+                &bull; 10-day replicated storage (RF = 3) = <code>0.216 TB/day &times; 10 days &times; 3 = <strong>6.48 TB</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P2 (Disk Wall vs. 50-Node Cluster):</strong> A legacy server reads sequentially at <code>100 MB/s</code> across a <code>90 TB</code> log store. How many <strong>hours</strong> does 1 machine take, vs. how many <strong>minutes</strong> when distributed evenly across <code>50</code> parallel commodity nodes?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p2-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p2-ans">
+                &bull; Single server: <code>(90 &times; 10<sup>6</sup> MB) / 100 MB/s = 900,000 s = 900,000 / 3,600 = <strong>250 hours</strong></code> (~10.4 days!).<br />
+                &bull; 50 parallel nodes: <code>250 hours / 50 = 5 hours = <strong>300 minutes</strong></code>.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P3 (Architecture Selection &mdash; RDBMS vs. Big Data):</strong> Should an online bank store real-time checking-account balance transfers inside an ACID RDBMS or an eventually-consistent Hadoop lake? Where do the app&rsquo;s 10 billion click/mouse-hover analytics events belong instead?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p3-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p3-ans">
+                &bull; <strong>Money Transfers:</strong> Keep inside an <strong>ACID RDBMS</strong> (small structured rows requiring strict locking/serializability so no double-spend occurs).<br />
+                &bull; <strong>10 Billion Click Events:</strong> Route via <strong>Streaming Pipeline (Kafka) into a Big Data Lake (HDFS/Parquet/Spark)</strong> where Schema-on-Read and horizontal scale-out cost pennies per GB!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P4 (Schema-on-Read vs. ETL Failure Recovery):</strong> An analytics team ran ETL dropping the <code>device_os_version</code> field from incoming JSON events before loading SQL. Three months later, management asks for a bug breakdown by iOS version across the past quarter. Why did ETL hurt them, and how does ELT prevent this?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p4-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p4-ans">
+                Under <strong>ETL</strong>, fields stripped prior to load are permanently deleted&mdash;historical recovery is impossible. Under <strong>ELT (Bronze &rarr; Silver &rarr; Gold)</strong>, unmodified raw JSON lands inside immutable Bronze Lake storage first (Schema-on-Read), so engineers simply deploy updated transform SQL to parse <code>device_os_version</code> back out over historical quarters cleanly!
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <p><strong>P5 (Minimum Batch Throughput Sizing):</strong> A nightly data pipeline has strictly <code>2.5 hours</code> (<code>9,000 s</code>) to process <code>36 TB</code> (<code>36,000 GB</code>) of financial logs (ignoring extra overhead). What minimum sustained cluster throughput in <code>GB/s</code> is required?</p>
+              <button class="btn practice-btn" type="button" data-reveal-target="p5-ans">Reveal Answer</button>
+              <div class="practice-ans" id="p5-ans">
+                <code>Throughput = Volume / Window = 36,000 GB / 9,000 s = <strong>4 GB/s</strong></code> sustained end-to-end across disks, network shuffle, and compute!
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
+               PART 8: 10-MARK UNIVERSITY EXAM QUESTION BANK
+               ============================================================== -->
+          <article class="topic" id="part-8">
+            <div class="topic-title">
+              <span>Part 8: 10-Mark University Exam Question Bank (Structured Scaffolds)</span>
+              <div class="title-meta">
+                <span class="marks-note">14 Model Scaffolds</span>
+              </div>
+            </div>
+
+            <details class="scaffold-card"><summary>Q1 (10M): Define Big Data. Explain the 5Vs (plus Extended 7Vs) of Big Data with concrete real-world examples and Variety breakdown.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Teacup vs firehose intuition + formal definition (2M); Draw <strong>Fig 2.1 5Vs Hub &amp; Variety Share Bar</strong> (2M); Explain Volume, Velocity, Variety (Structured/Semi/Unstructured percentages), Veracity (GIGO/Data Swamp), Value + Variability &amp; Visualization (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q2 (10M &mdash; Numerical): Size the daily bandwidth (MB/s), raw TB/day, and 30-day 3x-replicated PB footprint for a 25,000 events/sec clickstream.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> State SI units explicitly (1M), derive <code>50 MB/s</code> bandwidth (2M), multiply by <code>86,400 s/day &rarr; 4.32 TB/day</code> (3M), multiply <code>&times; 30 &times; 3 &rarr; 388.8 TB = 0.3888 PB</code> + Parquet compression insight (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q3 (10M): Explain the Need and Importance of Big Data. Why are traditional statistical samples no longer sufficient?</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Four analytical limitations of small samples: 0.01% rare anomaly loss, N=All personalization, Deep Learning data appetite, 360&deg; cross-silo joins (4M); Structured 6-domain impact table (FinTech, Healthcare, Retail/Media, Predictive IoT, Cybersecurity, IR Search) + ROI example <code>E2.2</code> (6M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q4 (10M): Explain all major Challenges of Conventional Systems (RDBMS) when dealing with Big Data workloads.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Vertical vs Horizontal scaling analogy + <strong>Fig 2.2 Diagram</strong> (3M); Detail all 8 challenges: CPU/Motherboard ceiling, sequential disk I/O limit (~150 MB/s), moving data vs compute network bottleneck, Schema-on-Write lock, 2PC/CAP contention, unstructured blindness, SPOF, licensing cost (5M); Cite numerical <code>E2.3</code> (9.26 days vs 2.22 hrs) (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q5 (10M): Contrast Conventional RDBMS vs. Distributed Big Data Architectures across scaling, schema timing, locality, consistency, and fault tolerance.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Core architectural philosophy shifts (Move Compute to Data + Scale-Out + Schema-on-Read) (3M); Full 8-row comparison table from Part 3 (5M); Summary decision matrix mapping OLTP vs OLAP/Lakes (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q6 (10M): What are the primary Drivers of Big Data? Clearly distinguish Need vs. Drivers with technological examples.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Crisp boundary contrast (&ldquo;Why business wants it&rdquo; vs &ldquo;What technological/economic forces triggered it&rdquo;) (2M); All 6 drivers unpacked cleanly: IoT/Smartphones, Social/UPI multimedia, Storage cost/TB crash, Elastic Cloud, Open-Source Distributed stack (GFS/Hadoop/Spark/Kafka), AI/DL boom (8M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q7 (10M): Distinguish Structured, Semi-Structured, and Unstructured data under Variety with real formats and storage tools for each.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Enterprise data breakdown (~15% / ~20% / ~65&ndash;80%) (2M); Define and give format examples for each (RDBMS tables/CSV vs JSON/XML/Parquet vs Video/Audio/Free Text) (5M); Why B-Trees fail unstructured data &amp; how Schema-on-Read solves variety (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q8 (10M): Define a Data Pipeline. Draw and explain the 6-stage End-to-End Medallion Architecture (Sources to Orchestration).</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Water-utility analogy + formal definition including Idempotency (2M); Draw <strong>Fig 2.3</strong> cleanly showing Sources, Ingestion, Bronze/Silver/Gold storage/transforms, Serving Sinks &amp; Bottom Orchestration bar (4M); Detail each of the 6 components &amp; quarantine/dead-letter handling (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q9 (10M): Compare ETL vs. ELT data pipelines cleanly across transformation location, schema timing, historical rework, and cloud lakes.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Definitions of Extract, Transform, Load order shift (2M); Side-by-side 4-row table comparing execution engine, Schema-on-Write vs Schema-on-Read, lost-column risk, and target sinks (5M); Walkthrough scenario <code>P4</code> showing why modern Big Data prefers ELT + Medallion zones (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q10 (10M): Contrast Batch Data Pipelines vs. Streaming Data Pipelines across latency, triggers, tools, failure recovery, and industry use cases.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Bounded dataset vs unbounded infinite stream definition (3M); Comparison table (Schedule vs Event-driven, Hours vs ms, Sqoop/Airflow vs Kafka/Flink/Spark Streaming, Payroll vs Fraud) (5M); Hybrid Lambda/Medallion combination note (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q11 (10M &mdash; Numerical): Compute whether a cluster at 1.5 GB/s with 20% skew overhead clears a 4-hour SLA window on 18 TB data, and propose fixes.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Convert <code>18 TB = 18,000 GB</code> and <code>4 hrs = 14,400 s</code> (2M), raw time <code>12,000 s (3.33 hrs)</code> (3M), apply <code>1.20</code> overhead factor &rarr; <code>14,400 s (4.00 hrs, zero margin)</code> (3M), list scaling/Parquet compression fixes (2M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q12 (10M): Explain the principle of &ldquo;Data Locality&rdquo; (Move Computation to Data) and Vertical vs. Horizontal scaling economics.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Why network bandwidth collapses when pulling 100 TB to central compute (3M); Contrast exponential Scale-Up hardware pricing vs linear commodity Scale-Out pricing (4M); Local CPU executing KB logic on local TB shard (<code>Fig 2.2</code>) (3M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q13 (10M): What are &ldquo;Veracity&rdquo; and &ldquo;Idempotency&rdquo; in Big Data pipelines? Explain how Quarantine zones and Deduplication prevent Data Swamps.</summary><ul class="scaffold-list"><li><strong>Headings:</strong> Define Veracity &amp; GIGO risk + common data defects (nulls, corrupt JSON, negative prices, bot duplicates) (3M); Define Idempotency upon job retries (3M); Bronze &rarr; Silver validation split (Clean vs Dead-Letter Quarantine) referencing the Part 6 Python logic (4M).</li></ul></details>
+            <details class="scaffold-card"><summary>Q14 (10M &mdash; Architecture Design): Design an end-to-end Big Data pipeline for a nationwide Smart Grid / IoT telemetry network.</summary><ul class="scaffold-list"><li><strong>Scaffold:</strong> Identify all 5Vs cleanly (2M), pick Dual Batch + Streaming ingest (Kafka/MQTT + Bronze Parquet lake) overcoming RDBMS <code>E2.3</code> scan bottlenecks (4M), route real-time overload alerts (&lt;1s) separately from Silver/Gold daily forecasting + Airflow SLA checks (4M).</li></ul></details>
+          </article>
+
+          <!-- ==============================================================
+               PART 9: COMPREHENSIVE UNIT 2 QUIZ (BEHIND START BUTTON)
+               ============================================================== -->
+          <section class="quiz-card" id="part-9">
+            <div class="quiz-top">
+              <div>
+                <h2 style="margin:0;">Part 9: Unit 2 Comprehensive Exam Quiz</h2>
+                <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
+                  25 conceptual MCQs + 8 verified numericals = 33 questions (hidden until clicked).
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                <span class="score-badge" id="score-unit-2">Not Started</span>
+              </div>
+            </div>
+
+            <div class="quiz-start-panel" id="quizStartPanel">
+              <p style="max-width:56ch; margin:0 auto 1rem;">
+                Test yourself across every Unit 2 concept: 5Vs &amp; 7Vs of Big Data, Structured/Semi/Unstructured Variety, Predictive ROI &amp; Need, Vertical vs. Horizontal Scale-Out, Schema-on-Read, Data Locality, Six Big Data Drivers, and Data Pipelines (ETL vs. ELT, Batch vs. Stream, Medallion, Idempotency &amp; Sizing Math).
+              </p>
+              <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
+                Start Unit 2 Quiz (33 Questions)
+              </button>
+            </div>
+
+            <div class="is-hidden" id="quizMount"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <a href="#top" class="btn back-top" aria-label="Back to top">&uarr; Top</a>
+  <script src="../../assets/js/unit-quiz.js"></script>
+  <script src="assets/unit2-interactive.js"></script>
+  <script defer src="../../assets/data/search-index.js"></script>
+  <script src="../../assets/data/formula-sheets.js"></script>
+  <script src="../../assets/data/syllabus-data.js"></script>
+  <script src="../../assets/js/site-tools.js"></script>
+  <script src="../../assets/js/annotate.js"></script>
+</body>
+</html>

@@ -162,7 +162,7 @@ window.SITE_SYLLABUS_DATA = {
       {
         id: "u2",
         code: "U2",
-        url: "subjects/irbd/syllabus.html#syl-u2",
+        url: "subjects/irbd/unit-2.html",
         text: "2. Introduction to Big Data \u2013 Traits of Big Data. Need and importance of Big Data. Challenges of Conventional Systems. Drivers of Big Data. Introduction to Data Pipelines."
       },
       {
