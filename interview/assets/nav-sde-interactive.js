@@ -844,6 +844,137 @@
       ],
       ans: 1,
       exp: "Checked exceptions guard recoverable external I/O faults; RuntimeExceptions reflect code/contract bugs; Errors signal unrecoverable JVM faults; try-with-resources closes `AutoCloseable` safely even on throw."
+    },
+    /* --- Topic 8: Design Patterns & System Design Basics --- */
+    {
+      type: "mcq",
+      q: "65. [Topic 8] Which GoF pattern lets you swap interchangeable pricing/discount formulas at runtime without modifying an existing tested OrderService with nested `if/else` branches?",
+      hint: "Choose the behavioral pattern aligned with the Open/Closed Principle.",
+      options: [
+        "Singleton Pattern",
+        "Strategy Pattern (injecting an algorithm interface such as PricingStrategy)",
+        "Adapter Pattern only",
+        "Builder Pattern"
+      ],
+      ans: 1,
+      exp: "Strategy encapsulates interchangeable algorithms behind a shared interface so new behaviors plug in cleanly without editing tested orchestrators."
+    },
+    {
+      type: "mcq",
+      q: "66. [Topic 8] Compare the Adapter and Decorator structural patterns in real backend engineering.",
+      hint: "Separate converting incompatible interfaces from dynamically layering extra behavior around the same contract.",
+      options: [
+        "Decorator creates DB shards while Adapter validates JWTs",
+        "Adapter translates an incompatible interface into one your system expects; Decorator wraps an object implementing the SAME interface to add cross-cutting behavior (logging, caching, middleware)",
+        "Both forbid composition and require multiple class inheritance",
+        "Adapter executes strictly in React client state"
+      ],
+      ans: 1,
+      exp: "Adapters bridge mismatched third-party interfaces; Decorators wrap objects of the same interface (like Express middleware chains or Java BufferedInputStream)."
+    },
+    {
+      type: "mcq",
+      q: "67. [Topic 8] Why is the Bill Pugh static inner class Holder (or Java `enum`) preferred for thread-safe Singletons — yet why do teams still favor Dependency Injection over direct static `getInstance()` calls?",
+      hint: "Check both lazy JVM initialization safety AND unit test mocking / hidden global state.",
+      options: [
+        "Static inner holders leak OS sockets cleanly",
+        "The JVM classloader initializes static holder classes lazily and atomically without synchronized lock cost; however, hardcoded `getInstance()` calls hide dependencies and hinder unit-test mocking compared to DI",
+        "Enums cannot implement interfaces cleanly in Java",
+        "Dependency Injection prevents Singleton objects from living longer than 1 HTTP call"
+      ],
+      ans: 1,
+      exp: "JVM class initialization guarantees safe lazy construction in Bill Pugh Singletons, while DI manages single-instance lifecycle cleanly without locking callers to hardcoded globals."
+    },
+    {
+      type: "mcq",
+      q: "68. [Topic 8] You scale an Express API from 1 server to 6 servers behind an L7 Load Balancer. Users suddenly get logged out intermittently when requests hit different servers. What is the root cause?",
+      hint: "Look for stateful server-local RAM storage vs shared/stateless architecture.",
+      options: [
+        "DNS refuses to resolve 6 servers behind one domain",
+        "Session state was stored in process-local Node memory instead of keeping servers stateless (JWT) or sharing session state in an external Redis cluster",
+        "HTTPS breaks Load Balancers under HTTP/2",
+        "Token Bucket rate limiting resets cookies cleanly"
+      ],
+      ans: 1,
+      exp: "Horizontal scaling requires stateless servers (verify signed JWTs on any node) or shared external session state (Redis) so any node can serve any request seamlessly."
+    },
+    {
+      type: "mcq",
+      q: "69. [Topic 8] Why do distributed Redis/cache clusters route keys with Consistent Hashing instead of `hash(key) % N`?",
+      hint: "Trace what happens to cached keys when N scales from 4 nodes to 5 nodes.",
+      options: [
+        "Modulo hashing produces strings instead of integers",
+        "Under `hash(key) % N`, changing N remaps almost ~100% of keys causing massive cache misses, whereas Consistent Hashing on a ring remaps only ~K/N keys belonging to neighbors",
+        "Consistent Hashing encrypts cache payloads automatically",
+        "Consistent Hashing disables LRU eviction cleanly"
+      ],
+      ans: 1,
+      exp: "Adding or removing a node in a hash ring only transfers adjacent key slices (~1/N of data) rather than invalidating the entire cluster."
+    },
+    {
+      type: "mcq",
+      q: "70. [Topic 8] Immediately after saving a profile update to Primary MariaDB, the user refreshes and sees old data from a Read Replica. What occurred and how do you solve it?",
+      hint: "Trace asynchronous Primary-to-Replica log shipping delay (read-your-own-writes).",
+      options: [
+        "B+ Tree corruption in InnoDB",
+        "Asynchronous Replication Lag; solve by routing the user's own immediate reads to Primary for a short window or updating UI state directly from the write response",
+        "SQL Injection inside SELECT",
+        "Missing Base62 URL encoding"
+      ],
+      ans: 1,
+      exp: "Read replicas lag slightly behind Primary writes; read-your-own-writes consistency routes short post-write reads from that author to Primary or updates client cache directly."
+    },
+    {
+      type: "mcq",
+      q: "71. [Topic 8] Match the caching failure: (A) Popular key expires triggering 5,000 simultaneous DB queries, vs. (B) Malicious requests for non-existent IDs `-1, 999999` bypassing cache completely:",
+      hint: "Separate Cache Stampede (singleflight/jitter) from Cache Penetration (Bloom filter/negative caching).",
+      options: [
+        "A = Cache Penetration; B = Consistent Hashing",
+        "A = Cache Stampede / Thundering Herd (fix: singleflight mutex + TTL jitter); B = Cache Penetration (fix: Bloom filter + short negative null caching)",
+        "Both are fixed solely by deleting Redis TTLs",
+        "A = Write-Behind crash; B = Token Bucket refill"
+      ],
+      ans: 1,
+      exp: "Stampedes overload DBs when a hot key expires concurrently (defend via mutex + randomized TTL); Penetration streams missing ID lookups straight to DB (defend via Bloom filter or null cache)."
+    },
+    {
+      type: "mcq",
+      q: "72. [Topic 8] When should an API endpoint offload work to a Message Queue (BullMQ / RabbitMQ / Kafka) returning `202 Accepted` instead of completing everything synchronously?",
+      hint: "Think of slow CPU/external tasks (PDF export, OCR/ML, bulk email) and burst spike smoothing.",
+      options: [
+        "For fast sub-10ms Primary Key login lookups",
+        "For slow I/O/CPU pipelines (PDF generation, email delivery, OCR/embeddings) where decoupling protects HTTP response latency and enables retries + Dead Letter Queues (DLQ)",
+        "To replace PostgreSQL/MariaDB ACID primary ledgers cleanly",
+        "Only when running single-threaded Java Swing apps"
+      ],
+      ans: 1,
+      exp: "Async queues absorb burst spikes, keep HTTP latency low (`202 Accepted`), and support resilient worker retries + Dead Letter Queues for failed jobs."
+    },
+    {
+      type: "mcq",
+      q: "73. [Topic 8] Which API rate-limiting algorithm prevents the 2x boundary-burst loophole of Fixed Windows cleanly while permitting controlled short bursts?",
+      hint: "Contrast window-edge spikes against continuous token refills or weighted sliding tracking.",
+      options: [
+        "Naive Fixed Window without boundary tracking",
+        "Token Bucket (or Sliding Window Counter) returning HTTP 429 Too Many Requests with Retry-After",
+        "HTTP 301 permanent redirects cleanly",
+        "Removing Load Balancers cleanly"
+      ],
+      ans: 1,
+      exp: "Fixed Windows let twice the limit fire right across `:59` and `:00`; Token Bucket smoothly controls steady rate + bounded burst capacity cleanly."
+    },
+    {
+      type: "mcq",
+      q: "74. [Topic 8] In a URL Shortener design (`bit.ly`), why does returning `302 Found` differ critically from `301 Moved Permanently`, and how many codes fit in 7 Base62 characters?",
+      hint: "Think about browser HTTP caching impact on click-count analytics and 62^7 math.",
+      options: [
+        "301 enables real-time server analytics while 302 caches forever in Chrome",
+        "301 lets browsers cache the redirect locally (reducing server hits but losing analytics); 302 sends every click through your server for tracking. Base62 across 7 chars gives 62^7 (~3.5 trillion) short URLs",
+        "Base62 allows only 620 URLs total",
+        "302 deletes cookies automatically across origins"
+      ],
+      ans: 1,
+      exp: "301 caches permanently in the browser skipping the shortener backend; 302 preserves click telemetry on every redirect. 62^7 provides ~3.52 trillion unique alphanumeric codes."
     }
   ];
 

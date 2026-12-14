@@ -101,7 +101,13 @@
         <li><a class="nav-link" href="#t7-jvm" style="padding-left:1.1rem; font-size:0.79rem;">&bull; JVM Heap/Stack, GC &amp; Exceptions</a></li>
         <li><a class="nav-link" href="#t7-threads" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Multithreading, volatile &amp; Pools</a></li>
         <li><a class="nav-link" href="#t7-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 7 Q&amp;A &amp; Self-Check</a></li>
-        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (64 Qs)</a></li>
+        <li><a class="nav-link" href="#topic-8">8. Design Patterns &amp; System Design</a></li>
+        <li><a class="nav-link" href="#t8-patterns" style="padding-left:1.1rem; font-size:0.79rem;">&bull; GoF Patterns &amp; Java Trade-Offs</a></li>
+        <li><a class="nav-link" href="#t8-scaling" style="padding-left:1.1rem; font-size:0.79rem;">&bull; LB, Replication, Sharding &amp; Queues</a></li>
+        <li><a class="nav-link" href="#t8-caching" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Caching, Stampede &amp; Rate Limiters</a></li>
+        <li><a class="nav-link" href="#t8-designs" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Whiteboard: Shortener &amp; Checkout</a></li>
+        <li><a class="nav-link" href="#t8-qa" style="padding-left:1.1rem; font-size:0.79rem;">&bull; Topic 8 Q&amp;A &amp; Self-Check</a></li>
+        <li><a class="nav-link nav-link-unit" href="#quiz-sec">Topic Knowledge Check (74 Qs)</a></li>
       </ul>
     </aside>
 
@@ -157,7 +163,11 @@
               <a class="jump-chip" href="#t7-collections">HashMap &amp; Contracts</a>
               <a class="jump-chip" href="#t7-jvm">JVM &amp; GC</a>
               <a class="jump-chip" href="#t7-threads">Threads &amp; volatile</a>
-              <a class="jump-chip" href="#quiz-sec">Quiz (64 Qs)</a>
+              <a class="jump-chip" href="#topic-8">Topic 8: Patterns &amp; SysDesign</a>
+              <a class="jump-chip" href="#t8-patterns">GoF Patterns</a>
+              <a class="jump-chip" href="#t8-scaling">LB &amp; Sharding</a>
+              <a class="jump-chip" href="#t8-caching">Cache &amp; Rate Limit</a>
+              <a class="jump-chip" href="#quiz-sec">Quiz (74 Qs)</a>
             </div>
           </div>
 
@@ -173,7 +183,7 @@
             <div style="margin-bottom:0.95rem;">
               <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; color:var(--text-soft);">
                 <span>Roadmap Completion Progress</span>
-                <span id="prepProgressLabel">0 / 7 Topics Mastered</span>
+                <span id="prepProgressLabel">0 / 8 Topics Mastered</span>
               </div>
               <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prepProgressBar"></div></div>
             </div>
@@ -193,8 +203,8 @@
                   <tr><td><strong>5</strong></td><td><a class="unit-link" href="#topic-5">Transactions, ACID, Isolation Levels &amp; ORMs</a></td><td>Sequelize ORM, Migrations, Locks</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>6</strong></td><td><a class="unit-link" href="#topic-6">React: Rendering, Hooks, State &amp; Performance</a></td><td>React.js, Fiber, Rendering</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
                   <tr><td><strong>7</strong></td><td><a class="unit-link" href="#topic-7">Java &amp; OOP: Pillars, SOLID, Collections, JVM &amp; Threads</a></td><td>Java OOP, Core Collections, GC</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
-                  <tr><td><strong>8</strong></td><td>Design Patterns &amp; System Design Basics</td><td>Singleton, Strategy, Caching, Scaling</td><td><span class="status-chip">Next</span></td></tr>
-                  <tr><td><strong>9</strong></td><td>DSA: Core Patterns &amp; Complexity</td><td>Sliding Window, Trees, Graphs, DP</td><td><span class="status-chip">Queued</span></td></tr>
+                  <tr><td><strong>8</strong></td><td><a class="unit-link" href="#topic-8">Design Patterns &amp; System Design Basics</a></td><td>Singleton, Strategy, Caching, Scaling</td><td><span class="status-chip is-live">Live Deep Dive</span></td></tr>
+                  <tr><td><strong>9</strong></td><td>DSA: Core Patterns &amp; Complexity</td><td>Sliding Window, Trees, Graphs, DP</td><td><span class="status-chip">Next</span></td></tr>
                   <tr><td><strong>10</strong></td><td>Deployment, CI/CD, Git &amp; Linux</td><td>Hostinger, Vercel, Render, Git, CLI</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>11</strong></td><td>OS &amp; Computer Networks</td><td>Threads, Deadlocks, Paging, TCP/TLS</td><td><span class="status-chip">Queued</span></td></tr>
                   <tr><td><strong>12</strong></td><td>ML &amp; NLP Basics: BERT, Sentence-BERT, Embeddings, Classifiers</td><td>Embeddings, SVC, spaCy, Metrics</td><td><span class="status-chip">Queued</span></td></tr>
@@ -2344,14 +2354,254 @@ class LedgerService {
           </article>
 
           <!-- ==============================================================
+               TOPIC 8: DESIGN PATTERNS & SYSTEM DESIGN BASICS
+               ============================================================== -->
+          <article class="topic" id="topic-8">
+            <div class="topic-title">
+              <span>Topic 8: Design Patterns &amp; System Design Basics</span>
+              <div class="title-meta">
+                <label class="done-toggle"><input type="checkbox" class="prep-check" data-topic="t8" /> Mark Done</label>
+                <span class="unit-badge">GoF Patterns &bull; LB &amp; Sharding &bull; Redis Cache &bull; Rate Limits</span>
+              </div>
+            </div>
+
+            <div class="solved-card" id="t8-patterns">
+              <div class="solved-head">
+                <span>1. High-Yield GoF Design Patterns (Why Each Exists + Code Reality)</span>
+                <span class="solved-badge">Clean Architecture</span>
+              </div>
+              <p style="margin:0 0 0.55rem; font-size:0.93rem;">
+                Design patterns are reusable solutions to recurring object-design and scaling problems, grouped into <strong>Creational</strong> (how objects are instantiated), <strong>Structural</strong> (how objects compose), and <strong>Behavioral</strong> (how responsibilities/messages flow).
+              </p>
+              <p style="margin:0; font-size:0.91rem; font-weight:700; color:var(--accent);">
+                Interview Line: &ldquo;Don&rsquo;t force patterns for buzzwords &mdash; use Factory/Strategy to eliminate brittle <code>if/else</code> branching cleanly, Decorator/Middleware to stack cross-cutting behavior, and Dependency Injection over rigid global Singletons.&rdquo;
+              </p>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Pattern &amp; Family</th><th>Problem It Solves</th><th>Real Backend Example &amp; Caution</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Singleton</strong><br /><span style="font-size:0.78rem; color:var(--muted);">(Creational)</span></td><td>Guarantees a single shared instance globally across the app lifecycle</td><td>DB pool / Config manager. Java: <strong>Bill Pugh static holder</strong> or <code>enum</code> (safe against reflection/threads); testability caution &rarr; prefer DI-managed singletons!</td></tr>
+                  <tr><td><strong>Factory Method</strong><br /><span style="font-size:0.78rem; color:var(--muted);">(Creational)</span></td><td>Creates concrete implementations via one interface without caller coupling</td><td><code>NotifierFactory.forChannel("SMS")</code> returns <code>SmsNotifier</code> or <code>EmailNotifier</code> cleanly</td></tr>
+                  <tr><td><strong>Builder</strong><br /><span style="font-size:0.78rem; color:var(--muted);">(Creational)</span></td><td>Constructs immutable objects with many optional/default fields legibly</td><td><code>HttpClient.builder().timeoutMs(2000).retries(3).build()</code> replaces confusing 7-arg constructors</td></tr>
+                  <tr><td><strong>Adapter / Decorator</strong><br /><span style="font-size:0.78rem; color:var(--muted);">(Structural)</span></td><td>Adapter translates incompatible contracts; Decorator wraps behavior dynamically at runtime</td><td>Express middleware &amp; Java <code>BufferedReader(FileReader)</code> are Decorators; third-party CSV-to-JSON importer uses Adapter</td></tr>
+                  <tr><td><strong>Strategy</strong><br /><span style="font-size:0.78rem; color:var(--muted);">(Behavioral)</span></td><td>Swaps interchangeable algorithms cleanly at runtime via composition</td><td><code>PricingStrategy</code> map (<code>"VIP"</code>, <code>"HOLIDAY"</code>) replaces fragile 200-line nested <code>if/else</code> switches</td></tr>
+                  <tr><td><strong>Observer / Pub-Sub</strong><br /><span style="font-size:0.78rem; color:var(--muted);">(Behavioral)</span></td><td>Notifies N independent subscribers cleanly without tight sender coupling</td><td><code>OrderConfirmed</code> event triggers Billing, Email &amp; Analytics subscribers via Node <code>EventEmitter</code> or Kafka/QStash</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-head">
+              <span>Thread-Safe Bill Pugh Singleton + Registry-Backed Strategy &amp; Timing Decorator (Java)</span>
+              <button type="button" class="btn copy-code-btn" style="padding:0.2rem 0.6rem; font-size:0.75rem;">Copy Code</button>
+            </div>
+            <div class="code-wrap">
+<pre><code>// 1. Lazy, Thread-Safe Bill Pugh Singleton (JVM classloading guarantees atomicity without synchronized overhead!)
+public final class MetricsConfig {
+    private MetricsConfig() {}
+    private static class Holder { private static final MetricsConfig INSTANCE = new MetricsConfig(); }
+    public static MetricsConfig getInstance() { return Holder.INSTANCE; }
+}
+
+// 2. Strategy + Decorator: extensible without editing existing tested handlers
+interface FeeStrategy { double calculate(double amount); }
+
+class TimingFeeDecorator implements FeeStrategy {
+    private final FeeStrategy inner;
+    TimingFeeDecorator(FeeStrategy inner) { this.inner = inner; }
+    public double calculate(double amount) {
+        long t0 = System.nanoTime();
+        double res = inner.calculate(amount);
+        // Log duration cleanly without touching FeeStrategy business math
+        System.out.println("Fee computed in " + (System.nanoTime() - t0) + " ns");
+        return res;
+    }
+}</code></pre>
+            </div>
+
+            <h3 id="t8-scaling">2. System Design Framework: Load Balancing, DB Replication, Sharding &amp; Queues</h3>
+            <p>
+              In a 20&ndash;30 minute fresher design round, follow four disciplined steps instead of jumping straight into Kubernetes diagrams: <strong>(1) Clarify functional scope &amp; Read:Write ratio</strong>, <strong>(2) Rough scale math</strong> (<code>1M DAU ~ 12 avg RPS</code>; peak 3&ndash;5x; <code>86,400 sec/day &asymp; 10^5</code>), <strong>(3) Draw core boxes end-to-end</strong>, and <strong>(4) Defend bottlenecks &amp; trade-offs</strong>!
+            </p>
+
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Building Block</th><th>What Problem It Solves</th><th>Key Mechanism &amp; Production Gotcha</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Vertical vs Horizontal Scaling</strong></td><td>Serving 10x traffic cleanly</td><td>Vertical hits hardware limits &amp; creates SPOF; Horizontal runs N stateless nodes behind an LB (store sessions/auth in JWT or Redis, never local RAM!)</td></tr>
+                  <tr><td><strong>Load Balancer + Hashing</strong></td><td>Distributes traffic &amp; terminates TLS (L4 TCP vs L7 HTTP/path routing)</td><td>Least Connections handles slow queries well; <strong>Consistent Hashing</strong> maps cache nodes on a hash ring so adding/dropping a node remaps only <code>K/N</code> keys instead of ~100%</td></tr>
+                  <tr><td><strong>Read Replicas vs Sharding</strong></td><td>Scaling relational database read vs write ceilings</td><td>Primary handles writes &rarr; Replicas serve reads (watch <strong>replication lag</strong> on read-your-own-writes!). <strong>Sharding</strong> partitions rows horizontally across independent DBs by shard key (e.g., <code>tenant_id</code>); cross-shard joins hurt!</td></tr>
+                  <tr><td><strong>Message Queues</strong><br /><span style="font-size:0.78rem; color:var(--muted);">(RabbitMQ / Kafka / BullMQ)</span></td><td>Decouples slow tasks (PDF, email, ML/OCR jobs) &amp; absorbs traffic spikes</td><td>Return <code>202 Accepted</code> quickly, retry transiently failed jobs with backoff, and route poison messages cleanly to a <strong>Dead Letter Queue (DLQ)</strong></td></tr>
+                  <tr><td><strong>CAP &amp; Consistency</strong></td><td>Distributed DB behavior during a Network Partition (<code>P</code>)</td><td>Must trade <strong>CP</strong> (reject stale reads/writes to protect bank/ledger truth) vs <strong>AP</strong> (serve best-effort eventually consistent data across regions)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 id="t8-caching">3. Caching Strategies, Failure Defenses &amp; API Rate Limiting</h3>
+
+            <div class="diagram">
+              <svg viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="Production System Design Architecture showing CDN, Load Balancer, Stateless API Pool, Redis Cache-Aside, Async Queue, Primary-Replica DB and Cache Failure Defenses">
+                <rect x="0" y="0" width="760" height="250" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                <text x="380" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.2" font-weight="800" fill="#0f172a">SCALABLE WEB SYSTEM ARCHITECTURE &amp; CACHE-ASIDE / FAILURE DEFENSES</text>
+
+                <!-- Top Row: Request Flow -->
+                <rect x="14" y="38" width="90" height="58" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2" />
+                <text x="59" y="59" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#1d4ed8">Client / SPA</text>
+                <text x="59" y="74" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" fill="#1e3a8a">Assets -&gt; CDN</text>
+                <text x="59" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" fill="#475569">API -&gt; HTTPS</text>
+
+                <line x1="104" y1="67" x2="128" y2="67" stroke="#64748b" stroke-width="1.5" />
+                <polygon points="128,67 122,63 122,71" fill="#64748b" />
+
+                <rect x="130" y="38" width="112" height="58" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+                <text x="186" y="57" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#92400e">L7 Load Balancer</text>
+                <text x="186" y="71" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.4" fill="#78350f">TLS + Rate Limit</text>
+                <text x="186" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.2" fill="#92400e">(Token Bucket / 429)</text>
+
+                <line x1="242" y1="67" x2="266" y2="67" stroke="#64748b" stroke-width="1.5" />
+                <polygon points="266,67 260,63 260,71" fill="#64748b" />
+
+                <rect x="268" y="38" width="128" height="58" rx="6" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.2" />
+                <text x="332" y="57" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#6b21a8">Stateless API Pool</text>
+                <text x="332" y="71" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#581c87">Node / FastAPI / Java</text>
+                <text x="332" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.2" fill="#6b21a8">Scale N nodes horizontally</text>
+
+                <!-- Branches from API Pool -->
+                <!-- Up/Right to Redis Cache -->
+                <path d="M 396 52 L 436 52" stroke="#059669" stroke-width="1.5" />
+                <polygon points="436,52 430,48 430,56" fill="#059669" />
+                <rect x="438" y="34" width="136" height="44" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.2" />
+                <text x="506" y="51" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="#065f46">Redis Cache (RAM)</text>
+                <text x="506" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" fill="#047857">Cache-Aside + TTL Jitter</text>
+
+                <!-- Down/Right to Queue -->
+                <path d="M 396 82 L 436 98" stroke="#dc2626" stroke-width="1.5" />
+                <polygon points="436,98 429,99 432,92" fill="#dc2626" />
+                <rect x="438" y="85" width="136" height="40" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" />
+                <text x="506" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#991b1b">Queue + Async Worker</text>
+                <text x="506" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.2" fill="#7f1d1d">202 Async + Retries + DLQ</text>
+
+                <!-- Arrow from Cache/API to Primary/Replica DB -->
+                <path d="M 574 56 L 608 56" stroke="#2563eb" stroke-width="1.5" />
+                <polygon points="608,56 602,52 602,60" fill="#2563eb" />
+
+                <rect x="610" y="34" width="136" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+                <text x="678" y="51" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="#1e3a8a">Primary DB (Writes)</text>
+                <text x="678" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.3" fill="#1d4ed8">ACID / WAL / Row Locks</text>
+
+                <line x1="678" y1="78" x2="678" y2="91" stroke="#2563eb" stroke-width="1.5" />
+                <polygon points="678,91 674,85 682,85" fill="#2563eb" />
+
+                <rect x="610" y="92" width="136" height="34" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.1" />
+                <text x="678" y="107" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.2" font-weight="700" fill="#334155">Read Replicas (1..N)</text>
+                <text x="678" y="119" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.1" fill="#475569">Watch Replication Lag</text>
+
+                <!-- Bottom Row: 2 Cards (Cache Hazards vs Rate Limiter) -->
+                <rect x="14" y="138" width="360" height="98" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+                <text x="194" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.3" font-weight="800" fill="#0f172a">3 CACHE FAILURE HAZARDS &amp; EXACT DEFENSES</text>
+                <text x="26" y="175" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#991b1b">1. Stampede (Thundering Herd):</text>
+                <text x="166" y="175" font-family="system-ui, sans-serif" font-size="7.8" fill="#334155">Hot key expires -&gt; singleflight mutex + TTL Jitter</text>
+                <text x="26" y="195" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#92400e">2. Cache Penetration:</text>
+                <text x="132" y="195" font-family="system-ui, sans-serif" font-size="7.8" fill="#334155">Non-existent ID spam -&gt; Bloom Filter or cache short NULL</text>
+                <text x="26" y="215" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#1d4ed8">3. Cache Avalanche:</text>
+                <text x="128" y="215" font-family="system-ui, sans-serif" font-size="7.8" fill="#334155">Keys expire simultaneously -&gt; randomize TTLs &amp; circuit breaker</text>
+
+                <rect x="386" y="138" width="360" height="98" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1" />
+                <text x="566" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.3" font-weight="800" fill="#0f172a">RATE LIMITING &amp; WHITEBOARD SHORTENER MATH</text>
+                <text x="398" y="175" font-family="system-ui, sans-serif" font-size="7.9" fill="#334155"><tspan font-weight="700" fill="#065f46">Token Bucket:</tspan> Refill rate R tokens/sec up to Burst B (API gateway default)</text>
+                <text x="398" y="195" font-family="system-ui, sans-serif" font-size="7.9" fill="#334155"><tspan font-weight="700" fill="#6b21a8">Sliding Window:</tspan> Fixes 2x edge-burst spike of naive Fixed Window buckets</text>
+                <text x="398" y="215" font-family="system-ui, sans-serif" font-size="7.9" fill="#334155"><tspan font-weight="700" fill="#1d4ed8">Shortener Base62:</tspan> 7 chars = 62^7 (~3.5T IDs) + Redis LRU + 301 vs 302</text>
+              </svg>
+            </div>
+
+            <ul>
+              <li><strong>Cache-Aside vs Write-Through vs Write-Behind:</strong> Default to <strong>Cache-Aside</strong> (app checks Redis &rarr; miss queries DB &rarr; populates cache with TTL &mdash; stale data heals automatically after TTL and Redis outages degrade gracefully instead of failing writes). <strong>Write-Through</strong> updates cache + DB synchronously (consistent, slower writes); <strong>Write-Behind</strong> writes Redis fast and flushes to DB async (fastest writes, risks data loss on Redis crash).</li>
+              <li><strong>Rate Limiter Algorithms:</strong> Avoid naive <em>Fixed Window</em> (2x burst allowed at minute boundary <code>00:59</code> + <code>01:00</code>); use <strong>Token Bucket</strong> (allows short bursts cleanly, low Redis memory) or <strong>Sliding Window Counter</strong>, returning HTTP <code>429 Too Many Requests</code> + <code>Retry-After</code>.</li>
+            </ul>
+
+            <h3 id="t8-designs">4. Classic Whiteboard Designs: URL Shortener &amp; Idempotent Checkout</h3>
+            <div class="calc-grid">
+              <div class="calc-card">
+                <h4>Design A: URL Shortener (100:1 Read-Heavy)</h4>
+                <ul style="margin:0.35rem 0 0; padding-left:1.1rem; font-size:0.86rem;">
+                  <li><strong>Code Generation:</strong> Encode unique auto/range counter IDs in <strong>Base62</strong> (<code>[0-9a-zA-Z]</code>): 7 chars yields <code>62^7 &asymp; 3.5 trillion</code> collision-free URLs without random-retry database checks.</li>
+                  <li><strong>Read Path:</strong> Hot mappings sit in Redis (<code>20%</code> URLs serve <code>80%</code> clicks, LRU eviction); misses query DB read replicas.</li>
+                  <li><strong><code>301</code> vs <code>302</code> Redirect:</strong> <code>301 Moved Permanently</code> caches in browser (saves server hits, breaks click analytics); <code>302 Found</code> hits your server every click cleanly for metrics!</li>
+                </ul>
+              </div>
+              <div class="calc-card">
+                <h4>Design B: Flash-Sale Order / Payment Pipeline</h4>
+                <ul style="margin:0.35rem 0 0; padding-left:1.1rem; font-size:0.86rem;">
+                  <li><strong>Idempotency First:</strong> Client generates UUID <code>Idempotency-Key</code> header; backend checks unique DB/Redis key so mobile retries never double-charge!</li>
+                  <li><strong>Atomic Inventory + Async Work:</strong> Lock/decrement inventory atomically via SQL/Redis Lua in milliseconds, commit order <code>PENDING</code>, then push invoice/email/receipt notifications cleanly to a Queue Worker (backed by retries + DLQ).</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 id="t8-qa">5. Topic 8 Cross-Questions &amp; Memory Self-Check</h3>
+            <div class="cheat-grid" style="margin-bottom:1.15rem;">
+              <div class="cheat-card">
+                <h4>Must-Say Patterns &amp; Scaling Distinctions</h4>
+                <ul style="margin:0; padding-left:1.1rem;">
+                  <li>Bill Pugh static inner class / <code>enum</code> solves Java Singleton safety without synchronization lock overhead.</li>
+                  <li>Consistent Hashing keeps cache miss storms small (~<code>K/N</code>) when adding/removing Redis nodes.</li>
+                  <li>Sticky local RAM sessions break horizontal scaling; keep APIs stateless with JWT or Redis.</li>
+                </ul>
+              </div>
+              <div class="cheat-card">
+                <h4>Topic 8 Self-Check Prompts</h4>
+                <ol style="margin:0; padding-left:1.25rem;">
+                  <li>Contrast Decorator vs Adapter vs Strategy patterns with one example each.</li>
+                  <li>How do you fix read-your-own-writes immediately after a user updates their profile on Primary?</li>
+                  <li>Explain Cache Stampede, Penetration, and Avalanche &mdash; and one fix for each.</li>
+                  <li>Why does a Token Bucket beat Fixed Window rate limiting cleanly?</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 1: You add Read Replicas to scale reads, and users complain that right after editing their profile they refresh and briefly see their old bio. Why, and how do you fix it?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t8p1">Reveal Answer</button></div>
+              <div class="practice-ans" id="t8p1">
+                That is <strong>asynchronous replication lag</strong> between the Primary DB (where the write committed) and the Read Replica (where the immediate <code>GET /profile</code> routed milliseconds later). Fix it via: (1) routing a user&rsquo;s own reads for a short window (~5s after write) back to the <strong>Primary</strong>, (2) updating client state optimistically from the <code>PUT/PATCH</code> response, or (3) tracking an LSN/replication watermark for session consistency.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 2: At midnight, a cached homepage product-list key expires and 5,000 concurrent requests hammer MariaDB simultaneously until CPU hits 100%. What happened, and how do you prevent it?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t8p2">Reveal Answer</button></div>
+              <div class="practice-ans" id="t8p2">
+                <strong>Cache Stampede (Thundering Herd):</strong> all 5,000 concurrent cache misses bypass Redis and execute identical heavy DB queries at once. Defend with: (1) <strong>Singleflight / Distributed Mutex Lock</strong> (only 1 worker queries DB and repopulates Redis while peers wait or read slightly stale data), (2) <strong>Randomized TTL Jitter</strong> so bulk keys never expire at identical timestamps, and (3) proactive background cache refresh for hot keys.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 3: Why should an enterprise backend avoid writing rigid static Singletons directly inside business methods, and how does Dependency Injection solve testability?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t8p3">Reveal Answer</button></div>
+              <div class="practice-ans" id="t8p3">
+                Calling <code>PaymentGateway.getInstance()</code> directly hardcodes hidden global state into every caller &mdash; unit tests cannot swap in a mock gateway, tests mutate shared state across suites, and subclasses/configs cannot vary cleanly. Injecting an interface via constructor (while letting Spring/Nest/app bootstrap manage a single runtime instance scope) preserves singleton resource efficiency with 100% unit testability.
+              </div>
+            </div>
+
+            <div class="practice-card">
+              <strong>Probe 4: An attacker floods <code>GET /products/nonexistent-999999</code> with random fake IDs to bypass your Redis cache and DoS MariaDB. How do you stop Cache Penetration?</strong>
+              <div style="margin-top:0.45rem;"><button type="button" class="btn" data-reveal-target="t8p4">Reveal Answer</button></div>
+              <div class="practice-ans" id="t8p4">
+                <strong>Cache Penetration</strong> occurs when missing IDs never exist in cache or DB, forcing every malicious probe straight to SQL. Stop it at three layers: (1) validate malformed ID shapes early at the API gateway (<code>400</code>), (2) cache explicit empty/<code>NULL</code> markers in Redis with a short TTL (e.g., 60s), and (3) place an in-memory <strong>Bloom Filter</strong> in front of the cache/DB to reject non-existent IDs in <code>O(1)</code> memory with zero DB hits.
+              </div>
+            </div>
+          </article>
+
+          <!-- ==============================================================
                SELF-TEST QUIZ (GROWS PER TOPIC)
                ============================================================== -->
           <section class="quiz-card" id="quiz-sec">
             <div class="quiz-top">
               <div>
-                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (64 Questions Live &mdash; Topics 1&ndash;7)</h2>
+                <h2 style="margin:0;">Topic-by-Topic Self-Test Quiz (74 Questions Live &mdash; Topics 1&ndash;8)</h2>
                 <p style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--muted);">
-                  Tests Topics 1&ndash;7: HTTP/REST, JWT/RBAC, Node/Express, SQL/Indexes, ACID/Sequelize, React, and Java OOP/SOLID/Collections/JVM/Concurrency.
+                  Tests Topics 1&ndash;8: HTTP/REST, Auth/RBAC, Node/Express, SQL/Indexes, ACID/Sequelize, React, Java OOP/JVM, and Design Patterns &amp; System Design.
                 </p>
               </div>
               <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
@@ -2361,10 +2611,10 @@ class LedgerService {
 
             <div class="quiz-start-panel" id="quizStartPanel">
               <p style="max-width:58ch; margin:0 auto 1rem;">
-                Verify mastery across Topics 1&ndash;7: REST, Auth, Node/Express, SQL, ACID/Sequelize, React, and Java OOP, Collections, JVM &amp; Multithreading.
+                Verify mastery across Topics 1&ndash;8: REST, Auth, Node/Express, SQL, ACID, React, Java/JVM, and Design Patterns &amp; System Design Basics.
               </p>
               <button class="btn btn-primary" id="startQuizBtn" type="button" style="font-size:0.98rem; padding:0.62rem 1.45rem;">
-                Start Self-Test Quiz (64 Questions)
+                Start Self-Test Quiz (74 Questions)
               </button>
             </div>
 
